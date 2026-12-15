@@ -3,6 +3,7 @@ import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
 
 export interface SlotTransferFacts {
+  reserved?: { missing: number; stock: number; matching: number; needed: number };
   stage: 'select_matching_token' | 'place_selected_token' | 'submit_completed_sequence';
   contents: readonly (number | string | null)[]; targets: readonly (number | string)[]; active: number | null;
   slot?: number; matchingSources?: readonly number[]; source?: number; repeated?: boolean; submit: string;
@@ -47,6 +48,12 @@ export function slotTransferRationale(facts: SlotTransferFacts, evidence: readon
     if (facts.stage === 'select_matching_token' && (facts.matchingSources?.length ?? 0) > 1) order.push(
       action('rank', { subject: noun('order', { of: noun('stock') }), object: token, state: 'first',
         destination: { preposition: 'among', term: count('tile', facts.matchingSources!.length, undefined, 'matching') } }));
+    if (facts.reserved && facts.reserved.needed > 1) {
+      const { needed, matching } = facts.reserved;
+      order.push(
+        action('require', { subject: count('slot', needed, undefined, 'matching'), object: count('tile', needed, undefined, 'matching') }),
+        action('have', { subject: noun('inventory'), object: count('tile', matching, undefined, 'matching') }));
+    }
     clause = sentences(reason, preparation,
       action('rank', { subject: slot, state: 'first', destination: { preposition: 'among',
         term: noun('slot', { modifier: facts.active === null ? 'empty' : 'compatible', plural: true }) } }), ...order);

@@ -1,0 +1,63 @@
+[
+  {
+    "code": "HANO",
+    "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+    "open": {
+      "C04": 30,
+      "C06": 26,
+      "C18": 0,
+      "C19": 26
+    },
+    "disputed": 17,
+    "substitutions": 6,
+    "gate": {
+      "checked": 30,
+      "removed": 3,
+      "actions": 6,
+      "trace": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e",
+      "series": [
+        2
+      ]
+    },
+    "planners": {
+      "all": 95,
+      "distinct": 95,
+      "nonempty": 91,
+      "differences": []
+    }
+  },
+  {
+    "code": "SB26",
+    "trace": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+    "open": {
+      "C04": 116,
+      "C06": 34,
+      "C18": 116,
+      "C19": 28
+    },
+    "disputed": 8,
+    "substitutions": 0,
+    "balance": {
+      "confirmed": 58,
+      "refuted": 0,
+      "unknown": 0
+    }
+  },
+  {
+    "code": "RECR",
+    "trace": "aa43fc6ae9b66bdfe96da6764f6bf4790e1ad7542678fbda3c8474f4adfb9935",
+    "open": {
+      "C04": 0,
+      "C06": 11,
+      "C18": 17,
+      "C19": 0
+    },
+    "disputed": 11,
+    "substitutions": 0,
+    "balance": {
+      "confirmed": 6,
+      "refuted": 0,
+      "unknown": 11
+    }
+  }
+]

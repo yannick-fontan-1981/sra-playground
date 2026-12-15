@@ -1,5 +1,11 @@
 import { populationClarityChoice, populationUnconfirmedColors, populationPlacementReturnFocus, measurePopulationPlacementReturn, readPopulationPlacementReturn, type PopulationPlacementIntent } from './population-placement-clarity.ts';
 import { maximumInjectiveMatching } from '../logos-engine/v5-reference-population-calculus.ts';
+import { dueRepairs, resumeRepairs, observeRepairs, type PendingRepairs, type RepairEvidence } from './inner-voice-obligations.ts';
+import { observedCommandKey } from './observed-command-frontier.ts';
+import { comparePreservation, intermediateAccess, type Intermediate } from './inner-voice-intermediate.ts';
+import { populationForecasts, populationProgress, type ResponseForecast } from './population-progress.ts';
+import { placementCorrection } from './correction-readers.ts';
+import { forecastCorrection, reviewCorrection, type Correction } from './inner-voice-correction.ts';
 import { composeVacancyMoves } from './vacancy-composition.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -42,7 +48,7 @@ type PlacementWitness = { epoch: number; score: number; pitch: number; controls:
 type Choice = { command: NativeCommand; cell: Cell; expected: Cell | null; slot: Cell | null; retainsSlot?: boolean; ordered?: boolean;
   placementOrder?: 'keep_access' | 'move_vacancy';
   inquiry?: { stationary: Cell; mask: number } };
-type Proposal = NativeProposal & { local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
+type Proposal = NativeProposal & { responses?: (ResponseForecast | null)[]; intermediate?: Intermediate; correction?: Correction; local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
 const key = referencePopulationCellKey;
 const supportKey = (cells: readonly Cell[]) => cells.length === 1 ? key(cells[0]!)
   : JSON.stringify([...cells].sort(([row, col], [otherRow, otherCol]) => row - otherRow || col - otherCol));
@@ -242,23 +248,29 @@ export function nextPopulationPlacementPiece(step: Choice, ordered: readonly Cho
   return key(cursor) === key(step.cell) ? next.cell : undefined;
 }
 
+function vacancyOrder(scene: Scene, controls: Controls, targets: Cell[], deadline: number, preserve?: ReadonlySet<string>) {
+  const available = (cell: Cell) => !preserve?.has(key(cell));
+  const composed = composeVacancyMoves(preserve ? scene.floor.filter(available) : scene.floor,
+    scene.bodies.map(body => body.cell).filter(available), targets.filter(available), controls, deadline);
+  if (!composed?.length) return null;
+  const plan: Choice[] = [];
+  for (let i = 0; i < composed.length;) {
+    const start = i++;
+    while (i < composed.length && !composed[i]!.select) i++;
+    const from = composed[start]!.from, slot = composed[i - 1]!.to;
+    plan.push({ cell: from, slot, expected: null, ordered: true, placementOrder: 'move_vacancy',
+      command: { action_ref: 'ACTION6', data: referencePopulationPoint(scene, from) } });
+    for (const {input, from, to} of composed.slice(start, i))
+      plan.push({ cell: from, slot, expected: to, ordered: true, command: { action_ref: input, data: {} } });
+  }
+  return plan;
+}
+
 function orderReferencePlacements(scene: Scene, controls: Controls, deadline: number, positions?: Cell[], useVacancy=false): Choice[] | null {
   const targets = positions ?? scene.target.map(([row, col]): Cell => [row, col]);
-  if(useVacancy && positions){
-    const composed=composeVacancyMoves(scene.floor,scene.bodies.map(b=>b.cell),targets,controls,deadline);
-    if(composed?.length){
-      const plan:Choice[]=[];
-      for(let i=0;i<composed.length;){
-        const start=i++;
-        while(i<composed.length && !composed[i]!.select)i++;
-        const from=composed[start]!.from,slot=composed[i-1]!.to;
-        plan.push({cell:from,slot,expected:null,ordered:true,placementOrder:'move_vacancy',
-          command:{action_ref:'ACTION6',data:referencePopulationPoint(scene,from)}});
-        for(const {input,from,to} of composed.slice(start,i))
-          plan.push({cell:from,slot,expected:to,ordered:true,command:{action_ref:input,data:{}}});
-      }
-      return plan;
-    }
+  if (useVacancy && positions) {
+    const plan = vacancyOrder(scene, controls, targets, deadline);
+    if (plan) return plan;
   }
   const targetKeys = new Set(targets.map(key)), floor = new Set(scene.floor.map(key));
   const openEdges = ([row, col]: Cell) => neighbors
@@ -429,6 +441,7 @@ function planInMeasuredZone(local: State, controls: Controls, zones: PopulationZ
 export function createSicVerifyReferencePlacement(family = verifyReferencePlacementId, transferObservedPlacement = false): NativeFamily<Proposal> {
   const learns = family === learnReferencePlacementId;
   let state: State | null = null;
+  let repairs: PendingRepairs | null = null;
   let witness: PlacementWitness | null = null;
   let decide: NativeProgramHandle | undefined;
   return {
@@ -544,7 +557,34 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const index = unsettled.findIndex(cell => local.selection && key(cell) === key(local.selection));
       let move: Choice | null = null, probe: Choice | null = null, pick: Choice | null = null;
       let route: Choice[] = [];
-      const ordered = local.ordered?.[0];
+      let ordered = local.ordered?.[0];
+      // A partial color probe can stop short of the declared slot. It
+      // makes no claim about completion of the entire arrangement.
+      const last = local.ordered?.at(-1);
+      const claimsCompletion = last?.slot && last.expected && key(last.slot) === key(last.expected);
+      const pending = dueRepairs(repairs, observation.observation_ref, scene.reference_digest);
+      let problem = ordered && !ordered.inquiry && claimsCompletion
+        ? placementCorrection(observation.observation_ref, scene.reference_digest, scene.bodies.map(b => b.cell),
+          targets, local.ordered!, remaining, !!pending.length) : undefined;
+      let correction = problem?.occupants.some(b => b.at !== null) ? forecastCorrection(problem) : undefined;
+      const resumed = problem && pending.length ? resumeRepairs(repairs, problem) : undefined;
+      if (problem === null || correction === null || (pending.length && !resumed)) return null;
+      let preservation: ReturnType<typeof comparePreservation>;
+      if (problem && ordered?.placementOrder === 'move_vacancy' && !pending.length
+        && correction?.gaps.some(gap => gap.left === 2) && Object.keys(controls).length === available.length) {
+        const deadline = Math.min(execution?.deadlineMs ?? Infinity, performance.now() + 100);
+        const alternative = vacancyOrder(scene, controls, targets, deadline, new Set(correction.held));
+        const stable = alternative && placementCorrection(observation.observation_ref, scene.reference_digest,
+          scene.bodies.map(b => b.cell), targets, alternative, remaining);
+        preservation = comparePreservation(problem, stable);
+        if (alternative && stable && preservation?.preferAlternative) {
+          local = { ...local, ordered: alternative };
+          ordered = alternative[0];
+          problem = stable;
+          correction = forecastCorrection(stable);
+          if (!correction) return null;
+        }
+      }
       if (ordered) {
         if (ordered.command.action_ref === 'ACTION6') {
           pick = ordered;
@@ -610,7 +650,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         pick = { command: { action_ref: 'ACTION6', data: referencePopulationPoint(scene, cell) }, cell, slot: null, expected: null };
       }
       const ref = observation.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(local.support?.evidence ?? []),
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(resumed?.evidence ?? []), ...(local.support?.evidence ?? []),
         ...(local.neighborEffectRef ? [local.neighborEffectRef] : [])].filter(value => value !== ref))];
       const trial = probe ?? pick;
       const mode = execution?.reasoningMode ?? (move ? 'solving' : 'exploration');
@@ -637,10 +677,21 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const planned = route.length > 1 && (strategy === 'P07' || choice === pick)
         ? route.slice(0, Math.min(remaining, maximumCommittedActions)) : [choice];
       const actions = planned.map(step => step.command);
+      const intermediate = problem ? intermediateAccess(problem, correction,
+        new Map(problem.required.map(target => [target, [target]])), pending, actions.length) : undefined;
+      if (intermediate === null) return null;
+      const responses = correction && local.neighborhood && local.neighborEffectRef && planned.length > 1
+        ? populationForecasts(ref, scene, targets.map(key), local.neighborhood, planned) : undefined;
+      for (const forecast of responses ?? []) for (const effect of forecast?.effects ?? []) {
+        const source = effect.known?.ref;
+        if (source && !evidence.includes(source)) evidence.push(source);
+      }
       const point = [choice.command.data.x, choice.command.data.y] as NativePoint;
       const binding = phase === 'select_unplaced_piece'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : undefined;
-      return { status: 'proposed', kind: family, actions, local, choice, strategy: phase, needId: need.id,
+      return { status: 'proposed', kind: family, actions, local, choice, ...(responses?.some(Boolean) ? { responses } : {}),
+        ...(intermediate && (intermediate.offers.length || intermediate.trials.length) ? { intermediate } : {}),
+        ...(preservation ? { preservation } : {}), ...(correction ? { correction } : {}), ...(resumed ? { repairs: resumed.uses } : {}), strategy: phase, needId: need.id,
         ...(choice.inquiry?{roleArrangementForecast:{stationary:choice.inquiry.stationary,actor:choice.cell,
           destination:choice.slot,expectedMask:choice.inquiry.mask,reference:scene.reference_digest}}:{}),
         ...(planned.length > 1 ? { route: planned } : {}),
@@ -760,13 +811,24 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       }
       const scene = index > 0 ? measureReferencePopulation(first, proposal.local.scene) as Scene | null : proposal.local.scene;
       const measured = scene && compareMovement(scene, choice.cell, second), expected = choice.expected;
-      const matched = !!measured && (!expected || !!measured.destination && key(measured.destination) === key(expected));
+      const matched = !!measured && (!expected || !!measured.destination && key(measured.destination) === key(expected))
+        && (!proposal.correction || !!reviewCorrection(proposal.correction, index + 1, {
+          source: after.observation_ref, goal: measured.next.reference_digest,
+          present: measured.next.bodies.map(body => key(body.cell)) })?.matched);
       if (matched && proposal.local.support && proposal.local.ordered?.length === index + 1) {
         return { matched: false, seal_prefix: true, reason: 'neighbor_placement_did_not_complete_reference' };
       }
       const neighborChange = scene && measured?.destination && changedNeighbors(scene, measured.next, choice.cell, measured.destination).length > 0;
-      return { ...(matched && scene && !neighborChange && index + 1 < proposal.actions.length ? continuingReturn(scene) : {}),
-        matched, seal_prefix: !matched || !!neighborChange || index + 1 >= proposal.actions.length,
+      const source = proposal.binding?.observation_ref;
+      const review = matched && scene && measured && proposal.responses?.[index] && typeof source === 'string'
+        ? populationProgress(proposal.responses[index], source,
+          before.observation_ref, after.observation_ref, scene, measured.next) : null;
+      const refs = proposal.route_refs;
+      const known = !!review?.continueKnown && Array.isArray(refs) && review.evidence.every(ref => refs.includes(ref));
+      const recheck = review?.information === 'conflict' || (neighborChange && !known);
+      const next = matched && scene && !recheck && index + 1 < proposal.actions.length ? continuingReturn(scene) : {};
+      return { ...next, matched,
+        seal_prefix: !matched || !!recheck || (!!neighborChange && !('resolutionObservation' in next)) || index + 1 >= proposal.actions.length,
         reason: matched ? 'population_return_measured' : 'population_effect_contradicted' };
     },
     record(before, after, _command, first, second, proposal, index, animation) {
@@ -774,6 +836,16 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const local = (index > 0 && state?.frame === before.frame_hash ? state : null) ?? proposal.local;
       const explanation = proposal.steps?.[index]?.resolutionExplanation as { choice?: { facts?: PopulationPlacementIntent } } | undefined;
       const intent = explanation?.choice?.facts;
+      const account = (change: RepairEvidence['change']) => {
+        if (!repairs && !proposal.correction?.gaps.length) return;
+        const boundary = before.level_epoch !== after.level_epoch || before.state !== after.state
+          || before.levels_completed !== after.levels_completed;
+        repairs = observeRepairs(repairs, { before: before.observation_ref, after: after.observation_ref,
+          goal: local.scene.reference_digest, command: observedCommandKey(_command),
+          intermediate: proposal.intermediate, boundary, change }, proposal.correction, index + 1).next;
+      };
+      const accountMove = (next: Scene | null, frame?: number) => account(next && next.reference_digest === local.scene.reference_digest
+        ? { prior: local.scene.bodies.map(b => key(b.cell)), present: next.bodies.map(b => key(b.cell)), frame } : null);
       const observed = (scene: Scene, returned: NativeRows | null, selected: Cell | null = null,
         completion?: { level: number; animationFrame?: number }) => {
         const resolutionObservation = intent && measurePopulationPlacementReturn(intent, scene, first, returned,
@@ -797,21 +869,27 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         const frame = proof && (boundary < 0 || proof.frameIndex < boundary) ? animation?.[proof.frameIndex] : undefined;
         const completion = { level: before.levels_completed + 1, ...(frame && proof ? { animationFrame: proof.frameIndex + 1 } : {}) };
         if (proof) {
+          accountMove(frame ? measureReferencePopulation(frame, local.scene) as Scene | null : null, proof.frameIndex);
           const result = observed(local.scene, frame ?? null, null, completion);
           const focus = result.resolutionObservation ? populationPlacementReturnFocus(result.resolutionObservation) : [];
           return { events: [], ...result, resolutionCompletion: { ...proof,
             bounds: encloseReturnRegions(proof.bounds, focus.map(({ box }) => box)), ...(focus.length ? { focus } : {}) },
             reviewEvidence: `The winning animation shows all ${local.scene.target.length} reference positions occupied by pieces of the matching colors.` };
         }
-        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...observed(local.scene, null, null, completion) };
+        account(null);
+        return { events: [], ...observed(local.scene, null, null, completion) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...observed(local.scene, null) };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        account(null);
+        return { events: [], ...observed(local.scene, null) };
+      }
       const evidence = [...local.evidence.slice(-4), after.observation_ref];
       const current = { ...local, frame: after.frame_hash, evidence };
       if (choice.command.action_ref === 'ACTION6') {
         const measured = selectionScene(local.scene, choice.cell, first, second);
         const selected = measured && selectedPopulationCell(measured, second);
         const confirmed = !!measured && (!proposal.route || !!selected && key(selected) === key(choice.cell));
+        account(confirmed ? 'selection' : null);
         state = { ...current, scene: measured ?? local.scene, selection: choice.cell, active: false, stopped: !confirmed,
           ...(measured ? { neighborhood: rememberNeighborhood(measured, local.neighborhood, after.observation_ref) } : {}),
           ...(choice.ordered && measured ? { ordered: local.ordered!.slice(1) } : {}),
@@ -834,6 +912,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const tried = [...local.tried, JSON.stringify([choice.command.action_ref, choice.cell])];
       const controls = { ...local.controls };
       const contradicted = !!choice.expected && (!destination || key(destination) !== key(choice.expected));
+      accountMove(!contradicted && measured ? measured.next : null);
       if (contradicted) delete controls[choice.command.action_ref];
       if (destination) controls[choice.command.action_ref] = { delta: [destination[0] - choice.cell[0], destination[1] - choice.cell[1]] };
       const neighbors = measured && destination ? changedNeighbors(local.scene, measured.next, choice.cell, destination) : [];
@@ -862,13 +941,14 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const resolutionAnimation = observedTrackedRegions(animation ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
       return { events: [], ...result, reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
-    state: () => ({ state, witness }),
+    state: () => ({ state, witness, ...(repairs ? { repairs } : {}) }),
     restore(value: NativeRecord) {
       const saved = structuredClone(value.state as (Omit<State, 'support'> & { support?: Support | { cell: Cell; evidence: string[] } | null }) | null);
       const support = saved?.support;
       state = saved && support && !('cells' in support)
         ? { ...saved, support: { cells: [support.cell], evidence: support.evidence } } : saved as State | null;
       witness = structuredClone((value.witness as PlacementWitness | null | undefined) ?? null);
+      repairs = structuredClone((value.repairs as PendingRepairs | undefined) ?? null);
     },
   };
 }

@@ -1,0 +1,314 @@
+[
+  {
+    "step": 18,
+    "level": 3,
+    "period": 192,
+    "elapsed": 200,
+    "phaseQuestions": 0,
+    "successors": 1,
+    "tied": false,
+    "frames": 16,
+    "localLength": 16,
+    "firstLocalDifference": 0,
+    "firstCycleDifference": 0,
+    "contextFrames": 16,
+    "firstContextDifference": 0,
+    "depth": 1,
+    "full": [
+      26,
+      46
+    ],
+    "alternative": [
+      26,
+      46
+    ]
+  },
+  {
+    "step": 19,
+    "level": 3,
+    "period": 192,
+    "elapsed": 216,
+    "phaseQuestions": 0,
+    "successors": 1,
+    "tied": false,
+    "frames": 24,
+    "localLength": 24,
+    "firstLocalDifference": 0,
+    "firstCycleDifference": 0,
+    "contextFrames": 24,
+    "firstContextDifference": 0,
+    "depth": 1,
+    "full": [
+      6,
+      50
+    ],
+    "alternative": [
+      6,
+      50
+    ]
+  },
+  {
+    "step": 20,
+    "level": 3,
+    "period": 192,
+    "elapsed": 240,
+    "phaseQuestions": 0,
+    "successors": 1,
+    "tied": false,
+    "frames": 84,
+    "localLength": 84,
+    "firstLocalDifference": 0,
+    "firstCycleDifference": 0,
+    "contextFrames": 84,
+    "firstContextDifference": 0,
+    "depth": 1,
+    "full": [
+      50,
+      10
+    ],
+    "alternative": [
+      50,
+      10
+    ]
+  },
+  {
+    "step": 34,
+    "level": 4,
+    "period": 160,
+    "elapsed": 180,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 68,
+    "localLength": 68,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 68,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      54,
+      18
+    ],
+    "alternative": [
+      54,
+      10
+    ]
+  },
+  {
+    "step": 35,
+    "level": 4,
+    "period": 160,
+    "elapsed": 248,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 40,
+    "localLength": 40,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 40,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      18,
+      22
+    ],
+    "alternative": "no-route"
+  },
+  {
+    "step": 36,
+    "level": 4,
+    "period": 160,
+    "elapsed": 288,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 48,
+    "localLength": 48,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 48,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      54,
+      10
+    ],
+    "alternative": "no-route"
+  },
+  {
+    "step": 60,
+    "level": 5,
+    "period": 160,
+    "elapsed": 180,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 24,
+    "localLength": 24,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 24,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      18,
+      18
+    ],
+    "alternative": [
+      50,
+      10
+    ]
+  },
+  {
+    "step": 61,
+    "level": 5,
+    "period": 160,
+    "elapsed": 204,
+    "phaseQuestions": 0,
+    "successors": 1,
+    "tied": false,
+    "frames": 28,
+    "localLength": 28,
+    "firstLocalDifference": 0,
+    "firstCycleDifference": 0,
+    "contextFrames": 28,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      34,
+      30
+    ],
+    "alternative": "no-route"
+  },
+  {
+    "step": 62,
+    "level": 5,
+    "period": 160,
+    "elapsed": 232,
+    "phaseQuestions": 0,
+    "successors": 1,
+    "tied": true,
+    "frames": 40,
+    "localLength": 40,
+    "firstLocalDifference": 18,
+    "firstCycleDifference": 0,
+    "contextFrames": 40,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      14,
+      26
+    ],
+    "alternative": "no-route"
+  },
+  {
+    "step": 63,
+    "level": 5,
+    "period": 160,
+    "elapsed": 272,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 60,
+    "localLength": 60,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 60,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      50,
+      10
+    ],
+    "alternative": [
+      42,
+      10
+    ]
+  },
+  {
+    "step": 83,
+    "level": 6,
+    "period": 160,
+    "elapsed": 180,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 48,
+    "localLength": 48,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 48,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      50,
+      18
+    ],
+    "alternative": "no-route"
+  },
+  {
+    "step": 84,
+    "level": 6,
+    "period": 160,
+    "elapsed": 228,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 24,
+    "localLength": 24,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 24,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      34,
+      26
+    ],
+    "alternative": "no-route"
+  },
+  {
+    "step": 85,
+    "level": 6,
+    "period": 160,
+    "elapsed": 252,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 24,
+    "localLength": 24,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 24,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      38,
+      6
+    ],
+    "alternative": "no-route"
+  },
+  {
+    "step": 86,
+    "level": 6,
+    "period": 160,
+    "elapsed": 276,
+    "phaseQuestions": 0,
+    "successors": 2,
+    "tied": true,
+    "frames": 16,
+    "localLength": 16,
+    "firstLocalDifference": 2,
+    "firstCycleDifference": 0,
+    "contextFrames": 16,
+    "firstContextDifference": 0,
+    "depth": 2,
+    "full": [
+      54,
+      6
+    ],
+    "alternative": "no-route"
+  }
+]

@@ -1,0 +1,2506 @@
+{
+  "synthese": {
+    "veille": {
+      "envois": 220,
+      "histoires": 2,
+      "source": {
+        "confirmed": 40,
+        "not-tested": 180
+      },
+      "C24": 12,
+      "retraits": 12,
+      "autresRetires": 12,
+      "pointIdentique": 0
+    },
+    "acces": {
+      "envois": 220,
+      "histoires": 2,
+      "source": {
+        "confirmed": 40,
+        "not-tested": 180
+      },
+      "C24": 12,
+      "retraits": 12,
+      "autresRetires": 12,
+      "pointIdentique": 0
+    }
+  },
+  "archives": [
+    {
+      "lecteur": "veille",
+      "archive": "A-all",
+      "histoire": "0bc6075f38d59d6cb8b6a4768e417c796989e099455949bcb7ef5bb8b18c0653",
+      "empreinte": "e7057b132400ebb5af577ab5798493d39d6b7c3c790d728be798c106a8dd8299",
+      "extraits": [
+        {
+          "n": 1,
+          "xy": [
+            10,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "3beb0b7e4efa80fb8f3ea20a4b43000f75d22dd622742dc4839fe06f2e5e6cef",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 6,
+          "xy": [
+            52,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "23ab4e5402fee684f09cd11f53d90b5d47fe3255528b46309b0ce3a620efbffa",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 17,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "b258d4c07c39fab6133b05adb4ea189101f2d71b8538985d2b17c3df00deba3c",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 20,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2e5da40344347ee9cd4a0a88e653dbbc82a564f94d1579b9299d413cef5b95d9",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 27,
+          "xy": [
+            10,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "cc52be55f1d52104b2ceed8552c5be2f432883b165cb59647986b87ebf92eaa4",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 29,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2e5da40344347ee9cd4a0a88e653dbbc82a564f94d1579b9299d413cef5b95d9",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 31,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "b7a7fd179e244d458995c0425d5afbed9401b877ad196941dfbda7c5dc53d5ef",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 34,
+          "xy": [
+            10,
+            51
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "251ac070b207b9e2357e5e91e5ee7bbe22949e2a71d690dc538a13fd82e8fcaa",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 38,
+          "xy": [
+            10,
+            60
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "79c86644b934b5fe1e9d5f9c8107f48de68703d982b92908c69910b21579b2b2",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 47,
+          "xy": [
+            52,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "4e8314867918d4e1aeac286ac99b0d3bbeb2fe1c3d9b4808b8b35aa7a2760e78",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 51,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "back",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "a587ff304eb59b877049833adb466c6ef4dba77b5e0dcf7ddef8379a43c0e4a2",
+          "apres": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8"
+        },
+        {
+          "n": 52,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "open",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "e7260a850d352e55a219f74299ac9c18e812e9cf498b646a41e07d5a8b794b66",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 53,
+          "xy": [
+            48,
+            2
+          ],
+          "role": "unknown",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "e0ab3760789ed54b60634afe00b9955d6ae7b7fbfa50628d04ddbcd249da178a",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 54,
+          "xy": [
+            17,
+            8
+          ],
+          "role": "unknown",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "450dec2e95315f909b68ddf0e21f551d92b3cdfb3202972046285237f42a3e9d",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 55,
+          "xy": [
+            16,
+            29
+          ],
+          "role": "deposit",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "488080e269890f5b6427db745377e77516afffb9dc4fb1d0e23d533aa7ee4928",
+          "apres": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498"
+        }
+      ]
+    },
+    {
+      "lecteur": "veille",
+      "archive": "B-all",
+      "histoire": "a7ed005eff7f93eeb7f06babbe502a473eba41e08803cf31711cfa008774103c",
+      "empreinte": "d1276989ec9452c392e1e7f05b494abfd98c22ea9754b6cc82d4d590f85738a1",
+      "extraits": [
+        {
+          "n": 1,
+          "xy": [
+            10,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "3beb0b7e4efa80fb8f3ea20a4b43000f75d22dd622742dc4839fe06f2e5e6cef",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 6,
+          "xy": [
+            52,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "58a52f93e9f5f58295938bc047b5ddead357db442e98e98397639fb3c579cc75",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 17,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "dfbcb8c71be1c991b25ed2770e64a08be4bd6356bcad51d27374d1c791bd7da0",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 20,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "4d828d821bfc75742e18b153b8b322f86f083f51bc099b7df0a8aa2b9b526b32",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 27,
+          "xy": [
+            10,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "b0d58c5c15fb7f6cf141fc802c20ec32159251e4f2dc1098aa029c18b12a7415",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 29,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "4d828d821bfc75742e18b153b8b322f86f083f51bc099b7df0a8aa2b9b526b32",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 31,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2f6bf56f141e09709320f235bf344236ef051ded27dc427bc023fa079d6a22ad",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 34,
+          "xy": [
+            10,
+            51
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "fe85028f823e4a9bd33f2fa4cdacea230695911256aa0b6352e18b382bf4ae22",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 38,
+          "xy": [
+            10,
+            60
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "14c7248730ddee878d0aaab17ea9d6f604db12de17e5ad3c8c0fd33d43118272",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 47,
+          "xy": [
+            52,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "c97482c49d6471b483a613bb7754d7ec07f739228efda3acc1c5c7ec4b6ee1d8",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 51,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "back",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "183c066279b0672c5a0e5535a54e434817bfa77e2528976d695d878b15cf6a78",
+          "apres": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8"
+        },
+        {
+          "n": 52,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "open",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "6db1d59d07de18c5794ffcf796686fa0fabc833e8fcaeb0a2086999ce6627fcf",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 53,
+          "xy": [
+            48,
+            2
+          ],
+          "role": "unknown",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "6a6f497eb89d434cbfc40d1bfeb47230df37627cbb033597b2d7d1e873404434",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 54,
+          "xy": [
+            17,
+            8
+          ],
+          "role": "unknown",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "2160862b1578f1ea7fb7aad3eb3741d84b2fcd0ccd2abf645b394b016f20bf49",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 55,
+          "xy": [
+            16,
+            29
+          ],
+          "role": "deposit",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "7fdfe3530bc05fa8d5a69c4f5d891940eccb91f7d17002e3ed7eabba03fe8d05",
+          "apres": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b"
+        }
+      ]
+    },
+    {
+      "lecteur": "veille",
+      "archive": "A-without-value",
+      "histoire": "0bc6075f38d59d6cb8b6a4768e417c796989e099455949bcb7ef5bb8b18c0653",
+      "empreinte": "e7057b132400ebb5af577ab5798493d39d6b7c3c790d728be798c106a8dd8299",
+      "extraits": [
+        {
+          "n": 1,
+          "xy": [
+            10,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "3beb0b7e4efa80fb8f3ea20a4b43000f75d22dd622742dc4839fe06f2e5e6cef",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 6,
+          "xy": [
+            52,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "23ab4e5402fee684f09cd11f53d90b5d47fe3255528b46309b0ce3a620efbffa",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 17,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "b258d4c07c39fab6133b05adb4ea189101f2d71b8538985d2b17c3df00deba3c",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 20,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2e5da40344347ee9cd4a0a88e653dbbc82a564f94d1579b9299d413cef5b95d9",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 27,
+          "xy": [
+            10,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "cc52be55f1d52104b2ceed8552c5be2f432883b165cb59647986b87ebf92eaa4",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 29,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2e5da40344347ee9cd4a0a88e653dbbc82a564f94d1579b9299d413cef5b95d9",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 31,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "b7a7fd179e244d458995c0425d5afbed9401b877ad196941dfbda7c5dc53d5ef",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 34,
+          "xy": [
+            10,
+            51
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "251ac070b207b9e2357e5e91e5ee7bbe22949e2a71d690dc538a13fd82e8fcaa",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 38,
+          "xy": [
+            10,
+            60
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "79c86644b934b5fe1e9d5f9c8107f48de68703d982b92908c69910b21579b2b2",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 47,
+          "xy": [
+            52,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "4e8314867918d4e1aeac286ac99b0d3bbeb2fe1c3d9b4808b8b35aa7a2760e78",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 51,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "back",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "a587ff304eb59b877049833adb466c6ef4dba77b5e0dcf7ddef8379a43c0e4a2",
+          "apres": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8"
+        },
+        {
+          "n": 52,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "open",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "e7260a850d352e55a219f74299ac9c18e812e9cf498b646a41e07d5a8b794b66",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 53,
+          "xy": [
+            48,
+            2
+          ],
+          "role": "unknown",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "e0ab3760789ed54b60634afe00b9955d6ae7b7fbfa50628d04ddbcd249da178a",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 54,
+          "xy": [
+            17,
+            8
+          ],
+          "role": "unknown",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "450dec2e95315f909b68ddf0e21f551d92b3cdfb3202972046285237f42a3e9d",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 55,
+          "xy": [
+            16,
+            29
+          ],
+          "role": "deposit",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "488080e269890f5b6427db745377e77516afffb9dc4fb1d0e23d533aa7ee4928",
+          "apres": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498"
+        }
+      ]
+    },
+    {
+      "lecteur": "veille",
+      "archive": "B-without-value",
+      "histoire": "a7ed005eff7f93eeb7f06babbe502a473eba41e08803cf31711cfa008774103c",
+      "empreinte": "d1276989ec9452c392e1e7f05b494abfd98c22ea9754b6cc82d4d590f85738a1",
+      "extraits": [
+        {
+          "n": 1,
+          "xy": [
+            10,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "3beb0b7e4efa80fb8f3ea20a4b43000f75d22dd622742dc4839fe06f2e5e6cef",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 6,
+          "xy": [
+            52,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "58a52f93e9f5f58295938bc047b5ddead357db442e98e98397639fb3c579cc75",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 17,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "dfbcb8c71be1c991b25ed2770e64a08be4bd6356bcad51d27374d1c791bd7da0",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 20,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "4d828d821bfc75742e18b153b8b322f86f083f51bc099b7df0a8aa2b9b526b32",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 27,
+          "xy": [
+            10,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "b0d58c5c15fb7f6cf141fc802c20ec32159251e4f2dc1098aa029c18b12a7415",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 29,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "4d828d821bfc75742e18b153b8b322f86f083f51bc099b7df0a8aa2b9b526b32",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 31,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2f6bf56f141e09709320f235bf344236ef051ded27dc427bc023fa079d6a22ad",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 34,
+          "xy": [
+            10,
+            51
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "fe85028f823e4a9bd33f2fa4cdacea230695911256aa0b6352e18b382bf4ae22",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 38,
+          "xy": [
+            10,
+            60
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "14c7248730ddee878d0aaab17ea9d6f604db12de17e5ad3c8c0fd33d43118272",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 47,
+          "xy": [
+            52,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "c97482c49d6471b483a613bb7754d7ec07f739228efda3acc1c5c7ec4b6ee1d8",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 51,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "back",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "183c066279b0672c5a0e5535a54e434817bfa77e2528976d695d878b15cf6a78",
+          "apres": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8"
+        },
+        {
+          "n": 52,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "open",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "6db1d59d07de18c5794ffcf796686fa0fabc833e8fcaeb0a2086999ce6627fcf",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 53,
+          "xy": [
+            48,
+            2
+          ],
+          "role": "unknown",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "6a6f497eb89d434cbfc40d1bfeb47230df37627cbb033597b2d7d1e873404434",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 54,
+          "xy": [
+            17,
+            8
+          ],
+          "role": "unknown",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "2160862b1578f1ea7fb7aad3eb3741d84b2fcd0ccd2abf645b394b016f20bf49",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 55,
+          "xy": [
+            16,
+            29
+          ],
+          "role": "deposit",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "7fdfe3530bc05fa8d5a69c4f5d891940eccb91f7d17002e3ed7eabba03fe8d05",
+          "apres": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b"
+        }
+      ]
+    },
+    {
+      "lecteur": "acces",
+      "archive": "A-all",
+      "histoire": "0bc6075f38d59d6cb8b6a4768e417c796989e099455949bcb7ef5bb8b18c0653",
+      "empreinte": "72c76677368180b1c156fca0bdf2687ce04788d3600de8a9e36db64ad83bf561",
+      "extraits": [
+        {
+          "n": 1,
+          "xy": [
+            10,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "95633e75fc0f2b739c017ee192c0f64c106e7e95340245e124ee75f010d4b797",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 6,
+          "xy": [
+            52,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "89bbb889d837d074569fd44146778c97e7d4e08ff8528ba7ba84ee102edd1871",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 17,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "59f48f09b8ee9024a564594cb6a4fe119282ad166a192222f5a43a5d005d1cdd",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 20,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "9b8c2666c4fdc225e70b787f3cbfc604e0fb7ec8110acd9ba6e5eb124e5b78e9",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 27,
+          "xy": [
+            10,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "789d66b448750405a8005180a9a00146dd97ea6f97b1767db3ae4e95145ea412",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 29,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "9b8c2666c4fdc225e70b787f3cbfc604e0fb7ec8110acd9ba6e5eb124e5b78e9",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 31,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "20c0ee0404abfcae07f09b0bc91f24d6016ad7d5a111767b6fcd6f1198b8327c",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 34,
+          "xy": [
+            10,
+            51
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "945c8d6b0553ab969b558e91f2cbb658a98f3c8821861db2a08eb46dc2f2d619",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 38,
+          "xy": [
+            10,
+            60
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "ff02ab5c310122688cf48e8c5e869225c069709dc8a58bf8aa011c3ecb732aa8",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 47,
+          "xy": [
+            52,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "83aedd7821e55736432cec171660ad649417b21d4e97cd8ec2b37cb0bcc58f2c",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 51,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "back",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "9499ba04cc86b0bc73d6f9652ee362c85223f16916933239d2258a940528f196",
+          "apres": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8"
+        },
+        {
+          "n": 52,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "open",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "9fcbe8c4d8f1e78c0a9d38948b01e7fe4131651ee97fc617bafe6e7585cc2aa4",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 53,
+          "xy": [
+            48,
+            2
+          ],
+          "role": null,
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "5402803a4e759b97fc2f23aec0e4a5a050d3614a567bca3e2ebbc60a9c861156",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 54,
+          "xy": [
+            17,
+            8
+          ],
+          "role": null,
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "dd04e4812518e07e580000712b225100033578d0af4cf9736bc4afec49fd676b",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 55,
+          "xy": [
+            16,
+            29
+          ],
+          "role": "deposit",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "ad5831b0e0e28b57ead05a658e6c52763b1f82dc1ed47d77e616d4c937b25ee2",
+          "apres": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498"
+        }
+      ]
+    },
+    {
+      "lecteur": "acces",
+      "archive": "B-all",
+      "histoire": "a7ed005eff7f93eeb7f06babbe502a473eba41e08803cf31711cfa008774103c",
+      "empreinte": "94f2ca49289ea5a3d709f97ac32a71f8739dedcb555e8a27785b9b03988f9e36",
+      "extraits": [
+        {
+          "n": 1,
+          "xy": [
+            10,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "95633e75fc0f2b739c017ee192c0f64c106e7e95340245e124ee75f010d4b797",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 6,
+          "xy": [
+            52,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "265664e8bb0537c4665fe7f033f7148b8a847087de7193b08d0a665ebba3ef7f",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 17,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "4f7eb9c30bad9abbf15671a2ad5bc037d5e243dde4b0462be4e831f5a6e46482",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 20,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2786ce8620e179503a06aba7ef841d9eced0cf45803acb78af2ff104ea132703",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 27,
+          "xy": [
+            10,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "6bbf63738b9f81b17ef54ea05748d38819731b6546196210ce7dc82b8e74b0d3",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 29,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2786ce8620e179503a06aba7ef841d9eced0cf45803acb78af2ff104ea132703",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 31,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "61c3d01c2edd83b456db49d4a8d1aae17ec6a5834d7db51f482e551923d30554",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 34,
+          "xy": [
+            10,
+            51
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "3f90a243d37404a31831ba27bca50ff672a62d4969d8b7fc69886852ee5473ab",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 38,
+          "xy": [
+            10,
+            60
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "7069bd2c1aded7c5bf3c2f38cd3e725bdd706984cb3bb6abc9ae0ca19db09089",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 47,
+          "xy": [
+            52,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "23996fe5b18ead37e415ba71ff9eb6125bce5b5e2d055a906606089a30945bac",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 51,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "back",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "6fa338103aada76060399ae8df6f784c37815c5555873b3e54296076cb439f92",
+          "apres": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8"
+        },
+        {
+          "n": 52,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "open",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "c24a9ab88602a33e3c55b41d5b3da4d843b71fba86993832f2103b3d16624f59",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 53,
+          "xy": [
+            48,
+            2
+          ],
+          "role": null,
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "1c23cb8a9504eba5a859a830910cb65b9de9747bc966676cb935704230fc530b",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 54,
+          "xy": [
+            17,
+            8
+          ],
+          "role": null,
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "4796e2e802526b56721f193bbbf4db5f422a24eaaf36835df5aa68980bb4155a",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 55,
+          "xy": [
+            16,
+            29
+          ],
+          "role": "deposit",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "e7cf54b5439fcd6c7705ed105641f46cffd520baa968e8a0b38915e04bb631fb",
+          "apres": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b"
+        }
+      ]
+    },
+    {
+      "lecteur": "acces",
+      "archive": "A-without-value",
+      "histoire": "0bc6075f38d59d6cb8b6a4768e417c796989e099455949bcb7ef5bb8b18c0653",
+      "empreinte": "72c76677368180b1c156fca0bdf2687ce04788d3600de8a9e36db64ad83bf561",
+      "extraits": [
+        {
+          "n": 1,
+          "xy": [
+            10,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "95633e75fc0f2b739c017ee192c0f64c106e7e95340245e124ee75f010d4b797",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 6,
+          "xy": [
+            52,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "89bbb889d837d074569fd44146778c97e7d4e08ff8528ba7ba84ee102edd1871",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 17,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "59f48f09b8ee9024a564594cb6a4fe119282ad166a192222f5a43a5d005d1cdd",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 20,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "9b8c2666c4fdc225e70b787f3cbfc604e0fb7ec8110acd9ba6e5eb124e5b78e9",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 27,
+          "xy": [
+            10,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "789d66b448750405a8005180a9a00146dd97ea6f97b1767db3ae4e95145ea412",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 29,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "9b8c2666c4fdc225e70b787f3cbfc604e0fb7ec8110acd9ba6e5eb124e5b78e9",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 31,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "20c0ee0404abfcae07f09b0bc91f24d6016ad7d5a111767b6fcd6f1198b8327c",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 34,
+          "xy": [
+            10,
+            51
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "945c8d6b0553ab969b558e91f2cbb658a98f3c8821861db2a08eb46dc2f2d619",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 38,
+          "xy": [
+            10,
+            60
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "ff02ab5c310122688cf48e8c5e869225c069709dc8a58bf8aa011c3ecb732aa8",
+          "apres": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce"
+        },
+        {
+          "n": 47,
+          "xy": [
+            52,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "83aedd7821e55736432cec171660ad649417b21d4e97cd8ec2b37cb0bcc58f2c",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 51,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "back",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "9499ba04cc86b0bc73d6f9652ee362c85223f16916933239d2258a940528f196",
+          "apres": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8"
+        },
+        {
+          "n": 52,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "open",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "9fcbe8c4d8f1e78c0a9d38948b01e7fe4131651ee97fc617bafe6e7585cc2aa4",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 53,
+          "xy": [
+            48,
+            2
+          ],
+          "role": null,
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "5402803a4e759b97fc2f23aec0e4a5a050d3614a567bca3e2ebbc60a9c861156",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 54,
+          "xy": [
+            17,
+            8
+          ],
+          "role": null,
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "dd04e4812518e07e580000712b225100033578d0af4cf9736bc4afec49fd676b",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 55,
+          "xy": [
+            16,
+            29
+          ],
+          "role": "deposit",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "16,39",
+            "sansSource": null,
+            "sansAutres": "16,39",
+            "pointIdentique": false
+          },
+          "avant": "ad5831b0e0e28b57ead05a658e6c52763b1f82dc1ed47d77e616d4c937b25ee2",
+          "apres": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498"
+        }
+      ]
+    },
+    {
+      "lecteur": "acces",
+      "archive": "B-without-value",
+      "histoire": "a7ed005eff7f93eeb7f06babbe502a473eba41e08803cf31711cfa008774103c",
+      "empreinte": "94f2ca49289ea5a3d709f97ac32a71f8739dedcb555e8a27785b9b03988f9e36",
+      "extraits": [
+        {
+          "n": 1,
+          "xy": [
+            10,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "95633e75fc0f2b739c017ee192c0f64c106e7e95340245e124ee75f010d4b797",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 6,
+          "xy": [
+            52,
+            48
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "265664e8bb0537c4665fe7f033f7148b8a847087de7193b08d0a665ebba3ef7f",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 17,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "4f7eb9c30bad9abbf15671a2ad5bc037d5e243dde4b0462be4e831f5a6e46482",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 20,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2786ce8620e179503a06aba7ef841d9eced0cf45803acb78af2ff104ea132703",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 27,
+          "xy": [
+            10,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "6bbf63738b9f81b17ef54ea05748d38819731b6546196210ce7dc82b8e74b0d3",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 29,
+          "xy": [
+            52,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "2786ce8620e179503a06aba7ef841d9eced0cf45803acb78af2ff104ea132703",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 31,
+          "xy": [
+            10,
+            59
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "61c3d01c2edd83b456db49d4a8d1aae17ec6a5834d7db51f482e551923d30554",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 34,
+          "xy": [
+            10,
+            51
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "3f90a243d37404a31831ba27bca50ff672a62d4969d8b7fc69886852ee5473ab",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 38,
+          "xy": [
+            10,
+            60
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "7069bd2c1aded7c5bf3c2f38cd3e725bdd706984cb3bb6abc9ae0ca19db09089",
+          "apres": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64"
+        },
+        {
+          "n": 47,
+          "xy": [
+            52,
+            56
+          ],
+          "role": "read",
+          "liaison": "supported",
+          "lecture": "provisional",
+          "verdict": {
+            "source": "confirmed",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "23996fe5b18ead37e415ba71ff9eb6125bce5b5e2d055a906606089a30945bac",
+          "apres": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d"
+        },
+        {
+          "n": 51,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "back",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "6fa338103aada76060399ae8df6f784c37815c5555873b3e54296076cb439f92",
+          "apres": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8"
+        },
+        {
+          "n": 52,
+          "xy": [
+            31,
+            61
+          ],
+          "role": "open",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": null,
+          "avant": "c24a9ab88602a33e3c55b41d5b3da4d843b71fba86993832f2103b3d16624f59",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 53,
+          "xy": [
+            48,
+            2
+          ],
+          "role": null,
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "1c23cb8a9504eba5a859a830910cb65b9de9747bc966676cb935704230fc530b",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 54,
+          "xy": [
+            17,
+            8
+          ],
+          "role": null,
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": false,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "4796e2e802526b56721f193bbbf4db5f422a24eaaf36835df5aa68980bb4155a",
+          "apres": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486"
+        },
+        {
+          "n": 55,
+          "xy": [
+            16,
+            29
+          ],
+          "role": "deposit",
+          "liaison": "untested",
+          "lecture": "untested",
+          "verdict": {
+            "source": "not-tested",
+            "convention": "suspended"
+          },
+          "variation": true,
+          "c24": {
+            "origine": 1,
+            "statut": "possible",
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "copie": "47,39",
+            "sansSource": null,
+            "sansAutres": "47,39",
+            "pointIdentique": false
+          },
+          "avant": "e7cf54b5439fcd6c7705ed105641f46cffd520baa968e8a0b38915e04bb631fb",
+          "apres": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b"
+        }
+      ]
+    }
+  ],
+  "controlesConstruits": [
+    {
+      "source": "confirmed",
+      "convention": "suspended"
+    },
+    {
+      "source": "contradicted",
+      "convention": "suspended"
+    },
+    {
+      "source": "unknown",
+      "convention": "suspended"
+    },
+    {
+      "source": "not-tested",
+      "convention": "suspended"
+    },
+    {
+      "source": "suspended",
+      "convention": "suspended"
+    }
+  ],
+  "K": {
+    "regles": [
+      "C01",
+      "C02",
+      "C08",
+      "C11",
+      "C13",
+      "C24",
+      "C25"
+    ],
+    "manqueSiCommandeDifferente": [
+      "C11",
+      "C24",
+      "C25"
+    ],
+    "retours": [
+      {
+        "selective": "confirmed",
+        "coupled": "contradicted"
+      },
+      {
+        "selective": "contradicted",
+        "coupled": "confirmed"
+      },
+      {
+        "selective": "suspended",
+        "coupled": "suspended"
+      }
+    ],
+    "coutsAvecRecherche": [
+      1,
+      0
+    ],
+    "coutsSansDeveloppement": [
+      1,
+      1
+    ]
+  }
+}

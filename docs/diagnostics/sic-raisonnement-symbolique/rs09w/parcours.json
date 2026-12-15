@@ -1,0 +1,7828 @@
+[
+  {
+    "code": "HANO",
+    "revision": "46d8a60c3c6dc97cedde8142e69d9bc573f3b01c",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 6,
+          "limit": 80,
+          "hash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 10,
+          "limit": 80,
+          "hash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 14,
+          "limit": 80,
+          "hash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 30,
+          "limit": 80,
+          "hash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+        }
+      ]
+    },
+    "current": {
+      "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 6,
+          "limit": 80,
+          "hash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 10,
+          "limit": 80,
+          "hash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 14,
+          "limit": 80,
+          "hash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 30,
+          "limit": 80,
+          "hash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+        }
+      ]
+    },
+    "target": 4,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 60,
+    "durations": [
+      2886,
+      3329,
+      4599,
+      11938
+    ],
+    "lengths": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "decisions": [
+      {
+        "level": 1,
+        "order": 5,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+          "goal": "[2,[11,7]]",
+          "required": [
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "11"
+          ],
+          "remaining": 76,
+          "occupants": [
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": "11"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+          "goal": "[2,[11,7]]",
+          "held": [
+            "11"
+          ],
+          "missing": [
+            "7"
+          ],
+          "fixed": [
+            "11"
+          ],
+          "gaps": [],
+          "deadline": 2
+        },
+        "readings": []
+      },
+      {
+        "level": 2,
+        "order": 13,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:0dab6a1b22bed804",
+          "goal": "[3,[15,11,7]]",
+          "required": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "15"
+          ],
+          "remaining": 74,
+          "occupants": [
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": "15"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:0dab6a1b22bed804",
+          "goal": "[3,[15,11,7]]",
+          "held": [
+            "15"
+          ],
+          "missing": [
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "15"
+          ],
+          "gaps": [],
+          "deadline": 4
+        },
+        "readings": []
+      },
+      {
+        "level": 2,
+        "order": 15,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:f9c32f360ec9aee6",
+          "goal": "[3,[15,11,7]]",
+          "required": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "15",
+            "11"
+          ],
+          "remaining": 72,
+          "occupants": [
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": "15"
+            },
+            {
+              "member": "11",
+              "at": "11"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:f9c32f360ec9aee6",
+          "goal": "[3,[15,11,7]]",
+          "held": [
+            "15",
+            "11"
+          ],
+          "missing": [
+            "7"
+          ],
+          "fixed": [
+            "15",
+            "11"
+          ],
+          "gaps": [],
+          "deadline": 2
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 19,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:19:frame:33483bf0647fb46b",
+          "goal": "[2,[15,11,7]]",
+          "required": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [],
+          "remaining": 78,
+          "occupants": [
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:19:frame:33483bf0647fb46b",
+          "goal": "[2,[15,11,7]]",
+          "held": [
+            "7"
+          ],
+          "missing": [
+            "15",
+            "11"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "7",
+              "left": 4,
+              "from": "7",
+              "due": 12,
+              "by": "7",
+              "alternative": "15"
+            }
+          ],
+          "deadline": 12
+        },
+        "readings": [
+          {
+            "left": 22,
+            "due": 30,
+            "role": "7",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "order": 21,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+          "goal": "[2,[15,11,7]]",
+          "required": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [],
+          "remaining": 76,
+          "occupants": [
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+          "goal": "[2,[15,11,7]]",
+          "held": [
+            "7"
+          ],
+          "missing": [
+            "15",
+            "11"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "7",
+              "left": 2,
+              "from": "7",
+              "due": 10,
+              "by": "7",
+              "alternative": "15"
+            }
+          ],
+          "deadline": 10
+        },
+        "readings": [
+          {
+            "left": 22,
+            "due": 30,
+            "role": "7",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "order": 25,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:9a577082c5b85fdd",
+          "goal": "[2,[15,11,7]]",
+          "required": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "15"
+          ],
+          "remaining": 72,
+          "occupants": [
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": "15"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:9a577082c5b85fdd",
+          "goal": "[2,[15,11,7]]",
+          "held": [
+            "15"
+          ],
+          "missing": [
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "15"
+          ],
+          "gaps": [],
+          "deadline": 6
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 27,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:486a67beedb97fd9",
+          "goal": "[2,[15,11,7]]",
+          "required": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "15"
+          ],
+          "remaining": 70,
+          "occupants": [
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": "15"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:486a67beedb97fd9",
+          "goal": "[2,[15,11,7]]",
+          "held": [
+            "15"
+          ],
+          "missing": [
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "15"
+          ],
+          "gaps": [],
+          "deadline": 4
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 29,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:6d7f71b5af4a5e15",
+          "goal": "[2,[15,11,7]]",
+          "required": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "15",
+            "11"
+          ],
+          "remaining": 68,
+          "occupants": [
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": "15"
+            },
+            {
+              "member": "11",
+              "at": "11"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:6d7f71b5af4a5e15",
+          "goal": "[2,[15,11,7]]",
+          "held": [
+            "15",
+            "11"
+          ],
+          "missing": [
+            "7"
+          ],
+          "fixed": [
+            "15",
+            "11"
+          ],
+          "gaps": [],
+          "deadline": 2
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 35,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:7b23f06aaaa2f6a8",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [],
+          "remaining": 76,
+          "occupants": [
+            {
+              "member": "19",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": "11"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            },
+            null,
+            {
+              "member": "15",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "19",
+              "at": "19"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            },
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:7b23f06aaaa2f6a8",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "11"
+          ],
+          "missing": [
+            "19",
+            "15",
+            "7"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "11",
+              "left": 8,
+              "from": "11",
+              "due": 24,
+              "by": "11",
+              "alternative": "19"
+            }
+          ],
+          "deadline": 26
+        },
+        "readings": [
+          {
+            "left": 42,
+            "due": 58,
+            "role": "11",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+              "goal": "[2,[19,15,11,7]]",
+              "present": [
+                "19",
+                "15",
+                "11"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "order": 37,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:a857867917b01674",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [],
+          "remaining": 74,
+          "occupants": [
+            {
+              "member": "19",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": "11"
+            },
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "15",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "19",
+              "at": "19"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            },
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:a857867917b01674",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "11",
+            "7"
+          ],
+          "missing": [
+            "19",
+            "15"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "7",
+              "left": 4,
+              "from": "7",
+              "due": 12,
+              "by": "7",
+              "alternative": "19"
+            },
+            {
+              "role": "11",
+              "left": 6,
+              "from": "11",
+              "due": 22,
+              "by": "11",
+              "alternative": "19"
+            },
+            {
+              "role": "7",
+              "left": 16,
+              "from": "7",
+              "due": 24,
+              "by": "7",
+              "alternative": "15"
+            }
+          ],
+          "deadline": 24
+        },
+        "readings": [
+          {
+            "left": 40,
+            "due": 48,
+            "role": "7",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:cd4bb0db76615d57",
+              "goal": "[2,[19,15,11,7]]",
+              "present": [
+                "19",
+                "7"
+              ]
+            }
+          },
+          {
+            "left": 42,
+            "due": 58,
+            "role": "11",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+              "goal": "[2,[19,15,11,7]]",
+              "present": [
+                "19",
+                "15",
+                "11"
+              ]
+            }
+          },
+          {
+            "left": 52,
+            "due": 60,
+            "role": "7",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "order": 39,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:dfc222ab274f21e3",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [],
+          "remaining": 72,
+          "occupants": [
+            {
+              "member": "19",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": "11"
+            },
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "19",
+              "at": "19"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            },
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:dfc222ab274f21e3",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "11",
+            "7"
+          ],
+          "missing": [
+            "19",
+            "15"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "7",
+              "left": 2,
+              "from": "7",
+              "due": 10,
+              "by": "7",
+              "alternative": "19"
+            },
+            {
+              "role": "11",
+              "left": 4,
+              "from": "11",
+              "due": 20,
+              "by": "11",
+              "alternative": "19"
+            },
+            {
+              "role": "7",
+              "left": 14,
+              "from": "7",
+              "due": 22,
+              "by": "7",
+              "alternative": "15"
+            }
+          ],
+          "deadline": 22
+        },
+        "readings": [
+          {
+            "left": 40,
+            "due": 48,
+            "role": "7",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:cd4bb0db76615d57",
+              "goal": "[2,[19,15,11,7]]",
+              "present": [
+                "19",
+                "7"
+              ]
+            }
+          },
+          {
+            "left": 42,
+            "due": 58,
+            "role": "11",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+              "goal": "[2,[19,15,11,7]]",
+              "present": [
+                "19",
+                "15",
+                "11"
+              ]
+            }
+          },
+          {
+            "left": 52,
+            "due": 60,
+            "role": "7",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "order": 41,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [],
+          "remaining": 70,
+          "occupants": [
+            {
+              "member": "19",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": "11"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "19",
+              "at": "19"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            },
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "11"
+          ],
+          "missing": [
+            "19",
+            "15",
+            "7"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "11",
+              "left": 2,
+              "from": "11",
+              "due": 18,
+              "by": "11",
+              "alternative": "19"
+            }
+          ],
+          "deadline": 20
+        },
+        "readings": [
+          {
+            "left": 42,
+            "due": 58,
+            "role": "11",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+              "goal": "[2,[19,15,11,7]]",
+              "present": [
+                "19",
+                "15",
+                "11"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "order": 47,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:e508caf54ed51606",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19"
+          ],
+          "remaining": 64,
+          "occupants": [
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "19",
+              "at": "19"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            },
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:e508caf54ed51606",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "19"
+          ],
+          "missing": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19"
+          ],
+          "gaps": [],
+          "deadline": 14
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 49,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:cd4bb0db76615d57",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19"
+          ],
+          "remaining": 62,
+          "occupants": [
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "19",
+              "at": "19"
+            },
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "11",
+              "at": null
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:cd4bb0db76615d57",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "19",
+            "7"
+          ],
+          "missing": [
+            "15",
+            "11"
+          ],
+          "fixed": [
+            "19"
+          ],
+          "gaps": [
+            {
+              "role": "7",
+              "left": 4,
+              "from": "7",
+              "due": 12,
+              "by": "7",
+              "alternative": "15"
+            }
+          ],
+          "deadline": 12
+        },
+        "readings": [
+          {
+            "left": 52,
+            "due": 60,
+            "role": "7",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "order": 51,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19"
+          ],
+          "remaining": 60,
+          "occupants": [
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "19",
+              "at": "19"
+            },
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "19",
+            "7"
+          ],
+          "missing": [
+            "15",
+            "11"
+          ],
+          "fixed": [
+            "19"
+          ],
+          "gaps": [
+            {
+              "role": "7",
+              "left": 2,
+              "from": "7",
+              "due": 10,
+              "by": "7",
+              "alternative": "15"
+            }
+          ],
+          "deadline": 10
+        },
+        "readings": [
+          {
+            "left": 52,
+            "due": 60,
+            "role": "7",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "order": 53,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19"
+          ],
+          "remaining": 58,
+          "occupants": [
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "15",
+              "at": null
+            },
+            {
+              "member": "19",
+              "at": "19"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "15",
+              "at": "15"
+            },
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "19"
+          ],
+          "missing": [
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19"
+          ],
+          "gaps": [],
+          "deadline": 8
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 55,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:327e894404afbc0c",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19",
+            "15"
+          ],
+          "remaining": 56,
+          "occupants": [
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "19",
+              "at": "19"
+            },
+            {
+              "member": "15",
+              "at": "15"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": null
+            },
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:327e894404afbc0c",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "19",
+            "15"
+          ],
+          "missing": [
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19",
+            "15"
+          ],
+          "gaps": [],
+          "deadline": 6
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 57,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:7d971375e0f42643",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19",
+            "15"
+          ],
+          "remaining": 54,
+          "occupants": [
+            {
+              "member": "11",
+              "at": null
+            },
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "19",
+              "at": "19"
+            },
+            {
+              "member": "15",
+              "at": "15"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "11",
+              "at": "11"
+            },
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:7d971375e0f42643",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "19",
+            "15"
+          ],
+          "missing": [
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19",
+            "15"
+          ],
+          "gaps": [],
+          "deadline": 4
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 59,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+          "goal": "[2,[19,15,11,7]]",
+          "required": [
+            "19",
+            "15",
+            "11",
+            "7"
+          ],
+          "fixed": [
+            "19",
+            "15",
+            "11"
+          ],
+          "remaining": 52,
+          "occupants": [
+            {
+              "member": "7",
+              "at": null
+            },
+            {
+              "member": "19",
+              "at": "19"
+            },
+            {
+              "member": "15",
+              "at": "15"
+            },
+            {
+              "member": "11",
+              "at": "11"
+            }
+          ],
+          "changes": [
+            null,
+            {
+              "member": "7",
+              "at": "7"
+            }
+          ]
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+          "goal": "[2,[19,15,11,7]]",
+          "held": [
+            "19",
+            "15",
+            "11"
+          ],
+          "missing": [
+            "7"
+          ],
+          "fixed": [
+            "19",
+            "15",
+            "11"
+          ],
+          "gaps": [],
+          "deadline": 2
+        },
+        "readings": []
+      }
+    ]
+  },
+  {
+    "code": "VOIS",
+    "revision": "46d8a60c3c6dc97cedde8142e69d9bc573f3b01c",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14,
+          "limit": 19,
+          "hash": "cbba416cc9be373a894c1ee08324922d8c0eb71a7dcad2c551a2593bee83f186"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18,
+          "limit": 23,
+          "hash": "3f135185cabbc08b0b18ba5be3eeb843689afbfafe442b2acd752d6998899439"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 34,
+          "limit": 41,
+          "hash": "a973efa26aeddc92bbc8f941bc11ec99d561fef31953b7e90eb393425150671f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23,
+          "limit": 28,
+          "hash": "490c1ffbfc4fe7b94d5bc4d3893c316e7d838c46351399b9400c9481e751cd19"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 36,
+          "limit": 45,
+          "hash": "6548237e4ed5d62b7b38e01186e22a03ec1e283a8e338deeff1d341ed588cf79"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 71,
+          "limit": 80,
+          "hash": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd"
+        }
+      ]
+    },
+    "current": {
+      "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14,
+          "limit": 19,
+          "hash": "cbba416cc9be373a894c1ee08324922d8c0eb71a7dcad2c551a2593bee83f186"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18,
+          "limit": 23,
+          "hash": "3f135185cabbc08b0b18ba5be3eeb843689afbfafe442b2acd752d6998899439"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 34,
+          "limit": 41,
+          "hash": "a973efa26aeddc92bbc8f941bc11ec99d561fef31953b7e90eb393425150671f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23,
+          "limit": 28,
+          "hash": "490c1ffbfc4fe7b94d5bc4d3893c316e7d838c46351399b9400c9481e751cd19"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 36,
+          "limit": 45,
+          "hash": "6548237e4ed5d62b7b38e01186e22a03ec1e283a8e338deeff1d341ed588cf79"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 71,
+          "limit": 80,
+          "hash": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 196,
+    "durations": [
+      4724,
+      5453,
+      8444,
+      6046,
+      10001,
+      21618
+    ],
+    "lengths": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      2,
+      6,
+      4,
+      4,
+      5,
+      4,
+      4,
+      2,
+      4,
+      4,
+      5,
+      6,
+      3,
+      4,
+      7,
+      7,
+      2,
+      9,
+      2,
+      4,
+      5,
+      6,
+      6,
+      2,
+      6,
+      2,
+      8,
+      2,
+      10,
+      2,
+      2,
+      12
+    ],
+    "decisions": [
+      {
+        "level": 3,
+        "order": 37,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:577941ec81c60e79",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": "[4,6]"
+            },
+            {
+              "member": "[2,4]",
+              "at": "[4,7]"
+            },
+            null,
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,3]",
+              "at": "[5,6]"
+            },
+            null,
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,8]"
+            },
+            null,
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": "[4,8]"
+            },
+            null,
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 37
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:577941ec81c60e79",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[5,7]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 30
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 43,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:0df36d6d3b2a95f4",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[4,7]",
+              "at": "[4,7]"
+            },
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,3]",
+              "at": "[5,6]"
+            },
+            null,
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,8]"
+            },
+            null,
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": "[4,8]"
+            },
+            null,
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 31
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:0df36d6d3b2a95f4",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[4,7]",
+            "[5,7]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[4,8]",
+            "[5,6]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 24
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 47,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[4,7]",
+              "at": "[4,7]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,8]"
+            },
+            null,
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": "[4,8]"
+            },
+            null,
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 27
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[4,7]",
+            "[5,6]",
+            "[5,7]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[4,8]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 20
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 51,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[4,7]",
+              "at": "[4,7]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,8]",
+              "at": "[5,8]"
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": null
+            },
+            {
+              "member": "[2,10]",
+              "at": "[4,8]"
+            },
+            null,
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 23
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[4,7]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[4,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 16
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 56,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[4,7]",
+              "at": "[4,7]"
+            },
+            {
+              "member": "[4,8]",
+              "at": "[4,8]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,8]",
+              "at": "[5,8]"
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": null
+            },
+            {
+              "member": "[8,5]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 18
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 11
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 60,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:55ba0975c8b44abd",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[4,7]",
+              "at": "[4,7]"
+            },
+            {
+              "member": "[4,8]",
+              "at": "[4,8]"
+            },
+            {
+              "member": "[5,5]",
+              "at": null
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,8]",
+              "at": "[5,8]"
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            {
+              "member": "[5,5]",
+              "at": null
+            },
+            {
+              "member": "[5,5]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 14
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:55ba0975c8b44abd",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 7
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 61,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:b2911563a375a89c",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[4,5]",
+              "at": null
+            },
+            {
+              "member": "[4,7]",
+              "at": "[4,7]"
+            },
+            {
+              "member": "[4,8]",
+              "at": "[4,8]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,8]",
+              "at": "[5,8]"
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            {
+              "member": "[4,5]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 13
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:b2911563a375a89c",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 6
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 62,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[4,6]",
+              "at": "[4,6]"
+            },
+            {
+              "member": "[4,7]",
+              "at": "[4,7]"
+            },
+            {
+              "member": "[4,8]",
+              "at": "[4,8]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,8]",
+              "at": "[5,8]"
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 12
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "missing": [
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 5
+        },
+        "readings": []
+      },
+      {
+        "level": 3,
+        "order": 66,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "occupants": [
+            {
+              "member": "[4,6]",
+              "at": "[4,6]"
+            },
+            {
+              "member": "[4,7]",
+              "at": "[4,7]"
+            },
+            {
+              "member": "[4,8]",
+              "at": "[4,8]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,8]",
+              "at": "[5,8]"
+            },
+            {
+              "member": "[6,8]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]",
+            "[6,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            {
+              "member": "[6,8]",
+              "at": "[6,7]"
+            }
+          ],
+          "remaining": 8
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "held": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "missing": [
+            "[6,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 1
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 71,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:71:frame:c6765100c1909b3e",
+          "goal": "266405f7533dbd8aa64417c5c61d96b0cbcd4ef5557652fb93a26e385f67f988",
+          "occupants": [
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[3,7]",
+              "at": "[3,7]"
+            },
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[8,7]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[5,6]",
+            "[5,7]",
+            "[3,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,3]",
+              "at": null
+            },
+            {
+              "member": "[5,3]",
+              "at": "[5,6]"
+            },
+            null,
+            {
+              "member": "[8,7]",
+              "at": null
+            },
+            {
+              "member": "[8,7]",
+              "at": null
+            },
+            {
+              "member": "[8,7]",
+              "at": "[5,7]"
+            },
+            null,
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": "[4,7]"
+            }
+          ],
+          "remaining": 24
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:71:frame:c6765100c1909b3e",
+          "goal": "266405f7533dbd8aa64417c5c61d96b0cbcd4ef5557652fb93a26e385f67f988",
+          "held": [
+            "[3,7]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[4,7]",
+            "[5,6]",
+            "[5,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 19
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 75,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:7838e2a67b29b690",
+          "goal": "266405f7533dbd8aa64417c5c61d96b0cbcd4ef5557652fb93a26e385f67f988",
+          "occupants": [
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[3,7]",
+              "at": "[3,7]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[8,7]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[5,6]",
+            "[5,7]",
+            "[3,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[8,7]",
+              "at": null
+            },
+            {
+              "member": "[8,7]",
+              "at": null
+            },
+            {
+              "member": "[8,7]",
+              "at": "[5,7]"
+            },
+            null,
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": "[4,7]"
+            }
+          ],
+          "remaining": 20
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:7838e2a67b29b690",
+          "goal": "266405f7533dbd8aa64417c5c61d96b0cbcd4ef5557652fb93a26e385f67f988",
+          "held": [
+            "[3,7]",
+            "[5,6]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[4,7]",
+            "[5,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 15
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 79,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:79:frame:60f3b148b57ef297",
+          "goal": "266405f7533dbd8aa64417c5c61d96b0cbcd4ef5557652fb93a26e385f67f988",
+          "occupants": [
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[3,7]",
+              "at": "[3,7]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[5,6]",
+            "[5,7]",
+            "[3,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": null
+            },
+            {
+              "member": "[2,4]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": "[4,7]"
+            }
+          ],
+          "remaining": 16
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:79:frame:60f3b148b57ef297",
+          "goal": "266405f7533dbd8aa64417c5c61d96b0cbcd4ef5557652fb93a26e385f67f988",
+          "held": [
+            "[3,7]",
+            "[5,6]",
+            "[5,7]"
+          ],
+          "missing": [
+            "[4,6]",
+            "[4,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 11
+        },
+        "readings": []
+      },
+      {
+        "level": 4,
+        "order": 84,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:dcdde8625c7ef437",
+          "goal": "266405f7533dbd8aa64417c5c61d96b0cbcd4ef5557652fb93a26e385f67f988",
+          "occupants": [
+            {
+              "member": "[3,7]",
+              "at": "[3,7]"
+            },
+            {
+              "member": "[4,6]",
+              "at": "[4,6]"
+            },
+            {
+              "member": "[5,6]",
+              "at": "[5,6]"
+            },
+            {
+              "member": "[5,7]",
+              "at": "[5,7]"
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[4,6]",
+            "[4,7]",
+            "[5,6]",
+            "[5,7]",
+            "[3,7]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": null
+            },
+            {
+              "member": "[5,11]",
+              "at": "[4,7]"
+            }
+          ],
+          "remaining": 11
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:84:frame:dcdde8625c7ef437",
+          "goal": "266405f7533dbd8aa64417c5c61d96b0cbcd4ef5557652fb93a26e385f67f988",
+          "held": [
+            "[3,7]",
+            "[4,6]",
+            "[5,6]",
+            "[5,7]"
+          ],
+          "missing": [
+            "[4,7]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 6
+        },
+        "readings": []
+      },
+      {
+        "level": 5,
+        "order": 93,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:93:frame:18290df19e40f83b",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "occupants": [
+            {
+              "member": "[1,7]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[3,4]",
+              "at": "[3,4]"
+            },
+            {
+              "member": "[5,2]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]",
+            "[3,4]",
+            "[2,6]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[1,7]",
+              "at": null
+            },
+            {
+              "member": "[1,7]",
+              "at": "[2,6]"
+            },
+            null,
+            {
+              "member": "[5,2]",
+              "at": null
+            },
+            {
+              "member": "[5,2]",
+              "at": null
+            },
+            {
+              "member": "[5,2]",
+              "at": null
+            },
+            {
+              "member": "[5,2]",
+              "at": "[4,5]"
+            },
+            null,
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": "[3,6]"
+            },
+            null,
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[1,10]",
+              "at": "[3,5]"
+            },
+            null,
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": "[3,6]"
+            }
+          ],
+          "remaining": 42
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:93:frame:18290df19e40f83b",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "held": [
+            "[3,4]"
+          ],
+          "missing": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]",
+            "[2,6]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 33
+        },
+        "readings": []
+      },
+      {
+        "level": 5,
+        "order": 96,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:96:frame:49fc75b27abcd3e0",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "occupants": [
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[2,6]",
+              "at": "[2,6]"
+            },
+            {
+              "member": "[3,4]",
+              "at": "[3,4]"
+            },
+            {
+              "member": "[5,2]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]",
+            "[3,4]",
+            "[2,6]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[5,2]",
+              "at": null
+            },
+            {
+              "member": "[5,2]",
+              "at": null
+            },
+            {
+              "member": "[5,2]",
+              "at": null
+            },
+            {
+              "member": "[5,2]",
+              "at": "[4,5]"
+            },
+            null,
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": "[3,6]"
+            },
+            null,
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[1,10]",
+              "at": "[3,5]"
+            },
+            null,
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": "[3,6]"
+            }
+          ],
+          "remaining": 39
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:96:frame:49fc75b27abcd3e0",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "held": [
+            "[2,6]",
+            "[3,4]"
+          ],
+          "missing": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 30
+        },
+        "readings": []
+      },
+      {
+        "level": 5,
+        "order": 100,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:47fed18175d720e3",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "occupants": [
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[2,6]",
+              "at": "[2,6]"
+            },
+            {
+              "member": "[3,4]",
+              "at": "[3,4]"
+            },
+            {
+              "member": "[4,4]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]",
+            "[3,4]",
+            "[2,6]"
+          ],
+          "fixed": [],
+          "changes": [
+            {
+              "member": "[4,4]",
+              "at": "[4,5]"
+            },
+            null,
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": "[3,6]"
+            },
+            null,
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[1,10]",
+              "at": "[3,5]"
+            },
+            null,
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": "[3,6]"
+            }
+          ],
+          "remaining": 35
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:47fed18175d720e3",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "held": [
+            "[2,6]",
+            "[3,4]"
+          ],
+          "missing": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 26
+        },
+        "readings": []
+      },
+      {
+        "level": 5,
+        "order": 101,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:1e1352ae4e498423",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "occupants": [
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[2,6]",
+              "at": "[2,6]"
+            },
+            {
+              "member": "[3,4]",
+              "at": "[3,4]"
+            },
+            {
+              "member": "[4,5]",
+              "at": "[4,5]"
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]",
+            "[3,4]",
+            "[2,6]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": null
+            },
+            {
+              "member": "[1,10]",
+              "at": "[3,6]"
+            },
+            null,
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[1,10]",
+              "at": "[3,5]"
+            },
+            null,
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": "[3,6]"
+            }
+          ],
+          "remaining": 34
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:1e1352ae4e498423",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "held": [
+            "[2,6]",
+            "[3,4]",
+            "[4,5]"
+          ],
+          "missing": [
+            "[3,5]",
+            "[3,6]",
+            "[4,6]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 25
+        },
+        "readings": []
+      },
+      {
+        "level": 5,
+        "order": 108,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:108:frame:8a2e8d593eb0ccd5",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "occupants": [
+            {
+              "member": "[2,6]",
+              "at": "[2,6]"
+            },
+            {
+              "member": "[3,4]",
+              "at": "[3,4]"
+            },
+            {
+              "member": "[3,6]",
+              "at": "[3,6]"
+            },
+            {
+              "member": "[4,5]",
+              "at": "[4,5]"
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]",
+            "[3,4]",
+            "[2,6]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": null
+            },
+            {
+              "member": "[9,7]",
+              "at": "[4,6]"
+            },
+            null,
+            {
+              "member": "[3,6]",
+              "at": "[3,5]"
+            },
+            null,
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": "[3,6]"
+            }
+          ],
+          "remaining": 27
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:108:frame:8a2e8d593eb0ccd5",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "held": [
+            "[2,6]",
+            "[3,4]",
+            "[3,6]",
+            "[4,5]"
+          ],
+          "missing": [
+            "[3,5]",
+            "[4,6]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[3,6]",
+              "left": 9,
+              "from": "[3,6]",
+              "due": 18,
+              "by": "[5,12]",
+              "alternative": "[5,12]"
+            }
+          ],
+          "deadline": 18
+        },
+        "readings": [
+          {
+            "left": 116,
+            "due": 125,
+            "role": "[3,6]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "order": 115,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "occupants": [
+            {
+              "member": "[2,6]",
+              "at": "[2,6]"
+            },
+            {
+              "member": "[3,4]",
+              "at": "[3,4]"
+            },
+            {
+              "member": "[3,6]",
+              "at": "[3,6]"
+            },
+            {
+              "member": "[4,5]",
+              "at": "[4,5]"
+            },
+            {
+              "member": "[4,6]",
+              "at": "[4,6]"
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]",
+            "[3,4]",
+            "[2,6]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[3,6]",
+              "at": "[3,5]"
+            },
+            null,
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": "[3,6]"
+            }
+          ],
+          "remaining": 20
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "held": [
+            "[2,6]",
+            "[3,4]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]"
+          ],
+          "missing": [
+            "[3,5]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[3,6]",
+              "left": 2,
+              "from": "[3,6]",
+              "due": 11,
+              "by": "[5,12]",
+              "alternative": "[5,12]"
+            }
+          ],
+          "deadline": 11
+        },
+        "readings": [
+          {
+            "left": 116,
+            "due": 125,
+            "role": "[3,6]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "order": 117,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "occupants": [
+            {
+              "member": "[2,6]",
+              "at": "[2,6]"
+            },
+            {
+              "member": "[3,4]",
+              "at": "[3,4]"
+            },
+            {
+              "member": "[3,5]",
+              "at": "[3,5]"
+            },
+            {
+              "member": "[4,5]",
+              "at": "[4,5]"
+            },
+            {
+              "member": "[4,6]",
+              "at": "[4,6]"
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]",
+            "[3,4]",
+            "[2,6]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": null
+            },
+            {
+              "member": "[5,12]",
+              "at": "[3,6]"
+            }
+          ],
+          "remaining": 18
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "held": [
+            "[2,6]",
+            "[3,4]",
+            "[3,5]",
+            "[4,5]",
+            "[4,6]"
+          ],
+          "missing": [
+            "[3,6]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 9
+        },
+        "readings": []
+      },
+      {
+        "level": 6,
+        "order": 130,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:130:frame:be012bdbfadcd360",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,12]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": null
+            },
+            {
+              "member": "[8,9]",
+              "at": "[5,9]"
+            },
+            null,
+            {
+              "member": "[8,12]",
+              "at": null
+            },
+            {
+              "member": "[8,12]",
+              "at": null
+            },
+            {
+              "member": "[8,12]",
+              "at": null
+            },
+            {
+              "member": "[8,12]",
+              "at": "[5,11]"
+            },
+            null,
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": "[3,11]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[8,9]",
+              "at": "[5,10]"
+            },
+            null,
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": "[5,9]"
+            },
+            null,
+            {
+              "member": "[3,9]",
+              "at": "[3,10]"
+            },
+            null,
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": "[3,9]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 76
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:130:frame:be012bdbfadcd360",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]"
+          ],
+          "missing": [
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[3,9]",
+              "left": 31,
+              "from": "[3,9]",
+              "due": 39,
+              "by": "[0,5]",
+              "alternative": "[0,5]"
+            }
+          ],
+          "deadline": 67
+        },
+        "readings": [
+          {
+            "left": 160,
+            "due": 168,
+            "role": "[3,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 134,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:134:frame:b76d91a3c1e2e78d",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[8,12]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[8,12]",
+              "at": null
+            },
+            {
+              "member": "[8,12]",
+              "at": null
+            },
+            {
+              "member": "[8,12]",
+              "at": null
+            },
+            {
+              "member": "[8,12]",
+              "at": "[5,11]"
+            },
+            null,
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": "[3,11]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[5,9]",
+              "at": "[5,10]"
+            },
+            null,
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": "[5,9]"
+            },
+            null,
+            {
+              "member": "[3,9]",
+              "at": "[3,10]"
+            },
+            null,
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": "[3,9]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 72
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:134:frame:b76d91a3c1e2e78d",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[5,9]"
+          ],
+          "missing": [
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[5,9]",
+              "left": 19,
+              "from": "[5,9]",
+              "due": 25,
+              "by": "[7,6]",
+              "alternative": "[7,6]"
+            },
+            {
+              "role": "[3,9]",
+              "left": 27,
+              "from": "[3,9]",
+              "due": 35,
+              "by": "[0,5]",
+              "alternative": "[0,5]"
+            }
+          ],
+          "deadline": 63
+        },
+        "readings": [
+          {
+            "left": 152,
+            "due": 158,
+            "role": "[5,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:af4b0cec67d2f0e4",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 160,
+            "due": 168,
+            "role": "[3,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 139,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:e8f0de33b0d4528d",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": null
+            },
+            {
+              "member": "[0,13]",
+              "at": "[3,11]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[5,9]",
+              "at": "[5,10]"
+            },
+            null,
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": "[5,9]"
+            },
+            null,
+            {
+              "member": "[3,9]",
+              "at": "[3,10]"
+            },
+            null,
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": "[3,9]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 67
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:e8f0de33b0d4528d",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[5,9]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,10]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[5,9]",
+              "left": 14,
+              "from": "[5,9]",
+              "due": 20,
+              "by": "[7,6]",
+              "alternative": "[7,6]"
+            },
+            {
+              "role": "[3,9]",
+              "left": 22,
+              "from": "[3,9]",
+              "due": 30,
+              "by": "[0,5]",
+              "alternative": "[0,5]"
+            }
+          ],
+          "deadline": 58
+        },
+        "readings": [
+          {
+            "left": 152,
+            "due": 158,
+            "role": "[5,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:af4b0cec67d2f0e4",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 160,
+            "due": 168,
+            "role": "[3,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 145,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:145:frame:154e77bc07c4ab86",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": null
+            },
+            {
+              "member": "[3,5]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[5,9]",
+              "at": "[5,10]"
+            },
+            null,
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": "[5,9]"
+            },
+            null,
+            {
+              "member": "[3,9]",
+              "at": "[3,10]"
+            },
+            null,
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": "[3,9]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[3,5]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 61
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:145:frame:154e77bc07c4ab86",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,11]",
+            "[5,9]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[3,10]",
+            "[4,9]",
+            "[4,11]",
+            "[5,10]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[5,9]",
+              "left": 8,
+              "from": "[5,9]",
+              "due": 14,
+              "by": "[7,6]",
+              "alternative": "[7,6]"
+            },
+            {
+              "role": "[3,9]",
+              "left": 16,
+              "from": "[3,9]",
+              "due": 24,
+              "by": "[0,5]",
+              "alternative": "[0,5]"
+            }
+          ],
+          "deadline": 52
+        },
+        "readings": [
+          {
+            "left": 152,
+            "due": 158,
+            "role": "[5,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:af4b0cec67d2f0e4",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 160,
+            "due": 168,
+            "role": "[3,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 151,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:40a4fd5880ff5f90",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,9]",
+              "at": "[4,9]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[5,9]",
+              "at": "[5,10]"
+            },
+            null,
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": "[5,9]"
+            },
+            null,
+            {
+              "member": "[3,9]",
+              "at": "[3,10]"
+            },
+            null,
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": "[3,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 55
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:40a4fd5880ff5f90",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[3,10]",
+            "[4,11]",
+            "[5,10]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[5,9]",
+              "left": 2,
+              "from": "[5,9]",
+              "due": 8,
+              "by": "[7,6]",
+              "alternative": "[7,6]"
+            },
+            {
+              "role": "[3,9]",
+              "left": 10,
+              "from": "[3,9]",
+              "due": 18,
+              "by": "[0,5]",
+              "alternative": "[0,5]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 20,
+              "from": "[4,9]",
+              "due": 30,
+              "by": "[5,1]",
+              "alternative": "[5,1]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 34,
+              "from": "[5,1]",
+              "due": 46,
+              "by": "[10,4]",
+              "alternative": "[10,4]"
+            }
+          ],
+          "deadline": 46
+        },
+        "readings": [
+          {
+            "left": 152,
+            "due": 158,
+            "role": "[5,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:af4b0cec67d2f0e4",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 160,
+            "due": 168,
+            "role": "[3,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 170,
+            "due": 180,
+            "role": "[4,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[4,10]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 184,
+            "due": 196,
+            "role": "[4,9]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 153,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:153:frame:7ce16d70921014b3",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,9]",
+              "at": "[4,9]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,10]",
+              "at": "[5,10]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": null
+            },
+            {
+              "member": "[7,6]",
+              "at": "[5,9]"
+            },
+            null,
+            {
+              "member": "[3,9]",
+              "at": "[3,10]"
+            },
+            null,
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": "[3,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 53
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:153:frame:7ce16d70921014b3",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,11]",
+            "[4,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[3,10]",
+            "[4,11]",
+            "[5,9]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[3,9]",
+              "left": 8,
+              "from": "[3,9]",
+              "due": 16,
+              "by": "[0,5]",
+              "alternative": "[0,5]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 18,
+              "from": "[4,9]",
+              "due": 28,
+              "by": "[5,1]",
+              "alternative": "[5,1]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 32,
+              "from": "[5,1]",
+              "due": 44,
+              "by": "[10,4]",
+              "alternative": "[10,4]"
+            }
+          ],
+          "deadline": 44
+        },
+        "readings": [
+          {
+            "left": 160,
+            "due": 168,
+            "role": "[3,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 170,
+            "due": 180,
+            "role": "[4,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[4,10]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 184,
+            "due": 196,
+            "role": "[4,9]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 159,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:af4b0cec67d2f0e4",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,9]",
+              "at": "[4,9]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,10]",
+              "at": "[5,10]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[3,9]",
+              "at": "[3,10]"
+            },
+            null,
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": "[3,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 47
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:af4b0cec67d2f0e4",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[3,10]",
+            "[4,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[3,9]",
+              "left": 2,
+              "from": "[3,9]",
+              "due": 10,
+              "by": "[0,5]",
+              "alternative": "[0,5]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 12,
+              "from": "[4,9]",
+              "due": 22,
+              "by": "[5,1]",
+              "alternative": "[5,1]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 26,
+              "from": "[5,1]",
+              "due": 38,
+              "by": "[10,4]",
+              "alternative": "[10,4]"
+            }
+          ],
+          "deadline": 38
+        },
+        "readings": [
+          {
+            "left": 160,
+            "due": 168,
+            "role": "[3,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 170,
+            "due": 180,
+            "role": "[4,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[4,10]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 184,
+            "due": 196,
+            "role": "[4,9]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 161,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:161:frame:770213a10ab7f268",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[3,10]",
+              "at": "[3,10]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,9]",
+              "at": "[4,9]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,10]",
+              "at": "[5,10]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": null
+            },
+            {
+              "member": "[0,5]",
+              "at": "[3,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 45
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:161:frame:770213a10ab7f268",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[3,9]",
+            "[4,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[4,9]",
+              "left": 10,
+              "from": "[4,9]",
+              "due": 20,
+              "by": "[5,1]",
+              "alternative": "[5,1]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 24,
+              "from": "[5,1]",
+              "due": 36,
+              "by": "[10,4]",
+              "alternative": "[10,4]"
+            }
+          ],
+          "deadline": 36
+        },
+        "readings": [
+          {
+            "left": 170,
+            "due": 180,
+            "role": "[4,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[4,10]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 184,
+            "due": 196,
+            "role": "[4,9]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 169,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,10]",
+              "at": "[3,10]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,9]",
+              "at": "[4,9]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,10]",
+              "at": "[5,10]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 37
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:c73ec034967c0408",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[4,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[4,9]",
+              "left": 2,
+              "from": "[4,9]",
+              "due": 12,
+              "by": "[5,1]",
+              "alternative": "[5,1]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 16,
+              "from": "[5,1]",
+              "due": 28,
+              "by": "[10,4]",
+              "alternative": "[10,4]"
+            }
+          ],
+          "deadline": 28
+        },
+        "readings": [
+          {
+            "left": 170,
+            "due": 180,
+            "role": "[4,9]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[4,10]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 184,
+            "due": 196,
+            "role": "[4,9]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 171,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:171:frame:3ef56143b8fa576a",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,10]",
+              "at": "[3,10]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,10]",
+              "at": "[4,10]"
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,10]",
+              "at": "[5,10]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": null
+            },
+            {
+              "member": "[5,1]",
+              "at": "[4,9]"
+            },
+            null,
+            {
+              "member": "[4,10]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[5,1]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 35
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:171:frame:3ef56143b8fa576a",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,10]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[4,9]",
+            "[4,11]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[4,10]",
+              "left": 12,
+              "from": "[4,10]",
+              "due": 14,
+              "by": "[5,1]",
+              "alternative": "[5,1]"
+            }
+          ],
+          "deadline": 26
+        },
+        "readings": [
+          {
+            "left": 182,
+            "due": 184,
+            "role": "[4,10]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:185:frame:3053f80f6e4acc26",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,10]",
+                "[4,11]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 181,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,10]",
+              "at": "[3,10]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,9]",
+              "at": "[4,9]"
+            },
+            {
+              "member": "[4,10]",
+              "at": "[4,10]"
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,10]",
+              "at": "[5,10]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[4,10]",
+              "at": "[4,11]"
+            },
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 25
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:0c3df9aca81e7e91",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,10]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[4,11]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[4,10]",
+              "left": 2,
+              "from": "[4,10]",
+              "due": 4,
+              "by": "[4,9]",
+              "alternative": "[4,9]"
+            },
+            {
+              "role": "[4,9]",
+              "left": 4,
+              "from": "[4,9]",
+              "due": 16,
+              "by": "[10,4]",
+              "alternative": "[10,4]"
+            }
+          ],
+          "deadline": 16
+        },
+        "readings": [
+          {
+            "left": 182,
+            "due": 184,
+            "role": "[4,10]",
+            "reading": {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:185:frame:3053f80f6e4acc26",
+              "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,10]",
+                "[4,11]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]"
+              ]
+            }
+          },
+          {
+            "left": 184,
+            "due": 196,
+            "role": "[4,9]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 183,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:183:frame:a406292b6ed498c3",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,10]",
+              "at": "[3,10]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,9]",
+              "at": "[4,9]"
+            },
+            {
+              "member": "[4,11]",
+              "at": "[4,11]"
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,10]",
+              "at": "[5,10]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[4,9]",
+              "at": "[4,10]"
+            },
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 23
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:183:frame:a406292b6ed498c3",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[4,10]"
+          ],
+          "fixed": [],
+          "gaps": [
+            {
+              "role": "[4,9]",
+              "left": 2,
+              "from": "[4,9]",
+              "due": 14,
+              "by": "[10,4]",
+              "alternative": "[10,4]"
+            }
+          ],
+          "deadline": 14
+        },
+        "readings": [
+          {
+            "left": 184,
+            "due": 196,
+            "role": "[4,9]",
+            "reading": null
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "order": 185,
+        "p": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:185:frame:3053f80f6e4acc26",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "occupants": [
+            {
+              "member": "[3,9]",
+              "at": "[3,9]"
+            },
+            {
+              "member": "[3,10]",
+              "at": "[3,10]"
+            },
+            {
+              "member": "[3,11]",
+              "at": "[3,11]"
+            },
+            {
+              "member": "[4,10]",
+              "at": "[4,10]"
+            },
+            {
+              "member": "[4,11]",
+              "at": "[4,11]"
+            },
+            {
+              "member": "[5,9]",
+              "at": "[5,9]"
+            },
+            {
+              "member": "[5,10]",
+              "at": "[5,10]"
+            },
+            {
+              "member": "[5,11]",
+              "at": "[5,11]"
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            }
+          ],
+          "required": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "fixed": [],
+          "changes": [
+            null,
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": null
+            },
+            {
+              "member": "[10,4]",
+              "at": "[4,9]"
+            }
+          ],
+          "remaining": 21
+        },
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:185:frame:3053f80f6e4acc26",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "held": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,10]",
+            "[4,11]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "missing": [
+            "[4,9]"
+          ],
+          "fixed": [],
+          "gaps": [],
+          "deadline": 12
+        },
+        "readings": []
+      }
+    ]
+  }
+]

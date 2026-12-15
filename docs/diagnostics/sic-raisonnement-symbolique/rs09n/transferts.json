@@ -1,0 +1,236 @@
+[
+  {
+    "variant": [
+      4,
+      4,
+      1,
+      1,
+      "ring",
+      5,
+      0
+    ],
+    "rows": [
+      {
+        "cut": null,
+        "selected": [
+          32,
+          22
+        ],
+        "input": "6,4",
+        "receiver": "train/0",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 1,
+        "review": [
+          {
+            "from": "train/1",
+            "to": "train/0",
+            "status": "observed"
+          }
+        ],
+        "reactions": [
+          {
+            "subject": "[\"train/1\",\"train/0\"]",
+            "result": "conditional-only"
+          }
+        ]
+      },
+      {
+        "cut": "C16",
+        "selected": [
+          12,
+          22
+        ],
+        "input": "2,4",
+        "receiver": "train/2",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 0,
+        "review": [],
+        "reactions": []
+      },
+      {
+        "cut": "C13",
+        "selected": [
+          12,
+          22
+        ],
+        "input": "2,4",
+        "receiver": "train/2",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 1,
+        "review": [
+          {
+            "from": "train/1",
+            "to": "train/0",
+            "status": "untested"
+          }
+        ],
+        "reactions": []
+      }
+    ]
+  },
+  {
+    "variant": [
+      6,
+      5,
+      -1,
+      -1,
+      "stripe",
+      4,
+      2
+    ],
+    "rows": [
+      {
+        "cut": null,
+        "selected": [
+          20,
+          24
+        ],
+        "input": "4,5",
+        "receiver": "train/2",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 1,
+        "review": [
+          {
+            "from": "train/1",
+            "to": "train/2",
+            "status": "observed"
+          }
+        ],
+        "reactions": [
+          {
+            "subject": "[\"train/1\",\"train/2\"]",
+            "result": "conditional-only"
+          }
+        ]
+      },
+      {
+        "cut": "C16",
+        "selected": [
+          36,
+          24
+        ],
+        "input": "8,5",
+        "receiver": "train/0",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 0,
+        "review": [],
+        "reactions": []
+      },
+      {
+        "cut": "C13",
+        "selected": [
+          36,
+          24
+        ],
+        "input": "8,5",
+        "receiver": "train/0",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 1,
+        "review": [
+          {
+            "from": "train/1",
+            "to": "train/2",
+            "status": "untested"
+          }
+        ],
+        "reactions": []
+      }
+    ]
+  },
+  {
+    "variant": [
+      5,
+      6,
+      1,
+      -1,
+      "corner",
+      3,
+      5
+    ],
+    "rows": [
+      {
+        "cut": null,
+        "selected": [
+          27,
+          24
+        ],
+        "input": "7,6",
+        "receiver": "train/2",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 1,
+        "review": [
+          {
+            "from": "train/1",
+            "to": "train/2",
+            "status": "observed"
+          }
+        ],
+        "reactions": [
+          {
+            "subject": "[\"train/1\",\"train/2\"]",
+            "result": "conditional-only"
+          }
+        ]
+      },
+      {
+        "cut": "C16",
+        "selected": [
+          15,
+          24
+        ],
+        "input": "3,6",
+        "receiver": "train/0",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 0,
+        "review": [],
+        "reactions": []
+      },
+      {
+        "cut": "C13",
+        "selected": [
+          15,
+          24
+        ],
+        "input": "3,6",
+        "receiver": "train/0",
+        "filled": 1,
+        "exposed": 0,
+        "disturbed": 0,
+        "travel": 1,
+        "tests": 1,
+        "review": [
+          {
+            "from": "train/1",
+            "to": "train/2",
+            "status": "untested"
+          }
+        ],
+        "reactions": []
+      }
+    ]
+  }
+]

@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { historicalReplayReferences, replayCampaignBudgets } from './sic-replay-budgets.mjs';
 
+import { openReceipt, readCohort } from './sic-active-receipts.mjs';
 const env = process.env;
 const command = (cmd, ...args) =>
   execFileSync(cmd, args, {
@@ -146,6 +147,7 @@ function candidates(kind) {
 export function validateStrict(r, code, actor = false) {
   const target = targets[code];
   assert.ok(target && r.code === code && r.mode === 'sic' && r.parallelWorkers === 1);
+  assert.equal(r.relations?.mode, 'active');
   assert.equal(r.reason, 'target_levels_completed');
   assert.equal(r.levels, target);
   assert.equal(r.target, target);
@@ -206,7 +208,8 @@ export function verifyCohort(source, request, manifest, raw) {
         r.finish === end &&
         r.cap === cap &&
         r.parallelWorkers === 1 &&
-        r.solver === 'sic',
+        r.solver === 'sic' &&
+        r.relationMode === 'active',
     );
   return rows;
 }
@@ -262,16 +265,193 @@ export async function restore(source, mode, key, dir, output, request) {
   }
 }
 
+// Run the original contracts on pre-existing, independently bound evidence
+// before provisioning *any* replay job. The final workflow gate then reads
+// the usual files. A miss falls through to the per-game path.
+export async function materialize(profile, root, sha, runId, attempt, lookup = openReceipt) {
+  assert.ok(['continuity', 'strict'].includes(profile));
+  assert.match(sha, /^[a-f0-9]{40}$/);
+  assert.match(String(attempt), /^[1-9]\d*$/);
+  const direct = Object.keys(targets).filter(
+    (code) => ['SS08', 'SS09'].includes(code) === (profile === 'continuity'),
+  );
+  const plans = [],
+    missing = [];
+  function save(dir, file, contents) {
+    plans.push([dir, file, contents]);
+  }
+  const summary = [];
+  const record = (code, n, origin) =>
+    summary.push({ code, commands: n, source: origin.sha, run: origin.id ?? 'local', file: origin.name });
+  for (const code of direct) {
+    const saved = lookup(code);
+    if (!saved) {
+      missing.push(code);
+      continue;
+    }
+    const { run, origin } = saved;
+    const actor = profile === 'continuity';
+    validateStrict(run, code, actor);
+    const dir = actor
+      ? join(root, 'actors', code)
+      : join(root, 'parts', 'sic-strict-part-' + sha + '-' + code + '-attempt-' + attempt);
+    save(dir, actor ? 'result.jsonl' : 'strict.jsonl', JSON.stringify(run) + '\n');
+    save(dir, 'origin.json', JSON.stringify(origin) + '\n');
+    if (!actor) {
+      save(
+        dir,
+        'strict.jsonl.levels',
+        run.levelStats.map((level) => JSON.stringify({ code, level }) + '\n').join(''),
+      );
+      save(dir, 'source.sha', sha + '\n');
+    }
+    record(code, run.actions, origin);
+  }
+  if (profile === 'continuity') {
+    const { continuityCohorts, checkRun } = await import('./verify-sic-continuity.mjs');
+    for (const request of continuityCohorts()) {
+      const { name, cohort, end, cap } = request;
+      const codes = cohort
+        .replace(/^source:/, '')
+        .split(',')
+        .sort();
+      const rows = [],
+        origins = {};
+      for (const code of codes) {
+        const saved = lookup(code);
+        if (!saved?.physical) {
+          missing.push(code);
+          continue;
+        }
+        const row = readCohort(code, end, cap, saved);
+        checkRun(row);
+        rows.push(row);
+        origins[code] = { active: saved.origin, physical: saved.physicalOrigin };
+        record(code, row.issued, saved.origin);
+      }
+      if (rows.length !== codes.length) continue;
+      const raw = rows.map((r) => JSON.stringify(r) + '\n').join('');
+      const manifest = {
+        schema: 'sic.continuity-ci.v1',
+        sha,
+        runId: String(runId),
+        ...request,
+        codes,
+        start: 1,
+        solver: 'sic',
+        parallelWorkers: 1,
+        file: name + '.jsonl',
+        sha256: hash(raw),
+        reusedFrom: { evidence: origins },
+      };
+      verifyCohort({ sha, id: runId }, request, manifest, raw);
+      save(join(root, 'continuity'), manifest.file, raw);
+      save(join(root, 'continuity'), name + '.manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+    }
+  }
+  if (!missing.length) {
+    for (const [dir, file, contents] of plans) {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, file), contents);
+    }
+  }
+  return { complete: !missing.length, missing, summary };
+}
+async function prepared(mode, key, output, request) {
+  const actor = mode === 'actor';
+  if (mode === 'cohort') {
+    const { checkRun } = await import('./verify-sic-continuity.mjs');
+    const rows = [],
+      pending = [],
+      origins = {};
+    for (const code of request.cohort.replace(/^source:/, '').split(',')) {
+      const saved = openReceipt(code);
+      if (!saved?.physical) {
+        pending.push(code);
+        continue;
+      }
+      const row = readCohort(code, request.end, request.cap, saved);
+      checkRun(row);
+      rows.push(row);
+      origins[code] = { active: saved.origin, physical: saved.physicalOrigin };
+    }
+    if (!rows.length) return;
+    mkdirSync(output, { recursive: true });
+    writeFileSync(join(output, key + '.jsonl'), rows.map((r) => JSON.stringify(r) + '\n').join(''));
+    appendFileSync(env.GITHUB_ENV, 'REUSE_SIC_ORIGIN=' + JSON.stringify({ evidence: origins }) + '\n');
+    if (pending.length)
+      appendFileSync(
+        env.GITHUB_ENV,
+        'SIC_MISSING_COHORT=' +
+          (request.cohort.startsWith('source:') ? 'source:' : '') +
+          pending.join(',') +
+          '\n',
+      );
+    return { hit: !pending.length, codes: Object.keys(origins) };
+  }
+  const saved = openReceipt(key);
+  if (!saved) return;
+  const { run, origin } = saved;
+  validateStrict(run, key, actor);
+  mkdirSync(output, { recursive: true });
+  writeFileSync(join(output, actor ? 'result.jsonl' : 'strict.jsonl'), JSON.stringify(run) + '\n');
+  writeFileSync(join(output, 'origin.json'), JSON.stringify(origin) + '\n');
+  if (!actor)
+    writeFileSync(
+      join(output, 'strict.jsonl.levels'),
+      run.levelStats.map((level) => JSON.stringify({ code: key, level }) + '\n').join(''),
+    );
+  return { hit: true, codes: [key] };
+}
+
 async function main() {
   const [mode, output] = process.argv.slice(2);
   const result = (name, val) => appendFileSync(env.GITHUB_OUTPUT, name + '=' + val + '\n');
   assert.equal(git('rev-parse', 'HEAD'), env.GITHUB_SHA);
   if (mode === 'find') {
+    const batch = await materialize(
+      output,
+      'verified',
+      env.GITHUB_SHA,
+      env.GITHUB_RUN_ID,
+      env.GITHUB_RUN_ATTEMPT,
+    );
+    console.log(
+      'GSR',
+      output,
+      'compatible',
+      batch.summary.map((r) => r.code).join(','),
+      'missing',
+      batch.missing,
+    );
+    result('complete', String(batch.complete));
+    appendFileSync(
+      env.GITHUB_STEP_SUMMARY,
+      [
+        '### GSR · ' + output,
+        batch.summary.length + ' compatible games · ' + batch.missing.length + ' missing',
+        '',
+        '| Game | Commands | Source | Evidence |',
+        '|---|---:|---|---|',
+        ...batch.summary.map(
+          (s) =>
+            '| ' +
+            s.code +
+            ' | ' +
+            s.commands +
+            ' | ' +
+            s.source.slice(0, 12) +
+            ' | ' +
+            s.run +
+            ' · ' +
+            s.file +
+            ' |',
+        ),
+        '',
+      ].join('\n'),
+    );
     const plan = {};
-    if (
-      !['workflow_dispatch', 'workflow_call'].includes(env.GITHUB_EVENT_NAME) &&
-      env.GITHUB_RUN_ATTEMPT === '1'
-    ) {
+    if (!batch.complete) {
       for (const kind of [output, 'audit']) {
         try {
           plan[kind] = candidates(kind);
@@ -286,7 +466,15 @@ async function main() {
   const key = mode === 'actor' ? env.GAME : mode === 'cohort' ? env.COHORT_NAME : env.SIC_REPLAY_GAME;
   const plan = JSON.parse(env.SIC_HISTORY || '{}');
   const request = { name: key, cohort: env.COHORT, end: Number(env.LAST_LEVEL), cap: Number(env.ACTION_CAP) };
-  if (env.GITHUB_RUN_ATTEMPT === '1') {
+  const reused = await prepared(mode, key, output, request);
+  if (reused) {
+    result('hit', String(reused.hit));
+    const message = 'GSR · verified active receipts · ' + reused.codes.join(',');
+    console.log(message);
+    appendFileSync(env.GITHUB_STEP_SUMMARY, message + '\n');
+    return;
+  }
+  {
     for (const source of [
       plan[mode === 'strict' ? 'strict' : 'continuity'],
       mode === 'cohort' ? null : plan.audit,

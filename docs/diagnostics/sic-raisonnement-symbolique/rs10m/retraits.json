@@ -1,0 +1,473 @@
+[
+  {
+    "at": 1,
+    "level": 1,
+    "phase": "observe_launch",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 2,
+    "level": 1,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 32,
+        "y": 26
+      }
+    },
+    "C07": "suspended",
+    "C14": "suspended",
+    "C23": "suspended"
+  },
+  {
+    "at": 3,
+    "level": 1,
+    "phase": "launch_after_route_edit",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "suspended",
+    "C14": "suspended",
+    "C23": "suspended"
+  },
+  {
+    "at": 4,
+    "level": 2,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 44,
+        "y": 38
+      }
+    },
+    "C07": "command",
+    "C14": "suspended",
+    "C23": "command",
+    "C01": "command",
+    "C24": "command",
+    "C26": "command"
+  },
+  {
+    "at": 5,
+    "level": 2,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 36,
+        "y": 38
+      }
+    },
+    "C07": "command",
+    "C14": "suspended",
+    "C23": "command",
+    "C01": "command",
+    "C24": "command",
+    "C26": "command"
+  },
+  {
+    "at": 7,
+    "level": 3,
+    "phase": "observe_launch",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 8,
+    "level": 3,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 18
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 9,
+    "level": 3,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 22,
+        "y": 21
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 10,
+    "level": 3,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 24
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 11,
+    "level": 3,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 45
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 12,
+    "level": 3,
+    "phase": "test_projected_arrivals",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 13,
+    "level": 4,
+    "phase": "observe_launch",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 14,
+    "level": 4,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 37,
+        "y": 15
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 15,
+    "level": 4,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 24
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 16,
+    "level": 4,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 46,
+        "y": 36
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 17,
+    "level": 4,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 48
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 18,
+    "level": 4,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 37,
+        "y": 51
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 19,
+    "level": 4,
+    "phase": "launch_after_route_edit",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "strategy",
+    "C14": "suspended",
+    "C23": "strategy"
+  },
+  {
+    "at": 20,
+    "level": 5,
+    "phase": "observe_launch",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 21,
+    "level": 5,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 24
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 22,
+    "level": 5,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 55,
+        "y": 30
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 23,
+    "level": 5,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 28,
+        "y": 33
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 24,
+    "level": 5,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 46,
+        "y": 45
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 25,
+    "level": 5,
+    "phase": "launch_after_route_edit",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "strategy",
+    "C14": "suspended",
+    "C23": "strategy"
+  },
+  {
+    "at": 26,
+    "level": 6,
+    "phase": "observe_launch",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 27,
+    "level": 6,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 10,
+        "y": 18
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 28,
+    "level": 6,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 55,
+        "y": 21
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 29,
+    "level": 6,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 7,
+        "y": 33
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 30,
+    "level": 6,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 28,
+        "y": 36
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 31,
+    "level": 6,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 39
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 32,
+    "level": 6,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 39
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 33,
+    "level": 6,
+    "phase": "test_route_edit",
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 42
+      }
+    },
+    "C07": "same",
+    "C14": "suspended",
+    "C23": "same"
+  },
+  {
+    "at": 34,
+    "level": 6,
+    "phase": "launch_after_route_edit",
+    "control": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "C07": "strategy",
+    "C14": "suspended",
+    "C23": "strategy"
+  }
+]

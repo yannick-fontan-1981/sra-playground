@@ -38,7 +38,7 @@ type State = { epoch: number; controls: NativeBox[]; receivers: NativeBox[]; ini
   firstCoupled?: number; spacing?: ScoredSpacing | null; reversedSpacing?: true };
 type SpacingProposal = NativeProposal & { cascade?: undefined; local: State; index: number; controls: number[]; receivers: number[]; attempt: string; needId: string;
   sicSituationCard: Record<string, unknown> & { strategy: keyof typeof displayCouplingStrategies } };
-type CascadeState = { epoch: number; layout: Cascade; samples: CascadeReading[]; refs: string[]; blocked: string[]; inconsistent?: true;
+type CascadeState = { epoch: number; layout: Cascade; samples: CascadeReading[]; sampleRefs?: string[]; refs: string[]; blocked: string[]; inconsistent?: true;
   previousChoice?: DisplayCascadePreviousChoice | null };
 type Proposal = SpacingProposal | (NativeProposal & { needId: string; cascade: { local: CascadeState; current: CascadeReading; choice: CascadeChoice } });
 
@@ -226,10 +226,13 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
     const current = readCascade(rows, layout);
     if (!current) return null;
     const ref = observation.observation_ref;
-    const local = prior ?? { epoch: observation.level_epoch, layout, samples: [current], refs: [ref], blocked: [] };
-    const choice = chooseCascade(rows, layout, local.samples, current, local.blocked, remaining);
+    const local = prior ?? { epoch: observation.level_epoch, layout, samples: [current], sampleRefs: [ref], refs: [ref], blocked: [] };
+    const documented = local.sampleRefs?.length === local.samples.length && local.sampleRefs.every(Boolean)
+      && new Set(local.sampleRefs).size === local.samples.length;
+    const choice = chooseCascade(rows, layout, local.samples, current, local.blocked, remaining, documented ? ref : undefined);
     if (!choice) return null;
-    const evidence: [string, ...string[]] = [ref, ...local.refs.filter(value => value !== ref)];
+    const sources = choice.joint ? local.sampleRefs! : local.refs;
+    const evidence: [string, ...string[]] = [ref, ...sources.filter(value => value !== ref)];
     const facts = { routeSupported: false, eligibleProbe: true, knownInteraction: false, mode };
     const decision = await decide?.run({ situation: facts }, { signal });
     if (decision?.result !== 'P05') return null;
@@ -273,7 +276,7 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
       sicSituationCard: { strategy: 'P05', need: layout.terminals ? 'Find one setting that activates all terminal lamps'
         : 'Combine switch settings that activate the final lamp', mode, situation, agenda: [], evidence,
         triggerCard: decision.receipt.workflow, control: box, receivers, cascadeGates: layout.gates.map(gate => gate.box),
-        distance: choice.distance, logicAlternatives: choice.hypotheses },
+        distance: choice.distance, logicAlternatives: choice.hypotheses, ...(choice.joint ? { joint: choice.joint } : {}) },
       question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
       compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${parent}`] }],
       sicLocalDecision: { strategy: 'P05', objective: { id, label, parent }, need },
@@ -398,6 +401,7 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
           !== JSON.stringify([returned.lamp, returned.lamps, returned.active, returned.ports]);
         const matched = returned?.setting === choice.setting;
         cascade = { ...local, samples: returned && !prior ? [...local.samples, returned] : local.samples,
+          ...(local.sampleRefs && returned && !prior ? { sampleRefs: [...local.sampleRefs, ref] } : {}),
           refs: [...local.refs.slice(-5), ref], blocked: matched ? local.blocked : [...local.blocked, `${current.setting}:${choice.index}`],
           previousChoice: matched && !inconsistent ? { goalSetting: choice.ranking.goalSetting, nextSetting: choice.setting,
             distance: choice.distance, hypotheses: choice.hypotheses, sampleCount: local.samples.length,

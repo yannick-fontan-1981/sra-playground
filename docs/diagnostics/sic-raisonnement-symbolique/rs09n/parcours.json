@@ -1,0 +1,2335 @@
+[
+  {
+    "code": "GARE",
+    "revision": "dbfb5de97818c5f1f1600738ab56d4990bb4295d",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 7,
+          "limit": 80,
+          "hash": "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 9,
+          "limit": 80,
+          "hash": "cbf5e59a0e7da0267b2ce19bfbd9cf51aed6d61d71d01529f55f6b3c138a16b5"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "8a654395ddd0f33239bc9ed3a9074da6fb4545b819e3f8ec3c59da92d5cfb277"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 16,
+          "limit": 80,
+          "hash": "b62fbacbe5f3e2c9ac292121bec103c045ca02d69cdccbc0a9e0a64c260c4439"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 16,
+          "limit": 80,
+          "hash": "1702f3d7cc85f353ba05208843723eca6dff35824cef26715710d8fbf2085501"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 6,
+          "limit": 80,
+          "hash": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d"
+        }
+      ]
+    },
+    "current": {
+      "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 7,
+          "limit": 80,
+          "hash": "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 9,
+          "limit": 80,
+          "hash": "cbf5e59a0e7da0267b2ce19bfbd9cf51aed6d61d71d01529f55f6b3c138a16b5"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "8a654395ddd0f33239bc9ed3a9074da6fb4545b819e3f8ec3c59da92d5cfb277"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 16,
+          "limit": 80,
+          "hash": "b62fbacbe5f3e2c9ac292121bec103c045ca02d69cdccbc0a9e0a64c260c4439"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 16,
+          "limit": 80,
+          "hash": "1702f3d7cc85f353ba05208843723eca6dff35824cef26715710d8fbf2085501"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 6,
+          "limit": 80,
+          "hash": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 56,
+    "durations": [
+      4682,
+      5592,
+      1027,
+      9354,
+      9021,
+      2595
+    ],
+    "commands": [
+      "ACTION6:4,23",
+      "ACTION6:44,13",
+      "ACTION6:54,13",
+      "ACTION6:9,13",
+      "ACTION6:34,23",
+      "ACTION6:54,13",
+      "ACTION6:4,13",
+      "ACTION6:6,13",
+      "ACTION6:16,23",
+      "ACTION6:6,23",
+      "ACTION6:44,13",
+      "ACTION6:39,23",
+      "ACTION6:54,13",
+      "ACTION6:21,13",
+      "ACTION6:59,13",
+      "ACTION6:11,13",
+      "ACTION6:49,13",
+      "ACTION6:49,43",
+      "ACTION6:19,53",
+      "ACTION6:29,43",
+      "ACTION6:19,33",
+      "ACTION6:9,43",
+      "ACTION6:29,43",
+      "ACTION6:9,53",
+      "ACTION6:39,43",
+      "ACTION6:49,33",
+      "ACTION6:49,53",
+      "ACTION6:9,43",
+      "ACTION6:9,33",
+      "ACTION6:49,33",
+      "ACTION6:59,53",
+      "ACTION6:49,23",
+      "ACTION6:59,13",
+      "ACTION6:34,53",
+      "ACTION6:59,13",
+      "ACTION6:39,33",
+      "ACTION6:59,43",
+      "ACTION6:59,33",
+      "ACTION6:29,33",
+      "ACTION6:59,23",
+      "ACTION6:19,23",
+      "ACTION6:54,33",
+      "ACTION6:29,43",
+      "ACTION6:14,23",
+      "ACTION6:34,13",
+      "ACTION6:29,33",
+      "ACTION6:4,13",
+      "ACTION6:54,43",
+      "ACTION6:49,23",
+      "ACTION6:54,33",
+      "ACTION6:49,33",
+      "ACTION6:49,43",
+      "ACTION6:9,33",
+      "ACTION6:59,33",
+      "ACTION6:54,43",
+      "ACTION6:14,33"
+    ],
+    "C16": {
+      "read": 3,
+      "proposed": 3,
+      "executed": 3,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C13": {
+      "read": 3,
+      "proposed": 3,
+      "executed": 3,
+      "compared": 0,
+      "decisive": 0
+    },
+    "phases": [
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+        "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:0f1269a079c057c2",
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:0f1269a079c057c2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c"
+        ],
+        "family": "sic_follow_visible_rail_transfers",
+        "index": 0,
+        "order": 54,
+        "level": 6,
+        "revision": 54,
+        "command": "ACTION6:59,33",
+        "question": "[{\"source\":\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c\",\"input\":\"11,6\",\"subject\":\"[\\\"train/2\\\",\\\"train/3\\\"]\",\"conditional\":\"transfer\",\"independent\":\"absent\",\"contrast\":true}]",
+        "phase": "intervention",
+        "rules": [
+          "C16",
+          "C13"
+        ],
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+        "matched": true,
+        "closed": true,
+        "credit": false
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+        "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6"
+        ],
+        "family": "sic_follow_visible_rail_transfers",
+        "index": 0,
+        "order": 55,
+        "level": 6,
+        "revision": 55,
+        "command": "ACTION6:54,43",
+        "question": "[{\"source\":\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6\",\"input\":\"10,8\",\"subject\":\"[\\\"train/3\\\",\\\"train/2\\\"]\",\"conditional\":\"transfer\",\"independent\":\"absent\",\"contrast\":true}]",
+        "phase": "intervention",
+        "rules": [
+          "C16",
+          "C13"
+        ],
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+        "matched": true,
+        "closed": true,
+        "credit": false
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+        "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144"
+        ],
+        "family": "sic_follow_visible_rail_transfers",
+        "index": 0,
+        "order": 56,
+        "level": 6,
+        "revision": 56,
+        "command": "ACTION6:14,33",
+        "question": "[{\"source\":\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144\",\"input\":\"2,6\",\"subject\":\"[\\\"train/2\\\",\\\"train/3\\\"]\",\"conditional\":\"transfer\",\"independent\":\"absent\",\"contrast\":true}]",
+        "phase": "intervention",
+        "rules": [
+          "C16",
+          "C13"
+        ],
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:208120fd4de0e660",
+        "matched": true,
+        "closed": true,
+        "credit": true
+      }
+    ],
+    "rows": [
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:19:frame:351f2addcb582a07",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 49,
+            "y": 43
+          }
+        },
+        "move": {
+          "train": 3,
+          "rail": {
+            "col": 9,
+            "row": 8
+          },
+          "col": 2,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+                "terms": [
+                  "effet",
+                  "train/3",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/3"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+            "from": "train/2",
+            "to": "train/3",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+          "default": "9,8",
+          "selected": {
+            "input": "9,8",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "9,8",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/2",
+            "to": "train/3",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 18,
+        "level": 3,
+        "gesture": 2
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:22225cc6b4357c0f",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:22:frame:5cd351f396193201",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 19,
+            "y": 33
+          }
+        },
+        "move": {
+          "train": 2,
+          "rail": {
+            "col": 3,
+            "row": 6
+          },
+          "col": 1,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:22225cc6b4357c0f",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:22225cc6b4357c0f",
+                "terms": [
+                  "effet",
+                  "train/5",
+                  "train/3"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:22225cc6b4357c0f",
+                "terms": [
+                  "peutAgir",
+                  "train/3"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/3"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/3",
+                "train/5"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:22225cc6b4357c0f",
+            "from": "train/3",
+            "to": "train/5",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:22225cc6b4357c0f",
+          "default": "3,6",
+          "selected": {
+            "input": "3,6",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "3,6",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/3",
+            "to": "train/5",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 21,
+        "level": 4,
+        "gesture": 3
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:badc8c9515590d7b",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:5e897ce56cd78f68",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 29,
+            "y": 43
+          }
+        },
+        "move": {
+          "train": 3,
+          "rail": {
+            "col": 5,
+            "row": 8
+          },
+          "col": 3,
+          "travel": 2
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:badc8c9515590d7b",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:badc8c9515590d7b",
+                "terms": [
+                  "effet",
+                  "train/3",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:badc8c9515590d7b",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/3"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:badc8c9515590d7b",
+            "from": "train/2",
+            "to": "train/3",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:badc8c9515590d7b",
+          "default": "5,8",
+          "selected": {
+            "input": "5,8",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "5,8",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/2",
+            "to": "train/3",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 23,
+        "level": 4,
+        "gesture": 5
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:33b88a805adc79b0",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:26:frame:4b25a5a05a0fdf62",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 39,
+            "y": 43
+          }
+        },
+        "move": {
+          "train": 4,
+          "rail": {
+            "col": 7,
+            "row": 8
+          },
+          "col": 7,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:33b88a805adc79b0",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:33b88a805adc79b0",
+                "terms": [
+                  "effet",
+                  "train/5",
+                  "train/3"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:33b88a805adc79b0",
+                "terms": [
+                  "peutAgir",
+                  "train/3"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/3"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/3",
+                "train/5"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:33b88a805adc79b0",
+            "from": "train/3",
+            "to": "train/5",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:33b88a805adc79b0",
+          "default": "7,8",
+          "selected": {
+            "input": "7,8",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "7,8",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/3",
+            "to": "train/5",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 25,
+        "level": 4,
+        "gesture": 7
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:292a87684c8bd509",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0d261146d8a1d6e3",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 49,
+            "y": 53
+          }
+        },
+        "move": {
+          "train": 5,
+          "rail": {
+            "col": 9,
+            "row": 10
+          },
+          "col": 5,
+          "travel": 4
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:292a87684c8bd509",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:292a87684c8bd509",
+                "terms": [
+                  "effet",
+                  "train/2",
+                  "train/4"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:292a87684c8bd509",
+                "terms": [
+                  "peutAgir",
+                  "train/4"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/4"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/4",
+                "train/2"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:292a87684c8bd509",
+            "from": "train/4",
+            "to": "train/2",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:292a87684c8bd509",
+          "default": "9,10",
+          "selected": {
+            "input": "9,10",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "9,10",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/4",
+            "to": "train/2",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 27,
+        "level": 4,
+        "gesture": 9
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0d261146d8a1d6e3",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:4e17a5ce8421a10c",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 9,
+            "y": 43
+          }
+        },
+        "move": {
+          "train": 3,
+          "rail": {
+            "col": 1,
+            "row": 8
+          },
+          "col": 1,
+          "travel": 2
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0d261146d8a1d6e3",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0d261146d8a1d6e3",
+                "terms": [
+                  "effet",
+                  "train/4",
+                  "train/5"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0d261146d8a1d6e3",
+                "terms": [
+                  "peutAgir",
+                  "train/5"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/5"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/5",
+                "train/4"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0d261146d8a1d6e3",
+            "from": "train/5",
+            "to": "train/4",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:0d261146d8a1d6e3",
+          "default": "1,8",
+          "selected": {
+            "input": "1,8",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "1,8",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/5",
+            "to": "train/4",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 28,
+        "level": 4,
+        "gesture": 10
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:82c68c8db30b05bd",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:25d31be124d62595",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 49,
+            "y": 33
+          }
+        },
+        "move": {
+          "train": 2,
+          "rail": {
+            "col": 9,
+            "row": 6
+          },
+          "col": 7,
+          "travel": 6
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:82c68c8db30b05bd",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:82c68c8db30b05bd",
+                "terms": [
+                  "effet",
+                  "train/3",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:82c68c8db30b05bd",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/3"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:82c68c8db30b05bd",
+            "from": "train/2",
+            "to": "train/3",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:82c68c8db30b05bd",
+          "default": "9,6",
+          "selected": {
+            "input": "9,6",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "9,6",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/2",
+            "to": "train/3",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 30,
+        "level": 4,
+        "gesture": 12
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:25d31be124d62595",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:224ee7e499faf16b",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 59,
+            "y": 53
+          }
+        },
+        "move": {
+          "train": 5,
+          "rail": {
+            "col": 11,
+            "row": 10
+          },
+          "col": 7,
+          "travel": 2
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:25d31be124d62595",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:25d31be124d62595",
+                "terms": [
+                  "effet",
+                  "train/2",
+                  "train/4"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:25d31be124d62595",
+                "terms": [
+                  "peutAgir",
+                  "train/4"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/4"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/4",
+                "train/2"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:25d31be124d62595",
+            "from": "train/4",
+            "to": "train/2",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:25d31be124d62595",
+          "default": "11,10",
+          "selected": {
+            "input": "11,10",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "11,10",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/4",
+            "to": "train/2",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 31,
+        "level": 4,
+        "gesture": 13
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:224ee7e499faf16b",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:e14df903c3d2d356",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 49,
+            "y": 23
+          }
+        },
+        "move": {
+          "train": 1,
+          "rail": {
+            "col": 9,
+            "row": 4
+          },
+          "col": 7,
+          "travel": 5
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:224ee7e499faf16b",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:224ee7e499faf16b",
+                "terms": [
+                  "effet",
+                  "train/4",
+                  "train/5"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:224ee7e499faf16b",
+                "terms": [
+                  "peutAgir",
+                  "train/5"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/5"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/5",
+                "train/4"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:224ee7e499faf16b",
+            "from": "train/5",
+            "to": "train/4",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:224ee7e499faf16b",
+          "default": "9,4",
+          "selected": {
+            "input": "9,4",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "9,4",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/5",
+            "to": "train/4",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 32,
+        "level": 4,
+        "gesture": 14
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:97d0e86824e677da",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:7abb100a1b9426e9",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 59,
+            "y": 43
+          }
+        },
+        "move": {
+          "train": 5,
+          "rail": {
+            "col": 11,
+            "row": 8
+          },
+          "col": 7,
+          "travel": 2
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:97d0e86824e677da",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:97d0e86824e677da",
+                "terms": [
+                  "effet",
+                  "train/5",
+                  "train/3"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:97d0e86824e677da",
+                "terms": [
+                  "peutAgir",
+                  "train/3"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/3"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/3",
+                "train/5"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:97d0e86824e677da",
+            "from": "train/3",
+            "to": "train/5",
+            "inputs": [
+              "8,6"
+            ]
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:97d0e86824e677da",
+          "default": "11,8",
+          "selected": {
+            "input": "11,8",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "11,8",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/3",
+            "to": "train/5",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 37,
+        "level": 5,
+        "gesture": 3
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:fea25cf4110f39d1",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:57f8388aa1202380",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 29,
+            "y": 33
+          }
+        },
+        "move": {
+          "train": 3,
+          "rail": {
+            "col": 5,
+            "row": 6
+          },
+          "col": 5,
+          "travel": 2
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:fea25cf4110f39d1",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:fea25cf4110f39d1",
+                "terms": [
+                  "effet",
+                  "train/3",
+                  "train/5"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:fea25cf4110f39d1",
+                "terms": [
+                  "peutAgir",
+                  "train/5"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/5"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/5",
+                "train/3"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:fea25cf4110f39d1",
+            "from": "train/5",
+            "to": "train/3",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:fea25cf4110f39d1",
+          "default": "5,6",
+          "selected": {
+            "input": "5,6",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "5,6",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/5",
+            "to": "train/3",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 39,
+        "level": 5,
+        "gesture": 5
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:5a69b0bc387a4d29",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 19,
+            "y": 23
+          }
+        },
+        "move": {
+          "train": 2,
+          "rail": {
+            "col": 3,
+            "row": 4
+          },
+          "col": 3,
+          "travel": 4
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:5a69b0bc387a4d29",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:5a69b0bc387a4d29",
+                "terms": [
+                  "effet",
+                  "train/1",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:5a69b0bc387a4d29",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/1"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:5a69b0bc387a4d29",
+            "from": "train/2",
+            "to": "train/1",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:5a69b0bc387a4d29",
+          "default": "3,4",
+          "selected": {
+            "input": "3,4",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "3,4",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/2",
+            "to": "train/1",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 41,
+        "level": 5,
+        "gesture": 7
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:237bee3c50ba4e5a",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 54,
+            "y": 33
+          }
+        },
+        "move": {
+          "train": 3,
+          "rail": {
+            "col": 10,
+            "row": 6
+          },
+          "col": 6,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+                "terms": [
+                  "effet",
+                  "train/2",
+                  "train/3"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+                "terms": [
+                  "peutAgir",
+                  "train/3"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/3"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/3",
+                "train/2"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+            "from": "train/3",
+            "to": "train/2",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:e17f87d055588c71",
+          "default": "10,6",
+          "selected": {
+            "input": "10,6",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "10,6",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/3",
+            "to": "train/2",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 42,
+        "level": 5,
+        "gesture": 8
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:bffba5733c00dc64",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 14,
+            "y": 23
+          }
+        },
+        "move": {
+          "train": 2,
+          "rail": {
+            "col": 2,
+            "row": 4
+          },
+          "col": 2,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+                "terms": [
+                  "effet",
+                  "train/3",
+                  "train/5"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+                "terms": [
+                  "peutAgir",
+                  "train/5"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/5"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/5",
+                "train/3"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+            "from": "train/5",
+            "to": "train/3",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:a6b8b334bb058cd5",
+          "default": "2,4",
+          "selected": {
+            "input": "2,4",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "2,4",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/5",
+            "to": "train/3",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 44,
+        "level": 5,
+        "gesture": 10
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:d68540804fd001ec",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:58d14dfa39bfbc14",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 54,
+            "y": 43
+          }
+        },
+        "move": {
+          "train": 5,
+          "rail": {
+            "col": 10,
+            "row": 8
+          },
+          "col": 6,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:d68540804fd001ec",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:d68540804fd001ec",
+                "terms": [
+                  "effet",
+                  "train/0",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:d68540804fd001ec",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/0"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:d68540804fd001ec",
+            "from": "train/2",
+            "to": "train/0",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:d68540804fd001ec",
+          "default": "10,8",
+          "selected": {
+            "input": "10,8",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "10,8",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/2",
+            "to": "train/0",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 48,
+        "level": 5,
+        "gesture": 14
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cb78e0eeddccb353",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:a4649abda48454d6",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 54,
+            "y": 33
+          }
+        },
+        "move": {
+          "train": 3,
+          "rail": {
+            "col": 10,
+            "row": 6
+          },
+          "col": 6,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cb78e0eeddccb353",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cb78e0eeddccb353",
+                "terms": [
+                  "effet",
+                  "train/2",
+                  "train/3"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cb78e0eeddccb353",
+                "terms": [
+                  "peutAgir",
+                  "train/3"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/3"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/3",
+                "train/2"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cb78e0eeddccb353",
+            "from": "train/3",
+            "to": "train/2",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cb78e0eeddccb353",
+          "default": "10,6",
+          "selected": {
+            "input": "10,6",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "10,6",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/3",
+            "to": "train/2",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 50,
+        "level": 5,
+        "gesture": 16
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:68de9542716c0c18",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:0f1269a079c057c2",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 49,
+            "y": 43
+          }
+        },
+        "move": {
+          "train": 3,
+          "rail": {
+            "col": 9,
+            "row": 8
+          },
+          "col": 4,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:68de9542716c0c18",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:68de9542716c0c18",
+                "terms": [
+                  "effet",
+                  "train/3",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:68de9542716c0c18",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/3"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:68de9542716c0c18",
+            "from": "train/2",
+            "to": "train/3",
+            "inputs": []
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:68de9542716c0c18",
+          "default": "9,8",
+          "selected": {
+            "input": "9,8",
+            "tests": [],
+            "distinguishes": 0
+          },
+          "options": [
+            {
+              "input": "9,8",
+              "tests": [],
+              "distinguishes": 0
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/2",
+            "to": "train/3",
+            "status": "untested"
+          }
+        ],
+        "reactions": [],
+        "order": 52,
+        "level": 6,
+        "gesture": 2
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 59,
+            "y": 33
+          }
+        },
+        "move": {
+          "train": 2,
+          "rail": {
+            "col": 11,
+            "row": 6
+          },
+          "col": 5,
+          "travel": 4
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+                "terms": [
+                  "effet",
+                  "train/1",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/1"
+              ]
+            ]
+          },
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+                "terms": [
+                  "effet",
+                  "train/3",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/3"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+            "from": "train/2",
+            "to": "train/1",
+            "inputs": []
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+            "from": "train/2",
+            "to": "train/3",
+            "inputs": [
+              "8,6",
+              "10,6",
+              "11,6"
+            ]
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+          "default": "11,6",
+          "selected": {
+            "input": "11,6",
+            "tests": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+                "input": "11,6",
+                "subject": "[\"train/2\",\"train/3\"]",
+                "conditional": "transfer",
+                "independent": "absent",
+                "contrast": true
+              }
+            ],
+            "distinguishes": 1
+          },
+          "options": [
+            {
+              "input": "11,6",
+              "tests": [
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+                  "input": "11,6",
+                  "subject": "[\"train/2\",\"train/3\"]",
+                  "conditional": "transfer",
+                  "independent": "absent",
+                  "contrast": true
+                }
+              ],
+              "distinguishes": 1
+            }
+          ]
+        },
+        "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:0f1269a079c057c2",
+        "choice": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:0f1269a079c057c2",
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+          "changed": false,
+          "predictions": [
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+              "input": "11,6",
+              "subject": "[\"train/2\",\"train/3\"]",
+              "conditional": "transfer",
+              "independent": "absent",
+              "contrast": true
+            }
+          ],
+          "recipients": [
+            {
+              "row": 8,
+              "col": 4,
+              "length": 6,
+              "bays": [
+                {
+                  "box": "111100111",
+                  "slot": null,
+                  "alreadyFilled": true
+                },
+                {
+                  "box": null,
+                  "slot": "111100111",
+                  "alreadyFilled": false
+                },
+                {
+                  "box": null,
+                  "slot": "111010010",
+                  "alreadyFilled": false
+                },
+                {
+                  "box": "111100111",
+                  "slot": null,
+                  "alreadyFilled": true
+                }
+              ]
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/2",
+            "to": "train/1",
+            "status": "untested"
+          },
+          {
+            "from": "train/2",
+            "to": "train/3",
+            "status": "observed"
+          }
+        ],
+        "reactions": [
+          {
+            "subject": "[\"train/2\",\"train/3\"]",
+            "result": "conditional-only"
+          }
+        ],
+        "order": 54,
+        "level": 6,
+        "gesture": 4
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 54,
+            "y": 43
+          }
+        },
+        "move": {
+          "train": 3,
+          "rail": {
+            "col": 10,
+            "row": 8
+          },
+          "col": 5,
+          "travel": 1
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+                "terms": [
+                  "effet",
+                  "train/2",
+                  "train/3"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+                "terms": [
+                  "peutAgir",
+                  "train/3"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/3"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/3",
+                "train/2"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+            "from": "train/3",
+            "to": "train/2",
+            "inputs": [
+              "2,8",
+              "3,8",
+              "10,8"
+            ]
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+          "default": "10,8",
+          "selected": {
+            "input": "10,8",
+            "tests": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+                "input": "10,8",
+                "subject": "[\"train/3\",\"train/2\"]",
+                "conditional": "transfer",
+                "independent": "absent",
+                "contrast": true
+              }
+            ],
+            "distinguishes": 1
+          },
+          "options": [
+            {
+              "input": "10,8",
+              "tests": [
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+                  "input": "10,8",
+                  "subject": "[\"train/3\",\"train/2\"]",
+                  "conditional": "transfer",
+                  "independent": "absent",
+                  "contrast": true
+                }
+              ],
+              "distinguishes": 1
+            }
+          ]
+        },
+        "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+        "choice": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:4d583196ee7c214c",
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+          "changed": false,
+          "predictions": [
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+              "input": "10,8",
+              "subject": "[\"train/3\",\"train/2\"]",
+              "conditional": "transfer",
+              "independent": "absent",
+              "contrast": true
+            }
+          ],
+          "recipients": [
+            {
+              "row": 6,
+              "col": 5,
+              "length": 7,
+              "bays": [
+                {
+                  "box": null,
+                  "slot": null,
+                  "alreadyFilled": false
+                },
+                {
+                  "box": null,
+                  "slot": null,
+                  "alreadyFilled": false
+                },
+                {
+                  "box": "100100111",
+                  "slot": null,
+                  "alreadyFilled": true
+                },
+                {
+                  "box": null,
+                  "slot": null,
+                  "alreadyFilled": false
+                },
+                {
+                  "box": "111100111",
+                  "slot": null,
+                  "alreadyFilled": true
+                }
+              ]
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/3",
+            "to": "train/2",
+            "status": "observed"
+          }
+        ],
+        "reactions": [
+          {
+            "subject": "[\"train/3\",\"train/2\"]",
+            "result": "conditional-only"
+          }
+        ],
+        "order": 55,
+        "level": 6,
+        "gesture": 5
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:208120fd4de0e660",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 14,
+            "y": 33
+          }
+        },
+        "move": {
+          "train": 2,
+          "rail": {
+            "col": 2,
+            "row": 6
+          },
+          "col": 2,
+          "travel": 3
+        },
+        "questions": [
+          {
+            "id": "C16",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+                "terms": [
+                  "effet",
+                  "train/3",
+                  "train/2"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+                "terms": [
+                  "peutAgir",
+                  "train/2"
+                ]
+              }
+            ],
+            "probe": [
+              "solliciter",
+              "train/2"
+            ],
+            "forecasts": [
+              [
+                "effet",
+                "train/2",
+                "train/3"
+              ]
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+            "from": "train/2",
+            "to": "train/3",
+            "inputs": [
+              "2,6",
+              "4,6"
+            ]
+          }
+        ],
+        "comparison": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+          "default": "2,6",
+          "selected": {
+            "input": "2,6",
+            "tests": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+                "input": "2,6",
+                "subject": "[\"train/2\",\"train/3\"]",
+                "conditional": "transfer",
+                "independent": "absent",
+                "contrast": true
+              }
+            ],
+            "distinguishes": 1
+          },
+          "options": [
+            {
+              "input": "2,6",
+              "tests": [
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+                  "input": "2,6",
+                  "subject": "[\"train/2\",\"train/3\"]",
+                  "conditional": "transfer",
+                  "independent": "absent",
+                  "contrast": true
+                }
+              ],
+              "distinguishes": 1
+            }
+          ]
+        },
+        "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+        "choice": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:7790e5c1078187f6",
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+          "changed": false,
+          "predictions": [
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:d8d9bf2c21766144",
+              "input": "2,6",
+              "subject": "[\"train/2\",\"train/3\"]",
+              "conditional": "transfer",
+              "independent": "absent",
+              "contrast": true
+            }
+          ],
+          "recipients": [
+            {
+              "row": 8,
+              "col": 5,
+              "length": 6,
+              "bays": [
+                {
+                  "box": null,
+                  "slot": null,
+                  "alreadyFilled": false
+                },
+                {
+                  "box": null,
+                  "slot": "111100111",
+                  "alreadyFilled": false
+                },
+                {
+                  "box": "111010010",
+                  "slot": null,
+                  "alreadyFilled": true
+                },
+                {
+                  "box": "111100111",
+                  "slot": null,
+                  "alreadyFilled": true
+                }
+              ]
+            }
+          ]
+        },
+        "responses": [
+          {
+            "from": "train/2",
+            "to": "train/3",
+            "status": "observed"
+          }
+        ],
+        "reactions": [
+          {
+            "subject": "[\"train/2\",\"train/3\"]",
+            "result": "conditional-only"
+          }
+        ],
+        "order": 56,
+        "level": 6,
+        "gesture": 6
+      }
+    ]
+  }
+]

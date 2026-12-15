@@ -1,0 +1,160 @@
+[
+  {
+    "game": "SS15",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:aab3bc1cd2941bbe",
+    "action": {
+      "id": 1
+    },
+    "comparison": {
+      "initial": {
+        "steps": 71,
+        "selections": 8,
+        "gestures": 79,
+        "batches": 620
+      },
+      "favorHeld": {
+        "steps": 62,
+        "selections": 6,
+        "gestures": 68,
+        "batches": 66
+      },
+      "firstStable": {
+        "pilot": 7,
+        "native": 63
+      }
+    },
+    "withRelease": {
+      "question": {
+        "id": "C25",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:aab3bc1cd2941bbe",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:aab3bc1cd2941bbe",
+            "terms": [
+              "actif",
+              "524"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:aab3bc1cd2941bbe",
+            "terms": [
+              "actif",
+              "709"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:aab3bc1cd2941bbe",
+            "terms": [
+              "libérable",
+              "709"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:aab3bc1cd2941bbe",
+            "terms": [
+              "indiceLien",
+              "709",
+              "524"
+            ]
+          }
+        ],
+        "probe": [
+          "relâcher",
+          "709"
+        ],
+        "forecasts": [
+          [
+            "désactivation",
+            "524"
+          ],
+          [
+            "maintien",
+            "524"
+          ]
+        ]
+      },
+      "operation": "ACTION1"
+    },
+    "withoutRelease": null
+  },
+  {
+    "game": "SS13",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:07ff17a80b0f65ad",
+    "action": {
+      "id": 4
+    },
+    "comparison": {
+      "initial": {
+        "steps": 77,
+        "selections": 8,
+        "gestures": 85,
+        "batches": 394
+      },
+      "favorHeld": {
+        "steps": 75,
+        "selections": 9,
+        "gestures": 84,
+        "batches": 370
+      },
+      "firstStable": {
+        "pilot": null,
+        "native": null
+      }
+    },
+    "withRelease": {
+      "question": {
+        "id": "C25",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:07ff17a80b0f65ad",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:07ff17a80b0f65ad",
+            "terms": [
+              "actif",
+              "272"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:07ff17a80b0f65ad",
+            "terms": [
+              "actif",
+              "333"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:07ff17a80b0f65ad",
+            "terms": [
+              "libérable",
+              "333"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:07ff17a80b0f65ad",
+            "terms": [
+              "indiceLien",
+              "333",
+              "272"
+            ]
+          }
+        ],
+        "probe": [
+          "relâcher",
+          "333"
+        ],
+        "forecasts": [
+          [
+            "désactivation",
+            "272"
+          ],
+          [
+            "maintien",
+            "272"
+          ]
+        ]
+      },
+      "operation": "ACTION4"
+    },
+    "withoutRelease": null
+  }
+]

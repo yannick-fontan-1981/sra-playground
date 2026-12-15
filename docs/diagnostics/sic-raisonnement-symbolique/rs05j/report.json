@@ -1,0 +1,352 @@
+{
+  "sha": "ba0edc695b7c63fbe11d11e444f3745e5b0f7651",
+  "fix": "2f57a87994abf20f276d642d26022843651a803b",
+  "reference": "16918e2f347e6867402e1969d451fb6fcb2ab640",
+  "games": [
+    {
+      "code": "COMB",
+      "source": "ba0edc695b7c63fbe11d11e444f3745e5b0f7651",
+      "before": {
+        "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+        "perLevel": [
+          8,
+          7,
+          11,
+          15,
+          23,
+          26
+        ],
+        "actions": 90
+      },
+      "run": {
+        "off": "",
+        "actions": 85,
+        "levels": 6,
+        "trace": "57da35f793e781db8ff5cfd7112d68d7b69de954b223c9dd79c8b82dba44899d",
+        "perLevel": [
+          3,
+          7,
+          11,
+          15,
+          23,
+          26
+        ],
+        "ms": 18875,
+        "trials": [
+          {
+            "order": 2,
+            "level": 1,
+            "from": [
+              4,
+              4
+            ],
+            "to": [
+              9,
+              4
+            ],
+            "source": "ACTION1",
+            "action": "ACTION6:38,20",
+            "protect": 0,
+            "credit": false,
+            "returned": [
+              9,
+              8
+            ],
+            "verdicts": {
+              "selective": "confirmed",
+              "coupled": "contradicted"
+            }
+          },
+          {
+            "order": 3,
+            "level": 1,
+            "from": [
+              9,
+              4
+            ],
+            "to": [
+              9,
+              8
+            ],
+            "source": "ACTION6:38,20",
+            "action": "ACTION6:24,20",
+            "protect": 1,
+            "credit": true
+          }
+        ]
+      },
+      "controls": [
+        {
+          "off": "C08",
+          "actions": 8,
+          "levels": 1,
+          "trace": "20b99f9a68d710d8c7bc0927b2b8b9eecc20f6b7f05a8047181dfc9e03e09fdc",
+          "perLevel": [
+            8
+          ],
+          "ms": 2855,
+          "trials": []
+        },
+        {
+          "off": "C25",
+          "actions": 8,
+          "levels": 1,
+          "trace": "20b99f9a68d710d8c7bc0927b2b8b9eecc20f6b7f05a8047181dfc9e03e09fdc",
+          "perLevel": [
+            8
+          ],
+          "ms": 2835,
+          "trials": []
+        },
+        {
+          "off": "C13",
+          "actions": 8,
+          "levels": 1,
+          "trace": "20b99f9a68d710d8c7bc0927b2b8b9eecc20f6b7f05a8047181dfc9e03e09fdc",
+          "perLevel": [
+            8
+          ],
+          "ms": 2822,
+          "trials": []
+        }
+      ],
+      "saved": 5
+    },
+    {
+      "code": "TEQU",
+      "source": "2f57a87994abf20f276d642d26022843651a803b",
+      "before": {
+        "trace": "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9",
+        "perLevel": [
+          8,
+          18,
+          23,
+          22,
+          15,
+          20
+        ],
+        "actions": 106
+      },
+      "run": {
+        "off": "",
+        "actions": 93,
+        "levels": 6,
+        "trace": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271",
+        "perLevel": [
+          8,
+          17,
+          19,
+          18,
+          13,
+          18
+        ],
+        "ms": 50325,
+        "trials": [
+          {
+            "order": 13,
+            "level": 2,
+            "from": [
+              9,
+              7,
+              6
+            ],
+            "to": [
+              9,
+              5,
+              6
+            ],
+            "source": "ACTION2",
+            "original": "ACTION6:14,6",
+            "action": "ACTION5",
+            "protect": 0,
+            "baseline": 8,
+            "best": 7,
+            "credit": false,
+            "returned": [
+              9,
+              5,
+              5
+            ],
+            "verdicts": {
+              "selective": "confirmed",
+              "coupled": "contradicted"
+            }
+          },
+          {
+            "order": 29,
+            "level": 3,
+            "from": [
+              0,
+              7,
+              8
+            ],
+            "to": [
+              0,
+              7,
+              7
+            ],
+            "source": "ACTION5",
+            "original": "ACTION2",
+            "action": "ACTION5",
+            "protect": 0,
+            "baseline": 13,
+            "best": 9,
+            "credit": false,
+            "returned": [
+              0,
+              7,
+              6
+            ],
+            "verdicts": {
+              "selective": "confirmed",
+              "coupled": "contradicted"
+            }
+          },
+          {
+            "order": 50,
+            "level": 4,
+            "from": [
+              0,
+              5,
+              8
+            ],
+            "to": [
+              0,
+              5,
+              7
+            ],
+            "source": "ACTION5",
+            "original": "ACTION1",
+            "action": "ACTION5",
+            "protect": 0,
+            "baseline": 10,
+            "best": 6,
+            "credit": false,
+            "returned": [
+              0,
+              5,
+              6
+            ],
+            "verdicts": {
+              "selective": "confirmed",
+              "coupled": "contradicted"
+            }
+          },
+          {
+            "order": 64,
+            "level": 5,
+            "from": [
+              0,
+              7,
+              9
+            ],
+            "to": [
+              0,
+              7,
+              8
+            ],
+            "source": "ACTION5",
+            "original": "ACTION6:46,6",
+            "action": "ACTION5",
+            "protect": 0,
+            "baseline": 7,
+            "best": 5,
+            "credit": false,
+            "returned": [
+              0,
+              7,
+              7
+            ],
+            "verdicts": {
+              "selective": "confirmed",
+              "coupled": "contradicted"
+            }
+          },
+          {
+            "order": 80,
+            "level": 6,
+            "from": [
+              11,
+              5,
+              8
+            ],
+            "to": [
+              11,
+              5,
+              7
+            ],
+            "source": "ACTION5",
+            "original": "ACTION1",
+            "action": "ACTION3",
+            "protect": 1,
+            "baseline": 10,
+            "best": 8,
+            "credit": false,
+            "returned": [
+              10,
+              5,
+              7
+            ],
+            "verdicts": {
+              "selective": "confirmed",
+              "coupled": "contradicted"
+            }
+          }
+        ]
+      },
+      "controls": [
+        {
+          "off": "all",
+          "actions": 106,
+          "levels": 6,
+          "trace": "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9",
+          "perLevel": [
+            8,
+            18,
+            23,
+            22,
+            15,
+            20
+          ],
+          "ms": 57723,
+          "trials": []
+        }
+      ],
+      "saved": 13
+    },
+    {
+      "code": "RSWP",
+      "source": "ba0edc695b7c63fbe11d11e444f3745e5b0f7651",
+      "before": {
+        "trace": "4fb20580a611b668663c3bac9fdb83ffb0454a6541c53edb59572be442d5659d",
+        "perLevel": [
+          3,
+          8,
+          8,
+          11,
+          30,
+          50
+        ],
+        "actions": 110
+      },
+      "run": {
+        "off": "",
+        "actions": 110,
+        "levels": 6,
+        "trace": "4fb20580a611b668663c3bac9fdb83ffb0454a6541c53edb59572be442d5659d",
+        "perLevel": [
+          3,
+          8,
+          8,
+          11,
+          30,
+          50
+        ],
+        "ms": 58747,
+        "trials": []
+      },
+      "controls": [],
+      "saved": 0
+    }
+  ]
+}

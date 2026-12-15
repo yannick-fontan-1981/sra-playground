@@ -1,0 +1,415 @@
+[
+  {
+    "code": "SS10",
+    "sha": "e2196ee5346e25a53a3703a1bd6d255e7a1f003e",
+    "previous": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "matched": 134,
+    "actions": 134,
+    "starts": 55,
+    "advice": 21,
+    "issued": 0,
+    "before": {
+      "C08": 21,
+      "C25": 3
+    },
+    "after": {
+      "C17": 40
+    },
+    "linked": {},
+    "compared": {},
+    "decisive": {},
+    "operations": {
+      "P04": 42,
+      "P28": 134,
+      "P18": 23,
+      "P08": 4,
+      "P29": 4,
+      "P30": 1,
+      "P32": 1
+    },
+    "levels": [
+      {
+        "level": 1,
+        "cap": 160,
+        "ms": 20773,
+        "limit": 270000,
+        "hash": "6972e66304f317c49feacd0f5e4670b5e13ff4e21eb4a2d3598c42c7cd5c0c63",
+        "actions": 73,
+        "starts": 34,
+        "advice": 0,
+        "issued": 0,
+        "before": {},
+        "after": {
+          "C17": 25
+        },
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P04": 26,
+          "P28": 73
+        }
+      },
+      {
+        "level": 2,
+        "cap": 160,
+        "ms": 14176,
+        "limit": 270000,
+        "hash": "29bd9c06cf055a8318f421fdbdfbeb2bc79d1b3f4132a4fda7a27253410512bc",
+        "actions": 61,
+        "starts": 21,
+        "advice": 21,
+        "issued": 0,
+        "before": {
+          "C08": 21,
+          "C25": 3
+        },
+        "after": {
+          "C17": 15
+        },
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P18": 23,
+          "P28": 61,
+          "P04": 16,
+          "P08": 4,
+          "P29": 4,
+          "P30": 1,
+          "P32": 1
+        }
+      }
+    ]
+  },
+  {
+    "code": "PRSM",
+    "sha": "e2196ee5346e25a53a3703a1bd6d255e7a1f003e",
+    "previous": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "matched": 8,
+    "actions": 8,
+    "starts": 8,
+    "advice": 0,
+    "issued": 0,
+    "before": {},
+    "after": {},
+    "linked": {},
+    "compared": {},
+    "decisive": {},
+    "operations": {
+      "P28": 8
+    },
+    "levels": [
+      {
+        "level": 1,
+        "cap": 150,
+        "ms": 4537,
+        "limit": 254000,
+        "hash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f",
+        "actions": 4,
+        "starts": 4,
+        "advice": 0,
+        "issued": 0,
+        "before": {},
+        "after": {},
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P28": 4
+        }
+      },
+      {
+        "level": 2,
+        "cap": 150,
+        "ms": 4009,
+        "limit": 254000,
+        "hash": "623394c67170b9cc6324f9e4145427bbdd9e5adafc2c514018503498a0550daf",
+        "actions": 4,
+        "starts": 4,
+        "advice": 0,
+        "issued": 0,
+        "before": {},
+        "after": {},
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P28": 4
+        }
+      }
+    ]
+  },
+  {
+    "code": "SS11",
+    "sha": "c921bd5569a656f7bb50f49e50c317a602824f98",
+    "previous": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "matched": 325,
+    "actions": 325,
+    "starts": 129,
+    "advice": 5,
+    "issued": 12,
+    "before": {
+      "C01": 1,
+      "C02": 1,
+      "C04": 2,
+      "C06": 1,
+      "C07": 1,
+      "C08": 2,
+      "C26": 2,
+      "C28": 3,
+      "C13": 2,
+      "C19": 1,
+      "C25": 1,
+      "C27": 1,
+      "C20": 1
+    },
+    "after": {
+      "C17": 73
+    },
+    "linked": {
+      "C19": 1,
+      "C04": 1,
+      "C13": 11,
+      "C20": 10
+    },
+    "compared": {},
+    "decisive": {},
+    "operations": {
+      "P04": 89,
+      "P28": 325,
+      "P32": 4,
+      "P09": 56,
+      "P11": 4,
+      "P15": 4,
+      "P18": 2,
+      "P30": 13,
+      "P14": 4
+    },
+    "levels": [
+      {
+        "level": 1,
+        "cap": 240,
+        "ms": 16079,
+        "limit": 426000,
+        "hash": "d7acf9c52df61c85c356de0cdefba72c5924fd3b33c4076c7e5e4cc2a1d554ec",
+        "actions": 63,
+        "starts": 25,
+        "advice": 0,
+        "issued": 0,
+        "before": {},
+        "after": {
+          "C17": 16
+        },
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P04": 18,
+          "P28": 63
+        }
+      },
+      {
+        "level": 2,
+        "cap": 240,
+        "ms": 9450,
+        "limit": 426000,
+        "hash": "01ed8179356dcfce4a4098bf2b382523a605fa1db04b283d2f9170fbc67f2b6d",
+        "actions": 29,
+        "starts": 17,
+        "advice": 0,
+        "issued": 0,
+        "before": {},
+        "after": {
+          "C17": 13
+        },
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P28": 29,
+          "P04": 14
+        }
+      },
+      {
+        "level": 3,
+        "cap": 240,
+        "ms": 5442,
+        "limit": 426000,
+        "hash": "5631534494fb4e00eda2b6ea534704a6addd0d1d7d6ca62e024fd986d7f8d25b",
+        "actions": 17,
+        "starts": 10,
+        "advice": 0,
+        "issued": 0,
+        "before": {},
+        "after": {
+          "C17": 8
+        },
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P04": 9,
+          "P28": 17,
+          "P32": 3
+        }
+      },
+      {
+        "level": 4,
+        "cap": 240,
+        "ms": 9223,
+        "limit": 426000,
+        "hash": "9693af0346dd1b31a672b19fb0ecec4eb10db41d387e4adeb2aac98b39c84cd4",
+        "actions": 31,
+        "starts": 8,
+        "advice": 0,
+        "issued": 0,
+        "before": {},
+        "after": {
+          "C17": 1
+        },
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P28": 31,
+          "P04": 6
+        }
+      },
+      {
+        "level": 5,
+        "cap": 240,
+        "ms": 8738,
+        "limit": 426000,
+        "hash": "c10f950922fb37e333d806f51af10c1b27018fd0ef0994f651a7713a9fc6b282",
+        "actions": 40,
+        "starts": 13,
+        "advice": 1,
+        "issued": 0,
+        "before": {
+          "C01": 1,
+          "C02": 1
+        },
+        "after": {
+          "C17": 3
+        },
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P28": 40,
+          "P04": 7
+        }
+      },
+      {
+        "level": 6,
+        "cap": 240,
+        "ms": 11781,
+        "limit": 426000,
+        "hash": "aa61e3e6586a2e12d38adf6d528d778970021c43af5e3647e63919739fb933a1",
+        "actions": 34,
+        "starts": 13,
+        "advice": 1,
+        "issued": 0,
+        "before": {
+          "C04": 1,
+          "C06": 1,
+          "C07": 1,
+          "C08": 1,
+          "C26": 1,
+          "C28": 1
+        },
+        "after": {
+          "C17": 5
+        },
+        "linked": {},
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P09": 13,
+          "P11": 1,
+          "P15": 1,
+          "P18": 1,
+          "P28": 34,
+          "P30": 1,
+          "P04": 6
+        }
+      },
+      {
+        "level": 7,
+        "cap": 240,
+        "ms": 14430,
+        "limit": 426000,
+        "hash": "020e60c9b27e6c307f1d703e26c47a4c0feeefd8b16103896fabaf4bda438aa6",
+        "actions": 44,
+        "starts": 16,
+        "advice": 2,
+        "issued": 2,
+        "before": {
+          "C04": 1,
+          "C08": 1,
+          "C13": 1,
+          "C19": 1,
+          "C26": 1,
+          "C25": 1,
+          "C27": 1,
+          "C28": 1
+        },
+        "after": {
+          "C17": 9
+        },
+        "linked": {
+          "C19": 1,
+          "C04": 1,
+          "C13": 1
+        },
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P09": 16,
+          "P11": 2,
+          "P15": 2,
+          "P18": 1,
+          "P28": 44,
+          "P04": 11,
+          "P14": 4,
+          "P30": 2
+        }
+      },
+      {
+        "level": 8,
+        "cap": 240,
+        "ms": 27476,
+        "limit": 426000,
+        "hash": "8ba1d4d5fded052772e84109d0551f85d1e7ec540a07f00c683d2c8ba1dc2542",
+        "actions": 67,
+        "starts": 27,
+        "advice": 1,
+        "issued": 10,
+        "before": {
+          "C13": 1,
+          "C20": 1,
+          "C28": 1
+        },
+        "after": {
+          "C17": 18
+        },
+        "linked": {
+          "C13": 10,
+          "C20": 10
+        },
+        "compared": {},
+        "decisive": {},
+        "operations": {
+          "P09": 27,
+          "P11": 1,
+          "P15": 1,
+          "P28": 67,
+          "P32": 1,
+          "P04": 18,
+          "P30": 10
+        }
+      }
+    ]
+  }
+]

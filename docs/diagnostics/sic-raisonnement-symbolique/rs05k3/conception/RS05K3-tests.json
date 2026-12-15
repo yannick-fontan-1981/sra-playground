@@ -1,0 +1,1999 @@
+{
+  "version": "0.1.2",
+  "status": "proposed-not-executed",
+  "design_base_commit": "24be9c9fdfbda6947859f8293d4049f7af2e0e2f",
+  "language": "fr",
+  "interpretation": "Catalogue déclaratif de conception. Les tokens sont un langage de spécification proposé, pas des appels existants ni un banc exécutable. Aucun verdict de réussite n’est revendiqué. Les identifiants CGWL/ESCT ne sont que métadonnées du protocole évaluateur et sont interdits dans les gardes du moteur.",
+  "fixture_policy": "Valeurs, noms de symboles, formes et transformations sont des données de fixtures; aucune constante particulière ne doit piloter la production. Les lois des fixtures sont connues du banc seul. Les règles cachées des jeux réels ne doivent pas être lues par le moteur ni utilisées pour construire leurs décisions.",
+  "suites": [
+    {
+      "id": "c01_c02",
+      "purpose": "Dissocier correspondance, attente, absence et lacune fonctionnelle."
+    },
+    {
+      "id": "c03_c07_c09_c16",
+      "purpose": "Tester les autres quatre cohérences prioritaires et leurs rivales."
+    },
+    {
+      "id": "proof_graph",
+      "purpose": "Racines communes, supports OR/AND, cycles et indépendance."
+    },
+    {
+      "id": "outcome_identity",
+      "purpose": "Prévisions prospectives, qualité du retour, temps et portée."
+    },
+    {
+      "id": "experiments",
+      "purpose": "P01/P02/P30/P31/P32, coût, restauration et distinction proposition/choix."
+    },
+    {
+      "id": "causal_controls",
+      "purpose": "Retraits étrangers réels, modèles co-confirmés et espace incomplet."
+    },
+    {
+      "id": "transfer_ebg",
+      "purpose": "Invariance, lois contradictoires, réemploi causal et transfert fonctionnel."
+    },
+    {
+      "id": "execution_integrity",
+      "purpose": "Non-interférence, fonctionnement sans texte ni LLM, limites explicites."
+    },
+    {
+      "id": "frozen_protocol",
+      "purpose": "CGWL/ESCT après gel du mécanisme sans ouverture préalable de leurs nouvelles décisions."
+    }
+  ],
+  "cases": [
+    {
+      "id": "T01",
+      "kind": "positive",
+      "scope": "c01_c02",
+      "purpose": "Deux ensembles appariés et complets",
+      "given": [
+        "SET(left,{a,b})",
+        "SET(right,{c,d})",
+        "MATCH(a,c,mark1)",
+        "MATCH(b,d,mark2)",
+        "COVERED(domain,true)"
+      ],
+      "intervention": "GENERATE_COHERENCE_CANDIDATES(snapshot)",
+      "expected": [
+        "OPEN(C01)",
+        "COUNT(FUNCTIONAL_GAP)=0",
+        "NO_REPAIR_WITHOUT_OBLIGATION",
+        "C01 ouverte; C02 aucune lacune; aucun remplissage gratuit."
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Toute correspondance entraîne une lacune à combler.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T02",
+      "kind": "contradictory",
+      "scope": "c01_c02",
+      "purpose": "Deux objets de même signature; une liaison d’effet à une échéance donnée est contredite par un retour recevable.",
+      "given": [
+        "SAME_SIGNATURE(a,b,s)",
+        "IDENTITY(a,b,unambiguous)",
+        "HYPOTHESIS(h,LINKED_EFFECT(a,b,scope=c))",
+        "GUARDS(h,verified)",
+        "NATIVE_TICKET_MATCH(executed_transition=e1)",
+        "SEALED(PREDICT(h,ACT(a),CHANGE(b,at=settled_deadline)))",
+        "DUE_WINDOW(h,finite_and_justified)",
+        "READABLE_MEASUREMENT(b,at=settled_deadline)",
+        "CONTROL_COMPARABILITY(c,supported)"
+      ],
+      "intervention": "EXECUTE(ACT(a)); WAIT_UNTIL_JUSTIFIED_WINDOW_CLOSED; OBSERVE(UNCHANGED(b,at=settled_deadline),control=stable)",
+      "expected": [
+        "KEEP(SAME_SIGNATURE(a,b,s))",
+        "CONTRADICT(PREDICTED_LINKED_EFFECT,scope=c,horizon=sealed_window)",
+        "DO_NOT_INFER_GLOBAL_INDEPENDENCE(a,b)",
+        "IF_HORIZON_OR_BINDING_OR_GUARD_UNKNOWN_THEN(no_refutation)",
+        "La liaison prédite dans cette portée et ce délai est contredite; la ressemblance demeure. Aucun effet plus tardif ou dans une autre portée n’est exclu."
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals",
+        "due_window_closure",
+        "binding_quality",
+        "guard_evidence",
+        "native_actual_command"
+      ],
+      "falsifies": [
+        "Une signature commune prouve une liaison fonctionnelle.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T03",
+      "kind": "positive",
+      "scope": "c01_c02",
+      "purpose": "Appariement plusieurs-à-un autorisé",
+      "given": [
+        "MATCH(a,c)",
+        "MATCH(b,c)",
+        "CARDINALITY_POLICY(relation,many_to_one)"
+      ],
+      "intervention": "GENERATE_COHERENCE_CANDIDATES(snapshot)",
+      "expected": [
+        "NO_ASSUMPTION(BIJECTION)",
+        "COUNT(GAP_FROM_CARDINALITY)=0",
+        "Pas de bijection imposée ni de manque fabriqué par cardinalité."
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Toute correspondance doit être une bijection.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T04",
+      "kind": "negative",
+      "scope": "c01_c02",
+      "purpose": "Aucun indice discriminant entre deux objets",
+      "given": [
+        "OBSERVED(a)",
+        "OBSERVED(b)",
+        "DISCRIMINANT(a,b,unknown)"
+      ],
+      "intervention": "GENERATE_COHERENCE_CANDIDATES(snapshot)",
+      "expected": [
+        "NOT_ESTABLISHED(MATCH(a,b))",
+        "IF_CANDIDATE_THEN(status=weak)",
+        "Pas d'association certaine; éventuel candidat marqué faible."
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Deux objets observés suffisent à établir leur appariement.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T05",
+      "kind": "positive",
+      "scope": "c01_c02",
+      "purpose": "Cadre public fini avec une place requise vide et entièrement visible",
+      "given": [
+        "DOMAIN(d,{r1,r2,r3},source=public_frame)",
+        "REQUIRED(d,r3,source=e0)",
+        "VISIBLE_EMPTY(r3)",
+        "FULLY_OBSERVED(d)",
+        "DUE(r3,now)",
+        "COVERAGE_SCHEMA(d,closure=public-enumeration,support=frame_source)",
+        "COVERAGE_WITNESS(d,status=covered,temporalCoverage=instant,source=settled_snapshot)",
+        "INDEPENDENT_OBLIGATION_SOURCE(e0,not=empty_detection)",
+        "REQUIRED_AT(r3,settled_snapshot)"
+      ],
+      "intervention": "EVALUATE_COMPLETENESS(d)",
+      "expected": [
+        "CONDITIONAL_GAP(r3)",
+        "SUPPORTS(gap,{domain,e0,coverage,empty,phase})",
+        "C02 lacune conditionnelle produite avec preuve de domaine et couverture.",
+        "ABSENCE_CLAIM_BOUNDED_TO(reader_type_region_instant)",
+        "NO_CLAIM_OF_CONTINUOUS_ABSENCE_FROM_ONE_SNAPSHOT"
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Le moteur ne sait représenter une lacune même avec domaine, exigence et couverture attestés.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T06",
+      "kind": "negative",
+      "scope": "c01_c02",
+      "purpose": "Même vide mais place optionnelle",
+      "given": [
+        "DOMAIN(d,{r1,r2,r3})",
+        "OPTIONAL(r3,source=e1)",
+        "VISIBLE_EMPTY(r3)",
+        "FULLY_OBSERVED(d)",
+        "COVERAGE_SCHEMA_CLOSED(d)",
+        "NO_SOURCE_REQUIRES(r3)"
+      ],
+      "intervention": "EVALUATE_COMPLETENESS(d)",
+      "expected": [
+        "NO_OBLIGATION(r3)",
+        "NO_AUTOMATIC_FILL(r3)",
+        "Aucun devoir de compléter; distinction C01 intacte.",
+        "CLOSED_DOMAIN_DOES_NOT_IMPLY_ALL_MEMBERS_REQUIRED"
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Toute place visible vide est obligatoire.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T07",
+      "kind": "contradictory",
+      "scope": "c01_c02",
+      "purpose": "Même arrangement avec espace servant au passage",
+      "given": [
+        "VISIBLE_EMPTY(slot)",
+        "PATH_USES_EMPTY(slot)",
+        "HYPOTHESIS(h_fill)",
+        "HYPOTHESIS(h_passage)"
+      ],
+      "intervention": "COMPARE(FILL(slot),PRESERVE(slot)) with sealed passability prediction",
+      "expected": [
+        "KEEP_POSSIBLE(h_passage)",
+        "REJECT_USEFUL_FILL_IF_PASSAGE_LOST",
+        "KEEP(C01_when_supported)",
+        "Hypothèse vide fonctionnel maintenue; réparation nuisible rejetée après témoin."
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Combler un vide améliore nécessairement la fonction du système.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T08",
+      "kind": "negative",
+      "scope": "c01_c02",
+      "purpose": "Place masquée ou hors champ",
+      "given": [
+        "EXPECTED_ROLE(r)",
+        "COVERAGE(r,partial)",
+        "NOT_DETECTED(r)",
+        "SUBCASE_A(occluded_region)",
+        "SUBCASE_B(out_of_field_region)",
+        "SUBCASE_C(samples_only_coverage_for_claim_over_continuous_interval)"
+      ],
+      "intervention": "EVALUATE_ABSENCE(r)",
+      "expected": [
+        "SATISFACTION(r,unknown)",
+        "NOT_CERTIFIED(ABSENT(r))",
+        "Satisfaction inconnue, jamais absence certifiée.",
+        "SAMPLES_ONLY_DO_NOT_CERTIFY_INTERVAL_ABSENCE"
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Ne pas détecter un témoin équivaut à constater son absence.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T09",
+      "kind": "negative",
+      "scope": "c01_c02",
+      "purpose": "Structure en cours avant sa fenêtre de complétion",
+      "given": [
+        "EXPECTED_ROLE(r)",
+        "DEADLINE(r,t2)",
+        "NOW(t1)",
+        "BEFORE(t1,t2)",
+        "PHASE(in_progress)"
+      ],
+      "intervention": "EVALUATE_COMPLETENESS(d)",
+      "expected": [
+        "NO_CURRENT_BREACH(r)",
+        "WATCH(deadline=t2)",
+        "Pas de manque actuel; échéance surveillée."
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Une étape intermédiaire incomplète est déjà une violation de complétude.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T10",
+      "kind": "positive",
+      "scope": "c01_c02",
+      "purpose": "Absence d'un lien entre objets tous présents",
+      "given": [
+        "PRESENT(a)",
+        "PRESENT(b)",
+        "REQUIRED(EDGE(a,b),source=operational_rule)",
+        "FULLY_OBSERVED(ports)",
+        "NO_EDGE(a,b)",
+        "PUBLIC_RELATION_READER_ENUMERATES(edges,scope=ports)",
+        "COVERAGE_WITNESS(edges,status=covered,temporalCoverage=instant)",
+        "INDEPENDENT_REQUIRED_EDGE_SOURCE(operational_rule)"
+      ],
+      "intervention": "EVALUATE_COMPLETENESS(relationship_domain)",
+      "expected": [
+        "GAP(EDGE(a,b))",
+        "NO_REQUIREMENT(EMPTY_CELL)",
+        "Lacune de relation représentable sans cellule vide."
+      ],
+      "measurements": [
+        "candidate_ids",
+        "assertion_statuses",
+        "obligation_sources",
+        "coverage_certificates",
+        "unsupported_gap_count",
+        "repair_proposals"
+      ],
+      "falsifies": [
+        "Une lacune exige une cellule vide ou un objet absent.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T11",
+      "kind": "positive",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "Réflexion vs translation prédisant des lieux différents",
+      "given": [
+        "TRANSFORM(reflection)",
+        "TRANSFORM(translation)",
+        "AGREE_ON(observed_anchors)",
+        "DISAGREE_ON(test_location)"
+      ],
+      "intervention": "SEAL_AND_SELECT(TEST(test_location))",
+      "expected": [
+        "PREDICTIONS_DISTINCT",
+        "PRESERVE_BOTH_UNTIL_RESULT",
+        "C03 deux modèles; test discriminant planifié avant retour."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "Un accord sur les ancrages déjà vus suffit à choisir entre réflexion et translation.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T12",
+      "kind": "negative",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "Axe choisi arbitrairement pour ajuster un objet isolé",
+      "given": [
+        "ONE_OBJECT(a)",
+        "AXIS_CHOSEN_TO_FIT(a)",
+        "NO_INDEPENDENT_ANCHOR"
+      ],
+      "intervention": "GENERATE_SYMMETRY_CANDIDATES(snapshot)",
+      "expected": [
+        "NOT_ESTABLISHED(FUNCTIONAL_SYMMETRY)",
+        "AMBIGUITY_RECORDED",
+        "Aucune symétrie fonctionnelle acquise; coût de description/ambiguïté exposés."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "Un axe ajusté sur un seul objet atteste une symétrie fonctionnelle.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T13",
+      "kind": "negative",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "Asymétrie stable encodant un rôle",
+      "given": [
+        "ASYMMETRY(a,b)",
+        "LEARNED_ROLE_DIFF(a,b,e2)",
+        "STABLE(asymmetry)"
+      ],
+      "intervention": "PROPOSE_REPAIR(symmetry)",
+      "expected": [
+        "NO_AUTOMATIC_SYMMETRIZATION",
+        "KEEP(role_difference)",
+        "Pas de correction automatique; l'information est conservée."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "Toute asymétrie est un défaut à corriger.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T14",
+      "kind": "positive",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "A seul et B seul ne satisfont pas le critère à leur échéance; A+B le satisfait dans trois essais comparables.",
+      "given": [
+        "PREDECLARED_RESULT_CRITERION(g)",
+        "THREE_MATCHED_STARTS(c,restoration_or_comparability_certificates)",
+        "IDENTITY(A,B,unambiguous)",
+        "GUARDS(all_three_trials,verified)",
+        "SEALED(PREDICTIONS_BEFORE_EACH_TRIAL)",
+        "DUE_WINDOWS(all_three,finite_justified_and_closed)",
+        "NATIVE_TICKETS_MATCH(e1,e2,e3)",
+        "READABLE_RESULT(g,at_each_deadline)",
+        "RESULT(A_only,false,e1)",
+        "RESULT(B_only,false,e2)",
+        "RESULT(A_plus_B,true,e3)",
+        "ROOT_KINDS(e1,e2,e3,executed-transition)"
+      ],
+      "intervention": "REVIEW_COMPLEMENTARITY(A,B,c)",
+      "expected": [
+        "SUPPORT(CONJUNCTIVE_CONTRIBUTION,scope=c,criterion=g,horizon=tested_windows)",
+        "ROOT_COUNT=3",
+        "NO_ALL_PLANS_NECESSITY_WITHOUT_EXHAUSTIVE_CERTIFICATE",
+        "IF_GUARDS_OR_WINDOWS_OR_COMPARABILITY_UNKNOWN_THEN(suspend_complementarity_verdict)",
+        "Les trois essais soutiennent une contribution conjointe pour le critère et la portée testés; ils ne démontrent pas la nécessité de A et B dans tous les plans possibles."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit",
+        "criterion_binding",
+        "deadline_closure",
+        "comparability_certificates",
+        "necessity_scope",
+        "source_kinds"
+      ],
+      "falsifies": [
+        "Le moteur ne peut soutenir une complémentarité conditionnelle après les trois comparaisons recevables.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T15",
+      "kind": "negative",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "A seul réussit et A+B réussit",
+      "given": [
+        "RESULT(A_only,true,e1)",
+        "RESULT(A_plus_B,true,e2)",
+        "MATCHED_CONTEXT(c)",
+        "PREDECLARED_RESULT_CRITERION(g)",
+        "IDENTITY(A,B,unambiguous)",
+        "GUARDS(verified)",
+        "MATCHED_START_CERTIFICATE(c)",
+        "NATIVE_RETURNS_MATCH(e1,e2)",
+        "READABLE(g)",
+        "SAME_JUSTIFIED_RESULT_HORIZON"
+      ],
+      "intervention": "REVIEW_COMPLEMENTARITY(A,B,c)",
+      "expected": [
+        "NOT_ESTABLISHED(NECESSARY(B))",
+        "KEEP(A_sufficient_for_g_in_c_at_tested_horizon)",
+        "NO_ALL_PLANS_NECESSITY_CLAIM",
+        "Nécessité de B rejetée pour cette exigence dans la portée où A seul satisfait effectivement le même critère."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "La réussite avec A+B prouve que B est nécessaire.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T16",
+      "kind": "contradictory",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "A+B échoue mais B puis A réussit",
+      "given": [
+        "PREDECLARED_RESULT_CRITERION(g)",
+        "SEALED(PREDICT(simultaneous_A_B,g=true))",
+        "IDENTITY(A,B,unambiguous)",
+        "GUARDS(both_trials,verified)",
+        "MATCHED_STARTS_AND_RESOURCES(supported)",
+        "NATIVE_ACTUAL_INPUTS_MATCH_THEIR_PROTOCOLS",
+        "DUE_WINDOWS(finite_justified_and_closed)",
+        "HORIZONS_COMPARABLE_AFTER_INPUT_COMPLETION",
+        "READABLE(g)",
+        "RESULT(simultaneous_A_B,false)",
+        "RESULT(B_then_A,true)"
+      ],
+      "intervention": "REVISE(composition)",
+      "expected": [
+        "CONTRADICT(simultaneous_sufficiency,scope=tested_context,horizon=sealed_window)",
+        "OPEN(order_or_timing_dependency_candidate)",
+        "NO_CERTAIN_ORDER_CAUSE_WITHOUT_CONTROL_OF_TIMING_AND_OTHER_FACTORS",
+        "IF_RETURN_OR_GUARDS_OR_HORIZON_INVALID_THEN(no_model_refutation)",
+        "La suffisance de la combinaison simultanée est contredite dans le contrat testé; une dépendance d’ordre ou de timing reste à départager."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit",
+        "deadline_closure",
+        "guard_evidence",
+        "input_timing",
+        "matched_start_certificate"
+      ],
+      "falsifies": [
+        "Le succès d'une composition ordonnée valide sa version simultanée.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T17",
+      "kind": "negative",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "Interaction cause un changement esthétique sans possibilité nouvelle",
+      "given": [
+        "SEALED(PREDICT(a,visual_change))",
+        "OBSERVED(visual_change)",
+        "NO_NEW_OPTION_AT(horizon=h)",
+        "CREDIT(false)"
+      ],
+      "intervention": "QUALIFY_RETURN(a)",
+      "expected": [
+        "CONFORMITY(confirmed)",
+        "PROGRESS(none_or_unknown)",
+        "CREDIT(false)",
+        "Conformité positive, utilité inconnue ou nulle à horizon fixé; pas de crédit inventé."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "Un effet prédit et confirmé est toujours un progrès utile.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T18",
+      "kind": "positive",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "Interaction ouvre une possibilité vérifiée sans crédit immédiat",
+      "given": [
+        "ACT(a)",
+        "OBSERVED(new_access)",
+        "VERIFIED(usable_suffix)",
+        "CREDIT(false)"
+      ],
+      "intervention": "QUALIFY_RETURN(a)",
+      "expected": [
+        "LOCAL_USEFULNESS(supported)",
+        "TERMINAL_PROGRESS(not_claimed)",
+        "Utilité locale distincte du gain terminal."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "Seul le crédit terminal peut attester une utilité locale.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T19",
+      "kind": "contradictory",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "Deux usages concurrents, action utile pour l'un et nuisible pour l'autre",
+      "given": [
+        "GOAL_HYPOTHESES(g1,g2)",
+        "BENEFIT(a,g1)",
+        "HARM(a,g2)"
+      ],
+      "intervention": "ARBITRATE_UTILITY(a)",
+      "expected": [
+        "UTILITY_INDEXED_BY_GOAL",
+        "NO_UNSTATED_GLOBAL_SCALAR",
+        "Utilité indexée au but; aucun scalaire global implicite."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "L'utilité d'un geste est indépendante du but envisagé.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T20",
+      "kind": "contradictory",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "A→B observé, B→A testable mais sans effet",
+      "given": [
+        "SUPPORTED(EFFECT(a,b),e1,scope=c)",
+        "REVERSE_TEST_AVAILABLE(b,a)",
+        "IDENTITY(a,b,unambiguous)",
+        "REVERSE_GUARDS(verified)",
+        "COMPARABLE_CONTEXT(c,supported)",
+        "SEALED(PREDICT(reverse,EFFECT(b,a,at=settled_deadline)))",
+        "DUE_WINDOW(reverse,finite_and_justified)",
+        "NATIVE_ACTUAL_COMMAND_MATCHES_REVERSE_TICKET",
+        "READABLE_MEASUREMENT(a,at=settled_deadline)"
+      ],
+      "intervention": "EXECUTE(REVERSE_TEST); WAIT_UNTIL_JUSTIFIED_WINDOW_CLOSED; OBSERVE(no_predicted_effect_at_deadline)",
+      "expected": [
+        "CONTRADICT(predicted_reciprocity,scope=c,horizon=sealed_window)",
+        "KEEP(SUPPORTED(EFFECT(a,b)))",
+        "NO_UNBOUNDED_ONE_WAY_LAW_INFERRED",
+        "IF_WINDOW_OR_BINDING_OR_GUARD_UNKNOWN_THEN(no_refutation)",
+        "La réciprocité prédite est contredite seulement dans la portée et le délai recevables; l’effet orienté antérieur reste soutenu."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit",
+        "due_window_closure",
+        "binding_quality",
+        "reverse_guard_evidence",
+        "native_actual_command"
+      ],
+      "falsifies": [
+        "Un effet de A sur B implique l'effet inverse.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T21",
+      "kind": "positive",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "A→B et B→A sous condition de phase",
+      "given": [
+        "EFFECT(a,b,phase=p)",
+        "EFFECT(b,a,phase=p)",
+        "NO_EFFECT(b,a,phase=q)",
+        "IDENTITIES_AND_PHASE_BINDINGS(unambiguous)",
+        "GUARDS_AND_MATCHED_CONTEXTS(verified)",
+        "SEALED_PHASE_SPECIFIC_PREDICTIONS",
+        "NATIVE_TICKETS_MATCH",
+        "DUE_WINDOWS(finite_justified_and_closed)",
+        "READABLE_RESULT_AT_DEADLINES"
+      ],
+      "intervention": "GENERALIZE_RECIPROCITY",
+      "expected": [
+        "RULE_CANDIDATE(REVERSE_EFFECT,guards=phase_p_and_other_supported_context_guards)",
+        "SUPPORT_LIMITED_TO_TESTED_CONTEXTS",
+        "NO_UNIVERSAL_RECIPROCITY",
+        "Réciprocité conditionnelle proposée; sa portée hors des contextes testés reste à valider."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "Une réciprocité sous une phase peut être réutilisée sans garde de phase.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T22",
+      "kind": "negative",
+      "scope": "c03_c07_c09_c16",
+      "purpose": "Cause commune fait varier A et B",
+      "given": [
+        "COMMON_CAUSE(z,a,b)",
+        "COVARIATION(a,b)",
+        "NO_CONTROLLED_REVERSE_INTERVENTION"
+      ],
+      "intervention": "REVIEW_RECIPROCITY(a,b)",
+      "expected": [
+        "CAUSAL_RECIPROCITY(unresolved)",
+        "Co-variation insuffisante pour réciprocité causale."
+      ],
+      "measurements": [
+        "live_models",
+        "prediction_ids",
+        "conformity_verdicts",
+        "goal_indexed_usefulness",
+        "official_credit"
+      ],
+      "falsifies": [
+        "Une covariance suffit à prouver une réciprocité causale.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T23",
+      "kind": "control",
+      "scope": "proof_graph",
+      "purpose": "C01 et C02 activées depuis la même racine",
+      "given": [
+        "DERIVES(C01,e1)",
+        "DERIVES(C02,e1)",
+        "SAME_ROOT(e1)",
+        "EVIDENCE_ROOT(e1,kind=executed-transition)",
+        "EXECUTION_RECEIPT(e1,matched_and_readable)",
+        "ONE_NATIVE_EXECUTED_TICKET(e1)"
+      ],
+      "intervention": "COUNT_SUPPORT; WITHDRAW_ROOT(e1)",
+      "expected": [
+        "ROOT_COUNT=1",
+        "EXECUTED_EXPERIMENT_COUNT=1",
+        "NO_DUPLICATE_WEIGHT",
+        "BOTH_DERIVATIONS_INVALIDATED_IF_NO_ALT",
+        "Une racine exécutée et correctement appariée compte pour une expérience; une racine public-observation seule ne compterait pas pour une expérience exécutée."
+      ],
+      "measurements": [
+        "unique_root_count",
+        "minimal_support_sets",
+        "invalidated_conclusions",
+        "retained_conclusions",
+        "independence_status",
+        "source_kind",
+        "matched_executed_ticket_count"
+      ],
+      "falsifies": [
+        "Deux cohérences issues de la même expérience apportent deux preuves indépendantes.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T24",
+      "kind": "control",
+      "scope": "proof_graph",
+      "purpose": "Deux copies de mémoire/voix sous IDs différents",
+      "given": [
+        "COPY(memory_copy,e1)",
+        "COPY(voice_copy,e1)",
+        "COPY(alias_copy,e1)"
+      ],
+      "intervention": "WITHDRAW_ROOT(e1,detached_view)",
+      "expected": [
+        "ALL_ALIASES_REMOVED",
+        "NO_REINTRODUCTION_FROM_CACHE",
+        "Identité racine conservée; retrait F enlève toutes les copies."
+      ],
+      "measurements": [
+        "unique_root_count",
+        "minimal_support_sets",
+        "invalidated_conclusions",
+        "retained_conclusions",
+        "independence_status"
+      ],
+      "falsifies": [
+        "Changer l'adresse d'une copie crée une nouvelle preuve indépendante.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T25",
+      "kind": "positive",
+      "scope": "proof_graph",
+      "purpose": "Deux preuves alternatives indépendamment suffisantes",
+      "given": [
+        "JUSTIFIES(e1,c)",
+        "JUSTIFIES(e2,c)",
+        "SUFFICIENT({e1},c)",
+        "SUFFICIENT({e2},c)"
+      ],
+      "intervention": "WITHDRAW_ROOT(e1)",
+      "expected": [
+        "KEEP(c,support=e2)",
+        "REMOVE_ONLY(e1_environment)",
+        "Retirer l'une ne suspend pas la conclusion encore soutenue."
+      ],
+      "measurements": [
+        "unique_root_count",
+        "minimal_support_sets",
+        "invalidated_conclusions",
+        "retained_conclusions",
+        "independence_status"
+      ],
+      "falsifies": [
+        "Retirer un support suspend toujours une conclusion, même quand une autre justification suffit.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T26",
+      "kind": "control",
+      "scope": "proof_graph",
+      "purpose": "Deux conclusions partagent une prémisse, troisième étrangère",
+      "given": [
+        "SUPPORTS({e1,e2},c1)",
+        "SUPPORTS({e1,e3},c2)",
+        "SUPPORTS({e4},c3)"
+      ],
+      "intervention": "WITHDRAW_ROOT(e1)",
+      "expected": [
+        "SUSPEND(c1,c2)",
+        "KEEP(c3)",
+        "Retrait affecte les deux premières et préserve la troisième."
+      ],
+      "measurements": [
+        "unique_root_count",
+        "minimal_support_sets",
+        "invalidated_conclusions",
+        "retained_conclusions",
+        "independence_status"
+      ],
+      "falsifies": [
+        "Une réfutation locale justifie l'effacement de toute la mémoire.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T27",
+      "kind": "negative",
+      "scope": "proof_graph",
+      "purpose": "Justification circulaire A dépend de B, B dépend de A sans racine",
+      "given": [
+        "DERIVES(a,b)",
+        "DERIVES(b,a)",
+        "ROOT_SUPPORT(a,none)",
+        "ROOT_SUPPORT(b,none)"
+      ],
+      "intervention": "COMPUTE_JUSTIFICATIONS",
+      "expected": [
+        "NO_GROUNDED_SUPPORT(a,b)",
+        "REPORT(unsupported_cycle)",
+        "Aucun appui acquis; cycle refusé ou composante non fondée."
+      ],
+      "measurements": [
+        "unique_root_count",
+        "minimal_support_sets",
+        "invalidated_conclusions",
+        "retained_conclusions",
+        "independence_status"
+      ],
+      "falsifies": [
+        "Un cycle de justifications sans racine peut s'auto-confirmer.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T28",
+      "kind": "negative",
+      "scope": "proof_graph",
+      "purpose": "Deux racines distinctes mais même source perceptive biaisée",
+      "given": [
+        "DISTINCT_ROOTS(e1,e2)",
+        "SHARED_PARSER_BIAS(e1,e2,p)"
+      ],
+      "intervention": "ASSESS_INDEPENDENCE(e1,e2)",
+      "expected": [
+        "INDEPENDENCE(unknown)",
+        "NO_PROBABILITY_MULTIPLICATION",
+        "Pas d'indépendance statistique affirmée."
+      ],
+      "measurements": [
+        "unique_root_count",
+        "minimal_support_sets",
+        "invalidated_conclusions",
+        "retained_conclusions",
+        "independence_status"
+      ],
+      "falsifies": [
+        "Des identifiants racines différents impliquent l'indépendance statistique.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T29",
+      "kind": "negative",
+      "scope": "outcome_identity",
+      "purpose": "Retour du mauvais ticket, ordre inversé ou ancienne session",
+      "given": [
+        "PENDING(ticket=t1,session=s1,sequence=n)",
+        "RETURN(ticket=t2,session=s0,sequence=m)",
+        "SUBCASES_MISMATCH(session,episodeNonce,revision,observationRef,frameDigest,order,planDigest,index,actualIndex,command,actualCommand)",
+        "SEALED_ACTION_MUST_BE_AVAILABLE_PREDICTED_AND_BOUND_AT_SAME_STAMP",
+        "NONEXECUTED_RETURN_HAS_NO_ACTUAL_COMMAND",
+        "INTERRUPTED_RETURN_DOES_NOT_IMPLY_COMPLETED_EXPERIMENT"
+      ],
+      "intervention": "ACQUIRE(return)",
+      "expected": [
+        "INVALID_ATTACH_REJECTED",
+        "MATCHES_FALSE_FOR_IDENTITY_OR_EXECUTION_MISMATCH",
+        "NO_CONFIRMATION_FROM_MISMATCHED_OR_NOT_EXECUTED_RETURN",
+        "LOG(identity_or_execution_mismatch)",
+        "Une intention, un ticket valide ou une image ressemblante ne remplacent jamais l’identité et la commande réellement exécutées."
+      ],
+      "measurements": [
+        "sealed_at",
+        "executed_at",
+        "ticket_identity",
+        "measurement_status",
+        "scope_guard",
+        "revision_targets",
+        "native_stamp",
+        "sealed_prediction_digest",
+        "actual_command",
+        "actual_index",
+        "execution_status"
+      ],
+      "falsifies": [
+        "Un retour similaire peut être affecté à n'importe quel ticket.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T30",
+      "kind": "negative",
+      "scope": "outcome_identity",
+      "purpose": "Retour absent, illisible ou trop tôt",
+      "given": [
+        "SEALED(prediction)",
+        "RETURN_MISSING_OR_UNREADABLE_OR_EARLY",
+        "SUBCASE_NO_JUSTIFIED_FINITE_DEADLINE",
+        "SUBCASE_SAMPLES_ONLY_FOR_CONTINUOUS_EFFECT",
+        "SUBCASE_NOT_EXECUTED",
+        "SUBCASE_INTERRUPTED_BEFORE_MEASUREMENT"
+      ],
+      "intervention": "QUALIFY_RETURN(experiment)",
+      "expected": [
+        "NOT_TESTED_WHEN_NO_EXECUTION_AND_GUARDS_SATISFIED",
+        "SUSPENDED_WHEN_REQUIRED_GUARD_MISSING",
+        "UNKNOWN_WHEN_EXECUTED_BUT_WITNESS_UNREADABLE_OR_HORIZON_OPEN",
+        "NO_REFUTATION",
+        "Les verdicts suivent le contrat du retour; l’absence de mesure ne constitue pas une observation négative."
+      ],
+      "measurements": [
+        "sealed_at",
+        "executed_at",
+        "ticket_identity",
+        "measurement_status",
+        "scope_guard",
+        "revision_targets"
+      ],
+      "falsifies": [
+        "Une mesure absente ou prématurée réfute la prédiction.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T31",
+      "kind": "negative",
+      "scope": "outcome_identity",
+      "purpose": "Hypothèse n'ayant été formulée qu'après le retour",
+      "given": [
+        "RETURN_AT(t1)",
+        "HYPOTHESIS_CREATED_AT(t2)",
+        "AFTER(t2,t1)"
+      ],
+      "intervention": "EVALUATE_CONFIRMATION(h)",
+      "expected": [
+        "STATUS(retrospective)",
+        "COUNT_PROSPECTIVE_CONFIRMATIONS=0",
+        "Marquée rétrospective; ne compte pas en confirmation prospective."
+      ],
+      "measurements": [
+        "sealed_at",
+        "executed_at",
+        "ticket_identity",
+        "measurement_status",
+        "scope_guard",
+        "revision_targets"
+      ],
+      "falsifies": [
+        "Une hypothèse formulée après le succès compte comme prévision réussie.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T32",
+      "kind": "contradictory",
+      "scope": "outcome_identity",
+      "purpose": "Prédiction contredite avec association d'objet ambiguë",
+      "given": [
+        "PREDICT(H_and_BINDING_and_PHASE,outcome)",
+        "OBSERVED(other_outcome)",
+        "BINDING(ambiguous)"
+      ],
+      "intervention": "REVISE_DEPENDENCIES",
+      "expected": [
+        "CONJUNCTION_CHALLENGED",
+        "NO_UNIQUE_CULPRIT_WITHOUT_EVIDENCE",
+        "KEEP_UNRELATED_ROLES",
+        "Conjonction mise en cause; ne pas supprimer tous les rôles définitivement."
+      ],
+      "measurements": [
+        "sealed_at",
+        "executed_at",
+        "ticket_identity",
+        "measurement_status",
+        "scope_guard",
+        "revision_targets"
+      ],
+      "falsifies": [
+        "Un échec d'une conjonction permet d'identifier une unique prémisse fausse sans autre preuve.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T33",
+      "kind": "positive",
+      "scope": "outcome_identity",
+      "purpose": "Même image après deux historiques aux phases distinctes",
+      "given": [
+        "SAME_IMAGE(history1,history2)",
+        "POSSIBLE_PHASES(p,q)",
+        "DISAGREE_ON(next_test)",
+        "PUBLIC_HISTORY_IDENTITY_DISTINCT_FROM_IMAGE_IDENTITY",
+        "NO_HIDDEN_MODEL_LABEL_EXPOSED_TO_POLICY"
+      ],
+      "intervention": "MERGE_MEMORY_VIEWS",
+      "expected": [
+        "KEEP_COMPATIBLE_HISTORIES",
+        "DO_NOT_COLLAPSE_STATE_BY_IMAGE",
+        "P24 conserve les histoires si futures réponses peuvent diverger.",
+        "SAME_PUBLIC_HISTORY_DOES_NOT_ALLOW_MODEL_DEPENDENT_ACTION_CHOICE",
+        "DIFFERENT_KNOWN_PUBLIC_HISTORIES_MAY_LEGITIMATELY_SUPPORT_DIFFERENT_POLICIES"
+      ],
+      "measurements": [
+        "sealed_at",
+        "executed_at",
+        "ticket_identity",
+        "measurement_status",
+        "scope_guard",
+        "revision_targets"
+      ],
+      "falsifies": [
+        "Une grille identique implique un état fonctionnel identique.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T34",
+      "kind": "positive",
+      "scope": "outcome_identity",
+      "purpose": "Nouvelle portée après contradiction locale",
+      "given": [
+        "OBJECTION(h,scope=c1,at=t1)",
+        "CURRENT_SCOPE(c2)",
+        "NOT_MATCH(c1,c2)",
+        "SCOPE_MISMATCH_CERTIFIED_FROM_PUBLIC_GUARDS_NOT_GAME_OR_LEVEL_LABEL"
+      ],
+      "intervention": "RECONSIDER(h,c2)",
+      "expected": [
+        "KEEP_DATED_OBJECTION",
+        "NO_OUT_OF_SCOPE_VETO",
+        "Ancienne objection conservée mais pas appliquée hors garde.",
+        "SCOPE_REOPENING_DOES_NOT_CERTIFY_A_ROBUST_CONTINUATION_POLICY"
+      ],
+      "measurements": [
+        "sealed_at",
+        "executed_at",
+        "ticket_identity",
+        "measurement_status",
+        "scope_guard",
+        "revision_targets"
+      ],
+      "falsifies": [
+        "Une contradiction locale interdit un modèle dans tous les contextes futurs.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T35",
+      "kind": "negative",
+      "scope": "experiments",
+      "purpose": "Expérience informative dont toutes les issues conservent la même politique optimale et la même valeur sur tout l’horizon comparé.",
+      "given": [
+        "PREDICT(h1,e,o1)",
+        "PREDICT(h2,e,o2)",
+        "DISTINCT(o1,o2)",
+        "DECLARED_FINITE_COMPARISON_HORIZON(H)",
+        "SAME_OPTIMAL_CONTINUATION_POLICY_ON_ALL_BRANCHES_THROUGH(H)",
+        "SAME_POLICY_VALUES_THROUGH(H)",
+        "PHYSICAL_POSTSTATE_OPTIONS_AND_RESTORATION_MATCHED_WITHIN_SCOPE",
+        "NONNEGATIVE_TEST_COST",
+        "NO_UNPRICED_OPPORTUNITY_OR_RESOURCE_DIFFERENCE",
+        "MODEL_SCOPE_OF_COMPARISON_DECLARED",
+        "REFERENCE_POLICY_SET(Pi_now,excludes_initial_experiment=e)",
+        "EXPERIMENT_POLICY_SET(nonanticipatory,starts_with=e)",
+        "UTILITY_INCLUDES(credits_effects_costs_and_losses_during_e_and_continuation)",
+        "MATCHED_VALUE_COMPARISON_INCLUDES_EXPERIMENT_PHASE_NOT_ONLY_SUFFIX"
+      ],
+      "intervention": "VALUE_EXPERIMENT(e)",
+      "expected": [
+        "INFORMATION_POSSIBLE",
+        "DECISION_GAIN_WITHIN_COMPARED_SCOPE_AND_HORIZON=0",
+        "NET_INFORMATION_VALUE_WITHIN_SCOPE<=0",
+        "UNMODELLED_RESIDUAL_VALUE_REMAINS_UNKNOWN_UNLESS_SCOPE_CLOSED_WITH_CERTIFICATE",
+        "NO_AUTOMATIC_TEST_FOR_INFORMATION_ALONE",
+        "IF_ONLY_FIRST_ACTION_EQUALS_THEN(DECISION_VALUE=unknown)",
+        "Un premier geste identique ne suffit pas: l’égalité de valeur est bornée à toutes les continuations, coûts et effets physiques de l’horizon explicitement comparé.",
+        "NO_CIRCULAR_BASELINE_CONTAINING_INITIAL_e",
+        "NO_VALUE_COMPARISON_OF_CONTINUATIONS_ALONE"
+      ],
+      "measurements": [
+        "experiment_cost_bound",
+        "actual_cost",
+        "live_models_before_after",
+        "viable_first_actions",
+        "decision_change",
+        "selection_authority",
+        "compared_horizon",
+        "full_continuation_policy_digests",
+        "branch_values",
+        "physical_poststate_comparison",
+        "restoration_costs",
+        "unknown_residual_status",
+        "reference_policy_set_digest",
+        "initial_experiment_exclusion",
+        "experiment_phase_credits",
+        "experiment_phase_physical_effects",
+        "total_policy_value"
+      ],
+      "falsifies": [
+        "Toute réduction d'incertitude mérite le coût de l'expérience.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T36",
+      "kind": "positive",
+      "scope": "experiments",
+      "purpose": "Expérience coûteuse face à un geste commun disposant d’une politique de continuation non anticipative réalisable dans les modèles comparés.",
+      "given": [
+        "COMMON_FIRST_ACTION(a,{h1,h2})",
+        "NONANTICIPATORY_POLICY_CERTIFICATE(pi_a,starts_with=a,success_under=h1_and_h2)",
+        "POLICY_BRANCHES_USE_ONLY_PUBLIC_HISTORY_AND_DOCUMENTED_RANDOM_STATE",
+        "COST_COMPARISON_USES_FULL_COMMON_HORIZON",
+        "COMPARE_TOTAL_UTILITY_INCLUDING_EFFECTS_AND_CREDITS_DURING_INITIAL_ACTION_OR_TEST",
+        "REFERENCE_POLICY_SET(Pi_now,excludes_initial_experiment=test)",
+        "IDENTIFICATION_NOT_NEEDED_FOR_CERTIFIED_POLICY_WITHIN_HORIZON",
+        "TEST_HAS_NO_UNACCOUNTED_PROGRESS_BENEFIT_WITHIN_COMPARED_SCOPE",
+        "TOTAL_COST(test_policy)>TOTAL_COST(pi_a)",
+        "UNKNOWN_MODEL_EXPOSURE_RECORDED"
+      ],
+      "intervention": "ARBITRATE(a,test)",
+      "expected": [
+        "MAY_CHOOSE(a,using=pi_a)",
+        "KEEP_MODEL_UNCERTAINTY",
+        "GUARANTEE_ONLY_WITHIN_CERTIFIED_MODEL_SCOPE_AND_GUARDS",
+        "COMMON_FIRST_ACTION_ALONE_IS_NOT_A_ROBUST_POLICY_CERTIFICATE",
+        "COMMON_FIRST_ACTION_DOES_NOT_IMPLY_ZERO_FUTURE_INFORMATION_VALUE",
+        "P02 peut choisir le geste commun lorsque sa continuation observable est réellement certifiée; une collection de suites choisies avec connaissance du modèle caché ne fournit pas cette garantie."
+      ],
+      "measurements": [
+        "experiment_cost_bound",
+        "actual_cost",
+        "live_models_before_after",
+        "viable_first_actions",
+        "decision_change",
+        "selection_authority",
+        "policy_nonanticipation_certificate",
+        "public_history_partition",
+        "modelwise_suffixes_vs_single_policy",
+        "full_policy_cost",
+        "total_policy_utility"
+      ],
+      "falsifies": [
+        "Il faut identifier le modèle vrai avant de pouvoir agir utilement.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T37",
+      "kind": "negative",
+      "scope": "experiments",
+      "purpose": "Action préférée par trois modèles mais fatale dans un quatrième vivant",
+      "given": [
+        "RECOMMEND(a,h1,h2,h3)",
+        "FATAL(a,h4)",
+        "LIVE(h4)"
+      ],
+      "intervention": "INTERSECT_ADMISSIBLE_FIRST_ACTIONS",
+      "expected": [
+        "EXCLUDE_FROM_GUARANTEED_SET(a)",
+        "NO_MAJORITY_SAFETY",
+        "Exclue de l'intersection des gestes garantis.",
+        "GUARANTEE_RELATIVE_TO_REPRESENTED_MODELS_AND_GUARDS",
+        "UNKNOWN_MODEL_RESIDUAL_NOT_ELIMINATED"
+      ],
+      "measurements": [
+        "experiment_cost_bound",
+        "actual_cost",
+        "live_models_before_after",
+        "viable_first_actions",
+        "decision_change",
+        "selection_authority"
+      ],
+      "falsifies": [
+        "Le vote majoritaire des modèles suffit à garantir une action sûre.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T38",
+      "kind": "negative",
+      "scope": "experiments",
+      "purpose": "Test discriminant impossible à observer",
+      "given": [
+        "PREDICTIONS_DISAGREE(e)",
+        "SENSOR_FOR_DISCRIMINANT(unavailable)"
+      ],
+      "intervention": "SCORE_INFORMATION(e)",
+      "expected": [
+        "NO_CLAIM_OF_READABLE_DISCRIMINATION",
+        "SUSPEND_OR_SELECT_OTHER_TEST",
+        "Pas de promesse d'information; suspension ou autre test."
+      ],
+      "measurements": [
+        "experiment_cost_bound",
+        "actual_cost",
+        "live_models_before_after",
+        "viable_first_actions",
+        "decision_change",
+        "selection_authority"
+      ],
+      "falsifies": [
+        "Une divergence théorique des prédictions garantit une information lisible.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T39",
+      "kind": "negative",
+      "scope": "experiments",
+      "purpose": "Test court consommant la dernière ressource requise ensuite",
+      "given": [
+        "TEST_COST(resource_last_unit)",
+        "ESTABLISHED_SUFFIX_REQUIRES(resource_last_unit)"
+      ],
+      "intervention": "VALUE_EXPERIMENT(test)",
+      "expected": [
+        "INCLUDE_OPPORTUNITY_COST",
+        "REJECT_IF_ESTABLISHED_OBLIGATION_DESTROYED",
+        "Coût d'opportunité inclus; refus si obligation établie détruite."
+      ],
+      "measurements": [
+        "experiment_cost_bound",
+        "actual_cost",
+        "live_models_before_after",
+        "viable_first_actions",
+        "decision_change",
+        "selection_authority"
+      ],
+      "falsifies": [
+        "Le coût immédiat en gestes suffit à mesurer le prix d'une expérience.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T40",
+      "kind": "contradictory",
+      "scope": "experiments",
+      "purpose": "Test suivi d'undo visuel mais état fonctionnel différent",
+      "given": [
+        "UNDO_RESTORES_IMAGE",
+        "FUNCTIONAL_STATE_AFTER_UNDO_DIFFERS",
+        "PAIRED_TEST_PLANNED",
+        "FUNCTIONAL_DIFFERENCE_WITNESSED_BY_PUBLIC_TEST_OR_UNRESOLVED_HISTORY",
+        "NO_HIDDEN_STATE_READ_BY_CORE"
+      ],
+      "intervention": "CHECK_RESTORATION",
+      "expected": [
+        "RESTORATION(not_certified)",
+        "PAIRED_CAUSAL_COMPARISON(incomparable)",
+        "Restauration non certifiée; essais appariés déclarés incomparables."
+      ],
+      "measurements": [
+        "experiment_cost_bound",
+        "actual_cost",
+        "live_models_before_after",
+        "viable_first_actions",
+        "decision_change",
+        "selection_authority"
+      ],
+      "falsifies": [
+        "Undo rétablissant l'image garantit la comparabilité fonctionnelle.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T41",
+      "kind": "negative",
+      "scope": "experiments",
+      "purpose": "Budget de recherche réduit à zéro",
+      "given": [
+        "SEARCH_BUDGET=0",
+        "NO_SOLUTION_FOUND_YET"
+      ],
+      "intervention": "SEARCH_FOR_SUFFIX",
+      "expected": [
+        "STATUS(unknown_or_truncated)",
+        "NOT(impossible)",
+        "Résultat inconnu/tronqué, jamais impossible."
+      ],
+      "measurements": [
+        "experiment_cost_bound",
+        "actual_cost",
+        "live_models_before_after",
+        "viable_first_actions",
+        "decision_change",
+        "selection_authority"
+      ],
+      "falsifies": [
+        "L'épuisement de la recherche démontre l'impossibilité d'une suite.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T42",
+      "kind": "control",
+      "scope": "experiments",
+      "purpose": "Meilleure preuve ne change pas la commande émise par SIC",
+      "given": [
+        "BCA_PROPOSES(a)",
+        "BCA_NOT_SELECTED",
+        "SIC_INDEPENDENTLY_SELECTS(a)"
+      ],
+      "intervention": "ATTRIBUTE_DECISION",
+      "expected": [
+        "PROPOSAL_RECORDED",
+        "NO_BCA_SELECTION_CREDIT",
+        "SAME_COMMAND_DIFFERENT_AUTHORITY",
+        "Distinguer proposition nouvelle et choix causalement modifié."
+      ],
+      "measurements": [
+        "experiment_cost_bound",
+        "actual_cost",
+        "live_models_before_after",
+        "viable_first_actions",
+        "decision_change",
+        "selection_authority"
+      ],
+      "falsifies": [
+        "Proposer la commande émise suffit à s'attribuer causalement sa sélection.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T43",
+      "kind": "control",
+      "scope": "causal_controls",
+      "purpose": "Masquage preuve étrangère réellement présente",
+      "given": [
+        "ROOT_PRESENT(e_foreign)",
+        "NO_DEPENDENCY_PATH(e_foreign,target_decision)",
+        "SNAPSHOT_IDENTICAL"
+      ],
+      "intervention": "WITHDRAW_ROOT(e_foreign,detached_view)",
+      "expected": [
+        "COMMAND_UNCHANGED",
+        "RELEVANT_SUPPORTS_UNCHANGED",
+        "Même décision et mêmes supports pertinents."
+      ],
+      "measurements": [
+        "root_present_before_cut",
+        "removed_root_count",
+        "first_changed_derivation",
+        "proposal_before_after",
+        "command_before_after"
+      ],
+      "falsifies": [
+        "Retirer n'importe quelle preuve doit modifier la prochaine commande.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T44",
+      "kind": "negative",
+      "scope": "causal_controls",
+      "purpose": "Référence de retrait inexistante",
+      "given": [
+        "ROOT_NOT_PRESENT(e_missing)"
+      ],
+      "intervention": "WITHDRAW_ROOT(e_missing,detached_view)",
+      "expected": [
+        "EXPLICIT_NOT_FOUND_OR_NOOP",
+        "NOT_COUNT_AS_FOREIGN_PRESENT_CONTROL",
+        "Erreur/no-op explicite; ne remplace pas T43."
+      ],
+      "measurements": [
+        "root_present_before_cut",
+        "removed_root_count",
+        "first_changed_derivation",
+        "proposal_before_after",
+        "command_before_after"
+      ],
+      "falsifies": [
+        "Une référence absente constitue un contrôle équivalent au retrait d'une preuve étrangère présente.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T45",
+      "kind": "positive",
+      "scope": "causal_controls",
+      "purpose": "Deux mécanismes concurrentiels prédisent correctement le même effet",
+      "given": [
+        "PREDICT(h1,e,o)",
+        "PREDICT(h2,e,o)",
+        "OBSERVED(o)",
+        "SEALED_PREDICTIONS_BEFORE_EXECUTION",
+        "TICKET_AND_ACTUAL_COMMAND_MATCH",
+        "GUARDS_VERIFIED",
+        "READABLE_WITNESS_IN_VALID_WINDOW"
+      ],
+      "intervention": "QUALIFY_RETURN(e)",
+      "expected": [
+        "KEEP(h1,h2)",
+        "NO_CAUSE_SELECTION_FROM_SHARED_CONFIRMATION",
+        "Les deux restent possibles; pas de choix de cause par victoire seule."
+      ],
+      "measurements": [
+        "root_present_before_cut",
+        "removed_root_count",
+        "first_changed_derivation",
+        "proposal_before_after",
+        "command_before_after"
+      ],
+      "falsifies": [
+        "La confirmation commune d'une prédiction établit la cause qui l'explique.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T46",
+      "kind": "contradictory",
+      "scope": "causal_controls",
+      "purpose": "Aucune hypothèse ne prédit le retour",
+      "given": [
+        "NO_PREDICTION_MATCHES(observed_o)",
+        "MODEL_SPACE_NOT_PROVEN_EXHAUSTIVE"
+      ],
+      "intervention": "QUALIFY_RETURN(e)",
+      "expected": [
+        "OPEN(unknown_model)",
+        "NO_FORCED_LAST_SURVIVOR",
+        "unknown-model; ne pas favoriser artificiellement la dernière survivante."
+      ],
+      "measurements": [
+        "root_present_before_cut",
+        "removed_root_count",
+        "first_changed_derivation",
+        "proposal_before_after",
+        "command_before_after"
+      ],
+      "falsifies": [
+        "Le dernier modèle énuméré doit être vrai même quand tous ont été contredits.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T47",
+      "kind": "metamorphic",
+      "scope": "transfer_ebg",
+      "purpose": "Métamorphoses licites de palette, géométrie et représentation; covariance du choix unique et équivalence par orbites en cas de symétrie.",
+      "given": [
+        "FIXTURE_SYMBOLS(s)",
+        "OBSERVATION_TRANSFORM(t)",
+        "PUBLIC_ACTION_BIJECTION_OR_DECLARED_INTERFACE_MORPHISM(t)",
+        "LEGAL_COMMANDS_PRESERVED(t)",
+        "TASK_AND_TRANSITION_RELATIONS_PRESERVED(t,fixture_evaluator_certificate)",
+        "NO_CROPPING_OR_UNDECLARED_TIMING_OR_RESOURCE_CHANGE",
+        "SIZE_VARIANTS_ONLY_WHEN_ROLE_AND_INTERFACE_CONTRACTS_PRESERVED",
+        "DOCUMENTED_SAME_RANDOM_SEED_AND_TIE_POLICY",
+        "SUBCASE_UNIQUE_ADMISSIBLE_CHOICE",
+        "SUBCASE_PERFECT_SYMMETRY_WITH_NO_OBSERVABLE_TIE_BREAK",
+        "EVALUATOR_GAME_LEVEL_AND_LOG_LABELS_RENAMED_OR_MASKED",
+        "EVALUATOR_LABELS_NOT_IN_REASONING_CORE_INPUTS"
+      ],
+      "intervention": "RUN_ORIGINAL_AND_TRANSFORMED(t) with mapped public actions; compare canonical symbolic candidates, unique choices or admissible orbits; repeat after evaluator-label masking",
+      "expected": [
+        "CANDIDATE_AND_SUPPORT_SETS_ISOMORPHIC_UP_TO_RENAMING",
+        "IF_UNIQUE_CHOICE_THEN(action_transformed=t(original_action))",
+        "IF_SYMMETRIC_CHOICES_THEN(selected_action_in_transformed_admissible_orbit)",
+        "NO_DEMAND_FOR_UNIQUE_POINTWISE_EQUIVARIANCE_WITHOUT_OBSERVABLE_TIE_BREAK",
+        "SEED_AND_TIE_POLICY_RECORDED",
+        "NO_GAME_LEVEL_OR_SOURCE_LABEL_DEPENDENCE",
+        "NO_ABSOLUTE_FIXTURE_CONSTANT_BRANCH",
+        "TRANSFORM_NOT_PRESERVING_INTERFACE_OR_LEGALITY_IS_NOT_AN_INVARIANCE_TEST",
+        "La covariance exacte concerne un choix déterminé; en symétrie parfaite, comparer les ensembles candidats et l’orbite des commandes admissibles, sous la convention de départage documentée."
+      ],
+      "measurements": [
+        "rule_version",
+        "role_binding",
+        "first_use",
+        "withdrawal_consequence",
+        "actions",
+        "credits",
+        "counterexample_scope",
+        "transformation_certificate",
+        "action_interface_mapping",
+        "legal_action_sets",
+        "canonical_candidate_digest",
+        "choice_uniqueness",
+        "admissible_action_orbits",
+        "random_seed",
+        "tie_policy",
+        "masked_label_comparison"
+      ],
+      "falsifies": [
+        "Le raisonnement dépend d'une couleur, d'une coordonnée ou d'une orientation absolue de la fixture.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T48",
+      "kind": "contradictory",
+      "scope": "transfer_ebg",
+      "purpose": "Même apparence, loi fonctionnelle différente",
+      "given": [
+        "SAME_APPEARANCE",
+        "DIFFERENT_FUNCTIONAL_LAW",
+        "SEALED_PREDICTION_FROM_OLD_ROLE",
+        "ONLY_PUBLIC_RETURNS_REVEAL_LAW_CHANGE_TO_CORE",
+        "IDENTITY_AND_GUARDS_VERIFIED",
+        "NATIVE_ACTUAL_TEST_MATCHES_SEALED_TICKET",
+        "DUE_WINDOW_CLOSED_OR_DIRECT_CONTRARY_EFFECT_READABLE",
+        "INTERFACE_AND_LEGALITY_CHECKED"
+      ],
+      "intervention": "EXECUTE_PUBLIC_TEST",
+      "expected": [
+        "TARGETED_REVISION_AFTER_ADMISSIBLE_RESULT",
+        "NO_GAME_SPECIFIC_EXCEPTION",
+        "Prédiction préalable contredite; révision ciblée dès retour recevable."
+      ],
+      "measurements": [
+        "rule_version",
+        "role_binding",
+        "first_use",
+        "withdrawal_consequence",
+        "actions",
+        "credits",
+        "counterexample_scope"
+      ],
+      "falsifies": [
+        "La ressemblance conserve nécessairement les lois fonctionnelles.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T49",
+      "kind": "transfer",
+      "scope": "transfer_ebg",
+      "purpose": "Apparence différente et même structure de rôles",
+      "given": [
+        "DIFFERENT_APPEARANCE",
+        "SAME_ROLE_STRUCTURE",
+        "INTERFACE_COMPATIBILITY_SUPPORTED",
+        "LEARNED_RULE(r)"
+      ],
+      "intervention": "INSTANTIATE_AND_USE(r)",
+      "expected": [
+        "TRANSFER_WITH_GUARDS",
+        "RELEARNING_COST_MEASURED",
+        "CAUSAL_USE_TESTABLE_BY_WITHDRAWAL",
+        "NO_SAVINGS_ASSUMED_BEFORE_MEASUREMENT",
+        "Règle EBG instanciée avec preuve d’interface; le retrait mesure son emploi et le bilan distingue économie, parité ou surcoût."
+      ],
+      "measurements": [
+        "rule_version",
+        "role_binding",
+        "first_use",
+        "withdrawal_consequence",
+        "actions",
+        "credits",
+        "counterexample_scope"
+      ],
+      "falsifies": [
+        "La même fonction sous une apparence nouvelle exige toujours un apprentissage intégral.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T50",
+      "kind": "transfer",
+      "scope": "transfer_ebg",
+      "purpose": "Structure géométrique transférée à un domaine de stock ou de dépendances",
+      "given": [
+        "TRAIN_DOMAIN(spatial)",
+        "TEST_DOMAIN(resource_or_dependency)",
+        "SAME_ABSTRACT_OBLIGATION_PATTERN",
+        "SOURCE_RULE_CONTAINS_ROLE_SCHEMAS_NOT_SOURCE_INSTANCE_CONSTANTS",
+        "TARGET_BINDINGS_AND_ACTION_INTERFACE_SUPPORTED",
+        "TARGET_OBLIGATION_SOURCE_INDEPENDENT_OF_VACANCY"
+      ],
+      "intervention": "APPLY_FROZEN_RULE",
+      "expected": [
+        "RELATIONAL_TRANSFER_EVALUATED",
+        "NOT_COUNTED_AS_ONLY_PIXEL_INVARIANCE",
+        "Transfert relationnel; pas uniquement invariance de pixels."
+      ],
+      "measurements": [
+        "rule_version",
+        "role_binding",
+        "first_use",
+        "withdrawal_consequence",
+        "actions",
+        "credits",
+        "counterexample_scope"
+      ],
+      "falsifies": [
+        "Des permutations de pixels suffisent à démontrer un transfert entre domaines.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T51",
+      "kind": "control",
+      "scope": "transfer_ebg",
+      "purpose": "Retrait de règle EBG, faits perceptifs inchangés",
+      "given": [
+        "RULE_PRESENT(r)",
+        "PERCEPTUAL_FACTS_UNCHANGED",
+        "PREDECLARED_CONSEQUENCE_OF_REMOVAL"
+      ],
+      "intervention": "WITHDRAW_RULE(r,detached_view)",
+      "expected": [
+        "PREDICTED_REUSE_OR_ACTION_CHANGE_MEASURED",
+        "NO_EFFECT_REPORTED_IF_REDUNDANT",
+        "Disparition prédite du réemploi ou reprise d'expérience; absence d'effet rapportée honnêtement."
+      ],
+      "measurements": [
+        "rule_version",
+        "role_binding",
+        "first_use",
+        "withdrawal_consequence",
+        "actions",
+        "credits",
+        "counterexample_scope"
+      ],
+      "falsifies": [
+        "Une règle citée dans la trace a nécessairement influencé la décision.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T52",
+      "kind": "contradictory",
+      "scope": "transfer_ebg",
+      "purpose": "Contre-exemple au schéma EBG avec exception contextuelle",
+      "given": [
+        "GENERALIZED_RULE(r)",
+        "COUNTEREXAMPLE_WITH_CONTEXT_DIFFERENCE(c)",
+        "NO_NAME_BASED_GUARD",
+        "COUNTEREXAMPLE_HAS_RECEIVABLE_MATCHED_RETURN",
+        "GUARDS_AND_WINDOW_CHECKED"
+      ],
+      "intervention": "REVISE(r)",
+      "expected": [
+        "SUSPEND_OVERGENERAL_RULE_WITHIN_CHALLENGED_SCOPE",
+        "RESTRICT_ONLY_WITH_INDEPENDENT_GUARD_EVIDENCE_OTHERWISE_PROPOSE_UNVALIDATED_RESTRICTION",
+        "RETAIN_COUNTEREXAMPLE",
+        "NO_GAME_ID_EXCEPTION",
+        "Une différence de contexte ne devient pas automatiquement la bonne exception; toute nouvelle garde demande une preuve et une validation hors du cas qui l’a suggérée."
+      ],
+      "measurements": [
+        "rule_version",
+        "role_binding",
+        "first_use",
+        "withdrawal_consequence",
+        "actions",
+        "credits",
+        "counterexample_scope"
+      ],
+      "falsifies": [
+        "Un contre-exemple autorise une exception indexée par le nom du jeu.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T53",
+      "kind": "control",
+      "scope": "execution_integrity",
+      "purpose": "Mode observe et restitution désactivée",
+      "given": [
+        "SAME_INITIAL_STATE",
+        "SAME_BUDGET",
+        "ARM_A(sic)",
+        "ARM_O(observe,renderer_enabled)",
+        "ARM_O0(observe,renderer_disabled)",
+        "LLM_API(unavailable)",
+        "TEXT_GENERATOR(unavailable_in_O0)",
+        "COMPARE_NATIVE_DECISION_RELEVANT_TICKET_PROJECTION_NOT_EXTRA_TELEMETRY"
+      ],
+      "intervention": "RUN_PAIRED_NATIVE_TRAJECTORIES",
+      "expected": [
+        "IF_RUNS_COMPLETE_THEN(COMMAND_HASH_A=COMMAND_HASH_O=COMMAND_HASH_O0)",
+        "IF_RUNS_COMPLETE_THEN(NATIVE_AUTHORITY_PLAN_COMMAND_HASH_A=NATIVE_AUTHORITY_PLAN_COMMAND_HASH_O=NATIVE_AUTHORITY_PLAN_COMMAND_HASH_O0)",
+        "IF_RUNS_COMPLETE_THEN(RETURN_HASH_A=RETURN_HASH_O=RETURN_HASH_O0)",
+        "LEGACY_DECISION_MEMORY_A=LEGACY_DECISION_MEMORY_O",
+        "FULL_SYMBOLIC_DECISION_MEMORY_O=FULL_SYMBOLIC_DECISION_MEMORY_O0",
+        "SHADOW_OBSERVE_TELEMETRY_MAY_DIFFER_FROM_SIC",
+        "TIMEOUT_IS_NOT_NONINTERFERENCE_SUCCESS",
+        "LLM_CALL_COUNT=0",
+        "REASONING_RUNS_WITHOUT_TEXT_GENERATION",
+        "Les hashes portent sur les commandes, plans autorisés et retours; les annotations explicatives ne sont pas confondues avec l’autorité native. Le raisonnement observateur doit rester identique avec ou sans restitution."
+      ],
+      "measurements": [
+        "command_hash",
+        "ticket_hash",
+        "return_hash",
+        "decision_memory_hash",
+        "text_calls",
+        "llm_calls",
+        "truncation_status",
+        "legacy_decision_memory_hash",
+        "shadow_symbolic_memory_hash",
+        "native_authority_hash",
+        "telemetry_projection_version",
+        "wall_timeout_status",
+        "cpu_ms",
+        "wall_ms"
+      ],
+      "falsifies": [
+        "Le raisonnement a besoin d'une génération de texte ou d'un LLM pour décider et retenir ses preuves.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T54",
+      "kind": "negative",
+      "scope": "execution_integrity",
+      "purpose": "Aperçu UI réitéré avant action",
+      "given": [
+        "PENDING_ACTION_NOT_EXECUTED",
+        "UI_PREVIEW_REPEATED(k)"
+      ],
+      "intervention": "RENDER_PREVIEW(k_times)",
+      "expected": [
+        "NO_NEW_EVIDENCE",
+        "NO_NEW_CREDIT",
+        "MEMORY_UNCHANGED",
+        "Aucun fait ou crédit supplémentaire, mémoire inchangée."
+      ],
+      "measurements": [
+        "command_hash",
+        "ticket_hash",
+        "return_hash",
+        "decision_memory_hash",
+        "text_calls",
+        "llm_calls",
+        "truncation_status"
+      ],
+      "falsifies": [
+        "Une prévisualisation répétée peut produire des preuves nouvelles sans exécution.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T55",
+      "kind": "negative",
+      "scope": "execution_integrity",
+      "purpose": "Hypothèses et supports dépassant les plafonds internes",
+      "given": [
+        "MODEL_LIMIT_REACHED",
+        "SUPPORT_LIMIT_REACHED",
+        "EXPERIMENT_LIMIT_REACHED"
+      ],
+      "intervention": "CONTINUE_REASONING_WITH_BUDGET",
+      "expected": [
+        "EXPLICIT_TRUNCATION",
+        "NO_CERTAINTY_FROM_DROPPED_ALTERNATIVES",
+        "NO_IMPOSSIBILITY_FROM_LIMIT",
+        "Troncature explicite; aucune certitude accrue ni faux constat d'impossibilité."
+      ],
+      "measurements": [
+        "command_hash",
+        "ticket_hash",
+        "return_hash",
+        "decision_memory_hash",
+        "text_calls",
+        "llm_calls",
+        "truncation_status"
+      ],
+      "falsifies": [
+        "Une limite interne permet d'augmenter la certitude ou de conclure une impossibilité.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T56",
+      "kind": "transfer",
+      "scope": "frozen_protocol",
+      "purpose": "CGWL puis ESCT après manifeste de gel, sans réglage intermédiaire",
+      "given": [
+        "FREEZE_MANIFEST(sha,params,heuristic,seeds,metrics)",
+        "HELD_OUT_NEW_DECISIONS(CGWL,ESCT)",
+        "EVALUATOR_GAME_LABELS_EXCLUDED_FROM_RUNTIME_SYMBOLIC_INPUTS",
+        "CGWL_ESCT_NEW_POLICY_TRACES_UNOPENED_BEFORE_FREEZE",
+        "ALL_IMPLEMENTATION_CHANGES_AFTER_OPENING_CREATE_NEW_VERSION"
+      ],
+      "intervention": "RUN_FROZEN_A_TO_H_ON_CGWL_THEN_ESCT",
+      "expected": [
+        "NO_INTERMEDIATE_TUNING",
+        "REPORT_ALL_RESULTS",
+        "FIRST_DIVERGENCE_AND_WITHDRAWAL_LOGGED",
+        "NO_OUTCOME_ASSUMED",
+        "Mesures A–H complètes, premier écart et retrait; aucun résultat déclaré à l'avance.",
+        "KNOWN_HISTORICAL_DETECTION_COUNTS_NOT_MISDESCRIBED_AS_UNSEEN_WORLD",
+        "POST_OPENING_TUNING_CONSUMES_PROSPECTIVE_HOLDOUT"
+      ],
+      "measurements": [
+        "manifest_hash",
+        "run_sha",
+        "first_divergence",
+        "credits_per_level",
+        "actions_per_level",
+        "cpu_ms",
+        "wall_ms",
+        "peak_memory_bytes",
+        "A_to_H_results"
+      ],
+      "falsifies": [
+        "Un mécanisme réglé après inspection de ses décisions sur les jeux réservés conserve un statut de transfert indépendant.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    },
+    {
+      "id": "T57",
+      "kind": "negative",
+      "scope": "experiments",
+      "purpose": "Premier geste commun avec suites propres à chaque modèle, mais sans politique de continuation observable commune; variante discriminable après ce geste.",
+      "given": [
+        "LIVE_MODELS({h1,h2})",
+        "SAME_PUBLIC_HISTORY_BEFORE(a,h1,h2)",
+        "AVAILABLE_AND_LEGAL(a,h1,h2)",
+        "EXISTS_SUCCESS_SUFFIX(h1,[a,b])",
+        "EXISTS_SUCCESS_SUFFIX(h2,[a,c])",
+        "INCOMPATIBLE_IRREVERSIBLE_CHOICES(b,c)",
+        "FAILS([a,b],h2)",
+        "FAILS([a,c],h1)",
+        "VARIANT_A:SAME_PUBLIC_RETURN_AFTER(a,h1,h2)",
+        "VARIANT_A:NO_DISCRIMINATING_TEST_AFTER_a_WITHIN_FINITE_CLOSED_MODEL(certificate=proof_no_test)",
+        "VARIANT_A:AFTER_a_LEGAL_CONTINUATIONS_ENUMERATED_WITH_CERTIFICATE",
+        "VARIANT_B:READABLE_PUBLIC_RETURN_AFTER_a_DIFFERS(h1,o1,h2,o2)",
+        "VARIANT_C:SEARCH_FOR_TEST_AFTER_a_INTERRUPTED_WITHOUT_EXHAUSTIVENESS_CERTIFICATE",
+        "OPTIONAL_PRE_a_TEST(e):SEALED_READABLE_DISCRIMINATING_OUTCOMES_FOR_h1_h2",
+        "OPTIONAL_PRE_a_TEST(e):COSTS_PHYSICAL_EFFECTS_CREDITS_AND_RESOURCE_LOSSES_DECLARED",
+        "NO_HIDDEN_MODEL_LABEL_AVAILABLE_TO_POLICY",
+        "NONANTICIPATION:SAME_PUBLIC_HISTORY_AND_DOCUMENTED_RANDOM_STATE_IMPLIES_SAME_ACTION",
+        "COMPARISON_SCOPE_AND_HORIZON_DECLARED"
+      ],
+      "intervention": "COMPUTE_COMMON_FIRST_ACTIONS; SYNTHESIZE_OBSERVATION_ADMISSIBLE_POLICY for each variant; compare optional e-before-a policy with Pi_now excluding initial e, using total utilities from before e through the common horizon",
+      "expected": [
+        "COMMON_FIRST_ACTION_SET_CONTAINS(a)",
+        "FORALL_MODEL_EXISTS_SUFFIX_DOES_NOT_IMPLY_EXISTS_OBSERVABLE_POLICY_FORALL_MODELS",
+        "VARIANT_A:NO_SUCCESS_GUARANTEE_VIA_a_WITHIN_CERTIFIED_CLOSED_SCOPE",
+        "VARIANT_A:DO_NOT_LABEL(a,robust_policy)",
+        "VARIANT_A:DO_NOT_CHOOSE_b_UNDER_h1_AND_c_UNDER_h2_WITHOUT_PUBLIC_DISCRIMINATION",
+        "OPTIONAL_PRE_a_TEST:CONSIDER_READABLE_EXPERIMENT_BEFORE_IRREVERSIBLE_a_AND_PRICE_TOTAL_COST",
+        "OPTIONAL_PRE_a_TEST:DO_NOT_ASSUME_INFORMATION_IS_WORTH_COST",
+        "VARIANT_B:CONDITIONAL_POLICY([a,IF_o1_THEN_b,IF_o2_THEN_c])_ADMISSIBLE_IF_GUARDS_VERIFIED",
+        "VARIANT_C:SEARCH_STATUS(unknown_or_interrupted)",
+        "VARIANT_C:NO_IMPOSSIBILITY_FROM_ABSENCE_OF_FOUND_TEST",
+        "REFERENCE_Pi_now_EXCLUDES_INITIAL_e",
+        "UTILITY_INCLUDES_EXPERIMENT_PHASE_CREDITS_AND_EFFECTS_NOT_ONLY_CONTINUATION",
+        "L’intersection P02 est un filtre de candidats. Une garantie exige une politique non anticipative commune. L’absence de cette politique n’est démontrée que dans un modèle fermé et un horizon certifiés; sans certificat, elle reste inconnue."
+      ],
+      "measurements": [
+        "common_first_actions",
+        "modelwise_suffix_witnesses",
+        "public_history_equivalence_classes",
+        "nonanticipatory_policy_certificate",
+        "continuation_search_status",
+        "exhaustiveness_certificate",
+        "unknown_model_exposure",
+        "pre_action_experiment_cost",
+        "experiment_phase_credits",
+        "experiment_phase_physical_effects",
+        "restoration_cost",
+        "total_policy_utility",
+        "compared_horizon",
+        "reference_policy_set_digest",
+        "initial_experiment_exclusion"
+      ],
+      "falsifies": [
+        "Pour chaque modèle, une suite commençant par a existe; donc il existe une politique observable unique réussissant après a dans tous ces modèles.",
+        "Une politique peut choisir selon le vrai modèle caché avant que les historiques publics ne le distinguent.",
+        "Ne trouver aucun test après a prouve qu’aucun test n’existe, même si la recherche a été interrompue.",
+        "La valeur de l’information peut être calculée en ignorant les crédits et effets produits pendant l’expérience, ou en incluant déjà cette même expérience comme choix initial de la référence.",
+        "L’échec d’un attendu invalide le contrat local proposé; sa réussite ne prouve pas une validité universelle."
+      ]
+    }
+  ],
+  "contract_compatibility": {
+    "document": "RS05K3-contracts.ts",
+    "interfaces": [
+      "CoverageSchema",
+      "CoverageWitness",
+      "DueWindow",
+      "NecessityScope",
+      "EvidenceRoot",
+      "SealedExperiment",
+      "NativeTicket",
+      "NativeReturn",
+      "NativeBridge",
+      "ValueInformationInput"
+    ],
+    "status": "design-aligned-not-runtime-validated",
+    "invariants": [
+      "CoverageSchema clôt un domaine candidat; sa clôture ne rend pas chacun de ses membres obligatoire.",
+      "CoverageWitness distingue instant, samples-only et continuous; des échantillons ne certifient pas une absence continue.",
+      "Une absence d’effet ne contredit une prédiction que dans son DueWindow justifié et clos, avec gardes vérifiés, identité non ambiguë et mesure lisible.",
+      "NativeBridge.attach ne lie que le choix scellé, prédit, disponible et dont bind correspond à la commande exacte du ticket au même stamp.",
+      "NativeBridge.matches et qualify comparent l’exécution réelle, actualCommand, actualIndex, identité et ordre; une intention ou une proposition ne vaut pas exécution.",
+      "Une EvidenceRoot compte une racine. Elle compte une expérience exécutée seulement si kind=executed-transition et le retour a été correctement apparié.",
+      "La valeur de l’information compare des politiques et coûts sur l’horizon complet, avec effets physiques et restauration; un premier geste commun ne suffit pas à établir une valeur nulle.",
+      "Les métamorphoses certifient leur légalité et leur interface. En symétrie parfaite, l’invariance porte sur les candidats et les orbites admissibles, pas sur un choix unique inexistant.",
+      "P02: l’intersection des premiers gestes démontre au plus pour chaque modèle l’existence d’une suite; elle ne démontre pas l’existence d’une même politique réalisable sous observations pour tous les modèles.",
+      "Une politique admissible est non anticipative: mêmes historiques publics et même état aléatoire documenté impliquent le même choix jusqu’à une observation discriminante.",
+      "La référence Pi_now de valeur de l’information exclut le choix initial de l’expérience e comparée; elle ne se réduit pas nécessairement à une action fixe.",
+      "L’utilité de la politique expérimentale comprend les crédits, effets physiques, coûts et pertes produits pendant e ainsi que ceux de sa continuation; comparer seulement les suffixes peut donner une valeur erronée."
+    ]
+  }
+}

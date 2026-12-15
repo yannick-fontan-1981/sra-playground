@@ -1,0 +1,747 @@
+[
+  {
+    "code": "ONDE",
+    "trace": "acc772470f524cb43e32ee5c3872e58b2dfea3b236bc689558753cc5a073fb94",
+    "levels": 6,
+    "actions": 32,
+    "shared": 0,
+    "executed": 1,
+    "compared": 1,
+    "decisive": 1,
+    "rules": {
+      "C01": {
+        "read": 18,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C02": {
+        "read": 18,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C08": {
+        "read": 1,
+        "proposed": 1,
+        "executed": 1,
+        "compared": 1,
+        "decisive": 1
+      },
+      "C13": {
+        "read": 1,
+        "proposed": 1,
+        "executed": 1,
+        "compared": 1,
+        "decisive": 1
+      },
+      "C25": {
+        "read": 2,
+        "proposed": 1,
+        "executed": 1,
+        "compared": 1,
+        "decisive": 1
+      }
+    },
+    "choices": [
+      {
+        "order": 11,
+        "level": 2,
+        "command": "ACTION6:47,1",
+        "credit": true,
+        "from": [
+          7,
+          10
+        ],
+        "candidates": 29,
+        "without": {
+          "C25": "ACTION6:45,35",
+          "C08": "ACTION6:45,35",
+          "C13": "ACTION6:45,35"
+        },
+        "models": [
+          {
+            "model": "prior_context_only",
+            "outcome": "stable"
+          },
+          {
+            "model": "credit_after_shift",
+            "outcome": "changed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CONN",
+    "trace": "75d2f8b8467978b84db961f070e9d6d9bdea19e769735cf0f7d9e0eb3fcc3895",
+    "levels": 6,
+    "actions": 45,
+    "shared": 0,
+    "executed": 3,
+    "compared": 3,
+    "decisive": 3,
+    "rules": {
+      "C01": {
+        "read": 6,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C02": {
+        "read": 9,
+        "proposed": 3,
+        "executed": 3,
+        "compared": 3,
+        "decisive": 3
+      },
+      "C13": {
+        "read": 3,
+        "proposed": 3,
+        "executed": 3,
+        "compared": 3,
+        "decisive": 3
+      }
+    },
+    "choices": [
+      {
+        "order": 6,
+        "level": 1,
+        "command": "ACTION6:49,15",
+        "credit": false,
+        "from": [
+          5
+        ],
+        "candidates": 25,
+        "without": {
+          "C02": "ACTION6:20,15",
+          "C13": "ACTION6:20,15"
+        },
+        "models": [
+          {
+            "model": "site",
+            "outcome": "stable"
+          },
+          {
+            "model": "extend",
+            "outcome": "changed"
+          }
+        ]
+      },
+      {
+        "order": 7,
+        "level": 1,
+        "command": "ACTION6:20,43",
+        "credit": false,
+        "from": [
+          6
+        ],
+        "candidates": 24,
+        "without": {
+          "C02": "ACTION6:20,15",
+          "C13": "ACTION6:20,15"
+        },
+        "models": [
+          {
+            "model": "site",
+            "outcome": "stable"
+          },
+          {
+            "model": "extend",
+            "outcome": "changed"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "level": 1,
+        "command": "ACTION6:52,43",
+        "credit": true,
+        "from": [
+          7
+        ],
+        "candidates": 23,
+        "without": {
+          "C02": "ACTION6:20,15",
+          "C13": "ACTION6:20,15"
+        },
+        "models": [
+          {
+            "model": "site",
+            "outcome": "stable"
+          },
+          {
+            "model": "extend",
+            "outcome": "changed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "UPST",
+    "trace": "3a84d5107d985b867c3fa63ef4cd661caf41a9e5a96f6ea6ca99e9fd002da8a0",
+    "levels": 6,
+    "actions": 71,
+    "shared": 0,
+    "executed": 2,
+    "compared": 2,
+    "decisive": 2,
+    "rules": {
+      "C01": {
+        "read": 2,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C02": {
+        "read": 2,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C13": {
+        "read": 2,
+        "proposed": 2,
+        "executed": 2,
+        "compared": 2,
+        "decisive": 2
+      },
+      "C20": {
+        "read": 2,
+        "proposed": 2,
+        "executed": 2,
+        "compared": 2,
+        "decisive": 2
+      }
+    },
+    "choices": [
+      {
+        "order": 16,
+        "level": 1,
+        "command": "ACTION6:8,31",
+        "credit": false,
+        "from": [
+          15
+        ],
+        "candidates": 8,
+        "without": {
+          "C20": "ACTION6:21,10",
+          "C13": "ACTION6:21,10"
+        },
+        "models": [
+          {
+            "model": "local",
+            "outcome": "stable"
+          },
+          {
+            "model": "equivalent",
+            "outcome": "changed"
+          }
+        ]
+      },
+      {
+        "order": 17,
+        "level": 1,
+        "command": "ACTION6:42,11",
+        "credit": false,
+        "from": [
+          16
+        ],
+        "candidates": 6,
+        "without": {
+          "C20": "ACTION6:7,31",
+          "C13": "ACTION6:7,31"
+        },
+        "models": [
+          {
+            "model": "local",
+            "outcome": "stable"
+          },
+          {
+            "model": "equivalent",
+            "outcome": "changed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "RECR",
+    "trace": "aa43fc6ae9b66bdfe96da6764f6bf4790e1ad7542678fbda3c8474f4adfb9935",
+    "levels": 6,
+    "actions": 53,
+    "shared": 0,
+    "executed": 12,
+    "compared": 12,
+    "decisive": 12,
+    "rules": {
+      "C13": {
+        "read": 12,
+        "proposed": 12,
+        "executed": 12,
+        "compared": 12,
+        "decisive": 12
+      }
+    },
+    "choices": [
+      {
+        "order": 5,
+        "level": 2,
+        "command": "ACTION6:12,54",
+        "credit": false,
+        "from": [
+          2
+        ],
+        "candidates": 31,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "observed_labels",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 8,
+        "level": 2,
+        "command": "ACTION6:22,54",
+        "credit": false,
+        "from": [
+          6
+        ],
+        "candidates": 30,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "observed_labels",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 16,
+        "level": 3,
+        "command": "ACTION6:12,54",
+        "credit": false,
+        "from": [
+          11
+        ],
+        "candidates": 31,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 25,
+        "level": 4,
+        "command": "ACTION6:12,54",
+        "credit": false,
+        "from": [
+          19
+        ],
+        "candidates": 31,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 34,
+        "level": 5,
+        "command": "ACTION6:12,54",
+        "credit": false,
+        "from": [
+          29
+        ],
+        "candidates": 31,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 36,
+        "level": 5,
+        "command": "ACTION6:22,54",
+        "credit": false,
+        "from": [
+          29
+        ],
+        "candidates": 30,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 37,
+        "level": 5,
+        "command": "ACTION6:32,54",
+        "credit": false,
+        "from": [
+          29
+        ],
+        "candidates": 29,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 40,
+        "level": 6,
+        "command": "ACTION6:12,54",
+        "credit": false,
+        "from": [
+          29
+        ],
+        "candidates": 31,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 43,
+        "level": 6,
+        "command": "ACTION6:22,54",
+        "credit": false,
+        "from": [
+          29
+        ],
+        "candidates": 30,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 47,
+        "level": 6,
+        "command": "ACTION6:32,54",
+        "credit": false,
+        "from": [
+          41
+        ],
+        "candidates": 29,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 51,
+        "level": 6,
+        "command": "ACTION6:13,54",
+        "credit": false,
+        "from": [
+          44
+        ],
+        "candidates": 28,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      },
+      {
+        "order": 52,
+        "level": 6,
+        "command": "ACTION6:23,54",
+        "credit": false,
+        "from": [
+          44
+        ],
+        "candidates": 27,
+        "without": {
+          "C13": "ACTION5"
+        },
+        "models": [
+          {
+            "model": "family",
+            "outcome": "changed"
+          },
+          {
+            "model": "inactive",
+            "outcome": "stable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CATR",
+    "trace": "e1bcbfc7efbc5b20cfb085958fb37bc319221c8bcddc3f9d955ea43cc835f25a",
+    "levels": 6,
+    "actions": 119,
+    "shared": 0,
+    "executed": 1,
+    "compared": 1,
+    "decisive": 1,
+    "rules": {
+      "C13": {
+        "read": 1,
+        "proposed": 1,
+        "executed": 1,
+        "compared": 1,
+        "decisive": 1
+      },
+      "C20": {
+        "read": 1,
+        "proposed": 1,
+        "executed": 1,
+        "compared": 1,
+        "decisive": 1
+      }
+    },
+    "choices": [
+      {
+        "order": 23,
+        "level": 1,
+        "command": "ACTION6:27,51",
+        "credit": false,
+        "from": [
+          22
+        ],
+        "candidates": 10,
+        "without": {
+          "C20": "ACTION6:22,17",
+          "C13": "ACTION6:22,17"
+        },
+        "models": [
+          {
+            "model": "local",
+            "outcome": "stable"
+          },
+          {
+            "model": "equivalent",
+            "outcome": "changed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "COMB",
+    "trace": "57da35f793e781db8ff5cfd7112d68d7b69de954b223c9dd79c8b82dba44899d",
+    "levels": 6,
+    "actions": 85,
+    "shared": 79,
+    "executed": 79,
+    "compared": 0,
+    "decisive": 0,
+    "rules": {
+      "C01": {
+        "read": 85,
+        "proposed": 79,
+        "executed": 79,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C02": {
+        "read": 85,
+        "proposed": 79,
+        "executed": 79,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C08": {
+        "read": 79,
+        "proposed": 79,
+        "executed": 79,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C11": {
+        "read": 79,
+        "proposed": 79,
+        "executed": 79,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C13": {
+        "read": 79,
+        "proposed": 79,
+        "executed": 79,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C24": {
+        "read": 79,
+        "proposed": 79,
+        "executed": 79,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C25": {
+        "read": 79,
+        "proposed": 79,
+        "executed": 79,
+        "compared": 0,
+        "decisive": 0
+      }
+    },
+    "choices": []
+  },
+  {
+    "code": "TEQU",
+    "trace": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271",
+    "levels": 6,
+    "actions": 93,
+    "shared": 5,
+    "executed": 5,
+    "compared": 0,
+    "decisive": 0,
+    "rules": {
+      "C01": {
+        "read": 12,
+        "proposed": 5,
+        "executed": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C02": {
+        "read": 12,
+        "proposed": 5,
+        "executed": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C08": {
+        "read": 5,
+        "proposed": 5,
+        "executed": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C11": {
+        "read": 5,
+        "proposed": 5,
+        "executed": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C13": {
+        "read": 5,
+        "proposed": 5,
+        "executed": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C24": {
+        "read": 5,
+        "proposed": 5,
+        "executed": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "C25": {
+        "read": 5,
+        "proposed": 5,
+        "executed": 5,
+        "compared": 0,
+        "decisive": 0
+      }
+    },
+    "choices": []
+  }
+]

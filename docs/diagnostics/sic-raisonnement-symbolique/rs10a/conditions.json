@@ -1,0 +1,1276 @@
+[
+  {
+    "code": "RLAI",
+    "pairs": {
+      "same/same": 1,
+      "different/same": 37,
+      "different/first-finer": 4
+    },
+    "rescues": [
+      3,
+      11,
+      14
+    ],
+    "unknown": 0,
+    "blocked": 0,
+    "changes": [],
+    "tests": [
+      {
+        "order": 1,
+        "level": 1,
+        "action": "ACTION6:54,39",
+        "other": "ACTION6:54,39",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          2
+        ],
+        "C13": false,
+        "modelValue": {
+          "wins": 2,
+          "cost": 4,
+          "withoutWins": 2,
+          "withoutCost": 4
+        },
+        "effect": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "reading": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "kept": 2,
+        "comparisons": {
+          "same/same": 1,
+          "different/same": 6
+        }
+      },
+      {
+        "order": 3,
+        "level": 2,
+        "action": "ACTION6:9,54",
+        "other": "ACTION6:9,54",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 4,
+          "withoutWins": 1,
+          "withoutCost": 4
+        },
+        "effect": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "reading": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/same": 7
+        }
+      },
+      {
+        "order": 5,
+        "level": 3,
+        "action": "ACTION6:54,39",
+        "other": "ACTION6:54,39",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 6,
+          "withoutWins": 2,
+          "withoutCost": 6
+        },
+        "effect": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "reading": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/same": 7
+        }
+      },
+      {
+        "order": 8,
+        "level": 4,
+        "action": "ACTION6:39,54",
+        "other": "ACTION6:39,54",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 6,
+          "withoutWins": 2,
+          "withoutCost": 6
+        },
+        "effect": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "reading": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/first-finer": 1,
+          "different/same": 6
+        }
+      },
+      {
+        "order": 11,
+        "level": 5,
+        "action": "ACTION6:24,39",
+        "other": "ACTION6:24,39",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 6,
+          "withoutWins": 1,
+          "withoutCost": 6
+        },
+        "effect": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "reading": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/first-finer": 2,
+          "different/same": 5
+        }
+      },
+      {
+        "order": 14,
+        "level": 6,
+        "action": "ACTION6:54,39",
+        "other": "ACTION6:54,39",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 6,
+          "withoutWins": 1,
+          "withoutCost": 7
+        },
+        "effect": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "reading": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/same": 6,
+          "different/first-finer": 1
+        }
+      }
+    ]
+  },
+  {
+    "code": "RSRV",
+    "pairs": {
+      "different/same": 31,
+      "different/first-finer": 4,
+      "different/second-finer": 6,
+      "same/same": 1
+    },
+    "rescues": [
+      5,
+      11
+    ],
+    "unknown": 0,
+    "blocked": 0,
+    "changes": [],
+    "tests": [
+      {
+        "order": 1,
+        "level": 1,
+        "action": "ACTION6:40,8",
+        "other": "ACTION6:40,8",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          2
+        ],
+        "C13": false,
+        "modelValue": {
+          "wins": 2,
+          "cost": 4,
+          "withoutWins": 2,
+          "withoutCost": 4
+        },
+        "effect": [
+          2,
+          3,
+          0
+        ],
+        "reading": [
+          2,
+          3,
+          0
+        ],
+        "kept": 2,
+        "comparisons": {
+          "different/same": 7
+        }
+      },
+      {
+        "order": 3,
+        "level": 2,
+        "action": "ACTION6:40,23",
+        "other": "ACTION6:40,23",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 4,
+          "withoutWins": 2,
+          "withoutCost": 4
+        },
+        "effect": [
+          1,
+          3,
+          1
+        ],
+        "reading": [
+          1,
+          3,
+          1
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/same": 7
+        }
+      },
+      {
+        "order": 5,
+        "level": 3,
+        "action": "ACTION6:40,8",
+        "other": "ACTION6:40,8",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 6,
+          "withoutWins": 1,
+          "withoutCost": 6
+        },
+        "effect": [
+          0,
+          2,
+          1
+        ],
+        "reading": [
+          0,
+          2,
+          1
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/same": 6,
+          "different/first-finer": 1
+        }
+      },
+      {
+        "order": 8,
+        "level": 4,
+        "action": "ACTION6:40,23",
+        "other": "ACTION6:40,23",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 6,
+          "withoutWins": 2,
+          "withoutCost": 7
+        },
+        "effect": [
+          1,
+          2,
+          0
+        ],
+        "reading": [
+          1,
+          2,
+          0
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/first-finer": 2,
+          "different/same": 5
+        }
+      },
+      {
+        "order": 11,
+        "level": 5,
+        "action": "ACTION6:40,8",
+        "other": "ACTION6:40,8",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          2
+        ],
+        "C13": false,
+        "modelValue": {
+          "wins": 2,
+          "cost": 8,
+          "withoutWins": 1,
+          "withoutCost": 8
+        },
+        "effect": [
+          1,
+          0,
+          1
+        ],
+        "reading": [
+          1,
+          0,
+          1
+        ],
+        "kept": 2,
+        "comparisons": {
+          "different/second-finer": 6,
+          "same/same": 1
+        }
+      },
+      {
+        "order": 15,
+        "level": 6,
+        "action": "ACTION6:40,8",
+        "other": "ACTION6:40,8",
+        "access": "specified",
+        "evidence": [],
+        "models": 2,
+        "groups": [
+          1,
+          1
+        ],
+        "C13": true,
+        "modelValue": {
+          "wins": 2,
+          "cost": 8,
+          "withoutWins": 2,
+          "withoutCost": 8
+        },
+        "effect": [
+          0,
+          0,
+          2
+        ],
+        "reading": [
+          0,
+          0,
+          2
+        ],
+        "kept": 1,
+        "comparisons": {
+          "different/first-finer": 1,
+          "different/same": 6
+        }
+      }
+    ]
+  },
+  {
+    "code": "DICO",
+    "pairs": {
+      "unknown/same": 96,
+      "unknown/crossed": 35,
+      "same/same": 21
+    },
+    "rescues": [],
+    "unknown": 1,
+    "blocked": 15,
+    "changes": [
+      {
+        "order": 2,
+        "level": 1,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 3,
+        "level": 1,
+        "action": "ACTION6:27,3",
+        "other": "ACTION6:37,3"
+      },
+      {
+        "order": 6,
+        "level": 2,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 8,
+        "level": 2,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 10,
+        "level": 3,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 12,
+        "level": 3,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 14,
+        "level": 3,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 17,
+        "level": 4,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 19,
+        "level": 4,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 21,
+        "level": 4,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 23,
+        "level": 4,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 27,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 29,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 31,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 33,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 35,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 38,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 40,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 42,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 44,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 46,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 48,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      },
+      {
+        "order": 50,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3"
+      }
+    ],
+    "tests": [
+      {
+        "order": 1,
+        "level": 1,
+        "action": "ACTION6:16,3",
+        "other": "ACTION6:16,3",
+        "access": "hypothetical",
+        "evidence": [],
+        "models": 8,
+        "groups": [
+          4,
+          4
+        ],
+        "C13": true,
+        "effect": [
+          0
+        ],
+        "reading": null,
+        "kept": null,
+        "comparisons": {
+          "unknown/same": 3,
+          "unknown/crossed": 2
+        }
+      },
+      {
+        "order": 2,
+        "level": 1,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "hypothetical",
+        "acquired": null,
+        "evidence": [],
+        "models": 8,
+        "groups": [
+          2,
+          6
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 6,
+        "comparisons": {
+          "unknown/crossed": 1
+        }
+      },
+      {
+        "order": 3,
+        "level": 1,
+        "action": "ACTION6:27,3",
+        "other": "ACTION6:37,3",
+        "access": "measured",
+        "acquired": 2,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:2a7497df8cc93d94"
+        ],
+        "models": 6,
+        "groups": [
+          2,
+          4
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          1
+        ],
+        "kept": 2,
+        "comparisons": {}
+      },
+      {
+        "order": 6,
+        "level": 2,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 3,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:fa0bdd2c27cb9a90"
+        ],
+        "models": 16,
+        "groups": [
+          8,
+          8
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          1
+        ],
+        "kept": 8,
+        "comparisons": {
+          "unknown/crossed": 2,
+          "same/same": 1
+        }
+      },
+      {
+        "order": 8,
+        "level": 2,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 6,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:16c8dbdbd82a4f9a"
+        ],
+        "models": 8,
+        "groups": [
+          4,
+          4
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 4,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 10,
+        "level": 3,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 8,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:d53425d9702b803c"
+        ],
+        "models": 32,
+        "groups": [
+          16,
+          16
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 16,
+        "comparisons": {
+          "unknown/crossed": 2,
+          "same/same": 1
+        }
+      },
+      {
+        "order": 12,
+        "level": 3,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 10,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:2c00aae7b38938cc"
+        ],
+        "models": 16,
+        "groups": [
+          8,
+          8
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 8,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 14,
+        "level": 3,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 12,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:13:frame:940014cd391edc11"
+        ],
+        "models": 8,
+        "groups": [
+          4,
+          4
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 4,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 17,
+        "level": 4,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 14,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:4a3f3fb52b7b16e4"
+        ],
+        "models": 64,
+        "groups": [
+          32,
+          32
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 32,
+        "comparisons": {
+          "unknown/crossed": 2,
+          "same/same": 1
+        }
+      },
+      {
+        "order": 19,
+        "level": 4,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 17,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:18:frame:dbf3f3025f0098ce"
+        ],
+        "models": 32,
+        "groups": [
+          16,
+          16
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 16,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 21,
+        "level": 4,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 19,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:20:frame:44ab71426a03dd81"
+        ],
+        "models": 16,
+        "groups": [
+          8,
+          8
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          1
+        ],
+        "kept": 8,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 23,
+        "level": 4,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 21,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:22:frame:702b0c3c2c057a7f"
+        ],
+        "models": 8,
+        "groups": [
+          4,
+          4
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          1
+        ],
+        "kept": 4,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 27,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 23,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:8218a7b7be0797af"
+        ],
+        "models": 128,
+        "groups": [
+          64,
+          64
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 64,
+        "comparisons": {
+          "unknown/crossed": 2,
+          "same/same": 1,
+          "unknown/same": 25
+        }
+      },
+      {
+        "order": 29,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 27,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:28:frame:c996048c753f4ae2"
+        ],
+        "models": 64,
+        "groups": [
+          32,
+          32
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 32,
+        "comparisons": {
+          "same/same": 1,
+          "unknown/same": 19
+        }
+      },
+      {
+        "order": 31,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 29,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:7db63401518f844d"
+        ],
+        "models": 32,
+        "groups": [
+          16,
+          16
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 16,
+        "comparisons": {
+          "same/same": 1,
+          "unknown/crossed": 7,
+          "unknown/same": 6
+        }
+      },
+      {
+        "order": 33,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 31,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:053dd3b5cc6704fb"
+        ],
+        "models": 16,
+        "groups": [
+          8,
+          8
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          1
+        ],
+        "kept": 8,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 35,
+        "level": 5,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 33,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:436095c73348d2e2"
+        ],
+        "models": 8,
+        "groups": [
+          4,
+          4
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          1
+        ],
+        "kept": 4,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 38,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 35,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:7d999f87124acf16"
+        ],
+        "models": 360,
+        "groups": [
+          180,
+          180
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 180,
+        "comparisons": {
+          "unknown/same": 27,
+          "unknown/crossed": 2,
+          "same/same": 1
+        }
+      },
+      {
+        "order": 40,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 38,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:67034c17cdaff9c8"
+        ],
+        "models": 180,
+        "groups": [
+          90,
+          90
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 90,
+        "comparisons": {
+          "same/same": 1,
+          "unknown/same": 16,
+          "unknown/crossed": 15
+        }
+      },
+      {
+        "order": 42,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 40,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:1581db06a0ed50f2"
+        ],
+        "models": 90,
+        "groups": [
+          45,
+          45
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 45,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 44,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 42,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:63709f7db77df6a0"
+        ],
+        "models": 45,
+        "groups": [
+          20,
+          25
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          1
+        ],
+        "kept": 20,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 46,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 44,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:45:frame:8b765bc8e49b60da"
+        ],
+        "models": 20,
+        "groups": [
+          8,
+          12
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 12,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 48,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 46,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:47:frame:ef05a5279f148b59"
+        ],
+        "models": 12,
+        "groups": [
+          6,
+          6
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          0
+        ],
+        "kept": 6,
+        "comparisons": {
+          "same/same": 1
+        }
+      },
+      {
+        "order": 50,
+        "level": 6,
+        "action": "ACTION6:6,3",
+        "other": "ACTION6:16,3",
+        "access": "measured",
+        "acquired": 48,
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:49:frame:249a75e3b2c6b2db"
+        ],
+        "models": 6,
+        "groups": [
+          2,
+          4
+        ],
+        "C13": true,
+        "effect": [
+          1
+        ],
+        "reading": [
+          1
+        ],
+        "kept": 2,
+        "comparisons": {
+          "same/same": 1
+        }
+      }
+    ]
+  }
+]

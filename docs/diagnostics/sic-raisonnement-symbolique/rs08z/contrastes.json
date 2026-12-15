@@ -1,0 +1,130 @@
+{
+  "proof": {
+    "appearance": "[\"#43D9EB\",\"#8B5A2B\",\"#43D9EB\",\"#8B5A2B\",\"#43D9EB\",\"#8B5A2B\",\"#43D9EB\",\"#8B5A2B\",\"#43D9EB\"]",
+    "medium": "#2765D3",
+    "input": "ACTION5",
+    "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+    "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc"
+  },
+  "probe": {
+    "actor": 0,
+    "input": "ACTION4",
+    "surfaceProbe": {
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:415:frame:b4f59e3af366c031",
+      "from": 645,
+      "to": 646,
+      "stationary": "0|708,1093|335,645"
+    },
+    "before": "0|707,1093|335,645",
+    "expected": "0|708,1093|335,646",
+    "selection": false,
+    "forecasts": [
+      {
+        "model": "collective",
+        "outcome": "0|708,1093|335,646"
+      },
+      {
+        "model": "stationary",
+        "outcome": "0|708,1093|335,645"
+      }
+    ],
+    "contrast": true,
+    "targets": [],
+    "from": 707,
+    "to": 708
+  },
+  "direct": {
+    "free": {
+      "actor": 0,
+      "action": "ACTION4",
+      "before": {
+        "actors": [
+          707,
+          1093
+        ],
+        "loads": [
+          335
+        ],
+        "supports": [
+          645
+        ],
+        "reflectors": [
+          463
+        ]
+      },
+      "after": {
+        "actors": [
+          708,
+          1093
+        ],
+        "loads": [
+          335
+        ],
+        "reflectors": [
+          463
+        ],
+        "supports": [
+          646
+        ]
+      },
+      "projected": []
+    },
+    "held": {
+      "actor": 0,
+      "action": "ACTION4",
+      "before": {
+        "actors": [
+          707,
+          1093
+        ],
+        "loads": [
+          335
+        ],
+        "supports": [
+          645
+        ],
+        "reflectors": [
+          463
+        ]
+      },
+      "after": {
+        "actors": [
+          708,
+          1093
+        ],
+        "loads": [
+          335
+        ],
+        "reflectors": [
+          463
+        ],
+        "supports": [
+          645
+        ]
+      },
+      "projected": []
+    }
+  },
+  "reproduced": {
+    "commands": 38,
+    "decisions": 12
+  },
+  "withdrawals": [
+    [
+      "C11",
+      "no proof"
+    ],
+    [
+      "C24",
+      "no reuse"
+    ],
+    [
+      "C13",
+      "no proposal at 5"
+    ],
+    [
+      "prior effect",
+      "no first route"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "graph": {
+    "count": 66066,
+    "witness": 38078,
+    "missing": 15088,
+    "conflict": 12900
+  },
+  "relational": {
+    "count": 262144,
+    "allPairs": 250047,
+    "witness": 144495,
+    "conflictDespitePairs": 105552
+  }
+}

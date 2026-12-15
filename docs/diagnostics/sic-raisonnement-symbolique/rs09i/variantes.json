@@ -1,0 +1,928 @@
+{
+  "original": {
+    "v": 0,
+    "single": 1,
+    "actors": 2,
+    "signal": {
+      "sites": [
+        452,
+        651
+      ],
+      "output": 718,
+      "initial": [
+        7,
+        9,
+        7,
+        9,
+        10,
+        9,
+        7,
+        9,
+        7
+      ],
+      "rim": 7,
+      "accent": 10
+    },
+    "rules": [
+      "C24",
+      "C20",
+      "C23",
+      "C13"
+    ],
+    "choices": {
+      "scored": [
+        {
+          "id": "together/452,651",
+          "viable": true,
+          "cost": 5,
+          "prices": [
+            5,
+            5
+          ],
+          "identified": 5,
+          "exposure": 10
+        },
+        {
+          "id": "release",
+          "viable": false,
+          "cost": 2,
+          "prices": [
+            2,
+            2
+          ],
+          "identified": null,
+          "exposure": 4
+        }
+      ],
+      "selected": "together/452,651"
+    },
+    "revision": {
+      "verdicts": {
+        "joint": "confirmed",
+        "unchanged": "contradicted"
+      },
+      "remaining": [
+        "joint"
+      ],
+      "measured": true
+    },
+    "cost": 38,
+    "first": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 15,
+        "y": 24
+      }
+    },
+    "tests": [
+      {
+        "id": "together/452,651",
+        "cost": 5,
+        "tests": [
+          {
+            "at": 5,
+            "yes": [
+              "joint"
+            ],
+            "no": [
+              "unchanged"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "release",
+        "cost": 2,
+        "tests": [
+          {
+            "at": 2,
+            "yes": [],
+            "no": [
+              "joint",
+              "unchanged"
+            ]
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      6,
+      22
+    ],
+    "questions": [
+      "C28",
+      "C14"
+    ],
+    "changes": [
+      {
+        "inputs": [
+          true,
+          false
+        ],
+        "output": false,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:281:frame:37fcaa5083ddd7c9"
+      },
+      {
+        "inputs": [
+          true,
+          true
+        ],
+        "output": true,
+        "ref": "after/5"
+      },
+      {
+        "inputs": [
+          true,
+          true
+        ],
+        "output": true,
+        "ref": "after/6"
+      },
+      {
+        "inputs": [
+          true,
+          true
+        ],
+        "output": true,
+        "ref": "after/22"
+      }
+    ],
+    "remaining": 4,
+    "crossings": [
+      {
+        "actor": 0,
+        "ref": "after/31"
+      },
+      {
+        "actor": 1,
+        "ref": "after/32"
+      }
+    ],
+    "instructions": [
+      [
+        1,
+        "ACTION4"
+      ],
+      [
+        1,
+        "ACTION2"
+      ],
+      [
+        1,
+        "ACTION2"
+      ],
+      [
+        1,
+        "ACTION2"
+      ],
+      [
+        1,
+        "ACTION3"
+      ],
+      [
+        0,
+        "ACTION2"
+      ],
+      [
+        0,
+        "ACTION2"
+      ],
+      [
+        0,
+        "ACTION2"
+      ],
+      [
+        0,
+        "ACTION2"
+      ],
+      [
+        0,
+        "ACTION2"
+      ],
+      [
+        0,
+        "ACTION2"
+      ],
+      [
+        0,
+        "ACTION1"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION1"
+      ],
+      [
+        0,
+        "ACTION3"
+      ],
+      [
+        0,
+        "ACTION1"
+      ],
+      [
+        0,
+        "ACTION1"
+      ],
+      [
+        0,
+        "ACTION1"
+      ],
+      [
+        0,
+        "ACTION1"
+      ],
+      [
+        0,
+        "ACTION5"
+      ],
+      [
+        0,
+        "ACTION1"
+      ],
+      [
+        0,
+        "ACTION2"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION1"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION4"
+      ],
+      [
+        0,
+        "ACTION2"
+      ],
+      [
+        1,
+        "ACTION4"
+      ],
+      [
+        1,
+        "ACTION1"
+      ]
+    ]
+  },
+  "variants": [
+    {
+      "v": 1,
+      "single": 1,
+      "actors": 2,
+      "signal": {
+        "sites": [
+          463,
+          648
+        ],
+        "output": 709,
+        "initial": [
+          10,
+          12,
+          10,
+          12,
+          13,
+          12,
+          10,
+          12,
+          10
+        ],
+        "rim": 10,
+        "accent": 13
+      },
+      "rules": [
+        "C24",
+        "C20",
+        "C23",
+        "C13"
+      ],
+      "choices": {
+        "scored": [
+          {
+            "id": "together/463,648",
+            "viable": true,
+            "cost": 5,
+            "prices": [
+              5,
+              5
+            ],
+            "identified": 5,
+            "exposure": 10
+          },
+          {
+            "id": "release",
+            "viable": false,
+            "cost": 2,
+            "prices": [
+              2,
+              2
+            ],
+            "identified": null,
+            "exposure": 4
+          }
+        ],
+        "selected": "together/463,648"
+      },
+      "revision": {
+        "verdicts": {
+          "joint": "confirmed",
+          "unchanged": "contradicted"
+        },
+        "remaining": [
+          "joint"
+        ],
+        "measured": true
+      },
+      "cost": 38,
+      "first": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 48,
+          "y": 24
+        }
+      },
+      "tests": [
+        {
+          "id": "together/463,648",
+          "cost": 5,
+          "tests": [
+            {
+              "at": 5,
+              "yes": [
+                "joint"
+              ],
+              "no": [
+                "unchanged"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "release",
+          "cost": 2,
+          "tests": [
+            {
+              "at": 2,
+              "yes": [],
+              "no": [
+                "joint",
+                "unchanged"
+              ]
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        6,
+        22
+      ],
+      "questions": [
+        "C28",
+        "C14"
+      ],
+      "changes": [
+        {
+          "inputs": [
+            true,
+            false
+          ],
+          "output": false,
+          "ref": "variant-1:epoch:5:revision:281:frame:37fcaa5083ddd7c9"
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true,
+          "ref": "after/5"
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true,
+          "ref": "after/6"
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true,
+          "ref": "after/22"
+        }
+      ],
+      "remaining": 4,
+      "crossings": [
+        {
+          "actor": 0,
+          "ref": "after/31"
+        },
+        {
+          "actor": 1,
+          "ref": "after/32"
+        }
+      ],
+      "instructions": [
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION2"
+        ]
+      ],
+      "equivalent": true
+    },
+    {
+      "v": 2,
+      "single": 1,
+      "actors": 2,
+      "signal": {
+        "sites": [
+          268,
+          713
+        ],
+        "output": 904,
+        "initial": [
+          13,
+          15,
+          13,
+          15,
+          0,
+          15,
+          13,
+          15,
+          13
+        ],
+        "rim": 13,
+        "accent": 0
+      },
+      "rules": [
+        "C24",
+        "C20",
+        "C23",
+        "C13"
+      ],
+      "choices": {
+        "scored": [
+          {
+            "id": "together/268,713",
+            "viable": true,
+            "cost": 5,
+            "prices": [
+              5,
+              5
+            ],
+            "identified": 5,
+            "exposure": 10
+          },
+          {
+            "id": "release",
+            "viable": false,
+            "cost": 2,
+            "prices": [
+              2,
+              2
+            ],
+            "identified": null,
+            "exposure": 4
+          }
+        ],
+        "selected": "together/268,713"
+      },
+      "revision": {
+        "verdicts": {
+          "joint": "confirmed",
+          "unchanged": "contradicted"
+        },
+        "remaining": [
+          "joint"
+        ],
+        "measured": true
+      },
+      "cost": 38,
+      "first": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 39,
+          "y": 15
+        }
+      },
+      "tests": [
+        {
+          "id": "together/268,713",
+          "cost": 5,
+          "tests": [
+            {
+              "at": 5,
+              "yes": [
+                "joint"
+              ],
+              "no": [
+                "unchanged"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "release",
+          "cost": 2,
+          "tests": [
+            {
+              "at": 2,
+              "yes": [],
+              "no": [
+                "joint",
+                "unchanged"
+              ]
+            }
+          ]
+        }
+      ],
+      "decisions": [
+        6,
+        22
+      ],
+      "questions": [
+        "C28",
+        "C14"
+      ],
+      "changes": [
+        {
+          "inputs": [
+            true,
+            false
+          ],
+          "output": false,
+          "ref": "variant-2:epoch:5:revision:281:frame:37fcaa5083ddd7c9"
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true,
+          "ref": "after/5"
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true,
+          "ref": "after/6"
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true,
+          "ref": "after/22"
+        }
+      ],
+      "remaining": 4,
+      "crossings": [
+        {
+          "actor": 0,
+          "ref": "after/31"
+        },
+        {
+          "actor": 1,
+          "ref": "after/32"
+        }
+      ],
+      "instructions": [
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION3"
+        ]
+      ],
+      "equivalent": true
+    }
+  ],
+  "withheld": [
+    "C13",
+    "C20",
+    "C23",
+    "C24",
+    "missingRole",
+    "roster",
+    "target",
+    "trigger",
+    "interface",
+    "direction",
+    "wrongCargo",
+    "absent",
+    "budget",
+    "ambiguousOutput"
+  ]
+}

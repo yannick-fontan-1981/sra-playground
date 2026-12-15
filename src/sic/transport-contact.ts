@@ -1,3 +1,5 @@
+import { checkRestoration, checkWitness, mayUseTest, type Restoration, type ReadyTest } from './inner-voice-restoration.ts';
+import { restoration, transportQuestions, type Transition } from './interaction-questions.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { transportContactChoice } from './choice-access-rationales.ts';
 import { explainTransportOccupation } from './transport-occupation-clarity.ts';
@@ -38,10 +40,24 @@ type TransportLeg = { before: Occupancy; predicted: Occupancy; push: boolean };
 type TransportPath = ReturnType<typeof exactJointPath>['path'];
 type TransportStart = ReturnType<typeof exactJointPath>['consideredStarts'][number];
 type PlannedPush = { from: NativePoint; to: NativePoint; stance: NativePoint; body: { end: NativePoint } };
-type Proposal = NativeProposal & { geometry: Geometry; route: TransportLeg[]; needId: string; usesRetainedAppearance?: boolean; contactBasis?: ContactBasis };
+type Proposal = NativeProposal & { returnTest?: Restoration; interactions: ReturnType<typeof transportQuestions>; geometry: Geometry; route: TransportLeg[]; needId: string; usesRetainedAppearance?: boolean; contactBasis?: ContactBasis };
 type PushWitness = { observationRef: string; filledMark: boolean };
 type ReadPushWitness = (epoch: number, geometry: Geometry) => PushWitness | undefined;
-type TransportFamily = NativeFamily<Proposal> & { readPushWitness: ReadPushWitness };
+type MeasuredStep = Transition & { from: Occupancy; to: Occupancy;
+  reverse?: { origin: string; actor: boolean; bodies: boolean };
+  check?: ReturnType<typeof checkRestoration>; ready?: ReadyTest; receipt?: ReturnType<typeof checkWitness> };
+const transportConditions = ([actor, bodies]: Occupancy) => ({
+  actor: actor.join(','), bodies: JSON.stringify(bodies.map(point => point.join(',')).sort()),
+});
+function transportTest(last: MeasuredStep | null, questions: ReturnType<typeof transportQuestions>): Restoration | undefined {
+  if (!last) return;
+  const q = questions.find(t => t.id === 'C17' && t.source === last.after && t.forecasts[0]?.[1] === last.before);
+  if (!q) return;
+  return { source: last.after, proof: last.before, action: q.probe[1]!, witness: last.input,
+    required: transportConditions(last.from), effect: transportConditions(last.to) };
+}
+type ReadStep = (ref: string, current: Occupancy) => MeasuredStep | null;
+type TransportFamily = NativeFamily<Proposal> & { readPushWitness: ReadPushWitness; readStep: ReadStep };
 type State = { epoch: number; geometry: Geometry | null; evidence: readonly string[]; refuted: string[];
   appearance?: TransportAppearance; usesRetainedAppearance?: boolean; pushRef?: string; inputRefs?: Record<string, string>;
   pushWitness?: PushWitness;
@@ -158,17 +174,21 @@ function explainTransportStarts(choices: TransportStart[], selected: string, ava
 }
 
 export function createTransportContactFamilies() {
-  const direct = createSicTransportContact(transportContactId, (epoch, geometry) => learned.readPushWitness(epoch, geometry));
-  const learned = createSicTransportContact(learnTransportAccessId, direct.readPushWitness);
+  const direct = createSicTransportContact(transportContactId, (epoch, geometry) => learned.readPushWitness(epoch, geometry),
+    (ref, current) => learned.readStep(ref, current));
+  const learned = createSicTransportContact(learnTransportAccessId, direct.readPushWitness, direct.readStep);
   return { direct, learned };
 }
 
-function createSicTransportContact(family: string, readPeerPush: ReadPushWitness): TransportFamily {
+function createSicTransportContact(family: string, readPeerPush: ReadPushWitness, readPeerStep: ReadStep): TransportFamily {
   const learns = family === learnTransportAccessId;
   let state = empty();
   let retained: Transfer | null = null;
+  let transition: MeasuredStep | null = null;
+  const readStep: ReadStep = (ref, current) => transition?.after === ref && equal(transition.to, current) ? transition : null;
   return {
     id: family,
+    readStep,
     readPushWitness(epoch, geometry) {
       return state.epoch === epoch && state.geometry && sameGeometry(state.geometry, geometry) ? state.pushWitness : undefined;
     },
@@ -208,6 +228,9 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
       const motion = observed && motionIntoFootprint(observed, sprite(geometry, current[0]));
       const direction = observed ? directions[observed.command] : null;
       const established = !!direction && !!motion && motion.every((delta, axis) => delta === direction[axis]! * geometry.scale);
+      const previousStep = readStep(observation.observation_ref, current) ?? readPeerStep(observation.observation_ref, current);
+      const interactions = transportQuestions(observation.observation_ref, current, directions,
+        observation.available_action_refs, previousStep);
       let route: TransportPath, starts: TransportStart[] = [];
       try {
         if (induced) route = induced.route;
@@ -220,7 +243,9 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         return null;
       }
       if (!route.length || route.length > remaining) return null;
-      const [action, push, [player, positions]] = route[0]!;
+      const [action, plannedPush, [player, positions]] = route[0]!;
+      const push = interactions.some(q => q.id === 'C22' && q.probe[2] === action);
+      if (push !== plannedPush) return null;
       const retainedDirection = usesRetainedAppearance ? transfer?.inputRefs?.[action] : undefined;
       if (usesRetainedAppearance && !local.geometry && push && !retainedDirection) return null;
       // A first measurement is allowed only if the projected move leaves all
@@ -269,7 +294,9 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         legs.push({ before: previous, predicted: occupied, push: pushing });
         commands.push(nextCommand);
       }
-      return { status: 'proposed', kind: family, actions: commands, geometry, route: legs, needId: need.id,
+      const returnTest = transportTest(previousStep, interactions);
+      return { status: 'proposed', kind: family, actions: commands, geometry, interactions, route: legs, needId: need.id,
+        ...(returnTest?.action === commands[0]?.action_ref ? { returnTest } : {}),
         ...(induced?{contactBasis:induced.model}:{}),
         ...(usesRetainedAppearance ? { usesRetainedAppearance: true } : {}),
         steps: commands.map((action, index) => {
@@ -312,13 +339,37 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
       const admitted = index === 0 ? proposal.binding?.observation_ref === observation.observation_ref
         : proposal.binding?.level_epoch === observation.level_epoch && !!scene && sameGeometry(layers(scene), proposal.geometry)
           && equal(jointStatePair(scene), proposal.route[index]!.before);
-      return { admitted, reason: admitted ? 'current_transport_scope_bound' : 'transport_scope_changed' };
+      if (!admitted) return { admitted: false, reason: 'transport_scope_changed' };
+      // A later command in a prefix is licensed by its current scene.
+      // Never promote a projected contact into an observed transition.
+      const leg = proposal.route[index]!;
+      const interactions = index === 0 ? proposal.interactions : transportQuestions(
+        observation.observation_ref, leg.before, directions, observation.available_action_refs, readStep(observation.observation_ref, leg.before));
+      const contact = interactions.some(q => q.id === 'C22' && q.probe[2] === proposal.actions[index]!.action_ref);
+      return { admitted: contact === leg.push, reason: contact === leg.push ? 'current_transport_scope_bound' : 'transport_contact_changed' };
     },
     after(proposal, index, before, after, _first, second) {
       const scored = after.levels_completed > before.levels_completed;
       const scene = scored ? null : proposal.contactBasis ? contactScene(proposal.contactBasis,after,second) : proposal.usesRetainedAppearance && retained
         ? measureWithAppearance(second, proposal.geometry, retained.appearance) : measure(second, proposal.geometry.targets);
       const matched = scored ? null : !!scene && sameGeometry(layers(scene), proposal.geometry) && equal(jointStatePair(scene), proposal.route[index]!.predicted);
+      const from = proposal.route[index]!.before, input = proposal.actions[index]!.action_ref;
+      const to = matched && scene ? jointStatePair(scene) : null;
+      const prior = readStep(before.observation_ref, from) ?? readPeerStep(before.observation_ref, from);
+      const plan = index === 0 ? proposal.returnTest : transportTest(prior, transportQuestions(
+        before.observation_ref, from, directions, before.available_action_refs, prior));
+      const bound = plan && prior && plan.proof === prior.before && plan.action === input;
+      const restored = bound ? restoration(prior.from, to) : null;
+      const check = bound ? checkRestoration(plan, before.observation_ref, input, after.observation_ref,
+        to && transportConditions(to), after.available_action_refs.includes(plan.witness)) : undefined;
+      const receipt = prior?.ready && mayUseTest(prior.ready, before.observation_ref,
+        transportConditions(from), before.available_action_refs) ? checkWitness(prior.ready,
+        before.observation_ref, input, after.observation_ref, to && transportConditions(to)) : undefined;
+      transition = to && before.level_epoch === after.level_epoch && !equal(from, to)
+        ? { before: before.observation_ref, after: after.observation_ref, input, from, to,
+          ...(restored && prior ? { reverse: { origin: prior.before, ...restored } } : {}),
+          ...(check ? { check } : {}), ...(receipt ? { receipt } : {}),
+          ...(plan && check?.status === 'ready' ? { ready: { plan, at: after.observation_ref } } : {}) } : null;
       return { matched, seal_prefix: !matched || index + 1 >= proposal.route.length, reason: scored ? 'official_boundary' : matched ? 'observed_joint_occupation' : 'joint_occupation_contradicted',
         ...(matched && scene ? { resolutionObservation: {
           schema: 'sic.transport-occupation.return.v1', family,
@@ -435,9 +486,10 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
       return { events: [], ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}), ...alignment, reviewEvidence: finishExplanation
         ?? 'The return differed from the projected positions. SIC discarded this route from the current arrangement.' };
     },
-    state: () => ({ ...state, ...(retained ? { retained } : {}) }),
+    state: () => ({ ...state, ...(transition ? { transition } : {}), ...(retained ? { retained } : {}) }),
     restore(value: NativeRecord) {
-      const { retained: saved, ...local } = structuredClone(value);
+      const { retained: saved, transition: previous, ...local } = structuredClone(value);
+      transition = (previous as MeasuredStep | undefined) ?? null;
       state = local as State;
       retained = (saved as Transfer | undefined) ?? null;
     },

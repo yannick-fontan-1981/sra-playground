@@ -1,0 +1,302 @@
+{
+  "code": "UPST",
+  "revision": "e190a0fae4bfd11a9fba0fe2fa9c5202412071bf",
+  "baseline": "07D",
+  "credit": 1,
+  "level": 1,
+  "actions": 18,
+  "cap": 36,
+  "elapsedMs": 12734,
+  "series": [],
+  "prefixHash": "9e67c4eaf123d84beec65df9c2001f8d6b4acb70b8a0f9bce3eeb9a1a2e78f43",
+  "trials": [
+    {
+      "n": 16,
+      "learned": {
+        "rule": {
+          "goal": [
+            "try",
+            "?0",
+            "?1",
+            "?2"
+          ],
+          "needs": [
+            {
+              "pattern": [
+                "aim",
+                "?0",
+                "?2"
+              ],
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:97ddaef0e9538cf5"
+            },
+            {
+              "pattern": [
+                "inside",
+                "?2",
+                "?1"
+              ],
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:97ddaef0e9538cf5"
+            }
+          ]
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:97ddaef0e9538cf5",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "appearance": {
+          "subject": "region/21,11,21,12",
+          "shape": "1x2",
+          "port": "13/1/2"
+        }
+      },
+      "trial": {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "action": "ACTION6:8,31",
+        "original": "ACTION6:21,10",
+        "candidates": 8,
+        "rules": [
+          "C20",
+          "C24",
+          "C13"
+        ],
+        "sources": [
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:97ddaef0e9538cf5",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+            "command": "ACTION6:21,11",
+            "credit": false,
+            "rules": [
+              "C20",
+              "C24",
+              "C13"
+            ]
+          }
+        ],
+        "without": {
+          "C20": "ACTION6:21,10",
+          "C24": "ACTION6:21,10",
+          "C13": "ACTION6:21,10"
+        },
+        "predictions": [
+          {
+            "model": "local",
+            "outcome": "stable"
+          },
+          {
+            "model": "equivalent",
+            "outcome": "changed"
+          }
+        ]
+      },
+      "result": {
+        "kind": "result",
+        "action": "ACTION6:8,31",
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74",
+        "box": [
+          8,
+          31,
+          9,
+          31
+        ],
+        "local": {
+          "before": "28dbfb60e730bebb:ACTION6,ACTION7",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+          "control": {
+            "width": 2,
+            "height": 1,
+            "ink": 13
+          },
+          "box": [
+            8,
+            31,
+            9,
+            31
+          ]
+        },
+        "changed": true
+      },
+      "cuts": [
+        {
+          "mask": "C20",
+          "reader": null,
+          "alternative": "ACTION6:21,10"
+        },
+        {
+          "mask": "C24",
+          "reader": null,
+          "alternative": "ACTION6:21,10"
+        },
+        {
+          "mask": "C13",
+          "reader": null,
+          "alternative": "ACTION6:21,10"
+        },
+        {
+          "mask": "before",
+          "reader": null
+        },
+        {
+          "mask": "after",
+          "reader": null
+        }
+      ],
+      "traps": [
+        {
+          "edit": "miss",
+          "previous": "ACTION6:8,31",
+          "shared": "ACTION6:11,31",
+          "informed": "ACTION6:11,31"
+        },
+        {
+          "edit": "overlap",
+          "previous": "ACTION6:8,31",
+          "shared": "ACTION6:11,31",
+          "informed": "ACTION6:11,31"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "learned": {
+        "rule": {
+          "goal": [
+            "try",
+            "?0",
+            "?1",
+            "?2"
+          ],
+          "needs": [
+            {
+              "pattern": [
+                "aim",
+                "?0",
+                "?2"
+              ],
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb"
+            },
+            {
+              "pattern": [
+                "inside",
+                "?2",
+                "?1"
+              ],
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb"
+            }
+          ]
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74",
+        "appearance": {
+          "subject": "region/8,31,9,31",
+          "shape": "2x1",
+          "port": "13/1/2"
+        }
+      },
+      "trial": {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74",
+        "action": "ACTION6:42,11",
+        "original": "ACTION6:7,31",
+        "candidates": 6,
+        "rules": [
+          "C20",
+          "C24",
+          "C13"
+        ],
+        "sources": [
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74",
+            "command": "ACTION6:8,31",
+            "credit": false,
+            "rules": [
+              "C20",
+              "C24",
+              "C13"
+            ]
+          }
+        ],
+        "without": {
+          "C20": "ACTION6:7,31",
+          "C24": "ACTION6:7,31",
+          "C13": "ACTION6:7,31"
+        },
+        "predictions": [
+          {
+            "model": "local",
+            "outcome": "stable"
+          },
+          {
+            "model": "equivalent",
+            "outcome": "changed"
+          }
+        ]
+      },
+      "result": {
+        "kind": "result",
+        "action": "ACTION6:42,11",
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:0929159cd2879435",
+        "box": [
+          42,
+          11,
+          42,
+          12
+        ],
+        "local": {
+          "before": "b443ee244d356a74:ACTION6,ACTION7",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74",
+          "control": {
+            "width": 1,
+            "height": 2,
+            "ink": 13
+          },
+          "box": [
+            42,
+            11,
+            42,
+            12
+          ]
+        },
+        "changed": true
+      },
+      "cuts": [
+        {
+          "mask": "C20",
+          "reader": null,
+          "alternative": "ACTION6:7,31"
+        },
+        {
+          "mask": "C24",
+          "reader": null,
+          "alternative": "ACTION6:7,31"
+        },
+        {
+          "mask": "C13",
+          "reader": null,
+          "alternative": "ACTION6:7,31"
+        },
+        {
+          "mask": "before",
+          "reader": null
+        },
+        {
+          "mask": "after",
+          "reader": null
+        }
+      ],
+      "traps": [
+        {
+          "edit": "miss",
+          "previous": "ACTION6:42,11",
+          "shared": "ACTION6:42,14",
+          "informed": "ACTION6:42,14"
+        },
+        {
+          "edit": "overlap",
+          "previous": "ACTION6:42,11",
+          "shared": "ACTION6:42,14",
+          "informed": "ACTION6:42,14"
+        }
+      ]
+    }
+  ]
+}

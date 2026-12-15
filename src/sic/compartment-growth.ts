@@ -1,3 +1,4 @@
+import { createdAccess, uniqueOpening, useCreatedAccess, type CreatedAccess } from './inner-voice-created-access.ts';
 import { composeCompartmentGrowthChoice } from './choice-compartment-growth-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -198,7 +199,7 @@ export function readInhabitants(layout: CompartmentLayout, rows: NativeRows): In
 }
 
 type Reusable = { food: number; starter: number; activated: number; grower: number; threshold: number; evidence: string[]; completed: number };
-type Encounter = { color: number; shape: string; latch: number[]; ref: string; attempted?: true };
+type Encounter = { color: number; shape: string; latch: number[]; ref: string; access: CreatedAccess; attempted?: true };
 type Calibration = { layout: CompartmentLayout; threshold: number; feeding?: Pick<Reusable, 'food' | 'starter' | 'activated'> & { ref: string };
   encounter?: Encounter };
 export type CompartmentFeedingOption = { gate: Gate; participants: number; resources: number; links: number; score: number };
@@ -266,7 +267,10 @@ function latchPattern(rows: NativeRows, { point: [x, y], axis: [dx, dy] }: Gate)
   return [-2, -1, 0, 1, 2].map(offset => rows[y + dx * offset]?.[x + dy * offset] ?? -1);
 }
 
-function learnEncounter(calibration: Calibration, gate: Gate, first: NativeRows, second: NativeRows, ref: string): Encounter | undefined {
+const encounterRole = (sprite: Inhabitant, shape: string) => 'participant/' + sprite.color + '/' + shape;
+const clickAt = (x: number, y: number) => 'ACTION6:' + x + ',' + y;
+function learnEncounter(calibration: Calibration, gate: Gate, first: NativeRows, second: NativeRows,
+  priorRef: string, ref: string, producer: string): Encounter | undefined {
   if (!calibration.feeding) return;
   const { layout, threshold } = calibration, before = readInhabitants(layout, first), after = readInhabitants(layout, second);
   const references = before.filter(sprite => sprite.color === threshold), reference = references[0];
@@ -278,10 +282,12 @@ function learnEncounter(calibration: Calibration, gate: Gate, first: NativeRows,
   const shape = inhabitantShape(first, reference);
   const candidates = after.filter(sprite => region.has(sprite.room) && sprite.area > largest
     && !before.some(other => other.color === sprite.color) && inhabitantShape(second, sprite) === shape);
-  return candidates.length === 1 ? { color: candidates[0]!.color, shape, latch: latchPattern(first, gate), ref } : undefined;
+  const access = createdAccess(priorRef,ref,producer,prior.map(s => encounterRole(s,inhabitantShape(first,s))),
+    candidates.map(s => encounterRole(s,shape)));
+  if (access && candidates.length === 1) return { color: candidates[0]!.color, shape, latch: latchPattern(first, gate), ref, access };
 }
 
-function selectUnprovedEncounter(calibration: Calibration, rows: NativeRows): Choice | null {
+function selectUnprovedEncounter(calibration: Calibration, rows: NativeRows, at: string): Choice | null {
   const { layout, encounter } = calibration;
   if (!encounter || encounter.attempted) return null;
   const contents = readInhabitants(layout, rows), candidates = contents.filter(sprite => sprite.color === encounter.color),
@@ -290,11 +296,15 @@ function selectUnprovedEncounter(calibration: Calibration, rows: NativeRows): Ch
   if (candidates.length !== 1 || references.length !== 1 || !candidate || !reference
     || inhabitantShape(rows, candidate) !== encounter.shape || inhabitantShape(rows, reference) !== encounter.shape) return null;
   const open = openGates(layout, rows), source = gateRegion(candidate.room, open), destination = gateRegion(reference.room, open);
-  if (source.has(reference.room)) return null;
-  const gates = layout.gates.filter(gate => !open.includes(gate) && gate.rooms.some(room => source.has(room))
-    && gate.rooms.some(room => destination.has(room))
-    && latchPattern(rows, gate).every((ink, index) => ink === encounter.latch[index]));
-  return gates.length === 1 ? { gate: gates[0]!, phase: 'encounter', focus: [candidate], threshold: reference } : null;
+  const links = layout.gates.filter(gate => !open.includes(gate)
+    && latchPattern(rows,gate).every((ink,i) => ink === encounter.latch[i]))
+    .map(gate => ({ gate, input: clickAt(...gate.point), ends: gate.rooms }));
+  const input = uniqueOpening(at,source,destination,links);
+  const match = links.find(link => link.input === input);
+  const liveRole = encounterRole(candidate,inhabitantShape(rows,candidate));
+  if (!match || !useCreatedAccess(encounter.access,at,[liveRole],match.input,
+    {role:liveRole,learnedAt:encounter.ref})) return null;
+  return { gate: match.gate, phase: 'encounter', focus: [candidate], threshold: reference };
 }
 
 export function selectCompartmentInteraction(layout: CompartmentLayout, rows: NativeRows, model: Reusable): Choice | null {
@@ -601,7 +611,7 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
     ] } } : {}) };
 }
 
-function observeCompartmentGate(calibration: Calibration, gate: Gate, before: NativeObservation, after: NativeObservation,
+function observeCompartmentGate(calibration: Calibration, gate: Gate, producer: string, before: NativeObservation, after: NativeObservation,
   first: NativeRows, second: NativeRows): { calibration: Calibration; model?: Reusable } {
   const { layout, feeding, threshold } = calibration, population = readInhabitants(layout, first);
   if (after.levels_completed > before.levels_completed) {
@@ -619,7 +629,7 @@ function observeCompartmentGate(calibration: Calibration, gate: Gate, before: Na
     if (observed) return { calibration: { ...calibration, feeding: observed } };
   }
   if (openGates(layout, second).includes(gate)) {
-    const encounter = learnEncounter(calibration, gate, first, second, after.observation_ref);
+    const encounter = learnEncounter(calibration, gate, first, second, before.observation_ref, after.observation_ref, producer);
     if (encounter) return { calibration: { ...calibration, encounter } };
   }
   return { calibration };
@@ -725,7 +735,7 @@ export function acquireCompartmentReturn(prior: CompartmentAcquisition | undefin
         publicCompletionFrames(before, after, second, frames)));
     return continued ? { ...local, model: continued } : local;
   }
-  return { ...local, ...observeCompartmentGate(local.calibration, gate, before, after, first, second) };
+  return { ...local, ...observeCompartmentGate(local.calibration, gate, clickAt(x,y), before, after, first, second) };
 }
 
 export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
@@ -763,7 +773,7 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
       if (!meter && before.level_epoch === after.level_epoch && openGates(layout, second).includes(gate)) {
         meter = learnMeter(layout, first, second, after.observation_ref);
       }
-      const acquisition = observeCompartmentGate(calibration, gate, before, after, first, second);
+      const acquisition = observeCompartmentGate(calibration, gate, clickAt(x,y), before, after, first, second);
       calibration = acquisition.calibration;
       if (acquisition.model) model = acquisition.model;
     },
@@ -771,7 +781,7 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
       if (remaining < 1 || !clickInterface(observation)) return null;
       const reusable = model?.completed === observation.levels_completed ? model : null;
       const acquiring = !reusable && measuredEpoch === observation.level_epoch ? calibration : null;
-      const encounter = acquiring && meter && readMeter(rows, meter) ? selectUnprovedEncounter(acquiring, rows) : null;
+      const encounter = acquiring && meter && readMeter(rows, meter) ? selectUnprovedEncounter(acquiring, rows, observation.observation_ref) : null;
       if (!reusable && !encounter) return null;
       const prior = local?.epoch === observation.level_epoch ? local : undefined;
       const layout = encounter ? acquiring!.layout : prior?.layout ?? measureCompartments(rows);
@@ -784,7 +794,7 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
       const { point: [x, y] } = choice.gate;
       const ref = observation.observation_ref;
       const timeRef = (timed || encounter) && meter ? [meter.ref] : [];
-      const learned = reusable?.evidence ?? [acquiring!.feeding!.ref, acquiring!.encounter!.ref];
+      const learned = reusable?.evidence ?? [acquiring!.feeding!.ref, acquiring!.encounter!.access.before, acquiring!.encounter!.ref];
       const evidence: [string, ...string[]] = [ref, ...new Set([...(prior?.evidence ?? []), ...learned, ...timeRef].filter(value => value !== ref))];
       const mode = execution?.reasoningMode ?? 'assimilation';
       const repeat = choice.phase === 'advance_encounter' && !!prior?.clockGate;
@@ -837,7 +847,7 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
     },
     before(proposal, index, packet, observation) {
       const encounter = proposal.choice.phase === 'encounter';
-      const current = encounter && calibration ? selectUnprovedEncounter(calibration, packet.frame_rows) : null;
+      const current = encounter && calibration ? selectUnprovedEncounter(calibration, packet.frame_rows, observation.observation_ref) : null;
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref
         && (!encounter || !!current && current.gate.point.every((value, axis) => value === proposal.choice.gate.point[axis]));
       return { admitted, reason: admitted ? 'compartment_gate_bound' : 'compartment_observation_changed' };

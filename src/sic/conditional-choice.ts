@@ -1,9 +1,15 @@
 import type { NativeRows, NativeBox } from '../logos-engine/v6-native-types.ts';
 import { rasterComponents } from '../logos-engine/v6-native-observer.ts';
+import { compareContinuations } from './inner-voice-continuations.ts';
 import { valueInformation } from './inner-voice-information.ts';
 import { weighUndo, reviewUndo } from './inner-voice-undo.ts';
 import { review } from './inner-voice-common.ts';
-import { discriminatingTests } from './coherence-probe.ts';
+import {
+  predictExperiment,
+  compareExperiments,
+  judgeExperiment,
+  type ExperimentProjection,
+} from './inner-voice-experiment-comparison.ts';
 
 export type Offer = { box: NativeBox; effects: [number[], number[]] };
 export type Scene = { ink: number[]; capacity: number[]; values: number[]; offers: Offer[]; energy: number };
@@ -95,6 +101,7 @@ export function compareReturns(
   returned: Scene | undefined,
   ref: string,
   after: string,
+  experiment?: { projection: ExperimentProjection; action: string },
 ) {
   const readable =
     !!returned &&
@@ -108,8 +115,23 @@ export function compareReturns(
         const n = returned.offers[i]!;
         return same(o.box, n.box) && same(o.effects[0], n.effects[0]) && same(o.effects[1], n.effects[1]);
       });
+  const trial =
+    experiment &&
+    judgeExperiment(experiment.projection, {
+      source: ref,
+      after,
+      action: experiment.action,
+      horizon: 1,
+      effect: readable ? returned.values : null,
+      reading: readable ? returned.values : null,
+    });
+  const bound =
+    !experiment ||
+    (!!trial?.effect &&
+      same(experiment.projection.models, prior.models) &&
+      experiment.projection.goal === JSON.stringify(['counters', scene.ink, scene.capacity]));
   const checked = review({
-    premises: { readable, linked: !!ref && !!after && ref !== after },
+    premises: { readable: readable && bound, linked: !!ref && !!after && ref !== after },
     goal: String(prior.models[0]),
     boundary: true,
     handled: false,
@@ -117,15 +139,39 @@ export function compareReturns(
       id: String(m),
       needs: ['readable', 'linked'],
       tested: true,
-      witness: !!returned && same(advance(scene, scene.values, index, m), returned.values),
+      witness: trial?.effect
+        ? trial.effect.includes(m)
+        : !!returned && same(advance(scene, scene.values, index, m), returned.values),
     })),
   });
   const kept = prior.models.filter((m) => checked.propose.keep.includes(String(m)));
   return {
     belief: kept.length ? { models: kept, proof: [...new Set([...prior.proof, ref, after])] } : undefined,
     verdicts: checked.verdicts,
+    ...(trial ? { trial } : {}),
   };
 }
+// The return decision and the learner must agree on what identifies the model.
+export function measuredContrast(
+  prior: Belief,
+  projection: ExperimentProjection | undefined,
+  checked: ReturnType<typeof compareReturns>,
+) {
+  const model = checked.belief?.models[0];
+  return projection?.contrast &&
+    model !== undefined &&
+    checked.belief?.models.length === 1 &&
+    checked.trial?.joint?.length === 1 &&
+    checked.trial.joint[0] === model &&
+    prior.models.length > 1 &&
+    projection.contrast.models.includes(model)
+    ? model
+    : undefined;
+}
+export const conditionalReadings = (before: string, after: string) => [
+  { claim: 'alternatives', source: before },
+  { claim: 'response', source: after },
+];
 export const freshBelief = (): Belief => ({ models: [0, 1], proof: [] });
 type Value = { wins: number; cost: number };
 const better = (a: Value, b: Value) => a.wins > b.wins || (a.wins === b.wins && a.cost < b.cost);
@@ -133,12 +179,118 @@ const better = (a: Value, b: Value) => a.wins > b.wins || (a.wins === b.wins && 
 // At a fixed horizon, a node contains the worlds that share its action.
 // The fixed control plans a common suffix. The adaptive control separates
 // the suffixes only after a visible result would distinguish them.
-export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adaptive', budget = Infinity) {
-  const options = calculateOptions(scene, belief, policy, budget);
-  return selectProjection(scene, belief, policy, budget, options);
+export function rankChoices(
+  scene: Scene,
+  belief: Belief,
+  policy: Policy = 'adaptive',
+  budget = Infinity,
+  history?: string,
+) {
+  const options = calculateOptions(scene, belief, policy, budget, history);
+  const report = selectProjection(scene, belief, policy, budget, options);
+  if (belief.models.length < 2 || (policy !== 'adaptive' && policy !== 'reversible'))
+    return { ...report, viability: null };
+  // Compare moves under each law in isolation, then under the policy that
+  // has to use real feedback. Needing a successful Undo is a different plan.
+  const available = scene.offers.map(
+    ({ box: [x, y, r, b] }) => 'ACTION6:' + Math.floor((x + r) / 2) + ',' + Math.floor((y + b) / 2),
+  );
+  const context = history ?? JSON.stringify([scene.values, scene.energy, scene.offers]);
+  const views = belief.models.map((model, j) => {
+    // Relabelled sides predicting the same transitions over the full set
+    // of controls are one functional basis in this observation.
+    const basis = JSON.stringify(scene.offers.map((_, i) => advance(scene, scene.values, i, model)));
+    const allowed = options.filter((o) => o.viable?.individual[j]).map((o) => available[o.index]!);
+    return {
+      history: context,
+      observation: context,
+      model: String(model),
+      allowed,
+      grounds: new Map(allowed.map((id) => [id, [basis]])),
+    };
+  });
+  const joint = options.filter((o) => o.viable?.joint).map((o) => available[o.index]!);
+  const viability = compareContinuations(context, belief.models.map(String), available, views, joint) ?? null;
+  const ordinary = options.find((o) => viability?.common.includes(available[o.index]!));
+  // Preserve a cheaper adaptive choice, including an informative Undo.
+  // At equal coverage and cost prefer a plan that does not depend on Undo.
+  const chosen =
+    ordinary &&
+    !viability?.common.includes(available[report.chosen.index]!) &&
+    !better(report.chosen, ordinary) &&
+    !ordinary.undos
+      ? ordinary
+      : report.chosen;
+  const comparisons = chosen.projection
+    ? options.flatMap((o) => {
+        const comparison = o.projection && compareExperiments(chosen.projection!, o.projection);
+        return comparison ? [comparison] : [];
+      })
+    : [];
+  return { ...report, chosen, viability, comparisons };
 }
-function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: number) {
+const offeredControls = (scene: Scene) =>
+  scene.offers.map(
+    ({ box: [x, y, r, b] }) => 'ACTION6:' + Math.floor((x + r) / 2) + ',' + Math.floor((y + b) / 2),
+  );
+const projectedScope = (scene: Scene) => JSON.stringify([scene.values, scene.energy, scene.offers]);
+
+// Bind just the measurement, not the entire choice search. The projection
+// must have been made for these resources, this control and these models.
+export function bindPreparedContrast(
+  scene: Scene,
+  prior: Belief,
+  index: number,
+  projected: ExperimentProjection | undefined,
+  source: string,
+) {
+  if (!source || !projected?.contrast || projected.source !== projectedScope(scene)) return;
+  const available = offeredControls(scene);
+  const action = available[index];
+  if (!action || action !== projected.action) return;
+  const predicted = prior.models.map((m) => advance(scene, scene.values, index, m));
+  const measured = predictExperiment(
+    {
+      source,
+      goal: JSON.stringify(['counters', scene.ink, scene.capacity]),
+      horizon: 1,
+      models: prior.models,
+      available,
+    },
+    { action, effects: predicted, readings: predicted },
+  );
+  return measured?.contrast && JSON.stringify({ ...projected, source }) === JSON.stringify(measured)
+    ? measured
+    : undefined;
+}
+
+function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: number, history?: string) {
   const { models } = belief;
+  // The counters are both an effect and an observation. Consuming a
+  // different button is still handled by the full continuation search.
+  const available = offeredControls(scene);
+  const source = history ?? projectedScope(scene);
+  const objective = JSON.stringify(['counters', scene.ink, scene.capacity]);
+  function distinguish(
+    index: number,
+    worlds: World[],
+    remaining: number,
+    energy: number,
+    rootDecision: boolean,
+  ) {
+    if (worlds.length < 2) return;
+    const forecasts = worlds.map((w) => w.v);
+    return predictExperiment(
+      {
+        source: rootDecision ? source : JSON.stringify([source, remaining, energy, worlds]),
+        goal: objective,
+        horizon: 1,
+        models: worlds.map((w) => w.model),
+        available: available.filter((_, i) => remaining & (1 << i)),
+      },
+      { action: available[index]!, effects: forecasts, readings: forecasts },
+    );
+  }
   const memo = new Map<string, Value>();
   type World = { model: Model; v: number[] };
   function project(worlds: World[], remaining: number, energy: number): Value {
@@ -155,18 +307,27 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
     memo.set(key, best!);
     return best!;
   }
-  function tryChoice(worlds: World[], index: number, remaining: number, energy: number) {
+  function tryChoice(
+    worlds: World[],
+    index: number,
+    remaining: number,
+    energy: number,
+    plan?: ExperimentProjection,
+  ) {
     const next = worlds.map((w) => ({ model: w.model, v: advance(scene, w.v, index, w.model) }));
     const live = next.filter((w) => !goal(scene, w.v));
     const result = { wins: next.length - live.length, cost: worlds.length };
-    const split =
-      (policy === 'adaptive' || policy === 'reversible') &&
-      live.length === 2 &&
-      distinguish(
-        index,
-        live.map((w) => w.v),
-      ).rule !== null;
-    for (const branch of split ? live.map((w) => [w]) : [live]) {
+    // One continuation per observable group. Retain a common continuation
+    // if access to a distinguishing reading has not been established.
+    const partition =
+      (policy === 'adaptive' || policy === 'reversible') && live.length > 1
+        ? (plan ?? distinguish(index, live, remaining, energy, false))?.groups
+        : null;
+    const branches =
+      partition && partition.length > 1
+        ? partition.map((ms) => live.filter((w) => ms.includes(w.model)))
+        : [live];
+    for (const branch of branches) {
       const child = project(branch, remaining & ~(1 << index), energy - 1);
       result.wins += child.wins;
       result.cost += child.cost;
@@ -174,32 +335,28 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
     return result;
   }
   const root = models.map((model) => ({ model, v: scene.values }));
-  function distinguish(index: number, predictions: number[][]) {
-    const id = String(index);
-    // Test whether the value stays at the first forecast or departs from it.
-    const pivot = predictions[0]!.findIndex((x, j) => predictions.some((p) => p[j] !== x));
-    const test =
-      pivot < 0
-        ? undefined
-        : discriminatingTests(
-            [id],
-            models.map((m, j) => ({
-              model: String(m),
-              action: id,
-              outcome:
-                predictions[j]![pivot] === predictions[0]![pivot]
-                  ? ('stable' as const)
-                  : ('changed' as const),
-            })),
-          )[0];
-    return { pivot, rule: test?.rule ?? null };
-  }
   const options = scene.offers.map((offer, index) => {
     const predictions = models.map((model) => advance(scene, scene.values, index, model));
-    const { pivot, rule } = distinguish(index, predictions);
-    const progress = sum(predictions.map(sum)) - sum(scene.values) * models.length;
     const all = (1 << scene.offers.length) - 1;
-    const value = tryChoice(root, index, all, scene.energy);
+    const projection = distinguish(
+      index,
+      models.map((model, i) => ({ model, v: predictions[i]! })),
+      all,
+      scene.energy,
+      true,
+    );
+    const contrast = projection?.contrast,
+      pivot = contrast?.pivot ?? -1,
+      rule = contrast?.rule ?? null;
+    const progress = sum(predictions.map(sum)) - sum(scene.values) * models.length;
+    const value = tryChoice(root, index, all, scene.energy, projection);
+    const viable =
+      models.length > 1 && (policy === 'adaptive' || policy === 'reversible')
+        ? {
+            individual: root.map((world) => tryChoice([world], index, all, scene.energy).wins === 1),
+            joint: value.wins === root.length,
+          }
+        : undefined;
     // Only the first discriminating click can buy new information. Once
     // separated the worlds never need another diagnostic undo.
     let undos = 0;
@@ -225,6 +382,9 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
       pivot,
       rule,
       informative: !!rule,
+      ...(contrast ? { contrast } : {}),
+      ...(projection ? { projection } : {}),
+      ...(viable ? { viable } : {}),
       ...value,
       ...(undos ? { undos } : {}),
     };
@@ -281,8 +441,29 @@ export function assessExperiment(
   budget: number,
   available: boolean,
   sameEpisode: boolean,
+  receipt?: { projection?: ExperimentProjection; action: string; priorImage: string; returnedImage: string },
 ) {
-  const { belief, verdicts } = compareReturns(scene, index, prior, next, before, after);
+  const checked = compareReturns(
+    scene,
+    index,
+    prior,
+    next,
+    before,
+    after,
+    receipt?.projection ? { projection: receipt.projection, action: receipt.action } : undefined,
+  );
+  const { belief, verdicts } = checked;
+  const detour = receipt && {
+    before,
+    after,
+    priorImage: receipt.priorImage,
+    returnedImage: receipt.returnedImage,
+    executed: receipt.action,
+    uses:
+      measuredContrast(prior, receipt.projection, checked) === undefined
+        ? []
+        : conditionalReadings(before, after),
+  };
   const route = (s: Scene | undefined, n: number) => {
     if (!s || !sameEpisode || !belief || belief.models.length !== 1 || n < 1 || !s.offers.length)
       return { wins: 0, cost: 0 };
@@ -290,6 +471,7 @@ export function assessExperiment(
     return { wins, cost };
   };
   return reviewUndo({
+    ...(detour ? { detour } : {}),
     available,
     sameEpisode,
     before,

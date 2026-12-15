@@ -4,22 +4,27 @@ import type { NativeFamily, NativeProposal, NativeCommand, NativeObservation, Na
 import { action, noun, site } from './reasoning-english.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { sicNeedId } from './need-identity.ts';
-import { compareExpectations, acceptMeasurement, missingSources, separationOutcome, type Fact, type Scene, type Trial, type EvidenceMask } from './expected-coherence.ts';
+import { phasePlan } from './decision-phases.ts';
+import { studyPort, measurePort, bindAccess, avoidRepeat, updatePortResults, type AccessRole, type Port, type Study, type Result as PortResult } from './inner-voice-port-evidence.ts';
+import { chooseReading, reviewReading, type ReadingChoice } from './inner-voice-readings.ts';
+import { acceptMeasurement, missingSources, separationOutcome, type Fact, type Scene, type Trial, type EvidenceMask } from './expected-coherence.ts';
 import { fieldState, locateDisplays, observeLinks, portSignature, reading, type Interface } from './linked-displays.ts';
 
 export const measurementId='sic_measure_and_match';
-type Transfer={
-  signature:string; before:string; after:string;
-  initialOnly?:{ epoch:number; contrast?:{ before:string; after:string } };
-};
-type Local={ epoch:number; layout:Interface; facts:Fact[]; tried:Record<string,string[]>; last?:string; halted?:boolean };
+type Transfer=AccessRole;
+type Local={ epoch:number; layout:Interface; facts:Fact[]; tried:Record<string,string[]>; reports?:PortResult[]; last?:string; halted?:boolean };
 type State={ local?:Local; changedLink?:Transfer };
-type Offer=NativeProposal & {layout:Interface; trial:Trial; context:string; prior?:Transfer|null};
+type Offer=NativeProposal & {layout:Interface; trial:Trial; readingProof:ReadingChoice['proof']; context:string; prior?:Transfer|null; study?:Study; preference?:ReturnType<typeof avoidRepeat>};
 const point=(key:string)=>key.split(',').map(Number) as [number,number];
 const keyOf=(c:NativeCommand)=>[c.data.x,c.data.y].join(',');
 const keyFor=(s:Scene,facts:Fact[])=>JSON.stringify([s.links,s.requests,facts.map(f=>f.source)]);
-const changed=(s:Scene,t:Scene)=>JSON.stringify(s.links)!==JSON.stringify(t.links);
 const singleClick=(o:NativeObservation)=>o.available_action_refs.length===1 && o.available_action_refs[0]==='ACTION6';
+
+function visiblePorts(rows:NativeRows,m:Interface,s:Scene):Port[]{
+  if(s.choices.length || s.requests.length || s.links.length!==m.ports.length || s.sources.length!==2 ||
+    s.links.some(l=>!s.sources.includes(l.source)) || fieldState(rows,m).includes(-1))return [];
+  return s.links.map(l=>({input:l.control,site:l.source,mark:portSignature(rows,m,l.control)??''}));
+}
 
 function evaluate(p:Offer,b:NativeObservation,a:NativeObservation,first:NativeRows,second:NativeRows) {
   const {layout:m,trial:q}=p;
@@ -66,59 +71,67 @@ export function createMeasureAndMatch(mask:EvidenceMask='all', reviseLinkedSourc
     if(!scene) return null;
     const facts=local?.facts??[], context=keyFor(scene,facts);
     const rejected=new Set(local?.tried[context]??[]);
-    const candidate=mask==='without-transfer'?undefined:state.changedLink;
-    const scope=candidate?.initialOnly;
-    const role=scope && !scope.contrast && scope.epoch!==o.level_epoch?undefined:candidate;
-    // An earlier successful switch breaks ties between aliases only.
-    // The current link, not the remembered point, determines its source.
-    const recalled=role && !facts.length && !scene.choices.length && new Set(scene.links.map(l=>l.source)).size===1
-      ?scene.links.filter(l=>portSignature(rows,m,l.control)===role.signature):[];
-    const prior=recalled.length===1 && !rejected.has(recalled[0]!.control)?role:null;
-    const ranked=prior?[recalled[0]!,...scene.links.filter(l=>l!==recalled[0])]:scene.links;
-    // When observing another family's action, test its actual addressed
-    // source, even if the experiment we would have proposed was different.
-    const links=observedControl?ranked.filter(l=>l.control===observedControl):ranked;
-    const trial=compareExpectations({...scene,links},facts,rejected,mask);
-    return trial?{trial,context,layout:m,prior:trial.control===recalled[0]?.control?prior:null,local}:null;
+    const ports=visiblePorts(rows,m,scene);
+    const candidate=mask==='without-transfer'||observedControl||facts.length?undefined:state.changedLink;
+    const recalled=candidate && bindAccess(candidate,o.observation_ref,ports);
+    const rank=(first:string)=>[...scene.links.filter(l=>l.control===first),...scene.links.filter(l=>l.control!==first)];
+    // An observed command is evidence about its own target.
+    const links=observedControl?scene.links.filter(l=>l.control===observedControl):recalled?rank(recalled):scene.links;
+    const compare=(order:Scene['links'])=>chooseReading(o.observation_ref,{...scene,links:order},facts,rejected,mask);
+    let decision=compare(links);
+    if(!decision)return null;
+    let preference:ReturnType<typeof avoidRepeat>;
+    if(reviseLinkedSource && !observedControl && decision.trial.kind!=='reply') {
+      const {alternatives,control,kind}=decision.trial;
+      const gain=alternatives.find(a=>a.control===control)!.gain;
+      const eligible=alternatives.filter(a=>a.gain===gain && (kind==='measure')===!facts.some(f=>f.source===a.source));
+      const tie=avoidRepeat(o.observation_ref,ports,local?.reports??[],control,
+        kind==='measure'?'reading':'separation',eligible.map(a=>a.control));
+      if(tie){
+        const retry=compare(rank(tie.alternative));
+        if(retry?.trial.control===tie.alternative){
+          decision=retry;
+          preference=tie;
+        }
+      }
+    }
+    const {trial,proof:readingProof}=decision;
+    const prior=candidate && trial.control===recalled ? candidate:null;
+    if(prior)readingProof.rules.push('C01');
+    if((prior||preference)&&!readingProof.rules.includes('C24'))readingProof.rules.push('C24');
+    const study=trial.kind!=='reply' && studyPort(o.observation_ref,ports,trial.control,trial.kind==='measure');
+    return {trial,readingProof,context,layout:m,prior,local,...(study?{study}:{}),...(preference?{preference}:{})};
   }
 
   function learn(b:NativeObservation,a:NativeObservation,first:NativeRows,second:NativeRows,p:Offer) {
     const {trial:q,layout:m,context}=p;
     const result=evaluate(p,b,a,first,second);
     const local:Local=state.local?.epoch===b.level_epoch?state.local:{epoch:b.level_epoch,layout:m,facts:[],tried:{}};
-    const signature=portSignature(first,m,q.control);
     const prior=observeLinks(first,m), next=b.level_epoch===a.level_epoch?observeLinks(second,m):null;
-    const previous=state.changedLink;
-    if(signature && prior && next && q.kind!=='reply' && !next.choices.length &&
-      new Set(prior.links.map(l=>l.source)).size===1 && changed(prior,next) &&
-      new Set(next.links.map(l=>l.source)).size>1 && (result.status==='confirmed'||result.status==='access'))
-      state.changedLink={signature,before:b.observation_ref,after:a.observation_ref};
-    else if(signature && state.changedLink?.signature===signature && q.kind==='measure' &&
-      (!q.known.length && (!next || !prior || !changed(prior,next)) || result.status==='contradicted'))
-      delete state.changedLink;
-    // A failed reading can still establish that two connections separated.
-    // Transfer that preference across a boundary only after a contrast.
-    if(reviseLinkedSource && mask!=='without-transfer' && previous && signature===previous.signature &&
-      (p.prior?.after===previous.after || previous.initialOnly?.epoch===b.level_epoch) && q.kind==='measure' && prior && next &&
-      b.observation_ref!==a.observation_ref && b.levels_completed===a.levels_completed &&
-      [first,second].every(rows=>portSignature(rows,m,q.control)===signature &&
-        m.ports.filter(({x,y})=>portSignature(rows,m,[x,y].join(','))===signature).length===1 &&
-        !fieldState(rows,m).includes(-1))) {
-      const separation=separationOutcome(prior,next);
-      if(result.status==='contradicted' && separation==='confirmed' && !q.known.length) {
-        state.changedLink={signature,before:b.observation_ref,after:a.observation_ref,
-          initialOnly:{epoch:b.level_epoch}};
-      } else if(previous.initialOnly && separation==='untested' && !state.changedLink) {
-        state.changedLink=previous;
-      } else if(previous.initialOnly && result.status==='contradicted' &&
-        separation==='contradicted' && q.known.length) {
-        state.changedLink={...previous,initialOnly:{...previous.initialOnly,
-          contrast:{before:b.observation_ref,after:a.observation_ref}}};
-      }
+    const review = reviewReading({trial:q,proof:p.readingProof}, a.observation_ref, next, result.facts,
+      !['unreadable','conflict'].includes(result.status));
+    const study=p.study;
+    if(study && prior && next && study.source===b.observation_ref && study.port.input===q.control &&
+        study.port.site===q.source && b.levels_completed===a.levels_completed &&
+        !fieldState(second,m).includes(-1) && m.ports.every(({x,y})=>{
+          const id=[x,y].join(',');
+          return portSignature(first,m,id)===portSignature(second,m,id);
+        })) {
+      const split=separationOutcome(prior,next);
+      const {reports,role}=measurePort(study,a.observation_ref,{
+        reading:review?.acquired??null,
+        separation:split==='confirmed'?true:split==='contradicted'?false:null,
+      });
+      if(reviseLinkedSource && mask!=='without-retention')local.reports=updatePortResults(local.reports??[],reports);
+      if(role && mask!=='without-transfer' && (reviseLinkedSource||result.status==='confirmed'||result.status==='access'))
+        state.changedLink=role;
+      else if(state.changedLink?.signature===study.port.mark && (
+        (!q.known.length && reports.some(r=>r.property==='separation' && !r.verified)) ||
+        (!reviseLinkedSource && q.kind==='measure' && result.status==='contradicted')))
+        delete state.changedLink;
     }
     if(a.level_epoch!==b.level_epoch || a.levels_completed>b.levels_completed) {
       delete state.local;
-      if(state.changedLink?.initialOnly && !state.changedLink.initialOnly.contrast) delete state.changedLink;
     } else {
       local.tried[context]=[...(local.tried[context]??[]),q.control];
       local.facts=mask==='without-retention'?[]:[...result.facts];
@@ -126,7 +139,7 @@ export function createMeasureAndMatch(mask:EvidenceMask='all', reviseLinkedSourc
       if(result.status==='conflict' || (q.kind==='reply' && result.status!=='next_request')) local.halted=true;
       state.local=local;
     }
-    return result.status;
+    return {status:result.status,review};
   }
   return {
     id:measurementId,
@@ -134,14 +147,14 @@ export function createMeasureAndMatch(mask:EvidenceMask='all', reviseLinkedSourc
       if(remaining<1) return null;
       const offer=plan(o,rows);
       if(!offer) return null;
-      const {trial,context,layout:m,prior,local}=offer;
+      const {trial,readingProof,context,layout:m,prior,local,study,preference}=offer;
       const [x,y]=point(trial.control), [sx,sy]=point(trial.source);
       const command={action_ref:'ACTION6',data:{x,y}};
       if(execution?.knownFatalCommand?.(command)!==undefined) return null;
       const ref=o.observation_ref, parent='G_official_completion';
       const evidence=[...new Set([ref,...trial.known.flatMap(f=>[f.prior,f.returned]),
         ...(prior?[prior.before,prior.after]:[]),
-        ...(prior?.initialOnly?.contrast?[prior.initialOnly.contrast.before,prior.initialOnly.contrast.after]:[]),
+        ...(preference?[preference.against.before,preference.against.after]:[]),
         ...(local?.last?[local.last]:[])])];
       const query={kind:'resolve_source_obligation',scope:ref,subjects:[trial.source,trial.control],
         parentObjective:parent,satisfactionContract:trial.expected};
@@ -153,12 +166,16 @@ export function createMeasureAndMatch(mask:EvidenceMask='all', reviseLinkedSourc
       const source=noun('source',{location:site(sx+1,sy+1,'pixel')});
       const clause=reply?action('match',{subject:noun('response'),object:noun('measurement',{of:source})}):
         access?action('test',{object:noun('connection',{of:source})}):action('measure',{object:source});
-      const explanation=explainSelection(m,trial,prior,local?.tried[context]??[],local?.last);
+      const explanation=explainSelection(m,trial,prior,local?.tried[context]??[],local?.last,preference?.against);
       const goal=reply?action('match',{object:noun('response'),destination:{preposition:'to',term:noun('measurement',{of:source})}}):
         access?action('test',{object:noun('connection',{of:source})}):action('identify',{object:noun('measurement',{of:source})});
-      const choice=choiceRationale('coherence.'+trial.kind,clause,{...trial,prior,mask},evidence,{goal});
+      const choice=choiceRationale('coherence.'+trial.kind,clause,{...trial,prior,mask,...(preference?{preference}:{})},evidence,{goal});
       const witness=await ObservedInputDomain.makeLocusWitness(o,rows,[x,y],{reason:label,evidence});
-      return {status:'proposed',facts:{current_interface:true},kind:measurementId,layout:m,trial,context,prior,coherenceForecast:choice.facts,actions:[command],
+      const phases=readingProof.rules.length?phasePlan(measurementId,ref,ref,evidence,[command],[{
+        phase:access?'preparation':'intervention',question:trial.kind+'/'+trial.source,rules:readingProof.rules,
+      }]):undefined;
+      return {status:'proposed',facts:{current_interface:true},kind:measurementId,layout:m,trial,readingProof,context,prior,...(study?{study}:{}),...(preference?{preference}:{}),coherenceForecast:choice.facts,actions:[command],
+        ...(phases?{phasePlan:phases}:{}),
         steps:[{action:command,point_binding:witness,expected_after:{test:trial.expected},resolutionExplanation:{choice,...explanation,purpose:label,...(!reply?{mode:'measurement'}:{})}}],
         binding:{observation_ref:ref,level_epoch:o.level_epoch,frame_hash:o.frame_hash},
         sicSituationCard:{strategy:measurementId,need:label,mode:'exploration',situation:label,evidence,agenda:[]},
@@ -181,8 +198,8 @@ export function createMeasureAndMatch(mask:EvidenceMask='all', reviseLinkedSourc
           value:status==='confirmed'?reading(second,p.layout):null}};
     },
     record(b,a,_command,first,second,p) {
-      const status=learn(b,a,first,second,p);
-      return {events:[{kind:'sic_coherence_result',trial:p.trial.kind,source:p.trial.source,status,
+      const {status,review}=learn(b,a,first,second,p);
+      return {events:[{kind:'sic_coherence_result',trial:p.trial.kind,source:p.trial.source,status,...(review?{review}:{}),
         known:state.local?.facts.map(f=>f.source)??[],before:b.observation_ref,after:a.observation_ref}]};
     },
     observePublicOutcome(b,a,c,first,second) {

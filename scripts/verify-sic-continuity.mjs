@@ -29,7 +29,8 @@ import { SS06_LEVELS } from '../experiments/sinking-star-ss06/src/levels.ts';
 import { compileLevel as compileSetLevel, initialState as initialSetState, stepDetailed as stepSetWorld } from '../experiments/sinking-star-ss07/src/core.ts';
 import { SS07_LEVELS } from '../experiments/sinking-star-ss07/src/levels.ts';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { readCohort, requireExecutionAllowed } from './sic-active-receipts.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -55,7 +56,7 @@ const requiredPhysical = {
   7: ['crate', 'position'],
   8: ['crate', 'mirror', 'position'],
 };
-const sources = { SNAR: 'move', ETAG: 'move', SK48: 'mixed', LF52: 'mixed', AR25: 'move', CGWL: 'move', WEAV: 'move', HANO: 'click', DC22: 'mixed', GRAV: 'move', SIGN: 'move', GABA: 'move', LKEY: 'move', COLM: 'move', ESCT: 'move', VOIS: 'mixed', PORT: 'move', LS20: 'move', WA30: 'move', SS02: 'move', SS03: 'move', SS04: 'move', SS05: 'move', SS06: 'move', SS07: 'move', SS11: 'move' };
+const sources = { SB26: 'click', FUIT: 'move', EVAS: 'click', SNAR: 'move', ETAG: 'move', SK48: 'mixed', LF52: 'mixed', AR25: 'move', CGWL: 'move', WEAV: 'move', HANO: 'click', DC22: 'mixed', GRAV: 'move', SIGN: 'move', GABA: 'move', LKEY: 'move', COLM: 'move', ESCT: 'move', VOIS: 'mixed', PORT: 'move', LS20: 'move', WA30: 'move', SS02: 'move', SS03: 'move', SS04: 'move', SS05: 'move', SS06: 'move', SS07: 'move', SS11: 'move' };
 const markedFieldContinuity = [[15, 4], [44, 26], [56, 28], [22, 0], [53, 28], [81, 31]];
 const cargoContinuity = [[47, 38], [37, 34], [67, 62], [88, 82], [106, 99], [102, 93]];
 // Actual [commands, continued commands], chronological 165991ec, 2026-11-27.
@@ -1068,7 +1069,7 @@ export function checkRun(run) {
   assert.ok(Array.isArray(tickets) && tickets.length > 0, 'Missing executed tickets');
   assert.equal(tickets.length, run.sic);
   assert.equal(tickets.length, run.issued);
-  const campaignLengths = { SS11: 5, SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
+  const campaignLengths = { SB26: 8, FUIT: 6, EVAS: 6, SS11: 5, SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
   assert.equal(levels.length, code === 'SS10' ? 7 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
   if (code === 'WA30') {
     assert.equal(run.start, 1, 'WA30 must start at level one');
@@ -1086,7 +1087,7 @@ export function checkRun(run) {
     assert.equal(run.start, 1, 'ESCT must start at level one');
     assert.equal(run.initialCompleted, 0, 'ESCT must preserve one chronological session');
   }
-  if (['VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'SS10', 'SS11'].includes(code)) {
+  if (['SB26', 'FUIT', 'EVAS', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'SS10', 'SS11'].includes(code)) {
     assert.equal(run.start, 1, code + ' must start at level one');
     assert.equal(run.initialCompleted, 0, code + ' must preserve one chronological session');
     assert.equal(run.parallelWorkers, 1, code + ' must use one native worker');
@@ -1128,7 +1129,7 @@ export function checkRun(run) {
       assert.ok(group.length <= 16, 'More than 16 commands under one decision');
       for (const t of group.slice(0, -1)) assert.equal(t.sealed, null, 'Reconciliation before end of series');
       assert.equal(group.at(-1).sealed, group.length, 'Missing final reconciliation of actual commands');
-      if (['LKEY', 'COLM', 'ESCT', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR'].includes(code)) requireExecutedPrefix(code, group);
+      if (['LKEY', 'COLM', 'ESCT', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'EVAS', 'FUIT', 'SB26'].includes(code)) requireExecutedPrefix(code, group);
       if (group.length < 2) continue;
       lengths.push(group.length);
       const clicks = group.filter((t) => t.action === 'ACTION6').length;
@@ -1141,7 +1142,7 @@ export function checkRun(run) {
         continued >= Math.min(issued.length - 1, Math.ceil((minContinued * issued.length) / actions)),
         code + ' L' + row.level + ' lost executed continuity (' + continued + '/' + issued.length + ')',
       );
-    } else if (code !== 'SIGN' && code !== 'LF52' && code !== 'SK48' && (code !== 'LKEY' || profileContinuity[i][1] > 0)
+    } else if (code !== 'FUIT' && code !== 'EVAS' && code !== 'SIGN' && code !== 'LF52' && code !== 'SK48' && (code !== 'LKEY' || profileContinuity[i][1] > 0)
       && (code !== 'ESCT' || openingContinuity[i][1] > 0)
       && (code !== 'LS20' || workshopPhaseContinuity[i][1] > 0)
       && (code !== 'CGWL' || passengerContinuity[i][1] > 0)
@@ -1167,6 +1168,43 @@ export function checkRun(run) {
         code + ' exceeded its unchanged chronological ceiling or reset');
       assert.ok(continued >= Math.min(issued.length - 1, Math.ceil(minimumContinued * issued.length / actions)),
         code + ' L' + row.level + ' lost acquired-control continuity');
+    }
+    if (code === 'SB26') {
+      const [size, count, limit] = [[9,5,80], [15,11,80], [15,11,80], [15,8,80],
+        [17,11,80], [19,13,80], [17,11,22], [17,10,22]][i];
+      assert.ok(issued.length <= limit && issued.every(t => t.resets === 0), 'SB26 exceeded its budget or reset');
+      for (const group of groups.values()) {
+        if (group.length < 2) continue;
+        assert.ok(group.every(t => t.action === 'ACTION6' && t.outcome?.matched === true
+          && t.outcome?.reason === 'slot_transfer_confirmed'), 'SB26 grouped an unverified transfer');
+        for (const t of group.slice(0, -1)) assert.deepEqual(t.nextGuard,
+          { index: t.actionIndex + 1, admitted: true, point: true }, 'SB26 continued without its observed point');
+      }
+      assert.ok(continued >= Math.min(issued.length - 1, Math.ceil(count * issued.length / size)),
+        'SB26 L' + row.level + ' lost its confirmed transfers');
+    }
+    if (code === 'FUIT') {
+      const cap = [58, 23, 30, 57, 32, 32][i];
+      assert.ok(issued.length <= cap && issued.every(t => t.resets === 0), 'FUIT exceeded its budget or reset');
+      // Keep the verified continuations in the tracked and carrying scenes.
+      // A gain in another level or unverified commands cannot compensate.
+      const [size, count] = [[40, 21], [18, 0], [25, 0], [47, 0], [26, 0], [26, 22]][i];
+      const retained = [...groups.values()].reduce((n, group) =>
+        n + group.slice(1).filter((t, index) => /^ACTION[1-4]$/.test(t.action)
+          && group[index].outcome.matched === true && t.outcome.matched === true).length, 0);
+      assert.ok(retained >= Math.min(issued.length - 1, Math.ceil(count * issued.length / size)),
+        'FUIT L' + row.level + ' lost its verified movement series');
+    }
+    if (code === 'EVAS') {
+      assert.ok(issued.length <= 80 && issued.every(t => t.resets === 0),
+        'EVAS exceeded its original budget or reset');
+      const required = [0, 0, 2, 1, 2, 3][i];
+      const timed = [...groups.values()].map(group => {
+        if (!group.every(t => t.action === 'ACTION6')) return 0;
+        return group.slice(0, -1).filter(t => t.outcome.reason === 'patrol_phase_and_arrival_confirmed').length;
+      });
+      assert.ok(Math.max(0, ...timed) >= Math.min(required, issued.length-1),
+        'EVAS L' + row.level + ' lost its confirmed timed clicks in one decision');
     }
     if (code === 'SIGN') {
       const ceiling = [20, 58, 68, 27, 64, 98][row.level - 1];
@@ -1457,9 +1495,22 @@ export function checkRun(run) {
     }
     const population = code === 'VOIS' ? measuredPopulationPreparation(run, issued, groups) : null;
     if (population) {
-      const [actions, , selections, movements] = populationContinuity[i];
-      assert.ok(population.preparedSelections >= Math.ceil(selections * issued.length / actions)
-        && population.movementsAfterSelection >= Math.ceil(movements * issued.length / actions),
+      const [actions, minimum, selections, movements] = populationContinuity[i];
+      const priorSelectionCount = Math.ceil(selections * issued.length / actions);
+      const priorMovementCount = Math.ceil(movements * issued.length / actions);
+      const baseline = population.preparedSelections >= priorSelectionCount
+        && population.movementsAfterSelection >= priorMovementCount;
+      // 09Z can keep a placed piece instead of selecting it twice. In this
+      // case require every click after calibration to lead directly to motion,
+      // more continuations, and a separate measured reacquisition for at most
+      // one movement outside the original decision. Never add it to continued.
+      const clicks = issued.filter(t => t.action === 'ACTION6').length;
+      const fewerSelections = row.level === 6 && clicks > 1 && clicks <= priorSelectionCount
+        && issued.length <= actions && continued > Math.ceil(minimum * issued.length / actions)
+        && issued[0].action === 'ACTION6' && issued[0].sealed === 1
+        && population.preparedSelections === clicks - 1
+        && population.movementsAfterSelection + Number(population.resumedAfterLearning > 0) >= priorMovementCount;
+      assert.ok(baseline || fewerSelections,
       'VOIS L' + row.level + ' lost its measured selection followed by learned movements');
       if (row.level === 2) assert.ok(population.neighborEffects > 0, 'VOIS lost the acquired stationary-neighbor response');
       if (row.level === 6) assert.ok(population.unknownSupportTickets > 0,
@@ -1478,20 +1529,8 @@ export function checkRun(run) {
   }
   return result;
 }
-function main() {
-  const root = fileURLToPath(new URL('../', import.meta.url));
-  const temp = mkdtempSync(join(tmpdir(), 'sic-continuity-'));
-  const env = { ...process.env, SIC_STUDY_CONTINUITY: '1', SIC_STUDY_WORKERS: '1', SIC_STUDY_SOLVER: 'sic' };
-  const execute = (args) => {
-    const r = spawnSync(process.execPath, args, { env, cwd: root, stdio: 'inherit' });
-    if (r.error) throw r.error;
-    assert.equal(r.status, 0, 'Check failed: ' + args.join(' '));
-  };
-  let files = process.argv.slice(2);
-  if (!files.length) {
-    execute(['scripts/prepare-python.mjs']);
-    files = [];
-    for (const [name, cohort, end, cap] of [
+export function continuityCohorts() {
+  return [
       ['oriented-delivery', 'source:WA30', String(orientedDeliveryCeilings.length), String(Math.max(...orientedDeliveryCeilings))],
       ['mirror-isles', 'SS01', '8', '120'],
       ['la-force-rouge', 'SS02', '8', '160'],
@@ -1503,6 +1542,9 @@ function main() {
       ['pressure-transfer', 'SS10', '7', '150'],
       ['exchange-access', 'SS11', '5', '240'],
       ['marked-field', 'source:SIGN', '6', '98'],
+      ['slot-reserve', 'source:SB26', '8', '80'],
+      ['reactive-motion', 'source:FUIT', '6', '58'],
+      ['timed-crossing', 'source:EVAS', '6', '80'],
       ['cargo-transport', 'source:GABA', String(cargoContinuity.length), '128'],
       ['profile-preparation', 'source:LKEY', String(profileContinuity.length), String(Math.max(...profileCeilings))],
       ['queue-receipts', 'source:COLM', String(queueContinuity.length), String(Math.max(...queueCeilings))],
@@ -1519,13 +1561,51 @@ function main() {
       ['surface-routes', 'source:ETAG', String(surfaceContinuity.length), String(Math.max(...surfaceCeilings))],
       ['grid-navigation', 'source:SNAR', String(gridContinuity.length), String(Math.max(...gridCeilings))],
       ['native-sources', 'source:AR25,HANO', '1', '120'],
-    ]) {
+  ].map(([name,cohort,end,cap])=>({name,cohort,end:Number(end),cap:Number(cap)}));
+}
+
+function main() {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const temp = mkdtempSync(join(tmpdir(), 'sic-continuity-'));
+  const env = { ...process.env, SIC_STUDY_CONTINUITY: '1', SIC_STUDY_WORKERS: '1', SIC_STUDY_SOLVER: 'sic' };
+  const execute = (args) => {
+    const r = spawnSync(process.execPath, args, { env, cwd: root, stdio: 'inherit' });
+    if (r.error) throw r.error;
+    assert.equal(r.status, 0, 'Check failed: ' + args.join(' '));
+  };
+  const files = process.argv.slice(2);
+  if (!files.length) {
+    let prepared = false, reused = 0, started = 0;
+    const study = Object.keys(env).some(k=>k.startsWith('SIC_STUDY_') &&
+      !['SIC_STUDY_CONTINUITY','SIC_STUDY_WORKERS','SIC_STUDY_SOLVER','SIC_STUDY_PROGRESS'].includes(k));
+    for (const {name, cohort, end, cap} of continuityCohorts()) {
       const output = join(temp, name + '.jsonl');
       files.push(output);
-      execute(['scripts/compare-source100.mjs', '.', '.', output, cohort, '1', end, cap]);
+      const pending = [], proven = [];
+      for (const code of cohort.replace(/^source:/,'').split(',')) {
+        const row = study ? undefined : readCohort(code,end,cap);
+        if (row) {
+          proven.push(row);
+          reused++;
+        } else {
+          requireExecutionAllowed(code);
+          pending.push(code);
+        }
+      }
+      if (proven.length) writeFileSync(output,proven.map(r=>JSON.stringify(r)+'\n').join(''));
+      if (pending.length) {
+        if (!prepared && cohort.startsWith('source:')) {
+          execute(['scripts/prepare-python.mjs']);
+          prepared = true;
+        }
+        started+=pending.length;
+        const subset = (cohort.startsWith('source:')?'source:':'')+pending.join(',');
+        execute(['scripts/compare-source100.mjs', '.', '.', output, subset, '1', String(end), String(cap)]);
+      }
       // Refuse an incomplete witness before starting another long campaign.
       for (const line of readFileSync(output, 'utf8').trim().split(/\r?\n/)) checkRun(JSON.parse(line));
     }
+    console.log('GSR continuity', {reused,started});
   }
   const runs = files.flatMap((file) =>
     readFileSync(file, 'utf8')
@@ -1533,7 +1613,17 @@ function main() {
       .split(/\r?\n/)
       .map((line) => JSON.parse(line)),
   );
-  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'SS10', 'SS11', 'VOIS', 'WA30', 'WEAV']);
+  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'EVAS', 'FUIT', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SB26', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'SS10', 'SS11', 'VOIS', 'WA30', 'WEAV']);
   console.table(runs.flatMap(checkRun));
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main();
+  const { checkRecordedArrivals } = await import('./sic-shared-arrival-continuity.mjs');
+  console.log('Archived arrival prefix and current proposals', await checkRecordedArrivals());
+  const { checkRecordedReplacements } = await import('./sic-support-replacement-continuity.mjs');
+  console.log('Archived transfers and current handovers', await checkRecordedReplacements());
+  const { checkRecordedInventory } = await import('./sic-inventory-continuity.mjs');
+  console.log('Archived inventory and current prerequisites', await checkRecordedInventory());
+  const { checkRecordedPalette } = await import('./sic-palette-continuity.mjs');
+  console.log('Archived selection and confirmed beneficiaries', await checkRecordedPalette());
+}

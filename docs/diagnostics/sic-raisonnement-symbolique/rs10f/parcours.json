@@ -1,0 +1,1679 @@
+[
+  {
+    "code": "MOTO",
+    "revision": "b8f30afb339b0c7544a83ea64202c8d784ee0a10",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "2088630b2dbb2bf2d98549f296398d2054914f72066a87380313db3f30e7bf77",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 6,
+          "limit": 80,
+          "hash": "f1b25c0dc6a07cdb445d0f68b3e29242b52ca6483076b16fb165b88c6355f7d7"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 7,
+          "limit": 80,
+          "hash": "5789d17b2dffbd1ba7f787e0e4ce7a4f59cbf675221328a99db4de1c42e53730"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 9,
+          "limit": 80,
+          "hash": "0558f5ec0d8fde1dbb2fd1178d5608dc4605e999645252bfddf555b4d829745c"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 11,
+          "limit": 80,
+          "hash": "49c9bf157438f4af33b6a4a502d3c0b13c806e4dc458d97681d09b561950d959"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 11,
+          "limit": 80,
+          "hash": "8f769646eb8e27df4310a70d3204d51cd4026fb5034f8fbdaf42b31aef38983a"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 13,
+          "limit": 24,
+          "hash": "2088630b2dbb2bf2d98549f296398d2054914f72066a87380313db3f30e7bf77"
+        }
+      ]
+    },
+    "current": {
+      "trace": "2088630b2dbb2bf2d98549f296398d2054914f72066a87380313db3f30e7bf77",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 6,
+          "limit": 80,
+          "hash": "f1b25c0dc6a07cdb445d0f68b3e29242b52ca6483076b16fb165b88c6355f7d7"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 7,
+          "limit": 80,
+          "hash": "5789d17b2dffbd1ba7f787e0e4ce7a4f59cbf675221328a99db4de1c42e53730"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 9,
+          "limit": 80,
+          "hash": "0558f5ec0d8fde1dbb2fd1178d5608dc4605e999645252bfddf555b4d829745c"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 11,
+          "limit": 80,
+          "hash": "49c9bf157438f4af33b6a4a502d3c0b13c806e4dc458d97681d09b561950d959"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 11,
+          "limit": 80,
+          "hash": "8f769646eb8e27df4310a70d3204d51cd4026fb5034f8fbdaf42b31aef38983a"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 13,
+          "limit": 24,
+          "hash": "2088630b2dbb2bf2d98549f296398d2054914f72066a87380313db3f30e7bf77"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 57,
+    "durations": [
+      3703,
+      3010,
+      4059,
+      5068,
+      4786,
+      7671
+    ],
+    "commands": [
+      "ACTION5",
+      "ACTION6:34,30",
+      "ACTION6:22,42",
+      "ACTION6:50,18",
+      "ACTION6:30,18",
+      "ACTION5",
+      "ACTION6:42,46",
+      "ACTION6:54,34",
+      "ACTION6:58,26",
+      "ACTION6:50,42",
+      "ACTION6:54,30",
+      "ACTION6:54,10",
+      "ACTION5",
+      "ACTION6:6,6",
+      "ACTION6:22,18",
+      "ACTION6:26,22",
+      "ACTION6:14,34",
+      "ACTION6:30,50",
+      "ACTION6:18,42",
+      "ACTION6:50,46",
+      "ACTION6:30,34",
+      "ACTION5",
+      "ACTION6:6,38",
+      "ACTION6:22,34",
+      "ACTION6:18,38",
+      "ACTION6:34,34",
+      "ACTION6:26,34",
+      "ACTION6:14,26",
+      "ACTION6:46,34",
+      "ACTION6:46,18",
+      "ACTION6:42,50",
+      "ACTION6:34,10",
+      "ACTION5",
+      "ACTION6:38,26",
+      "ACTION6:30,14",
+      "ACTION6:18,50",
+      "ACTION6:22,50",
+      "ACTION6:10,30",
+      "ACTION6:14,38",
+      "ACTION6:38,42",
+      "ACTION6:26,22",
+      "ACTION6:38,18",
+      "ACTION6:42,22",
+      "ACTION5",
+      "ACTION6:14,50",
+      "ACTION6:26,34",
+      "ACTION6:30,30",
+      "ACTION6:34,18",
+      "ACTION6:54,30",
+      "ACTION6:42,26",
+      "ACTION6:46,42",
+      "ACTION6:18,46",
+      "ACTION6:18,6",
+      "ACTION6:18,18",
+      "ACTION6:54,34",
+      "ACTION6:54,18",
+      "ACTION5"
+    ],
+    "C24": {
+      "read": 6,
+      "proposed": 6,
+      "executed": 6,
+      "compared": 0,
+      "decisive": 0
+    },
+    "rows": [
+      {
+        "order": 6,
+        "level": 1,
+        "gesture": 6,
+        "index": 0,
+        "supports": [
+          3,
+          5
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "arrangement",
+        "frame": 23
+      },
+      {
+        "order": 13,
+        "level": 2,
+        "gesture": 7,
+        "index": 0,
+        "supports": [
+          10,
+          8,
+          12
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "arrangement",
+        "frame": 18
+      },
+      {
+        "order": 22,
+        "level": 3,
+        "gesture": 9,
+        "index": 0,
+        "supports": [
+          19,
+          17,
+          21,
+          15
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "arrangement",
+        "frame": 28
+      },
+      {
+        "order": 33,
+        "level": 4,
+        "gesture": 11,
+        "index": 0,
+        "supports": [
+          28,
+          24,
+          26,
+          32,
+          30
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "arrangement",
+        "frame": 38
+      },
+      {
+        "order": 44,
+        "level": 5,
+        "gesture": 11,
+        "index": 0,
+        "supports": [
+          39,
+          37,
+          43,
+          41,
+          35
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "arrangement",
+        "frame": 38
+      },
+      {
+        "order": 57,
+        "level": 6,
+        "gesture": 13,
+        "index": 0,
+        "supports": [
+          56,
+          48,
+          50,
+          46,
+          52,
+          54
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "arrangement",
+        "frame": 47
+      }
+    ]
+  },
+  {
+    "code": "WEAV",
+    "revision": "b8f30afb339b0c7544a83ea64202c8d784ee0a10",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 27,
+          "limit": 33,
+          "hash": "db33112f07ff753fb2ac8ed65958948d68395c7614070387a2293a5ca1fedff8"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 28,
+          "limit": 34,
+          "hash": "f0916bb06a0a2906be540050eba5010aaa768272e0799a36ebb1111c9933bd17"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 24,
+          "limit": 29,
+          "hash": "d549b3f466a74205fe6bc9b201305a1592f3da01d12ac7487b16c225439afaa2"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 40,
+          "limit": 48,
+          "hash": "77f1b8856302af3963654d5aa7b06f1fbe14cd41092109268dcd8e66aede182a"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 40,
+          "limit": 48,
+          "hash": "891e87fee28525a1f041c30c108a7cd62740f4656d47fa09c1331655b23bdb0c"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 40,
+          "limit": 48,
+          "hash": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f"
+        }
+      ]
+    },
+    "current": {
+      "trace": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 27,
+          "limit": 33,
+          "hash": "db33112f07ff753fb2ac8ed65958948d68395c7614070387a2293a5ca1fedff8"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 28,
+          "limit": 34,
+          "hash": "f0916bb06a0a2906be540050eba5010aaa768272e0799a36ebb1111c9933bd17"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 24,
+          "limit": 29,
+          "hash": "d549b3f466a74205fe6bc9b201305a1592f3da01d12ac7487b16c225439afaa2"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 40,
+          "limit": 48,
+          "hash": "77f1b8856302af3963654d5aa7b06f1fbe14cd41092109268dcd8e66aede182a"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 40,
+          "limit": 48,
+          "hash": "891e87fee28525a1f041c30c108a7cd62740f4656d47fa09c1331655b23bdb0c"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 40,
+          "limit": 48,
+          "hash": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 199,
+    "durations": [
+      9728,
+      12059,
+      11438,
+      21739,
+      23466,
+      27881
+    ],
+    "commands": [
+      "ACTION6:15,20",
+      "ACTION1",
+      "ACTION6:20,15",
+      "ACTION2",
+      "ACTION3",
+      "ACTION6:15,20",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:15,26",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:15,32",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:20,15",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:26,15",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:32,15",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:15,20",
+      "ACTION2",
+      "ACTION1",
+      "ACTION4",
+      "ACTION2",
+      "ACTION6:15,26",
+      "ACTION1",
+      "ACTION4",
+      "ACTION2",
+      "ACTION1",
+      "ACTION6:15,32",
+      "ACTION4",
+      "ACTION2",
+      "ACTION1",
+      "ACTION4",
+      "ACTION2",
+      "ACTION6:20,15",
+      "ACTION4",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:26,15",
+      "ACTION3",
+      "ACTION4",
+      "ACTION3",
+      "ACTION6:32,15",
+      "ACTION4",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:15,20",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION6:11,26",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:15,32",
+      "ACTION2",
+      "ACTION2",
+      "ACTION1",
+      "ACTION6:20,7",
+      "ACTION3",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:26,7",
+      "ACTION4",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:32,15",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:11,20",
+      "ACTION2",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION6:15,26",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:7,32",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:11,38",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION6:20,7",
+      "ACTION4",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:26,11",
+      "ACTION3",
+      "ACTION4",
+      "ACTION4",
+      "ACTION3",
+      "ACTION6:32,15",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:38,7",
+      "ACTION4",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:11,20",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION6:15,26",
+      "ACTION2",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION6:7,32",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION6:3,38",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION2",
+      "ACTION6:20,3",
+      "ACTION3",
+      "ACTION4",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:26,11",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:32,15",
+      "ACTION4",
+      "ACTION3",
+      "ACTION4",
+      "ACTION3",
+      "ACTION6:38,7",
+      "ACTION3",
+      "ACTION4",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:7,20",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:11,26",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION2",
+      "ACTION6:15,32",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION6:3,38",
+      "ACTION2",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION6:20,11",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:26,3",
+      "ACTION4",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:32,7",
+      "ACTION3",
+      "ACTION4",
+      "ACTION4",
+      "ACTION3",
+      "ACTION6:38,15",
+      "ACTION3",
+      "ACTION4",
+      "ACTION3",
+      "ACTION4"
+    ],
+    "C24": {
+      "read": 71,
+      "proposed": 71,
+      "executed": 76,
+      "compared": 0,
+      "decisive": 0
+    },
+    "rows": [
+      {
+        "order": 4,
+        "level": 1,
+        "gesture": 4,
+        "index": 0,
+        "supports": [
+          2
+        ],
+        "matched": false,
+        "credit": false,
+        "closed": true,
+        "preferred": "unread",
+        "frame": null
+      },
+      {
+        "order": 5,
+        "level": 1,
+        "gesture": 5,
+        "index": 0,
+        "supports": [
+          2
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 18,
+        "level": 1,
+        "gesture": 18,
+        "index": 0,
+        "supports": [
+          10
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": false,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 19,
+        "level": 1,
+        "gesture": 19,
+        "index": 1,
+        "supports": [
+          14
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 21,
+        "level": 1,
+        "gesture": 21,
+        "index": 0,
+        "supports": [
+          7
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": false,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 22,
+        "level": 1,
+        "gesture": 22,
+        "index": 1,
+        "supports": [
+          11
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": false,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 23,
+        "level": 1,
+        "gesture": 23,
+        "index": 2,
+        "supports": [
+          15
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 25,
+        "level": 1,
+        "gesture": 25,
+        "index": 0,
+        "supports": [
+          8
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": false,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 26,
+        "level": 1,
+        "gesture": 26,
+        "index": 1,
+        "supports": [
+          12
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": false,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 27,
+        "level": 1,
+        "gesture": 27,
+        "index": 2,
+        "supports": [
+          16
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "unread",
+        "frame": 0
+      },
+      {
+        "order": 45,
+        "level": 2,
+        "gesture": 18,
+        "index": 0,
+        "supports": [
+          29
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 46,
+        "level": 2,
+        "gesture": 19,
+        "index": 0,
+        "supports": [
+          34
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 47,
+        "level": 2,
+        "gesture": 20,
+        "index": 0,
+        "supports": [
+          40
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 49,
+        "level": 2,
+        "gesture": 22,
+        "index": 0,
+        "supports": [
+          30
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 50,
+        "level": 2,
+        "gesture": 23,
+        "index": 0,
+        "supports": [
+          36
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 51,
+        "level": 2,
+        "gesture": 24,
+        "index": 0,
+        "supports": [
+          41
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 53,
+        "level": 2,
+        "gesture": 26,
+        "index": 0,
+        "supports": [
+          32
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 54,
+        "level": 2,
+        "gesture": 27,
+        "index": 0,
+        "supports": [
+          37
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 55,
+        "level": 2,
+        "gesture": 28,
+        "index": 0,
+        "supports": [
+          43
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "unread",
+        "frame": 0
+      },
+      {
+        "order": 69,
+        "level": 3,
+        "gesture": 14,
+        "index": 0,
+        "supports": [
+          57
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 70,
+        "level": 3,
+        "gesture": 15,
+        "index": 0,
+        "supports": [
+          61
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 71,
+        "level": 3,
+        "gesture": 16,
+        "index": 0,
+        "supports": [
+          65
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 73,
+        "level": 3,
+        "gesture": 18,
+        "index": 0,
+        "supports": [
+          58
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 74,
+        "level": 3,
+        "gesture": 19,
+        "index": 0,
+        "supports": [
+          62
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 75,
+        "level": 3,
+        "gesture": 20,
+        "index": 0,
+        "supports": [
+          66
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 77,
+        "level": 3,
+        "gesture": 22,
+        "index": 0,
+        "supports": [
+          59
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 78,
+        "level": 3,
+        "gesture": 23,
+        "index": 0,
+        "supports": [
+          63
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 79,
+        "level": 3,
+        "gesture": 24,
+        "index": 0,
+        "supports": [
+          67
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "unread",
+        "frame": 0
+      },
+      {
+        "order": 101,
+        "level": 4,
+        "gesture": 22,
+        "index": 0,
+        "supports": [
+          81
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 102,
+        "level": 4,
+        "gesture": 23,
+        "index": 0,
+        "supports": [
+          86
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 103,
+        "level": 4,
+        "gesture": 24,
+        "index": 0,
+        "supports": [
+          91
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 104,
+        "level": 4,
+        "gesture": 25,
+        "index": 0,
+        "supports": [
+          96
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 106,
+        "level": 4,
+        "gesture": 27,
+        "index": 0,
+        "supports": [
+          82
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 107,
+        "level": 4,
+        "gesture": 28,
+        "index": 0,
+        "supports": [
+          87
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 108,
+        "level": 4,
+        "gesture": 29,
+        "index": 0,
+        "supports": [
+          92
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 109,
+        "level": 4,
+        "gesture": 30,
+        "index": 0,
+        "supports": [
+          97
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 111,
+        "level": 4,
+        "gesture": 32,
+        "index": 0,
+        "supports": [
+          83
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 112,
+        "level": 4,
+        "gesture": 33,
+        "index": 0,
+        "supports": [
+          88
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 113,
+        "level": 4,
+        "gesture": 34,
+        "index": 0,
+        "supports": [
+          93
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 114,
+        "level": 4,
+        "gesture": 35,
+        "index": 0,
+        "supports": [
+          98
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 116,
+        "level": 4,
+        "gesture": 37,
+        "index": 0,
+        "supports": [
+          84
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 117,
+        "level": 4,
+        "gesture": 38,
+        "index": 0,
+        "supports": [
+          89
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 118,
+        "level": 4,
+        "gesture": 39,
+        "index": 0,
+        "supports": [
+          94
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 119,
+        "level": 4,
+        "gesture": 40,
+        "index": 0,
+        "supports": [
+          99
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "unread",
+        "frame": 0
+      },
+      {
+        "order": 141,
+        "level": 5,
+        "gesture": 22,
+        "index": 0,
+        "supports": [
+          121
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 142,
+        "level": 5,
+        "gesture": 23,
+        "index": 0,
+        "supports": [
+          126
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 143,
+        "level": 5,
+        "gesture": 24,
+        "index": 0,
+        "supports": [
+          131
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 144,
+        "level": 5,
+        "gesture": 25,
+        "index": 0,
+        "supports": [
+          136
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 146,
+        "level": 5,
+        "gesture": 27,
+        "index": 0,
+        "supports": [
+          122
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 147,
+        "level": 5,
+        "gesture": 28,
+        "index": 0,
+        "supports": [
+          127
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 148,
+        "level": 5,
+        "gesture": 29,
+        "index": 0,
+        "supports": [
+          132
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 149,
+        "level": 5,
+        "gesture": 30,
+        "index": 0,
+        "supports": [
+          137
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 151,
+        "level": 5,
+        "gesture": 32,
+        "index": 0,
+        "supports": [
+          123
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 152,
+        "level": 5,
+        "gesture": 33,
+        "index": 0,
+        "supports": [
+          128
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 153,
+        "level": 5,
+        "gesture": 34,
+        "index": 0,
+        "supports": [
+          133
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 154,
+        "level": 5,
+        "gesture": 35,
+        "index": 0,
+        "supports": [
+          138
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 156,
+        "level": 5,
+        "gesture": 37,
+        "index": 0,
+        "supports": [
+          124
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 157,
+        "level": 5,
+        "gesture": 38,
+        "index": 0,
+        "supports": [
+          129
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 158,
+        "level": 5,
+        "gesture": 39,
+        "index": 0,
+        "supports": [
+          134
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 159,
+        "level": 5,
+        "gesture": 40,
+        "index": 0,
+        "supports": [
+          139
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "unread",
+        "frame": 0
+      },
+      {
+        "order": 181,
+        "level": 6,
+        "gesture": 22,
+        "index": 0,
+        "supports": [
+          161
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 182,
+        "level": 6,
+        "gesture": 23,
+        "index": 0,
+        "supports": [
+          166
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 183,
+        "level": 6,
+        "gesture": 24,
+        "index": 0,
+        "supports": [
+          171
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 184,
+        "level": 6,
+        "gesture": 25,
+        "index": 0,
+        "supports": [
+          176
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 186,
+        "level": 6,
+        "gesture": 27,
+        "index": 0,
+        "supports": [
+          162
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 187,
+        "level": 6,
+        "gesture": 28,
+        "index": 0,
+        "supports": [
+          167
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 188,
+        "level": 6,
+        "gesture": 29,
+        "index": 0,
+        "supports": [
+          172
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 189,
+        "level": 6,
+        "gesture": 30,
+        "index": 0,
+        "supports": [
+          177
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 191,
+        "level": 6,
+        "gesture": 32,
+        "index": 0,
+        "supports": [
+          163
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 192,
+        "level": 6,
+        "gesture": 33,
+        "index": 0,
+        "supports": [
+          168
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 193,
+        "level": 6,
+        "gesture": 34,
+        "index": 0,
+        "supports": [
+          173
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 194,
+        "level": 6,
+        "gesture": 35,
+        "index": 0,
+        "supports": [
+          178
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 196,
+        "level": 6,
+        "gesture": 37,
+        "index": 0,
+        "supports": [
+          164
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "earlier",
+        "frame": null
+      },
+      {
+        "order": 197,
+        "level": 6,
+        "gesture": 38,
+        "index": 0,
+        "supports": [
+          169
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "incoming",
+        "frame": null
+      },
+      {
+        "order": 198,
+        "level": 6,
+        "gesture": 39,
+        "index": 0,
+        "supports": [
+          174
+        ],
+        "matched": true,
+        "credit": false,
+        "closed": true,
+        "preferred": "ambiguous",
+        "frame": null
+      },
+      {
+        "order": 199,
+        "level": 6,
+        "gesture": 40,
+        "index": 0,
+        "supports": [
+          179
+        ],
+        "matched": true,
+        "credit": true,
+        "closed": true,
+        "preferred": "unread",
+        "frame": 0
+      }
+    ]
+  }
+]

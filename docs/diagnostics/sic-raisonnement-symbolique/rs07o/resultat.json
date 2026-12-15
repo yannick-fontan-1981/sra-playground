@@ -1,0 +1,101 @@
+[
+  {
+    "code": "GARE",
+    "id": "C05",
+    "levels": 3,
+    "removed": 1,
+    "observations": 1,
+    "before": 18,
+    "after": 18,
+    "trace": "453411f21b44e01e746acddbdfe2731a4d27b4ff8534a1f97be533cdfbd1061f",
+    "at": 17,
+    "withdrawn": [
+      "départ",
+      "9,2",
+      "9,2"
+    ],
+    "initial": {
+      "action": 6,
+      "data": {
+        "x": 49,
+        "y": 13
+      },
+      "strategy": "P05",
+      "family": "sic_follow_visible_rail_transfers"
+    },
+    "alternative": {
+      "action": 6,
+      "data": {
+        "x": 49,
+        "y": 23
+      },
+      "strategy": "P05",
+      "family": "sic_follow_visible_rail_transfers"
+    }
+  },
+  {
+    "code": "SKBN",
+    "id": "C22",
+    "levels": 1,
+    "removed": 1,
+    "observations": 1,
+    "before": 22,
+    "after": 23,
+    "trace": "550ef05f226587ce48a697305f149fd019cdcec13fe4020c2bdfee362434abbe",
+    "at": 5,
+    "withdrawn": [
+      "contactOrienté",
+      "actor/2,1",
+      "body/2,2",
+      "ACTION2"
+    ],
+    "initial": {
+      "action": 2,
+      "data": null,
+      "strategy": "push_toward_matching_sites",
+      "family": "sic_transport_contact"
+    },
+    "alternative": {
+      "action": 1,
+      "data": null,
+      "strategy": "compare_access_to_slot",
+      "family": "sic_cavity_access"
+    }
+  },
+  {
+    "code": "GARE",
+    "id": "C16",
+    "levels": 6,
+    "removed": 21,
+    "observations": 20,
+    "before": 56,
+    "after": 56,
+    "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+    "changed": 0
+  },
+  {
+    "code": "SKBN",
+    "id": "C17",
+    "levels": 6,
+    "removed": 103,
+    "observations": 103,
+    "before": 109,
+    "after": 109,
+    "trace": "565301a06ad3bcdbbb7e80fb789ae1ef23e34a95d9bb18d62b199f9d33145bf8",
+    "changed": 0,
+    "actorOnly": [
+      24,
+      73,
+      89
+    ]
+  },
+  {
+    "code": "SK48",
+    "at": 52,
+    "archived": true,
+    "possible": [
+      "ACTION3"
+    ],
+    "chosen": "ACTION2"
+  }
+]

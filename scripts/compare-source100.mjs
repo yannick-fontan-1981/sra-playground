@@ -35,7 +35,7 @@ const { BrowserV6Agent } = await load(solverRoot, 'src/runtime/v6-agent.ts');
 const { V6AgentService } = await load(solverRoot, 'src/runtime/v6-agent-service.ts');
 const { createNativeV6Runtime } = await load(solverRoot, 'src/logos-engine/v6-native-runtime.ts');
 const { defaultRecoveryPack } = await load(solverRoot, 'src/sic/active-recovery.ts');
-const solver = process.env.SIC_STUDY_SOLVER ?? 'sic-fallback';
+const solver = process.env.SIC_STUDY_SOLVER ?? 'sic';
 if (!['sic', 'sic-fallback'].includes(solver)) throw Error('SIC_STUDY_SOLVER must be sic or sic-fallback');
 const packPath = process.env.SIC_STUDY_RECOVERY_PACK;
 const packRevision = packPath ? (await load(solverRoot,'src/sic/recovery-pack.ts')).readRecoveryRevision(
@@ -548,6 +548,7 @@ async function run(code, games) {
     return {
       code,
       solver,
+      ...(solver==='sic' ? {relationMode:packRevision?.configuration.relationMode??'active'} : {}),
       start,
       finish,
       cap,

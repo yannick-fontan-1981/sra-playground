@@ -1,0 +1,314 @@
+[
+  {
+    "v": 0,
+    "cost": 38,
+    "sameRoute": true,
+    "replacements": [
+      {
+        "actor": 1,
+        "site": 452,
+        "from": 459,
+        "receipt": {
+          "before": "before/2",
+          "after": "after/2",
+          "active": false,
+          "maintained": false
+        }
+      },
+      {
+        "actor": 1,
+        "site": 651,
+        "from": 648,
+        "receipt": {
+          "before": "before/6",
+          "after": "after/6",
+          "active": true,
+          "maintained": true
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": null,
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 15,
+            "y": 24
+          }
+        },
+        "role": "select_actor_for_relay_plan",
+        "rules": [
+          "C24",
+          "C20",
+          "C23",
+          "C13",
+          "C19"
+        ]
+      },
+      {
+        "id": "C19",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 15,
+            "y": 24
+          }
+        },
+        "role": "select_actor_for_relay_plan",
+        "rules": [
+          "C24",
+          "C20",
+          "C23",
+          "C13"
+        ]
+      },
+      {
+        "id": "C13",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION3",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C20",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION3",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C23",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION3",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C24",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION3",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "cost": 38,
+    "sameRoute": true,
+    "replacements": [
+      {
+        "actor": 1,
+        "site": 463,
+        "from": 456,
+        "receipt": {
+          "before": "before/2",
+          "after": "after/2",
+          "active": false,
+          "maintained": false
+        }
+      },
+      {
+        "actor": 1,
+        "site": 648,
+        "from": 651,
+        "receipt": {
+          "before": "before/6",
+          "after": "after/6",
+          "active": true,
+          "maintained": true
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": null,
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        "role": "select_actor_for_relay_plan",
+        "rules": [
+          "C24",
+          "C20",
+          "C23",
+          "C13",
+          "C19"
+        ]
+      },
+      {
+        "id": "C19",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        "role": "select_actor_for_relay_plan",
+        "rules": [
+          "C24",
+          "C20",
+          "C23",
+          "C13"
+        ]
+      },
+      {
+        "id": "C13",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C20",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C23",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C24",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      }
+    ]
+  },
+  {
+    "v": 2,
+    "cost": 38,
+    "sameRoute": true,
+    "replacements": [
+      {
+        "actor": 1,
+        "site": 268,
+        "from": 716,
+        "receipt": {
+          "before": "before/2",
+          "after": "after/2",
+          "active": false,
+          "maintained": false
+        }
+      },
+      {
+        "actor": 1,
+        "site": 713,
+        "from": 521,
+        "receipt": {
+          "before": "before/6",
+          "after": "after/6",
+          "active": true,
+          "maintained": true
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": null,
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 39,
+            "y": 15
+          }
+        },
+        "role": "select_actor_for_relay_plan",
+        "rules": [
+          "C24",
+          "C20",
+          "C23",
+          "C13",
+          "C19"
+        ]
+      },
+      {
+        "id": "C19",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 39,
+            "y": 15
+          }
+        },
+        "role": "select_actor_for_relay_plan",
+        "rules": [
+          "C24",
+          "C20",
+          "C23",
+          "C13"
+        ]
+      },
+      {
+        "id": "C13",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION5",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C20",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION5",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C23",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION5",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      },
+      {
+        "id": "C24",
+        "admitted": true,
+        "action": {
+          "action_ref": "ACTION5",
+          "data": {}
+        },
+        "role": "test_observed_object_interaction"
+      }
+    ]
+  }
+]

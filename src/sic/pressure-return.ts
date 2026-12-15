@@ -1,5 +1,7 @@
 import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { arbitrateReturn, retainedLessons } from './inner-voice-return.ts';
+import { arbitrateReturn, recoverInference } from './inner-voice-return.ts';
+import { examineRecovery, compareRecovery } from './inner-voice-recovery-value.ts';
+import { explainJointCondition } from './inner-voice-joint-condition.ts';
 import {
   observePressureCircuit,
   planPressureCircuit,
@@ -10,6 +12,18 @@ import {
 } from './pressure-group-transfer.ts';
 
 const scope = (c: PressureCircuit) => JSON.stringify([c.epoch, c.gate, c.plates, c.closed]);
+function circuitReadings(n: number, checks: readonly PressureCheck[]) {
+  const proof = explainJointCondition(
+    'circuit',
+    Array.from({ length: n }, (_, i) => i),
+    checks,
+  );
+  if (proof.status !== 'verified') return;
+  return proof.required.flatMap((p) =>
+    p.refs.map((source, index) => ({ claim: 'role/' + p.role + '/reading/' + index, source })),
+  );
+}
+
 export function pressureReturnOptions(
   memory: PressureMemory,
   c: PressureCircuit,
@@ -21,6 +35,7 @@ export function pressureReturnOptions(
   undo: boolean,
   reset: boolean,
   budget: number,
+  executed: string,
 ) {
   const prior = observePressureCircuit(memory, c, rows, before.observation_ref);
   const n = c.plates.length;
@@ -35,10 +50,22 @@ export function pressureReturnOptions(
     check.gate !== 'closed' ||
     check.held.length !== n - 1 ||
     check.active.length !== n - 1 ||
-    pressureGroupStatus(n, c.checks) !== 'supported' ||
-    pressureGroupStatus(n, [...c.checks, check]) !== 'verified'
+    pressureGroupStatus(n, c.checks) !== 'supported'
   )
     return;
+  const uses = circuitReadings(n, [...c.checks, check]);
+  if (!uses) return;
+  const recovery = examineRecovery(
+    {
+      before: before.observation_ref,
+      after: after.observation_ref,
+      priorImage: before.frame_hash,
+      returnedImage: after.frame_hash,
+      executed,
+      uses,
+    },
+    undo,
+  );
   const evidence = [before.observation_ref, after.observation_ref];
   // Re-plan from the *actual* return. An opposite direction alone is no
   // evidence that the crate would follow. Require an actual cargo solution.
@@ -46,7 +73,11 @@ export function pressureReturnOptions(
   planPressureCircuit(memory, { ...c, checks: [...c.checks, check] }, after, next, 16, (n) => {
     repair = n;
   });
-  return arbitrateReturn(
+  const comparison = compareRecovery(repair, 0, budget, {
+    ...(!recovery.opposite ? { afterFailedControl: null } : {}),
+    ...(!recovery.transferable ? { afterLostEvidence: null } : {}),
+  });
+  const plans = arbitrateReturn(
     [
       { method: 'continue', available: false, steps: null, evidence },
       { method: 'inverse', available: repair === 1, steps: repair === 1 ? 1 : null, evidence },
@@ -56,16 +87,17 @@ export function pressureReturnOptions(
         steps: repair !== 1 ? repair : null,
         evidence,
       },
-      { method: 'undo', available: undo, steps: 0, evidence },
+      { method: 'undo', available: undo && comparison.undo, steps: 0, evidence },
       {
         method: 'reset',
-        available: reset && !!c.entry,
+        available: reset && !!c.entry && recovery.transferable,
         steps: c.openedIn ?? null,
         evidence: [...evidence, c.checks[0]!.ref],
       },
     ],
     budget,
   );
+  return { ...plans, recovery, comparison };
 }
 
 // Carry the tested relation as historical evidence. The occupancy and
@@ -76,24 +108,20 @@ export function restoreCircuit(
   observed: string,
   restored: string,
 ) {
-  const checks = source.checks;
-  if (
-    !observed ||
-    observed === restored ||
-    checks.at(-1)?.ref !== observed ||
-    pressureGroupStatus(source.plates.length, checks) !== 'verified'
-  )
-    return;
-  const refs = checks.filter((c) => c.gate !== 'unresolved').map((c) => c.ref);
-  const facts = retainedLessons(
-    [{ kind: 'relation', scope: scope(source), verdict: 'confirmed', refs }],
-    scope(target),
-    source.epoch === target.epoch,
+  const checks = source.checks.filter((c) => c.gate !== 'unresolved');
+  if (source.checks.at(-1)?.ref !== observed || source.checks.at(-1)?.gate === 'unresolved') return;
+  const uses = circuitReadings(source.plates.length, checks);
+  if (!uses) return;
+  const refs = checks.map((c) => c.ref);
+  const recovered = recoverInference(
+    { kind: 'relation', scope: scope(source), verdict: 'confirmed', refs },
+    uses,
+    { observed, restored, scope: scope(target), rebound: source.epoch === target.epoch },
   );
-  if (!facts.length) return;
+  if (!recovered) return;
   return {
     ...target,
-    checks: checks.filter((c) => c.gate !== 'unresolved'),
-    returnRefs: [...new Set([...refs, restored])],
+    checks,
+    returnRefs: [...recovered.refs, restored],
   };
 }

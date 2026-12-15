@@ -1,0 +1,5 @@
+# RS-08J · Donner la priorité aux appuis déjà tenus
+
+La première divergence attendue est le choix de chemin quand plusieurs liaisons C08 sont envisagées. Dans 08I les charges de SS15 L3 n’occupent simultanément les deux appuis qu’au geste 63. Conserver les rôles, prédictions, questions et contrôles de retour. Comparer le classement usuel des déplacements à celui qui favorise les appuis tenus, indifféremment par un acteur ou une charge. Le planificateur possède déjà ce critère. La seule variable est son activation en présence de plusieurs dépendances.
+
+Essai avant intégration. Réutiliser les reçus 08I de la référence. Jouer la variante depuis L1 jusqu’au troisième crédit ou au plafond. Comparer SS15 puis SS13. Un échec, une perte de preuve ou un détour sans apprentissage remet en cause ce classement. Conserver les trajectoires des deux premiers niveaux. Distinguer la prévision à la première image, les gestes effectivement exécutés et la dépense de calcul. Un essai C25 est utile quand il tranche deux issues, sans obligation de provoquer une fermeture si un passage sûr est déjà disponible.

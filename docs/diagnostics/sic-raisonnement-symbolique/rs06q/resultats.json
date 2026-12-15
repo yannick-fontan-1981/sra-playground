@@ -1,0 +1,276 @@
+{
+  "rows": [
+    {
+      "vertical": false,
+      "first": "3cbb692e154d21a1e1e70915a35cba8de5aba353edbc80b4585ec27b57bf6b6a",
+      "at": "9b228488778a301a4ba2f658c0fcdc87e23141755e2cd666d730611c6b750287",
+      "path": [
+        [
+          10,
+          19
+        ],
+        [
+          52,
+          19
+        ]
+      ],
+      "projection": {
+        "input": 0,
+        "effect": 0,
+        "offset": 0,
+        "nextInput": 3,
+        "target": 3
+      },
+      "common": {
+        "commands": [
+          0,
+          3
+        ],
+        "credit": 1
+      },
+      "legacy": {
+        "commands": [
+          0,
+          3
+        ],
+        "credit": 1
+      },
+      "withoutTicket": {
+        "commands": [
+          0,
+          1
+        ],
+        "credit": 0
+      },
+      "visual": {
+        "input": 3,
+        "credit": 1
+      },
+      "informed": {
+        "input": 3,
+        "credit": 1
+      }
+    },
+    {
+      "vertical": false,
+      "first": "83ae6308343008f4d04db8ff900bb61417cd17c669804916112348d2b5658026",
+      "at": "9b228488778a301a4ba2f658c0fcdc87e23141755e2cd666d730611c6b750287",
+      "path": [
+        [
+          10,
+          19
+        ],
+        [
+          38,
+          19
+        ]
+      ],
+      "projection": {
+        "input": 0,
+        "effect": 1,
+        "offset": 1,
+        "nextInput": 2,
+        "target": 3
+      },
+      "common": {
+        "commands": [
+          0,
+          2
+        ],
+        "credit": 1
+      },
+      "legacy": {
+        "commands": [
+          0,
+          1
+        ],
+        "credit": 0
+      },
+      "withoutTicket": {
+        "commands": [
+          0,
+          1
+        ],
+        "credit": 0
+      },
+      "visual": {
+        "input": 3,
+        "credit": 0
+      },
+      "informed": {
+        "input": 2,
+        "credit": 1
+      }
+    },
+    {
+      "vertical": true,
+      "first": "1f8ad3dad3caa88ef0158735249ed4b9378b29884f47228b0f2b98b971b2420d",
+      "at": "9a28904bfb3a1a9033356c9550cd399717574d81a43ce7d2fb9541693eb2b7ae",
+      "path": [
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          55
+        ]
+      ],
+      "projection": {
+        "input": 0,
+        "effect": 0,
+        "offset": 0,
+        "nextInput": 5,
+        "target": 5
+      },
+      "common": {
+        "commands": [
+          0,
+          5
+        ],
+        "credit": 1
+      },
+      "legacy": {
+        "commands": [
+          0,
+          5
+        ],
+        "credit": 1
+      },
+      "withoutTicket": {
+        "commands": [
+          0,
+          1
+        ],
+        "credit": 0
+      },
+      "visual": {
+        "input": 5,
+        "credit": 1
+      },
+      "informed": {
+        "input": 5,
+        "credit": 1
+      }
+    },
+    {
+      "vertical": true,
+      "first": "93d8e8f8f2fd2570f93ef1c1ce1151daaac7159faa39bce2152805137416e47a",
+      "at": "9a28904bfb3a1a9033356c9550cd399717574d81a43ce7d2fb9541693eb2b7ae",
+      "path": [
+        [
+          23,
+          5
+        ],
+        [
+          23,
+          35
+        ]
+      ],
+      "projection": {
+        "input": 0,
+        "effect": 2,
+        "offset": 2,
+        "nextInput": 3,
+        "target": 5
+      },
+      "common": {
+        "commands": [
+          0,
+          3
+        ],
+        "credit": 1
+      },
+      "legacy": {
+        "commands": [
+          0,
+          1
+        ],
+        "credit": 0
+      },
+      "withoutTicket": {
+        "commands": [
+          0,
+          1
+        ],
+        "credit": 0
+      },
+      "visual": {
+        "input": 5,
+        "credit": 0
+      },
+      "informed": {
+        "input": 3,
+        "credit": 1
+      }
+    }
+  ],
+  "limits": [
+    {
+      "remaining": 1,
+      "guarantee": "no-policy-in-closed-scope",
+      "fixed": {
+        "script": [
+          1
+        ],
+        "wins": 1,
+        "cost": 2
+      },
+      "native": {
+        "wins": 1,
+        "cost": 2
+      },
+      "decision": "common",
+      "paths": [
+        {
+          "commands": [
+            0,
+            2
+          ],
+          "credit": 1
+        },
+        {
+          "commands": [
+            0,
+            2
+          ],
+          "credit": 0
+        }
+      ]
+    },
+    {
+      "remaining": 2,
+      "guarantee": "witness",
+      "fixed": {
+        "script": [
+          1,
+          2
+        ],
+        "wins": 2,
+        "cost": 3
+      },
+      "native": {
+        "wins": 2,
+        "cost": 3
+      },
+      "decision": "common",
+      "paths": [
+        {
+          "commands": [
+            0,
+            2
+          ],
+          "credit": 1
+        },
+        {
+          "commands": [
+            0,
+            2,
+            1
+          ],
+          "credit": 1
+        }
+      ]
+    }
+  ]
+}

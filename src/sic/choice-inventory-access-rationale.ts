@@ -18,6 +18,7 @@ export interface InventoryAccessFacts {
   input?: string; current?: NativePoint; expected?: NativePoint | null; target?: NativePoint; goal?: NativePoint;
   objectAt?: NativePoint; objectColor?: number; objectIndex?: number; milestoneAt?: NativePoint; remainingIncludesCurrent?: boolean;
   slotBoxes?: readonly NativeBox[]; inventoryBefore?: readonly (number | null)[]; inventoryAfter?: readonly (number | null)[];
+  acquisition?: string; releasedAt?: string;
   meterAt?: NativePoint; projectedRoute?: boolean; transferObserved?: boolean; opaqueDisplay?: boolean;
 }
 
@@ -68,6 +69,18 @@ export function inventoryAccessChoice(facts: InventoryAccessFacts, evidence: rea
     action('need', { subject: n('plan'), object: n(facts.milestone === 'pick' ? 'object' : facts.milestone === 'charge' ? 'refill'
       : facts.milestone === 'deposit' ? 'slot' : facts.milestone === 'unlock' ? 'passage' : 'exit', 'next') }));
   const context: Clause[] = [];
+  if (facts.acquisition && evidence.includes(facts.acquisition) && (facts.kind === 'unlock' || facts.kind === 'passage')) {
+    const slot = facts.objectIndex === undefined ? 0 : facts.inventoryBefore?.indexOf(facts.objectIndex) ?? -1;
+    const bounds = facts.slotBoxes?.[slot];
+    context.push(action('transfer', { subject: noun('action', { modifier: 'earlier', evidenceActionRef: facts.acquisition }),
+      tense: 'past', object: held, destination: { preposition: 'to',
+        term: noun('slot', bounds ? { location: pixel(center(bounds)) } : {}) } }));
+  }
+  if (facts.releasedAt && facts.kind === 'reuse' && evidence.includes(facts.releasedAt)) {
+    const bounds = facts.slotBoxes?.[0];
+    context.push(action('free', { subject: noun('crossing', { modifier: 'earlier', evidenceActionRef: facts.releasedAt }),
+      tense: 'past', object: noun('slot', bounds ? { location: pixel(center(bounds)) } : {}) }));
+  }
   if (facts.recalled && facts.opaqueDisplay) context.push(action('remain', { subject: noun('appearance', { of: noun('inventory') }), state: 'unclear' }),
     action('test', { subject: noun('crossing'), object: noun('match', { of: held, with: passage }) }));
   if (facts.kind === 'walk' && facts.milestoneAt) context.push(action('use', { subject: selected, object: noun('floor', { modifier: 'open' }),

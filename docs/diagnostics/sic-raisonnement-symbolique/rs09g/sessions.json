@@ -1,0 +1,1710 @@
+[
+  {
+    "code": "SS10",
+    "revision": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "mode": "active",
+    "workers": 1,
+    "cap": 160,
+    "credit": 7,
+    "reason": "level_action_budget",
+    "trace": "9686c7fb9f7c6eb25429158c6420a87719128393a76b8ae27f5e3b7bcec1ee61",
+    "tickets": "529e41ab57a6171951a33ccc47b9d2c60e332979bf65b1c510abba4176581f7d",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 73,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "10d53e59852f376b55dc970b2e283651c05f158e773135089e59f6d09710e253",
+        "tickets": "4595e1b98e42196d4cbebb8f3f2c229bd32ce53fb1f5ec82017fa0b9c037629b",
+        "elapsedMs": 24992,
+        "questions": {},
+        "opened": 0,
+        "continued": 39,
+        "frames": 73,
+        "strategies": {
+          "P05": 73
+        },
+        "readers": {
+          "sic_test_opening_sprite_contact": 73
+        }
+      },
+      {
+        "level": 2,
+        "actions": 61,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "aef1756ccbf3eab272876a73e6585f3dd59d56b59b280448be63b06837f3efb5",
+        "tickets": "64a518ecd93161d81c70964dd103120a34d3ca31af92cfdbe6f3b33a30a2d563",
+        "elapsedMs": 43220,
+        "questions": {
+          "C08": 21,
+          "C25": 3
+        },
+        "opened": 21,
+        "continued": 40,
+        "frames": 61,
+        "strategies": {
+          "P05": 61
+        },
+        "readers": {
+          "sic_test_opening_sprite_contact": 61
+        }
+      },
+      {
+        "level": 3,
+        "actions": 62,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "726ab16e065a3063a795c1773cf528a949bb1b93d835ad3482f5249b8141d646",
+        "tickets": "21d96662e1daa06254d57287f0a7cbcd2f8986ad55342db0b8dac8b60b8b6c51",
+        "elapsedMs": 65491,
+        "questions": {
+          "C14": 1,
+          "C13": 1
+        },
+        "opened": 1,
+        "continued": 37,
+        "frames": 62,
+        "strategies": {
+          "reserve_a_resource_for_reachable_access": 45,
+          "build_the_reserved_crossing": 5,
+          "test_the_reserved_crossing": 4,
+          "test_complete_destination_arrangement": 8
+        },
+        "readers": {
+          "sic_observed_actor_composition": 62
+        }
+      },
+      {
+        "level": 4,
+        "actions": 40,
+        "undo": 0,
+        "reset": 1,
+        "won": true,
+        "trace": "13ce4bd4a39de2050e425d35a206771eec70e2c74970e51421e03e54cf45d286",
+        "tickets": "2b204ed4ad845efa06e46e387a789083c38829ddfe746f58e5d3d6db0fcce27f",
+        "elapsedMs": 79429,
+        "questions": {},
+        "opened": 0,
+        "continued": 22,
+        "frames": 39,
+        "strategies": {
+          "calibrate_actor_action": 4,
+          "test_observed_object_interaction": 1,
+          "test_bound_spatial_experiment": 35
+        },
+        "readers": {
+          "sic_observed_actor_composition": 40
+        }
+      },
+      {
+        "level": 5,
+        "actions": 18,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "26eb3d3971fe39d982ad394701f1fdf749e84221d346338b3f7302af543b2944",
+        "tickets": "a5f0b59786870e8c212202e6bf89765f805c17bc5b56dbcb4f78a77b1c5b4dbc",
+        "elapsedMs": 88088,
+        "questions": {},
+        "opened": 0,
+        "continued": 8,
+        "frames": 18,
+        "strategies": {
+          "test_bound_spatial_experiment": 18
+        },
+        "readers": {
+          "sic_observed_actor_composition": 18
+        }
+      },
+      {
+        "level": 6,
+        "actions": 73,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "435a3972b46d6435c8bcbb80131855aa500ec55132f0002a12fd2b15197de544",
+        "tickets": "7b1ea8d5d3a1eb1d4d1816385edc79750386af478cdc0c5e09abedcc132d8371",
+        "elapsedMs": 119882,
+        "questions": {},
+        "opened": 0,
+        "continued": 50,
+        "frames": 73,
+        "strategies": {
+          "compose_group_destination_after_access": 64,
+          "select_actor_for_relay_plan": 9
+        },
+        "readers": {
+          "sic_observed_actor_composition": 73
+        }
+      },
+      {
+        "level": 7,
+        "actions": 82,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "fabd8bfa4d74f33afeab79f762d3ac797349f076ab07153bc67a87bd97fbc777",
+        "tickets": "2c8465e9562e38c24446a264fb6ceb54b51221b856a7916a2aa7ff4f7a2a2bc9",
+        "elapsedMs": 156468,
+        "questions": {
+          "C01": 1,
+          "C09": 1,
+          "C24": 1
+        },
+        "opened": 1,
+        "continued": 59,
+        "frames": 82,
+        "strategies": {
+          "select_actor_for_relay_plan": 11,
+          "compose_group_destination_after_access": 71
+        },
+        "readers": {
+          "sic_observed_actor_composition": 82
+        }
+      },
+      {
+        "level": 8,
+        "actions": 160,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "9686c7fb9f7c6eb25429158c6420a87719128393a76b8ae27f5e3b7bcec1ee61",
+        "tickets": "529e41ab57a6171951a33ccc47b9d2c60e332979bf65b1c510abba4176581f7d",
+        "elapsedMs": 254260,
+        "questions": {
+          "C01": 96,
+          "C02": 96
+        },
+        "opened": 96,
+        "continued": 39,
+        "frames": 72,
+        "strategies": {
+          "test_observed_object_interaction": 110,
+          "test_reachable_object_contact": 43,
+          "test_displacement_on_withdrawal": 5,
+          "calibrate_actor_action": 2
+        },
+        "readers": {
+          "sic_observed_actor_composition": 160
+        }
+      }
+    ],
+    "coverage": [
+      {
+        "id": "C01",
+        "opened": 97,
+        "onTicket": 97,
+        "read": 96,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C02",
+        "opened": 96,
+        "onTicket": 96,
+        "read": 96,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C08",
+        "opened": 21,
+        "onTicket": 21,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C09",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C13",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C14",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C24",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C25",
+        "opened": 3,
+        "onTicket": 3,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      }
+    ],
+    "impact": {
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "digests": {
+      "receipt": "d9c89c5af65453ea7ec230df26638fefed6ab55c0975547cbb438d6c80b2528e",
+      "actions": "49fcaf8fcc09f5ec7bfbe40fc8a8b8b1b8c24bfefd8604c232fa6131ce97f181",
+      "harness": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965"
+    }
+  },
+  {
+    "code": "SS11",
+    "revision": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "mode": "active",
+    "workers": 1,
+    "cap": 240,
+    "credit": 8,
+    "reason": "target_levels_completed",
+    "trace": "ea5be226fe316123c241cfd4c86e16d85a606077bf35136e9e3f6a35166b7fa1",
+    "tickets": "00a2a99e357adde6933d25a5f68570954464245a71f405a3f264589bfaf20dd8",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 63,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "c13b8c01bc06f41c52d5d8d89cb427ccb6db21a9432625fd8d728aa85ff75dd3",
+        "tickets": "25fe1b216b68fedc8dd3490f3508adce77833c01783abb7baeca2adaf98fae0a",
+        "elapsedMs": 19678,
+        "questions": {},
+        "opened": 0,
+        "continued": 38,
+        "frames": 61,
+        "strategies": {
+          "calibrate_actor_action": 4,
+          "bring_actor_to_unoccupied_destination": 9,
+          "verify_transfer_of_control": 1,
+          "test_reachable_pressure_composition": 1,
+          "test_complete_destination_arrangement": 30,
+          "test_observed_object_interaction": 18
+        },
+        "readers": {
+          "sic_observed_actor_composition": 63
+        }
+      },
+      {
+        "level": 2,
+        "actions": 29,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ab9850ff71f663c3df8e3e4e7ec9233b19c4a397d970872add15e567203df223",
+        "tickets": "7f8c7f5ebfd97ea6b4bb06f1c3d3855cdb313059f9b5ec9a71d9327f8e39b865",
+        "elapsedMs": 30419,
+        "questions": {},
+        "opened": 0,
+        "continued": 12,
+        "frames": 29,
+        "strategies": {
+          "test_complete_destination_arrangement": 29
+        },
+        "readers": {
+          "sic_observed_actor_composition": 29
+        }
+      },
+      {
+        "level": 3,
+        "actions": 17,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "82de6d75e647a929cc54a65d188b3402dad8488144a92775bb801bbd5d1e552d",
+        "tickets": "7a3863bff922590d8c2f05e34d68bcd7df268938e19786b21ed30728f72c7fb3",
+        "elapsedMs": 36603,
+        "questions": {},
+        "opened": 0,
+        "continued": 7,
+        "frames": 17,
+        "strategies": {
+          "test_complete_destination_arrangement": 17
+        },
+        "readers": {
+          "sic_observed_actor_composition": 17
+        }
+      },
+      {
+        "level": 4,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "690362d7061434da8140effb7a6e41774c6e41398d3b1d78e375b376540c92aa",
+        "tickets": "dff27d38e40988c89b98af21b7e125bfe7f6ecda3394b52221e4b21eaa4bf4d0",
+        "elapsedMs": 46989,
+        "questions": {},
+        "opened": 0,
+        "continued": 23,
+        "frames": 31,
+        "strategies": {
+          "compose_group_destination_after_access": 29,
+          "select_actor_for_relay_plan": 2
+        },
+        "readers": {
+          "sic_observed_actor_composition": 31
+        }
+      },
+      {
+        "level": 5,
+        "actions": 40,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "cecc74112f81350209038dc523fc0de61d8fec36cf69c7c8a6c1ec600f05eb9e",
+        "tickets": "92942834373385e063da26a64e3250f23645948fc628bddbc8992fe20008c339",
+        "elapsedMs": 57388,
+        "questions": {
+          "C01": 1,
+          "C02": 1
+        },
+        "opened": 1,
+        "continued": 27,
+        "frames": 40,
+        "strategies": {
+          "compose_group_destination_after_access": 36,
+          "select_actor_for_relay_plan": 4
+        },
+        "readers": {
+          "sic_observed_actor_composition": 40
+        }
+      },
+      {
+        "level": 6,
+        "actions": 34,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "dd906d256543aa458bd7b7d54f999c6f86ecd65bd13a2e3a666bceadad315de9",
+        "tickets": "2376a65d23f2d7a41b67d6c853dcfbc685766991f66f7fa6bbcead648b0f1433",
+        "elapsedMs": 71836,
+        "questions": {
+          "C08": 1,
+          "C26": 1,
+          "C04": 1,
+          "C28": 1,
+          "C07": 1,
+          "C06": 1
+        },
+        "opened": 1,
+        "continued": 21,
+        "frames": 34,
+        "strategies": {
+          "compose_group_destination_after_access": 29,
+          "select_actor_for_relay_plan": 5
+        },
+        "readers": {
+          "sic_observed_actor_composition": 34
+        }
+      },
+      {
+        "level": 7,
+        "actions": 44,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "f78f2e197fcd938df43f8c9130c4c28aa9ba9a9c7c892abd2ab27aacf19540e9",
+        "tickets": "ce621608af0b61dda6eca8a47cacb4a15bdb17f75f6dc5776b639d86f7fe2790",
+        "elapsedMs": 87922,
+        "questions": {
+          "C08": 1,
+          "C26": 1,
+          "C04": 1,
+          "C13": 1,
+          "C19": 1,
+          "C25": 1,
+          "C27": 1,
+          "C28": 1
+        },
+        "opened": 2,
+        "continued": 28,
+        "frames": 44,
+        "strategies": {
+          "compose_group_destination_after_access": 39,
+          "select_actor_for_relay_plan": 5
+        },
+        "readers": {
+          "sic_observed_actor_composition": 44
+        }
+      },
+      {
+        "level": 8,
+        "actions": 67,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ea5be226fe316123c241cfd4c86e16d85a606077bf35136e9e3f6a35166b7fa1",
+        "tickets": "00a2a99e357adde6933d25a5f68570954464245a71f405a3f264589bfaf20dd8",
+        "elapsedMs": 117834,
+        "questions": {
+          "C20": 1,
+          "C28": 1,
+          "C13": 1
+        },
+        "opened": 1,
+        "continued": 40,
+        "frames": 66,
+        "strategies": {
+          "compose_group_destination_after_access": 59,
+          "select_actor_for_relay_plan": 8
+        },
+        "readers": {
+          "sic_observed_actor_composition": 67
+        }
+      }
+    ],
+    "coverage": [
+      {
+        "id": "C01",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 1,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C02",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 1,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C04",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 2,
+        "proposed": 2,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C05",
+        "opened": 1,
+        "onTicket": 0,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C06",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 1,
+        "proposed": 1,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C07",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 1,
+        "proposed": 1,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C08",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 2,
+        "proposed": 2,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C13",
+        "opened": 4,
+        "onTicket": 2,
+        "read": 2,
+        "proposed": 2,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C19",
+        "opened": 2,
+        "onTicket": 1,
+        "read": 1,
+        "proposed": 1,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C20",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 1,
+        "proposed": 1,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C25",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 1,
+        "proposed": 1,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C26",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 2,
+        "proposed": 2,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C27",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 1,
+        "proposed": 1,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C28",
+        "opened": 3,
+        "onTicket": 3,
+        "read": 3,
+        "proposed": 3,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      }
+    ],
+    "impact": {
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "digests": {
+      "receipt": "0d35fe62af2c4a985fb7173fb0915a8c3335291c654dc6c659de4a27b6dd0dfc",
+      "actions": "1c0d00d7d85062f280feeff2a471409cc7a88cf3d4e65058f361a224b66a1090",
+      "harness": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965"
+    }
+  },
+  {
+    "code": "SS12",
+    "revision": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "mode": "active",
+    "workers": 1,
+    "cap": 240,
+    "credit": 0,
+    "reason": "level_action_budget",
+    "trace": "c33aaa1caefb29a585aa1826ba7a330ba001f401cea24839969af81c58e76840",
+    "tickets": "13dd1f7f598eb587f48fe2460648b9cd6f6c886de3528ce9714ab63917c2f39f",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 240,
+        "undo": 1,
+        "reset": 0,
+        "won": false,
+        "trace": "c33aaa1caefb29a585aa1826ba7a330ba001f401cea24839969af81c58e76840",
+        "tickets": "13dd1f7f598eb587f48fe2460648b9cd6f6c886de3528ce9714ab63917c2f39f",
+        "elapsedMs": 116016,
+        "questions": {
+          "C01": 128,
+          "C02": 128
+        },
+        "opened": 128,
+        "continued": 88,
+        "frames": 72,
+        "strategies": {
+          "calibrate_actor_action": 6,
+          "approach_a_visible_transfer_alignment": 115,
+          "test_reachable_object_contact": 94,
+          "contrast_capacity_at_a_row_of_objects": 5,
+          "test_reachable_pressure_composition": 3,
+          "test_observed_object_interaction": 11,
+          "test_reachable_object_composition": 6
+        },
+        "readers": {
+          "sic_observed_actor_composition": 240
+        }
+      }
+    ],
+    "coverage": [
+      {
+        "id": "C01",
+        "opened": 128,
+        "onTicket": 128,
+        "read": 128,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C02",
+        "opened": 128,
+        "onTicket": 128,
+        "read": 128,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      }
+    ],
+    "impact": {
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "digests": {
+      "receipt": "6a812770e06c33e8de13cdd37efc8ba781e97fe0798e6c7f2943ca452a76c0ea",
+      "actions": "c85c263cd4e5511417ae3ede4189c8b4a19af5671a591f938d0c143a04621abe",
+      "harness": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965"
+    }
+  },
+  {
+    "code": "SS13",
+    "revision": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "mode": "active",
+    "workers": 1,
+    "cap": 240,
+    "credit": 4,
+    "reason": "level_action_budget",
+    "trace": "ea30a1e562cff20340a1733ffae962c745829b790494e77961fe62d9a26ce9e2",
+    "tickets": "eaf4b9df834084d44481d8d846eb9c390892f191ab201902216214b4193d8c18",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 49,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d4aadd2879749f6e97e2a43d637c65ed996d574d69277ab6c5a3895845ba295d",
+        "tickets": "b13b256c12ee316e9f79889e0a1a38721c4c4840741eaffd09f3d99a3ecfa5a1",
+        "elapsedMs": 12578,
+        "questions": {
+          "C01": 20,
+          "C02": 20,
+          "C14": 20,
+          "C13": 8,
+          "C11": 1,
+          "C20": 1,
+          "C24": 1
+        },
+        "opened": 20,
+        "continued": 29,
+        "frames": 49,
+        "strategies": {
+          "compare_visible_motion_hypotheses": 8,
+          "bring_actors_to_joint_destinations": 41
+        },
+        "readers": {
+          "sic_observed_actor_composition": 49
+        }
+      },
+      {
+        "level": 2,
+        "actions": 115,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "3451e0b7ee33af767601814b2d9c99b45a97cc25004a611caf2bfe6736a58823",
+        "tickets": "fb0a99d7b711c0780b5aa4fbf47ae4cdae81a99c6c096f714db2cd185cd49971",
+        "elapsedMs": 86809,
+        "questions": {
+          "C08": 1,
+          "C14": 1
+        },
+        "opened": 1,
+        "continued": 55,
+        "frames": 103,
+        "strategies": {
+          "calibrate_actor_action": 4,
+          "test_observed_object_interaction": 38,
+          "compare_element_responses": 1,
+          "restore_reference_for_element_tests": 1,
+          "approach_a_visible_transfer_alignment": 20,
+          "verify_visible_transport_destination": 2,
+          "test_reachable_object_contact": 14,
+          "compose_object_with_stationary_mark": 13,
+          "bring_actor_to_unoccupied_destination": 4,
+          "test_displacement_on_withdrawal": 1,
+          "test_complete_destination_arrangement": 17
+        },
+        "readers": {
+          "sic_observed_actor_composition": 115
+        }
+      },
+      {
+        "level": 3,
+        "actions": 84,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ef10f1e1295fa9a566e081fb91e2405e2c500ca0e3195a5c96ccc36b08b239d9",
+        "tickets": "f0e81985108b6db8bdc477d44031ccdd4670d2a777c4105433129b8398fe1b9f",
+        "elapsedMs": 129083,
+        "questions": {
+          "C08": 1,
+          "C14": 22,
+          "C25": 2
+        },
+        "opened": 22,
+        "continued": 62,
+        "frames": 84,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 84
+        },
+        "readers": {
+          "sic_observed_actor_composition": 84
+        }
+      },
+      {
+        "level": 4,
+        "actions": 32,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d358abad62e69bcab0e1558176d91b17d59fc0180a7983496623abeca59eb215",
+        "tickets": "32d6d401145c625db1996c7627a7ce8c2a6cf7cfd888547a33daf0afd6a3291a",
+        "elapsedMs": 142214,
+        "questions": {
+          "C08": 1,
+          "C14": 11,
+          "C25": 1
+        },
+        "opened": 11,
+        "continued": 21,
+        "frames": 32,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 32
+        },
+        "readers": {
+          "sic_observed_actor_composition": 32
+        }
+      },
+      {
+        "level": 5,
+        "actions": 240,
+        "undo": 0,
+        "reset": 1,
+        "won": false,
+        "trace": "ea30a1e562cff20340a1733ffae962c745829b790494e77961fe62d9a26ce9e2",
+        "tickets": "eaf4b9df834084d44481d8d846eb9c390892f191ab201902216214b4193d8c18",
+        "elapsedMs": 284690,
+        "questions": {},
+        "opened": 0,
+        "continued": 67,
+        "frames": 113,
+        "strategies": {
+          "test_observed_object_interaction": 104,
+          "test_reachable_object_composition": 12,
+          "calibrate_actor_action": 2,
+          "compare_element_responses": 36,
+          "restore_reference_for_element_tests": 78,
+          "test_reachable_object_contact": 4,
+          "test_reachable_pressure_composition": 4
+        },
+        "readers": {
+          "sic_observed_actor_composition": 240
+        }
+      }
+    ],
+    "coverage": [
+      {
+        "id": "C01",
+        "opened": 20,
+        "onTicket": 20,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C02",
+        "opened": 20,
+        "onTicket": 20,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C08",
+        "opened": 3,
+        "onTicket": 3,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C11",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C13",
+        "opened": 8,
+        "onTicket": 8,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C14",
+        "opened": 54,
+        "onTicket": 54,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C20",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C24",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C25",
+        "opened": 3,
+        "onTicket": 3,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      }
+    ],
+    "impact": {
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "digests": {
+      "receipt": "b6a25b051ecb1e090f913a177af67088e5932efe857fef4b68216f85b44ef5bd",
+      "actions": "00ba6cbf4cf5b8108925d9e3fba46caaf39c1037e189b8f4099ef87a10e16dc5",
+      "harness": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965"
+    }
+  },
+  {
+    "code": "SS14",
+    "revision": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "mode": "active",
+    "workers": 1,
+    "cap": 240,
+    "credit": 1,
+    "reason": "level_action_budget",
+    "trace": "df39d217cdd6eff52f5efd42a83534d1a94c2b5ea8aff44f8b060ca114c6557d",
+    "tickets": "a6cf4dd0a1360587858f72da296bf6665573b6b3d8547d4146a3efbc16fcca50",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 188,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "e7fa503124153ee890e3bd745d50d8c2d516600942a8374fd9334f8882ef1463",
+        "tickets": "6c695b62d0a16448e141514788cd5bfd95209638268da5361ccbf6985135ae55",
+        "elapsedMs": 149893,
+        "questions": {
+          "C01": 177,
+          "C02": 177,
+          "C14": 1
+        },
+        "opened": 177,
+        "continued": 11,
+        "frames": 100,
+        "strategies": {
+          "P05": 1,
+          "calibrate_actor_action": 4,
+          "approach_a_visible_transfer_alignment": 84,
+          "verify_visible_transport_destination": 2,
+          "bring_actor_to_unoccupied_destination": 2,
+          "verify_transfer_of_control": 1,
+          "contrast_capacity_at_a_row_of_objects": 73,
+          "compare_element_responses": 2,
+          "test_observed_object_interaction": 3,
+          "test_reachable_object_composition": 1,
+          "test_reachable_object_contact": 4,
+          "restore_reference_for_element_tests": 2,
+          "test_complete_destination_arrangement": 9
+        },
+        "readers": {
+          "sic_test_opening_sprite_contact": 1,
+          "sic_observed_actor_composition": 187
+        }
+      },
+      {
+        "level": 2,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "df39d217cdd6eff52f5efd42a83534d1a94c2b5ea8aff44f8b060ca114c6557d",
+        "tickets": "a6cf4dd0a1360587858f72da296bf6665573b6b3d8547d4146a3efbc16fcca50",
+        "elapsedMs": 274023,
+        "questions": {
+          "C01": 4,
+          "C02": 4,
+          "C08": 183
+        },
+        "opened": 184,
+        "continued": 42,
+        "frames": 61,
+        "strategies": {
+          "test_reachable_object_contact": 11,
+          "test_displacement_on_withdrawal": 1,
+          "test_effect_to_open_observed_access": 11,
+          "bring_actor_through_measured_gate": 20,
+          "test_complete_destination_arrangement": 12,
+          "test_observed_object_interaction": 94,
+          "bring_actor_to_unoccupied_destination": 90,
+          "calibrate_actor_action": 1
+        },
+        "readers": {
+          "sic_observed_actor_composition": 240
+        }
+      }
+    ],
+    "coverage": [
+      {
+        "id": "C01",
+        "opened": 181,
+        "onTicket": 181,
+        "read": 3,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C02",
+        "opened": 181,
+        "onTicket": 181,
+        "read": 3,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C08",
+        "opened": 199,
+        "onTicket": 183,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C14",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      }
+    ],
+    "impact": {
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "digests": {
+      "receipt": "da017fa7aa1b57a6166236297bfaf32d05a2b27fa450bf9bce63737fd008b5f1",
+      "actions": "9f205d0a72304eab7257566535cadab3f4333f68d3844f340ab4055994bba0fb",
+      "harness": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965"
+    }
+  },
+  {
+    "code": "SS15",
+    "revision": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "mode": "active",
+    "workers": 1,
+    "cap": 240,
+    "credit": 8,
+    "reason": "target_levels_completed",
+    "trace": "4f77dc016c791d4b614384fe620ee2cb31520be8d7f302516e4eff4cc9eab19b",
+    "tickets": "afa564430bccfd37ae83c5e2eebcf128afaf1fcd0e565b8c01e6a414cb30f4d7",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 10080,
+        "questions": {
+          "C14": 16,
+          "C13": 4
+        },
+        "opened": 16,
+        "continued": 29,
+        "frames": 45,
+        "strategies": {
+          "compare_visible_motion_hypotheses": 4,
+          "bring_actors_to_joint_destinations": 41
+        },
+        "readers": {
+          "sic_observed_actor_composition": 45
+        }
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 29637,
+        "questions": {
+          "C08": 1,
+          "C14": 10,
+          "C01": 2,
+          "C02": 2
+        },
+        "opened": 10,
+        "continued": 21,
+        "frames": 31,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 31
+        },
+        "readers": {
+          "sic_observed_actor_composition": 31
+        }
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 47591,
+        "questions": {
+          "C08": 1,
+          "C14": 14,
+          "C01": 11,
+          "C02": 11
+        },
+        "opened": 14,
+        "continued": 54,
+        "frames": 68,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 68
+        },
+        "readers": {
+          "sic_observed_actor_composition": 68
+        }
+      },
+      {
+        "level": 4,
+        "actions": 155,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "849619f294209061221558d3c3a5182ecc079f5202ad8df1f4dfe883941e7464",
+        "tickets": "a8eda47320a7706ae37b7ce598d74b873141a47d610bf6ce223a0030e363d3ca",
+        "elapsedMs": 190125,
+        "questions": {
+          "C08": 5,
+          "C14": 30,
+          "C13": 12,
+          "C25": 4,
+          "C28": 7,
+          "C07": 5,
+          "C01": 57,
+          "C02": 57,
+          "C24": 10,
+          "C03": 1,
+          "C20": 2,
+          "C27": 2,
+          "C04": 2,
+          "C11": 4,
+          "C10": 2,
+          "C21": 1,
+          "C19": 1
+        },
+        "opened": 71,
+        "continued": 84,
+        "frames": 155,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 147,
+          "compare_visible_motion_hypotheses": 8
+        },
+        "readers": {
+          "sic_observed_actor_composition": 155
+        }
+      },
+      {
+        "level": 5,
+        "actions": 53,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "cf7ff2bdd7780a83efb3c3a981cc2280f5c9846f7a8a295f334684d649463b59",
+        "tickets": "4c5a27c53c81b97096c4fbb0156b51423e8adb33608a120eb55cf2c7cb3df13f",
+        "elapsedMs": 213786,
+        "questions": {
+          "C01": 20,
+          "C02": 20,
+          "C08": 1,
+          "C23": 1,
+          "C24": 1,
+          "C14": 21,
+          "C13": 2,
+          "C25": 1
+        },
+        "opened": 21,
+        "continued": 32,
+        "frames": 53,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 53
+        },
+        "readers": {
+          "sic_observed_actor_composition": 53
+        }
+      },
+      {
+        "level": 6,
+        "actions": 58,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "98989ce3185d88f6440197d6c5869be7c101efe214ef308037b5a150c9872b7c",
+        "tickets": "c506f86de0dfa14c9979d6d713bb42a9cf590273afbd407473917b25a966457d",
+        "elapsedMs": 241137,
+        "questions": {
+          "C08": 1,
+          "C14": 24,
+          "C13": 5,
+          "C01": 7,
+          "C02": 7,
+          "C11": 1,
+          "C24": 1,
+          "C22": 1
+        },
+        "opened": 24,
+        "continued": 34,
+        "frames": 58,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 52,
+          "compare_visible_motion_hypotheses": 6
+        },
+        "readers": {
+          "sic_observed_actor_composition": 58
+        }
+      },
+      {
+        "level": 7,
+        "actions": 122,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "dbea046dc67a64ec6b313f1ff0bc8dc7d24d7c5499dd473949428698f315f506",
+        "tickets": "8629440d577adb337a39dcd7131d4dee2aa906a4f90cb13026ed9a78c8cf31e8",
+        "elapsedMs": 294756,
+        "questions": {
+          "C08": 2,
+          "C24": 7,
+          "C14": 29,
+          "C01": 5,
+          "C02": 5,
+          "C13": 3,
+          "C22": 1,
+          "C07": 1,
+          "C20": 1,
+          "C21": 1
+        },
+        "opened": 29,
+        "continued": 93,
+        "frames": 122,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 120,
+          "compare_visible_motion_hypotheses": 2
+        },
+        "readers": {
+          "sic_observed_actor_composition": 122
+        }
+      },
+      {
+        "level": 8,
+        "actions": 129,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "4f77dc016c791d4b614384fe620ee2cb31520be8d7f302516e4eff4cc9eab19b",
+        "tickets": "afa564430bccfd37ae83c5e2eebcf128afaf1fcd0e565b8c01e6a414cb30f4d7",
+        "elapsedMs": 392038,
+        "questions": {
+          "C01": 34,
+          "C02": 34,
+          "C08": 17,
+          "C24": 1,
+          "C14": 70,
+          "C13": 6,
+          "C25": 7,
+          "C28": 1,
+          "C19": 1
+        },
+        "opened": 70,
+        "continued": 59,
+        "frames": 129,
+        "strategies": {
+          "bring_actors_to_joint_destinations": 128,
+          "compare_visible_motion_hypotheses": 1
+        },
+        "readers": {
+          "sic_observed_actor_composition": 129
+        }
+      }
+    ],
+    "coverage": [
+      {
+        "id": "C01",
+        "opened": 136,
+        "onTicket": 136,
+        "read": 41,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C02",
+        "opened": 136,
+        "onTicket": 136,
+        "read": 41,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C03",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C04",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C05",
+        "opened": 1,
+        "onTicket": 0,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C07",
+        "opened": 6,
+        "onTicket": 6,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C08",
+        "opened": 65,
+        "onTicket": 28,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C10",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C11",
+        "opened": 5,
+        "onTicket": 5,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C13",
+        "opened": 32,
+        "onTicket": 32,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C14",
+        "opened": 214,
+        "onTicket": 214,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C19",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C20",
+        "opened": 3,
+        "onTicket": 3,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C21",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C22",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C23",
+        "opened": 1,
+        "onTicket": 1,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C24",
+        "opened": 20,
+        "onTicket": 20,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C25",
+        "opened": 12,
+        "onTicket": 12,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C27",
+        "opened": 2,
+        "onTicket": 2,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      {
+        "id": "C28",
+        "opened": 8,
+        "onTicket": 8,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "decisive": 0
+      }
+    ],
+    "impact": {
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "digests": {
+      "receipt": "3a75d88ed636c38ea1282a6913bd7065ca7cf4551d4977d8b603b695018bc70b",
+      "actions": "e1d516a1a5818655b9d31b70c31040aeab936f1ff498007c8b2880218d4a0112",
+      "harness": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965"
+    }
+  },
+  {
+    "code": "PRSM",
+    "revision": "a00b6012a65a50f8f9dd916472b967b740b56862",
+    "mode": "active",
+    "workers": 1,
+    "cap": 150,
+    "credit": 6,
+    "reason": "target_levels_completed",
+    "trace": "878ecf370115509b9b81e3fd22a06444de0da6bd94a81870f0a17629fd34a2f5",
+    "tickets": "8332f23e9848d83036128aefae53ea3f18067d35110ec15817ed3328607c3c21",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 4,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "9aafb931e038de2d466a42e4e83da4f80cb98b3300991a959efd92af7319ba25",
+        "tickets": "a1c754efa20844382acbf94fd7e4cf64995b7472f39bd68edaa087be85daa413",
+        "elapsedMs": 5060,
+        "questions": {},
+        "opened": 0,
+        "continued": 0,
+        "frames": 4,
+        "strategies": {
+          "sic_measure_and_match": 4
+        },
+        "readers": {
+          "sic_measure_and_match": 4
+        }
+      },
+      {
+        "level": 2,
+        "actions": 4,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "32ca2b3ff32627a38d85bf5d86f41beda79d2412296da5d650dc8870c7699403",
+        "tickets": "5e3cc600c792e03822d456ee1f7e6e8ce73060f85595185a780b262c7b1e5860",
+        "elapsedMs": 10039,
+        "questions": {},
+        "opened": 0,
+        "continued": 0,
+        "frames": 4,
+        "strategies": {
+          "sic_measure_and_match": 4
+        },
+        "readers": {
+          "sic_measure_and_match": 4
+        }
+      },
+      {
+        "level": 3,
+        "actions": 4,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "c7e5b8dd8ea4a67d0117d56656166bd00721fc744392d6490a38430064f01ea5",
+        "tickets": "2d7fdc8137987e9d42eb4bce0f77a947e5e344cd5c055a7176b217ce0fb223cf",
+        "elapsedMs": 14741,
+        "questions": {},
+        "opened": 0,
+        "continued": 0,
+        "frames": 4,
+        "strategies": {
+          "sic_measure_and_match": 4
+        },
+        "readers": {
+          "sic_measure_and_match": 4
+        }
+      },
+      {
+        "level": 4,
+        "actions": 4,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "fbbcce5422adacb13bff90a34e1842991fe4af2be147422f04da92b554761bff",
+        "tickets": "a2b810258aaab6074534c087c6c4dacbb3882ded27dd24ef38b39de07b8095c7",
+        "elapsedMs": 19894,
+        "questions": {},
+        "opened": 0,
+        "continued": 0,
+        "frames": 4,
+        "strategies": {
+          "sic_measure_and_match": 4
+        },
+        "readers": {
+          "sic_measure_and_match": 4
+        }
+      },
+      {
+        "level": 5,
+        "actions": 7,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "e299b12a087f7bfebc4178cda783988ed2d2dd4fd033ccf947d9bf1b1af12212",
+        "tickets": "5ddf1fd7a5ee1d03e668b0b5d8f0c3943bb77f3d5778681be618efcf36c8c92b",
+        "elapsedMs": 27763,
+        "questions": {},
+        "opened": 0,
+        "continued": 0,
+        "frames": 6,
+        "strategies": {
+          "sic_measure_and_match": 7
+        },
+        "readers": {
+          "sic_measure_and_match": 7
+        }
+      },
+      {
+        "level": 6,
+        "actions": 5,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "878ecf370115509b9b81e3fd22a06444de0da6bd94a81870f0a17629fd34a2f5",
+        "tickets": "8332f23e9848d83036128aefae53ea3f18067d35110ec15817ed3328607c3c21",
+        "elapsedMs": 34117,
+        "questions": {},
+        "opened": 0,
+        "continued": 0,
+        "frames": 5,
+        "strategies": {
+          "sic_measure_and_match": 5
+        },
+        "readers": {
+          "sic_measure_and_match": 5
+        }
+      }
+    ],
+    "coverage": [],
+    "impact": {
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "digests": {
+      "receipt": "1a7fede4976e6441affdf45e2e84f908d153647d594f3d43e4247ec26367f73d",
+      "actions": "b3254fd473cf777426e126abc7b61237ea518d6670c5abbed5bf59d9aa744ecb",
+      "harness": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965"
+    }
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "code": "LP85",
+    "trajectory": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+    "readings": 3,
+    "uniqueTransitions": 35,
+    "withdrawals": 105
+  },
+  {
+    "code": "TEQU",
+    "trajectory": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271",
+    "readings": 5,
+    "uniqueTransitions": 5,
+    "withdrawals": 5
+  },
+  {
+    "code": "COMB",
+    "trajectory": "57da35f793e781db8ff5cfd7112d68d7b69de954b223c9dd79c8b82dba44899d",
+    "readings": 79,
+    "uniqueTransitions": 79,
+    "withdrawals": 79
+  }
+]

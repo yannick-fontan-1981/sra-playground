@@ -9,6 +9,11 @@ import { ControlMemory } from './control-memory.ts';
 
 type Scope = {universe_ref:string; focus:readonly number[]; boxes:readonly NativeBox[]};
 type Site = {point:NativePoint;group:readonly number[];shape?:string};
+/** A control can address a new question even when the union of visible sites stays fixed.
+ * A direct site and saved attempts without group evidence retain their original identity. */
+export function scopeAttempt(focus: readonly number[], point: NativePoint, group?: readonly number[]) {
+  return JSON.stringify(group?.length ? [focus, point, group] : [focus, point]);
+}
 export function scopeQuestion(scene:Scope, choice:Site, rows:NativeRows){
   const [x,y]=choice.point;
   const group=choice.group.map(i=>scene.boxes[i]!);

@@ -1,0 +1,25 @@
+{
+  "hypothesis": {
+    "free": 463,
+    "cell": 325,
+    "axis": 64,
+    "seat": 389,
+    "isolated": 133,
+    "pad": 322,
+    "origin": 335,
+    "release": 461,
+    "rim": 7,
+    "accent": 15,
+    "other": 399,
+    "group": 1039,
+    "trigger": "ACTION5"
+  },
+  "withheld": [
+    "C24",
+    "C08",
+    "C22",
+    "C07"
+  ],
+  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:427:frame:7625ce43cdb84a07",
+  "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc"
+}

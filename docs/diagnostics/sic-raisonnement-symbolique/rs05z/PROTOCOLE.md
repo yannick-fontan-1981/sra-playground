@@ -1,0 +1,15 @@
+# RS-05Z · Transfert du départage et de la révision
+
+Référence gelée Y `12cb2a8b8`. Les fonctions partagées sont compareExperiments et reviseModels. Transférer leur utilisation hors Sinking Star sur une question de composition des effets, avec le même coût et les mêmes observations pour les témoins. Ce protocole ne teste pas la reconnaissance des plaques ni la résolution d’un niveau. Il examine si un effet déplace la décision suivante, puis si celle-ci réussit.
+
+## Sélection avant mesure
+
+Prendre toutes les entrées dont le principe initial de la [carte](../../sic-causal-111/architecture/jeux.csv) est P18 ou P22. DC22, dont le début du reçu a servi à lire le format, est un contrôle technique. CWSE, ESCT et TEQU, déjà étudiés, restent des témoins connus. Isoler les autres résultats. Employer les actions du [comparatif P](../rs05p/catalogue.json) comme répertoire. Pour chaque niveau, prendre les deux premières commandes distinctes, les présenter dans un ordre canonique sans transmettre leur ordre de réussite. Un seul choix par niveau, aucun remplacement après mesure. Les commandes ont été sélectionnées sur les anciens parcours. La sélection n’est pas une exploration autonome.
+
+## Intervention et décision
+
+Depuis deux chargements du même niveau, exécuter A puis B et B puis A. Garder la vue de chaque première commande comme témoin individuel. Vérifier l’égalité des vues et des actions proposées au départ. Aucun tour de solveur supplémentaire. Toute impossibilité, nouvelle scène, fin de partie ou absence de signal propre à chaque commande exclut le couple. Le résultat étudié est la conservation des deux effets propres, à la même position et avec la même couleur. Les pixels modifiés par les deux commandes dès le premier pas ne renseignent pas ce critère.
+
+Classer les deux effets par taille de la partie propre, avec l’ordre canonique en cas d’égalité. Avant lecture des deux retours combinés, prévoir quatre possibilités, les deux ordres, petit en premier seul, grand en premier seul ou aucun. Garder dans le jeu les ordres encore compatibles avec les cas précédents du même type de commandes et de même relation entre tailles. En cas de contradiction, suspendre le transfert pour cette classe. Le moteur commun choisit parmi les ordres encore viables. Le témoin direct conserve toujours le petit effet en premier. Le témoin direct informé retient le dernier ordre gagnant exclusif de la même classe. Le choix par défaut à égalité est le petit effet en premier. Les trois lectures partagent les mêmes vues et les mêmes résultats antérieurs. Évaluer avant la révision. Les retours combinés de l’essai courant sont réservés à l’évaluation et aux essais suivants.
+
+Compter séparément les couples admis, les changements du choix, les gains et pertes réels, les contradictions et les situations sans décision. Si le moteur ne fait pas mieux que la règle informée, conserver ce résultat. La généralisation à une famille ne sera revendiquée que pour une amélioration sur un jeu réservé, après gel. L’expérience ne crédite aucun niveau et mesure une préférence simulée sur des interventions physiques.

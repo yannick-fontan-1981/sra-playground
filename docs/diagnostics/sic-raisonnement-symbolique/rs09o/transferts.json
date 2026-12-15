@@ -1,0 +1,210 @@
+[
+  {
+    "flipX": false,
+    "flipY": false,
+    "offset": 0,
+    "palette": 0,
+    "at": {
+      "actor": [
+        28,
+        22
+      ],
+      "peer": [
+        33,
+        12
+      ]
+    },
+    "active": {
+      "input": "ACTION4",
+      "depth": 6,
+      "verdict": "conditional-only",
+      "conditional": [
+        [
+          28,
+          12
+        ]
+      ],
+      "independent": [
+        [
+          33,
+          12
+        ]
+      ],
+      "sentence": "2 models predict the same position with the other input. The conditional model predicts pixel (29, 13). The autonomous model predicts pixel (34, 13). Check whether the moving target reaches pixel (29, 13). The modeled route may reach the contact over 6 commands."
+    },
+    "disabled": {
+      "input": "ACTION1",
+      "depth": 6,
+      "verdict": "indistinguishable",
+      "conditional": [
+        [
+          33,
+          12
+        ]
+      ],
+      "independent": [
+        [
+          33,
+          12
+        ]
+      ],
+      "sentence": "The current hypothesis supports the shortest route. The modeled route may reach the contact over 6 commands."
+    }
+  },
+  {
+    "flipX": true,
+    "flipY": false,
+    "offset": 1,
+    "palette": 3,
+    "at": {
+      "actor": [
+        34,
+        22
+      ],
+      "peer": [
+        29,
+        12
+      ]
+    },
+    "active": {
+      "input": "ACTION3",
+      "depth": 6,
+      "verdict": "conditional-only",
+      "conditional": [
+        [
+          34,
+          12
+        ]
+      ],
+      "independent": [
+        [
+          29,
+          12
+        ]
+      ],
+      "sentence": "2 models predict the same position with the other input. The conditional model predicts pixel (35, 13). The autonomous model predicts pixel (30, 13). Check whether the moving target reaches pixel (35, 13). The modeled route may reach the contact over 6 commands."
+    },
+    "disabled": {
+      "input": "ACTION1",
+      "depth": 6,
+      "verdict": "indistinguishable",
+      "conditional": [
+        [
+          29,
+          12
+        ]
+      ],
+      "independent": [
+        [
+          29,
+          12
+        ]
+      ],
+      "sentence": "The current hypothesis supports the shortest route. The modeled route may reach the contact over 6 commands."
+    }
+  },
+  {
+    "flipX": false,
+    "flipY": true,
+    "offset": -1,
+    "palette": 2,
+    "at": {
+      "actor": [
+        27,
+        37
+      ],
+      "peer": [
+        32,
+        47
+      ]
+    },
+    "active": {
+      "input": "ACTION4",
+      "depth": 6,
+      "verdict": "conditional-only",
+      "conditional": [
+        [
+          27,
+          47
+        ]
+      ],
+      "independent": [
+        [
+          32,
+          47
+        ]
+      ],
+      "sentence": "2 models predict the same position with the other input. The conditional model predicts pixel (28, 48). The autonomous model predicts pixel (33, 48). Check whether the moving target reaches pixel (28, 48). The modeled route may reach the contact over 6 commands."
+    },
+    "disabled": {
+      "input": "ACTION2",
+      "depth": 6,
+      "verdict": "indistinguishable",
+      "conditional": [
+        [
+          32,
+          47
+        ]
+      ],
+      "independent": [
+        [
+          32,
+          47
+        ]
+      ],
+      "sentence": "The current hypothesis supports the shortest route. The modeled route may reach the contact over 6 commands."
+    }
+  },
+  {
+    "flipX": true,
+    "flipY": true,
+    "offset": 2,
+    "palette": 4,
+    "at": {
+      "actor": [
+        35,
+        37
+      ],
+      "peer": [
+        30,
+        47
+      ]
+    },
+    "active": {
+      "input": "ACTION3",
+      "depth": 6,
+      "verdict": "conditional-only",
+      "conditional": [
+        [
+          35,
+          47
+        ]
+      ],
+      "independent": [
+        [
+          30,
+          47
+        ]
+      ],
+      "sentence": "2 models predict the same position with the other input. The conditional model predicts pixel (36, 48). The autonomous model predicts pixel (31, 48). Check whether the moving target reaches pixel (36, 48). The modeled route may reach the contact over 6 commands."
+    },
+    "disabled": {
+      "input": "ACTION2",
+      "depth": 6,
+      "verdict": "indistinguishable",
+      "conditional": [
+        [
+          30,
+          47
+        ]
+      ],
+      "independent": [
+        [
+          30,
+          47
+        ]
+      ],
+      "sentence": "The current hypothesis supports the shortest route. The modeled route may reach the contact over 6 commands."
+    }
+  }
+]

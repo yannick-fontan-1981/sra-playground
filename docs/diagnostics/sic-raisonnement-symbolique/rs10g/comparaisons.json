@@ -1,0 +1,710 @@
+[
+  {
+    "code": "ONDE",
+    "level": 2,
+    "order": 11,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:e04a0f499aececf2",
+    "chosen": "ACTION6:47,1",
+    "cut": {
+      "C24": "ACTION6:45,35",
+      "C11": "ACTION6:45,35",
+      "C13": "ACTION6:45,35"
+    },
+    "changed": [
+      "C24",
+      "C11",
+      "C13"
+    ],
+    "result": "credit"
+  },
+  {
+    "code": "RECR",
+    "level": 2,
+    "order": 5,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:517c943b96d0061d",
+    "chosen": "ACTION6:12,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 2,
+    "order": 8,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:0c3f1544993dddec",
+    "chosen": "ACTION6:22,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 3,
+    "order": 16,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:73a1a5ff8d684c36",
+    "chosen": "ACTION6:12,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 4,
+    "order": 25,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:95eb1d4290cd43f5",
+    "chosen": "ACTION6:12,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 5,
+    "order": 34,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:3f63ec483226c314",
+    "chosen": "ACTION6:12,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 5,
+    "order": 36,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:eff6904c852b83ee",
+    "chosen": "ACTION6:22,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 5,
+    "order": 37,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:561352c1248d080d",
+    "chosen": "ACTION6:32,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 6,
+    "order": 40,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:efb22ee3ffc75ea5",
+    "chosen": "ACTION6:12,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 6,
+    "order": 43,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:93db7b71666e3160",
+    "chosen": "ACTION6:22,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 6,
+    "order": 47,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:47:frame:4e0ffeb325210bff",
+    "chosen": "ACTION6:32,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 6,
+    "order": 51,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:7c61b694365b965b",
+    "chosen": "ACTION6:13,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "RECR",
+    "level": 6,
+    "order": 52,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:341d0e9ecfc2cd8f",
+    "chosen": "ACTION6:23,54",
+    "cut": {
+      "C13": "ACTION5"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "UPST",
+    "level": 1,
+    "order": 16,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+    "chosen": "ACTION6:8,31",
+    "cut": {
+      "C20": "ACTION6:21,10",
+      "C24": "ACTION6:21,10",
+      "C13": "ACTION6:21,10"
+    },
+    "changed": [
+      "C20",
+      "C24",
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "UPST",
+    "level": 1,
+    "order": 17,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74",
+    "chosen": "ACTION6:42,11",
+    "cut": {
+      "C20": "ACTION6:7,31",
+      "C24": "ACTION6:7,31",
+      "C13": "ACTION6:7,31"
+    },
+    "changed": [
+      "C20",
+      "C24",
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "DICO",
+    "level": 1,
+    "order": 1,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4c66a07b55379fb4",
+    "chosen": "ACTION6:16,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [],
+    "result": "suspended"
+  },
+  {
+    "code": "DICO",
+    "level": 1,
+    "order": 2,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:9e2ffdc8dbb22e33",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 1,
+    "order": 3,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:2a7497df8cc93d94",
+    "chosen": "ACTION6:27,3",
+    "cut": {
+      "C13": "ACTION6:37,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 2,
+    "order": 6,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:27d236e1c999562e",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 2,
+    "order": 8,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:045dea94808e1683",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 3,
+    "order": 10,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:10:frame:1e17cb1765c056e9",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 3,
+    "order": 12,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:0eb7b553ef352528",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 3,
+    "order": 14,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:8360bdbd63a9b945",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 4,
+    "order": 17,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:17:frame:2092ce2b8cc82a90",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 4,
+    "order": 19,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:19:frame:5c2ddae1082d7814",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 4,
+    "order": 21,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:b47bfdf1839faa4f",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 4,
+    "order": 23,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:6ceed90996b754d2",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 5,
+    "order": 27,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:27:frame:463abf1a0a0f0274",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 5,
+    "order": 29,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:e17239f85be1a03c",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 5,
+    "order": 31,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:31:frame:9929af47f381a4cf",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 5,
+    "order": 33,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:d325d13ae948afad",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 5,
+    "order": 35,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:a62cec3beb1891c7",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "order": 38,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:38:frame:f2a25c54f4c4f98c",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "order": 40,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0e2bc777c6d61b1f",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "order": 42,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:31c19bb2a323b9cc",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "order": 44,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:25178256da8e2418",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "order": 46,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:46:frame:bc83eee4e64e6da2",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "order": 48,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:48:frame:e31a270f7fa58232",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "order": 50,
+    "index": 0,
+    "family": "sic_subset_experiment",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:50:frame:4ebe43f1cf8fa51a",
+    "chosen": "ACTION6:6,3",
+    "cut": {
+      "C13": "ACTION6:16,3"
+    },
+    "changed": [
+      "C13"
+    ],
+    "result": "distinguished"
+  },
+  {
+    "code": "CATR",
+    "level": 1,
+    "order": 23,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971",
+    "chosen": "ACTION6:27,51",
+    "cut": {
+      "C20": "ACTION6:22,17",
+      "C24": "ACTION6:22,17",
+      "C13": "ACTION6:22,17"
+    },
+    "changed": [
+      "C20",
+      "C24",
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "CONN",
+    "level": 1,
+    "order": 6,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:472c6fb7e2b88617",
+    "chosen": "ACTION6:49,15",
+    "cut": {
+      "C02": "ACTION6:20,15",
+      "C13": "ACTION6:20,15"
+    },
+    "changed": [
+      "C02",
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "CONN",
+    "level": 1,
+    "order": 7,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:06ac2b792c949e93",
+    "chosen": "ACTION6:20,43",
+    "cut": {
+      "C02": "ACTION6:20,15",
+      "C13": "ACTION6:20,15"
+    },
+    "changed": [
+      "C02",
+      "C13"
+    ],
+    "result": "observed"
+  },
+  {
+    "code": "CONN",
+    "level": 1,
+    "order": 8,
+    "index": 0,
+    "family": "sic_public_input_exploration",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:da968397e76b177d",
+    "chosen": "ACTION6:52,43",
+    "cut": {
+      "C02": "ACTION6:20,15",
+      "C13": "ACTION6:20,15"
+    },
+    "changed": [
+      "C02",
+      "C13"
+    ],
+    "result": "credit"
+  }
+]

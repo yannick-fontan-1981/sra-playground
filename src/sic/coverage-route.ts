@@ -1,3 +1,4 @@
+import { shortestContinuation, type ContinuationModel } from './shortest-continuation.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 
 type CoverageEdge<T> = { point: NativePoint; visits: number; step: T; uses?: number; phase?: number };
@@ -8,25 +9,17 @@ export function searchCoverageRoute<T>(start: NativePoint, goal: NativePoint, ac
   edges: (position: NativePoint, first: boolean, spent: number, phase: number) => Iterable<CoverageEdge<T>>,
   limit = 8192, startPhase = 0,
 ): T[] | null {
-  const queue: { point: NativePoint; visits: number; spent: number; phase: number; path: T[] }[] = [
-    { point: start, visits: acquired, spent: 0, phase: startPhase, path: [] },
-  ];
-  const seen = new Set([key(start, acquired, 0, startPhase)]);
-  for (const item of queue) {
-    for (const { point, visits, step, uses = 0, phase = item.phase } of edges(item.point, item.path.length === 0, item.spent, item.phase)) {
-      const coverage = visits | item.visits;
-      const spent = item.spent | uses;
-      const path = [...item.path, step];
-      if (point[0] === goal[0] && point[1] === goal[1]) {
-        if (coverage === required) return path;
-        continue;
-      }
-      const identity = key(point, coverage, spent, phase);
-      if (seen.has(identity)) continue;
-      if (seen.size >= limit) return null;
-      seen.add(identity);
-      queue.push({ point, visits: coverage, spent, phase, path });
-    }
-  }
-  return null;
+  type State = { point: NativePoint; visits: number; spent: number; phase: number };
+  const model: ContinuationModel<State, CoverageEdge<T>> = {
+    key: s => key(s.point, s.visits, s.spent, s.phase),
+    choices: (s, first) => edges(s.point, first, s.spent, s.phase),
+    project: (s, edge) => ({
+      point: edge.point, visits: s.visits | edge.visits, spent: s.spent | (edge.uses ?? 0), phase: edge.phase ?? s.phase,
+    }),
+    assess: s => s.point[0] === goal[0] && s.point[1] === goal[1]
+      ? s.visits === required ? 'goal' : 'reject'
+      : 'continue',
+  };
+  const startState = { point: start, visits: acquired, spent: 0, phase: startPhase };
+  return shortestContinuation(startState, model, {states: limit}).path?.map(edge => edge.step) ?? null;
 }

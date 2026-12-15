@@ -1,0 +1,399 @@
+[
+  {
+    "code": "WEAV",
+    "commands": [
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 15,
+          "y": 20
+        }
+      },
+      {
+        "action_ref": "ACTION1",
+        "data": {}
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      {
+        "action_ref": "ACTION2",
+        "data": {}
+      },
+      {
+        "action_ref": "ACTION3",
+        "data": {}
+      }
+    ],
+    "trace": [
+      "opening:epoch:1:revision:2:frame:af1b67ae6a394974",
+      "opening:epoch:1:revision:3:frame:f77cfa340fd7f400",
+      "opening:epoch:1:revision:4:frame:4dc5a0253d70ef39",
+      "opening:epoch:1:revision:5:frame:4dc5a0253d70ef39",
+      "opening:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+    ],
+    "score": [
+      [
+        "ACTION1",
+        "ACTION3"
+      ]
+    ],
+    "changed": [
+      [
+        "ACTION5",
+        "ACTION3"
+      ]
+    ],
+    "erased": [
+      [
+        "ACTION1",
+        "ACTION3"
+      ]
+    ],
+    "observation": {
+      "schema": "sic.crossing-return.v1",
+      "beforeRef": "opening:epoch:1:revision:5:frame:4dc5a0253d70ef39",
+      "afterRef": "opening:epoch:1:revision:6:frame:0780a7cbf1f33d44",
+      "kind": "advanced",
+      "axis": 1,
+      "cell": [
+        0,
+        0
+      ],
+      "ink": 10,
+      "target": 14,
+      "peerInk": 14,
+      "prior": 0,
+      "visible": 14,
+      "changed": true,
+      "matches": 1,
+      "total": 9
+    },
+    "controls": [
+      {
+        "remove": [
+          2
+        ],
+        "stats": [
+          {
+            "gesture": 1,
+            "frames": 1,
+            "level": 0,
+            "hash": "af1b67ae6a394974",
+            "center": 0
+          },
+          {
+            "gesture": 3,
+            "frames": 1,
+            "level": 0,
+            "hash": "828545f4f95d55f8",
+            "center": 0
+          },
+          {
+            "gesture": 4,
+            "frames": 1,
+            "level": 0,
+            "hash": "828545f4f95d55f8",
+            "center": 0
+          },
+          {
+            "gesture": 5,
+            "frames": 1,
+            "level": 0,
+            "hash": "72ee6251fba337b9",
+            "center": 10
+          }
+        ]
+      },
+      {
+        "remove": [
+          4
+        ],
+        "stats": [
+          {
+            "gesture": 1,
+            "frames": 1,
+            "level": 0,
+            "hash": "af1b67ae6a394974",
+            "center": 0
+          },
+          {
+            "gesture": 2,
+            "frames": 1,
+            "level": 0,
+            "hash": "f77cfa340fd7f400",
+            "center": 14
+          },
+          {
+            "gesture": 3,
+            "frames": 1,
+            "level": 0,
+            "hash": "4dc5a0253d70ef39",
+            "center": 0
+          },
+          {
+            "gesture": 5,
+            "frames": 1,
+            "level": 0,
+            "hash": "0780a7cbf1f33d44",
+            "center": 14
+          }
+        ]
+      },
+      {
+        "remove": [
+          5
+        ],
+        "stats": [
+          {
+            "gesture": 1,
+            "frames": 1,
+            "level": 0,
+            "hash": "af1b67ae6a394974",
+            "center": 0
+          },
+          {
+            "gesture": 2,
+            "frames": 1,
+            "level": 0,
+            "hash": "f77cfa340fd7f400",
+            "center": 14
+          },
+          {
+            "gesture": 3,
+            "frames": 1,
+            "level": 0,
+            "hash": "4dc5a0253d70ef39",
+            "center": 0
+          },
+          {
+            "gesture": 4,
+            "frames": 1,
+            "level": 0,
+            "hash": "4dc5a0253d70ef39",
+            "center": 0
+          }
+        ]
+      },
+      {
+        "remove": [
+          2,
+          4
+        ],
+        "stats": [
+          {
+            "gesture": 1,
+            "frames": 1,
+            "level": 0,
+            "hash": "af1b67ae6a394974",
+            "center": 0
+          },
+          {
+            "gesture": 3,
+            "frames": 1,
+            "level": 0,
+            "hash": "828545f4f95d55f8",
+            "center": 0
+          },
+          {
+            "gesture": 5,
+            "frames": 1,
+            "level": 0,
+            "hash": "72ee6251fba337b9",
+            "center": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "MOTO",
+    "commands": [
+      {
+        "action_ref": "ACTION5",
+        "data": {}
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 34,
+          "y": 30
+        }
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 22,
+          "y": 42
+        }
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 50,
+          "y": 18
+        }
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 30,
+          "y": 18
+        }
+      },
+      {
+        "action_ref": "ACTION5",
+        "data": {}
+      }
+    ],
+    "trace": [
+      "opening:epoch:1:revision:2:frame:507788fb1b628579",
+      "opening:epoch:1:revision:3:frame:d48c6c9284e4f43b",
+      "opening:epoch:1:revision:4:frame:829af8ce55185553",
+      "opening:epoch:1:revision:5:frame:4d6849273e697e85",
+      "opening:epoch:1:revision:6:frame:4aa234999f7a4d1b",
+      "opening:epoch:2:revision:7:frame:d931b706d32c8027"
+    ],
+    "score": 1,
+    "changed": 1,
+    "erased": 1,
+    "observation": {
+      "frameIndex": 23,
+      "bounds": [
+        8,
+        44,
+        41,
+        59
+      ]
+    },
+    "controls": [
+      {
+        "remove": [
+          2,
+          3
+        ],
+        "stats": [
+          {
+            "gesture": 1,
+            "frames": 12,
+            "level": 0,
+            "hash": "507788fb1b628579"
+          },
+          {
+            "gesture": 4,
+            "frames": 1,
+            "level": 0,
+            "hash": "a2b0625979b947f2"
+          },
+          {
+            "gesture": 5,
+            "frames": 1,
+            "level": 0,
+            "hash": "0cbc524d0e48a446"
+          },
+          {
+            "gesture": 6,
+            "frames": 12,
+            "level": 0,
+            "hash": "0cbc524d0e48a446"
+          }
+        ]
+      },
+      {
+        "remove": [
+          4,
+          5
+        ],
+        "stats": [
+          {
+            "gesture": 1,
+            "frames": 12,
+            "level": 0,
+            "hash": "507788fb1b628579"
+          },
+          {
+            "gesture": 2,
+            "frames": 1,
+            "level": 0,
+            "hash": "d48c6c9284e4f43b"
+          },
+          {
+            "gesture": 3,
+            "frames": 1,
+            "level": 0,
+            "hash": "829af8ce55185553"
+          },
+          {
+            "gesture": 6,
+            "frames": 22,
+            "level": 0,
+            "hash": "829af8ce55185553"
+          }
+        ]
+      },
+      {
+        "remove": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "stats": [
+          {
+            "gesture": 1,
+            "frames": 12,
+            "level": 0,
+            "hash": "507788fb1b628579"
+          },
+          {
+            "gesture": 6,
+            "frames": 12,
+            "level": 0,
+            "hash": "507788fb1b628579"
+          }
+        ]
+      },
+      {
+        "remove": [
+          6
+        ],
+        "stats": [
+          {
+            "gesture": 1,
+            "frames": 12,
+            "level": 0,
+            "hash": "507788fb1b628579"
+          },
+          {
+            "gesture": 2,
+            "frames": 1,
+            "level": 0,
+            "hash": "d48c6c9284e4f43b"
+          },
+          {
+            "gesture": 3,
+            "frames": 1,
+            "level": 0,
+            "hash": "829af8ce55185553"
+          },
+          {
+            "gesture": 4,
+            "frames": 1,
+            "level": 0,
+            "hash": "4d6849273e697e85"
+          },
+          {
+            "gesture": 5,
+            "frames": 1,
+            "level": 0,
+            "hash": "4aa234999f7a4d1b"
+          }
+        ]
+      }
+    ]
+  }
+]

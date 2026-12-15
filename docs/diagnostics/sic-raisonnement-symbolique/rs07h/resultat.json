@@ -1,0 +1,456 @@
+[
+  {
+    "code": "GLOB",
+    "before": [
+      4,
+      2,
+      4,
+      2,
+      19,
+      48
+    ],
+    "after": [
+      4,
+      2,
+      4,
+      2,
+      19,
+      48
+    ],
+    "beforeHash": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+    "afterHash": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382"
+  },
+  {
+    "code": "HOLE",
+    "before": [
+      5
+    ],
+    "after": [
+      5
+    ],
+    "beforeHash": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb",
+    "afterHash": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb"
+  },
+  {
+    "code": "CATR",
+    "before": [
+      30,
+      4,
+      5,
+      6,
+      66,
+      8
+    ],
+    "after": [
+      30,
+      4,
+      5,
+      6,
+      66,
+      8
+    ],
+    "beforeHash": "e1bcbfc7efbc5b20cfb085958fb37bc319221c8bcddc3f9d955ea43cc835f25a",
+    "afterHash": "e1bcbfc7efbc5b20cfb085958fb37bc319221c8bcddc3f9d955ea43cc835f25a",
+    "direct": [
+      {
+        "step": 24,
+        "control": "ACTION6:31,47",
+        "producer": "ACTION6:27,51",
+        "action": null
+      },
+      {
+        "step": 33,
+        "control": "ACTION6:17,51",
+        "producer": "ACTION6:25,51",
+        "action": null
+      },
+      {
+        "step": 37,
+        "control": "ACTION6:21,47",
+        "producer": "ACTION6:17,51",
+        "action": null
+      },
+      {
+        "step": 48,
+        "control": "ACTION6:10,47",
+        "producer": "ACTION6:6,51",
+        "action": null
+      },
+      {
+        "step": 114,
+        "control": "ACTION6:10,47",
+        "producer": "ACTION6:6,51",
+        "action": null
+      }
+    ],
+    "questions": [
+      24,
+      33,
+      37,
+      48,
+      114
+    ],
+    "priority": [],
+    "executed": [],
+    "pairOnly": {
+      "actions": [
+        30,
+        4,
+        5,
+        6,
+        80
+      ],
+      "credits": 4,
+      "trace": "5a8f74ef6bfe73b6ac2596122837d4ba54cc507e2cc1ac1850624387a8de50fe",
+      "laterChange": [
+        [
+          6,
+          {
+            "x": 10,
+            "y": 47
+          },
+          77,
+          [
+            3,
+            18,
+            54,
+            51
+          ],
+          8,
+          4,
+          "localCapacity",
+          "sic_test_prepared_effects",
+          "Test a local change that should enable a new response at another site",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 10,
+            "y": 55
+          },
+          79,
+          [
+            3,
+            16,
+            38,
+            58
+          ],
+          8,
+          4,
+          "localCapacity",
+          "sic_test_prepared_effects",
+          "Test a local change that should enable a new response at another site",
+          3
+        ]
+      ]
+    },
+    "cut": "e1bcbfc7efbc5b20cfb085958fb37bc319221c8bcddc3f9d955ea43cc835f25a",
+    "firstComparison": {
+      "step": 24,
+      "producer": "sic_public_input_exploration",
+      "consumer": "sic_test_prepared_effects",
+      "direct": "ACTION6:31,47",
+      "trial": {
+        "action": "ACTION6:31,47",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf"
+        ],
+        "expected": "01",
+        "from": "11",
+        "questions": [
+          {
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+                "terms": [
+                  "marque",
+                  "31,47",
+                  "12/10"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+                "terms": [
+                  "marque",
+                  "27,51",
+                  "12/10"
+                ]
+              }
+            ],
+            "forecasts": [
+              [
+                "réponseLiée",
+                "27,51",
+                "31,47"
+              ]
+            ],
+            "id": "C01",
+            "probe": [
+              "varier",
+              "31,47"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+            "status": "possible"
+          },
+          {
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+                "terms": [
+                  "nouvelAccès",
+                  "compare/11"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+                "terms": [
+                  "interaction",
+                  "ACTION6:31,47",
+                  "compare/11"
+                ]
+              }
+            ],
+            "forecasts": [
+              [
+                "effetUtile",
+                "ACTION6:31,47",
+                "compare/11"
+              ]
+            ],
+            "id": "C09",
+            "probe": [
+              "appliquer",
+              "ACTION6:31,47",
+              "compare/11"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+            "status": "possible"
+          },
+          {
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+                "terms": [
+                  "origine",
+                  "ACTION6:31,47",
+                  "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+                "terms": [
+                  "utilisation",
+                  "ACTION6:31,47",
+                  "ACTION6:31,47"
+                ]
+              }
+            ],
+            "forecasts": [
+              [
+                "dépendDeSource",
+                "ACTION6:31,47",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971"
+              ]
+            ],
+            "id": "C24",
+            "probe": [
+              "réutiliser",
+              "ACTION6:31,47",
+              "ACTION6:31,47"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:c4c330add76ce8cf",
+            "status": "possible"
+          }
+        ],
+        "target": "01"
+      },
+      "contradicted": false
+    }
+  },
+  {
+    "code": "SPOR",
+    "before": [
+      14,
+      14,
+      17,
+      17,
+      29,
+      30
+    ],
+    "after": [
+      13,
+      14,
+      17,
+      17,
+      29,
+      30
+    ],
+    "beforeHash": "e9d1391feb5cbfccc0f1cd6136478a63542de64eb85fc8e6e71fdb94aa0b55ac",
+    "afterHash": "1c20e1a8d5e311f6c1fff2b94f7807b1ff55accb4308b80072f671098dd79b5c",
+    "direct": [
+      {
+        "step": 11,
+        "control": "ACTION6:32,7",
+        "producer": "ACTION6:53,30",
+        "action": "ACTION6:38,52"
+      },
+      {
+        "step": 31,
+        "control": "ACTION6:53,30",
+        "producer": "ACTION6:55,29",
+        "action": null
+      }
+    ],
+    "questions": [
+      11,
+      31
+    ],
+    "priority": [
+      11
+    ],
+    "executed": [
+      11
+    ],
+    "incomplete": {
+      "reason": "level_wall_time_budget",
+      "levels": 5,
+      "last": {
+        "level": 6,
+        "won": false,
+        "actions": 29,
+        "ms": 29002,
+        "budget": {
+          "actions": 35,
+          "activeTimeMs": 29000,
+          "source": "docs/architecture/sic-v8-validation.md :: SPOR niveau 6, alimenter les lots en respectant les réserves",
+          "timeBasis": "measured"
+        }
+      }
+    },
+    "firstComparison": {
+      "step": 11,
+      "producer": "sic_public_input_exploration",
+      "consumer": "sic_test_prepared_effects",
+      "direct": "ACTION6:38,52",
+      "trial": {
+        "action": "ACTION6:38,52",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:cced47118e42ffb8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:cced47118e42ffb8"
+        ],
+        "expected": "01",
+        "from": "11",
+        "questions": [
+          {
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+                "terms": [
+                  "marque",
+                  "43,52",
+                  "0/3"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+                "terms": [
+                  "marque",
+                  "53,30",
+                  "0/3"
+                ]
+              }
+            ],
+            "forecasts": [
+              [
+                "réponseLiée",
+                "53,30",
+                "43,52"
+              ]
+            ],
+            "id": "C01",
+            "probe": [
+              "varier",
+              "43,52"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+            "status": "possible"
+          },
+          {
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+                "terms": [
+                  "nouvelAccès",
+                  "compare/11"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+                "terms": [
+                  "interaction",
+                  "ACTION6:38,52",
+                  "compare/11"
+                ]
+              }
+            ],
+            "forecasts": [
+              [
+                "effetUtile",
+                "ACTION6:38,52",
+                "compare/11"
+              ]
+            ],
+            "id": "C09",
+            "probe": [
+              "appliquer",
+              "ACTION6:38,52",
+              "compare/11"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+            "status": "possible"
+          },
+          {
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+                "terms": [
+                  "origine",
+                  "ACTION6:38,52",
+                  "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:cced47118e42ffb8"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+                "terms": [
+                  "utilisation",
+                  "ACTION6:38,52",
+                  "ACTION6:38,52"
+                ]
+              }
+            ],
+            "forecasts": [
+              [
+                "dépendDeSource",
+                "ACTION6:38,52",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:cced47118e42ffb8"
+              ]
+            ],
+            "id": "C24",
+            "probe": [
+              "réutiliser",
+              "ACTION6:38,52",
+              "ACTION6:38,52"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+            "status": "possible"
+          }
+        ],
+        "target": "01"
+      },
+      "contradicted": true
+    }
+  }
+]

@@ -329,7 +329,7 @@ function movedSelection(box: NativeBox, marker: NativePoint | null, command: str
     marker: marker ? [marker[0] + dx, marker[1] + dy] as NativePoint : null };
 }
 
-function observeComposite(first: NativeRows, second: NativeRows, proposal: Pick<Proposal, 'local' | 'pane' | 'marker' | 'stage'>): State {
+function observeComposite(first: NativeRows, second: NativeRows, proposal: Pick<Proposal, 'local' | 'pane' | 'marker' | 'stage'>, refs:{before:string;after:string}): State {
   const { local, pane, marker, stage } = proposal, { scene } = local;
   const { step, possibilities, occlusion } = scene.composite!;
   if (stage === 'select') {
@@ -340,7 +340,7 @@ function observeComposite(first: NativeRows, second: NativeRows, proposal: Pick<
       : planComposite(first, second, local, pane, selection);
   }
   if (stage === 'measure' && marker) {
-    const [, dx, dy] = firstDirection(pane, scene), delta = markerDisplacement(first, second, marker, [dx, dy], step);
+    const [, dx, dy] = firstDirection(pane, scene), delta = markerDisplacement(first, second, marker, [dx, dy], step, refs);
     return delta ? planComposite(first, second, local, pane, [marker[0] + delta[0], marker[1] + delta[1]], delta)
       : { ...local, failed: true };
   }
@@ -485,7 +485,7 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
     after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const next = observeReturn(first, second, proposal);
+      const next = observeReturn(first, second, proposal, {before:before.observation_ref,after:after.observation_ref});
       return { matched: !next.failed, seal_prefix: true, reason: next.failed ? 'layer_prediction_not_confirmed'
         : next.index > proposal.local.index ? 'reference_layer_confirmed' : proposal.stage === 'select' ? 'selection_marker_confirmed'
           : proposal.stage === 'measure' ? 'translation_and_candidate_shape_confirmed' : 'observed_transform_changed_layer',
@@ -520,7 +520,7 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
         return { events: [], reviewEvidence: `SIC issued this command to ${aim}. The level advanced before the resulting layer could be verified.` };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const next = observeReturn(first, second, proposal);
+      const next = observeReturn(first, second, proposal, {before:before.observation_ref,after:after.observation_ref});
       memory = { ...next, refs: [...next.refs.slice(-4), after.observation_ref],
         ...(next.fitBasis && next.fitBasis !== proposal.local.fitBasis
           ? { fitBasis: { ...next.fitBasis, evidence: [before.observation_ref, after.observation_ref] } } : {}) };
@@ -544,21 +544,21 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
   };
 }
 
-function observeReturn(first: NativeRows, second: NativeRows, { local, pane, stage, marker, shared }: Proposal): State {
+function observeReturn(first: NativeRows, second: NativeRows, { local, pane, stage, marker, shared }: Proposal, refs:{before:string;after:string}): State {
   if (shared) {
     const next = observeSharedColorMove(shared.state, shared.step, first, second);
     const fixed = next && unchangedLayers(first, second, local.scene, pane, local.scene.composite!.possibilities[0]!,
       shared.state.marker, next.marker);
     return fixed ? { ...local, shared: next, marker: next.marker } : { ...local, failed: true };
   }
-  if (local.scene.composite) return observeComposite(first, second, { local, pane, stage, marker });
+  if (local.scene.composite) return observeComposite(first, second, { local, pane, stage, marker }, refs);
   if (stage === 'select') {
     const next = selectionMarker(first, second, pane, local.scene);
     return { ...local, stage: 'measure', marker: next, failed: !next };
   }
   if (stage === 'measure' && marker) {
     const [, dx, dy] = firstDirection(pane, local.scene);
-    const delta = markerDisplacement(first, second, marker, [dx, dy], 12);
+    const delta = markerDisplacement(first, second, marker, [dx, dy], 12, refs);
     const fit = delta && fitPane(second, pane, local.scene, delta);
     return { ...local, stage: 'fit', marker: delta ? [marker[0] + delta[0], marker[1] + delta[1]] : null,
       remaining: fit?.route ?? [], failed: !fit?.route.length,

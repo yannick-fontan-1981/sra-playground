@@ -1,0 +1,580 @@
+{
+  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:411:frame:c4612fc41784e12c",
+  "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+  "priorCell": 390,
+  "pixels": [
+    10,
+    13,
+    10,
+    13,
+    10,
+    13,
+    10,
+    13,
+    10
+  ],
+  "cell": 645,
+  "initial": {
+    "active": 1,
+    "axis": -64,
+    "state": {
+      "actors": [
+        899,
+        1093
+      ],
+      "loads": [
+        335
+      ],
+      "supports": [],
+      "reflectors": [
+        463
+      ]
+    }
+  },
+  "interpreted": {
+    "active": 1,
+    "axis": -64,
+    "state": {
+      "actors": [
+        899,
+        1093
+      ],
+      "loads": [
+        335
+      ],
+      "supports": [
+        645
+      ],
+      "reflectors": [
+        463
+      ]
+    }
+  },
+  "alternative": [
+    {
+      "actor": 0,
+      "input": "ACTION6",
+      "before": "1|899,1093|335,645",
+      "expected": "0|899,1093|335,645",
+      "selection": true,
+      "from": 1093,
+      "to": 899,
+      "forecasts": [],
+      "targets": [],
+      "contrast": false
+    }
+  ],
+  "actual": {
+    "first": {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:411:frame:c4612fc41784e12c",
+      "index": 0,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:411:frame:c4612fc41784e12c",
+      "family": "sic_observed_actor_composition",
+      "strategy": "test_observed_object_interaction",
+      "level": 7,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 12,
+          "y": 45
+        }
+      },
+      "declared": "test_observed_object_interaction",
+      "questions": [
+        "C08",
+        "C14"
+      ]
+    },
+    "strategies": {
+      "test_observed_object_interaction": 235,
+      "compare_element_responses": 1,
+      "restore_reference_for_element_tests": 1,
+      "verify_transfer_of_control": 1,
+      "calibrate_actor_action": 2
+    },
+    "questions": [
+      "C08",
+      "C14",
+      "C01",
+      "C02"
+    ]
+  },
+  "controlled": {
+    "trial": [
+      {
+        "action": {
+          "id": 6,
+          "data": {
+            "x": 12,
+            "y": 45
+          }
+        },
+        "actors": [
+          899,
+          1093
+        ],
+        "supports": [
+          645
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          835,
+          1093
+        ],
+        "supports": [
+          645
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          771,
+          1093
+        ],
+        "supports": [
+          645
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          707,
+          1093
+        ],
+        "supports": [
+          645
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "actors": [
+          708,
+          1093
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 6,
+          "data": {
+            "x": 18,
+            "y": 54
+          }
+        },
+        "actors": [
+          708,
+          1093
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 3
+        },
+        "actors": [
+          708,
+          1092
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          1092,
+          708
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "actors": [
+          1092,
+          709
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "actors": [
+          1092,
+          710
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          1092,
+          646
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          1092,
+          582
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          1092,
+          518
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          1092,
+          454
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          1092,
+          390
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 3
+        },
+        "actors": [
+          1092,
+          389
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "actors": [
+          1092,
+          390
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          1092,
+          326
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "actors": [
+          1092,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 6,
+          "data": {
+            "x": 15,
+            "y": 54
+          }
+        },
+        "actors": [
+          1092,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "actors": [
+          1093,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "actors": [
+          1094,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          1030,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          966,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          902,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          838,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          774,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          710,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          646,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          582,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          518,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          454,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          390,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          326,
+          335
+        ],
+        "supports": [
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          262,
+          335
+        ],
+        "supports": [
+          134,
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          198,
+          335
+        ],
+        "supports": [
+          134,
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "actors": [
+          134,
+          335
+        ],
+        "supports": [
+          134,
+          646
+        ]
+      },
+      {
+        "action": {
+          "id": 3
+        },
+        "actors": [
+          133,
+          335
+        ],
+        "supports": [
+          134,
+          646
+        ]
+      }
+    ],
+    "changed": 5
+  }
+}

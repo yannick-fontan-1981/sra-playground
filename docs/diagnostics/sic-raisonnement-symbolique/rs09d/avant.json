@@ -1,0 +1,156 @@
+[
+  {
+    "code": "SS11",
+    "revision": "3134e5b307599ea137da56173316673abf46cab2",
+    "workers": 1,
+    "mode": "active",
+    "credit": 5,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 63,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "c13b8c01bc06f41c52d5d8d89cb427ccb6db21a9432625fd8d728aa85ff75dd3",
+        "tickets": "25fe1b216b68fedc8dd3490f3508adce77833c01783abb7baeca2adaf98fae0a",
+        "elapsedMs": 20481
+      },
+      {
+        "level": 2,
+        "actions": 29,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ab9850ff71f663c3df8e3e4e7ec9233b19c4a397d970872add15e567203df223",
+        "tickets": "7f8c7f5ebfd97ea6b4bb06f1c3d3855cdb313059f9b5ec9a71d9327f8e39b865",
+        "elapsedMs": 33467
+      },
+      {
+        "level": 3,
+        "actions": 17,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "82de6d75e647a929cc54a65d188b3402dad8488144a92775bb801bbd5d1e552d",
+        "tickets": "7a3863bff922590d8c2f05e34d68bcd7df268938e19786b21ed30728f72c7fb3",
+        "elapsedMs": 40584
+      },
+      {
+        "level": 4,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "690362d7061434da8140effb7a6e41774c6e41398d3b1d78e375b376540c92aa",
+        "tickets": "dff27d38e40988c89b98af21b7e125bfe7f6ecda3394b52221e4b21eaa4bf4d0",
+        "elapsedMs": 52498
+      },
+      {
+        "level": 5,
+        "actions": 40,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "cecc74112f81350209038dc523fc0de61d8fec36cf69c7c8a6c1ec600f05eb9e",
+        "tickets": "92942834373385e063da26a64e3250f23645948fc628bddbc8992fe20008c339",
+        "elapsedMs": 64477
+      },
+      {
+        "level": 6,
+        "actions": 240,
+        "undo": 0,
+        "reset": 2,
+        "won": false,
+        "trace": "ff3fa03f04d1d19b26c867692b29ec45914f26662e6b8dd9b9dcfb71f4f4415f",
+        "tickets": "7510833ab3d8a2f3574ede535dcb75e6bae1d553f797b11cb13fccf3e37e40b9",
+        "elapsedMs": 191253
+      }
+    ],
+    "trace": "ff3fa03f04d1d19b26c867692b29ec45914f26662e6b8dd9b9dcfb71f4f4415f",
+    "reason": "level_action_budget",
+    "tickets": "7510833ab3d8a2f3574ede535dcb75e6bae1d553f797b11cb13fccf3e37e40b9"
+  },
+  {
+    "code": "SS11",
+    "revision": "44da85a4856cb020b63465e47fbd68ced1e6b87d",
+    "workers": 1,
+    "mode": "active",
+    "credit": 6,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 63,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "c13b8c01bc06f41c52d5d8d89cb427ccb6db21a9432625fd8d728aa85ff75dd3",
+        "tickets": "25fe1b216b68fedc8dd3490f3508adce77833c01783abb7baeca2adaf98fae0a",
+        "elapsedMs": 17287
+      },
+      {
+        "level": 2,
+        "actions": 29,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ab9850ff71f663c3df8e3e4e7ec9233b19c4a397d970872add15e567203df223",
+        "tickets": "7f8c7f5ebfd97ea6b4bb06f1c3d3855cdb313059f9b5ec9a71d9327f8e39b865",
+        "elapsedMs": 27493
+      },
+      {
+        "level": 3,
+        "actions": 17,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "82de6d75e647a929cc54a65d188b3402dad8488144a92775bb801bbd5d1e552d",
+        "tickets": "7a3863bff922590d8c2f05e34d68bcd7df268938e19786b21ed30728f72c7fb3",
+        "elapsedMs": 33195
+      },
+      {
+        "level": 4,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "690362d7061434da8140effb7a6e41774c6e41398d3b1d78e375b376540c92aa",
+        "tickets": "dff27d38e40988c89b98af21b7e125bfe7f6ecda3394b52221e4b21eaa4bf4d0",
+        "elapsedMs": 42954
+      },
+      {
+        "level": 5,
+        "actions": 40,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "cecc74112f81350209038dc523fc0de61d8fec36cf69c7c8a6c1ec600f05eb9e",
+        "tickets": "92942834373385e063da26a64e3250f23645948fc628bddbc8992fe20008c339",
+        "elapsedMs": 53136
+      },
+      {
+        "level": 6,
+        "actions": 34,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "dd906d256543aa458bd7b7d54f999c6f86ecd65bd13a2e3a666bceadad315de9",
+        "tickets": "2376a65d23f2d7a41b67d6c853dcfbc685766991f66f7fa6bbcead648b0f1433",
+        "elapsedMs": 67922
+      },
+      {
+        "level": 7,
+        "actions": 240,
+        "undo": 0,
+        "reset": 1,
+        "won": false,
+        "trace": "4c88bb6a757a5253becf350be54454afb35e42d2c8d2ad78ec8ebda14b832f00",
+        "tickets": "9940df92d85919cc4cafb4eb73f26d23dcd3ecd01a9b5e6d4c905e747c1fd766",
+        "elapsedMs": 214277
+      }
+    ],
+    "trace": "4c88bb6a757a5253becf350be54454afb35e42d2c8d2ad78ec8ebda14b832f00",
+    "reason": "level_action_budget",
+    "tickets": "9940df92d85919cc4cafb4eb73f26d23dcd3ecd01a9b5e6d4c905e747c1fd766"
+  }
+]

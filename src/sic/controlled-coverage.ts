@@ -80,25 +80,19 @@ function tiles(g: Grid, rows: NativeRows) {
     }
   return result;
 }
-export function registerCoverage(
-  rows: NativeRows,
-  after: NativeRows,
-  source: NativeBox,
-  target: NativeBox,
-  selection: string,
-): Coverage | undefined {
+// Everything in this projection is measured before the selection. A failed
+// prerequisite only rules out learning this coverage model on this image.
+export function coverageLayout(rows: NativeRows, source: NativeBox, target: NativeBox) {
   const pitch = source[2] - source[0] + 1;
   if (
     pitch < 2 ||
     pitch % 2 !== 1 ||
-    [source, target].some(
-      (b) => b[2] - b[0] + 1 !== pitch || b[3] - b[1] + 1 !== pitch,
-    )
+    [source, target].some((b) => b[2] - b[0] + 1 !== pitch || b[3] - b[1] + 1 !== pitch)
   )
-    return;
+    return { blocked: 'grid' as const };
   const left = source[0] % pitch,
     top = source[1] % pitch;
-  if (target[0] % pitch !== left || target[1] % pitch !== top) return;
+  if (target[0] % pitch !== left || target[1] % pitch !== top) return { blocked: 'grid' as const };
   const g = {
     pitch,
     left,
@@ -106,18 +100,10 @@ export function registerCoverage(
     columns: Math.floor((rows[0]!.length - left) / pitch),
     rows: Math.floor((rows.length - top) / pitch),
   };
-  const base = tiles(g, rows),
-    fresh = tiles(g, after);
-  const anchors = [source, target].map(
-    (b) => (b[0] - left) / pitch + (g.columns * (b[1] - top)) / pitch,
-  );
+  const base = tiles(g, rows);
+  const anchors = [source, target].map((b) => (b[0] - left) / pitch + (g.columns * (b[1] - top)) / pitch);
   const [a, b] = anchors as [number, number];
-  if (a === b || !base[a] || !base[b]) return;
-  const accent = base[a].find(
-    (v) =>
-      !fresh[a]!.includes(v) && !base[b]!.includes(v) && fresh[b]!.includes(v),
-  );
-  if (accent === undefined) return;
+  if (a === b || !base[a] || !base[b]) return { blocked: 'grid' as const };
   const groups = new Map<string, number[]>();
   base.forEach((tile, i) => {
     const k = tile.join(','),
@@ -128,31 +114,11 @@ export function registerCoverage(
   const patterns = [...groups.values()];
   const grounds = patterns.filter((ns) => {
     const t = base[ns[0]!]!;
-    return (
-      t.every((v) => v === t[0]) &&
-      [a, b].every((n) => base[n]!.includes(t[0]!))
-    );
+    return t.every((v) => v === t[0]) && [a, b].every((n) => base[n]!.includes(t[0]!));
   });
-  if (grounds.length !== 1) return;
+  if (grounds.length !== 1) return { blocked: 'grounds' as const };
   const ground = grounds[0]!,
     floor = base[ground[0]!]![0]!;
-  const inks = anchors.map((n, i) => [
-    ...new Set(
-      base[n]!.filter(
-        (v) =>
-          v !== floor &&
-          v !== accent &&
-          fresh[n]!.includes(v) &&
-          !base[anchors[1 - i]!]!.includes(v),
-      ),
-    ),
-  ]);
-  if (inks.some((v) => v.length !== 1)) return;
-  const roleInks: [number, number] = [inks[0]![0]!, inks[1]![0]!];
-  const counts = anchors.map((n, i) => [
-    count(base[n]!, roleInks[i]!),
-    count(fresh[n]!, roleInks[i]!),
-  ]);
   const repeats = patterns.filter((s) => s.length === anchors.length);
   const exits = repeats.filter((s) => {
     const t = base[s[0]!]!;
@@ -162,29 +128,22 @@ export function registerCoverage(
     const t = base[s[0]!]!;
     return ring(t) && middle(t) !== floor;
   });
-  if (exits.length !== 1 || pieces.length !== 1) return;
+  if (exits.length !== 1) return { blocked: 'exits' as const };
+  if (pieces.length !== 1) return { blocked: 'pieces' as const };
   const goals = exits[0]!,
     objects = pieces[0]!,
     piece = base[objects[0]!]!;
   const switches = repeats.filter(
     (s) =>
-      s !== goals &&
-      s !== objects &&
-      base[s[0]!]!.includes(floor) &&
-      !s.some((n) => anchors.includes(n)),
+      s !== goals && s !== objects && base[s[0]!]!.includes(floor) && !s.some((n) => anchors.includes(n)),
   );
-  if (switches.length !== 1) return;
+  if (switches.length !== 1) return { blocked: 'switches' as const };
   const controls = switches[0]!,
     colors = new Set(base[controls[0]!]!.filter((v) => v !== floor));
   const doors = patterns.filter(
-    (ns) =>
-      ns.length === 1 &&
-      !anchors.includes(ns[0]!) &&
-      base[ns[0]!]!.some((v) => colors.has(v)),
+    (ns) => ns.length === 1 && !anchors.includes(ns[0]!) && base[ns[0]!]!.some((v) => colors.has(v)),
   );
-  const terrain = [
-      ...new Set([...ground, ...objects, ...anchors, ...controls, ...goals]),
-    ],
+  const terrain = [...new Set([...ground, ...objects, ...anchors, ...controls, ...goals])],
     walk = new Set(terrain);
   function reachable(gate: number) {
     const q = [a],
@@ -204,10 +163,38 @@ export function registerCoverage(
       }
     return goals.some((n) => seen.has(n));
   }
-  if (reachable(-1)) return;
+  if (reachable(-1)) return { blocked: 'already-open' as const };
   const gates = doors.map((ns) => ns[0]!).filter(reachable);
-  if (gates.length !== 1) return;
-  const gate = gates[0]!;
+  if (gates.length !== 1) return { blocked: 'gates' as const };
+  return { blocked: null, g, base, anchors, floor, terrain, controls, goals, gate: gates[0]!, piece };
+}
+
+export function registerCoverage(
+  rows: NativeRows,
+  after: NativeRows,
+  source: NativeBox,
+  target: NativeBox,
+  selection: string,
+): Coverage | undefined {
+  const layout = coverageLayout(rows, source, target);
+  if (layout.blocked !== null) return;
+  const { g, base, anchors, floor, terrain, controls, goals, gate, piece } = layout;
+  const [a, b] = anchors as [number, number];
+  const fresh = tiles(g, after);
+  const accent = base[a]!.find(
+    (v) => !fresh[a]!.includes(v) && !base[b]!.includes(v) && fresh[b]!.includes(v),
+  );
+  if (accent === undefined) return;
+  const inks = anchors.map((n, i) => [
+    ...new Set(
+      base[n]!.filter(
+        (v) => v !== floor && v !== accent && fresh[n]!.includes(v) && !base[anchors[1 - i]!]!.includes(v),
+      ),
+    ),
+  ]);
+  if (inks.some((v) => v.length !== 1)) return;
+  const roleInks: [number, number] = [inks[0]![0]!, inks[1]![0]!];
+  const counts = anchors.map((n, i) => [count(base[n]!, roleInks[i]!), count(fresh[n]!, roleInks[i]!)]);
   const m: Coverage = {
     grid: g,
     inks: roleInks,
@@ -228,11 +215,7 @@ export function registerCoverage(
     tried: {},
     denied: {},
   };
-  if (
-    readCoverage(m, rows)?.active !== 0 ||
-    readCoverage(m, after)?.active !== 1
-  )
-    return;
+  if (readCoverage(m, rows)?.active !== 0 || readCoverage(m, after)?.active !== 1) return;
   return m;
 }
 export function registerCoverageFromControl(

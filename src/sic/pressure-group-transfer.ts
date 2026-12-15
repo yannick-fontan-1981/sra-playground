@@ -1,10 +1,11 @@
-import { valueInformation } from './inner-voice-information.ts';
+import { dependencyQuestion, releaseQuestion, type ControlQuestion } from './control-questions.ts';
+import { compareSupport, type SupportStep } from './inner-voice-release.ts';
 import type { NativeBox, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { boardOf, cargoKey, firstCargoMove, routes } from './alignment-exploration.ts';
 import { colorName, dominantColor, findVisibleDestinations, type DiscoveryTrial } from './contact-discoveries.ts';
 import { tilePixels, type ExplorationScene } from './contact-exploration.ts';
 import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
-import { compileStrategyGraph, resolveStrategyGraph, type StrategyFact } from './strategy-agenda.ts';
+import { explainJointCondition } from './inner-voice-joint-condition.ts';
 
 type Role = 'push' | 'pull';
 type Pattern = readonly number[];
@@ -14,7 +15,8 @@ export type PressureMemory = {
   readonly highlight: number; readonly grid: ExplorationScene['grid']; readonly plateRef: string;
   readonly push?: ActorWitness; readonly pull?: ActorWitness;
 };
-export type PressureCheck = { readonly active: readonly number[]; readonly held: readonly number[];
+export type PressureCheck = { readonly release?: { source:string; operation:string; forecast:string[] };
+  readonly active: readonly number[]; readonly held: readonly number[];
   readonly gate: 'closed' | 'open' | 'unresolved'; readonly ref: string };
 export type PressureCircuit = {
   readonly epoch: number; readonly grid: ExplorationScene['grid']; readonly plates: readonly NativeBox[]; readonly goals: readonly NativeBox[];
@@ -24,9 +26,18 @@ export type PressureCircuit = {
   readonly openedIn?: number;
   readonly returnRefs?: readonly string[];
 };
-type ExitReview = { value: ReturnType<typeof valueInformation>; exitSteps: number; probeSteps: number; evidence: string[] };
+type Preservation = Extract<ReturnType<typeof compareSupport>, { reason: 'preserved' }>;
+type ExitReview = {
+  reason: Preservation;
+  value: Preservation['value'];
+  exitSteps: number;
+  probeSteps: number;
+  evidence: string[];
+};
 export type PressureTrial = {
   readonly information?: ExitReview;
+  readonly dependencies?: ControlQuestion[];
+  readonly releases?: NonNullable<ReturnType<typeof releaseQuestion>>[];
   readonly kind: 'select' | 'route' | 'move' | 'placement' | 'contrast' | 'exit';
   readonly gate: NativeBox; readonly plates: readonly NativeBox[]; readonly destinationPlate?: number;
   readonly role: Role; readonly actorColor: number; readonly roleRefs: readonly string[];
@@ -67,34 +78,15 @@ function matchesWeight(memory: PressureMemory, tile: Pattern): boolean {
     && tile.every((color, i) => color === memory.crate[i] || color === pressureInk);
 }
 
-export const pressureGroupRule = compileStrategyGraph({
-  id: 'test_same_color_pressure_conjunction', version: 1, order: 'FALLBACK',
-  priorities: ['contradicted', 'verified', 'supported'],
-  strategies: {
-    contradicted: [{ fact: 'counterexample', expected: true, label: 'Door disagreed with the all-plates prediction' }],
-    verified: [{ fact: 'openWithAll', expected: true, label: 'Door observed open with every plate held' },
-      { fact: 'everySingletonOmissionClosed', expected: true, label: 'Door observed closed with each plate omitted in turn' }],
-    supported: [{ fact: 'openWithAll', expected: true, label: 'Door observed open with every plate held' },
-      { fact: 'properSubsetClosed', expected: true, label: 'Door observed closed with a nonempty proper subset held' }],
-  },
-}, ['counterexample', 'openWithAll', 'everySingletonOmissionClosed', 'properSubsetClosed']);
-
-/** Observed subsets test the AND rule. Maximal proper subsets establish coverage under monotonicity. */
+function circuitEvidence(plates: number, checks: readonly PressureCheck[]) {
+  return explainJointCondition('circuit', Array.from({length:plates}, (_,i)=>i), checks);
+}
 export function pressureGroupStatus(plates: number, checks: readonly PressureCheck[]) {
-  const fact = ([first, ...rest]: readonly PressureCheck[]): StrategyFact => first
-    ? { value: true, evidence: [first.ref, ...rest.map(check => check.ref)] } : { value: 'unknown' };
-  const counterexamples = checks.filter(check => check.gate !== 'unresolved' && (check.gate === 'open') !== (check.active.length === plates));
-  const closedSubsets = checks.filter(check => check.active.length < plates && check.gate === 'closed');
-  const maximal = closedSubsets.filter(check => check.active.length === plates - 1);
-  const omitted = new Set(maximal.flatMap(check => Array.from({ length: plates }, (_, i) => i).filter(i => !check.active.includes(i))));
-  const facts = {
-    counterexample: fact(counterexamples),
-    openWithAll: fact(checks.filter(check => check.active.length === plates && check.gate === 'open')),
-    properSubsetClosed: fact(closedSubsets.filter(check => check.active.length > 0)),
-    everySingletonOmissionClosed: fact(omitted.size === plates ? maximal : []),
-  };
-  return resolveStrategyGraph({ graph: pressureGroupRule, facts, mode: 'active',
-    planners: { contradicted: () => true, verified: () => true, supported: () => true } }).selected?.id ?? 'hypothesis';
+  return circuitEvidence(plates, checks).status;
+}
+
+function markedSite(box: NativeBox, ink:number|undefined) {
+  return {site:box.join(','),mark:ink===undefined?undefined:'ink/'+ink};
 }
 
 export function bindPressureCircuit(memory: PressureMemory, observation: NativeObservation, rows: NativeRows): PressureCircuit | null {
@@ -114,10 +106,12 @@ export function bindPressureCircuit(memory: PressureMemory, observation: NativeO
   if (ink === undefined || plates.length < 2 || plates.length > 4 || positions(memory.crate).length < plates.length) return null;
   const solidFloor = (i: number) => board.pixels[i]?.every(pixel => pixel === memory.floor);
   const gates = board.pixels.flatMap((tile, i) => {
-    if (tile.includes(memory.floor) || new Set(tile).size < 2 || dominantColor(tile) !== ink) return [];
+    if (tile.includes(memory.floor) || new Set(tile).size < 2) return [];
     const exits = board.directions.filter(dir => solidFloor(board.move(i, dir)));
-    return exits.length === 2 && exits[0]!.dx === -exits[1]!.dx && exits[0]!.dy === -exits[1]!.dy
-      ? [{ i, horizontal: exits[0]!.dx !== 0 }] : [];
+    if (exits.length !== 2 || exits[0]!.dx !== -exits[1]!.dx || exits[0]!.dy !== -exits[1]!.dy) return [];
+    const clue = dependencyQuestion(observation.observation_ref,markedSite(board.boxes[plates[0]!]!,ink),
+      markedSite(board.boxes[i]!,dominantColor(tile)));
+    return clue ? [{ i, horizontal: exits[0]!.dx !== 0 }] : [];
   });
   if (gates.length !== 1) return null;
   const { i: gate, horizontal } = gates[0]!;
@@ -154,9 +148,18 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
   const scene: ExplorationScene = { epoch: circuit.epoch, grid, floor, highlight, currentActor, actorMarks, agenda: [], attempted: [], footholds: [] };
   const gate = board.index(circuit.gate), plates = circuit.plates.map(board.index);
   const current = observePressureCircuit(memory, circuit, rows, observation.observation_ref);
+  // The gate and plate signatures were bound while uncovered in this epoch.
+  // Occupancy comes only from this observation, never from the proposed route.
+  if (observation.level_epoch !== circuit.epoch) return null;
+  const sign = dominantColor(memory.plate,[floor]);
+  const variable = markedSite(circuit.gate,dominantColor(circuit.closed));
+  const dependencies = circuit.plates.flatMap(box =>
+    dependencyQuestion(current.ref,markedSite(box,sign),variable) ?? []);
+  if(dependencies.length !== plates.length) return null;
+  const releases: NonNullable<ReturnType<typeof releaseQuestion>>[] = [];
   const weightedPlates = current.held.map(i => plates[i]!);
   const crates = board.pixels.flatMap((tile, i) => same(tile, memory.crate) || weightedPlates.includes(i) ? [i] : []);
-  const verdict = pressureGroupStatus(plates.length, circuit.checks);
+  const { status: verdict, required } = circuitEvidence(plates.length, circuit.checks);
   if (verdict === 'contradicted' || current.gate === 'unresolved') return null;
   const goals = circuit.goals.map(board.index);
   const dry = new Set([...actors, ...plates, ...crates, ...goals,
@@ -171,7 +174,7 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
     target: number, steps: DiscoveryTrial['steps'], extras: Partial<DiscoveryTrial> = {}, destinationPlate?: number) => ({
     scene, id: 'pressure:' + key, choice: { kind: 'test_surface' as const, objective, question, target: board.boxes[target]!,
       steps, unlocksAccess: true, evidence: 'recorded_change' as const, ...extras,
-      pressure: { kind, ...(information ? { information } : {}), role: role === 0 ? 'push' as const : 'pull' as const, actorColor: [memory.push!.color, memory.pull!.color][role]!,
+      pressure: { kind, dependencies, releases, ...(information ? { information } : {}), role: role === 0 ? 'push' as const : 'pull' as const, actorColor: [memory.push!.color, memory.pull!.color][role]!,
         gate: circuit.gate, plates: circuit.plates, roleRefs, ...(circuit.returnRefs?{returnRefs:circuit.returnRefs}:{}), ...(destinationPlate === undefined ? {} : { destinationPlate }) },
     },
   });
@@ -217,37 +220,97 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
       const finish = rest.length === 1 ? walkToExit(other, goal).get(rest[0]!) : undefined;
       const total = finish && (active === role || allowed.includes('ACTION6')) &&
         (!finish.length || allowed.includes('ACTION6')) ? cost + finish.length + Number(!!finish.length) : null;
-      return [{ role, goal, path, key, cost, total }];
+      return [{ role, goal, path, key, cost, total, finish }];
     });
   }).sort((a,b) => a.cost - b.cost);
   const next = options[0];
-  if (verdict !== 'verified') {
+  {
     const puller = 1, pusher = 0;
     const walk = (from: number, to: number, dir: typeof board.directions[number]) => dry.has(to) && to !== gate
       && to !== actors[pusher] && !crates.includes(to) && !crates.includes(board.move(from, dir, -1));
     const reachable = routes(board, actors[puller], walk);
     const contrasts = plates.flatMap((plate, omitted) => {
-      if (circuit.checks.some(check => check.gate === 'closed' && check.active.length === plates.length - 1
-        && !check.active.includes(omitted))) return [];
+      const tested = required.some(proof => proof.role === omitted);
+      const control = circuit.plates[omitted]!.join(',');
+      const linked = dependencies[omitted]!;
       return board.directions.flatMap(dir => {
         const beside = board.move(plate, dir), retreat = board.move(beside, dir), clearance = board.move(retreat, dir);
         const path = reachable.get(beside), key = `contrast:${plate}:${beside}`;
         if (!path || !dry.has(retreat) || retreat === gate || retreat === actors[pusher] || crates.includes(retreat)
           || !dry.has(clearance) || crates.includes(clearance) || refused.includes(key)) return [];
+        if (active !== puller && (!allowed.includes('ACTION6') || refused.includes('select:'+key))) return [];
+        const release = releaseQuestion(current.ref,
+          {site:control,active:current.active.includes(omitted)}, {site:variable.site,active:current.gate==='open'},
+          {source:linked.source,control:linked.probe[1]!,effect:linked.forecasts[0]![1]!},
+          {source:current.ref,site:control,operation:key});
+        if(!release) return [];
+        releases.push(release);
+        // Already observing this omission or lacking a restoration changes the
+        // utility of an experiment, not whether the effect may persist.
+        if(tested) return [];
         const restored = firstCargoMove(board, { actors: [actors[pusher], retreat], active: puller,
           crates: crates.map(crate => crate === plate ? beside : crate), supports: [], cost: 0 }, dry, plates, gate, [], 'weights');
-        return restored ? [{ plate, beside, retreat, key, steps: [...path, { action: dir.action, position: board.boxes[retreat]! }] }] : [];
+        return restored ? [{ plate, beside, retreat, key, release, steps: [...path, { action: dir.action, position: board.boxes[retreat]! }] }] : [];
       });
     }).sort((a, b) => a.steps.length - b.steps.length);
     const contrast = contrasts[0];
-    if (contrast && next?.total != null && verdict === 'supported' && !refused.length) {
-      // Both hypotheses predict an open door with all contacts held. Price only
-      // the information purchase here. The common suffix cancels, and even
-      // granting a free restoration cannot make this test worth buying.
-      const probeSteps = contrast.steps.length + Number(active !== puller);
-      const value = valueInformation(2, { wins: 2, cost: 0 }, { wins: 2, cost: 2 * probeSteps });
-      information = { value, exitSteps: next.total, probeSteps,
-        evidence: [...new Set([...circuit.checks.filter(c => c.gate !== 'unresolved').map(c => c.ref), current.ref])] };
+    if (contrast && next?.total != null && next.finish && verdict === 'supported' && !refused.length) {
+      // Both paths must keep their supports through the last use. A switch
+      // costs one action and leaves every position unchanged.
+      const initial = plates.map((cell, i) => ({ site: circuit.plates[i]!.join(','), by: 'weight/' + cell }));
+      const steps: SupportStep[] = [];
+      const append = (role: 0 | 1, path: typeof next.path, switching: boolean) => {
+        let from = actors[role];
+        if (switching) steps.push({ action: 'select/' + role, uses: [], held: initial });
+        for (const step of path) {
+          const dir = board.directions.find((d) => d.action === step.action);
+          const to = board.index(step.position);
+          if (!dir || board.move(from, dir) !== to || crates.includes(to)) return false;
+          const dragged = role === 1 ? board.move(from, dir, -1) : -1;
+          if (crates.includes(dragged)) return false;
+          steps.push({
+            action: step.action,
+            uses: from === gate || to === gate ? [variable.site] : [],
+            held: initial.filter((_, i) => crates.includes(plates[i]!)),
+          });
+          from = to;
+        }
+        return true;
+      };
+      const other = next.role === 0 ? 1 : 0;
+      if (
+        append(next.role, next.path, next.role !== active) &&
+        append(other, next.finish, next.finish.length > 0) &&
+        steps.length === next.total
+      ) {
+        // Use the uncovered marks, a closed proper subset and the currently
+        // supported passage. Duplicate sightings add no independent premise.
+        const subset = circuit.checks.find(
+          (c) => c.gate === 'closed' && c.active.length > 0 && c.active.length < plates.length,
+        );
+        const entry = circuit.checks[0];
+        const evidence = [...new Set([entry?.ref ?? '', subset?.ref ?? '', current.ref])];
+        const probe = [
+          ...(active === puller ? [] : ['select/' + puller]),
+          ...contrast.steps.slice(0, -1).map((s) => s.action),
+          contrast.key,
+        ];
+        const reason = compareSupport({
+          route: { source: current.ref, effect: variable.site, initial, steps },
+          dependencies,
+          release: contrast.release,
+          probe,
+          origins: evidence,
+        });
+        if (reason?.reason === 'preserved')
+          information = {
+            value: reason.value,
+            exitSteps: steps.length,
+            probeSteps: probe.length,
+            evidence,
+            reason,
+          };
+      }
     }
     if (contrast && information?.value.decision !== 'common') {
       const objective = 'Check whether the other plate can open the door alone';

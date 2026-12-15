@@ -1,3 +1,4 @@
+import { spatialPriority, type SpatialFocus } from './spatial-priority.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { fitOrbit, measureOrbitField, orbitCycles, orbitRoute, orbitValues, type OrbitField, type OrbitOpening } from '../logos-engine/v6-orbit-constraints.ts';
@@ -294,8 +295,11 @@ function fitSlotPermutations(before: readonly number[], after: readonly number[]
   return options.length ? options : fitDisjointSlotCycles(before, after, positions, geometry.rings);
 }
 
-function prioritizeTrials(tracks: readonly Track[], size: number, controls: ReturnType<typeof sortedControls>, models: State['models']) {
-  const unmeasured = controls.filter(control => !models[key(control.key)]);
+function prioritizeTrials(tracks: readonly Track[], focus: SpatialFocus, controls: ReturnType<typeof sortedControls>, models: State['models']) {
+  const { size } = focus;
+  const compare = spatialPriority(focus);
+  const unmeasured = controls.filter(control => !models[key(control.key)])
+    .sort((a, b) => compare(a.key, b.key));
   const first = unmeasured[0];
   if (!first) return null;
   const axis = (point: NativePoint) => {
@@ -310,18 +314,22 @@ function prioritizeTrials(tracks: readonly Track[], size: number, controls: Retu
   };
   const novel = unmeasured.find(control => newAlignment(control.key));
   const control = novel ?? first;
+  const tied = unmeasured.some(candidate => candidate !== control && (!novel || newAlignment(candidate.key))
+    && compare(candidate.key, control.key) === 0);
   const reason = novel
     ? `This control lines up with a ${axis(novel.key) === 0 ? 'column' : 'row'} of slots. SIC is starting with an alignment it has yet to test.`
     : unmeasured.length === 1 ? 'This is the only untested control on this layout.'
-      : 'SIC tries the leftmost of the untested controls, using the uppermost to break ties.';
+      : tied ? 'The closest controls tie. SIC uses column and then row to break the tie.'
+      : 'This untested control is closest to the average position of the marks.';
   const choices = unmeasured.filter(candidate => candidate !== control).slice(0, 3).map(candidate => {
     const comparison = novel && !newAlignment(candidate.key)
       ? 'SIC prioritizes the control with a visible alignment it has yet to test.'
-      : 'The selected control comes first in the test order from left to right, with the uppermost control first in a tie.';
+      : compare(control.key, candidate.key) < 0 ? 'The selected control is closer to the average position of the marks.'
+      : 'At equal distance, SIC uses column and then row to break the tie.';
     return slotAlternative(candidate.key, `Its effect is still open. ${comparison}`);
   });
   return { control, reason, choices, selection: { novelAlignment: !!novel, axis: axis(control.key),
-    unmeasured: unmeasured.length, order: 'left_then_top' as const, covered,
+    unmeasured: unmeasured.length, order: 'target_distance' as const, focus, covered,
     alternatives: unmeasured.filter(candidate => candidate !== control).map(candidate => ({
       point: candidate.key, newAlignment: newAlignment(candidate.key),
     })),
@@ -334,8 +342,28 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
   let decide: NativeProgramHandle | undefined;
   let geometry: Geometry | null = null;
   let retained: { epoch: number; refs: string[] } | null = null;
+  type Success = { epoch: number; score: number; ref: string; measured: string };
+  let success: Success | null = null;
+  const witness = (o: NativeObservation) => {
+    if (!success || success.epoch + 1 !== o.level_epoch || success.score !== o.levels_completed) return null;
+    return { status: 'conditional_acquired_continuation', observation_ref: o.observation_ref,
+      score: success.score, success_ref: success.ref, source_kind: family,
+      evidence_refs: [success.measured, success.ref] };
+  };
   return {
     id: family,
+    retainedSuccessWitness: witness,
+    acquiredContinuationWitness(p, o) {
+      const prior = witness(o);
+      if (!prior || p.binding?.observation_ref !== o.observation_ref ||
+          p.binding.level_epoch !== o.level_epoch || p.kind !== family ||
+          !p.route.length || !p.board.targetValues.some(([index, ink]) => p.route[0]!.values[index] !== ink)) return null;
+      const models = Object.values(p.local.models);
+      if (models.some(m => !m.permutations.length)) return null;
+      return { ...prior, evidence_refs: [...prior.evidence_refs, ...models.map(m => m.evidence)],
+        current_slots: p.board.positions.length, targets: p.board.targetValues.length,
+        local_controls: models.length, predicted: !!p.route[0]!.prediction };
+    },
     async attachPrograms(registry) {
       decide = await registry.registerProgram(chooseLanding, {}, await landingModule());
     },
@@ -380,7 +408,7 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         ? orbitRoute(values, targets, operators, Math.min(remaining, 32 - local.count), openings) : null;
       const next = path?.length ? scene.controls.get(key(path[0])) : null;
       if (learns && !recalled && !next) return null;
-      const unmeasured = prioritizeTrials(tracks, size, controls, local.models);
+      const unmeasured = prioritizeTrials(tracks, { origins: targetSlots.map(i => positions[i]!), size }, controls, local.models);
       const arrangement = key(values);
       const ambiguous = controls.find(control => {
         const model = local.models[key(control.key)];
@@ -488,8 +516,14 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         const { positions, size, targetValues } = proposal.board;
         const leg = proposal.route[index];
         const prediction = leg?.prediction;
+        success = null;
         if (prediction && positions.length && targetValues?.length && targetValues.every(([slot, color]) => prediction[slot] === color)
           && targetValues.some(([slot, color]) => leg.values[slot] !== color)) {
+          const source = proposal.local.models[key(leg.control)];
+          if (source?.permutations.length === 1 && after.levels_completed === before.levels_completed + 1 &&
+              key(predict(source.permutations[0]!, leg.values)) === key(prediction)) {
+            success = { epoch: before.level_epoch, score: after.levels_completed, ref: after.observation_ref, measured: source.evidence };
+          }
           const boxes = positions.map(([x, y]): NativeBox => [x, y, x + size - 1, y + size - 1]);
           const completion = observedCompletionFrame(frames, encloseReturnRegions(boxes[0]!, boxes.slice(1)),
             frame => key(orbitValues(frame, positions, size)) === key(prediction));
@@ -515,6 +549,7 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         const possible = fitSlotPermutations(values, actual, geometry, positions, targetSlots);
         permutations = prior ? possible.filter(option => prior.permutations.some(previous => key(previous) === key(option))) : possible;
       }
+      if (!permutations.length || (prediction && key(actual) !== key(prediction))) success = null;
       const model = { key: control, permutations, evidence: after.observation_ref, tried: [...(prior?.tried ?? []), key(values)] };
       const revision = recordSlotRevision(local, proposal.route[index]!, positions, actual, model);
       state = { layout: local.layout, models: { ...local.models, [key(control)]: model }, count: local.count + 1,
@@ -553,9 +588,10 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       return { ...result, reviewEvidence, resolutionFinding: { verdict, observed: reviewEvidence },
         ...(animation ? { resolutionAnimation: animation } : {}) };
     },
-    state: () => ({ state, ...(retained ? { retained } : {}) }),
+    state: () => ({ state, ...(success ? { success } : {}), ...(retained ? { retained } : {}) }),
     restore(value: NativeRecord) {
       state = structuredClone(value.state as State | null);
+      success = structuredClone((value.success ?? null) as Success | null);
       retained = structuredClone((value.retained ?? null) as typeof retained);
     },
   };

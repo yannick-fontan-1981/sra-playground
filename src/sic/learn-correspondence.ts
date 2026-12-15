@@ -2,6 +2,8 @@ import { correspondences, measuredFields, periodicHypotheses, symmetryEvidence, 
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { predictionAgreement } from './inner-voice-rivals.ts';
+import { fieldTransforms } from './repair-coherences.ts';
 import { fieldConsensus, pairedReflectionConsensus } from './field-consensus.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -31,7 +33,7 @@ const graph = compileStrategyGraph({ id: 'acquire_field_correspondence_from_retu
 const transforms = ['horizontal', 'vertical', 'half_turn', 'diagonal', 'antidiagonal'] as const;
 type State = { epoch: number; field: string; marker: number | null; hypotheses: string[]; samples: PredictionTrial<number>[] };
 type Candidate = { point: NativePoint; source: NativePoint; observed: number; expected: number; hypotheses: string[] };
-type Site = { candidate: Candidate; box: NativeBox; source: NativeBox };
+type Site = { candidate: Candidate & { agreement: NonNullable<ReturnType<typeof predictionAgreement>> }; box: NativeBox; source: NativeBox };
 type Proposal = NativeProposal & Site & { local: State; field: NativeBox; needId: string; route?: Site[] };
 const key = (point: NativePoint) => point.join(',');
 const box = ([x, y]: NativePoint, [w, h]: NativePoint): NativeBox => [x, y, x + w - 1, y + h - 1];
@@ -43,7 +45,7 @@ const uniform = (rows: NativeRows, [l, t, r, b]: NativeBox): number | null => {
   return value;
 };
 
-function hypotheses(field: RegularField, marker: number) {
+function hypotheses(field: RegularField, marker: number, transforms: readonly string[]) {
   const inferred = new Map<string, Candidate[]>();
   for (const transform of transforms) {
     let support = 0, conflict = false;
@@ -86,7 +88,7 @@ function hypotheses(field: RegularField, marker: number) {
   return inferred;
 }
 
-function corroboratedDisagreements(field: RegularField, prior: State | null, fromRepeatedCells: boolean): Map<string, Candidate[]> {
+function corroboratedDisagreements(field: RegularField, prior: State | null, fromRepeatedCells: boolean, transforms: readonly string[]): Map<string, Candidate[]> {
   const symmetry = fromRepeatedCells ? [] : transforms.flatMap(name => {
     const model = symmetryEvidence(field, name);
     return model ? [[name, model[0]] as const] : [];
@@ -118,7 +120,7 @@ function corroboratedDisagreements(field: RegularField, prior: State | null, fro
   return models;
 }
 
-function nominate(field: RegularField, prior: State | null, epoch: number, fromRepeatedCells: boolean) {
+function nominate(field: RegularField, prior: State | null, epoch: number, fromRepeatedCells: boolean, sourceRef: string) {
   const identity = JSON.stringify([field.xs, field.ys, field.size]);
   if (prior && prior.field !== identity) return null;
   const counts = new Map<number, number>();
@@ -126,10 +128,11 @@ function nominate(field: RegularField, prior: State | null, epoch: number, fromR
   const ordered = [...counts].sort((a, b) => a[1] - b[1]);
   const rare = ordered[0];
   let marker = prior ? prior.marker : ordered.length >= 3 && rare && rare[1] * 2 < ordered[1]![1] ? rare[0] : null;
-  let models = marker === null ? corroboratedDisagreements(field, prior, fromRepeatedCells) : hypotheses(field, marker);
+  const allowed = fieldTransforms(sourceRef, field, transforms).transforms;
+  let models = marker === null ? corroboratedDisagreements(field, prior, fromRepeatedCells, allowed) : hypotheses(field, marker, allowed);
   if (!prior && marker !== null && !models.size) {
     marker = null;
-    models = corroboratedDisagreements(field, prior, fromRepeatedCells);
+    models = corroboratedDisagreements(field, prior, fromRepeatedCells, allowed);
   }
   const admissible = [...models.keys()].filter(name => !prior || prior.hypotheses.includes(name));
   if (!admissible.length) return null;
@@ -143,9 +146,13 @@ function nominate(field: RegularField, prior: State | null, epoch: number, fromR
     offers.push(candidate);
     byPoint.set(address, offers);
   }
-  const opportunities = [...byPoint.values()].filter(offers => offers.every(offer => offer.expected === offers[0]!.expected)
-    && (local.marker !== null || offers.length === admissible.length))
-    .map(offers => ({ ...offers[0]!, hypotheses: offers.flatMap(offer => offer.hypotheses) }))
+  const opportunities = [...byPoint.values()].flatMap(offers => {
+    const claims = offers.flatMap(o => o.hypotheses.map(model => ({
+      model, basis: key(o.source), predicted: String(o.expected),
+    })));
+    const agreement = predictionAgreement(sourceRef, admissible, claims, local.marker === null ? 'all' : 'applicable');
+    return agreement ? [{ ...offers[0]!, hypotheses: claims.map(c => c.model), agreement }] : [];
+  })
     .sort((a, b) => b.hypotheses.length - a.hypotheses.length || a.point[0] - b.point[0] || a.point[1] - b.point[1]);
   return opportunities[0] ? { local, candidate: opportunities[0] } : null;
 }
@@ -166,13 +173,13 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
       const measured = fromRepeatedCells ? observeRepeatedCells(rows) : measuredFields(observation);
       const offers = measured.filter(field => field.values.size >= 18 && field.values.size <= 256)
         .flatMap(field => {
-          const proposal = nominate(field, prior, observation.level_epoch, fromRepeatedCells);
+          const proposal = nominate(field, prior, observation.level_epoch, fromRepeatedCells, observation.observation_ref);
           return proposal ? [{ field, ...proposal }] : [];
         });
       if (offers.length !== 1) return null;
       const { field, local, candidate } = offers[0]!;
       const ref = observation.observation_ref;
-      const support = independentPredictionSupport(candidate.hypotheses, local.samples);
+      const support = independentPredictionSupport(candidate.hypotheses, local.samples, ref);
       const matches = support[0]?.matches ?? [];
       const evidence: [string, ...string[]] = [ref, ...matches.map(sample => sample.ref)];
       const replicated = matches.length >= 2;
@@ -205,7 +212,7 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
           const address = key(previous.point);
           used.add(address);
           projected.values.set(address, previous.expected);
-          const next = nominate(projected, local, observation.level_epoch, fromRepeatedCells)?.candidate;
+          const next = nominate(projected, local, observation.level_epoch, fromRepeatedCells, observation.observation_ref)?.candidate;
           if (!next || used.has(key(next.point)) || used.has(key(next.source))
             || !matches.some(sample => sample.hypotheses.some(name => next.hypotheses.includes(name)))) break;
           const target = box(next.point, field.size), source = box(next.source, field.size);
@@ -232,8 +239,8 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
         sicSituationCard: { strategy, need: 'Find the relationship that predicts what a marked cell should become',
           situation: label, evidence, agenda: legacy?.entries ?? [], mode: fromRepeatedCells ? mode : replicated ? 'assimilation' : 'exploration',
           target, source, triggerCard: fromRepeatedCells ? chooseInteraction : graph.id,
-          predictionSupport: matches.map(sample => sample.ref),
-          compatibleRelations: candidate.hypotheses.length },
+          predictionSupport: matches.map(sample => sample.ref), lineage: support[0]?.lineage,
+          compatibleRelations: candidate.hypotheses.length, predictionAgreement: candidate.agreement },
         question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
         compositions: [{ id: composition, observed: false, open_question: label, relations: ['contributes_to:' + parent] }],
         sicLocalDecision: { strategy, objective: { id: composition, label, parent }, need },
@@ -262,7 +269,7 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
       const site = proposal.route?.[index] ?? proposal, { candidate } = site;
       const actual = localReturn(proposal.field, site.box, first, second);
       state = { ...local, hypotheses: actual === candidate.expected ? local.hypotheses : local.hypotheses.filter(name => !candidate.hypotheses.includes(name)),
-        samples: [...local.samples, { address: key(candidate.point), expected: candidate.expected, actual, ref: after.observation_ref, hypotheses: candidate.hypotheses }] };
+        samples: [...local.samples, { address: key(candidate.point), expected: candidate.expected, actual, ref: after.observation_ref, source: after.observation_ref, hypotheses: candidate.hypotheses }] };
       return { events: [] };
     },
     state: () => ({ state }),

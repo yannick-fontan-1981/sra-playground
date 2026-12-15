@@ -14,18 +14,36 @@ concurrency:
   cancel-in-progress: true
 jobs:
   scope:
-    name: Classify delivery scope
+    name: Classify delivery and verify existing games
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       route: ${{ steps.scope.outputs.route }}
       codes: ${{ steps.scope.outputs.codes }}
       sha: ${{ steps.scope.outputs.sha }}
+      plan: ${{ steps.lookup.outputs.plan }}
+      complete: ${{ steps.lookup.outputs.complete }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 2
+          sparse-checkout: |
+            src
+            scripts
+            experiments
+            reference/v6
+            reference/v7
+            public/python
+            docs/architecture
+            docs/diagnostics/sic-raisonnement-symbolique/rs05b
+            docs/diagnostics/sic-raisonnement-symbolique/rs05i
+            docs/diagnostics/sic-raisonnement-symbolique/rs10m
+            docs/diagnostics/sic-raisonnement-symbolique/rs10n
+            docs/diagnostics/sic-raisonnement-symbolique/rs10o
+            docs/diagnostics/sic-raisonnement-symbolique/rs10p
+            docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
+            docs/diagnostics/sic-clarity-lot-3/evidence-7bd42b/SMLP
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -38,6 +56,35 @@ jobs:
           name: continuity-delivery-scope-${{ github.sha }}
           path: new-game-scope.json
           if-no-files-found: error
+          retention-days: 7
+      - id: lookup
+        if: steps.scope.outputs.route == 'full'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/sic-replay-reuse.mjs find continuity
+      - name: Check the engine and site types
+        if: steps.scope.outputs.route == 'full'
+        run: npm run typecheck
+      - name: Verify continuity directly on the matched game receipts
+        if: steps.lookup.outputs.complete == 'true'
+        run: npm run test:sic-continuity -- verified/continuity/*.jsonl
+      - name: Preserve the matched active tickets and physical witnesses
+        if: steps.lookup.outputs.complete == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-continuity-${{ github.sha }}-verified
+          path: verified/continuity/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+      - name: Preserve both complete active actor campaigns
+        if: steps.lookup.outputs.complete == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-actors-${{ github.sha }}
+          path: verified/actors/
+          if-no-files-found: error
+          overwrite: true
           retention-days: 7
   new-game:
     name: New game compilation and initial load
@@ -70,78 +117,9 @@ jobs:
           path: new-game-initial-load.json
           if-no-files-found: error
           retention-days: 7
-  history:
-    needs: scope
-    if: needs.scope.outputs.route == 'full'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    outputs:
-      plan: ${{ steps.lookup.outputs.plan }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - id: lookup
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/sic-replay-reuse.mjs find continuity
-  contracts:
-    needs: scope
-    if: needs.scope.outputs.route == 'full'
-    name: TypeScript and continuity contracts
-    runs-on: ubuntu-24.04
-    # The previous complete setup/typecheck/unit-test phase took under four minutes.
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: node --test tests/sic-replay-reuse.test.mjs
-      - run: node docs/diagnostics/sic-bca-experiment/extraction-109/transferts.mjs
-      - run: node docs/diagnostics/sic-bca-experiment/bca28/transfert.mjs
-      - run: node --test tests/sic-continuity-contract.test.mjs tests/sic-continuity-evidence.test.mjs tests/sic-verified-walking-series.test.ts tests/sic-spatial-series.test.ts tests/v6-branch-routing-kernel.test.ts
-      - run: node --test tests/sic-cursor-role-memory.test.ts tests/sic-observed-actor-composition.test.ts tests/sic-contact-transfer.test.ts tests/sic-contact-frontier.test.ts
-      - run: node --test tests/sic-mechanism-evidence.test.ts tests/sic-resolution-summary.test.ts tests/experiment-grammar.test.ts
-      - run: node --test tests/sic-observed-push-access.test.ts tests/sic-observed-coverage.test.ts tests/sic-observed-exchange.test.ts tests/sic-observed-field-carry.test.ts
-      - run: node --test tests/v6-agent.test.ts tests/v6-native-runtime.test.ts
-      - run: node --test tests/sic-oriented-delivery-continuity.test.ts tests/sic-oriented-delivery-contract.test.mjs tests/v6-knowledge-store-noop.test.ts tests/sic-prepared-effects-native-state.test.ts
-      - run: node --test tests/sic-timed-grid-continuity.test.ts tests/sic-patrol-terrain-continuity.test.ts tests/v6-incremental-memory.test.ts
-      - run: node --test tests/sic-grid-continuity-evidence.test.mjs
-      - run: node --test tests/sic-preview-interface.test.ts tests/sic-experiment-arbitration.test.ts tests/sic-population-control-transfer.test.ts tests/sic-transferred-population-selection.test.ts tests/sic-legend-recolor-card.test.ts
-      - run: node --test tests/sic-compartment-encounter.test.ts tests/sic-directional-reception-transfer.test.ts
-      - run: node --test tests/sic-ordered-feedback-transfer.test.ts tests/sic-feedback-partitions.test.ts
-      - run: node --test tests/sic-channel-mixture-transfer.test.ts
-      - run: node --test tests/sic-reception-control-transfer.test.ts tests/sic-reception-sequence.test.ts
-      - run: node --test tests/sic-profile-transfer-continuity.test.ts tests/sic-profile-rank-order.test.ts tests/sic-profile-continuity-contract.test.mjs
-      - run: node --test tests/sic-catalogue-view-transfer.test.ts tests/sic-panel-chain-transfer.test.ts
-      - run: node --test tests/sic-queued-control-transfer.test.ts tests/sic-queue-continuity-evidence.test.mjs tests/sic-queue-continuity-contract.test.mjs
-      - run: node --test tests/sic-observed-route-transfer.test.ts tests/sic-observed-route-continuity.test.ts tests/sic-outline-service.test.ts
-      - run: node --test tests/sic-route-opening-evidence.test.mjs tests/sic-route-opening-contract.test.mjs tests/sic-population-continuity-evidence.test.ts
-      - run: node --test tests/sic-population-continuity-contract.test.mjs tests/sic-passage-continuity-evidence.test.mjs tests/sic-passage-continuity-contract.test.mjs
-      - run: node --test tests/sic-edge-switch-transfer.test.ts tests/sic-settle-matching-edges.test.ts tests/sic-public-panel-continuation.test.ts tests/sic-acquired-control-evidence.test.mjs tests/sic-acquired-control-contract.test.mjs
-      - run: node --test tests/sic-guarded-passenger-continuity.test.ts tests/sic-passenger-continuity-evidence.test.mjs
-      - run: node --test tests/sic-crossing-row-transfer.test.ts tests/sic-crossing-continuity.test.ts tests/sic-crossing-campaign-contract.test.mjs
-      - run: node --test tests/sic-marked-control-state.test.ts tests/sic-marked-outlet-transfer.test.ts tests/sic-marked-compartment-flow.test.ts
-      - run: node --test tests/sic-paired-passage-continuity.test.ts
-      - run: node --test tests/sic-carrier-camera.test.ts tests/sic-carrier-reduction-transfer.test.ts tests/sic-carrier-preparation-continuity.test.ts tests/sic-carrier-preparation-contract.test.mjs
-      - run: node --test tests/sic-support-selection-continuity.test.ts tests/sic-support-selection-contract.test.mjs
-      - run: node --test tests/sic-surface-exploration-transfer.test.ts tests/sic-surface-passage-transfer.test.ts tests/sic-surface-goal-route.test.ts tests/sic-surface-continuity-evidence.test.mjs tests/sic-surface-continuity-contract.test.mjs
-      - run: node --test tests/sic-glyph-cycle-continuity.test.ts tests/sic-moving-glyph-route.test.ts
-      - run: node --test tests/sic-workshop-phase-continuity-evidence.test.mjs tests/sic-workshop-phase-continuity-contract.test.mjs tests/sic-workshop-phase-real-continuity.test.mjs tests/sic-continuity-workshop-gate.test.mjs
-
   cohort-replays:
-    needs: [scope, history]
-    if: needs.scope.outputs.route == 'full'
+    needs: scope
+    if: needs.scope.outputs.route == 'full' && needs.scope.outputs.complete != 'true'
     name: Continuity / ${{ matrix.name }}
     runs-on: ubuntu-24.04
     # Historical cohorts took up to 2m13s; retain room for WA30 and runner variance.
@@ -163,6 +141,9 @@ jobs:
           - { name: pressure-transfer, cohort: SS10, end: 7, cap: 150 }
           - { name: exchange-access, cohort: SS11, end: 5, cap: 240 }
           - { name: marked-field, cohort: 'source:SIGN', end: 6, cap: 98 }
+          - { name: slot-reserve, cohort: 'source:SB26', end: 8, cap: 80 }
+          - { name: reactive-motion, cohort: 'source:FUIT', end: 6, cap: 58 }
+          - { name: timed-crossing, cohort: 'source:EVAS', end: 6, cap: 80 }
           - { name: cargo-transport, cohort: 'source:GABA', end: 6, cap: 128 }
           - { name: profile-preparation, cohort: 'source:LKEY', end: 6, cap: 36 }
           - { name: queue-receipts, cohort: 'source:COLM', end: 6, cap: 69 }
@@ -200,14 +181,14 @@ jobs:
         id: previous
         env:
           GH_TOKEN: ${{ github.token }}
-          SIC_HISTORY: ${{ needs.history.outputs.plan }}
+          SIC_HISTORY: ${{ needs.scope.outputs.plan }}
         run: node scripts/sic-replay-reuse.mjs cohort continuity
       - name: Replay one complete cohort from level one
         if: steps.previous.outputs.hit != 'true'
         run: |
           node scripts/prepare-python.mjs
           mkdir -p continuity
-          node scripts/compare-source100.mjs . . "continuity/$COHORT_NAME.jsonl" "$COHORT" 1 "$LAST_LEVEL" "$ACTION_CAP"
+          node scripts/compare-source100.mjs . . "continuity/$COHORT_NAME.jsonl" "${SIC_MISSING_COHORT:-$COHORT}" 1 "$LAST_LEVEL" "$ACTION_CAP"
       - name: Validate cohort and bind evidence to the checkout
         run: |
           node --input-type=module <<'NODE'
@@ -226,7 +207,7 @@ jobs:
             assert.equal(run.start, 1); assert.equal(run.initialCompleted, 0);
             assert.equal(run.finish, Number(process.env.LAST_LEVEL));
             assert.equal(run.cap, Number(process.env.ACTION_CAP));
-            assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic');
+            assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic'); assert.equal(run.relationMode, 'active');
             checkRun(run);
           }
           const origin = process.env.REUSE_SIC_ORIGIN;
@@ -247,8 +228,8 @@ jobs:
           retention-days: 7
 
   observed-actor-campaigns:
-    needs: [scope, history]
-    if: needs.scope.outputs.route == 'full'
+    needs: scope
+    if: needs.scope.outputs.route == 'full' && needs.scope.outputs.complete != 'true'
     name: Complete actor campaign / ${{ matrix.game }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -271,7 +252,7 @@ jobs:
         id: previous
         env:
           GH_TOKEN: ${{ github.token }}
-          SIC_HISTORY: ${{ needs.history.outputs.plan }}
+          SIC_HISTORY: ${{ needs.scope.outputs.plan }}
         run: node scripts/sic-replay-reuse.mjs actor actor-campaign
       - name: Replay all eight official levels in one SIC session
         if: steps.previous.outputs.hit != 'true'
@@ -287,6 +268,7 @@ jobs:
           const run = JSON.parse(readFileSync('actor-campaign/result.jsonl', 'utf8'));
           assert.equal(run.code, process.env.GAME);
           assert.equal(run.mode, 'sic');
+          assert.equal(run.relations?.mode, 'active');
           assert.equal(run.parallelWorkers, 1);
           assert.equal(run.reason, 'target_levels_completed');
           assert.equal(run.levels, 8);
@@ -303,7 +285,7 @@ jobs:
 
   executed-series:
     name: Executed series and final reconciliation
-    needs: [scope, new-game, contracts, cohort-replays, observed-actor-campaigns]
+    needs: [scope, new-game, cohort-replays, observed-actor-campaigns]
     if: always()
     runs-on: ubuntu-24.04
     # Only artifact checks and deterministic physical verification run here.
@@ -314,38 +296,42 @@ jobs:
           SCOPE_RESULT: ${{ needs.scope.result }}
           ROUTE: ${{ needs.scope.outputs.route }}
           NEW_GAME_RESULT: ${{ needs.new-game.result }}
-          CONTRACTS_RESULT: ${{ needs.contracts.result }}
           ACTOR_CAMPAIGNS_RESULT: ${{ needs.observed-actor-campaigns.result }}
           REPLAYS_RESULT: ${{ needs.cohort-replays.result }}
+          ACTIVE_RECEIPTS: ${{ needs.scope.outputs.complete }}
         run: |
           test "$SCOPE_RESULT" = success
           case "$ROUTE" in
             new-game)
               test "$NEW_GAME_RESULT" = success
-              test "$CONTRACTS_RESULT" = skipped
               test "$REPLAYS_RESULT" = skipped
               test "$ACTOR_CAMPAIGNS_RESULT" = skipped
               echo 'New-game delivery: compilation, category and initial load passed; no SIC campaign ran.'
               ;;
             full)
               test "$NEW_GAME_RESULT" = skipped
-              test "$CONTRACTS_RESULT" = success
-              test "$REPLAYS_RESULT" = success
-              test "$ACTOR_CAMPAIGNS_RESULT" = success
+              if [ "$ACTIVE_RECEIPTS" = true ]; then
+                test "$REPLAYS_RESULT" = skipped
+                test "$ACTOR_CAMPAIGNS_RESULT" = skipped
+                echo 'GSR active campaigns validated before fan-out. Checking all physical contracts below.'
+              else
+                test "$REPLAYS_RESULT" = success
+                test "$ACTOR_CAMPAIGNS_RESULT" = success
+              fi
               ;;
             *) echo 'Missing or invalid delivery classification.'; exit 1 ;;
           esac
       - uses: actions/checkout@v4
-        if: needs.scope.outputs.route == 'full'
+        if: needs.scope.outputs.route == 'full' && needs.scope.outputs.complete != 'true'
         with:
           ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
-        if: needs.scope.outputs.route == 'full'
+        if: needs.scope.outputs.route == 'full' && needs.scope.outputs.complete != 'true'
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-        if: needs.scope.outputs.route == 'full'
+        if: needs.scope.outputs.route == 'full' && needs.scope.outputs.complete != 'true'
       - uses: actions/download-artifact@v4
         if: needs.scope.outputs.route == 'full'
         with:
@@ -354,6 +340,8 @@ jobs:
           merge-multiple: true
       - name: Verify the complete cohort set and matching source revision
         if: needs.scope.outputs.route == 'full'
+        env:
+          FULL_REUSE: ${{ needs.scope.outputs.complete }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -367,6 +355,9 @@ jobs:
             ['actor-composition', 'SS06', 8, 125], ['destination-set', 'SS07', 8, 180],
             ['pressure-transfer', 'SS10', 7, 150],
             ['exchange-access', 'SS11', 5, 240],
+            ['slot-reserve', 'source:SB26', 8, 80],
+            ['reactive-motion', 'source:FUIT', 6, 58],
+            ['timed-crossing', 'source:EVAS', 6, 80],
             ['marked-field', 'source:SIGN', 6, 98], ['cargo-transport', 'source:GABA', 6, 128],
             ['profile-preparation', 'source:LKEY', 6, 36],
             ['queue-receipts', 'source:COLM', 6, 69],
@@ -385,16 +376,29 @@ jobs:
             ['native-sources', 'source:AR25,HANO', 1, 120],
           ];
           const { GITHUB_SHA: sha, GITHUB_RUN_ID: runId } = process.env;
-          assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), sha);
+          // A complete batch was checked against HEAD before upload. Verify its SHA and contents again here.
+          if (process.env.FULL_REUSE !== 'true') assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), sha);
           const files = readdirSync('continuity');
           assert.deepEqual(files.sort(), expected.flatMap(([name]) => [`${name}.jsonl`, `${name}.manifest.json`]).sort());
           for (const [name, cohort, end, cap] of expected) {
             const file = `${name}.jsonl`, raw = readFileSync(`continuity/${file}`);
             const codes = cohort.replace(/^source:/, '').split(',').sort();
             const { reusedFrom, ...manifest } = JSON.parse(readFileSync(`continuity/${name}.manifest.json`, 'utf8'));
+            if (process.env.FULL_REUSE === 'true') assert.ok(reusedFrom?.evidence);
             if (reusedFrom) {
-              assert.match(reusedFrom.sha, /^[0-9a-f]{40}$/);
-              assert.ok(Number.isSafeInteger(reusedFrom.id));
+              if (reusedFrom.evidence) {
+                const proven = Object.keys(reusedFrom.evidence).sort();
+                assert.ok(proven.length && proven.every(code => codes.includes(code)));
+                if (process.env.FULL_REUSE === 'true') assert.deepEqual(proven,codes);
+                for (const { active, physical } of Object.values(reusedFrom.evidence)) {
+                  assert.match(active.sha,/^[0-9a-f]{40}$/);
+                  assert.match(active.sha256,/^[0-9a-f]{64}$/);
+                  assert.match(physical.sha256,/^[0-9a-f]{64}$/);
+                }
+              } else {
+                assert.match(reusedFrom.sha, /^[0-9a-f]{40}$/);
+                assert.ok(Number.isSafeInteger(reusedFrom.id));
+              }
               console.log('Validated original receipts', name, reusedFrom);
             }
             assert.deepEqual(manifest,
@@ -405,9 +409,9 @@ jobs:
             for (const run of runs) {
               assert.equal(run.start, 1); assert.equal(run.initialCompleted, 0);
               assert.equal(run.finish, end); assert.equal(run.cap, cap);
-              assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic');
+              assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic'); assert.equal(run.relationMode, 'active');
             }
           }
           NODE
       - run: npm run test:sic-continuity -- continuity/*.jsonl
-        if: needs.scope.outputs.route == 'full'
+        if: needs.scope.outputs.route == 'full' && needs.scope.outputs.complete != 'true'

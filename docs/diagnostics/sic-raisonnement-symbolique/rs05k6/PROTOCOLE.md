@@ -1,0 +1,8 @@
+# K.6 · Une direction apprise survit-elle au changement d’apparence ?
+
+Réserver SNAR avant développement pour la première lecture de transfert de ce module. Ses six crédits et ses 163 commandes de K sont connus. Utiliser les retours publics émis sur cette trajectoire, sans accès aux paramètres du jeu. Les décisions historiques déterminent les gestes. Une prédiction correcte n’apporte aucun crédit à la sélection.
+
+- Apprendre sur les observations de SS10. Chercher le signe d’une translation axiale et unique en direction sur les composants mobiles. Ignorer les transitions de niveau, observations ambiguës et effets sans mouvement lisible. Chaque commande est opaque.
+- Mémoriser le dernier témoignage recevable par interface et commande. Les transitions, leurs alias et les contre-exemples gardent une identité séparée. Une observation contraire remplace la prédiction locale, les autres commandes survivent. Un retour visuel en arrière ne retire pas la mesure passée.
+- Comparer réapprentissage local, transfert sous accord d’apparence, transfert fonctionnel, retrait de la racine au premier réemploi et retrait étranger. Observer les réponses au changement d’apparence et à une convention inversée sous apparence constante. Une ambiguïté ne vaut ni confirmation ni réfutation.
+- Figer le module avant SNAR. Le pilote repart sans connaissances sur les mouvements du jeu réservé. Compter les prévisions avant retour sur une autre étape, confirmées, contredites ou indécidables. Mesurer séparément la capacité de répondre à une demande de déplacement et le geste réellement émis. La décision d’adoption exige un bénéfice de jeu et des contrôles de non-régression.

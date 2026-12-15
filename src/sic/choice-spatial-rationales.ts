@@ -169,6 +169,8 @@ export type LightRouteFacts = {
   scene: unknown; timing: unknown; route: readonly (readonly number[])[];
   origin?: readonly number[]; target?: readonly number[]; goal?: readonly number[];
   transitFrames?: number; pauseFrames?: number;
+  timingPlan?: { start:number; through:number; projected:boolean;
+    substitution?: NonNullable<ReturnType<typeof import('./inner-voice-scheduled-route.ts').compareTimedReturn>> };
 };
 export function lightRouteChoice(facts: LightRouteFacts, evidence: readonly string[]) {
   const at = (point: readonly number[]) => site(point[0]! + 1, point[1]! + 1, 'pixel');

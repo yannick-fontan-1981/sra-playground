@@ -1,0 +1,28 @@
+{
+  "games": [
+    {
+      "game": "SYME",
+      "intervention": "SYME-C03",
+      "reference": "07J",
+      "levels": 1,
+      "actions": 9,
+      "checks": 45,
+      "correspondence": 9,
+      "projections": 7,
+      "supports": 1,
+      "trace": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86"
+    },
+    {
+      "game": "DNOI",
+      "intervention": "silence",
+      "reference": "07X",
+      "levels": 6,
+      "actions": 59,
+      "checks": 1,
+      "correspondence": 1,
+      "projections": 0,
+      "supports": 4,
+      "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393"
+    }
+  ]
+}

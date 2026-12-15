@@ -1,6 +1,7 @@
 // Reproduce a SIC campaign from level 1 through the requested victory on either game backend.
 // Node 22+, repository root: node scripts/check-sic-chronological.mjs LP85 7 result.jsonl 1
 // Arguments: comma-separated games, target (1–10 or auto), local result path, worker count, optional sic or sic-fallback.
+// SIC uses active relations by default. Append observe for a diagnostic control.
 // SIC_REPLAY_REFERENCES may provide per-level counts from prior wins or a verified oracle.
 // One process runs games sequentially. No source-game logic or oracle is exposed to SIC.
 // Raw observations remain local; per-level prefixes hash actions and official returns.
@@ -46,7 +47,7 @@ async function run(code,requestedTarget,parallelWorkers) {
   ]);
   const historical=historicalReplayReferences(JSON.parse(historicalData));
   const supplied=suppliedData ? JSON.parse(suppliedData) : undefined;
-  const pack={...defaultRecoveryPack,solver:mode};
+  const pack={...defaultRecoveryPack,solver:mode,...(relationMode?{relationMode}:{})};
   const games=createGameDispatcher(loadLegacy);
   const game=request=>games.dispatch(request);
   let solver;const service=new V6AgentService(async recovery=>(solver=await createNativeV6Runtime({common,strategy},{recovery})));
@@ -106,11 +107,14 @@ async function run(code,requestedTarget,parallelWorkers) {
         .slice(-32).map(event => Object.fromEntries(['kind','family','strategy','index','admitted','point_bound','matched','reason',
           'seal_prefix','acquired_actions'].filter(key => typeof event[key] === 'boolean' || typeof event[key] === 'string'
             || typeof event[key] === 'number').map(key => [key,event[key]]))) } : {}),
+      ...(relationMode?{relations:solver.inspectRelations()}:{}),
       trace:trajectory.digest('hex')};
   }finally{agent.dispose();}
 }
 const { appendFile } = await import('node:fs/promises');
 const mode=process.argv[6]??'sic';
+const relationMode=process.argv[7]??(mode==='sic'?'active':undefined);
+if(relationMode!==undefined&&(mode!=='sic'||!['observe','active'].includes(relationMode)))throw Error('Invalid relation mode');
 if (mode !== 'sic' && mode !== 'sic-fallback') throw new Error('Invalid solver mode');
 const target=process.argv[3]==='auto' ? undefined : Number(process.argv[3]);
 const parallelWorkers=Number(process.argv[5]);
@@ -127,8 +131,12 @@ if (replayChild) {
   }
   process.send({ kind:'result', result }, () => process.disconnect());
 } else for (const code of codes) {
-  console.log(JSON.stringify({game:code,target,status:'started'}));
-  const result=await superviseSicReplay(fileURLToPath(import.meta.url),[code,...process.argv.slice(3)],code);
+  const {campaignCache,requireExecutionAllowed}=await import('./sic-active-receipts.mjs');
+  const {row,origin,remember}=campaignCache(code,target,mode,relationMode,parallelWorkers);
+  if(!row)requireExecutionAllowed(code);
+  console.log(JSON.stringify({game:code,target,status:row?'reused':'started',origin}));
+  const result=row??await superviseSicReplay(fileURLToPath(import.meta.url),[code,...process.argv.slice(3)],code);
+  if(remember)remember(result);
   if(result.levelStats?.length) {
     await appendFile(process.argv[4]+'.levels',result.levelStats.map(level=>JSON.stringify({code,level})).join('\n')+'\n');
   }

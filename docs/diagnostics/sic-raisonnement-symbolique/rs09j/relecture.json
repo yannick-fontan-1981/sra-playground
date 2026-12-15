@@ -1,0 +1,2552 @@
+{
+  "revision": "4eb1be70bf7ae8d0986bc16c4a67c92f41497345",
+  "starts": 57,
+  "stops": [
+    1,
+    2,
+    10,
+    11,
+    17,
+    18,
+    19,
+    33,
+    34,
+    35,
+    36,
+    37,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    58,
+    74,
+    83,
+    84,
+    87,
+    88,
+    91,
+    92,
+    94,
+    95,
+    98,
+    99,
+    100,
+    104,
+    105,
+    108,
+    109,
+    110,
+    111,
+    113,
+    114,
+    119,
+    120,
+    123,
+    124,
+    126,
+    127,
+    131,
+    132,
+    133,
+    134,
+    136,
+    137,
+    141,
+    142,
+    145,
+    149,
+    150,
+    153
+  ],
+  "steps": [
+    {
+      "at": 1,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 0
+    },
+    {
+      "at": 2,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:33,33",
+      "index": 0
+    },
+    {
+      "at": 3,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 0
+    },
+    {
+      "at": 4,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 1
+    },
+    {
+      "at": 5,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 2
+    },
+    {
+      "at": 6,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 3
+    },
+    {
+      "at": 7,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 4
+    },
+    {
+      "at": 8,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 5
+    },
+    {
+      "at": 9,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 6
+    },
+    {
+      "at": 10,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 7
+    },
+    {
+      "at": 11,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:39,30",
+      "index": 0
+    },
+    {
+      "at": 12,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 0
+    },
+    {
+      "at": 13,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 1
+    },
+    {
+      "at": 14,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 2
+    },
+    {
+      "at": 15,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 3
+    },
+    {
+      "at": 16,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 4
+    },
+    {
+      "at": 17,
+      "phase": "intervention",
+      "question": "deposit/581",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 5
+    },
+    {
+      "at": 18,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 19,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:42,30",
+      "index": 0
+    },
+    {
+      "at": 20,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 0
+    },
+    {
+      "at": 21,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 1
+    },
+    {
+      "at": 22,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 2
+    },
+    {
+      "at": 23,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 3
+    },
+    {
+      "at": 24,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 4
+    },
+    {
+      "at": 25,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 5
+    },
+    {
+      "at": 26,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 6
+    },
+    {
+      "at": 27,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 7
+    },
+    {
+      "at": 28,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 8
+    },
+    {
+      "at": 29,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 9
+    },
+    {
+      "at": 30,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 10
+    },
+    {
+      "at": 31,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 11
+    },
+    {
+      "at": 32,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 12
+    },
+    {
+      "at": 33,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 13
+    },
+    {
+      "at": 34,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,33",
+      "index": 0
+    },
+    {
+      "at": 35,
+      "phase": "intervention",
+      "question": "deposit/518",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 0
+    },
+    {
+      "at": 36,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 0
+    },
+    {
+      "at": 37,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:18,30",
+      "index": 0
+    },
+    {
+      "at": 38,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 39,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 1
+    },
+    {
+      "at": 40,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 2
+    },
+    {
+      "at": 41,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 3
+    },
+    {
+      "at": 42,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 4
+    },
+    {
+      "at": 43,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 5
+    },
+    {
+      "at": 44,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 6
+    },
+    {
+      "at": 45,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 7
+    },
+    {
+      "at": 46,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 8
+    },
+    {
+      "at": 47,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 9
+    },
+    {
+      "at": 48,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 10
+    },
+    {
+      "at": 49,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 11
+    },
+    {
+      "at": 50,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 12
+    },
+    {
+      "at": 51,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 13
+    },
+    {
+      "at": 52,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,27",
+      "index": 0
+    },
+    {
+      "at": 53,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 54,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 1
+    },
+    {
+      "at": 55,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:18,30",
+      "index": 0
+    },
+    {
+      "at": 56,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 57,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,27",
+      "index": 0
+    },
+    {
+      "at": 58,
+      "phase": "intervention",
+      "question": "deposit/710",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 59,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 60,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 1
+    },
+    {
+      "at": 61,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 2
+    },
+    {
+      "at": 62,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 3
+    },
+    {
+      "at": 63,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 4
+    },
+    {
+      "at": 64,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 5
+    },
+    {
+      "at": 65,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 6
+    },
+    {
+      "at": 66,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 7
+    },
+    {
+      "at": 67,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 8
+    },
+    {
+      "at": 68,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 9
+    },
+    {
+      "at": 69,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 10
+    },
+    {
+      "at": 70,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 11
+    },
+    {
+      "at": 71,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 12
+    },
+    {
+      "at": 72,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 13
+    },
+    {
+      "at": 73,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 14
+    },
+    {
+      "at": 74,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 15
+    },
+    {
+      "at": 75,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 76,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 1
+    },
+    {
+      "at": 77,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 2
+    },
+    {
+      "at": 78,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 3
+    },
+    {
+      "at": 79,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 4
+    },
+    {
+      "at": 80,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 5
+    },
+    {
+      "at": 81,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 6
+    },
+    {
+      "at": 82,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 7
+    },
+    {
+      "at": 83,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 8
+    },
+    {
+      "at": 84,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,33",
+      "index": 0
+    },
+    {
+      "at": 85,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 86,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 1
+    },
+    {
+      "at": 87,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 2
+    },
+    {
+      "at": 88,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:24,30",
+      "index": 0
+    },
+    {
+      "at": 89,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 0
+    },
+    {
+      "at": 90,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 1
+    },
+    {
+      "at": 91,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 2
+    },
+    {
+      "at": 92,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:24,39",
+      "index": 0
+    },
+    {
+      "at": 93,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 94,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 1
+    },
+    {
+      "at": 95,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,36",
+      "index": 0
+    },
+    {
+      "at": 96,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 97,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 1
+    },
+    {
+      "at": 98,
+      "phase": "intervention",
+      "question": "deposit/777",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 2
+    },
+    {
+      "at": 99,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 100,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:27,36",
+      "index": 0
+    },
+    {
+      "at": 101,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 102,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 1
+    },
+    {
+      "at": 103,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 2
+    },
+    {
+      "at": 104,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 3
+    },
+    {
+      "at": 105,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:24,39",
+      "index": 0
+    },
+    {
+      "at": 106,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 0
+    },
+    {
+      "at": 107,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 1
+    },
+    {
+      "at": 108,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 2
+    },
+    {
+      "at": 109,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,30",
+      "index": 0
+    },
+    {
+      "at": 110,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 111,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,33",
+      "index": 0
+    },
+    {
+      "at": 112,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 0
+    },
+    {
+      "at": 113,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 1
+    },
+    {
+      "at": 114,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:24,30",
+      "index": 0
+    },
+    {
+      "at": 115,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 0
+    },
+    {
+      "at": 116,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 1
+    },
+    {
+      "at": 117,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 2
+    },
+    {
+      "at": 118,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 3
+    },
+    {
+      "at": 119,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 4
+    },
+    {
+      "at": 120,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:18,30",
+      "index": 0
+    },
+    {
+      "at": 121,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 122,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 1
+    },
+    {
+      "at": 123,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 2
+    },
+    {
+      "at": 124,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:24,39",
+      "index": 0
+    },
+    {
+      "at": 125,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 126,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 1
+    },
+    {
+      "at": 127,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,36",
+      "index": 0
+    },
+    {
+      "at": 128,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 129,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 1
+    },
+    {
+      "at": 130,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 2
+    },
+    {
+      "at": 131,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 3
+    },
+    {
+      "at": 132,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:27,36",
+      "index": 0
+    },
+    {
+      "at": 133,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 134,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:24,39",
+      "index": 0
+    },
+    {
+      "at": 135,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 136,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 1
+    },
+    {
+      "at": 137,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:30,39",
+      "index": 0
+    },
+    {
+      "at": 138,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 0
+    },
+    {
+      "at": 139,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 1
+    },
+    {
+      "at": 140,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 2
+    },
+    {
+      "at": 141,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION1",
+      "index": 3
+    },
+    {
+      "at": 142,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:27,36",
+      "index": 0
+    },
+    {
+      "at": 143,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 144,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 1
+    },
+    {
+      "at": 145,
+      "phase": "intervention",
+      "question": "deposit/773",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 2
+    },
+    {
+      "at": 146,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 0
+    },
+    {
+      "at": 147,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 1
+    },
+    {
+      "at": 148,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 2
+    },
+    {
+      "at": 149,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION4",
+      "index": 3
+    },
+    {
+      "at": 150,
+      "phase": "selection",
+      "question": "choose-actor",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION6:21,36",
+      "index": 0
+    },
+    {
+      "at": 151,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION2",
+      "index": 0
+    },
+    {
+      "at": 152,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": false,
+      "credit": false,
+      "matched": true,
+      "command": "ACTION3",
+      "index": 1
+    },
+    {
+      "at": 153,
+      "phase": "preparation",
+      "question": "approach",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "closed": true,
+      "credit": true,
+      "matched": null,
+      "command": "ACTION3",
+      "index": 2
+    }
+  ],
+  "interventions": [
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:427:frame:415ebd30be988d5e",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:1de39a57e2eb43ba",
+      "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+      "proof": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:44:frame:50fe70d27ae3db00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:e0edaeaf2b4b9b88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:32d3edcbc539244c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:410:frame:aca29976fe4cdc4f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:064b73929c01f2b7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3a7b44993ee25b9b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:a7acf7ae6d701d6a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:7b09cc97ad4cebc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:84cd8f406940cc86",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:1026dd700a7adc1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:47:frame:5fd979815317b792"
+      ],
+      "family": "sic_observed_actor_composition",
+      "index": 5,
+      "order": 426,
+      "level": 8,
+      "revision": 427,
+      "command": "ACTION3",
+      "question": "deposit/581",
+      "phase": "intervention",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:428:frame:a2c6b5b928792d9c",
+      "matched": true,
+      "closed": true,
+      "credit": false
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:445:frame:295ea8324740dcef",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:445:frame:295ea8324740dcef",
+      "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+      "proof": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:44:frame:50fe70d27ae3db00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:e0edaeaf2b4b9b88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:32d3edcbc539244c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:410:frame:aca29976fe4cdc4f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:064b73929c01f2b7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3a7b44993ee25b9b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:a7acf7ae6d701d6a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:7b09cc97ad4cebc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:84cd8f406940cc86",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:1026dd700a7adc1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:47:frame:5fd979815317b792",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:428:frame:a2c6b5b928792d9c"
+      ],
+      "family": "sic_observed_actor_composition",
+      "index": 0,
+      "order": 444,
+      "level": 8,
+      "revision": 445,
+      "command": "ACTION1",
+      "question": "deposit/518",
+      "phase": "intervention",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:446:frame:6b5219ac4ca6aaaf",
+      "matched": true,
+      "closed": true,
+      "credit": false
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:468:frame:2d2177f2fd6efd39",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:468:frame:2d2177f2fd6efd39",
+      "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+      "proof": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:44:frame:50fe70d27ae3db00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:e0edaeaf2b4b9b88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:32d3edcbc539244c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:410:frame:aca29976fe4cdc4f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:064b73929c01f2b7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3a7b44993ee25b9b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:a7acf7ae6d701d6a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:7b09cc97ad4cebc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:84cd8f406940cc86",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:1026dd700a7adc1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:47:frame:5fd979815317b792",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:428:frame:a2c6b5b928792d9c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:446:frame:6b5219ac4ca6aaaf"
+      ],
+      "family": "sic_observed_actor_composition",
+      "index": 0,
+      "order": 467,
+      "level": 8,
+      "revision": 468,
+      "command": "ACTION2",
+      "question": "deposit/710",
+      "phase": "intervention",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:469:frame:a63acf5eabf4f86a",
+      "matched": true,
+      "closed": true,
+      "credit": false
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:508:frame:db08105638677037",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:506:frame:c51087c51e560948",
+      "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+      "proof": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:44:frame:50fe70d27ae3db00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:e0edaeaf2b4b9b88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:32d3edcbc539244c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:410:frame:aca29976fe4cdc4f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:064b73929c01f2b7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3a7b44993ee25b9b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:a7acf7ae6d701d6a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:7b09cc97ad4cebc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:84cd8f406940cc86",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:1026dd700a7adc1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:47:frame:5fd979815317b792",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:428:frame:a2c6b5b928792d9c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:446:frame:6b5219ac4ca6aaaf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:469:frame:a63acf5eabf4f86a"
+      ],
+      "family": "sic_observed_actor_composition",
+      "index": 2,
+      "order": 507,
+      "level": 8,
+      "revision": 508,
+      "command": "ACTION4",
+      "question": "deposit/777",
+      "phase": "intervention",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:509:frame:f4355cabf3de20a7",
+      "matched": true,
+      "closed": true,
+      "credit": false
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:555:frame:7683fc395a654a0b",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:553:frame:8bab7f463e38a63c",
+      "origin": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+      "proof": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:44:frame:50fe70d27ae3db00",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:e0edaeaf2b4b9b88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:32d3edcbc539244c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:410:frame:aca29976fe4cdc4f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:064b73929c01f2b7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3a7b44993ee25b9b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:a7acf7ae6d701d6a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:7b09cc97ad4cebc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:84cd8f406940cc86",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:1026dd700a7adc1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:47:frame:5fd979815317b792",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:428:frame:a2c6b5b928792d9c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:446:frame:6b5219ac4ca6aaaf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:469:frame:a63acf5eabf4f86a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:509:frame:f4355cabf3de20a7"
+      ],
+      "family": "sic_observed_actor_composition",
+      "index": 2,
+      "order": 554,
+      "level": 8,
+      "revision": 555,
+      "command": "ACTION3",
+      "question": "deposit/773",
+      "phase": "intervention",
+      "rules": [
+        "C04",
+        "C21",
+        "C28"
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:556:frame:8aa4a76612390569",
+      "matched": true,
+      "closed": true,
+      "credit": false
+    }
+  ]
+}

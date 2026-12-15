@@ -1,0 +1,58 @@
+[
+  {
+    "seq": 4,
+    "rule": {
+      "effect": "oriented-position",
+      "guard": "fixed-receivers-and-actor",
+      "window": 1,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:native:3",
+      "counterexamples": []
+    },
+    "actual": "ACTION6:61,55",
+    "full": {
+      "commands": [
+        "ACTION6:61,55"
+      ],
+      "evidence": [
+        "dial-measurement",
+        "matching-plan",
+        "measured-colour",
+        "position-read",
+        "receiver-colour",
+        "slots",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:native:3"
+      ],
+      "removed": false
+    },
+    "noRule": {
+      "commands": [],
+      "evidence": [],
+      "removed": false
+    },
+    "noProof": {
+      "commands": [],
+      "evidence": [],
+      "removed": true
+    },
+    "foreign": {
+      "commands": [
+        "ACTION6:61,55"
+      ],
+      "evidence": [
+        "dial-measurement",
+        "matching-plan",
+        "measured-colour",
+        "position-read",
+        "receiver-colour",
+        "slots",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:native:3"
+      ],
+      "removed": true
+    },
+    "effect": {
+      "proposed": true,
+      "changed": false,
+      "attributable": false
+    }
+  }
+]

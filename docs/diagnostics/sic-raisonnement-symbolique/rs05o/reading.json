@@ -1,0 +1,2994 @@
+{
+  "checks": 128,
+  "observed": 128,
+  "why": 6,
+  "rows": [
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 1,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:067812d339b78a00",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:067812d339b78a00"
+          ],
+          "text": "Check whether piece 2 at row 13, column 4 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:067812d339b78a00",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b"
+        ],
+        "text": "Piece 2 at row 13, column 4 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 2,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b"
+          ],
+          "text": "Check whether piece 2 moves from row 13, column 4 to row 14, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:153:frame:13db225b7fa1f2aa"
+        ],
+        "text": "Piece 2 moved from row 13, column 4 to row 14, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 3,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:153:frame:13db225b7fa1f2aa"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 4 to row 14, column 9 and the load moves from row 14, column 9 to row 14, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:153:frame:13db225b7fa1f2aa",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:154:frame:c3716b5923b76b7e"
+        ],
+        "text": "Piece 2 moved from row 14, column 4 to row 14, column 9 and the load moved from row 14, column 9 to row 14, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 4,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:154:frame:c3716b5923b76b7e"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 9 to row 15, column 9."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:154:frame:c3716b5923b76b7e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:155:frame:f5d4d9876ddd2eef"
+        ],
+        "text": "Piece 2 moved from row 14, column 9 to row 15, column 9."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 5,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:155:frame:f5d4d9876ddd2eef"
+          ],
+          "text": "Check whether piece 2 moves from row 15, column 9 to row 15, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:155:frame:f5d4d9876ddd2eef",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:156:frame:1f6d24e11a896248"
+        ],
+        "text": "Piece 2 moved from row 15, column 9 to row 15, column 8."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 6,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:156:frame:1f6d24e11a896248"
+          ],
+          "text": "Check whether piece 2 moves from row 15, column 8 to row 15, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:156:frame:1f6d24e11a896248",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:157:frame:0682370b8f5a9be9"
+        ],
+        "text": "Piece 2 moved from row 15, column 8 to row 15, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 7,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:157:frame:0682370b8f5a9be9"
+          ],
+          "text": "Check whether piece 2 moves from row 15, column 7 to row 15, column 6."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:157:frame:0682370b8f5a9be9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:158:frame:54459340b7a247f1"
+        ],
+        "text": "Piece 2 moved from row 15, column 7 to row 15, column 6."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 8,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:158:frame:54459340b7a247f1"
+          ],
+          "text": "Check whether piece 2 moves from row 15, column 6 to row 15, column 5."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:158:frame:54459340b7a247f1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:159:frame:0eb12f45556ddcf3"
+        ],
+        "text": "Piece 2 moved from row 15, column 6 to row 15, column 5."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 9,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:159:frame:0eb12f45556ddcf3"
+          ],
+          "text": "Check whether piece 2 moves from row 15, column 5 to row 14, column 5."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:159:frame:0eb12f45556ddcf3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:160:frame:48788dff9ca1a0bd"
+        ],
+        "text": "Piece 2 moved from row 15, column 5 to row 14, column 5."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 10,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:160:frame:48788dff9ca1a0bd"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 5 to row 13, column 5."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:160:frame:48788dff9ca1a0bd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:161:frame:107c21601e67251b"
+        ],
+        "text": "Piece 2 moved from row 14, column 5 to row 13, column 5."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 11,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:161:frame:107c21601e67251b"
+          ],
+          "text": "Check whether piece 2 moves from row 13, column 5 to row 13, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:161:frame:107c21601e67251b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:162:frame:aee364ee70d91c6e"
+        ],
+        "text": "Piece 2 moved from row 13, column 5 to row 13, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 12,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:162:frame:aee364ee70d91c6e"
+          ],
+          "text": "Check whether piece 2 moves from row 13, column 4 to row 14, column 4 and the load moves from row 14, column 4 to row 13, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:162:frame:aee364ee70d91c6e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:163:frame:10ec630f5c018ce8"
+        ],
+        "text": "Piece 2 moved from row 13, column 4 to row 14, column 4 and the load moved from row 14, column 4 to row 13, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 13,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:163:frame:10ec630f5c018ce8"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 4 to row 14, column 3."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:163:frame:10ec630f5c018ce8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:164:frame:7697a0849916437d"
+        ],
+        "text": "Piece 2 moved from row 14, column 4 to row 14, column 3."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 14,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:164:frame:7697a0849916437d"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 3 to row 13, column 3."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:164:frame:7697a0849916437d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:165:frame:953d0b9b92f9759f"
+        ],
+        "text": "Piece 2 moved from row 14, column 3 to row 13, column 3."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 15,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:165:frame:953d0b9b92f9759f"
+          ],
+          "text": "Check whether piece 2 moves from row 13, column 3 to row 12, column 3."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:165:frame:953d0b9b92f9759f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:166:frame:48f5acfd04bf0694"
+        ],
+        "text": "Piece 2 moved from row 13, column 3 to row 12, column 3."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 16,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:166:frame:48f5acfd04bf0694"
+          ],
+          "text": "Check whether piece 2 moves from row 12, column 3 to row 12, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:166:frame:48f5acfd04bf0694",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:167:frame:a0a16a40d9148285"
+        ],
+        "text": "Piece 2 moved from row 12, column 3 to row 12, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 17,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:152:frame:ad7515a90e24663b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:167:frame:a0a16a40d9148285"
+          ],
+          "text": "Check whether piece 1 moves from row 4, column 4 to row 12, column 4 and piece 2 moves from row 12, column 4 to row 4, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:167:frame:a0a16a40d9148285",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:52ef8f93290b300b"
+        ],
+        "text": "Piece 1 moved from row 4, column 4 to row 12, column 4 and piece 2 moved from row 12, column 4 to row 4, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 18,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:52ef8f93290b300b",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:52ef8f93290b300b"
+          ],
+          "text": "Check whether piece 1 at row 12, column 4 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:168:frame:52ef8f93290b300b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:169:frame:4422fc645aee7b01"
+        ],
+        "text": "Piece 1 at row 12, column 4 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 19,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:169:frame:4422fc645aee7b01",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:169:frame:4422fc645aee7b01"
+          ],
+          "text": "Check whether piece 1 moves from row 12, column 4 to row 11, column 4 and the load moves from row 13, column 4 to row 12, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:169:frame:4422fc645aee7b01",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:170:frame:a6edcc52e844eb26"
+        ],
+        "text": "Piece 1 moved from row 12, column 4 to row 11, column 4 and the load moved from row 13, column 4 to row 12, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 20,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:169:frame:4422fc645aee7b01",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:170:frame:a6edcc52e844eb26"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 4 to row 11, column 3."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:170:frame:a6edcc52e844eb26",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:171:frame:a644fb72939c955f"
+        ],
+        "text": "Piece 1 moved from row 11, column 4 to row 11, column 3."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 21,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:171:frame:a644fb72939c955f",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:171:frame:a644fb72939c955f"
+          ],
+          "text": "Check whether piece 2 at row 4, column 4 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:171:frame:a644fb72939c955f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33"
+        ],
+        "text": "Piece 2 at row 4, column 4 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 22,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33"
+          ],
+          "text": "Check whether piece 2 moves from row 4, column 4 to row 12, column 4 and the load moves from row 12, column 4 to row 4, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:173:frame:0c090c9434963003"
+        ],
+        "text": "Piece 2 moved from row 4, column 4 to row 12, column 4 and the load moved from row 12, column 4 to row 4, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 23,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:173:frame:0c090c9434963003"
+          ],
+          "text": "Check whether piece 2 moves from row 12, column 4 to row 13, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:173:frame:0c090c9434963003",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:174:frame:e511af55fad2c374"
+        ],
+        "text": "Piece 2 moved from row 12, column 4 to row 13, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 24,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:174:frame:e511af55fad2c374"
+          ],
+          "text": "Check whether piece 2 moves from row 13, column 4 to row 14, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:174:frame:e511af55fad2c374",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:175:frame:0c975a332a58b173"
+        ],
+        "text": "Piece 2 moved from row 13, column 4 to row 14, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 25,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:175:frame:0c975a332a58b173"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 4 to row 14, column 5."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:175:frame:0c975a332a58b173",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:176:frame:9c56e2e938e80d02"
+        ],
+        "text": "Piece 2 moved from row 14, column 4 to row 14, column 5."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 26,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:176:frame:9c56e2e938e80d02"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 5 to row 14, column 6."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:176:frame:9c56e2e938e80d02",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:177:frame:bd7a1ec52cd2075d"
+        ],
+        "text": "Piece 2 moved from row 14, column 5 to row 14, column 6."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 27,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:177:frame:bd7a1ec52cd2075d"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 6 to row 14, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:177:frame:bd7a1ec52cd2075d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:178:frame:918ababbb36b7c40"
+        ],
+        "text": "Piece 2 moved from row 14, column 6 to row 14, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 28,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:178:frame:918ababbb36b7c40"
+          ],
+          "text": "Check whether piece 2 moves from row 14, column 7 to row 13, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:178:frame:918ababbb36b7c40",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:179:frame:1b88a02c3677d54a"
+        ],
+        "text": "Piece 2 moved from row 14, column 7 to row 13, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 29,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:179:frame:1b88a02c3677d54a"
+          ],
+          "text": "Check whether piece 2 moves from row 13, column 7 to row 12, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:179:frame:1b88a02c3677d54a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:180:frame:5c11c27f3cdd0748"
+        ],
+        "text": "Piece 2 moved from row 13, column 7 to row 12, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 30,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:180:frame:5c11c27f3cdd0748"
+          ],
+          "text": "Check whether piece 2 moves from row 12, column 7 to row 11, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:180:frame:5c11c27f3cdd0748",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:181:frame:717567892772e72c"
+        ],
+        "text": "Piece 2 moved from row 12, column 7 to row 11, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 31,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:181:frame:717567892772e72c"
+          ],
+          "text": "Check whether piece 2 moves from row 11, column 7 to row 11, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:181:frame:717567892772e72c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:182:frame:1c4e4acccd20a8a4"
+        ],
+        "text": "Piece 2 moved from row 11, column 7 to row 11, column 8."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 32,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:182:frame:1c4e4acccd20a8a4"
+          ],
+          "text": "Check whether piece 2 moves from row 11, column 8 to row 11, column 9."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:182:frame:1c4e4acccd20a8a4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:183:frame:ffc00f27d79d58a1"
+        ],
+        "text": "Piece 2 moved from row 11, column 8 to row 11, column 9."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 33,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:183:frame:ffc00f27d79d58a1"
+          ],
+          "text": "Check whether piece 2 moves from row 11, column 9 to row 11, column 10."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:183:frame:ffc00f27d79d58a1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:184:frame:f444fb8d21343ba5"
+        ],
+        "text": "Piece 2 moved from row 11, column 9 to row 11, column 10."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 34,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:184:frame:f444fb8d21343ba5"
+          ],
+          "text": "Check whether piece 2 moves from row 11, column 10 to row 11, column 11."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:184:frame:f444fb8d21343ba5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:185:frame:e0edf60d5afc5692"
+        ],
+        "text": "Piece 2 moved from row 11, column 10 to row 11, column 11."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 35,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:185:frame:e0edf60d5afc5692"
+          ],
+          "text": "Check whether piece 2 moves from row 11, column 11 to row 11, column 12."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:185:frame:e0edf60d5afc5692",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:186:frame:732210dd7001b8d2"
+        ],
+        "text": "Piece 2 moved from row 11, column 11 to row 11, column 12."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 36,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:186:frame:732210dd7001b8d2"
+          ],
+          "text": "Check whether piece 2 moves from row 11, column 12 to row 11, column 13."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:186:frame:732210dd7001b8d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:187:frame:1bd10b8ff36ef59b"
+        ],
+        "text": "Piece 2 moved from row 11, column 12 to row 11, column 13."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 37,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:172:frame:29e496966f794a33",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:187:frame:1bd10b8ff36ef59b"
+          ],
+          "text": "Check whether piece 2 moves from row 11, column 13 to row 11, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:187:frame:1bd10b8ff36ef59b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3"
+        ],
+        "text": "Piece 2 moved from row 11, column 13 to row 11, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 38,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3"
+          ],
+          "text": "Check whether piece 2 moves from row 11, column 14 to row 10, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:189:frame:3d9c1dcc3d2e4ded"
+        ],
+        "text": "Piece 2 moved from row 11, column 14 to row 10, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 39,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:189:frame:3d9c1dcc3d2e4ded"
+          ],
+          "text": "Check whether piece 2 moves from row 10, column 14 to row 9, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:189:frame:3d9c1dcc3d2e4ded",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:190:frame:a50e26a8dfe00843"
+        ],
+        "text": "Piece 2 moved from row 10, column 14 to row 9, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 40,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:190:frame:a50e26a8dfe00843"
+          ],
+          "text": "Check whether piece 2 moves from row 9, column 14 to row 8, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:190:frame:a50e26a8dfe00843",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:191:frame:2b0f7a3bea0cf177"
+        ],
+        "text": "Piece 2 moved from row 9, column 14 to row 8, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 41,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:191:frame:2b0f7a3bea0cf177"
+          ],
+          "text": "Check whether piece 2 moves from row 8, column 14 to row 7, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:191:frame:2b0f7a3bea0cf177",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:192:frame:990e59ce3f01b539"
+        ],
+        "text": "Piece 2 moved from row 8, column 14 to row 7, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 42,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:192:frame:990e59ce3f01b539"
+          ],
+          "text": "Check whether piece 2 moves from row 7, column 14 to row 7, column 15."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:192:frame:990e59ce3f01b539",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:193:frame:d9bbb4319ee91647"
+        ],
+        "text": "Piece 2 moved from row 7, column 14 to row 7, column 15."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 43,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:193:frame:d9bbb4319ee91647"
+          ],
+          "text": "Check whether piece 2 moves from row 7, column 15 to row 7, column 16 and the passage at row 7, column 11 is open."
+        },
+        {
+          "field": "why",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:193:frame:d9bbb4319ee91647"
+          ],
+          "text": "The passage at row 7, column 11 may depend on the plate at row 7, column 16."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:193:frame:d9bbb4319ee91647",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:194:frame:53ee3d2facae0a38"
+        ],
+        "text": "Piece 2 moved from row 7, column 15 to row 7, column 16 and the passage at row 7, column 11 was open."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 44,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:188:frame:71dd3f4b4a5798b3",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:194:frame:53ee3d2facae0a38"
+          ],
+          "text": "Check whether piece 2 moves from row 7, column 16 to row 7, column 9 and the load moves from row 7, column 9 to row 7, column 16."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:194:frame:53ee3d2facae0a38",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:195:frame:eac9762ebfcac84f"
+        ],
+        "text": "Piece 2 moved from row 7, column 16 to row 7, column 9 and the load moved from row 7, column 9 to row 7, column 16."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 45,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:195:frame:eac9762ebfcac84f",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:195:frame:eac9762ebfcac84f"
+          ],
+          "text": "Check whether piece 1 at row 11, column 3 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:195:frame:eac9762ebfcac84f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590"
+        ],
+        "text": "Piece 1 at row 11, column 3 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 46,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 3 to row 12, column 3."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:197:frame:4d8db81e67c98306"
+        ],
+        "text": "Piece 1 moved from row 11, column 3 to row 12, column 3."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 47,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:197:frame:4d8db81e67c98306"
+          ],
+          "text": "Check whether piece 1 moves from row 12, column 3 to row 13, column 3."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:197:frame:4d8db81e67c98306",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:198:frame:fd24f3c27d094018"
+        ],
+        "text": "Piece 1 moved from row 12, column 3 to row 13, column 3."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 48,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:198:frame:fd24f3c27d094018"
+          ],
+          "text": "Check whether piece 1 moves from row 13, column 3 to row 14, column 3."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:198:frame:fd24f3c27d094018",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:c2d7c95fffaf7052"
+        ],
+        "text": "Piece 1 moved from row 13, column 3 to row 14, column 3."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 49,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:c2d7c95fffaf7052"
+          ],
+          "text": "Check whether piece 1 moves from row 14, column 3 to row 14, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:c2d7c95fffaf7052",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:200:frame:6c6879779ad000ef"
+        ],
+        "text": "Piece 1 moved from row 14, column 3 to row 14, column 4."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 50,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:200:frame:6c6879779ad000ef"
+          ],
+          "text": "Check whether piece 1 moves from row 14, column 4 to row 14, column 5."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:200:frame:6c6879779ad000ef",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:201:frame:498da5bbe35bf97b"
+        ],
+        "text": "Piece 1 moved from row 14, column 4 to row 14, column 5."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 51,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:201:frame:498da5bbe35bf97b"
+          ],
+          "text": "Check whether piece 1 moves from row 14, column 5 to row 14, column 6."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:201:frame:498da5bbe35bf97b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:202:frame:23f213a76460a334"
+        ],
+        "text": "Piece 1 moved from row 14, column 5 to row 14, column 6."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 52,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:202:frame:23f213a76460a334"
+          ],
+          "text": "Check whether piece 1 moves from row 14, column 6 to row 14, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:202:frame:23f213a76460a334",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:203:frame:230448e0f0a4f114"
+        ],
+        "text": "Piece 1 moved from row 14, column 6 to row 14, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 53,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:203:frame:230448e0f0a4f114"
+          ],
+          "text": "Check whether piece 1 moves from row 14, column 7 to row 13, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:203:frame:230448e0f0a4f114",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:204:frame:1382c3cb3cc48262"
+        ],
+        "text": "Piece 1 moved from row 14, column 7 to row 13, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 54,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:204:frame:1382c3cb3cc48262"
+          ],
+          "text": "Check whether piece 1 moves from row 13, column 7 to row 12, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:204:frame:1382c3cb3cc48262",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:205:frame:25835ee5b3965b24"
+        ],
+        "text": "Piece 1 moved from row 13, column 7 to row 12, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 55,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:205:frame:25835ee5b3965b24"
+          ],
+          "text": "Check whether piece 1 moves from row 12, column 7 to row 11, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:205:frame:25835ee5b3965b24",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:206:frame:e455f6ee5fde9442"
+        ],
+        "text": "Piece 1 moved from row 12, column 7 to row 11, column 7."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 56,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:206:frame:e455f6ee5fde9442"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 7 to row 11, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:206:frame:e455f6ee5fde9442",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:207:frame:6367d85bb046a621"
+        ],
+        "text": "Piece 1 moved from row 11, column 7 to row 11, column 8."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 57,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:207:frame:6367d85bb046a621"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 8 to row 11, column 9."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:207:frame:6367d85bb046a621",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:208:frame:6c182f9046d5561b"
+        ],
+        "text": "Piece 1 moved from row 11, column 8 to row 11, column 9."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 58,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:208:frame:6c182f9046d5561b"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 9 to row 11, column 10."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:208:frame:6c182f9046d5561b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:209:frame:c32a9db270a06843"
+        ],
+        "text": "Piece 1 moved from row 11, column 9 to row 11, column 10."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 59,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:209:frame:c32a9db270a06843"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 10 to row 11, column 11."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:209:frame:c32a9db270a06843",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:210:frame:e1a810d6e06bcc4a"
+        ],
+        "text": "Piece 1 moved from row 11, column 10 to row 11, column 11."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 60,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:210:frame:e1a810d6e06bcc4a"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 11 to row 11, column 12."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:210:frame:e1a810d6e06bcc4a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:211:frame:225825408ecd15a4"
+        ],
+        "text": "Piece 1 moved from row 11, column 11 to row 11, column 12."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 61,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:196:frame:ff846fa432b9a590",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:211:frame:225825408ecd15a4"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 12 to row 11, column 13."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:211:frame:225825408ecd15a4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:212:frame:9e680ff47f6b40c1"
+        ],
+        "text": "Piece 1 moved from row 11, column 12 to row 11, column 13."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 62,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:212:frame:9e680ff47f6b40c1",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:212:frame:9e680ff47f6b40c1"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 13 to row 11, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:212:frame:9e680ff47f6b40c1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:213:frame:06f5865cd115d919"
+        ],
+        "text": "Piece 1 moved from row 11, column 13 to row 11, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 63,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:212:frame:9e680ff47f6b40c1",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:213:frame:06f5865cd115d919"
+          ],
+          "text": "Check whether piece 1 moves from row 11, column 14 to row 10, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:213:frame:06f5865cd115d919",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:214:frame:c91d9c0aa67b7070"
+        ],
+        "text": "Piece 1 moved from row 11, column 14 to row 10, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 64,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:212:frame:9e680ff47f6b40c1",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:214:frame:c91d9c0aa67b7070"
+          ],
+          "text": "Check whether piece 1 moves from row 10, column 14 to row 9, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:214:frame:c91d9c0aa67b7070",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:215:frame:7a25ed3e0dd95199"
+        ],
+        "text": "Piece 1 moved from row 10, column 14 to row 9, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 65,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:212:frame:9e680ff47f6b40c1",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:215:frame:7a25ed3e0dd95199"
+          ],
+          "text": "Check whether piece 1 moves from row 9, column 14 to row 8, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:215:frame:7a25ed3e0dd95199",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:216:frame:d3dbd9789985158b"
+        ],
+        "text": "Piece 1 moved from row 9, column 14 to row 8, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 66,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:212:frame:9e680ff47f6b40c1",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:216:frame:d3dbd9789985158b"
+          ],
+          "text": "Check whether piece 1 moves from row 8, column 14 to row 7, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:216:frame:d3dbd9789985158b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:217:frame:36363e2f2712fb95"
+        ],
+        "text": "Piece 1 moved from row 8, column 14 to row 7, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 67,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:217:frame:36363e2f2712fb95",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:217:frame:36363e2f2712fb95"
+          ],
+          "text": "Check whether piece 2 at row 7, column 9 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:217:frame:36363e2f2712fb95",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:218:frame:4b90fc471455fce8"
+        ],
+        "text": "Piece 2 at row 7, column 9 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 68,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:218:frame:4b90fc471455fce8",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:218:frame:4b90fc471455fce8"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 14 to row 7, column 9 and piece 2 moves from row 7, column 9 to row 7, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:218:frame:4b90fc471455fce8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:219:frame:0595a2df3e694fc9"
+        ],
+        "text": "Piece 1 moved from row 7, column 14 to row 7, column 9 and piece 2 moved from row 7, column 9 to row 7, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 69,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:218:frame:4b90fc471455fce8",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:219:frame:0595a2df3e694fc9"
+          ],
+          "text": "Check whether piece 2 moves from row 7, column 14 to row 6, column 14 and the passage at row 5, column 17 is open."
+        },
+        {
+          "field": "why",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:219:frame:0595a2df3e694fc9"
+          ],
+          "text": "The passage at row 5, column 17 may depend on the plate at row 6, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:219:frame:0595a2df3e694fc9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:220:frame:5cb88f032db4f59e"
+        ],
+        "text": "Piece 2 moved from row 7, column 14 to row 6, column 14 and the passage at row 5, column 17 was open."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 70,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:220:frame:5cb88f032db4f59e",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:220:frame:5cb88f032db4f59e"
+          ],
+          "text": "Check whether piece 1 at row 7, column 9 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:220:frame:5cb88f032db4f59e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:221:frame:b63dd39691d995dc"
+        ],
+        "text": "Piece 1 at row 7, column 9 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 71,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:221:frame:b63dd39691d995dc",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:221:frame:b63dd39691d995dc"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 9 to row 7, column 10."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:221:frame:b63dd39691d995dc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:222:frame:af95d77665aa5646"
+        ],
+        "text": "Piece 1 moved from row 7, column 9 to row 7, column 10."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 72,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:221:frame:b63dd39691d995dc",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:222:frame:af95d77665aa5646"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 10 to row 7, column 11."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:222:frame:af95d77665aa5646",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:223:frame:61ae7b5232716e0d"
+        ],
+        "text": "Piece 1 moved from row 7, column 10 to row 7, column 11."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 73,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:221:frame:b63dd39691d995dc",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:223:frame:61ae7b5232716e0d"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 11 to row 7, column 12."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:223:frame:61ae7b5232716e0d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:224:frame:13a946b48b0af6d2"
+        ],
+        "text": "Piece 1 moved from row 7, column 11 to row 7, column 12."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 74,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:221:frame:b63dd39691d995dc",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:224:frame:13a946b48b0af6d2"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 12 to row 7, column 13."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:224:frame:13a946b48b0af6d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:225:frame:c519e1129a7e5f50"
+        ],
+        "text": "Piece 1 moved from row 7, column 12 to row 7, column 13."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 75,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:221:frame:b63dd39691d995dc",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:225:frame:c519e1129a7e5f50"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 13 to row 7, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:225:frame:c519e1129a7e5f50",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:226:frame:5962e2bd6b1a0ffd"
+        ],
+        "text": "Piece 1 moved from row 7, column 13 to row 7, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 76,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:226:frame:5962e2bd6b1a0ffd",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:226:frame:5962e2bd6b1a0ffd"
+          ],
+          "text": "Check whether piece 2 at row 6, column 14 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:226:frame:5962e2bd6b1a0ffd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:227:frame:f14ac9851a49ef21"
+        ],
+        "text": "Piece 2 at row 6, column 14 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 77,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:227:frame:f14ac9851a49ef21",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:227:frame:f14ac9851a49ef21"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 14 to row 6, column 14 and piece 2 moves from row 6, column 14 to row 7, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:227:frame:f14ac9851a49ef21",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:228:frame:7089cfc70da9352d"
+        ],
+        "text": "Piece 1 moved from row 7, column 14 to row 6, column 14 and piece 2 moved from row 6, column 14 to row 7, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 78,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:227:frame:f14ac9851a49ef21",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:228:frame:7089cfc70da9352d"
+          ],
+          "text": "Check whether piece 2 moves from row 7, column 14 to row 7, column 16 and the load moves from row 7, column 16 to row 7, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:228:frame:7089cfc70da9352d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:229:frame:256568d5b4c0ca81"
+        ],
+        "text": "Piece 2 moved from row 7, column 14 to row 7, column 16 and the load moved from row 7, column 16 to row 7, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 79,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:229:frame:256568d5b4c0ca81",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:229:frame:256568d5b4c0ca81"
+          ],
+          "text": "Check whether piece 1 at row 6, column 14 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:229:frame:256568d5b4c0ca81",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:230:frame:c01f69a424c20fa7"
+        ],
+        "text": "Piece 1 at row 6, column 14 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 80,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:230:frame:c01f69a424c20fa7",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:230:frame:c01f69a424c20fa7"
+          ],
+          "text": "Check whether piece 1 moves from row 6, column 14 to row 5, column 14 and the load moves from row 7, column 14 to row 6, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:230:frame:c01f69a424c20fa7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:231:frame:27539f921e986ff6"
+        ],
+        "text": "Piece 1 moved from row 6, column 14 to row 5, column 14 and the load moved from row 7, column 14 to row 6, column 14."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 81,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:230:frame:c01f69a424c20fa7",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:231:frame:27539f921e986ff6"
+          ],
+          "text": "Check whether piece 1 moves from row 5, column 14 to row 5, column 15."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:231:frame:27539f921e986ff6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:232:frame:4f9affc8f1753773"
+        ],
+        "text": "Piece 1 moved from row 5, column 14 to row 5, column 15."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 82,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:230:frame:c01f69a424c20fa7",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:232:frame:4f9affc8f1753773"
+          ],
+          "text": "Check whether piece 1 moves from row 5, column 15 to row 6, column 15."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:232:frame:4f9affc8f1753773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:233:frame:7830cb083a561906"
+        ],
+        "text": "Piece 1 moved from row 5, column 15 to row 6, column 15."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 83,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:230:frame:c01f69a424c20fa7",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:233:frame:7830cb083a561906"
+          ],
+          "text": "Check whether piece 1 moves from row 6, column 15 to row 7, column 15."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:233:frame:7830cb083a561906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:234:frame:28d9eecce9fac042"
+        ],
+        "text": "Piece 1 moved from row 6, column 15 to row 7, column 15."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 84,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:234:frame:28d9eecce9fac042",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:234:frame:28d9eecce9fac042"
+          ],
+          "text": "Check whether piece 2 at row 7, column 16 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:234:frame:28d9eecce9fac042",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:235:frame:9465a7c53c3d07b4"
+        ],
+        "text": "Piece 2 at row 7, column 16 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 85,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:235:frame:9465a7c53c3d07b4",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:235:frame:9465a7c53c3d07b4"
+          ],
+          "text": "Check whether piece 2 moves from row 7, column 16 to row 7, column 17 and the passage at row 7, column 11 is closed."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:235:frame:9465a7c53c3d07b4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:236:frame:365ad17ae03c7d08"
+        ],
+        "text": "Piece 2 moved from row 7, column 16 to row 7, column 17 and the passage at row 7, column 11 was closed."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 86,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:236:frame:365ad17ae03c7d08",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:236:frame:365ad17ae03c7d08"
+          ],
+          "text": "Check whether piece 1 at row 7, column 15 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:236:frame:365ad17ae03c7d08",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:237:frame:45e9d7ddb042f038"
+        ],
+        "text": "Piece 1 at row 7, column 15 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 87,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:237:frame:45e9d7ddb042f038",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:237:frame:45e9d7ddb042f038"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 15 to row 7, column 16 and the passage at row 7, column 11 is open."
+        },
+        {
+          "field": "why",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:237:frame:45e9d7ddb042f038"
+          ],
+          "text": "The passage at row 7, column 11 may depend on the plate at row 7, column 16."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:237:frame:45e9d7ddb042f038",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:238:frame:0a8a8327cd1d8fd4"
+        ],
+        "text": "Piece 1 moved from row 7, column 15 to row 7, column 16 and the passage at row 7, column 11 was open."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 88,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:237:frame:45e9d7ddb042f038",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:238:frame:0a8a8327cd1d8fd4"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 16 to row 6, column 16 and the passage at row 7, column 11 is closed."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:238:frame:0a8a8327cd1d8fd4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:239:frame:02131ccc6fc9eab9"
+        ],
+        "text": "Piece 1 moved from row 7, column 16 to row 6, column 16 and the passage at row 7, column 11 was closed."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 89,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:237:frame:45e9d7ddb042f038",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:239:frame:02131ccc6fc9eab9"
+          ],
+          "text": "Check whether piece 1 moves from row 6, column 16 to row 6, column 17."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:239:frame:02131ccc6fc9eab9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:240:frame:3befa40fbde23520"
+        ],
+        "text": "Piece 1 moved from row 6, column 16 to row 6, column 17."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 90,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:240:frame:3befa40fbde23520",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:240:frame:3befa40fbde23520"
+          ],
+          "text": "Check whether piece 1 moves from row 6, column 17 to row 5, column 17 and piece 2 moves from row 7, column 17 to row 6, column 17."
+        },
+        {
+          "field": "why",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:240:frame:3befa40fbde23520"
+          ],
+          "text": "2 routes should cost 95 commands each and 1 following command depends on the result of the test."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:240:frame:3befa40fbde23520",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:241:frame:a9b97d92632d3518"
+        ],
+        "text": "Piece 1 moved from row 6, column 17 to row 5, column 17 and piece 2 moved from row 7, column 17 to row 6, column 17."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 91,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:241:frame:a9b97d92632d3518",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:241:frame:a9b97d92632d3518"
+          ],
+          "text": "Check whether piece 1 moves from row 5, column 17 to row 4, column 17 and piece 2 moves from row 6, column 17 to row 5, column 17."
+        },
+        {
+          "field": "why",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:240:frame:3befa40fbde23520",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:241:frame:a9b97d92632d3518"
+          ],
+          "text": "Piece 1 pulled piece 2 from row 7, column 17 to row 6, column 17."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:241:frame:a9b97d92632d3518",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:242:frame:f63c01183f03b223"
+        ],
+        "text": "Piece 1 moved from row 5, column 17 to row 4, column 17 and piece 2 moved from row 6, column 17 to row 5, column 17."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 92,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:241:frame:a9b97d92632d3518",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:242:frame:f63c01183f03b223"
+          ],
+          "text": "Check whether piece 1 moves from row 4, column 17 to row 4, column 18."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:242:frame:f63c01183f03b223",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:243:frame:46ad7978b6c3396f"
+        ],
+        "text": "Piece 1 moved from row 4, column 17 to row 4, column 18."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 93,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:243:frame:46ad7978b6c3396f",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:243:frame:46ad7978b6c3396f"
+          ],
+          "text": "Check whether piece 2 at row 5, column 17 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:243:frame:46ad7978b6c3396f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:244:frame:8b13b48d4dc9757a"
+        ],
+        "text": "Piece 2 at row 5, column 17 was active."
+      }
+    },
+    {
+      "code": "SS13",
+      "level": 3,
+      "step": 94,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:244:frame:8b13b48d4dc9757a",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:244:frame:8b13b48d4dc9757a"
+          ],
+          "text": "Check whether piece 2 moves from row 5, column 17 to row 4, column 17."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:244:frame:8b13b48d4dc9757a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:245:frame:2301fc2c03af0e73"
+        ],
+        "text": "Level 3 was complete."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 1,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:398e3ed79d87fa78",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:398e3ed79d87fa78"
+          ],
+          "text": "Check whether piece 1 at row 9, column 5 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:398e3ed79d87fa78",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:49:frame:7831de4c9e145eeb"
+        ],
+        "text": "Piece 1 at row 9, column 5 was active."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 2,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:49:frame:7831de4c9e145eeb",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:49:frame:7831de4c9e145eeb"
+          ],
+          "text": "Check whether piece 1 moves from row 9, column 5 to row 9, column 6 and the load moves from row 7, column 5 to row 7, column 6."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:49:frame:7831de4c9e145eeb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1"
+        ],
+        "text": "Piece 1 moved from row 9, column 5 to row 9, column 6 and the load moved from row 7, column 5 to row 7, column 6."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 3,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:49:frame:7831de4c9e145eeb",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1"
+          ],
+          "text": "Check whether piece 1 moves from row 9, column 6 to row 9, column 7 and the load moves from row 7, column 6 to row 7, column 7 and the passage at row 5, column 11 is open."
+        },
+        {
+          "field": "why",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1"
+          ],
+          "text": "The passage at row 5, column 11 may depend on the plate at row 7, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:51:frame:5449504b33b27814"
+        ],
+        "text": "Piece 1 moved from row 9, column 6 to row 9, column 7 and the load moved from row 7, column 6 to row 7, column 7 and the passage at row 5, column 11 was open."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 4,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:51:frame:5449504b33b27814",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:51:frame:5449504b33b27814"
+          ],
+          "text": "Check whether piece 2 at row 4, column 3 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:51:frame:5449504b33b27814",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803"
+        ],
+        "text": "Piece 2 at row 4, column 3 was active."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 5,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803"
+          ],
+          "text": "Check whether piece 2 moves from row 4, column 3 to row 5, column 3."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:53:frame:f750bade1dbb0ef7"
+        ],
+        "text": "Piece 2 moved from row 4, column 3 to row 5, column 3."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 6,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:53:frame:f750bade1dbb0ef7"
+          ],
+          "text": "Check whether piece 2 moves from row 5, column 3 to row 5, column 4."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:53:frame:f750bade1dbb0ef7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:59fb60d7fadcb079"
+        ],
+        "text": "Piece 2 moved from row 5, column 3 to row 5, column 4."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 7,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:59fb60d7fadcb079"
+          ],
+          "text": "Check whether piece 2 moves from row 5, column 4 to row 5, column 5."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:59fb60d7fadcb079",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:55:frame:55b9b376e65de9de"
+        ],
+        "text": "Piece 2 moved from row 5, column 4 to row 5, column 5."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 8,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:55:frame:55b9b376e65de9de"
+          ],
+          "text": "Check whether piece 2 moves from row 5, column 5 to row 5, column 6."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:55:frame:55b9b376e65de9de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:56:frame:a2172b418afce858"
+        ],
+        "text": "Piece 2 moved from row 5, column 5 to row 5, column 6."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 9,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:56:frame:a2172b418afce858"
+          ],
+          "text": "Check whether piece 2 moves from row 5, column 6 to row 6, column 6."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:56:frame:a2172b418afce858",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:57:frame:21fff97fdb8fc636"
+        ],
+        "text": "Piece 2 moved from row 5, column 6 to row 6, column 6."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 10,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:57:frame:21fff97fdb8fc636"
+          ],
+          "text": "Check whether piece 2 moves from row 6, column 6 to row 7, column 6."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:57:frame:21fff97fdb8fc636",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:551648548cbe4aaa"
+        ],
+        "text": "Piece 2 moved from row 6, column 6 to row 7, column 6."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 11,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:551648548cbe4aaa"
+          ],
+          "text": "Check whether piece 2 moves from row 7, column 6 to row 8, column 6."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:551648548cbe4aaa",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:59:frame:8b357e1892d023d2"
+        ],
+        "text": "Piece 2 moved from row 7, column 6 to row 8, column 6."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 12,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:59:frame:8b357e1892d023d2"
+          ],
+          "text": "Check whether piece 2 moves from row 8, column 6 to row 8, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:59:frame:8b357e1892d023d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:60:frame:a715f4a049533318"
+        ],
+        "text": "Piece 2 moved from row 8, column 6 to row 8, column 7."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 13,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:60:frame:a715f4a049533318"
+          ],
+          "text": "Check whether piece 1 moves from row 9, column 7 to row 8, column 7 and piece 2 moves from row 8, column 7 to row 9, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:60:frame:a715f4a049533318",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:1b87ff0c4c3bed3d"
+        ],
+        "text": "Piece 1 moved from row 9, column 7 to row 8, column 7 and piece 2 moved from row 8, column 7 to row 9, column 7."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 14,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:1b87ff0c4c3bed3d"
+          ],
+          "text": "Check whether piece 2 moves from row 9, column 7 to row 9, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:1b87ff0c4c3bed3d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:62:frame:b2a3e8f96952f46d"
+        ],
+        "text": "Piece 2 moved from row 9, column 7 to row 9, column 8."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 15,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:62:frame:b2a3e8f96952f46d"
+          ],
+          "text": "Check whether piece 2 moves from row 9, column 8 to row 8, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:62:frame:b2a3e8f96952f46d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:63:frame:1f9429b268aeee9a"
+        ],
+        "text": "Piece 2 moved from row 9, column 8 to row 8, column 8."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 16,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:63:frame:1f9429b268aeee9a"
+          ],
+          "text": "Check whether piece 2 moves from row 8, column 8 to row 8, column 9."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:63:frame:1f9429b268aeee9a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:58331bbee32d38c5"
+        ],
+        "text": "Piece 2 moved from row 8, column 8 to row 8, column 9."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 17,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:58331bbee32d38c5"
+          ],
+          "text": "Check whether piece 2 moves from row 8, column 9 to row 8, column 10."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:58331bbee32d38c5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:65:frame:cf77b7ac3f894bae"
+        ],
+        "text": "Piece 2 moved from row 8, column 9 to row 8, column 10."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 18,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:65:frame:cf77b7ac3f894bae"
+          ],
+          "text": "Check whether piece 1 moves from row 8, column 7 to row 8, column 10 and piece 2 moves from row 8, column 10 to row 8, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:65:frame:cf77b7ac3f894bae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:bdfe0fbe2e1281ae"
+        ],
+        "text": "Piece 1 moved from row 8, column 7 to row 8, column 10 and piece 2 moved from row 8, column 10 to row 8, column 7."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 19,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:bdfe0fbe2e1281ae"
+          ],
+          "text": "Check whether piece 2 moves from row 8, column 7 to row 9, column 7."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:bdfe0fbe2e1281ae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:67:frame:de2e76832d1ae2b9"
+        ],
+        "text": "Piece 2 moved from row 8, column 7 to row 9, column 7."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 20,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:67:frame:de2e76832d1ae2b9"
+          ],
+          "text": "Check whether piece 2 moves from row 9, column 7 to row 9, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:67:frame:de2e76832d1ae2b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:68:frame:6e2cf7f9086cbfb2"
+        ],
+        "text": "Piece 2 moved from row 9, column 7 to row 9, column 8."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 21,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:68:frame:6e2cf7f9086cbfb2",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:68:frame:6e2cf7f9086cbfb2"
+          ],
+          "text": "Check whether piece 2 moves from row 9, column 8 to row 8, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:68:frame:6e2cf7f9086cbfb2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:7ebf5f5aeb171205"
+        ],
+        "text": "Piece 2 moved from row 9, column 8 to row 8, column 8."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 22,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:7ebf5f5aeb171205",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:7ebf5f5aeb171205"
+          ],
+          "text": "Check whether piece 1 at row 8, column 10 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:7ebf5f5aeb171205",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0"
+        ],
+        "text": "Piece 1 at row 8, column 10 was active."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 23,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0"
+          ],
+          "text": "Check whether piece 1 moves from row 8, column 10 to row 7, column 10 and piece 2 moves from row 8, column 8 to row 7, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:a030a9e516b25d64"
+        ],
+        "text": "Piece 1 moved from row 8, column 10 to row 7, column 10 and piece 2 moved from row 8, column 8 to row 7, column 8."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 24,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:a030a9e516b25d64"
+          ],
+          "text": "Check whether piece 1 moves from row 7, column 10 to row 6, column 10 and piece 2 moves from row 7, column 8 to row 6, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:a030a9e516b25d64",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:72:frame:19c7b48364fb2419"
+        ],
+        "text": "Piece 1 moved from row 7, column 10 to row 6, column 10 and piece 2 moved from row 7, column 8 to row 6, column 8."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 25,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:72:frame:19c7b48364fb2419"
+          ],
+          "text": "Check whether piece 1 moves from row 6, column 10 to row 5, column 10 and piece 2 moves from row 6, column 8 to row 5, column 8."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:72:frame:19c7b48364fb2419",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:73:frame:2b9724c880ee578a"
+        ],
+        "text": "Piece 1 moved from row 6, column 10 to row 5, column 10 and piece 2 moved from row 6, column 8 to row 5, column 8."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 26,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:73:frame:2b9724c880ee578a"
+          ],
+          "text": "Check whether piece 1 moves from row 5, column 10 to row 5, column 11 and piece 2 moves from row 5, column 8 to row 5, column 9."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:73:frame:2b9724c880ee578a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:74:frame:47b6c1bd6e2075f2"
+        ],
+        "text": "Piece 1 moved from row 5, column 10 to row 5, column 11 and piece 2 moved from row 5, column 8 to row 5, column 9."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 27,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:74:frame:47b6c1bd6e2075f2"
+          ],
+          "text": "Check whether piece 1 moves from row 5, column 11 to row 5, column 12 and piece 2 moves from row 5, column 9 to row 5, column 10."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:74:frame:47b6c1bd6e2075f2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:75:frame:83ee74eaf744dd0f"
+        ],
+        "text": "Piece 1 moved from row 5, column 11 to row 5, column 12 and piece 2 moved from row 5, column 9 to row 5, column 10."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 28,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:75:frame:83ee74eaf744dd0f"
+          ],
+          "text": "Check whether piece 1 moves from row 5, column 12 to row 5, column 13 and piece 2 moves from row 5, column 10 to row 5, column 11."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:75:frame:83ee74eaf744dd0f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:cda4da31ded3ec4b"
+        ],
+        "text": "Piece 1 moved from row 5, column 12 to row 5, column 13 and piece 2 moved from row 5, column 10 to row 5, column 11."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 29,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:cda4da31ded3ec4b"
+          ],
+          "text": "Check whether piece 1 moves from row 5, column 13 to row 5, column 14 and piece 2 moves from row 5, column 11 to row 5, column 12."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:cda4da31ded3ec4b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:77:frame:118f98bcc359a48a"
+        ],
+        "text": "Piece 1 moved from row 5, column 13 to row 5, column 14 and piece 2 moved from row 5, column 11 to row 5, column 12."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 30,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:77:frame:118f98bcc359a48a"
+          ],
+          "text": "Check whether piece 1 moves from row 5, column 14 to row 5, column 15 and piece 2 moves from row 5, column 12 to row 5, column 13."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:77:frame:118f98bcc359a48a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:78:frame:7f61c31b7f107bdf"
+        ],
+        "text": "Piece 1 moved from row 5, column 14 to row 5, column 15 and piece 2 moved from row 5, column 12 to row 5, column 13."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 31,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:78:frame:7f61c31b7f107bdf",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:78:frame:7f61c31b7f107bdf"
+          ],
+          "text": "Check whether piece 2 at row 5, column 13 is active."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:78:frame:7f61c31b7f107bdf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:79:frame:3f7e0e9e08439b6d"
+        ],
+        "text": "Piece 2 at row 5, column 13 was active."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 32,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:79:frame:3f7e0e9e08439b6d",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:79:frame:3f7e0e9e08439b6d"
+          ],
+          "text": "Check whether piece 2 moves from row 5, column 13 to row 6, column 13."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:79:frame:3f7e0e9e08439b6d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:80:frame:2a7b6f3bf3eb0d40"
+        ],
+        "text": "Piece 2 moved from row 5, column 13 to row 6, column 13."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 33,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:79:frame:3f7e0e9e08439b6d",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:80:frame:2a7b6f3bf3eb0d40"
+          ],
+          "text": "Check whether piece 2 moves from row 6, column 13 to row 6, column 14."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:80:frame:2a7b6f3bf3eb0d40",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:81:frame:76ebde36771aadff"
+        ],
+        "text": "Piece 2 moved from row 6, column 13 to row 6, column 14."
+      }
+    },
+    {
+      "code": "SS15",
+      "level": 2,
+      "step": 34,
+      "plan": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:79:frame:3f7e0e9e08439b6d",
+      "before": [
+        {
+          "field": "check",
+          "sources": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:81:frame:76ebde36771aadff"
+          ],
+          "text": "Check whether piece 2 moves from row 6, column 14 to row 6, column 15."
+        }
+      ],
+      "after": {
+        "field": "observed",
+        "sources": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:81:frame:76ebde36771aadff",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:82:frame:950d4b1036b148da"
+        ],
+        "text": "Level 2 was complete."
+      }
+    }
+  ]
+}

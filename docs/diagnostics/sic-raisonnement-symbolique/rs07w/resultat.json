@@ -1,0 +1,69 @@
+{
+  "code": "CATL",
+  "trace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+  "actions": 48,
+  "levels": 6,
+  "counts": {
+    "aliases": 40,
+    "single": 8,
+    "measured": 48
+  },
+  "samples": [
+    {
+      "step": 1,
+      "level": 1,
+      "predicates": 2,
+      "supports": 1,
+      "why": "1 compatible rule fits all 20 examples. A compatible rule selects the purple label when the sequence contains a red symbol. This sequence contains 1 red symbol. This condition holds, so this rule selects the purple label at pixel (44, 53).",
+      "expected": "Select the purple label at pixel (44, 53). Check whether the game shows the next sequence or the game completes this level."
+    },
+    {
+      "step": 2,
+      "level": 1,
+      "predicates": 2,
+      "supports": 1,
+      "why": "The examples stay unchanged. 1 compatible rule fits all 20 examples. A compatible rule selects the purple label when the sequence contains a red symbol. This sequence contains 0 red symbols. This condition does not hold, so this rule selects the orange label at pixel (57, 53).",
+      "expected": "The counter has 1 of 8 filled marks. Check whether the next mark becomes orange. 2 of 8 marks should be filled. Check whether the game shows the next sequence."
+    },
+    {
+      "step": 9,
+      "level": 2,
+      "predicates": 2,
+      "supports": 1,
+      "why": "1 compatible rule fits all 20 examples. A compatible rule selects the purple label when the first symbol and the last symbol have the same color. The first symbol and the last symbol have different colors. This condition does not hold, so this rule selects the orange label at pixel (57, 53).",
+      "expected": "Select the orange label at pixel (57, 53). Check whether the game shows the next sequence or the game completes this level."
+    },
+    {
+      "step": 17,
+      "level": 3,
+      "predicates": 1,
+      "supports": 1,
+      "why": "1 compatible rule fits all 20 examples. The rule selects the purple label when the sequence contains exactly 2 cyan symbols. This sequence contains 2 cyan symbols. This condition holds, so this rule selects the purple label at pixel (44, 53).",
+      "expected": "Select the purple label at pixel (44, 53). Check whether the game shows the next sequence or the game completes this level."
+    },
+    {
+      "step": 25,
+      "level": 4,
+      "predicates": 2,
+      "supports": 1,
+      "why": "1 compatible rule fits all 20 examples. A compatible rule selects the purple label when each pair of the adjacent symbols contains 2 different colors. An adjacent pair of the symbols shares the same color. This condition does not hold, so this rule selects the orange label at pixel (57, 53).",
+      "expected": "Select the orange label at pixel (57, 53). Check whether the game shows the next sequence or the game completes this level."
+    },
+    {
+      "step": 33,
+      "level": 5,
+      "predicates": 2,
+      "supports": 1,
+      "why": "1 compatible rule fits all 20 examples. A compatible rule selects the purple label when the symbols of each color occupy consecutive positions. The symbols of each color occupy consecutive positions. This condition holds, so this rule selects the purple label at pixel (44, 53).",
+      "expected": "Select the purple label at pixel (44, 53). Check whether the game shows the next sequence or the game completes this level."
+    },
+    {
+      "step": 41,
+      "level": 6,
+      "predicates": 2,
+      "supports": 1,
+      "why": "1 compatible rule fits all 20 examples. The rule selects the purple label when the first symbol and the last symbol have the same color and the sequence contains exactly 1 yellow symbol. The first symbol and the last symbol have different colors. This sequence contains 1 yellow symbol. This condition does not hold, so this rule selects the orange label at pixel (57, 53).",
+      "expected": "Select the orange label at pixel (57, 53). Check whether the game shows the next sequence or the game completes this level."
+    }
+  ]
+}

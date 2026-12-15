@@ -1,0 +1,270 @@
+{
+  "levels": [
+    6,
+    10,
+    14,
+    30
+  ],
+  "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+  "cut": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e",
+  "checks": [
+    {
+      "step": 1,
+      "phase": "select",
+      "index": 0,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b98de996d71bd158",
+      "question": {
+        "id": "C04",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b98de996d71bd158",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b98de996d71bd158",
+            "terms": [
+              "mesuré",
+              "piece/0/1",
+              "width",
+              "7"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b98de996d71bd158",
+            "terms": [
+              "transformation",
+              "transfer/0",
+              "piece/0/1"
+            ]
+          }
+        ],
+        "probe": [
+          "appliquer",
+          "transfer/0",
+          "piece/0/1"
+        ],
+        "forecasts": [
+          [
+            "valeurConservée",
+            "piece/0/1",
+            "width",
+            "7"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "phase": "deposit",
+      "index": 0,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:dd9089663f52e835",
+      "question": {
+        "id": "C04",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:dd9089663f52e835",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:dd9089663f52e835",
+            "terms": [
+              "mesuré",
+              "piece/0/1",
+              "width",
+              "7"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:dd9089663f52e835",
+            "terms": [
+              "transformation",
+              "transfer/0",
+              "piece/0/1"
+            ]
+          }
+        ],
+        "probe": [
+          "appliquer",
+          "transfer/0",
+          "piece/0/1"
+        ],
+        "forecasts": [
+          [
+            "valeurConservée",
+            "piece/0/1",
+            "width",
+            "7"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "phase": "select",
+      "index": 0,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+      "question": {
+        "id": "C04",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+            "terms": [
+              "mesuré",
+              "piece/0/0",
+              "width",
+              "11"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+            "terms": [
+              "transformation",
+              "transfer/0",
+              "piece/0/0"
+            ]
+          }
+        ],
+        "probe": [
+          "appliquer",
+          "transfer/0",
+          "piece/0/0"
+        ],
+        "forecasts": [
+          [
+            "valeurConservée",
+            "piece/0/0",
+            "width",
+            "11"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "phase": "deposit",
+      "index": 0,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:4bb62ad2067a6d80",
+      "question": {
+        "id": "C04",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:4bb62ad2067a6d80",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:4bb62ad2067a6d80",
+            "terms": [
+              "mesuré",
+              "piece/0/0",
+              "width",
+              "11"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:4bb62ad2067a6d80",
+            "terms": [
+              "transformation",
+              "transfer/0",
+              "piece/0/0"
+            ]
+          }
+        ],
+        "probe": [
+          "appliquer",
+          "transfer/0",
+          "piece/0/0"
+        ],
+        "forecasts": [
+          [
+            "valeurConservée",
+            "piece/0/0",
+            "width",
+            "11"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "phase": "select",
+      "index": 0,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+      "question": {
+        "id": "C04",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+            "terms": [
+              "mesuré",
+              "piece/1/0",
+              "width",
+              "7"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+            "terms": [
+              "transformation",
+              "transfer/1",
+              "piece/1/0"
+            ]
+          }
+        ],
+        "probe": [
+          "appliquer",
+          "transfer/1",
+          "piece/1/0"
+        ],
+        "forecasts": [
+          [
+            "valeurConservée",
+            "piece/1/0",
+            "width",
+            "7"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "phase": "select",
+      "index": 1,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:44349205efdd03cc",
+      "question": {
+        "id": "C04",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+            "terms": [
+              "mesuré",
+              "piece/1/0",
+              "width",
+              "7"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:870420dc2eeb5a0a",
+            "terms": [
+              "transformation",
+              "transfer/1",
+              "piece/1/0"
+            ]
+          }
+        ],
+        "probe": [
+          "appliquer",
+          "transfer/1",
+          "piece/1/0"
+        ],
+        "forecasts": [
+          [
+            "valeurConservée",
+            "piece/1/0",
+            "width",
+            "7"
+          ]
+        ]
+      }
+    }
+  ]
+}

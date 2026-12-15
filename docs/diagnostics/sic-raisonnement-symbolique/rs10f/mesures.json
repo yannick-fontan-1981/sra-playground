@@ -1,0 +1,148 @@
+[
+  {
+    "code": "MOTO",
+    "learned": [
+      {
+        "order": 6,
+        "placements": 2,
+        "entry": 23
+      },
+      {
+        "order": 13,
+        "placements": 3,
+        "entry": 18
+      },
+      {
+        "order": 22,
+        "placements": 4,
+        "entry": 28
+      },
+      {
+        "order": 33,
+        "placements": 5,
+        "entry": 38
+      },
+      {
+        "order": 44,
+        "placements": 5,
+        "entry": 38
+      },
+      {
+        "order": 57,
+        "placements": 6,
+        "entry": 47
+      }
+    ],
+    "reuse": [
+      {
+        "level": 2,
+        "order": 7,
+        "input": "ACTION6:42,46",
+        "origin": 1
+      },
+      {
+        "level": 3,
+        "order": 14,
+        "input": "ACTION6:6,6",
+        "origin": 2
+      },
+      {
+        "level": 4,
+        "order": 23,
+        "input": "ACTION6:6,38",
+        "origin": 3
+      },
+      {
+        "level": 5,
+        "order": 34,
+        "input": "ACTION6:38,26",
+        "origin": 4
+      },
+      {
+        "level": 6,
+        "order": 45,
+        "input": "ACTION6:14,50",
+        "origin": 5
+      }
+    ],
+    "occluded": 0,
+    "judged": 6,
+    "losses": 25
+  },
+  {
+    "code": "WEAV",
+    "learned": [
+      {
+        "order": 5,
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "supports": [
+          2
+        ]
+      },
+      {
+        "order": 45,
+        "commands": [
+          "ACTION2",
+          "ACTION4"
+        ],
+        "owner": 1,
+        "supports": [
+          29
+        ]
+      }
+    ],
+    "reuse": [
+      {
+        "level": 2,
+        "order": 29,
+        "input": "ACTION2",
+        "origin": [
+          5
+        ]
+      },
+      {
+        "level": 3,
+        "order": 57,
+        "input": "ACTION1",
+        "origin": [
+          5,
+          45
+        ]
+      },
+      {
+        "level": 4,
+        "order": 81,
+        "input": "ACTION2",
+        "origin": [
+          5,
+          45
+        ]
+      },
+      {
+        "level": 5,
+        "order": 121,
+        "input": "ACTION1",
+        "origin": [
+          5,
+          45
+        ]
+      },
+      {
+        "level": 6,
+        "order": 161,
+        "input": "ACTION1",
+        "origin": [
+          5,
+          45
+        ]
+      }
+    ],
+    "occluded": 69,
+    "judged": 69,
+    "losses": 69
+  }
+]

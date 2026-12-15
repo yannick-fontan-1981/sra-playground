@@ -17,7 +17,8 @@ type Transfer = 'compatible' | 'ambiguous' | 'changed_shape' | 'missing_submissi
 
 // This public interface accepts any completely entered trial. It exercises the
 // acquisition and transfer of entry/submission, independently of a hidden code.
-function entryRoom(variant: boolean, transfer: Transfer) {
+type Probe = 'column' | 'sequence';
+function entryRoom(variant: boolean, transfer: Transfer, probe?: Probe) {
   const submit = variant ? 'ACTION2' : 'ACTION5';
   const colors = variant ? [[11, 7, 13], [5, 12, 15, 9]] : [[8, 14, 9], [6, 10, 4, 7]];
   const empty = variant ? 1 : 2, reference = variant ? 4 : 3;
@@ -41,7 +42,7 @@ function entryRoom(variant: boolean, transfer: Transfer) {
     }
     // A distinctive tile teaches entry on L1. The transferred interface has no
     // cue: only the witnessed row and submission can give it early priority.
-    if (level === 1) for (let dx = 0; dx < w; dx++) rows[y - 1]![x + dx] = variant ? 6 : 12;
+    if (level === 1) for (let dx = 0; dx < w; dx++) rows[y - 1]![x + dx + (probe ? pitch * (variant ? 2 : 1) : 0)] = variant ? 6 : 12;
     const availableActionIds = level === 1 ? [Number(submit.slice(6)), 6]
       : transfer === 'missing_submission' ? [submit === 'ACTION2' ? 5 : 2, 6] : [1, 2, 3, 4, 5, 6];
     return { frame: rows, frames: [rows], state: completed === 2 ? 'WIN' : 'NOT_FINISHED',
@@ -53,7 +54,8 @@ function entryRoom(variant: boolean, transfer: Transfer) {
       const selected = palette.findIndex((_, i) => Number(ticket.data.x) >= x + i * pitch && Number(ticket.data.x) < x + i * pitch + w
         && Number(ticket.data.y) >= y && Number(ticket.data.y) < y + w);
       assert.ok(selected >= 0, 'The actual ticket addresses a current palette tile');
-      if (entered.length < count) entered.push(palette[selected]!);
+      if (probe === 'column') entered[selected] = palette[selected]!;
+      else if (entered.length < count) entered.push(palette[selected]!);
     } else if (ticket.actionRef === submit && entered.length === count) {
       completed++;
       if (completed < 2) { level++; entered = []; }
@@ -62,8 +64,8 @@ function entryRoom(variant: boolean, transfer: Transfer) {
   return { packet, act, submit, get level() { return level; }, get completed() { return completed; } };
 }
 
-async function start(variant: boolean, transfer: Transfer = 'compatible') {
-  const room = entryRoom(variant, transfer), family = createSicVerifyOrderedFeedback();
+async function start(variant: boolean, transfer: Transfer = 'compatible', probe?: Probe) {
+  const room = entryRoom(variant, transfer, probe), family = createSicVerifyOrderedFeedback();
   const calls: { group: string; completed: number; proposed: boolean }[] = [];
   const proposeInGroup = family.proposeInGroup!.bind(family);
   family.proposeInGroup = async (group, observation, ...rest) => {
@@ -132,7 +134,7 @@ async function start(variant: boolean, transfer: Transfer = 'compatible') {
     if (result.kind === 'boundary' && room.completed < 2) result = await service.handle({ type: 'resume', sessionId, sequence });
     return result;
   }
-  while (room.level === 1) { assert.ok(tickets.length < 12); await next(); }
+  while (!probe && room.level === 1) { assert.ok(tickets.length < 12); await next(); }
   return { family, runtime, room, tickets, outcomes, calls, next, get result() { return result; } };
 }
 
@@ -194,6 +196,47 @@ test('a contradictory first transferred entry closes the ticket and blocks only 
     assert.deepEqual(run.family.state().retained, proof, 'Independent earlier successful entry/submission remains documented');
     assert.equal(run.result.snapshot.proposal?.kind, preparedEffectsId, 'No blind retry is released from the contradicted state');
   } finally { run.runtime.close('test_complete'); }
+});
+
+for (const variant of [false, true]) test('one native command separates insertion laws, variant ' + variant, async () => {
+  const openings = [];
+  for (const law of ['sequence', 'column'] as const) {
+    const run = await start(variant, 'compatible', law);
+    try {
+      const { placements } = run.result.snapshot.proposal!;
+      assert.equal(placements.length, 2);
+      for (const { plan } of placements) {
+        assert.equal(plan.source.column, variant ? 2 : 1);
+        assert.equal(plan.contrast.rule, 'C13');
+        assert.equal(plan.contrast.pivot, 0);
+      }
+      openings.push([run.result.ticket!.data, placements.map(({ plan }: any) => plan.choices)]);
+      await run.next();
+      const { state } = run.family.state();
+      assert.equal(state.placementProof.law, law);
+      assert.equal(state.stopped, false);
+      assert.equal(state.placementProof.before, placements[0].plan.source.before);
+      const continuation = run.result.snapshot.proposal!;
+      assert.equal(continuation.kind, verifyOrderedFeedbackId);
+      assert.deepEqual(continuation.placements[0].plan.choices.map((c: any) => c.law), [law]);
+      if (law === 'column') {
+        assert.equal(continuation.sicLocalDecision.strategy, 'P02');
+        assert.equal(continuation.advice.recommendation.supports, 1);
+        assert.ok(!continuation.advice.recommendation.rule);
+        const rationale = continuation.steps[0].resolutionExplanation.choice;
+        assert.equal(rationale.criterion, 'feedback.measured_column');
+        assert.ok(rationale.evidence.includes(state.placementProof.before));
+        assert.ok(rationale.evidence.includes(state.placementProof.after));
+        assert.ok(renderSentence(rationale.clause).length > 0);
+      }
+      while (run.room.completed < 1) { assert.ok(run.tickets.length < 4); await run.next(); }
+      assert.equal(run.tickets.length, 4);
+      assert.equal(run.tickets.at(-1)?.actionRef, run.room.submit);
+      assert.equal(run.result.snapshot.proposal?.local?.placementProof, undefined);
+      if (law === 'column') assert.equal(new Set(run.tickets.slice(0,3).map(t=>t.data.x)).size,3);
+    } finally { run.runtime.close('test_complete'); }
+  }
+  assert.deepEqual(openings[0], openings[1]);
 });
 
 test('production admits the ordered-entry owner through reuse before its ordinary interpretation group', () => {

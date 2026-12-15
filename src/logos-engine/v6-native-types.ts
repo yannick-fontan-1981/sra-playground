@@ -77,6 +77,10 @@ export interface NativeCommand {
 
 /** Family-specific witnesses remain in their original JSON fields. */
 export interface NativeProposal extends NativeRecord {
+  readonly viability?: import('../sic/inner-voice-continuations.ts').Viability;
+  readonly phasePlan?: import('../sic/decision-phases.ts').PhasePlan;
+  readonly contrasts?: readonly (import('../sic/contrast-trial.ts').ContrastTrial | null)[];
+  readonly inputTrial?: import('../sic/input-trial-evidence.ts').InputTrial;
   readonly seriesTest?: import('../sic/series-effect.ts').SeriesTest;
   readonly scopeQuestion?: import('../sic/functional-memory.ts').ScopeQuestion;
   readonly status: string;
@@ -162,6 +166,7 @@ export type NativeReturnAnimation = (NativeAnimationWitness & {
 };
 
 export interface NativeRecordResult extends NativeRecord {
+  readonly contrastAnswer?: import('../sic/contrast-trial.ts').ContrastAnswer;
   readonly events: readonly unknown[];
   /** Measured return facts for explanation only. They never alter the native verdict. */
   readonly resolutionObservation?: Readonly<Record<string, unknown>>;
@@ -194,8 +199,11 @@ export interface NativeGroundedInquiryWitness {
 
 /** Cooperative scheduling does not authorize extra actions or clear memory. */
 export interface NativeExecution {
+  readonly relations?: import('../sic/relation-engine.ts').RelationFrame;
   /** Host supports a reversible control. Availability is checked again after a real action. */
   readonly supportsUndo?: boolean;
+  readonly recordRelationRead?: (rules: readonly import('../sic/coherence-library.ts').Coherence[], proposed?: string) => void;
+  readonly recordProofRead?: (finding: import('../sic/inner-voice-proofs.ts').Finding) => void;
   readonly readFunctionalMemory?: () => import('../sic/functional-memory.ts').FunctionalView | undefined;
   readonly knownFatalCommand?: (command: NativeCommand) => number | undefined;
   readonly signal?: AbortSignal;

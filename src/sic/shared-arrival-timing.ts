@@ -1,3 +1,7 @@
+import {routeOrders} from './inner-voice-route-orders.ts';
+import { periodicHistories, compareHistories } from './inner-voice-histories.ts';
+import { commonWindow, simultaneous } from './inner-voice-windows.ts';
+import { recurrentIntervals } from './composed-questions.ts';
 import { configuredCrosses, configuredDistances, configuredPatch, configuredRoute, configuredTrajectories, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -7,8 +11,8 @@ type GateEdit = { point: Point; toggles: Point[] };
 export type GateEffects = Readonly<Record<string, Point[]>>;
 type ClockMark = { point: Point; mark: string };
 export type TimedNetwork = { gates: Gate[]; pads: Map<string, string>; clocks: Map<string, ClockMark>; nodes: Set<string> };
-export type ArrivalTiming = { orders: Point[][]; delays: Record<string, number>; observed: (number | null)[];
-  clocks?: Record<string, boolean[]> };
+export type ArrivalTiming = { cadence?: ReturnType<typeof recurrentIntervals>['openings'][number]['q']; orders: Point[][]; delays: Record<string, number>; observed: (number | null)[];
+  clocks?: Record<string, boolean[]>; possibleClocks?: Record<string, boolean[][]> };
 type ArrivalProjection = { edits: number; matchingOrders: number; example: (number | null)[] };
 export type ArrivalComparisons = {
   eligible: Set<string>;
@@ -84,50 +88,95 @@ export function timedNetwork(scene: ConfiguredScene): TimedNetwork | null {
   return pads.size && gates.length && gates.length <= gateLimit ? { gates, pads, clocks, nodes } : null;
 }
 
-function clockCycle(samples: readonly (boolean | null)[]): boolean[] | null {
-  for (let period = 2; period * 2 <= samples.length; period++) {
-    const phases = Array<boolean | undefined>(period).fill(undefined), hits = Array<number>(period).fill(0);
-    const consistent = samples.every((sample, time) => {
-      if (sample === null) return true;
-      const phase = time % period;
-      if (phases[phase] !== undefined && phases[phase] !== sample) return false;
-      phases[phase] = sample;
-      hits[phase]!++;
-      return true;
-    });
-    if (consistent && hits.every(hit => hit >= 2) && phases.includes(true) && phases.includes(false)) return phases as boolean[];
-  }
-  return null;
+function clockCycle(samples: readonly (boolean | null)[]) {
+  return periodicHistories(samples, Math.floor(samples.length / 2));
 }
 
-function arrivalTicks(path: readonly Point[], network: TimedNetwork, timing: Pick<ArrivalTiming, 'delays' | 'clocks'>): number[] | null {
+export function clockArrival(candidates: readonly (readonly boolean[])[], attempted: number) {
+  const result = compareHistories(candidates, (phases) => {
+    if (!phases.length) return null;
+    const open = commonWindow([{ start: attempted, end: attempted + phases.length - 1, phases }]);
+    return open.status === 'ready' ? open.at : null;
+  });
+  return result.status === 'common' ? result.value : null;
+}
+
+type DelayModel = Pick<ArrivalTiming, 'delays' | 'clocks' | 'possibleClocks'>;
+
+function nextTick(
+  network: TimedNetwork,
+  timing: DelayModel,
+  from: string,
+  destination: string,
+  time: number,
+  memo?: Map<string, Map<number, number | null>>,
+) {
+  const pad = network.pads.get(from),
+    dwell = pad ? timing.delays[pad] : 0;
+  if (dwell === undefined) return null;
+  const attempted = time + dwell + 1;
+  if (!network.clocks.has(destination)) return attempted;
+  const cached = memo?.get(destination);
+  if (cached?.has(attempted)) return cached.get(attempted)!;
+  const cycle = timing.clocks?.[destination];
+  const candidates = timing.possibleClocks?.[destination] ?? (cycle ? [cycle] : []);
+  const at = clockArrival(candidates, attempted) ?? null;
+  if (memo) {
+    const dates = cached ?? new Map<number, number | null>();
+    dates.set(attempted, at);
+    memo.set(destination, dates);
+  }
+  return at;
+}
+
+function arrivalTicks(path: readonly Point[], network: TimedNetwork, timing: DelayModel): number[] | null {
   const ticks = [0];
   for (let i = 1; i < path.length; i++) {
-    const pad = network.pads.get(key(path[i - 1]!)), dwell = pad ? timing.delays[pad] : 0;
-    if (dwell === undefined) return null;
-    let attempted = ticks[i - 1]! + dwell + 1;
-    const destination = key(path[i]!), cycle = timing.clocks?.[destination];
-    if (network.clocks.has(destination)) {
-      if (!cycle?.includes(true)) return null;
-      while (!cycle[attempted % cycle.length]) attempted++;
-    }
-    ticks.push(attempted);
+    const at = nextTick(network, timing, key(path[i - 1]!), key(path[i]!), ticks[i - 1]!);
+    if (at === null) return null;
+    ticks.push(at);
   }
   return ticks;
+}
+
+// A clock reading can be shared only within this fixed set of histories.
+function forecasts(
+  scene: ConfiguredScene,
+  network: TimedNetwork,
+  timing: ArrivalTiming,
+  controls: GateEdit[],
+) {
+  const memo = new Map<string, Map<number, number | null>>(),
+    pitch = scene.grid[0];
+  return routeOrders({
+    sites: [...network.nodes, ...controls.flatMap((c) => c.toggles.map(key))],
+    active: network.nodes,
+    starts: scene.actors.map(([, x, y]) => key([x, y])),
+    target: key(scene.target),
+    neighbors: (site) => {
+      const [x, y] = site.split(',').map(Number) as Point;
+      return cardinals.map(([dx, dy]) => key([x + dx * pitch, y + dy * pitch]));
+    },
+    orders: timing.orders.map((order) =>
+      order.map(([x, y]) => cardinals.findIndex(([dx, dy]) => x === dx && y === dy)),
+    ),
+    advance: (from, to, tick) => nextTick(network, timing, from, to, tick, memo),
+  });
 }
 
 function measureClockedTiming(scene: ConfiguredScene, network: TimedNetwork, frames: readonly NativeRows[], baseline: number,
   paths: ReturnType<typeof configuredTrajectories>, inherited?: Readonly<Record<string, number>>): ArrivalTiming | null {
   const last = Math.max(...[...paths.values()].map(([, times]) => times.at(-1)!));
   const ticks = frames.slice(0, last + 1).filter((_, index) => index % baseline === 0);
-  const clocks: Record<string, boolean[]> = {};
+  const clocks: Record<string, boolean[]> = {}, possibleClocks:Record<string,boolean[][]>={};
   for (const [id, { point, mark }] of network.clocks) {
     const cycle = clockCycle(ticks.map(frame => {
       const appearance = clockAppearance(scene, configuredPatch(frame, point).flat());
       return appearance?.mark === mark ? appearance.open : null;
     }));
-    if (!cycle) return null;
-    clocks[id] = cycle;
+    if (!cycle.length) return null;
+    if(cycle.length===1)clocks[id]=cycle[0]!;
+    else possibleClocks[id]=cycle;
   }
   const [pitch, left, top] = scene.grid;
   const positions = ticks.map(frame => configuredCrosses(frame)
@@ -155,7 +204,7 @@ function measureClockedTiming(scene: ConfiguredScene, network: TimedNetwork, fra
   const distances = configuredDistances(network.nodes, scene.target, pitch);
   const compatible = orders.filter(order => scene.actors.every(([, x, y], i) => {
     const path = configuredRoute(network.nodes, [x, y], scene.target, order, pitch, distances);
-    const dates = path && arrivalTicks(path, network, { delays, clocks });
+    const dates = path && arrivalTicks(path, network, { delays, clocks, possibleClocks });
     if (!path || !dates || traces[i]!.filter(Boolean).length < 2) return false;
     let position = 0;
     return traces[i]!.every((observed, tick) => {
@@ -168,7 +217,7 @@ function measureClockedTiming(scene: ConfiguredScene, network: TimedNetwork, fra
     const frame = paths.get(color)?.[1].at(-1);
     return frame === undefined ? null : frame / baseline;
   });
-  return { orders: compatible, delays, observed, clocks };
+  return { orders: compatible, delays, observed, clocks, ...(Object.keys(possibleClocks).length?{possibleClocks}:{}) };
 }
 
 function visiblePrefixes(scene: ConfiguredScene, frames: readonly NativeRows[]): Map<number, Point[]> {
@@ -202,20 +251,18 @@ function prefixDelay(network: TimedNetwork, delays: Readonly<Record<string, numb
 }
 
 export function measureArrivalTiming(scene: ConfiguredScene, network: TimedNetwork, frames: readonly NativeRows[],
-  inherited?: Readonly<Record<string, number>>): ArrivalTiming | null {
+  inherited?: Readonly<Record<string, number>>, source = 'local-animation'): ArrivalTiming | null {
   const paths = configuredTrajectories(scene, frames);
   const partial = paths.size !== scene.actors.length;
   if (!paths.size || partial && !inherited && !network.clocks.size) return null;
-  const intervals = new Map<number, number>();
-  for (const [, times] of paths.values()) {
-    for (let i = 1; i < times.length; i++) {
-      const samples = times[i]! - times[i - 1]!;
-      intervals.set(samples, (intervals.get(samples) ?? 0) + 1);
-    }
+  const rhythm = recurrentIntervals(source, paths, scene.grid[0], scene.target);
+  const baseline = rhythm.baseline;
+  const cadence = rhythm.openings.find(o => o.dt === baseline)?.q;
+  if (!baseline || cadence?.id !== 'C12') return null;
+  if (network.clocks.size) {
+    const result = measureClockedTiming(scene, network, frames, baseline, paths, inherited);
+    return result && { ...result, cadence };
   }
-  const baseline = [...intervals].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0];
-  if (!baseline) return null;
-  if (network.clocks.size) return measureClockedTiming(scene, network, frames, baseline, paths, inherited);
   const delays: Record<string, number> = {};
   for (const [path, times] of paths.values()) {
     for (let i = 0; i < times.length - 1; i++) {
@@ -251,7 +298,7 @@ export function measureArrivalTiming(scene: ConfiguredScene, network: TimedNetwo
     const frame = paths.get(color)?.[1].at(-1);
     return frame === undefined ? null : frame / baseline;
   });
-  return { orders: compatible, delays: retained, observed };
+  return { orders: compatible, delays: retained, observed, cadence };
 }
 
 function gateEdits(network: TimedNetwork, effects: GateEffects | undefined, rejected: readonly string[]): GateEdit[] {
@@ -273,29 +320,20 @@ export function planTimedArrival(scene: ConfiguredScene, network: TimedNetwork, 
   effects?: GateEffects, rejected: readonly string[] = [], interrupted: () => boolean = () => false, comparisons?: ArrivalComparisons) {
   let best: { edits: GateEdit[]; ticks: number[]; matchingOrders: number } | null = null;
   const controls = gateEdits(network, effects, rejected);
+  const predict=forecasts(scene,network,timing,controls);
   if (comparisons) for (const control of controls) comparisons.eligible.add(key(control.point));
   for (let mask = 0; mask < 2 ** controls.length; mask++) {
     if ((mask & 63) === 0 && interrupted()) return null;
     const edits = controls.filter((_, index) => (mask & (1 << index)) !== 0);
     if (edits.length + 1 > remaining || (best?.matchingOrders === timing.orders.length && edits.length >= best.edits.length)) continue;
-    const nodes = new Set(network.nodes);
-    for (const edit of edits) for (const gate of edit.toggles) {
-      const id = key(gate);
-      if (nodes.has(id)) nodes.delete(id);
-      else nodes.add(id);
-    }
-    const ticks = new Set<number>(), distances = configuredDistances(nodes, scene.target, scene.grid[0]);
+    const ticks = new Set<number>();
     let matchingOrders = 0;
     let example: (number | null)[] | undefined;
-    for (const order of timing.orders) {
-      const arrivals = scene.actors.map(([, x, y]) => {
-        const path = configuredRoute(nodes, [x, y], scene.target, order, scene.grid[0], distances);
-        return path ? arrivalTicks(path, network, timing)?.at(-1) ?? null : null;
-      });
+    for (const arrivals of predict(edits.flatMap(edit=>edit.toggles.map(key)))) {
       if (comparisons) example ??= arrivals;
-      const first = arrivals[0];
-      if (first != null && arrivals.every(tick => tick === first)) {
-        ticks.add(first);
+      const window = simultaneous(arrivals);
+      if (window.status === 'ready') {
+        ticks.add(window.at);
         matchingOrders++;
       }
     }

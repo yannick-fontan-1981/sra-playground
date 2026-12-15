@@ -1,0 +1,19 @@
+{
+  "revision": "7e3fc34241c794126a6bffd44d303b6ddb5a8a65",
+  "runtime": "v24.22.3",
+  "tests": [
+    "T35 and T36: information without a better continuation does not pay for a test",
+    "T37: no majority exception to a fatal outcome",
+    "T38: unobservable differences cannot select different responses",
+    "T39: a test cannot spend the last mandatory unit",
+    "T40: same pixels after undo do not establish functional restoration",
+    "T41: reaching the search budget does not refute a plan",
+    "T57: there is a common first action but no common continuation until a visible separation",
+    "total cost respects the actual expansion path and does not combine incompatible maxima",
+    "T47: bijections of role, feature and action preserve unique answers and tied orbits",
+    "T48 and T52: matched contrary effect suspends the candidate, no invented causal exception",
+    "T49 and T50: the same frozen rule binds in a second spatial interface and in inventory",
+    "T51: withdrawal loses a tie breaker, while a cheaper independent plan survives it",
+    "a cheap suggestion cannot replace a policy with an executable continuation"
+  ]
+}

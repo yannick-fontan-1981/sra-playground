@@ -1,0 +1,42 @@
+[
+  {
+    "name": "direct",
+    "level": 61,
+    "fromL1": 134,
+    "fromOpening": 15,
+    "extra": 0,
+    "omissionVerified": false,
+    "undo": 0,
+    "reset": 0
+  },
+  {
+    "name": "final",
+    "level": 85,
+    "fromL1": 158,
+    "fromOpening": 39,
+    "extra": 24,
+    "omissionVerified": true,
+    "undo": 1,
+    "reset": 0
+  },
+  {
+    "name": "before",
+    "level": 114,
+    "fromL1": 187,
+    "fromOpening": 68,
+    "extra": 53,
+    "omissionVerified": true,
+    "undo": 0,
+    "reset": 0
+  },
+  {
+    "name": "reset",
+    "level": 123,
+    "fromL1": 196,
+    "fromOpening": 77,
+    "extra": 62,
+    "omissionVerified": true,
+    "undo": 0,
+    "reset": 1
+  }
+]

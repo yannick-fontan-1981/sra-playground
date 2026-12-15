@@ -1,0 +1,301 @@
+[
+  {
+    "report": {
+      "code": "SS13",
+      "mode": "complete",
+      "prior": 3,
+      "prefix": 244,
+      "total": 275,
+      "credit": 4,
+      "steps": 31,
+      "stop": "credit",
+      "search": {
+        "expanded": 578,
+        "cost": 31
+      },
+      "control": [
+        {
+          "n": 2,
+          "id": 4,
+          "compare": true,
+          "matched": true
+        }
+      ],
+      "last": {
+        "n": 31,
+        "id": 2,
+        "matched": true
+      }
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "261b37b4267fa9d4a098dcea8889efcbafa5c8239ca29a486832cf62e9284496"
+  },
+  {
+    "report": {
+      "code": "SS13",
+      "mode": "cut",
+      "prior": 3,
+      "prefix": 244,
+      "total": 244,
+      "credit": 3,
+      "steps": 0,
+      "control": []
+    },
+    "policy": "complete",
+    "episodes": 0,
+    "hash": "a04daba83443cf794f8a2d0f42edc29b95edf4f1ba1b32ca383e82216b9cc91e"
+  },
+  {
+    "report": {
+      "code": "SS13",
+      "mode": "hide",
+      "prior": 3,
+      "prefix": 244,
+      "total": 246,
+      "credit": 3,
+      "steps": 2,
+      "stop": "aperture",
+      "search": {
+        "expanded": 578,
+        "cost": 31
+      },
+      "control": [
+        {
+          "n": 2,
+          "id": 4,
+          "compare": true,
+          "matched": false
+        }
+      ],
+      "last": {
+        "n": 2,
+        "id": 4,
+        "compare": true,
+        "matched": false
+      }
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "9bc8ed45163833eada5753f63796710e91f1140a7495286dd7c10b189c35f6e0"
+  },
+  {
+    "report": {
+      "code": "SS13",
+      "mode": "flip",
+      "prior": 3,
+      "prefix": 244,
+      "total": 275,
+      "credit": 4,
+      "steps": 31,
+      "stop": "credit",
+      "search": {
+        "expanded": 554,
+        "cost": 31
+      },
+      "control": [
+        {
+          "n": 2,
+          "id": 4,
+          "compare": true,
+          "matched": true
+        }
+      ],
+      "last": {
+        "n": 31,
+        "id": 2,
+        "matched": true
+      }
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "7d0fc132be3d8fc2ddfdce52b71e096312e535bc390b555d51d987e14bd21569"
+  },
+  {
+    "report": {
+      "code": "SS13",
+      "mode": "straight",
+      "prior": 3,
+      "prefix": 244,
+      "total": 275,
+      "credit": 4,
+      "steps": 31,
+      "stop": "credit",
+      "search": {
+        "expanded": 524,
+        "cost": 31
+      },
+      "control": [
+        {
+          "n": 2,
+          "id": 4,
+          "compare": true,
+          "matched": true
+        }
+      ],
+      "last": {
+        "n": 31,
+        "id": 2,
+        "matched": true
+      }
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "96191d69c4b52f730645de45caabfc7e6205c697869b24a7da88d79582a4e6d5"
+  },
+  {
+    "report": {
+      "code": "SS15",
+      "mode": "complete",
+      "prior": 2,
+      "prefix": 81,
+      "total": 130,
+      "credit": 3,
+      "steps": 49,
+      "stop": "credit",
+      "search": {
+        "expanded": 32657,
+        "cost": 49
+      },
+      "control": [
+        {
+          "n": 2,
+          "id": 4,
+          "compare": true,
+          "matched": true
+        }
+      ],
+      "last": {
+        "n": 49,
+        "id": 3,
+        "matched": true
+      }
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "829e83a73d818528a6323f07ddfe56a9dd8dd5fdddfa1187e313aef42e185777"
+  },
+  {
+    "report": {
+      "code": "SS15",
+      "mode": "cut",
+      "prior": 2,
+      "prefix": 81,
+      "total": 81,
+      "credit": 2,
+      "steps": 0,
+      "control": []
+    },
+    "policy": "complete",
+    "episodes": 0,
+    "hash": "a04daba83443cf794f8a2d0f42edc29b95edf4f1ba1b32ca383e82216b9cc91e"
+  },
+  {
+    "report": {
+      "code": "SS15",
+      "mode": "hide",
+      "prior": 2,
+      "prefix": 81,
+      "total": 83,
+      "credit": 2,
+      "steps": 2,
+      "stop": "aperture",
+      "search": {
+        "expanded": 32657,
+        "cost": 49
+      },
+      "control": [
+        {
+          "n": 2,
+          "id": 4,
+          "compare": true,
+          "matched": false
+        }
+      ],
+      "last": {
+        "n": 2,
+        "id": 4,
+        "compare": true,
+        "matched": false
+      }
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "4334f95480bac77dc13f5875339185bd03013fdaea96a4d582e96247693e6cab"
+  },
+  {
+    "report": {
+      "code": "SS15",
+      "mode": "flip",
+      "prior": 2,
+      "prefix": 81,
+      "total": 130,
+      "credit": 3,
+      "steps": 49,
+      "stop": "credit",
+      "search": {
+        "expanded": 32805,
+        "cost": 49
+      },
+      "control": [
+        {
+          "n": 2,
+          "id": 4,
+          "compare": true,
+          "matched": true
+        }
+      ],
+      "last": {
+        "n": 49,
+        "id": 3,
+        "matched": true
+      }
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "d544604189eb685dde3b12e6d48fb1428c53192826329240417c43bcee0231c8"
+  },
+  {
+    "report": {
+      "code": "SS15",
+      "mode": "straight",
+      "prior": 2,
+      "prefix": 81,
+      "total": 82,
+      "credit": 2,
+      "steps": 1,
+      "stop": "actor",
+      "search": {
+        "expanded": 13453,
+        "cost": 103
+      },
+      "control": [],
+      "last": {
+        "n": 1,
+        "id": 4,
+        "matched": false
+      }
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "1cb783a6cab473db2619acddcc2b566cdf7f1fd6ebf8019ec5a2a5f4ad414d1f"
+  },
+  {
+    "report": {
+      "code": "SS15",
+      "mode": "NoCargoTransfer",
+      "prior": 2,
+      "prefix": 81,
+      "total": 81,
+      "credit": 2,
+      "steps": 0,
+      "search": {
+        "expanded": 7028
+      },
+      "control": []
+    },
+    "policy": "complete",
+    "episodes": 1,
+    "hash": "56e310c6e14cfc8fc0caa9a9f8e8f94f5787761137a6595c76d72f462f491ff3"
+  }
+]

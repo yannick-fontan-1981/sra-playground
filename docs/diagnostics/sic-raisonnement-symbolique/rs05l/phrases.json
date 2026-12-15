@@ -1,0 +1,144 @@
+[
+  {
+    "name": "observed",
+    "messages": [
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:245:frame:95ab0003da872495",
+        "clause": {
+          "kind": "link",
+          "relation": "while",
+          "lead": {
+            "kind": "action",
+            "verb": "occupy",
+            "subject": {
+              "kind": "noun",
+              "head": "load",
+              "article": "the"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "plate",
+              "article": "the",
+              "location": {
+                "kind": "site",
+                "column": 17,
+                "row": 9,
+                "unit": "cell"
+              }
+            },
+            "tense": "past"
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "remain",
+            "subject": {
+              "kind": "count",
+              "head": "passage",
+              "count": 2
+            },
+            "state": "open",
+            "tense": "past"
+          }
+        },
+        "text": "The load occupied the plate at row 9, column 17 while 2 passages remained open."
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:248:frame:234dfbea83a4de47",
+        "clause": {
+          "kind": "link",
+          "relation": "and",
+          "lead": {
+            "kind": "action",
+            "verb": "leave",
+            "subject": {
+              "kind": "noun",
+              "head": "load",
+              "article": "the"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "plate",
+              "article": "the",
+              "location": {
+                "kind": "site",
+                "column": 17,
+                "row": 9,
+                "unit": "cell"
+              }
+            },
+            "tense": "can"
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "form",
+            "subject": {
+              "kind": "such",
+              "value": "it"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "foothold",
+              "article": "the",
+              "location": {
+                "kind": "site",
+                "column": 11,
+                "row": 15,
+                "unit": "cell"
+              }
+            },
+            "tense": "can"
+          }
+        },
+        "text": "The load can leave the plate at row 9, column 17 and it can form the foothold at row 15, column 11."
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:252:frame:0f16fc39cb39f4d1",
+        "clause": {
+          "kind": "link",
+          "relation": "while",
+          "lead": {
+            "kind": "action",
+            "verb": "appear",
+            "subject": {
+              "kind": "noun",
+              "head": "foothold",
+              "article": "the",
+              "location": {
+                "kind": "site",
+                "column": 11,
+                "row": 15,
+                "unit": "cell"
+              }
+            },
+            "tense": "past"
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "remain",
+            "subject": {
+              "kind": "noun",
+              "head": "actor",
+              "article": "the"
+            },
+            "destination": {
+              "preposition": "on",
+              "term": {
+                "kind": "noun",
+                "head": "destination",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 11,
+                  "row": 2,
+                  "unit": "cell"
+                }
+              }
+            },
+            "tense": "past"
+          }
+        },
+        "text": "The foothold at row 15, column 11 appeared while the actor remained on the destination at row 2, column 11."
+      }
+    ]
+  }
+]

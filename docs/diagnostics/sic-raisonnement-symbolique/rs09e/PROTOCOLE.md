@@ -1,0 +1,11 @@
+# RS-09E · La relève tient-elle pendant la transition ?
+
+[Définition de P14](../../sic-causal-111/architecture/fiches.md) · [RS-09D](../rs09d/README.md) · [Contacts réellement exécutés](../rs09d/substitution.json)
+
+Les échanges de SS11 L7 au geste 30 et SS15 L4 au geste 66 sont déjà connus. Dans les deux cas une commande est occupée avant et après, avec remplacement de l’acteur par une charge. Les sorties sont visibles ouvertes aux deux extrémités. Une inspection préalable montre deux images intermédiaires par échange. Une sortie est masquée sur une image de SS11. Cette application ne constitue donc pas un test aveugle.
+
+1. Reconstituer les images avec les commandes des journaux existants. Contrôler chaque empreinte avant l’échange, l’ordre des phases et la première observation après l’échange. Garder la référence du rôle avant de modifier le lecteur. Distinguer le maintien d’une ouverture de la présence visible d’un porteur.
+2. Partager l’examen de la relève entre les deux lecteurs. C19 porte sur la substitution. C05 propose de vérifier la continuité entre deux segments d’usage. Le maintien exige une couverture lisible de chaque sortie pertinente. Une case masquée, une phase manquante et un état terminal ne peuvent confirmer un usage absent. Une fermeture connue contredit la continuité même si les images initiale et finale sont identiques.
+3. Distinguer le verdict sur la continuité de la décision de poursuivre. Ne pas détruire les preuves d’un contact mesuré lors d’une occlusion. Si la décision suivante dépend d’une ouverture, exiger un contrôle à la frontière d’usage. Rechercher un usage effectif du nouveau porteur avant d’affirmer qu’il est nécessaire.
+4. Tester des variantes de forme, de position, de commandes et de couleur. Introduire une interruption, une phase illisible et une modification indépendante. Comparer la décision à celle d’une lecture limitée aux deux extrémités. Comparer à une règle directe informée des mêmes phases. Reprendre les mesures natives seulement pour les révisions qui modifient le comportement ou ajoutent des observations nécessaires.
+5. Réserver la poursuite de SS11 L8, le contrôle des terrains voisins et une famille distincte. N’attribuer à P14 que ce qui est partagé et vérifié. Une trace d’audit n’est pas une phrase composée dans le Resolution Summary.

@@ -1,0 +1,408 @@
+[
+  {
+    "variant": false,
+    "mode": "refuted",
+    "policy": "legacy",
+    "path": [
+      [
+        8,
+        8
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "credits": 0
+  },
+  {
+    "variant": false,
+    "mode": "refuted",
+    "policy": "observe",
+    "path": [
+      [
+        8,
+        8
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "credits": 0,
+    "postponed": 0,
+    "results": [
+      "contradicted"
+    ]
+  },
+  {
+    "variant": false,
+    "mode": "refuted",
+    "policy": "active",
+    "path": [
+      [
+        8,
+        8
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        25,
+        8
+      ]
+    ],
+    "credits": 0,
+    "postponed": 1,
+    "results": [
+      "contradicted"
+    ]
+  },
+  {
+    "variant": false,
+    "mode": "normal",
+    "policy": "active",
+    "path": [
+      [
+        8,
+        8
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "credits": 1,
+    "postponed": 0,
+    "results": [
+      "confirmed",
+      "credit"
+    ]
+  },
+  {
+    "variant": false,
+    "mode": "ambiguous",
+    "policy": "active",
+    "path": [
+      [
+        8,
+        8
+      ],
+      [
+        25,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        21,
+        8
+      ]
+    ],
+    "credits": 0,
+    "postponed": 0,
+    "results": []
+  },
+  {
+    "variant": true,
+    "mode": "refuted",
+    "policy": "legacy",
+    "path": [
+      [
+        28,
+        18
+      ],
+      [
+        49,
+        18
+      ],
+      [
+        49,
+        18
+      ],
+      [
+        22,
+        18
+      ]
+    ],
+    "credits": 0
+  },
+  {
+    "variant": true,
+    "mode": "refuted",
+    "policy": "observe",
+    "path": [
+      [
+        28,
+        18
+      ],
+      [
+        49,
+        18
+      ],
+      [
+        49,
+        18
+      ],
+      [
+        22,
+        18
+      ]
+    ],
+    "credits": 0,
+    "postponed": 0,
+    "results": [
+      "contradicted"
+    ]
+  },
+  {
+    "variant": true,
+    "mode": "refuted",
+    "policy": "active",
+    "path": [
+      [
+        28,
+        18
+      ],
+      [
+        49,
+        18
+      ],
+      [
+        22,
+        18
+      ],
+      [
+        49,
+        18
+      ]
+    ],
+    "credits": 0,
+    "postponed": 1,
+    "results": [
+      "contradicted"
+    ]
+  },
+  {
+    "variant": true,
+    "mode": "normal",
+    "policy": "active",
+    "path": [
+      [
+        28,
+        18
+      ],
+      [
+        49,
+        18
+      ],
+      [
+        28,
+        18
+      ]
+    ],
+    "credits": 1,
+    "postponed": 0,
+    "results": [
+      "confirmed",
+      "credit"
+    ]
+  },
+  {
+    "variant": true,
+    "mode": "ambiguous",
+    "policy": "active",
+    "path": [
+      [
+        28,
+        18
+      ],
+      [
+        49,
+        18
+      ],
+      [
+        22,
+        18
+      ],
+      [
+        43,
+        18
+      ]
+    ],
+    "credits": 0,
+    "postponed": 0,
+    "results": []
+  },
+  {
+    "variant": false,
+    "mode": "peers",
+    "policy": "legacy",
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "credits": 1
+  },
+  {
+    "variant": false,
+    "mode": "peers",
+    "policy": "observe",
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "credits": 1,
+    "postponed": 0,
+    "results": [
+      "unselected"
+    ]
+  },
+  {
+    "variant": false,
+    "mode": "peers",
+    "policy": "active",
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "credits": 1,
+    "postponed": 0,
+    "results": [
+      "credit"
+    ]
+  },
+  {
+    "variant": true,
+    "mode": "peers",
+    "policy": "legacy",
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "credits": 1
+  },
+  {
+    "variant": true,
+    "mode": "peers",
+    "policy": "observe",
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "credits": 1,
+    "postponed": 0,
+    "results": [
+      "unselected"
+    ]
+  },
+  {
+    "variant": true,
+    "mode": "peers",
+    "policy": "active",
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "credits": 1,
+    "postponed": 0,
+    "results": [
+      "credit"
+    ]
+  }
+]

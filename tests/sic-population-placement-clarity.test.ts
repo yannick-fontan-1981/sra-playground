@@ -208,6 +208,7 @@ test('only a measured return resolves an initial support question at the next pr
     (p.steps![i]!.resolutionExplanation as { choice: ReturnType<typeof populationClarityChoice> }).choice;
   const initial = await family.propose(before, first, [], 10);
   assert.ok(initial);
+  assert.equal(initial.correction, undefined);
   assert.deepEqual(initial.actions, ordered.map(step => step.command));
   const frozen = JSON.stringify(initial.steps);
   assert.deepEqual(choice(initial).facts.unknownMasks, [11]);
@@ -222,6 +223,7 @@ test('only a measured return resolves an initial support question at the next pr
   assert.match(compose(returned), /moving piece at row 2, column 2 changed from brown to green/);
   const next = await family.propose(after, second, [], 10);
   assert.ok(next);
+  assert.equal(next.correction, undefined);
   assert.equal(JSON.stringify(initial.steps), frozen);
   assert.deepEqual(next.actions, initial.actions.slice(1));
   assert.deepEqual(next.local.support, support);

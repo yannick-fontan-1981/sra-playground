@@ -58,7 +58,7 @@ export function createDisplayVoice():VoiceAdapter {
     const m=p.layout as Interface, q=p.trial as Trial, command=p.actions[index]?.data;
     if(!m || !q || q.kind!=='measure' || !command || q.control!==[command.x,command.y].join(',') ||
        !c || c.capturedAt.observationRef!==ref || !c.evidence.includes(ref) ||
-       !equal(c.facts,p.coherenceForecast) || !equal(c.facts,{...q,prior:c.facts.prior,mask:c.facts.mask})) return;
+       !equal(c.facts,p.coherenceForecast) || !equal(c.facts,{...q,prior:c.facts.prior,mask:c.facts.mask,...(p.preference?{preference:p.preference}:{})})) return;
     const scene=observeLinks(first,m), start=pair(scene), source=side(m,q.source);
     const signature=portSignature(first,m,q.control);
     if(!source || !signature || !start || !scene?.links.some(l=>l.control===q.control && l.source===q.source)) return;
@@ -77,10 +77,10 @@ export function createDisplayVoice():VoiceAdapter {
     let before:Dialogue|undefined;
     if(recalled) before={onRequest:true,question:'Why try this shape first when both readers point to one source?',
       answer:'At action '+recalled.order+' it separated the connections. I still need a separate sign that the source gave a reading.'};
-    else if(!prior && last?.returned===ref && last.source!==q.source && cites(last.prior,last.returned) &&
+    else if(!prior && !p.preference && last?.returned===ref && last.source!==q.source && cites(last.prior,last.returned) &&
       q.known.some(f=>f.source===last!.source && f.value===last!.value && f.prior===last!.prior && f.returned===last!.returned))
       before=repeatQuestion(q,last,source);
-    else if(!prior && empty && start.together && q.alternatives.length===2 &&
+    else if(!prior && !p.preference && empty && start.together && q.alternatives.length===2 &&
       q.alternatives.every(a=>a.source===q.source && a.gain===1))
       before={onRequest:true,question:'Does either reader promise more information?',
         answer:'Both point to the same unread source. I have no recalled switch to break this tie.'};

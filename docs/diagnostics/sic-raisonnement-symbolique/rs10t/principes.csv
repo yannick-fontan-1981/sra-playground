@@ -1,0 +1,33 @@
+id,name,before,after,starts,active,joint,count,games_before,games_after,games_starts,games_active,games_joint,games_count
+P01,Départager,185,0,185,185,128,272,9,0,9,9,8,9
+P02,Choix commun,76,0,76,76,20,79,4,0,4,4,4,4
+P03,Appartenance,32,11,32,42,32,352,3,2,3,4,3,4
+P04,Restauration,1,6231,1,6231,0,13646,1,70,1,70,0,70
+P05,Prémisse commune,125,52,125,168,125,374,8,6,8,12,8,12
+P06,Possibilité créée,4,24,4,28,4,31,3,3,3,3,3,3
+P07,Information conservée,0,0,0,0,0,0,0,0,0,0,0,0
+P08,Transfert de rôle,50,11,50,57,45,273,6,3,6,6,5,6
+P09,Étapes,416,1,416,416,384,614,16,1,16,16,15,16
+P10,Obligation créée,91,29,91,120,61,323,2,2,2,2,2,2
+P11,Viabilité,63,0,63,63,63,99,2,0,2,2,2,2
+P12,État intermédiaire,50,29,50,79,50,154,2,2,2,2,2,2
+P13,Réserve,86,0,86,86,64,1521,2,0,2,2,2,2
+P14,Relève,0,2,0,2,0,2,0,1,0,1,0,1
+P15,Accès,292,69,292,361,274,503,11,2,11,12,7,12
+P16,Correction,47,135,47,180,47,192,2,2,2,2,2,2
+P17,Composition,115,2,115,117,103,474,6,1,6,6,6,6
+P18,Contraintes conjointes,16,0,16,16,4,16,1,0,1,1,1,1
+P19,Réception,0,107,0,107,0,214,0,3,0,3,0,3
+P20,Effet et information,149,39,149,152,83,1400,6,4,6,6,6,6
+P21,Détour et attente,52,0,52,52,0,70,2,0,2,2,0,2
+P22,Synchronisation,65,5,65,68,28,150074,2,1,2,2,1,2
+P23,Réaction,33,11,33,36,26,113,2,2,2,2,2,2
+P24,Histoires compatibles,13,30,13,43,13,169,1,2,1,2,1,2
+P25,Effet tardif,77,71,77,80,77,232,2,2,2,2,2,2
+P26,Réfutation locale,0,82,0,82,0,86,0,4,0,4,0,4
+P27,Option d’annulation,10,10,10,11,10,172,2,2,2,2,2,2
+P28,Interruption,0,19532,0,19532,0,19532,0,111,0,111,0,111
+P29,Comparaison appariée,1,4,1,5,1,29,1,1,1,1,1,1
+P30,Qualification,131,429,131,470,118,1078,10,12,10,17,9,17
+P31,Progrès utile,0,42,0,42,0,42,0,4,0,4,0,4
+P32,Valeur de l’information,41,0,41,41,32,73,5,0,5,5,5,5

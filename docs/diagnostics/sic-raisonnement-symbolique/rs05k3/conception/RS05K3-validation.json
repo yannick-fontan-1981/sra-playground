@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "delivery_status": "research-design-not-implemented",
+  "base_commit": "24be9c9fdfbda6947859f8293d4049f7af2e0e2f",
+  "checks": {
+    "source_git_blobs_exact": 26,
+    "report_sections_requested_present": 12,
+    "source_reference_definitions_resolved": 30,
+    "declarative_test_cases": 57,
+    "test_ids_unique": true,
+    "json_syntax": "passed",
+    "markdown_local_links": "passed",
+    "markdown_fences": "balanced",
+    "typescript_syntax": {
+      "status": "passed",
+      "method": "node:module stripTypeScriptTypes",
+      "runtime": "v24.24.0",
+      "executable_statements_after_stripping": 0
+    },
+    "typescript_semantic_typecheck": {
+      "status": "not-performed",
+      "reason": "TypeScript compiler not available in the examined runtime"
+    },
+    "scientific_review": "independent adversarial review completed; blocking issues corrected"
+  },
+  "not_executed": [
+    "RS-05K.3 solver implementation",
+    "proposed behavioral tests",
+    "new CWSE campaign",
+    "new CGWL/ESCT decisions",
+    "111-game regression campaign"
+  ],
+  "artifacts": [
+    {
+      "name": "RS05K3-proposition-scientifique.md",
+      "bytes": 109922,
+      "sha256": "b11365f8b0332fae43fc69a5b8a33ec09eb918bc375f81ad2938794fb4e93349"
+    },
+    {
+      "name": "RS05K3-contracts.ts",
+      "bytes": 25976,
+      "sha256": "a3b44721ac10274db26218fde8a56bcb24489bb96c08db8562cd3057f10911a9"
+    },
+    {
+      "name": "RS05K3-tests.json",
+      "bytes": 76839,
+      "sha256": "c878cc879d3d386cdc069d403c0009ab30f838dd244b427de6b0ac9b33b65ad8"
+    },
+    {
+      "name": "RS05K3-transmission-Codex.md",
+      "bytes": 18598,
+      "sha256": "800785e7d3a0cc2231e284a922e7677fac384f05db62b13bfcdc79e2717951b7"
+    },
+    {
+      "name": "RS05K3-source-manifest.json",
+      "bytes": 14257,
+      "sha256": "466880131dfa30a72cfec1e6ffa7f0b329250fea1f0a86dc866b8c14aa9ecc26"
+    }
+  ]
+}

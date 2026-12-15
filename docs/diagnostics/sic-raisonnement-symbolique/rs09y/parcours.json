@@ -1,0 +1,6516 @@
+[
+  {
+    "priorTickets": [
+      {
+        "level": 1,
+        "decisions": 3,
+        "continued": 3,
+        "clicks": 6,
+        "issued": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 2,
+        "decisions": 5,
+        "continued": 5,
+        "clicks": 10,
+        "issued": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 3,
+        "decisions": 7,
+        "continued": 7,
+        "clicks": 14,
+        "issued": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 4,
+        "decisions": 15,
+        "continued": 15,
+        "clicks": 30,
+        "issued": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "tickets": [
+      {
+        "level": 1,
+        "decisions": 3,
+        "continued": 3,
+        "clicks": 6,
+        "issued": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 2,
+        "decisions": 5,
+        "continued": 5,
+        "clicks": 10,
+        "issued": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 3,
+        "decisions": 7,
+        "continued": 7,
+        "clicks": 14,
+        "issued": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "level": 4,
+        "decisions": 15,
+        "continued": 15,
+        "clicks": 30,
+        "issued": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "early": [],
+    "code": "HANO",
+    "revision": "0998f557d71c9261e78961a19a896bbdd8af65ad",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 6,
+          "limit": 80,
+          "hash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 10,
+          "limit": 80,
+          "hash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 14,
+          "limit": 80,
+          "hash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 30,
+          "limit": 80,
+          "hash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+        }
+      ]
+    },
+    "current": {
+      "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 6,
+          "limit": 80,
+          "hash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 10,
+          "limit": 80,
+          "hash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 14,
+          "limit": 80,
+          "hash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 30,
+          "limit": 80,
+          "hash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+        }
+      ]
+    },
+    "target": 4,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 60,
+    "durations": [
+      2714,
+      3574,
+      4807,
+      12416
+    ],
+    "series": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "previousSeries": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "delta": null,
+    "suffix": [],
+    "previousSuffix": [],
+    "decisions": [
+      {
+        "order": 21,
+        "level": 3,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+            "goal": "[2,[15,11,7]]",
+            "required": [
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [],
+            "remaining": 76,
+            "occupants": [
+              {
+                "member": "15",
+                "at": null
+              },
+              {
+                "member": "11",
+                "at": null
+              },
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ],
+            "changes": [
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "15",
+                "at": "15"
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "11",
+                "at": "11"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+            "goal": "[2,[15,11,7]]",
+            "held": [
+              "7"
+            ],
+            "missing": [
+              "15",
+              "11"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "7",
+                "left": 2,
+                "from": "7",
+                "due": 10,
+                "by": "7",
+                "alternative": "15"
+              }
+            ],
+            "deadline": 10
+          },
+          [
+            [
+              "15",
+              [
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "11",
+              [
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "7",
+              [
+                "7"
+              ]
+            ]
+          ],
+          [],
+          2
+        ],
+        "result": {
+          "offers": [
+            {
+              "role": "7",
+              "left": 2,
+              "target": "15",
+              "useAt": 4,
+              "conflicts": [
+                "15",
+                "11",
+                "7"
+              ],
+              "producer": "[\"release\",\"7\",2]",
+              "consumer": "[\"receive\",\"15\",4]",
+              "condition": "[\"absent\",\"[2,[15,11,7]]\",\"7\"]"
+            }
+          ],
+          "trials": []
+        }
+      },
+      {
+        "order": 23,
+        "level": 3,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+            "goal": "[2,[15,11,7]]",
+            "required": [
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [],
+            "remaining": 74,
+            "occupants": [
+              {
+                "member": "15",
+                "at": null
+              },
+              {
+                "member": "11",
+                "at": null
+              },
+              {
+                "member": "7",
+                "at": null
+              }
+            ],
+            "changes": [
+              null,
+              {
+                "member": "15",
+                "at": "15"
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "11",
+                "at": "11"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ]
+          },
+          null,
+          [
+            [
+              "15",
+              [
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "11",
+              [
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "7",
+              [
+                "7"
+              ]
+            ]
+          ],
+          [
+            {
+              "access": {
+                "condition": "[\"absent\",\"[2,[15,11,7]]\",\"7\"]",
+                "conflicts": [
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "consumer": "[\"receive\",\"15\",4]",
+                "left": 2,
+                "producer": "[\"release\",\"7\",2]",
+                "role": "7",
+                "target": "15",
+                "useAt": 4
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734",
+              "command": "ACTION6:31,50",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+              "remaining": 8,
+              "role": "7"
+            }
+          ],
+          2
+        ],
+        "result": {
+          "offers": [],
+          "trials": [
+            {
+              "target": "15",
+              "at": 2,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 39,
+        "level": 4,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:dfc222ab274f21e3"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:dfc222ab274f21e3",
+            "goal": "[2,[19,15,11,7]]",
+            "required": [
+              "19",
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [],
+            "remaining": 72,
+            "occupants": [
+              {
+                "member": "19",
+                "at": null
+              },
+              {
+                "member": "15",
+                "at": null
+              },
+              {
+                "member": "11",
+                "at": "11"
+              },
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ],
+            "changes": [
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "11",
+                "at": null
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "19",
+                "at": "19"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              },
+              null,
+              {
+                "member": "11",
+                "at": null
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "15",
+                "at": "15"
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "11",
+                "at": "11"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:dfc222ab274f21e3",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "11",
+              "7"
+            ],
+            "missing": [
+              "19",
+              "15"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "7",
+                "left": 2,
+                "from": "7",
+                "due": 10,
+                "by": "7",
+                "alternative": "19"
+              },
+              {
+                "role": "11",
+                "left": 4,
+                "from": "11",
+                "due": 20,
+                "by": "11",
+                "alternative": "19"
+              },
+              {
+                "role": "7",
+                "left": 14,
+                "from": "7",
+                "due": 22,
+                "by": "7",
+                "alternative": "15"
+              }
+            ],
+            "deadline": 22
+          },
+          [
+            [
+              "19",
+              [
+                "19",
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "15",
+              [
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "11",
+              [
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "7",
+              [
+                "7"
+              ]
+            ]
+          ],
+          [],
+          2
+        ],
+        "result": {
+          "offers": [
+            {
+              "role": "7",
+              "left": 2,
+              "target": "19",
+              "useAt": 8,
+              "conflicts": [
+                "19",
+                "15",
+                "11",
+                "7"
+              ],
+              "producer": "[\"release\",\"7\",2]",
+              "consumer": "[\"receive\",\"19\",8]",
+              "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]"
+            }
+          ],
+          "trials": []
+        }
+      },
+      {
+        "order": 41,
+        "level": 4,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+            "goal": "[2,[19,15,11,7]]",
+            "required": [
+              "19",
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [],
+            "remaining": 70,
+            "occupants": [
+              {
+                "member": "19",
+                "at": null
+              },
+              {
+                "member": "7",
+                "at": null
+              },
+              {
+                "member": "15",
+                "at": null
+              },
+              {
+                "member": "11",
+                "at": "11"
+              }
+            ],
+            "changes": [
+              null,
+              {
+                "member": "11",
+                "at": null
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "19",
+                "at": "19"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              },
+              null,
+              {
+                "member": "11",
+                "at": null
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "15",
+                "at": "15"
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "11",
+                "at": "11"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "11"
+            ],
+            "missing": [
+              "19",
+              "15",
+              "7"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "11",
+                "left": 2,
+                "from": "11",
+                "due": 18,
+                "by": "11",
+                "alternative": "19"
+              }
+            ],
+            "deadline": 20
+          },
+          [
+            [
+              "19",
+              [
+                "19",
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "15",
+              [
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "11",
+              [
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "7",
+              [
+                "7"
+              ]
+            ]
+          ],
+          [
+            {
+              "access": {
+                "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]",
+                "conflicts": [
+                  "19",
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "consumer": "[\"receive\",\"19\",8]",
+                "left": 2,
+                "producer": "[\"release\",\"7\",2]",
+                "role": "7",
+                "target": "19",
+                "useAt": 8
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+              "command": "ACTION6:13,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+              "remaining": 8,
+              "role": "7"
+            }
+          ],
+          2
+        ],
+        "result": {
+          "offers": [
+            {
+              "role": "11",
+              "left": 2,
+              "target": "19",
+              "useAt": 6,
+              "conflicts": [
+                "19",
+                "15",
+                "11",
+                "7"
+              ],
+              "producer": "[\"release\",\"11\",2]",
+              "consumer": "[\"receive\",\"19\",6]",
+              "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"11\"]"
+            }
+          ],
+          "trials": []
+        }
+      },
+      {
+        "order": 45,
+        "level": 4,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:1a746debdaa53fd4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:1a746debdaa53fd4",
+            "goal": "[2,[19,15,11,7]]",
+            "required": [
+              "19",
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [],
+            "remaining": 66,
+            "occupants": [
+              {
+                "member": "19",
+                "at": null
+              },
+              {
+                "member": "15",
+                "at": null
+              },
+              {
+                "member": "11",
+                "at": null
+              },
+              {
+                "member": "7",
+                "at": null
+              }
+            ],
+            "changes": [
+              null,
+              {
+                "member": "19",
+                "at": "19"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              },
+              null,
+              {
+                "member": "11",
+                "at": null
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "15",
+                "at": "15"
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "11",
+                "at": "11"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ]
+          },
+          null,
+          [
+            [
+              "19",
+              [
+                "19",
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "15",
+              [
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "11",
+              [
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "7",
+              [
+                "7"
+              ]
+            ]
+          ],
+          [
+            {
+              "access": {
+                "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]",
+                "conflicts": [
+                  "19",
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "consumer": "[\"receive\",\"19\",8]",
+                "left": 2,
+                "producer": "[\"release\",\"7\",2]",
+                "role": "7",
+                "target": "19",
+                "useAt": 8
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+              "command": "ACTION6:13,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+              "remaining": 4,
+              "role": "7"
+            },
+            {
+              "access": {
+                "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"11\"]",
+                "conflicts": [
+                  "19",
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "consumer": "[\"receive\",\"19\",6]",
+                "left": 2,
+                "producer": "[\"release\",\"11\",2]",
+                "role": "11",
+                "target": "19",
+                "useAt": 6
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+              "command": "ACTION6:31,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+              "remaining": 14,
+              "role": "11"
+            }
+          ],
+          2
+        ],
+        "result": {
+          "offers": [],
+          "trials": [
+            {
+              "target": "19",
+              "at": 2,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 51,
+        "level": 4,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+            "goal": "[2,[19,15,11,7]]",
+            "required": [
+              "19",
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [
+              "19"
+            ],
+            "remaining": 60,
+            "occupants": [
+              {
+                "member": "11",
+                "at": null
+              },
+              {
+                "member": "15",
+                "at": null
+              },
+              {
+                "member": "19",
+                "at": "19"
+              },
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ],
+            "changes": [
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "15",
+                "at": "15"
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "11",
+                "at": "11"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "19",
+              "7"
+            ],
+            "missing": [
+              "15",
+              "11"
+            ],
+            "fixed": [
+              "19"
+            ],
+            "gaps": [
+              {
+                "role": "7",
+                "left": 2,
+                "from": "7",
+                "due": 10,
+                "by": "7",
+                "alternative": "15"
+              }
+            ],
+            "deadline": 10
+          },
+          [
+            [
+              "19",
+              [
+                "19",
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "15",
+              [
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "11",
+              [
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "7",
+              [
+                "7"
+              ]
+            ]
+          ],
+          [
+            {
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+              "command": "ACTION6:31,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+              "remaining": 8,
+              "role": "11"
+            }
+          ],
+          2
+        ],
+        "result": {
+          "offers": [
+            {
+              "role": "7",
+              "left": 2,
+              "target": "15",
+              "useAt": 4,
+              "conflicts": [
+                "15",
+                "11",
+                "7"
+              ],
+              "producer": "[\"release\",\"7\",2]",
+              "consumer": "[\"receive\",\"15\",4]",
+              "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]"
+            }
+          ],
+          "trials": []
+        }
+      },
+      {
+        "order": 53,
+        "level": 4,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+            "goal": "[2,[19,15,11,7]]",
+            "required": [
+              "19",
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [
+              "19"
+            ],
+            "remaining": 58,
+            "occupants": [
+              {
+                "member": "11",
+                "at": null
+              },
+              {
+                "member": "7",
+                "at": null
+              },
+              {
+                "member": "15",
+                "at": null
+              },
+              {
+                "member": "19",
+                "at": "19"
+              }
+            ],
+            "changes": [
+              null,
+              {
+                "member": "15",
+                "at": "15"
+              },
+              null,
+              {
+                "member": "7",
+                "at": null
+              },
+              null,
+              {
+                "member": "11",
+                "at": "11"
+              },
+              null,
+              {
+                "member": "7",
+                "at": "7"
+              }
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "19"
+            ],
+            "missing": [
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [
+              "19"
+            ],
+            "gaps": [],
+            "deadline": 8
+          },
+          [
+            [
+              "19",
+              [
+                "19",
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "15",
+              [
+                "15",
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "11",
+              [
+                "11",
+                "7"
+              ]
+            ],
+            [
+              "7",
+              [
+                "7"
+              ]
+            ]
+          ],
+          [
+            {
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+              "command": "ACTION6:31,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+              "remaining": 6,
+              "role": "11"
+            },
+            {
+              "access": {
+                "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]",
+                "conflicts": [
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "consumer": "[\"receive\",\"15\",4]",
+                "left": 2,
+                "producer": "[\"release\",\"7\",2]",
+                "role": "7",
+                "target": "15",
+                "useAt": 4
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+              "command": "ACTION6:13,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+              "remaining": 8,
+              "role": "7"
+            }
+          ],
+          2
+        ],
+        "result": {
+          "offers": [],
+          "trials": [
+            {
+              "target": "15",
+              "at": 2,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "settlements": [
+      {
+        "order": 22,
+        "level": 3,
+        "args": [
+          null,
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+            "goal": "[2,[15,11,7]]",
+            "command": "ACTION6:31,50",
+            "intermediate": {
+              "offers": [
+                {
+                  "role": "7",
+                  "left": 2,
+                  "target": "15",
+                  "useAt": 4,
+                  "conflicts": [
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "producer": "[\"release\",\"7\",2]",
+                  "consumer": "[\"receive\",\"15\",4]",
+                  "condition": "[\"absent\",\"[2,[15,11,7]]\",\"7\"]"
+                }
+              ],
+              "trials": []
+            },
+            "boundary": false,
+            "change": {
+              "prior": [
+                "7"
+              ],
+              "present": []
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+            "goal": "[2,[15,11,7]]",
+            "held": [
+              "7"
+            ],
+            "missing": [
+              "15",
+              "11"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "7",
+                "left": 2,
+                "from": "7",
+                "due": 10,
+                "by": "7",
+                "alternative": "15"
+              }
+            ],
+            "deadline": 10
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+            "goal": "[2,[15,11,7]]",
+            "open": [
+              {
+                "role": "7",
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+                "command": "ACTION6:31,50",
+                "remaining": 8,
+                "access": {
+                  "role": "7",
+                  "left": 2,
+                  "target": "15",
+                  "useAt": 4,
+                  "conflicts": [
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "producer": "[\"release\",\"7\",2]",
+                  "consumer": "[\"receive\",\"15\",4]",
+                  "condition": "[\"absent\",\"[2,[15,11,7]]\",\"7\"]"
+                }
+              }
+            ]
+          },
+          "opened": [
+            {
+              "role": "7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+              "command": "ACTION6:31,50",
+              "remaining": 8,
+              "access": {
+                "role": "7",
+                "left": 2,
+                "target": "15",
+                "useAt": 4,
+                "conflicts": [
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "producer": "[\"release\",\"7\",2]",
+                "consumer": "[\"receive\",\"15\",4]",
+                "condition": "[\"absent\",\"[2,[15,11,7]]\",\"7\"]"
+              }
+            }
+          ],
+          "restored": [],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 24,
+        "level": 3,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:8bada7771101d918",
+            "goal": "[2,[15,11,7]]",
+            "open": [
+              {
+                "access": {
+                  "condition": "[\"absent\",\"[2,[15,11,7]]\",\"7\"]",
+                  "conflicts": [
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "consumer": "[\"receive\",\"15\",4]",
+                  "left": 2,
+                  "producer": "[\"release\",\"7\",2]",
+                  "role": "7",
+                  "target": "15",
+                  "useAt": 4
+                },
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734",
+                "command": "ACTION6:31,50",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+                "remaining": 7,
+                "role": "7"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:8bada7771101d918",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:9a577082c5b85fdd",
+            "goal": "[2,[15,11,7]]",
+            "command": "ACTION6:49,50",
+            "intermediate": {
+              "offers": [],
+              "trials": [
+                {
+                  "target": "15",
+                  "at": 2,
+                  "openedBy": [
+                    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e"
+                  ]
+                }
+              ]
+            },
+            "boundary": false,
+            "change": {
+              "prior": [],
+              "present": [
+                "15"
+              ]
+            }
+          },
+          null,
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:9a577082c5b85fdd",
+            "goal": "[2,[15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734",
+                "command": "ACTION6:31,50",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+                "remaining": 6,
+                "role": "7"
+              }
+            ]
+          },
+          "opened": [],
+          "restored": [],
+          "missed": [],
+          "unknown": [],
+          "used": [
+            {
+              "target": "15",
+              "at": 2,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 30,
+        "level": 3,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:fbde2994d14939dd",
+            "goal": "[2,[15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734",
+                "command": "ACTION6:31,50",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+                "remaining": 1,
+                "role": "7"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:fbde2994d14939dd",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:385d72e7faae2e25",
+            "goal": "[2,[15,11,7]]",
+            "command": "ACTION6:49,50",
+            "boundary": true,
+            "change": {
+              "prior": [
+                "15",
+                "11"
+              ],
+              "present": [
+                "15",
+                "11",
+                "7"
+              ],
+              "frame": 0
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:6d7f71b5af4a5e15",
+            "goal": "[2,[15,11,7]]",
+            "held": [
+              "15",
+              "11"
+            ],
+            "missing": [
+              "7"
+            ],
+            "fixed": [
+              "15",
+              "11"
+            ],
+            "gaps": [],
+            "deadline": 2
+          },
+          2
+        ],
+        "result": {
+          "next": null,
+          "opened": [],
+          "restored": [
+            {
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b4f4db2a5581734",
+              "command": "ACTION6:31,50",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+              "remaining": 1,
+              "role": "7"
+            }
+          ],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 40,
+        "level": 4,
+        "args": [
+          null,
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+            "goal": "[2,[19,15,11,7]]",
+            "command": "ACTION6:13,49",
+            "intermediate": {
+              "offers": [
+                {
+                  "role": "7",
+                  "left": 2,
+                  "target": "19",
+                  "useAt": 8,
+                  "conflicts": [
+                    "19",
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "producer": "[\"release\",\"7\",2]",
+                  "consumer": "[\"receive\",\"19\",8]",
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]"
+                }
+              ],
+              "trials": []
+            },
+            "boundary": false,
+            "change": {
+              "prior": [
+                "11",
+                "7"
+              ],
+              "present": [
+                "11"
+              ]
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:dfc222ab274f21e3",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "11",
+              "7"
+            ],
+            "missing": [
+              "19",
+              "15"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "7",
+                "left": 2,
+                "from": "7",
+                "due": 10,
+                "by": "7",
+                "alternative": "19"
+              },
+              {
+                "role": "11",
+                "left": 4,
+                "from": "11",
+                "due": 20,
+                "by": "11",
+                "alternative": "19"
+              },
+              {
+                "role": "7",
+                "left": 14,
+                "from": "7",
+                "due": 22,
+                "by": "7",
+                "alternative": "15"
+              }
+            ],
+            "deadline": 22
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "role": "7",
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                "command": "ACTION6:13,49",
+                "remaining": 8,
+                "access": {
+                  "role": "7",
+                  "left": 2,
+                  "target": "19",
+                  "useAt": 8,
+                  "conflicts": [
+                    "19",
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "producer": "[\"release\",\"7\",2]",
+                  "consumer": "[\"receive\",\"19\",8]",
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]"
+                }
+              }
+            ]
+          },
+          "opened": [
+            {
+              "role": "7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+              "command": "ACTION6:13,49",
+              "remaining": 8,
+              "access": {
+                "role": "7",
+                "left": 2,
+                "target": "19",
+                "useAt": 8,
+                "conflicts": [
+                  "19",
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "producer": "[\"release\",\"7\",2]",
+                "consumer": "[\"receive\",\"19\",8]",
+                "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]"
+              }
+            }
+          ],
+          "restored": [],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 42,
+        "level": 4,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "access": {
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]",
+                  "conflicts": [
+                    "19",
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "consumer": "[\"receive\",\"19\",8]",
+                  "left": 2,
+                  "producer": "[\"release\",\"7\",2]",
+                  "role": "7",
+                  "target": "19",
+                  "useAt": 8
+                },
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                "remaining": 7,
+                "role": "7"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+            "goal": "[2,[19,15,11,7]]",
+            "command": "ACTION6:31,49",
+            "intermediate": {
+              "offers": [
+                {
+                  "role": "11",
+                  "left": 2,
+                  "target": "19",
+                  "useAt": 6,
+                  "conflicts": [
+                    "19",
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "producer": "[\"release\",\"11\",2]",
+                  "consumer": "[\"receive\",\"19\",6]",
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"11\"]"
+                }
+              ],
+              "trials": []
+            },
+            "boundary": false,
+            "change": {
+              "prior": [
+                "11"
+              ],
+              "present": []
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "11"
+            ],
+            "missing": [
+              "19",
+              "15",
+              "7"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "11",
+                "left": 2,
+                "from": "11",
+                "due": 18,
+                "by": "11",
+                "alternative": "19"
+              }
+            ],
+            "deadline": 20
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "access": {
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]",
+                  "conflicts": [
+                    "19",
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "consumer": "[\"receive\",\"19\",8]",
+                  "left": 2,
+                  "producer": "[\"release\",\"7\",2]",
+                  "role": "7",
+                  "target": "19",
+                  "useAt": 8
+                },
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                "remaining": 6,
+                "role": "7"
+              },
+              {
+                "role": "11",
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "command": "ACTION6:31,49",
+                "remaining": 16,
+                "access": {
+                  "role": "11",
+                  "left": 2,
+                  "target": "19",
+                  "useAt": 6,
+                  "conflicts": [
+                    "19",
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "producer": "[\"release\",\"11\",2]",
+                  "consumer": "[\"receive\",\"19\",6]",
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"11\"]"
+                }
+              }
+            ]
+          },
+          "opened": [
+            {
+              "role": "11",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+              "command": "ACTION6:31,49",
+              "remaining": 16,
+              "access": {
+                "role": "11",
+                "left": 2,
+                "target": "19",
+                "useAt": 6,
+                "conflicts": [
+                  "19",
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "producer": "[\"release\",\"11\",2]",
+                "consumer": "[\"receive\",\"19\",6]",
+                "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"11\"]"
+              }
+            }
+          ],
+          "restored": [],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 46,
+        "level": 4,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:83ac9bcf1bf2d15d",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "access": {
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]",
+                  "conflicts": [
+                    "19",
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "consumer": "[\"receive\",\"19\",8]",
+                  "left": 2,
+                  "producer": "[\"release\",\"7\",2]",
+                  "role": "7",
+                  "target": "19",
+                  "useAt": 8
+                },
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                "remaining": 3,
+                "role": "7"
+              },
+              {
+                "access": {
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"11\"]",
+                  "conflicts": [
+                    "19",
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "consumer": "[\"receive\",\"19\",6]",
+                  "left": 2,
+                  "producer": "[\"release\",\"11\",2]",
+                  "role": "11",
+                  "target": "19",
+                  "useAt": 6
+                },
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 13,
+                "role": "11"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:83ac9bcf1bf2d15d",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:e508caf54ed51606",
+            "goal": "[2,[19,15,11,7]]",
+            "command": "ACTION6:49,49",
+            "intermediate": {
+              "offers": [],
+              "trials": [
+                {
+                  "target": "19",
+                  "at": 2,
+                  "openedBy": [
+                    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7"
+                  ]
+                }
+              ]
+            },
+            "boundary": false,
+            "change": {
+              "prior": [],
+              "present": [
+                "19"
+              ]
+            }
+          },
+          null,
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:e508caf54ed51606",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                "remaining": 2,
+                "role": "7"
+              },
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 12,
+                "role": "11"
+              }
+            ]
+          },
+          "opened": [],
+          "restored": [],
+          "missed": [],
+          "unknown": [],
+          "used": [
+            {
+              "target": "19",
+              "at": 2,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 48,
+        "level": 4,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:4a0e309a0d2ffa17",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+                "remaining": 1,
+                "role": "7"
+              },
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 11,
+                "role": "11"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:4a0e309a0d2ffa17",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:cd4bb0db76615d57",
+            "goal": "[2,[19,15,11,7]]",
+            "command": "ACTION6:49,49",
+            "boundary": false,
+            "change": {
+              "prior": [
+                "19"
+              ],
+              "present": [
+                "19",
+                "7"
+              ]
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:e508caf54ed51606",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "19"
+            ],
+            "missing": [
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [
+              "19"
+            ],
+            "gaps": [],
+            "deadline": 14
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:cd4bb0db76615d57",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 10,
+                "role": "11"
+              }
+            ]
+          },
+          "opened": [],
+          "restored": [
+            {
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:f08abc803574973a",
+              "command": "ACTION6:13,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+              "remaining": 1,
+              "role": "7"
+            }
+          ],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 52,
+        "level": 4,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 7,
+                "role": "11"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+            "goal": "[2,[19,15,11,7]]",
+            "command": "ACTION6:13,49",
+            "intermediate": {
+              "offers": [
+                {
+                  "role": "7",
+                  "left": 2,
+                  "target": "15",
+                  "useAt": 4,
+                  "conflicts": [
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "producer": "[\"release\",\"7\",2]",
+                  "consumer": "[\"receive\",\"15\",4]",
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]"
+                }
+              ],
+              "trials": []
+            },
+            "boundary": false,
+            "change": {
+              "prior": [
+                "19",
+                "7"
+              ],
+              "present": [
+                "19"
+              ]
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "19",
+              "7"
+            ],
+            "missing": [
+              "15",
+              "11"
+            ],
+            "fixed": [
+              "19"
+            ],
+            "gaps": [
+              {
+                "role": "7",
+                "left": 2,
+                "from": "7",
+                "due": 10,
+                "by": "7",
+                "alternative": "15"
+              }
+            ],
+            "deadline": 10
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 6,
+                "role": "11"
+              },
+              {
+                "role": "7",
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+                "command": "ACTION6:13,49",
+                "remaining": 8,
+                "access": {
+                  "role": "7",
+                  "left": 2,
+                  "target": "15",
+                  "useAt": 4,
+                  "conflicts": [
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "producer": "[\"release\",\"7\",2]",
+                  "consumer": "[\"receive\",\"15\",4]",
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]"
+                }
+              }
+            ]
+          },
+          "opened": [
+            {
+              "role": "7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+              "command": "ACTION6:13,49",
+              "remaining": 8,
+              "access": {
+                "role": "7",
+                "left": 2,
+                "target": "15",
+                "useAt": 4,
+                "conflicts": [
+                  "15",
+                  "11",
+                  "7"
+                ],
+                "producer": "[\"release\",\"7\",2]",
+                "consumer": "[\"receive\",\"15\",4]",
+                "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]"
+              }
+            }
+          ],
+          "restored": [],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 54,
+        "level": 4,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:9424a21f39f4bf24",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 5,
+                "role": "11"
+              },
+              {
+                "access": {
+                  "condition": "[\"absent\",\"[2,[19,15,11,7]]\",\"7\"]",
+                  "conflicts": [
+                    "15",
+                    "11",
+                    "7"
+                  ],
+                  "consumer": "[\"receive\",\"15\",4]",
+                  "left": 2,
+                  "producer": "[\"release\",\"7\",2]",
+                  "role": "7",
+                  "target": "15",
+                  "useAt": 4
+                },
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+                "remaining": 7,
+                "role": "7"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:9424a21f39f4bf24",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:327e894404afbc0c",
+            "goal": "[2,[19,15,11,7]]",
+            "command": "ACTION6:49,49",
+            "intermediate": {
+              "offers": [],
+              "trials": [
+                {
+                  "target": "15",
+                  "at": 2,
+                  "openedBy": [
+                    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c"
+                  ]
+                }
+              ]
+            },
+            "boundary": false,
+            "change": {
+              "prior": [
+                "19"
+              ],
+              "present": [
+                "19",
+                "15"
+              ]
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "19"
+            ],
+            "missing": [
+              "15",
+              "11",
+              "7"
+            ],
+            "fixed": [
+              "19"
+            ],
+            "gaps": [],
+            "deadline": 8
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:327e894404afbc0c",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 4,
+                "role": "11"
+              },
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+                "remaining": 6,
+                "role": "7"
+              }
+            ]
+          },
+          "opened": [],
+          "restored": [],
+          "missed": [],
+          "unknown": [],
+          "used": [
+            {
+              "target": "15",
+              "at": 2,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 58,
+        "level": 4,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:b5998ba7c9970120",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+                "command": "ACTION6:31,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+                "remaining": 1,
+                "role": "11"
+              },
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+                "remaining": 3,
+                "role": "7"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:b5998ba7c9970120",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+            "goal": "[2,[19,15,11,7]]",
+            "command": "ACTION6:49,49",
+            "boundary": false,
+            "change": {
+              "prior": [
+                "19",
+                "15"
+              ],
+              "present": [
+                "19",
+                "15",
+                "11"
+              ]
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:7d971375e0f42643",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "19",
+              "15"
+            ],
+            "missing": [
+              "11",
+              "7"
+            ],
+            "fixed": [
+              "19",
+              "15"
+            ],
+            "gaps": [],
+            "deadline": 4
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+                "remaining": 2,
+                "role": "7"
+              }
+            ]
+          },
+          "opened": [],
+          "restored": [
+            {
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:602f537a2890f1d6",
+              "command": "ACTION6:31,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+              "remaining": 1,
+              "role": "11"
+            }
+          ],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 60,
+        "level": 4,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:737218370e10585c",
+            "goal": "[2,[19,15,11,7]]",
+            "open": [
+              {
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+                "command": "ACTION6:13,49",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+                "remaining": 1,
+                "role": "7"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:60:frame:737218370e10585c",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:61:frame:3c490535a7dd5448",
+            "goal": "[2,[19,15,11,7]]",
+            "command": "ACTION6:49,49",
+            "boundary": true,
+            "change": {
+              "prior": [
+                "19",
+                "15",
+                "11"
+              ],
+              "present": [
+                "19",
+                "15",
+                "11",
+                "7"
+              ],
+              "frame": 0
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+            "goal": "[2,[19,15,11,7]]",
+            "held": [
+              "19",
+              "15",
+              "11"
+            ],
+            "missing": [
+              "7"
+            ],
+            "fixed": [
+              "19",
+              "15",
+              "11"
+            ],
+            "gaps": [],
+            "deadline": 2
+          },
+          2
+        ],
+        "result": {
+          "next": null,
+          "opened": [],
+          "restored": [
+            {
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:7ed8812c081db401",
+              "command": "ACTION6:13,49",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+              "remaining": 1,
+              "role": "7"
+            }
+          ],
+          "missed": [],
+          "unknown": []
+        }
+      }
+    ],
+    "choices": []
+  },
+  {
+    "priorTickets": [
+      {
+        "level": 1,
+        "decisions": 9,
+        "continued": 5,
+        "clicks": 2,
+        "issued": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "level": 2,
+        "decisions": 12,
+        "continued": 6,
+        "clicks": 4,
+        "issued": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          3,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "level": 3,
+        "decisions": 12,
+        "continued": 22,
+        "clicks": 7,
+        "issued": [
+          1,
+          1,
+          2,
+          6,
+          4,
+          4,
+          5,
+          4,
+          1,
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "level": 4,
+        "decisions": 7,
+        "continued": 16,
+        "clicks": 5,
+        "issued": [
+          1,
+          1,
+          2,
+          4,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "level": 5,
+        "decisions": 10,
+        "continued": 26,
+        "clicks": 7,
+        "issued": [
+          1,
+          1,
+          1,
+          3,
+          4,
+          1,
+          7,
+          7,
+          2,
+          9
+        ]
+      },
+      {
+        "level": 6,
+        "decisions": 16,
+        "continued": 55,
+        "clicks": 14,
+        "issued": [
+          1,
+          1,
+          2,
+          4,
+          5,
+          6,
+          6,
+          2,
+          6,
+          2,
+          8,
+          2,
+          10,
+          2,
+          2,
+          12
+        ]
+      }
+    ],
+    "tickets": [
+      {
+        "level": 1,
+        "decisions": 9,
+        "continued": 5,
+        "clicks": 2,
+        "issued": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "level": 2,
+        "decisions": 12,
+        "continued": 6,
+        "clicks": 4,
+        "issued": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          3,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "level": 3,
+        "decisions": 12,
+        "continued": 22,
+        "clicks": 7,
+        "issued": [
+          1,
+          1,
+          2,
+          6,
+          4,
+          4,
+          5,
+          4,
+          1,
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "level": 4,
+        "decisions": 7,
+        "continued": 16,
+        "clicks": 5,
+        "issued": [
+          1,
+          1,
+          2,
+          4,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "level": 5,
+        "decisions": 10,
+        "continued": 26,
+        "clicks": 7,
+        "issued": [
+          1,
+          1,
+          1,
+          3,
+          4,
+          1,
+          7,
+          7,
+          2,
+          9
+        ]
+      },
+      {
+        "level": 6,
+        "decisions": 24,
+        "continued": 47,
+        "clicks": 10,
+        "issued": [
+          1,
+          1,
+          2,
+          4,
+          5,
+          6,
+          6,
+          5,
+          1,
+          1,
+          7,
+          1,
+          1,
+          2,
+          10,
+          1,
+          1,
+          10,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "early": [
+      {
+        "level": 3,
+        "order": 56,
+        "expected": 6,
+        "issued": 4,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 3,
+        "order": 60,
+        "expected": 2,
+        "issued": 1,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 3,
+        "order": 62,
+        "expected": 5,
+        "issued": 4,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 5,
+        "order": 96,
+        "expected": 5,
+        "issued": 4,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 151,
+        "expected": 7,
+        "issued": 5,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 156,
+        "expected": 2,
+        "issued": 1,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 158,
+        "expected": 9,
+        "issued": 7,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 165,
+        "expected": 2,
+        "issued": 1,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 169,
+        "expected": 12,
+        "issued": 10,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 179,
+        "expected": 2,
+        "issued": 1,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 181,
+        "expected": 16,
+        "issued": 10,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 191,
+        "expected": 6,
+        "issued": 1,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 192,
+        "expected": 5,
+        "issued": 1,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 193,
+        "expected": 4,
+        "issued": 1,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 194,
+        "expected": 3,
+        "issued": 1,
+        "reason": "population_return_measured"
+      },
+      {
+        "level": 6,
+        "order": 195,
+        "expected": 2,
+        "issued": 1,
+        "reason": "population_return_measured"
+      }
+    ],
+    "code": "VOIS",
+    "revision": "0998f557d71c9261e78961a19a896bbdd8af65ad",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14,
+          "limit": 19,
+          "hash": "cbba416cc9be373a894c1ee08324922d8c0eb71a7dcad2c551a2593bee83f186"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18,
+          "limit": 23,
+          "hash": "3f135185cabbc08b0b18ba5be3eeb843689afbfafe442b2acd752d6998899439"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 34,
+          "limit": 41,
+          "hash": "a973efa26aeddc92bbc8f941bc11ec99d561fef31953b7e90eb393425150671f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23,
+          "limit": 28,
+          "hash": "490c1ffbfc4fe7b94d5bc4d3893c316e7d838c46351399b9400c9481e751cd19"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 36,
+          "limit": 45,
+          "hash": "6548237e4ed5d62b7b38e01186e22a03ec1e283a8e338deeff1d341ed588cf79"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 71,
+          "limit": 80,
+          "hash": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd"
+        }
+      ]
+    },
+    "current": {
+      "trace": "751c1913d3e7d2850239daadcc2fb26e3bc5211f335b81173b6330187ef3b2ec",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14,
+          "limit": 19,
+          "hash": "cbba416cc9be373a894c1ee08324922d8c0eb71a7dcad2c551a2593bee83f186"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18,
+          "limit": 23,
+          "hash": "3f135185cabbc08b0b18ba5be3eeb843689afbfafe442b2acd752d6998899439"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 34,
+          "limit": 41,
+          "hash": "a973efa26aeddc92bbc8f941bc11ec99d561fef31953b7e90eb393425150671f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23,
+          "limit": 28,
+          "hash": "490c1ffbfc4fe7b94d5bc4d3893c316e7d838c46351399b9400c9481e751cd19"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 36,
+          "limit": 45,
+          "hash": "6548237e4ed5d62b7b38e01186e22a03ec1e283a8e338deeff1d341ed588cf79"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 71,
+          "limit": 80,
+          "hash": "751c1913d3e7d2850239daadcc2fb26e3bc5211f335b81173b6330187ef3b2ec"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 196,
+    "durations": [
+      4378,
+      5364,
+      8391,
+      5720,
+      10402,
+      26133
+    ],
+    "series": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      2,
+      6,
+      4,
+      4,
+      5,
+      4,
+      4,
+      2,
+      4,
+      4,
+      5,
+      6,
+      3,
+      4,
+      7,
+      7,
+      2,
+      9,
+      2,
+      4,
+      5,
+      6,
+      6,
+      5,
+      7,
+      2,
+      10,
+      10
+    ],
+    "previousSeries": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      2,
+      6,
+      4,
+      4,
+      5,
+      4,
+      4,
+      2,
+      4,
+      4,
+      5,
+      6,
+      3,
+      4,
+      7,
+      7,
+      2,
+      9,
+      2,
+      4,
+      5,
+      6,
+      6,
+      2,
+      6,
+      2,
+      8,
+      2,
+      10,
+      2,
+      2,
+      12
+    ],
+    "delta": 151,
+    "suffix": [
+      "ACTION6:27,31",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION6:23,3",
+      "ACTION2",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION2",
+      "ACTION6:43,23",
+      "ACTION1",
+      "ACTION6:7,23",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION6:19,43",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION3"
+    ],
+    "previousSuffix": [
+      "ACTION6:39,23",
+      "ACTION4",
+      "ACTION6:27,31",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION6:39,15",
+      "ACTION4",
+      "ACTION6:23,3",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION6:39,19",
+      "ACTION4",
+      "ACTION6:7,23",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION6:43,19",
+      "ACTION4",
+      "ACTION6:39,19",
+      "ACTION4",
+      "ACTION6:19,43",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4"
+    ],
+    "decisions": [
+      {
+        "order": 115,
+        "level": 5,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:528e34ba7d691541",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:112:frame:0bd55b0951ba6847",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:7fe8ce90dc8be3bb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:114:frame:8e3a328f1cc6c643",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "occupants": [
+              {
+                "member": "[2,6]",
+                "at": "[2,6]"
+              },
+              {
+                "member": "[3,4]",
+                "at": "[3,4]"
+              },
+              {
+                "member": "[3,6]",
+                "at": "[3,6]"
+              },
+              {
+                "member": "[4,5]",
+                "at": "[4,5]"
+              },
+              {
+                "member": "[4,6]",
+                "at": "[4,6]"
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,5]",
+              "[3,6]",
+              "[4,5]",
+              "[4,6]",
+              "[3,4]",
+              "[2,6]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[3,6]",
+                "at": "[3,5]"
+              },
+              null,
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": "[3,6]"
+              }
+            ],
+            "remaining": 20
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "held": [
+              "[2,6]",
+              "[3,4]",
+              "[3,6]",
+              "[4,5]",
+              "[4,6]"
+            ],
+            "missing": [
+              "[3,5]"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "[3,6]",
+                "left": 2,
+                "from": "[3,6]",
+                "due": 11,
+                "by": "[5,12]",
+                "alternative": "[5,12]"
+              }
+            ],
+            "deadline": 11
+          },
+          [
+            [
+              "[3,5]",
+              [
+                "[3,5]"
+              ]
+            ],
+            [
+              "[3,6]",
+              [
+                "[3,6]"
+              ]
+            ],
+            [
+              "[4,5]",
+              [
+                "[4,5]"
+              ]
+            ],
+            [
+              "[4,6]",
+              [
+                "[4,6]"
+              ]
+            ],
+            [
+              "[3,4]",
+              [
+                "[3,4]"
+              ]
+            ],
+            [
+              "[2,6]",
+              [
+                "[2,6]"
+              ]
+            ]
+          ],
+          [],
+          2
+        ],
+        "result": {
+          "offers": [
+            {
+              "role": "[3,6]",
+              "left": 2,
+              "target": "[3,6]",
+              "useAt": 11,
+              "conflicts": [
+                "[3,6]"
+              ],
+              "producer": "[\"release\",\"[3,6]\",2]",
+              "consumer": "[\"receive\",\"[3,6]\",11]",
+              "condition": "[\"absent\",\"17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1\",\"[3,6]\"]"
+            }
+          ],
+          "trials": []
+        }
+      },
+      {
+        "order": 117,
+        "level": 5,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:7fe8ce90dc8be3bb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:114:frame:8e3a328f1cc6c643",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:3a4c9108954bd116",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "occupants": [
+              {
+                "member": "[2,6]",
+                "at": "[2,6]"
+              },
+              {
+                "member": "[3,4]",
+                "at": "[3,4]"
+              },
+              {
+                "member": "[3,5]",
+                "at": "[3,5]"
+              },
+              {
+                "member": "[4,5]",
+                "at": "[4,5]"
+              },
+              {
+                "member": "[4,6]",
+                "at": "[4,6]"
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,5]",
+              "[3,6]",
+              "[4,5]",
+              "[4,6]",
+              "[3,4]",
+              "[2,6]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": "[3,6]"
+              }
+            ],
+            "remaining": 18
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "held": [
+              "[2,6]",
+              "[3,4]",
+              "[3,5]",
+              "[4,5]",
+              "[4,6]"
+            ],
+            "missing": [
+              "[3,6]"
+            ],
+            "fixed": [],
+            "gaps": [],
+            "deadline": 9
+          },
+          [
+            [
+              "[3,5]",
+              [
+                "[3,5]"
+              ]
+            ],
+            [
+              "[3,6]",
+              [
+                "[3,6]"
+              ]
+            ],
+            [
+              "[4,5]",
+              [
+                "[4,5]"
+              ]
+            ],
+            [
+              "[4,6]",
+              [
+                "[4,6]"
+              ]
+            ],
+            [
+              "[3,4]",
+              [
+                "[3,4]"
+              ]
+            ],
+            [
+              "[2,6]",
+              [
+                "[2,6]"
+              ]
+            ]
+          ],
+          [
+            {
+              "access": {
+                "condition": "[\"absent\",\"17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1\",\"[3,6]\"]",
+                "conflicts": [
+                  "[3,6]"
+                ],
+                "consumer": "[\"receive\",\"[3,6]\",11]",
+                "left": 2,
+                "producer": "[\"release\",\"[3,6]\",2]",
+                "role": "[3,6]",
+                "target": "[3,6]",
+                "useAt": 11
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:3a4c9108954bd116",
+              "command": "ACTION3",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+              "remaining": 9,
+              "role": "[3,6]"
+            }
+          ],
+          9
+        ],
+        "result": {
+          "offers": [],
+          "trials": [
+            {
+              "target": "[3,6]",
+              "at": 9,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 167,
+        "level": 6,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:5ab2a3887805211f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:163:frame:05d6d5a20e2f65e3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:164:frame:8627e2d194cfb12a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:981fcd926e51a53c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:166:frame:b834dfaa34579eb4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:5ab2a3887805211f",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,10]",
+                "at": "[3,10]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,10]",
+                "at": "[5,10]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[5,10]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": "[5,10]"
+              },
+              null,
+              {
+                "member": "[5,10]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[5,10]"
+              }
+            ],
+            "remaining": 39
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:5ab2a3887805211f",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "held": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]"
+            ],
+            "missing": [
+              "[4,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "[5,10]",
+                "left": 2,
+                "from": "[5,10]",
+                "due": 14,
+                "by": "[5,1]",
+                "alternative": "[5,1]"
+              },
+              {
+                "role": "[5,10]",
+                "left": 18,
+                "from": "[5,1]",
+                "due": 30,
+                "by": "[10,4]",
+                "alternative": "[10,4]"
+              }
+            ],
+            "deadline": 30
+          },
+          [
+            [
+              "[3,9]",
+              [
+                "[3,9]"
+              ]
+            ],
+            [
+              "[3,10]",
+              [
+                "[3,10]"
+              ]
+            ],
+            [
+              "[3,11]",
+              [
+                "[3,11]"
+              ]
+            ],
+            [
+              "[4,9]",
+              [
+                "[4,9]"
+              ]
+            ],
+            [
+              "[4,11]",
+              [
+                "[4,11]"
+              ]
+            ],
+            [
+              "[5,9]",
+              [
+                "[5,9]"
+              ]
+            ],
+            [
+              "[5,10]",
+              [
+                "[5,10]"
+              ]
+            ],
+            [
+              "[5,11]",
+              [
+                "[5,11]"
+              ]
+            ],
+            [
+              "[4,10]",
+              [
+                "[4,10]"
+              ]
+            ]
+          ],
+          [],
+          2
+        ],
+        "result": {
+          "offers": [
+            {
+              "role": "[5,10]",
+              "left": 2,
+              "target": "[5,10]",
+              "useAt": 14,
+              "conflicts": [
+                "[5,10]"
+              ],
+              "producer": "[\"release\",\"[5,10]\",2]",
+              "consumer": "[\"receive\",\"[5,10]\",14]",
+              "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]"
+            }
+          ],
+          "trials": []
+        }
+      },
+      {
+        "order": 169,
+        "level": 6,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:981fcd926e51a53c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:166:frame:b834dfaa34579eb4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:5ab2a3887805211f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,10]",
+                "at": "[3,10]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[4,10]",
+                "at": "[4,10]"
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": "[5,10]"
+              },
+              null,
+              {
+                "member": "[4,10]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[5,10]"
+              }
+            ],
+            "remaining": 37
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "held": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,10]",
+              "[5,9]",
+              "[5,11]"
+            ],
+            "missing": [
+              "[4,11]",
+              "[5,10]"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "[4,10]",
+                "left": 14,
+                "from": "[4,10]",
+                "due": 16,
+                "by": "[5,1]",
+                "alternative": "[5,1]"
+              }
+            ],
+            "deadline": 28
+          },
+          [
+            [
+              "[3,9]",
+              [
+                "[3,9]"
+              ]
+            ],
+            [
+              "[3,10]",
+              [
+                "[3,10]"
+              ]
+            ],
+            [
+              "[3,11]",
+              [
+                "[3,11]"
+              ]
+            ],
+            [
+              "[4,9]",
+              [
+                "[4,9]"
+              ]
+            ],
+            [
+              "[4,11]",
+              [
+                "[4,11]"
+              ]
+            ],
+            [
+              "[5,9]",
+              [
+                "[5,9]"
+              ]
+            ],
+            [
+              "[5,10]",
+              [
+                "[5,10]"
+              ]
+            ],
+            [
+              "[5,11]",
+              [
+                "[5,11]"
+              ]
+            ],
+            [
+              "[4,10]",
+              [
+                "[4,10]"
+              ]
+            ]
+          ],
+          [
+            {
+              "access": {
+                "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]",
+                "conflicts": [
+                  "[5,10]"
+                ],
+                "consumer": "[\"receive\",\"[5,10]\",14]",
+                "left": 2,
+                "producer": "[\"release\",\"[5,10]\",2]",
+                "role": "[5,10]",
+                "target": "[5,10]",
+                "useAt": 14
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+              "command": "ACTION1",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+              "remaining": 12,
+              "role": "[5,10]"
+            }
+          ],
+          12
+        ],
+        "result": {
+          "offers": [],
+          "trials": [
+            {
+              "target": "[5,10]",
+              "at": 12,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 179,
+        "level": 6,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:179:frame:46b09ea3690ad275",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:175:frame:73367144aeafcc7b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:176:frame:8077a5b5f65faa47",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:177:frame:6bb220230482856f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:178:frame:91f4b1c7db6e5d4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:179:frame:46b09ea3690ad275",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,10]",
+                "at": "[3,10]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[4,10]",
+                "at": "[4,10]"
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[6,9]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              {
+                "member": "[6,9]",
+                "at": null
+              },
+              {
+                "member": "[6,9]",
+                "at": "[5,10]"
+              },
+              null,
+              {
+                "member": "[4,10]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[6,9]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[5,10]"
+              }
+            ],
+            "remaining": 27
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:179:frame:46b09ea3690ad275",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "held": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,10]",
+              "[5,9]",
+              "[5,11]"
+            ],
+            "missing": [
+              "[4,11]",
+              "[5,10]"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "[4,10]",
+                "left": 4,
+                "from": "[4,10]",
+                "due": 6,
+                "by": "[6,9]",
+                "alternative": "[6,9]"
+              }
+            ],
+            "deadline": 18
+          },
+          [
+            [
+              "[3,9]",
+              [
+                "[3,9]"
+              ]
+            ],
+            [
+              "[3,10]",
+              [
+                "[3,10]"
+              ]
+            ],
+            [
+              "[3,11]",
+              [
+                "[3,11]"
+              ]
+            ],
+            [
+              "[4,9]",
+              [
+                "[4,9]"
+              ]
+            ],
+            [
+              "[4,11]",
+              [
+                "[4,11]"
+              ]
+            ],
+            [
+              "[5,9]",
+              [
+                "[5,9]"
+              ]
+            ],
+            [
+              "[5,10]",
+              [
+                "[5,10]"
+              ]
+            ],
+            [
+              "[5,11]",
+              [
+                "[5,11]"
+              ]
+            ],
+            [
+              "[4,10]",
+              [
+                "[4,10]"
+              ]
+            ]
+          ],
+          [
+            {
+              "access": {
+                "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]",
+                "conflicts": [
+                  "[5,10]"
+                ],
+                "consumer": "[\"receive\",\"[5,10]\",14]",
+                "left": 2,
+                "producer": "[\"release\",\"[5,10]\",2]",
+                "role": "[5,10]",
+                "target": "[5,10]",
+                "useAt": 14
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+              "command": "ACTION1",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+              "remaining": 2,
+              "role": "[5,10]"
+            }
+          ],
+          2
+        ],
+        "result": {
+          "offers": [],
+          "trials": [
+            {
+              "target": "[5,10]",
+              "at": 2,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 180,
+        "level": 6,
+        "proof": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:180:frame:3baca0a519b940f6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:176:frame:8077a5b5f65faa47",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:177:frame:6bb220230482856f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:178:frame:91f4b1c7db6e5d4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:179:frame:46b09ea3690ad275",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+        ],
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:180:frame:3baca0a519b940f6",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,10]",
+                "at": "[3,10]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[4,10]",
+                "at": "[4,10]"
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[6,10]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              {
+                "member": "[6,10]",
+                "at": "[5,10]"
+              },
+              null,
+              {
+                "member": "[4,10]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[6,10]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[5,10]"
+              }
+            ],
+            "remaining": 26
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:180:frame:3baca0a519b940f6",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "held": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,10]",
+              "[5,9]",
+              "[5,11]"
+            ],
+            "missing": [
+              "[4,11]",
+              "[5,10]"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "[4,10]",
+                "left": 3,
+                "from": "[4,10]",
+                "due": 5,
+                "by": "[6,10]",
+                "alternative": "[6,10]"
+              }
+            ],
+            "deadline": 17
+          },
+          [
+            [
+              "[3,9]",
+              [
+                "[3,9]"
+              ]
+            ],
+            [
+              "[3,10]",
+              [
+                "[3,10]"
+              ]
+            ],
+            [
+              "[3,11]",
+              [
+                "[3,11]"
+              ]
+            ],
+            [
+              "[4,9]",
+              [
+                "[4,9]"
+              ]
+            ],
+            [
+              "[4,11]",
+              [
+                "[4,11]"
+              ]
+            ],
+            [
+              "[5,9]",
+              [
+                "[5,9]"
+              ]
+            ],
+            [
+              "[5,10]",
+              [
+                "[5,10]"
+              ]
+            ],
+            [
+              "[5,11]",
+              [
+                "[5,11]"
+              ]
+            ],
+            [
+              "[4,10]",
+              [
+                "[4,10]"
+              ]
+            ]
+          ],
+          [
+            {
+              "access": {
+                "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]",
+                "conflicts": [
+                  "[5,10]"
+                ],
+                "consumer": "[\"receive\",\"[5,10]\",14]",
+                "left": 2,
+                "producer": "[\"release\",\"[5,10]\",2]",
+                "role": "[5,10]",
+                "target": "[5,10]",
+                "useAt": 14
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+              "command": "ACTION1",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+              "remaining": 1,
+              "role": "[5,10]"
+            }
+          ],
+          1
+        ],
+        "result": {
+          "offers": [],
+          "trials": [
+            {
+              "target": "[5,10]",
+              "at": 1,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "settlements": [
+      {
+        "order": 116,
+        "level": 5,
+        "args": [
+          null,
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:3a4c9108954bd116",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "command": "ACTION3",
+            "intermediate": {
+              "offers": [
+                {
+                  "role": "[3,6]",
+                  "left": 2,
+                  "target": "[3,6]",
+                  "useAt": 11,
+                  "conflicts": [
+                    "[3,6]"
+                  ],
+                  "producer": "[\"release\",\"[3,6]\",2]",
+                  "consumer": "[\"receive\",\"[3,6]\",11]",
+                  "condition": "[\"absent\",\"17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1\",\"[3,6]\"]"
+                }
+              ],
+              "trials": []
+            },
+            "boundary": false,
+            "change": {
+              "prior": [
+                "[2,6]",
+                "[3,4]",
+                "[3,6]",
+                "[4,5]",
+                "[4,6]",
+                "[5,12]"
+              ],
+              "present": [
+                "[2,6]",
+                "[3,4]",
+                "[3,5]",
+                "[4,5]",
+                "[4,6]",
+                "[5,12]"
+              ]
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "held": [
+              "[2,6]",
+              "[3,4]",
+              "[3,6]",
+              "[4,5]",
+              "[4,6]"
+            ],
+            "missing": [
+              "[3,5]"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "[3,6]",
+                "left": 2,
+                "from": "[3,6]",
+                "due": 11,
+                "by": "[5,12]",
+                "alternative": "[5,12]"
+              }
+            ],
+            "deadline": 11
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "open": [
+              {
+                "role": "[3,6]",
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:3a4c9108954bd116",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+                "command": "ACTION3",
+                "remaining": 9,
+                "access": {
+                  "role": "[3,6]",
+                  "left": 2,
+                  "target": "[3,6]",
+                  "useAt": 11,
+                  "conflicts": [
+                    "[3,6]"
+                  ],
+                  "producer": "[\"release\",\"[3,6]\",2]",
+                  "consumer": "[\"receive\",\"[3,6]\",11]",
+                  "condition": "[\"absent\",\"17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1\",\"[3,6]\"]"
+                }
+              }
+            ]
+          },
+          "opened": [
+            {
+              "role": "[3,6]",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:3a4c9108954bd116",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+              "command": "ACTION3",
+              "remaining": 9,
+              "access": {
+                "role": "[3,6]",
+                "left": 2,
+                "target": "[3,6]",
+                "useAt": 11,
+                "conflicts": [
+                  "[3,6]"
+                ],
+                "producer": "[\"release\",\"[3,6]\",2]",
+                "consumer": "[\"receive\",\"[3,6]\",11]",
+                "condition": "[\"absent\",\"17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1\",\"[3,6]\"]"
+              }
+            }
+          ],
+          "restored": [],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 125,
+        "level": 5,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:fa6306738db08d0a",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "open": [
+              {
+                "access": {
+                  "condition": "[\"absent\",\"17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1\",\"[3,6]\"]",
+                  "conflicts": [
+                    "[3,6]"
+                  ],
+                  "consumer": "[\"receive\",\"[3,6]\",11]",
+                  "left": 2,
+                  "producer": "[\"release\",\"[3,6]\",2]",
+                  "role": "[3,6]",
+                  "target": "[3,6]",
+                  "useAt": 11
+                },
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:3a4c9108954bd116",
+                "command": "ACTION3",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+                "remaining": 1,
+                "role": "[3,6]"
+              }
+            ]
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:fa6306738db08d0a",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:126:frame:079f2dae79b72fd9",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "command": "ACTION3",
+            "intermediate": {
+              "offers": [],
+              "trials": [
+                {
+                  "target": "[3,6]",
+                  "at": 9,
+                  "openedBy": [
+                    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+                  ]
+                }
+              ]
+            },
+            "boundary": true,
+            "change": {
+              "prior": [
+                "[2,6]",
+                "[3,4]",
+                "[3,5]",
+                "[3,7]",
+                "[4,5]",
+                "[4,6]"
+              ],
+              "present": [
+                "[2,6]",
+                "[3,4]",
+                "[3,5]",
+                "[3,6]",
+                "[4,5]",
+                "[4,6]"
+              ],
+              "frame": 0
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "held": [
+              "[2,6]",
+              "[3,4]",
+              "[3,5]",
+              "[4,5]",
+              "[4,6]"
+            ],
+            "missing": [
+              "[3,6]"
+            ],
+            "fixed": [],
+            "gaps": [],
+            "deadline": 9
+          },
+          9
+        ],
+        "result": {
+          "next": null,
+          "opened": [],
+          "restored": [
+            {
+              "access": {
+                "condition": "[\"absent\",\"17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1\",\"[3,6]\"]",
+                "conflicts": [
+                  "[3,6]"
+                ],
+                "consumer": "[\"receive\",\"[3,6]\",11]",
+                "left": 2,
+                "producer": "[\"release\",\"[3,6]\",2]",
+                "role": "[3,6]",
+                "target": "[3,6]",
+                "useAt": 11
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:3a4c9108954bd116",
+              "command": "ACTION3",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c",
+              "remaining": 1,
+              "role": "[3,6]"
+            }
+          ],
+          "missed": [],
+          "unknown": [],
+          "used": [
+            {
+              "target": "[3,6]",
+              "at": 9,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:09ba56664c3f6f9c"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "order": 168,
+        "level": 6,
+        "args": [
+          null,
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "command": "ACTION1",
+            "intermediate": {
+              "offers": [
+                {
+                  "role": "[5,10]",
+                  "left": 2,
+                  "target": "[5,10]",
+                  "useAt": 14,
+                  "conflicts": [
+                    "[5,10]"
+                  ],
+                  "producer": "[\"release\",\"[5,10]\",2]",
+                  "consumer": "[\"receive\",\"[5,10]\",14]",
+                  "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]"
+                }
+              ],
+              "trials": []
+            },
+            "boundary": false,
+            "change": {
+              "prior": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[5,1]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]",
+                "[10,4]"
+              ],
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[4,10]",
+                "[5,1]",
+                "[5,9]",
+                "[5,11]",
+                "[10,4]"
+              ]
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:5ab2a3887805211f",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "held": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]"
+            ],
+            "missing": [
+              "[4,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "[5,10]",
+                "left": 2,
+                "from": "[5,10]",
+                "due": 14,
+                "by": "[5,1]",
+                "alternative": "[5,1]"
+              },
+              {
+                "role": "[5,10]",
+                "left": 18,
+                "from": "[5,1]",
+                "due": 30,
+                "by": "[10,4]",
+                "alternative": "[10,4]"
+              }
+            ],
+            "deadline": 30
+          },
+          2
+        ],
+        "result": {
+          "next": {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "open": [
+              {
+                "role": "[5,10]",
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+                "command": "ACTION1",
+                "remaining": 12,
+                "access": {
+                  "role": "[5,10]",
+                  "left": 2,
+                  "target": "[5,10]",
+                  "useAt": 14,
+                  "conflicts": [
+                    "[5,10]"
+                  ],
+                  "producer": "[\"release\",\"[5,10]\",2]",
+                  "consumer": "[\"receive\",\"[5,10]\",14]",
+                  "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]"
+                }
+              }
+            ]
+          },
+          "opened": [
+            {
+              "role": "[5,10]",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+              "command": "ACTION1",
+              "remaining": 12,
+              "access": {
+                "role": "[5,10]",
+                "left": 2,
+                "target": "[5,10]",
+                "useAt": 14,
+                "conflicts": [
+                  "[5,10]"
+                ],
+                "producer": "[\"release\",\"[5,10]\",2]",
+                "consumer": "[\"receive\",\"[5,10]\",14]",
+                "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]"
+              }
+            }
+          ],
+          "restored": [],
+          "missed": [],
+          "unknown": []
+        }
+      },
+      {
+        "order": 180,
+        "level": 6,
+        "args": [
+          {
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "open": [
+              {
+                "access": {
+                  "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]",
+                  "conflicts": [
+                    "[5,10]"
+                  ],
+                  "consumer": "[\"receive\",\"[5,10]\",14]",
+                  "left": 2,
+                  "producer": "[\"release\",\"[5,10]\",2]",
+                  "role": "[5,10]",
+                  "target": "[5,10]",
+                  "useAt": 14
+                },
+                "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+                "command": "ACTION1",
+                "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+                "remaining": 1,
+                "role": "[5,10]"
+              }
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:180:frame:3baca0a519b940f6"
+          },
+          {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:180:frame:3baca0a519b940f6",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:eeecb8d3a690f0a3",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "command": "ACTION1",
+            "intermediate": {
+              "offers": [],
+              "trials": [
+                {
+                  "target": "[5,10]",
+                  "at": 1,
+                  "openedBy": [
+                    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44"
+                  ]
+                }
+              ]
+            },
+            "boundary": false,
+            "change": {
+              "prior": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[4,10]",
+                "[5,9]",
+                "[5,11]",
+                "[6,10]",
+                "[10,4]"
+              ],
+              "present": [
+                "[3,9]",
+                "[3,10]",
+                "[3,11]",
+                "[4,9]",
+                "[4,10]",
+                "[5,9]",
+                "[5,10]",
+                "[5,11]",
+                "[10,4]"
+              ]
+            }
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:180:frame:3baca0a519b940f6",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "held": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,10]",
+              "[5,9]",
+              "[5,11]"
+            ],
+            "missing": [
+              "[4,11]",
+              "[5,10]"
+            ],
+            "fixed": [],
+            "gaps": [
+              {
+                "role": "[4,10]",
+                "left": 3,
+                "from": "[4,10]",
+                "due": 5,
+                "by": "[6,10]",
+                "alternative": "[6,10]"
+              }
+            ],
+            "deadline": 17
+          },
+          1
+        ],
+        "result": {
+          "next": null,
+          "opened": [],
+          "restored": [
+            {
+              "access": {
+                "condition": "[\"absent\",\"066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1\",\"[5,10]\"]",
+                "conflicts": [
+                  "[5,10]"
+                ],
+                "consumer": "[\"receive\",\"[5,10]\",14]",
+                "left": 2,
+                "producer": "[\"release\",\"[5,10]\",2]",
+                "role": "[5,10]",
+                "target": "[5,10]",
+                "useAt": 14
+              },
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:168:frame:81cbbe346a341df6",
+              "command": "ACTION1",
+              "created": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+              "remaining": 1,
+              "role": "[5,10]"
+            }
+          ],
+          "missed": [],
+          "unknown": [],
+          "used": [
+            {
+              "target": "[5,10]",
+              "at": 1,
+              "openedBy": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "choices": [
+      {
+        "level": 5,
+        "order": 115,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "occupants": [
+              {
+                "member": "[2,6]",
+                "at": "[2,6]"
+              },
+              {
+                "member": "[3,4]",
+                "at": "[3,4]"
+              },
+              {
+                "member": "[3,6]",
+                "at": "[3,6]"
+              },
+              {
+                "member": "[4,5]",
+                "at": "[4,5]"
+              },
+              {
+                "member": "[4,6]",
+                "at": "[4,6]"
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,5]",
+              "[3,6]",
+              "[4,5]",
+              "[4,6]",
+              "[3,4]",
+              "[2,6]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[3,6]",
+                "at": "[3,5]"
+              },
+              null,
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": "[3,6]"
+              }
+            ],
+            "remaining": 20
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+            "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+            "occupants": [
+              {
+                "member": "[2,6]",
+                "at": "[2,6]"
+              },
+              {
+                "member": "[3,4]",
+                "at": "[3,4]"
+              },
+              {
+                "member": "[3,6]",
+                "at": "[3,6]"
+              },
+              {
+                "member": "[4,5]",
+                "at": "[4,5]"
+              },
+              {
+                "member": "[4,6]",
+                "at": "[4,6]"
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,5]",
+              "[3,6]",
+              "[4,5]",
+              "[4,6]",
+              "[3,4]",
+              "[2,6]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": null
+              },
+              {
+                "member": "[5,12]",
+                "at": "[3,5]"
+              }
+            ],
+            "remaining": 20
+          }
+        ],
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+          "original": 11,
+          "alternative": 14,
+          "interruptions": 1,
+          "preferAlternative": false
+        }
+      },
+      {
+        "level": 6,
+        "order": 151,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:40a4fd5880ff5f90",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[5,9]",
+                "at": "[5,10]"
+              },
+              null,
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": "[5,9]"
+              },
+              null,
+              {
+                "member": "[3,9]",
+                "at": "[3,10]"
+              },
+              null,
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": "[3,9]"
+              },
+              null,
+              {
+                "member": "[4,9]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": "[4,9]"
+              },
+              null,
+              {
+                "member": "[4,9]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[4,9]"
+              }
+            ],
+            "remaining": 55
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:40a4fd5880ff5f90",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": null
+              },
+              {
+                "member": "[7,6]",
+                "at": "[5,10]"
+              },
+              null,
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": null
+              },
+              {
+                "member": "[0,5]",
+                "at": "[3,10]"
+              },
+              null,
+              {
+                "member": "[7,6]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": "[5,10]"
+              },
+              null,
+              {
+                "member": "[7,6]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[5,10]"
+              }
+            ],
+            "remaining": 55
+          }
+        ],
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:40a4fd5880ff5f90",
+          "original": 46,
+          "alternative": 46,
+          "interruptions": 4,
+          "preferAlternative": true
+        }
+      },
+      {
+        "level": 6,
+        "order": 167,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:5ab2a3887805211f",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,10]",
+                "at": "[3,10]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,10]",
+                "at": "[5,10]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[5,10]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": "[5,10]"
+              },
+              null,
+              {
+                "member": "[5,10]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[5,10]"
+              }
+            ],
+            "remaining": 39
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:5ab2a3887805211f",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,10]",
+                "at": "[3,10]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,10]",
+                "at": "[5,10]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": null
+              },
+              {
+                "member": "[5,1]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[5,1]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[4,11]"
+              }
+            ],
+            "remaining": 39
+          }
+        ],
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:5ab2a3887805211f",
+          "original": 30,
+          "alternative": 34,
+          "interruptions": 2,
+          "preferAlternative": false
+        }
+      },
+      {
+        "level": 6,
+        "order": 181,
+        "args": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:eeecb8d3a690f0a3",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,10]",
+                "at": "[3,10]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[4,10]",
+                "at": "[4,10]"
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,10]",
+                "at": "[5,10]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[4,10]",
+                "at": "[4,11]"
+              },
+              null,
+              {
+                "member": "[5,10]",
+                "at": "[4,10]"
+              },
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[5,10]"
+              }
+            ],
+            "remaining": 25
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:eeecb8d3a690f0a3",
+            "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+            "occupants": [
+              {
+                "member": "[3,9]",
+                "at": "[3,9]"
+              },
+              {
+                "member": "[3,10]",
+                "at": "[3,10]"
+              },
+              {
+                "member": "[3,11]",
+                "at": "[3,11]"
+              },
+              {
+                "member": "[4,9]",
+                "at": "[4,9]"
+              },
+              {
+                "member": "[4,10]",
+                "at": "[4,10]"
+              },
+              {
+                "member": "[5,9]",
+                "at": "[5,9]"
+              },
+              {
+                "member": "[5,10]",
+                "at": "[5,10]"
+              },
+              {
+                "member": "[5,11]",
+                "at": "[5,11]"
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              }
+            ],
+            "required": [
+              "[3,9]",
+              "[3,10]",
+              "[3,11]",
+              "[4,9]",
+              "[4,11]",
+              "[5,9]",
+              "[5,10]",
+              "[5,11]",
+              "[4,10]"
+            ],
+            "fixed": [],
+            "changes": [
+              null,
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": null
+              },
+              {
+                "member": "[10,4]",
+                "at": "[4,11]"
+              }
+            ],
+            "remaining": 25
+          }
+        ],
+        "result": {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:eeecb8d3a690f0a3",
+          "original": 16,
+          "alternative": 16,
+          "interruptions": 2,
+          "preferAlternative": true
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "code": "SS10",
+    "revision": "1364b0457b15a6b5d5afcefc37ba0ed428728773",
+    "baseline": "dbbcf2476f5beedafd440d899109ae1c2a877efc",
+    "credit": 2,
+    "cap": 160,
+    "reason": "target_levels_completed",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 73,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "10d53e59852f376b55dc970b2e283651c05f158e773135089e59f6d09710e253",
+        "tickets": "4595e1b98e42196d4cbebb8f3f2c229bd32ce53fb1f5ec82017fa0b9c037629b",
+        "elapsedMs": 23208,
+        "continued": 39
+      },
+      {
+        "level": 2,
+        "actions": 61,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "aef1756ccbf3eab272876a73e6585f3dd59d56b59b280448be63b06837f3efb5",
+        "tickets": "64a518ecd93161d81c70964dd103120a34d3ca31af92cfdbe6f3b33a30a2d563",
+        "elapsedMs": 42485,
+        "continued": 40
+      }
+    ]
+  },
+  {
+    "code": "SS13",
+    "revision": "1364b0457b15a6b5d5afcefc37ba0ed428728773",
+    "baseline": "fc1c43e15efd2eb660b8d1a1e9737de8bd71fc98",
+    "credit": 4,
+    "cap": 240,
+    "reason": "target_levels_completed",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 49,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d4aadd2879749f6e97e2a43d637c65ed996d574d69277ab6c5a3895845ba295d",
+        "tickets": "43dfcfff457f8313cc779cbb1a3d9d10af52f05d6f22539ba509ced06c9edcfc",
+        "elapsedMs": 13896,
+        "continued": 29
+      },
+      {
+        "level": 2,
+        "actions": 115,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "3451e0b7ee33af767601814b2d9c99b45a97cc25004a611caf2bfe6736a58823",
+        "tickets": "bc37ebf28bfc52e143ceb238063fdce1fce4f7af30a47ff7ea801eed28cfed03",
+        "elapsedMs": 87415,
+        "continued": 55
+      },
+      {
+        "level": 3,
+        "actions": 84,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ef10f1e1295fa9a566e081fb91e2405e2c500ca0e3195a5c96ccc36b08b239d9",
+        "tickets": "990bcea382bad06f299a65f3bd991713c0284ed754bff223eb934a38fed33b2e",
+        "elapsedMs": 130460,
+        "continued": 62
+      },
+      {
+        "level": 4,
+        "actions": 32,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d358abad62e69bcab0e1558176d91b17d59fc0180a7983496623abeca59eb215",
+        "tickets": "eeefcf42ef84114ce4b51703cabcf32720738368f34c7001b179a3bbc26c9338",
+        "elapsedMs": 143573,
+        "continued": 21
+      }
+    ]
+  },
+  {
+    "code": "SS15",
+    "revision": "1364b0457b15a6b5d5afcefc37ba0ed428728773",
+    "baseline": "fc1c43e15efd2eb660b8d1a1e9737de8bd71fc98",
+    "credit": 3,
+    "cap": 240,
+    "reason": "level_action_budget",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 9981,
+        "continued": 29
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 30412,
+        "continued": 21
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 50166,
+        "continued": 54
+      },
+      {
+        "level": 4,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "2ba8c907b3b308d3ee144b4038ffc57c1478819959268b7b393a212274c17bbd",
+        "tickets": "eb9a8cb68dbc6107550dd8266a9d36229ea3d4e874206a29eb6f955457e1caaf",
+        "elapsedMs": 296502,
+        "continued": 41
+      }
+    ]
+  }
+]

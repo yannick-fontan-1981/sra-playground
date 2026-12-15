@@ -1,11 +1,16 @@
 import { sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
-import type { NativeFamily, NativeProposal } from '../logos-engine/v6-native-types.ts';
+import { recoverInference } from './inner-voice-return.ts';
+import type { NativeFamily, NativeProposal, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import type { ContrastTrial } from './contrast-trial.ts';
 import { sicNeedId } from './need-identity.ts';
 import {
   readChoices,
   rankChoices,
   compareReturns,
+  measuredContrast,
+  bindPreparedContrast,
+  conditionalReadings,
   assessExperiment,
   freshBelief,
   type Belief,
@@ -28,8 +33,38 @@ type Trial = NativeProposal & {
 function sameScene(a: Scene | undefined, b: Scene) {
   return !!a && JSON.stringify(a) === JSON.stringify(b);
 }
+function actualProjection(trial: Trial, i: number, before: NativeObservation, rows: NativeRows) {
+  const leg = trial.legs[i]!,
+    chosen = leg.ranking.chosen;
+  if (i === 0) return chosen.projection;
+  if (
+    !chosen.informative ||
+    trial.binding?.level_epoch !== before.level_epoch ||
+    trial.binding.observation_ref === before.observation_ref ||
+    !sameScene(readChoices(rows), leg.scene)
+  )
+    return;
+  return bindPreparedContrast(
+    { ...leg.scene, energy: Math.min(leg.scene.energy, trial.budget - i) },
+    trial.belief,
+    chosen.index,
+    chosen.projection,
+    before.observation_ref,
+  );
+}
+
 export function createConditionalExperiment(): NativeFamily<Trial> {
-  let memory: { at: string; epoch: number; belief?: Belief } | undefined;
+  const scope = (frame: NativeObservation) =>
+    frame.frame_hash &&
+    JSON.stringify([frame.level_epoch, frame.levels_completed, frame.state, frame.frame_hash]);
+  let memory:
+    | {
+        at: string;
+        epoch: number;
+        belief?: Belief;
+        contrast?: { source: string; scope: string; model: number; after: string };
+      }
+    | undefined;
   return {
     id: conditionalId,
     state: () => ({ memory: memory ?? null }),
@@ -37,21 +72,40 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
       memory = value.memory ? structuredClone(value.memory as NonNullable<typeof memory>) : undefined;
     },
     stateAfterActionUndo(entry, { cause, observed, restored }) {
+      const result = memory?.contrast,
+        belief = memory?.belief;
       if (
         cause !== sicReversibleProbe ||
+        !result ||
+        !belief ||
         memory?.at !== observed.observation_ref ||
-        memory.epoch !== restored.level_epoch ||
-        memory.belief?.models.length !== 1 ||
-        !memory.belief.proof.includes(observed.observation_ref)
+        result.after !== memory.at ||
+        belief.models.length !== 1 ||
+        belief.models[0] !== result.model
       )
         return entry;
-      // Runtime checked the exact hash, level, credit and transport sequence.
-      // Rebind only the confirmed inference to the new revision, never the plan.
+      const recovered = recoverInference(
+        { kind: 'relation', scope: result.scope, verdict: 'confirmed', refs: belief.proof },
+        conditionalReadings(result.source, result.after),
+        {
+          observed: observed.observation_ref,
+          restored: restored.observation_ref,
+          scope: scope(restored),
+          rebound:
+            memory.epoch === restored.level_epoch &&
+            observed.level_epoch === restored.level_epoch &&
+            observed.levels_completed === restored.levels_completed &&
+            restored.available_action_refs.includes('ACTION6'),
+        },
+      );
+      if (!recovered) return entry;
+      // Undo supplies the positions and resources. The inference carries only
+      // the measured law, never the old plan or a second right to rebind.
       return {
         memory: {
-          at: restored.observation_ref,
+          at: recovered.restored,
           epoch: restored.level_epoch,
-          belief: structuredClone(memory.belief),
+          belief: { models: [...belief.models], proof: recovered.refs },
         },
       };
     },
@@ -75,12 +129,14 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           belief,
           reversible ? 'reversible' : 'adaptive',
           n,
+          s===scene?ref:undefined,
         );
       const ranking = rank(scene, remaining);
       const { chosen } = ranking;
       const strategy = chosen.informative ? 'distinguish_effects' : 'use_effects';
       const purpose = conditionalStrategies[strategy];
       const evidence: [string, ...string[]] = [ref, ...belief.proof.filter((p) => p !== ref)];
+      const contrasts: (ContrastTrial | null)[] = [];
       const steps = [],
         legs: Leg[] = [];
       let visible = scene,
@@ -104,6 +160,19 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           point_binding: witness,
           expected_after: informative ? null : predictions[0]!,
         });
+        if (execution?.relations) {
+          const available = plan.options.filter(o => o.contrast).length;
+          const selected = plan.chosen.contrast;
+          const fixed = plan.options.find(o=>o.index===plan.information?.fixed)?.box;
+          const action = 'ACTION6:' + px + ',' + py;
+          // Model indices address the current offer list. Bind the probe and
+          // its comparator to actual clicks before this list can change.
+          contrasts.push(available ? { available, action,
+            ...(selected ? { selected: {...selected,action} } : {}),
+            ...(fixed && selected ? { comparison: { policy:'fixed',
+              action:'ACTION6:'+Math.floor((fixed[0]+fixed[2])/2)+','+Math.floor((fixed[1]+fixed[3])/2) }} : {}),
+          } : null);
+        }
         legs.push({ scene: visible, ranking: plan });
         if (
           informative ||
@@ -133,6 +202,8 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
       return {
         status: 'proposed',
         kind: conditionalId,
+        ...(contrasts.some(Boolean) ? { contrasts } : {}),
+        ...(ranking.viability ? {viability:ranking.viability} : {}),
         budget: remaining,
         reversible,
         legs,
@@ -178,7 +249,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
             sameScene(readChoices(packet.frame_rows), p.legs[i]!.scene);
       return { admitted, reason: admitted ? 'choice_bound' : 'choice_changed' };
     },
-    after(p, i, before, after, _rows, returned, _frames, undoAvailable) {
+    after(p, i, before, after, rows, returned, _frames, undoAvailable) {
       if (after.levels_completed > before.levels_completed)
         return {
           matched: true,
@@ -192,6 +263,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           before.level_epoch === after.level_epoch &&
           before.levels_completed === after.levels_completed &&
           before.state === after.state;
+        const command = p.actions[i]!;
         const undoReview = assessExperiment(
           leg.scene,
           leg.ranking.chosen.index,
@@ -202,6 +274,12 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           p.budget - i - 1,
           undoAvailable === true,
           same,
+          {
+            projection: actualProjection(p, i, before, rows),
+            action: command.action_ref + ':' + command.data.x + ',' + command.data.y,
+            priorImage: before.frame_hash,
+            returnedImage: after.frame_hash,
+          },
         );
         return {
           matched: null,
@@ -218,13 +296,14 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         reason: matched ? 'confirmed_conditional_path' : 'reassess_observed_effects',
       };
     },
-    record(before, after, _command, _rows, returned, trial, index) {
+    record(before, after, command, rows, returned, trial, index) {
       const p = { ...trial.legs[index]!, belief: trial.belief };
       const boundary =
         before.level_epoch !== after.level_epoch ||
         before.levels_completed !== after.levels_completed ||
         before.state !== after.state;
       const next = boundary ? undefined : readChoices(returned);
+      const projection = actualProjection(trial, index, before, rows);
       const checked = compareReturns(
         p.scene,
         p.ranking.chosen.index,
@@ -232,13 +311,21 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         next,
         before.observation_ref,
         after.observation_ref,
+        projection
+          ? { projection, action: command.action_ref + ':' + command.data.x + ',' + command.data.y }
+          : undefined,
       );
+      const model = measuredContrast(p.belief, projection, checked);
+      const contrast = model !== undefined
+        ? { source: before.observation_ref, scope: scope(before), model, after: after.observation_ref }
+        : undefined;
       memory = boundary
         ? undefined
         : {
             at: after.observation_ref,
             epoch: after.level_epoch,
             ...(checked.belief ? { belief: checked.belief } : {}),
+            ...(contrast ? { contrast } : {}),
           };
       const decision = {
         before: before.observation_ref,
@@ -248,13 +335,20 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         capacity: p.scene.capacity,
         models: p.belief.models,
         evidence: p.belief.proof,
-        candidates: p.ranking.options,
+        candidates: p.ranking.options.map(({projection,...o})=>o),
+        ...(checked.trial?{comparison:checked.trial}:{}),
         ...(p.ranking.information ? { information: p.ranking.information } : {}),
         returned: next?.values ?? null,
         verdicts: checked.verdicts,
         boundary,
       };
+      const probe = trial.contrasts?.[index]?.selected;
+      const answer = probe && next && Object.values(checked.verdicts).filter(v=>v==='confirmed').length===1
+        ? next.values[probe.pivot] : undefined;
       return {
+        ...(answer !== undefined
+          ? { contrastAnswer: { at: before.observation_ref, after: after.observation_ref, outcome: answer } }
+          : {}),
         events: [{ kind: 'sic_conditional_effects', ...decision }],
         resolutionObservation: { conditional: decision },
       };

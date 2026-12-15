@@ -1,0 +1,1460 @@
+{
+  "rows": [
+    {
+      "code": "SS10",
+      "reference": 8,
+      "commonBefore": 7,
+      "credit": 7,
+      "kept": 7,
+      "missing": [
+        8
+      ],
+      "extra": [],
+      "costWon": 410,
+      "costKept": 410,
+      "pilotSameLevels": 410,
+      "extraCost": 0,
+      "attempt": {
+        "level": 8,
+        "cost": 160
+      },
+      "controls": 1,
+      "continued": 294,
+      "actions": 569,
+      "prior": "dbbcf2476f5beedafd440d899109ae1c2a877efc",
+      "checks": [
+        {
+          "level": 1,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 2,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 3,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 4,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 5,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 6,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 7,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 8,
+          "trace": true,
+          "tickets": true
+        }
+      ],
+      "duration": 254260
+    },
+    {
+      "code": "SS11",
+      "reference": 8,
+      "commonBefore": 5,
+      "credit": 8,
+      "kept": 8,
+      "missing": [],
+      "extra": [],
+      "costWon": 325,
+      "costKept": 325,
+      "pilotSameLevels": 327,
+      "extraCost": 0,
+      "attempt": null,
+      "controls": 0,
+      "continued": 196,
+      "actions": 325,
+      "prior": "9da582183535026b0c52c8415883200f624049c3",
+      "checks": [
+        {
+          "level": 1,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 2,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 3,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 4,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 5,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 6,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 7,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 8,
+          "trace": false,
+          "tickets": false
+        }
+      ],
+      "duration": 117834
+    },
+    {
+      "code": "SS12",
+      "reference": 0,
+      "commonBefore": 0,
+      "credit": 0,
+      "kept": 0,
+      "missing": [],
+      "extra": [],
+      "costWon": 0,
+      "costKept": 0,
+      "pilotSameLevels": 0,
+      "extraCost": 0,
+      "attempt": {
+        "level": 1,
+        "cost": 241
+      },
+      "controls": 1,
+      "continued": 88,
+      "actions": 240,
+      "prior": "dbbcf2476f5beedafd440d899109ae1c2a877efc",
+      "checks": [
+        {
+          "level": 1,
+          "trace": true,
+          "tickets": true
+        }
+      ],
+      "duration": 116016
+    },
+    {
+      "code": "SS13",
+      "reference": 5,
+      "commonBefore": 0,
+      "credit": 4,
+      "kept": 4,
+      "missing": [
+        5
+      ],
+      "extra": [],
+      "costWon": 280,
+      "costKept": 280,
+      "pilotSameLevels": 275,
+      "extraCost": 0,
+      "attempt": {
+        "level": 5,
+        "cost": 241
+      },
+      "controls": 1,
+      "continued": 234,
+      "actions": 520,
+      "prior": "fc1c43e15efd2eb660b8d1a1e9737de8bd71fc98",
+      "checks": [
+        {
+          "level": 1,
+          "trace": true,
+          "tickets": false
+        },
+        {
+          "level": 2,
+          "trace": true,
+          "tickets": false
+        },
+        {
+          "level": 3,
+          "trace": true,
+          "tickets": false
+        },
+        {
+          "level": 4,
+          "trace": true,
+          "tickets": false
+        },
+        {
+          "level": 5,
+          "trace": null,
+          "tickets": null
+        }
+      ],
+      "duration": 284690
+    },
+    {
+      "code": "SS14",
+      "reference": 1,
+      "commonBefore": 1,
+      "credit": 1,
+      "kept": 1,
+      "missing": [],
+      "extra": [],
+      "costWon": 188,
+      "costKept": 188,
+      "pilotSameLevels": 188,
+      "extraCost": 0,
+      "attempt": {
+        "level": 2,
+        "cost": 240
+      },
+      "controls": 0,
+      "continued": 53,
+      "actions": 428,
+      "prior": "efc23bbab57c8b6e53048082b6dee42a6818f4f3",
+      "checks": [
+        {
+          "level": 1,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 2,
+          "trace": false,
+          "tickets": false
+        }
+      ],
+      "duration": 274023
+    },
+    {
+      "code": "SS15",
+      "reference": 3,
+      "commonBefore": 0,
+      "credit": 8,
+      "kept": 3,
+      "missing": [],
+      "extra": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "costWon": 661,
+      "costKept": 144,
+      "pilotSameLevels": 130,
+      "extraCost": 517,
+      "attempt": null,
+      "controls": 0,
+      "continued": 406,
+      "actions": 661,
+      "prior": "3143990f177c9b7f28dbd3e4beb74f2213090b25",
+      "checks": [
+        {
+          "level": 1,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 2,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 3,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 4,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 5,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 6,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 7,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 8,
+          "trace": true,
+          "tickets": true
+        }
+      ],
+      "duration": 392038
+    },
+    {
+      "code": "PRSM",
+      "reference": 6,
+      "commonBefore": 6,
+      "credit": 6,
+      "kept": 6,
+      "missing": [],
+      "extra": [],
+      "costWon": 28,
+      "costKept": 28,
+      "pilotSameLevels": 28,
+      "extraCost": 0,
+      "attempt": null,
+      "controls": 0,
+      "continued": 0,
+      "actions": 28,
+      "prior": "dbbcf2476f5beedafd440d899109ae1c2a877efc",
+      "checks": [
+        {
+          "level": 1,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 2,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 3,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 4,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 5,
+          "trace": true,
+          "tickets": true
+        },
+        {
+          "level": 6,
+          "trace": true,
+          "tickets": true
+        }
+      ],
+      "duration": 34117
+    }
+  ],
+  "totals": {
+    "reference": 31,
+    "commonBefore": 19,
+    "kept": 29,
+    "credit": 34,
+    "costWon": 1892,
+    "costKept": 1375,
+    "pilotSameLevels": 1358,
+    "extraCost": 517,
+    "actions": 2771,
+    "controls": 3,
+    "continued": 1271,
+    "duration": 1472978
+  },
+  "matrix": [
+    {
+      "id": "C01",
+      "opened": {
+        "n": 563,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS12",
+          "SS13",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 563,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS12",
+          "SS13",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 269,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS12",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C02",
+      "opened": {
+        "n": 562,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS12",
+          "SS13",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 562,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS12",
+          "SS13",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 269,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS12",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C03",
+      "opened": {
+        "n": 1,
+        "games": [
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 1,
+        "games": [
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C04",
+      "opened": {
+        "n": 4,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 4,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C05",
+      "opened": {
+        "n": 2,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 0,
+        "games": []
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C06",
+      "opened": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "onTicket": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "read": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C07",
+      "opened": {
+        "n": 7,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 7,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C08",
+      "opened": {
+        "n": 290,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 237,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C09",
+      "opened": {
+        "n": 1,
+        "games": [
+          "SS10"
+        ]
+      },
+      "onTicket": {
+        "n": 1,
+        "games": [
+          "SS10"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C10",
+      "opened": {
+        "n": 2,
+        "games": [
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 2,
+        "games": [
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C11",
+      "opened": {
+        "n": 6,
+        "games": [
+          "SS13",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 6,
+        "games": [
+          "SS13",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C12",
+      "opened": {
+        "n": 0,
+        "games": []
+      },
+      "onTicket": {
+        "n": 0,
+        "games": []
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C13",
+      "opened": {
+        "n": 45,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 43,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C14",
+      "opened": {
+        "n": 270,
+        "games": [
+          "SS10",
+          "SS13",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 270,
+        "games": [
+          "SS10",
+          "SS13",
+          "SS14",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C15",
+      "opened": {
+        "n": 0,
+        "games": []
+      },
+      "onTicket": {
+        "n": 0,
+        "games": []
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C16",
+      "opened": {
+        "n": 0,
+        "games": []
+      },
+      "onTicket": {
+        "n": 0,
+        "games": []
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C17",
+      "opened": {
+        "n": 0,
+        "games": []
+      },
+      "onTicket": {
+        "n": 0,
+        "games": []
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C18",
+      "opened": {
+        "n": 0,
+        "games": []
+      },
+      "onTicket": {
+        "n": 0,
+        "games": []
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C19",
+      "opened": {
+        "n": 4,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 3,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C20",
+      "opened": {
+        "n": 5,
+        "games": [
+          "SS11",
+          "SS13",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 5,
+        "games": [
+          "SS11",
+          "SS13",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C21",
+      "opened": {
+        "n": 2,
+        "games": [
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 2,
+        "games": [
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C22",
+      "opened": {
+        "n": 2,
+        "games": [
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 2,
+        "games": [
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C23",
+      "opened": {
+        "n": 1,
+        "games": [
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 1,
+        "games": [
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C24",
+      "opened": {
+        "n": 22,
+        "games": [
+          "SS10",
+          "SS13",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 22,
+        "games": [
+          "SS10",
+          "SS13",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 0,
+        "games": []
+      },
+      "proposed": {
+        "n": 0,
+        "games": []
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C25",
+      "opened": {
+        "n": 19,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 19,
+        "games": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C26",
+      "opened": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "onTicket": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "read": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 2,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C27",
+      "opened": {
+        "n": 3,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 3,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 1,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    },
+    {
+      "id": "C28",
+      "opened": {
+        "n": 11,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "onTicket": {
+        "n": 11,
+        "games": [
+          "SS11",
+          "SS15"
+        ]
+      },
+      "read": {
+        "n": 3,
+        "games": [
+          "SS11"
+        ]
+      },
+      "proposed": {
+        "n": 3,
+        "games": [
+          "SS11"
+        ]
+      },
+      "executed": {
+        "n": 0,
+        "games": []
+      },
+      "compared": {
+        "n": 0,
+        "games": []
+      },
+      "decisive": {
+        "n": 0,
+        "games": []
+      }
+    }
+  ]
+}

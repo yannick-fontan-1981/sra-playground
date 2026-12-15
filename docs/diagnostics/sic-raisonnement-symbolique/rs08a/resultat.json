@@ -1,0 +1,28 @@
+[
+  {
+    "game": "RECR",
+    "levels": 6,
+    "actions": 53,
+    "trace": "aa43fc6ae9b66bdfe96da6764f6bf4790e1ad7542678fbda3c8474f4adfb9935",
+    "opened": 17,
+    "forecasts": 17,
+    "confirmed": 6,
+    "unknown": 11,
+    "directComparable": 6,
+    "alternatives": 30,
+    "multiple": 15
+  },
+  {
+    "game": "SB26",
+    "levels": 8,
+    "actions": 124,
+    "trace": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+    "opened": 116,
+    "forecasts": 58,
+    "confirmed": 58,
+    "unknown": 0,
+    "directComparable": 58,
+    "alternatives": 8,
+    "multiple": 8
+  }
+]

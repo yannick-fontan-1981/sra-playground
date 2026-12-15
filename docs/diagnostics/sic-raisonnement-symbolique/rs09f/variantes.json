@@ -1,0 +1,2690 @@
+[
+  {
+    "variant": 0,
+    "active": {
+      "cost": 67,
+      "stages": [
+        {
+          "role": "discriminate",
+          "cost": 4
+        },
+        {
+          "role": "stand/896",
+          "cost": 18
+        },
+        {
+          "role": "reserve",
+          "cost": 21
+        },
+        {
+          "role": "recover",
+          "cost": 24
+        },
+        {
+          "role": "deliver",
+          "cost": 39
+        },
+        {
+          "role": "enable/397",
+          "cost": 50
+        },
+        {
+          "role": "receive",
+          "cost": 63
+        },
+        {
+          "role": "occupy",
+          "cost": 67
+        }
+      ],
+      "initial": 11,
+      "splits": [
+        {
+          "at": 4,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 11,
+          "gap": 6
+        },
+        {
+          "at": 30,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94501,
+      "site": 896,
+      "bridge": 397,
+      "used": [
+        "C28",
+        "C20",
+        "C13"
+      ],
+      "choices": 13,
+      "exposure": 159,
+      "commands": [
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C13": {
+      "cost": 65,
+      "stages": [
+        {
+          "role": "stand/896",
+          "cost": 16
+        },
+        {
+          "role": "reserve",
+          "cost": 19
+        },
+        {
+          "role": "recover",
+          "cost": 22
+        },
+        {
+          "role": "deliver",
+          "cost": 37
+        },
+        {
+          "role": "enable/397",
+          "cost": 48
+        },
+        {
+          "role": "receive",
+          "cost": 61
+        },
+        {
+          "role": "occupy",
+          "cost": 65
+        }
+      ],
+      "initial": 11,
+      "splits": [
+        {
+          "at": 9,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 9,
+          "gap": 6
+        },
+        {
+          "at": 28,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94501,
+      "site": 896,
+      "bridge": 397,
+      "used": [
+        "C28",
+        "C20"
+      ],
+      "choices": 13,
+      "exposure": 193,
+      "commands": [
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C20": {
+      "cost": 67,
+      "stages": [
+        {
+          "role": "discriminate",
+          "cost": 4
+        },
+        {
+          "role": "stand/896",
+          "cost": 18
+        },
+        {
+          "role": "reserve",
+          "cost": 21
+        },
+        {
+          "role": "recover",
+          "cost": 24
+        },
+        {
+          "role": "deliver",
+          "cost": 39
+        },
+        {
+          "role": "enable/397",
+          "cost": 50
+        },
+        {
+          "role": "receive",
+          "cost": 63
+        },
+        {
+          "role": "occupy",
+          "cost": 67
+        }
+      ],
+      "initial": 9,
+      "splits": [
+        {
+          "at": 4,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 11,
+          "gap": 6
+        },
+        {
+          "at": 30,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94501,
+      "site": 896,
+      "bridge": 397,
+      "used": [
+        "C28",
+        "C13"
+      ],
+      "choices": 13,
+      "exposure": 151,
+      "commands": [
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C28": null
+  },
+  {
+    "variant": 1,
+    "active": {
+      "cost": 67,
+      "stages": [
+        {
+          "role": "discriminate",
+          "cost": 4
+        },
+        {
+          "role": "stand/915",
+          "cost": 18
+        },
+        {
+          "role": "reserve",
+          "cost": 21
+        },
+        {
+          "role": "recover",
+          "cost": 24
+        },
+        {
+          "role": "deliver",
+          "cost": 39
+        },
+        {
+          "role": "enable/390",
+          "cost": 50
+        },
+        {
+          "role": "receive",
+          "cost": 63
+        },
+        {
+          "role": "occupy",
+          "cost": 67
+        }
+      ],
+      "initial": 11,
+      "splits": [
+        {
+          "at": 4,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 11,
+          "gap": 6
+        },
+        {
+          "at": 30,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94501,
+      "site": 915,
+      "bridge": 390,
+      "used": [
+        "C28",
+        "C20",
+        "C13"
+      ],
+      "choices": 13,
+      "exposure": 159,
+      "commands": [
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C13": {
+      "cost": 65,
+      "stages": [
+        {
+          "role": "stand/915",
+          "cost": 16
+        },
+        {
+          "role": "reserve",
+          "cost": 19
+        },
+        {
+          "role": "recover",
+          "cost": 22
+        },
+        {
+          "role": "deliver",
+          "cost": 37
+        },
+        {
+          "role": "enable/390",
+          "cost": 48
+        },
+        {
+          "role": "receive",
+          "cost": 61
+        },
+        {
+          "role": "occupy",
+          "cost": 65
+        }
+      ],
+      "initial": 11,
+      "splits": [
+        {
+          "at": 9,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 9,
+          "gap": 6
+        },
+        {
+          "at": 28,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94501,
+      "site": 915,
+      "bridge": 390,
+      "used": [
+        "C28",
+        "C20"
+      ],
+      "choices": 13,
+      "exposure": 193,
+      "commands": [
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C20": {
+      "cost": 67,
+      "stages": [
+        {
+          "role": "discriminate",
+          "cost": 4
+        },
+        {
+          "role": "stand/915",
+          "cost": 18
+        },
+        {
+          "role": "reserve",
+          "cost": 21
+        },
+        {
+          "role": "recover",
+          "cost": 24
+        },
+        {
+          "role": "deliver",
+          "cost": 39
+        },
+        {
+          "role": "enable/390",
+          "cost": 50
+        },
+        {
+          "role": "receive",
+          "cost": 63
+        },
+        {
+          "role": "occupy",
+          "cost": 67
+        }
+      ],
+      "initial": 9,
+      "splits": [
+        {
+          "at": 4,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 11,
+          "gap": 6
+        },
+        {
+          "at": 30,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94501,
+      "site": 915,
+      "bridge": 390,
+      "used": [
+        "C28",
+        "C13"
+      ],
+      "choices": 13,
+      "exposure": 151,
+      "commands": [
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION2"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C28": null
+  },
+  {
+    "variant": 2,
+    "active": {
+      "cost": 67,
+      "stages": [
+        {
+          "role": "discriminate",
+          "cost": 4
+        },
+        {
+          "role": "stand/5",
+          "cost": 18
+        },
+        {
+          "role": "reserve",
+          "cost": 21
+        },
+        {
+          "role": "recover",
+          "cost": 24
+        },
+        {
+          "role": "deliver",
+          "cost": 39
+        },
+        {
+          "role": "enable/845",
+          "cost": 50
+        },
+        {
+          "role": "receive",
+          "cost": 63
+        },
+        {
+          "role": "occupy",
+          "cost": 67
+        }
+      ],
+      "initial": 11,
+      "splits": [
+        {
+          "at": 4,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 11,
+          "gap": 6
+        },
+        {
+          "at": 30,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94492,
+      "site": 5,
+      "bridge": 845,
+      "used": [
+        "C28",
+        "C20",
+        "C13"
+      ],
+      "choices": 13,
+      "exposure": 159,
+      "commands": [
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C13": {
+      "cost": 65,
+      "stages": [
+        {
+          "role": "stand/5",
+          "cost": 16
+        },
+        {
+          "role": "reserve",
+          "cost": 19
+        },
+        {
+          "role": "recover",
+          "cost": 22
+        },
+        {
+          "role": "deliver",
+          "cost": 37
+        },
+        {
+          "role": "enable/845",
+          "cost": 48
+        },
+        {
+          "role": "receive",
+          "cost": 61
+        },
+        {
+          "role": "occupy",
+          "cost": 65
+        }
+      ],
+      "initial": 11,
+      "splits": [
+        {
+          "at": 9,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 9,
+          "gap": 6
+        },
+        {
+          "at": 28,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94492,
+      "site": 5,
+      "bridge": 845,
+      "used": [
+        "C28",
+        "C20"
+      ],
+      "choices": 13,
+      "exposure": 193,
+      "commands": [
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C20": {
+      "cost": 67,
+      "stages": [
+        {
+          "role": "discriminate",
+          "cost": 4
+        },
+        {
+          "role": "stand/5",
+          "cost": 18
+        },
+        {
+          "role": "reserve",
+          "cost": 21
+        },
+        {
+          "role": "recover",
+          "cost": 24
+        },
+        {
+          "role": "deliver",
+          "cost": 39
+        },
+        {
+          "role": "enable/845",
+          "cost": 50
+        },
+        {
+          "role": "receive",
+          "cost": 63
+        },
+        {
+          "role": "occupy",
+          "cost": 67
+        }
+      ],
+      "initial": 9,
+      "splits": [
+        {
+          "at": 4,
+          "remaining": 3,
+          "class": "actor",
+          "distance": 11,
+          "gap": 6
+        },
+        {
+          "at": 30,
+          "remaining": 1,
+          "class": "cargo",
+          "distance": 17,
+          "gap": 14
+        }
+      ],
+      "expanded": 94492,
+      "site": 5,
+      "bridge": 845,
+      "used": [
+        "C28",
+        "C13"
+      ],
+      "choices": 13,
+      "exposure": 151,
+      "commands": [
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION4"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION3"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          0,
+          "ACTION5"
+        ],
+        [
+          1,
+          "ACTION3"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION4"
+        ],
+        [
+          1,
+          "ACTION1"
+        ],
+        [
+          0,
+          "ACTION4"
+        ]
+      ]
+    },
+    "C28": null
+  }
+]

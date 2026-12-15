@@ -51,6 +51,16 @@ test('A14 ranking keeps the planned 3-click setting distinct from the first phys
   assert.equal(raw.facts.nextActive, false);
 });
 
+test('a forced control takes its reason from the common condition across the joint predictions', () => {
+  const base = preparation();
+  const f = { ...base, settingsCompared: 6, joint: { possible: 6, fixed: [{index:0,value:0}],
+    required:[0], witness:[0,1,1,0,1,0,1,1,1,1,1,1] } };
+  const {why} = captured(displayCascadeDetailRationale(f, evidence));
+  assert.match(why, /6 compatible settings require a change of the control at pixel \(6, 51\)/i);
+  assert.doesNotMatch(why, /rightward order/);
+  assert.equal(displayCascadeDetailRationale({ ...f, joint:{ ...f.joint, fixed: [] } }, evidence), undefined);
+});
+
 test('a direct probe reaches the goal and asks about terminal activation without certifying it', () => {
   const base = preparation();
   const { raw, why, check } = captured(displayCascadeDetailRationale({ ...base,

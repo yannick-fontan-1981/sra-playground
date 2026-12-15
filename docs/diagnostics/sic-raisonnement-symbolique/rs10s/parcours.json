@@ -1,0 +1,506 @@
+[
+  {
+    "code": "GARE",
+    "name": "native",
+    "revision": "144d98c57a60f70287586ca774f7a164a9b4a95f",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 55,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4392,
+        "hash": "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 8,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4297,
+        "hash": "fc79dd220111cac11ef554ccbb3b43ff987dc0398c8d13bc7c0d3039b382666b"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 2,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 586,
+        "hash": "c0824b40c3f07b295ff0f1612b626eb8f2f2c909c92510eea6ad6ef39310b64c"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 7489,
+        "hash": "d162dd92043a7ec8bba963073d16a53c2ceb833d74f3891584db3fbe4f11990b"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 6719,
+        "hash": "0876880afc0e08b7d034808d38c1722eb3c2fc7f2bd2bd0e37d7672300adf250"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2482,
+        "hash": "045fbcedf83ae788126bbd994e521c6d97a571bbc7f6414c766605e7487a581c"
+      }
+    ],
+    "trace": "045fbcedf83ae788126bbd994e521c6d97a571bbc7f6414c766605e7487a581c",
+    "counts": {
+      "C13": 7,
+      "C15": 4,
+      "C01": 10,
+      "C24": 10,
+      "C05": 40,
+      "C16": 3
+    },
+    "decisions": 55,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 8,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 6,
+        "interrupted": 0
+      }
+    ],
+    "transfers": [
+      {
+        "order": 16,
+        "axis": "horizontal",
+        "saw": 15,
+        "confirmed": true
+      },
+      {
+        "order": 18,
+        "axis": "horizontal",
+        "saw": 17,
+        "confirmed": true
+      },
+      {
+        "order": 34,
+        "axis": "horizontal",
+        "saw": 33,
+        "confirmed": true
+      },
+      {
+        "order": 50,
+        "axis": "horizontal",
+        "saw": 49,
+        "confirmed": true
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "transpose",
+    "revision": "144d98c57a60f70287586ca774f7a164a9b4a95f",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 55,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4160,
+        "hash": "8ecb9a1bcbfc32172fa82ec713310fb0358e692b9defdc8ac425413567e7b663"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 8,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4140,
+        "hash": "f45ac7b0ec0b13216ef533674d290805bdd91af7671aeb6a71286f6e9bd7d7f1"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 2,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 578,
+        "hash": "c40661973fbe4189dddf11be40403997d5d02ab4ac7cef9d1610abad37388c0f"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 6933,
+        "hash": "10935606e6d69d859a320067cacb3d618f81384b06c8bf15e2ce710b84729047"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 6762,
+        "hash": "cee43453caa95f9dc9c9aca8a0f99dc208d4a5d599882d3858de239a4e270393"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2531,
+        "hash": "d613a7bba283f8a73f95b1eab2287a6c7443b0c3cedb661cbafa5f8a56120853"
+      }
+    ],
+    "trace": "d613a7bba283f8a73f95b1eab2287a6c7443b0c3cedb661cbafa5f8a56120853",
+    "counts": {
+      "C13": 7,
+      "C15": 4,
+      "C01": 10,
+      "C24": 10,
+      "C05": 40,
+      "C16": 3
+    },
+    "decisions": 55,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 8,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 6,
+        "interrupted": 0
+      }
+    ],
+    "transfers": [
+      {
+        "order": 16,
+        "axis": "vertical",
+        "saw": 15,
+        "confirmed": true
+      },
+      {
+        "order": 18,
+        "axis": "vertical",
+        "saw": 17,
+        "confirmed": true
+      },
+      {
+        "order": 34,
+        "axis": "vertical",
+        "saw": 33,
+        "confirmed": true
+      },
+      {
+        "order": 50,
+        "axis": "vertical",
+        "saw": 49,
+        "confirmed": true
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "alternating",
+    "revision": "67b59739dd274c281a1d8eaff7ba1f25734103bb",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 55,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4390,
+        "hash": "8ba55485d7799973cf908109e68c5610b551a90f78ed4870ea1c29ab583f4847"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 8,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4292,
+        "hash": "408d29ddf1544ba797891b7730c23142d99c512b38a1d81f67ff240abcdd9b93"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 2,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 601,
+        "hash": "c5e0856042677c666f4fe7f812bc2404b1faf93985a5ddf4b60f3fd8e57c225a"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 7426,
+        "hash": "681321bfb5362376b15bca86a91344d80befd4fa797b5666000300d17692d6c8"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 7325,
+        "hash": "0a4f1c4b110de4595c7e9c4cbde0b119ae43d8859fa63bca31cdff06abea01e0"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2586,
+        "hash": "27566a38aba99865d62de1557d4417981cf1408b42b419204eaad442c409de24"
+      }
+    ],
+    "trace": "27566a38aba99865d62de1557d4417981cf1408b42b419204eaad442c409de24",
+    "counts": {
+      "C13": 7,
+      "C15": 4,
+      "C01": 10,
+      "C24": 10,
+      "C05": 40,
+      "C16": 3
+    },
+    "decisions": 55,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 8,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 6,
+        "interrupted": 0
+      }
+    ],
+    "transfers": [
+      {
+        "order": 16,
+        "axis": "vertical",
+        "saw": 15,
+        "confirmed": true
+      },
+      {
+        "order": 18,
+        "axis": "horizontal",
+        "saw": 17,
+        "confirmed": true
+      },
+      {
+        "order": 34,
+        "axis": "vertical",
+        "saw": 33,
+        "confirmed": true
+      },
+      {
+        "order": 50,
+        "axis": "horizontal",
+        "saw": 49,
+        "confirmed": true
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "opposite",
+    "revision": "67b59739dd274c281a1d8eaff7ba1f25734103bb",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 56,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4308,
+        "hash": "88a7df8a6d8178e1ab102eb609bce56f0240171d9b1d9a9cd13ac2c7cc2c5083"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 9,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4729,
+        "hash": "394e3cd9e50cd27d38e32d82fc893300de533a7fc3cf6d049c57aeae041e6a96"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 2,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 667,
+        "hash": "35adcb74d4c3b303b85699b156277b2104b0703e3bcb1d5d6b7c7eddc96449d8"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 15,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 6710,
+        "hash": "c3d66c6053287feeae03ff152fc66273bdc0711cb7d3f2f952be4424c0a7687f"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 6953,
+        "hash": "e6201c34df20e82daf1e98031d56cb5133ebe5562f030e721d1fb6470f165f99"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2797,
+        "hash": "136bd6525fdb45062b088efdd8d85992ad2d5cfaed7c8501625ecc066a91d645"
+      }
+    ],
+    "trace": "136bd6525fdb45062b088efdd8d85992ad2d5cfaed7c8501625ecc066a91d645",
+    "counts": {
+      "C13": 5,
+      "C15": 4,
+      "C01": 10,
+      "C24": 10,
+      "C05": 40,
+      "C16": 1
+    },
+    "decisions": 56,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 9,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 15,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 7,
+        "interrupted": 0
+      }
+    ],
+    "transfers": [
+      {
+        "order": 17,
+        "axis": "vertical",
+        "saw": 16,
+        "confirmed": true
+      },
+      {
+        "order": 19,
+        "axis": "vertical",
+        "saw": 18,
+        "confirmed": true
+      },
+      {
+        "order": 34,
+        "axis": "vertical",
+        "saw": 33,
+        "confirmed": true
+      },
+      {
+        "order": 50,
+        "axis": "vertical",
+        "saw": 49,
+        "confirmed": true
+      }
+    ]
+  }
+]

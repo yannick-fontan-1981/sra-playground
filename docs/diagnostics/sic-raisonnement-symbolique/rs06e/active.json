@@ -1,0 +1,2017 @@
+[
+  {
+    "code": "DICO",
+    "levels": 6,
+    "actions": 52,
+    "authority": 52,
+    "trace": "73a65aecac6f3602284d8d29e4c71cc41eb33b3a66bb6dced90958ad43196348",
+    "previousTrace": "3bf03082e2c07661d76b15a76736b1df1c447a9a864af2f7925e7c368d0be623",
+    "decisions": {
+      "learn_group_control": 2,
+      "separate_candidates": 22,
+      "confirm_candidate": 12,
+      "access_smaller_group": 16
+    },
+    "levelStats": [
+      {
+        "level": 1,
+        "actions": 5,
+        "prefixHash": "935fd2f68db9be830769323777f4ba80424a0c356ff25877816bc6d990acaad7"
+      },
+      {
+        "level": 2,
+        "actions": 4,
+        "prefixHash": "f479e85bf3d7d923f6786c50257e76de9f58fac1f77235fd40111deb395fd460"
+      },
+      {
+        "level": 3,
+        "actions": 7,
+        "prefixHash": "8f0efe64b59d8d421917bc1185ef3fe5d75548cd7d6cb8288cd35e871e11343c"
+      },
+      {
+        "level": 4,
+        "actions": 10,
+        "prefixHash": "61a2da5b41ae98c5228febb58b65a16ff04625db42a61f8e5cf404ccdcb552c1"
+      },
+      {
+        "level": 5,
+        "actions": 11,
+        "prefixHash": "7aa2c0ed2674459ed95721b9be83c549310119dd1a83bfd1ba7e9e6c506573fc"
+      },
+      {
+        "level": 6,
+        "actions": 15,
+        "prefixHash": "73a65aecac6f3602284d8d29e4c71cc41eb33b3a66bb6dced90958ad43196348"
+      }
+    ],
+    "experiment": {
+      "scopes": [
+        {
+          "level": 1,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "learn_group_control",
+          "n": 8,
+          "focus": 8,
+          "group": 4,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 1,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "learn_group_control",
+          "n": 8,
+          "focus": 6,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 1,
+          "point": [
+            27,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 6,
+          "focus": 6,
+          "group": 2,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 1,
+          "point": [
+            25,
+            26
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 6,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 1,
+          "point": [
+            25,
+            38
+          ],
+          "strategy": "confirm_candidate",
+          "n": 1,
+          "focus": 6,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 2,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 16,
+          "focus": 16,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 2,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 8,
+          "focus": 16,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 2,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 8,
+          "focus": 16,
+          "group": 4,
+          "previous": [
+            8
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 2,
+          "point": [
+            37,
+            14
+          ],
+          "strategy": "confirm_candidate",
+          "n": 4,
+          "focus": 16,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 3,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 32,
+          "focus": 32,
+          "group": 16,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 16,
+          "focus": 32,
+          "group": 16,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 16,
+          "focus": 28,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 8,
+          "focus": 28,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 8,
+          "focus": 26,
+          "group": 4,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            49,
+            38
+          ],
+          "strategy": "confirm_candidate",
+          "n": 4,
+          "focus": 26,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            56,
+            38
+          ],
+          "strategy": "confirm_candidate",
+          "n": 3,
+          "focus": 26,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 64,
+          "focus": 64,
+          "group": 32,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 32,
+          "focus": 64,
+          "group": 32,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 32,
+          "focus": 64,
+          "group": 16,
+          "previous": [
+            32
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 16,
+          "focus": 64,
+          "group": 16,
+          "previous": [
+            32
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 16,
+          "focus": 60,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 8,
+          "focus": 60,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 8,
+          "focus": 56,
+          "group": 4,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            34,
+            37
+          ],
+          "strategy": "confirm_candidate",
+          "n": 4,
+          "focus": 56,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            40,
+            37
+          ],
+          "strategy": "confirm_candidate",
+          "n": 3,
+          "focus": 56,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            34,
+            43
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 56,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 128,
+          "focus": 128,
+          "group": 64,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 64,
+          "focus": 128,
+          "group": 64,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 64,
+          "focus": 120,
+          "group": 32,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 32,
+          "focus": 120,
+          "group": 32,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 32,
+          "focus": 120,
+          "group": 16,
+          "previous": [
+            32
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 16,
+          "focus": 120,
+          "group": 16,
+          "previous": [
+            32
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 16,
+          "focus": 120,
+          "group": 8,
+          "previous": [
+            32,
+            16
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 8,
+          "focus": 120,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 8,
+          "focus": 120,
+          "group": 4,
+          "previous": [
+            32,
+            16,
+            8
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            44,
+            35
+          ],
+          "strategy": "confirm_candidate",
+          "n": 4,
+          "focus": 120,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            47,
+            35
+          ],
+          "strategy": "confirm_candidate",
+          "n": 3,
+          "focus": 120,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 360,
+          "focus": 360,
+          "group": 180,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 180,
+          "focus": 360,
+          "group": 180,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 180,
+          "focus": 342,
+          "group": 90,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 90,
+          "focus": 342,
+          "group": 90,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 90,
+          "focus": 342,
+          "group": 45,
+          "previous": [
+            90
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 45,
+          "focus": 342,
+          "group": 45,
+          "previous": [
+            90
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 45,
+          "focus": 342,
+          "group": 20,
+          "previous": [
+            90,
+            45
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 20,
+          "focus": 342,
+          "group": 20,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 20,
+          "focus": 342,
+          "group": 8,
+          "previous": [
+            90,
+            45,
+            20
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 12,
+          "focus": 342,
+          "group": 12,
+          "previous": [
+            90,
+            45
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 12,
+          "focus": 342,
+          "group": 6,
+          "previous": [
+            90,
+            45,
+            20,
+            8
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 6,
+          "focus": 342,
+          "group": 6,
+          "previous": [
+            90,
+            45,
+            12
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 6,
+          "focus": 342,
+          "group": 2,
+          "previous": [
+            90,
+            45,
+            20,
+            8,
+            6
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            53,
+            41
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 342,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            53,
+            44
+          ],
+          "strategy": "confirm_candidate",
+          "n": 1,
+          "focus": 342,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "step": 7,
+          "level": 2,
+          "coverage": {
+            "worlds": 8,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 36,
+            "bound": 33,
+            "earliestFull": 5,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            16,
+            3
+          ],
+          "point": [
+            16,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:1:revision:5:frame:517d8b9c898d6752",
+            "confirmed": "run:epoch:2:revision:6:frame:27d236e1c999562e",
+            "preparation": "run:epoch:1:revision:2:frame:9e2ffdc8dbb22e33"
+          },
+          "at": "run:epoch:2:revision:7:frame:16c8dbdbd82a4f9a",
+          "text": "The earlier response reached all 16 cells so SIC keeps 8 of 16 possible answer cells under the current hypothesis. The selected control at pixel (17, 4) shares the same color with a group containing all 8 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group. The selected control ranks first in the current test order."
+        },
+        {
+          "step": 9,
+          "level": 2,
+          "coverage": {
+            "worlds": 4,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 10,
+            "bound": 13,
+            "earliestFull": 4,
+            "firstDeficit": null,
+            "dominates": true
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            14
+          ],
+          "sources": {
+            "excluded": "run:epoch:1:revision:5:frame:517d8b9c898d6752",
+            "confirmed": "run:epoch:2:revision:6:frame:27d236e1c999562e",
+            "preparation": "run:epoch:1:revision:2:frame:9e2ffdc8dbb22e33"
+          },
+          "at": "run:epoch:2:revision:9:frame:d53425d9702b803c",
+          "text": "The local response leaves 4 of 8 candidates under the single-trigger hypothesis. The direct search would require at most 4 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (38, 15) in the row-then-column order."
+        },
+        {
+          "step": 11,
+          "level": 3,
+          "coverage": {
+            "worlds": 16,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 136,
+            "bound": 81,
+            "earliestFull": 6,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:1:revision:5:frame:517d8b9c898d6752",
+            "confirmed": "run:epoch:3:revision:10:frame:1e17cb1765c056e9",
+            "preparation": "run:epoch:1:revision:2:frame:9e2ffdc8dbb22e33"
+          },
+          "at": "run:epoch:3:revision:11:frame:2c00aae7b38938cc",
+          "text": "The earlier response stayed within the tested group so SIC keeps 16 of 32 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 16 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group. The selected control ranks first in the current test order."
+        },
+        {
+          "step": 13,
+          "level": 3,
+          "coverage": {
+            "worlds": 8,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 36,
+            "bound": 33,
+            "earliestFull": 5,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:1:revision:5:frame:517d8b9c898d6752",
+            "confirmed": "run:epoch:3:revision:10:frame:1e17cb1765c056e9",
+            "preparation": "run:epoch:3:revision:12:frame:0eb7b553ef352528"
+          },
+          "at": "run:epoch:3:revision:13:frame:940014cd391edc11",
+          "text": "The earlier response stayed within the tested group so SIC keeps 8 of 16 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 8 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 15,
+          "level": 3,
+          "coverage": {
+            "worlds": 4,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 10,
+            "bound": 13,
+            "earliestFull": 4,
+            "firstDeficit": null,
+            "dominates": true
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            49,
+            38
+          ],
+          "sources": {
+            "excluded": "run:epoch:1:revision:5:frame:517d8b9c898d6752",
+            "confirmed": "run:epoch:3:revision:10:frame:1e17cb1765c056e9",
+            "preparation": "run:epoch:3:revision:14:frame:8360bdbd63a9b945"
+          },
+          "at": "run:epoch:3:revision:15:frame:4a3f3fb52b7b16e4",
+          "text": "The local response leaves 4 of 8 candidates under the single-trigger hypothesis. The direct search would require at most 4 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (50, 39) in the row-then-column order."
+        },
+        {
+          "step": 16,
+          "level": 3,
+          "coverage": {
+            "worlds": 3,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 6,
+            "bound": 9,
+            "earliestFull": 4,
+            "firstDeficit": null,
+            "dominates": true
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            56,
+            38
+          ],
+          "sources": {
+            "excluded": "run:epoch:3:revision:16:frame:3cfb5ffde217ff79",
+            "confirmed": "run:epoch:3:revision:10:frame:1e17cb1765c056e9",
+            "preparation": "run:epoch:3:revision:14:frame:8360bdbd63a9b945"
+          },
+          "at": "run:epoch:3:revision:16:frame:3cfb5ffde217ff79",
+          "text": "The local response leaves 3 of 4 candidates under the single-trigger hypothesis. The direct search would require at most 3 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (57, 39) in the row-then-column order."
+        },
+        {
+          "step": 18,
+          "level": 4,
+          "coverage": {
+            "worlds": 32,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 528,
+            "bound": 193,
+            "earliestFull": 7,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:3:revision:16:frame:3cfb5ffde217ff79",
+            "confirmed": "run:epoch:4:revision:17:frame:2092ce2b8cc82a90",
+            "preparation": "run:epoch:3:revision:14:frame:8360bdbd63a9b945"
+          },
+          "at": "run:epoch:4:revision:18:frame:dbf3f3025f0098ce",
+          "text": "The earlier response stayed within the tested group so SIC keeps 32 of 64 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 32 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group. The selected control ranks first in the current test order."
+        },
+        {
+          "step": 20,
+          "level": 4,
+          "coverage": {
+            "worlds": 16,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 136,
+            "bound": 81,
+            "earliestFull": 6,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:3:revision:16:frame:3cfb5ffde217ff79",
+            "confirmed": "run:epoch:4:revision:17:frame:2092ce2b8cc82a90",
+            "preparation": "run:epoch:3:revision:14:frame:8360bdbd63a9b945"
+          },
+          "at": "run:epoch:4:revision:20:frame:44ab71426a03dd81",
+          "text": "The earlier response stayed within the tested group so SIC keeps 16 of 32 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 16 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 22,
+          "level": 4,
+          "coverage": {
+            "worlds": 8,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 36,
+            "bound": 33,
+            "earliestFull": 5,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            16,
+            3
+          ],
+          "point": [
+            16,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:3:revision:16:frame:3cfb5ffde217ff79",
+            "confirmed": "run:epoch:4:revision:17:frame:2092ce2b8cc82a90",
+            "preparation": "run:epoch:4:revision:21:frame:b47bfdf1839faa4f"
+          },
+          "at": "run:epoch:4:revision:22:frame:702b0c3c2c057a7f",
+          "text": "The earlier response reached all 64 cells so SIC keeps 8 of 16 possible answer cells under the current hypothesis. The selected control at pixel (17, 4) shares the same color with a group containing all 8 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 24,
+          "level": 4,
+          "coverage": {
+            "worlds": 4,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 10,
+            "bound": 13,
+            "earliestFull": 4,
+            "firstDeficit": null,
+            "dominates": true
+          },
+          "via": [
+            16,
+            3
+          ],
+          "point": [
+            34,
+            37
+          ],
+          "sources": {
+            "excluded": "run:epoch:3:revision:16:frame:3cfb5ffde217ff79",
+            "confirmed": "run:epoch:4:revision:17:frame:2092ce2b8cc82a90",
+            "preparation": "run:epoch:4:revision:23:frame:6ceed90996b754d2"
+          },
+          "at": "run:epoch:4:revision:24:frame:8218a7b7be0797af",
+          "text": "The board-wide response leaves 4 of 8 candidates under the single-trigger hypothesis. The direct search would require at most 4 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (35, 38) in the row-then-column order."
+        },
+        {
+          "step": 25,
+          "level": 4,
+          "coverage": {
+            "worlds": 3,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 6,
+            "bound": 9,
+            "earliestFull": 4,
+            "firstDeficit": null,
+            "dominates": true
+          },
+          "via": [
+            16,
+            3
+          ],
+          "point": [
+            40,
+            37
+          ],
+          "sources": {
+            "excluded": "run:epoch:4:revision:25:frame:59a000f5aaae07b5",
+            "confirmed": "run:epoch:4:revision:17:frame:2092ce2b8cc82a90",
+            "preparation": "run:epoch:4:revision:23:frame:6ceed90996b754d2"
+          },
+          "at": "run:epoch:4:revision:25:frame:59a000f5aaae07b5",
+          "text": "The local response leaves 3 of 4 candidates under the single-trigger hypothesis. The direct search would require at most 3 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (41, 38) in the row-then-column order."
+        },
+        {
+          "step": 28,
+          "level": 5,
+          "coverage": {
+            "worlds": 64,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 2080,
+            "bound": 449,
+            "earliestFull": 8,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:4:revision:26:frame:a81161f02d038905",
+            "confirmed": "run:epoch:5:revision:27:frame:463abf1a0a0f0274",
+            "preparation": "run:epoch:4:revision:23:frame:6ceed90996b754d2"
+          },
+          "at": "run:epoch:5:revision:28:frame:c996048c753f4ae2",
+          "text": "The earlier response stayed within the tested group so SIC keeps 64 of 128 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 64 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group. The selected control ranks first in the current test order."
+        },
+        {
+          "step": 30,
+          "level": 5,
+          "coverage": {
+            "worlds": 32,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 528,
+            "bound": 193,
+            "earliestFull": 7,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:4:revision:26:frame:a81161f02d038905",
+            "confirmed": "run:epoch:5:revision:27:frame:463abf1a0a0f0274",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:5:revision:30:frame:7db63401518f844d",
+          "text": "The earlier response stayed within the tested group so SIC keeps 32 of 64 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 32 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group. The selected control ranks first in the current test order."
+        },
+        {
+          "step": 32,
+          "level": 5,
+          "coverage": {
+            "worlds": 16,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 136,
+            "bound": 81,
+            "earliestFull": 6,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:4:revision:26:frame:a81161f02d038905",
+            "confirmed": "run:epoch:5:revision:27:frame:463abf1a0a0f0274",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:5:revision:32:frame:053dd3b5cc6704fb",
+          "text": "The earlier response stayed within the tested group so SIC keeps 16 of 32 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 16 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 34,
+          "level": 5,
+          "coverage": {
+            "worlds": 8,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 36,
+            "bound": 33,
+            "earliestFull": 5,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            16,
+            3
+          ],
+          "point": [
+            16,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:4:revision:26:frame:a81161f02d038905",
+            "confirmed": "run:epoch:5:revision:27:frame:463abf1a0a0f0274",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:5:revision:34:frame:436095c73348d2e2",
+          "text": "The earlier response reached all 128 cells so SIC keeps 8 of 16 possible answer cells under the current hypothesis. The selected control at pixel (17, 4) shares the same color with a group containing all 8 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 36,
+          "level": 5,
+          "coverage": {
+            "worlds": 4,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 10,
+            "bound": 13,
+            "earliestFull": 4,
+            "firstDeficit": null,
+            "dominates": true
+          },
+          "via": [
+            16,
+            3
+          ],
+          "point": [
+            44,
+            35
+          ],
+          "sources": {
+            "excluded": "run:epoch:4:revision:26:frame:a81161f02d038905",
+            "confirmed": "run:epoch:5:revision:27:frame:463abf1a0a0f0274",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:5:revision:36:frame:7d999f87124acf16",
+          "text": "The board-wide response leaves 4 of 8 candidates under the single-trigger hypothesis. The direct search would require at most 4 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (45, 36) in the row-then-column order."
+        },
+        {
+          "step": 37,
+          "level": 5,
+          "coverage": {
+            "worlds": 3,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 6,
+            "bound": 9,
+            "earliestFull": 4,
+            "firstDeficit": null,
+            "dominates": true
+          },
+          "via": [
+            16,
+            3
+          ],
+          "point": [
+            47,
+            35
+          ],
+          "sources": {
+            "excluded": "run:epoch:5:revision:37:frame:8958510b859a3f8a",
+            "confirmed": "run:epoch:5:revision:27:frame:463abf1a0a0f0274",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:5:revision:37:frame:8958510b859a3f8a",
+          "text": "The local response leaves 3 of 4 candidates under the single-trigger hypothesis. The direct search would require at most 3 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (48, 36) in the row-then-column order."
+        },
+        {
+          "step": 41,
+          "level": 6,
+          "coverage": {
+            "worlds": 90,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 4095,
+            "bound": 683,
+            "earliestFull": 9,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:5:revision:37:frame:8958510b859a3f8a",
+            "confirmed": "run:epoch:6:revision:38:frame:f2a25c54f4c4f98c",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:6:revision:41:frame:1581db06a0ed50f2",
+          "text": "The earlier response stayed within the tested group so SIC keeps 90 of 180 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 90 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 43,
+          "level": 6,
+          "coverage": {
+            "worlds": 45,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 1035,
+            "bound": 297,
+            "earliestFull": 8,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:5:revision:37:frame:8958510b859a3f8a",
+            "confirmed": "run:epoch:6:revision:38:frame:f2a25c54f4c4f98c",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:6:revision:43:frame:63709f7db77df6a0",
+          "text": "The earlier response stayed within the tested group so SIC keeps 45 of 90 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 45 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 45,
+          "level": 6,
+          "coverage": {
+            "worlds": 20,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 210,
+            "bound": 109,
+            "earliestFull": 7,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            16,
+            3
+          ],
+          "point": [
+            16,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:5:revision:37:frame:8958510b859a3f8a",
+            "confirmed": "run:epoch:6:revision:38:frame:f2a25c54f4c4f98c",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:6:revision:45:frame:8b765bc8e49b60da",
+          "text": "The earlier response reached all 360 cells so SIC keeps 20 of 45 possible answer cells under the current hypothesis. The selected control at pixel (17, 4) shares the same color with a group containing all 20 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 47,
+          "level": 6,
+          "coverage": {
+            "worlds": 12,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 78,
+            "bound": 57,
+            "earliestFull": 6,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:5:revision:37:frame:8958510b859a3f8a",
+            "confirmed": "run:epoch:6:revision:38:frame:f2a25c54f4c4f98c",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:6:revision:47:frame:ef05a5279f148b59",
+          "text": "The earlier response stayed within the tested group so SIC keeps 12 of 20 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 12 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        },
+        {
+          "step": 49,
+          "level": 6,
+          "coverage": {
+            "worlds": 6,
+            "preparation": 1,
+            "outcomes": 2,
+            "direct": 21,
+            "bound": 23,
+            "earliestFull": 5,
+            "firstDeficit": 5,
+            "dominates": false
+          },
+          "via": [
+            37,
+            3
+          ],
+          "point": [
+            37,
+            3
+          ],
+          "sources": {
+            "excluded": "run:epoch:5:revision:37:frame:8958510b859a3f8a",
+            "confirmed": "run:epoch:6:revision:38:frame:f2a25c54f4c4f98c",
+            "preparation": "run:epoch:5:revision:29:frame:e17239f85be1a03c"
+          },
+          "at": "run:epoch:6:revision:49:frame:249a75e3b2c6b2db",
+          "text": "The earlier response stayed within the tested group so SIC keeps 6 of 12 possible answer cells under the current hypothesis. The selected control at pixel (38, 4) shares the same color with a group containing all 6 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+        }
+      ]
+    }
+  },
+  {
+    "code": "LP85",
+    "levels": 8,
+    "actions": 154,
+    "authority": 154,
+    "trace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+    "previousTrace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+    "decisions": {
+      "P05": 30,
+      "P07": 89,
+      "learn_group_control": 23,
+      "confirm_candidate": 12
+    },
+    "levelStats": [
+      {
+        "level": 1,
+        "actions": 5,
+        "prefixHash": "5fd87809ca31d185f273cae83fa67b11a89ceaa30ada9d48143e1bc5374e9eb2"
+      },
+      {
+        "level": 2,
+        "actions": 20,
+        "prefixHash": "bea227afb52808b7f792bf0fd5d7ed290a69dc4e0ad48420f290cb4842cc2de8"
+      },
+      {
+        "level": 3,
+        "actions": 18,
+        "prefixHash": "c12f9e793e639725712e4c48236375e23d7c3d6268061daebf798a14ad25cbba"
+      },
+      {
+        "level": 4,
+        "actions": 13,
+        "prefixHash": "6ff208ee7a85bb9964b9c9f532c999ce0511edefbb508d0f45abaae34cf89129"
+      },
+      {
+        "level": 5,
+        "actions": 18,
+        "prefixHash": "fc8681ef397db75c1f3421e4b61bc60df2ec40ad4104420f9c63ed8c9b5ef6bb"
+      },
+      {
+        "level": 6,
+        "actions": 20,
+        "prefixHash": "4ad804933315cc6f4a02e13a870507fe4fe735e676a5c527765a8e5b732219de"
+      },
+      {
+        "level": 7,
+        "actions": 13,
+        "prefixHash": "f0d21ea155e19b3ffd354463aba91674e2fe421457bc5c50b954f5e25f16af3d"
+      },
+      {
+        "level": 8,
+        "actions": 47,
+        "prefixHash": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5"
+      }
+    ],
+    "experiment": {
+      "scopes": [
+        {
+          "level": 8,
+          "point": [
+            6,
+            6
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            24,
+            6
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            24,
+            9
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            12,
+            12
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            36,
+            12
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            6,
+            15
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            24,
+            15
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            15
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            9,
+            18
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            27,
+            18
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            30,
+            21
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            36,
+            21
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            21
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            15,
+            24
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            33,
+            24
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            24
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            21,
+            30
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            30,
+            30
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            24,
+            33
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            36
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            30,
+            42
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            30,
+            45
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            45
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            23,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            26,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            29,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            32,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            35,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            38,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            23,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            26,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            29,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            32,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            35,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            38,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        }
+      ],
+      "comparisons": []
+    }
+  }
+]

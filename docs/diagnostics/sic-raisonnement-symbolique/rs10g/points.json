@@ -1,0 +1,751 @@
+{
+  "coherence-probe": {
+    "sha": "e881a04e2061ae43aff43898b754db6ac73bb55f9541feb54f03e643cb8f61a7",
+    "items": [
+      {
+        "p": "P01",
+        "fn": "predictionContrast",
+        "label": "coherence-probe.predictionContrast",
+        "offset": 2301,
+        "line": 41
+      },
+      {
+        "p": "P01",
+        "fn": "discriminatingTests",
+        "label": "coherence-probe.discriminatingTests",
+        "offset": 1597,
+        "line": 24
+      }
+    ]
+  },
+  "inner-voice-experiment-choice": {
+    "sha": "48e8e112a9b474537662f73d796707601b866dc1ba569bf8c9e7b641b1e6ad6d",
+    "items": [
+      {
+        "p": "P01",
+        "fn": "designTests",
+        "label": "inner-voice-experiment-choice.designTests",
+        "offset": 2974,
+        "line": 78
+      },
+      {
+        "p": "P32",
+        "fn": "compareExperiments",
+        "label": "inner-voice-experiment-choice.compareExperiments",
+        "offset": 770,
+        "line": 17
+      }
+    ]
+  },
+  "inner-voice-continuations": {
+    "sha": "a1601e3a148dd6775777297287c9347eed4d4e8f30d9a31b7e4dad5831ec3b7d",
+    "items": [
+      {
+        "p": "P02",
+        "fn": "compareContinuations",
+        "label": "inner-voice-continuations.compareContinuations",
+        "offset": 1622,
+        "line": 40
+      }
+    ]
+  },
+  "inner-voice-ownership": {
+    "sha": "04231ddc7c8959df31c5c3e959600e4a362551bb16c3a6b4bb3171b67596ef3f",
+    "items": [
+      {
+        "p": "P03",
+        "fn": "attributeMark",
+        "label": "inner-voice-ownership.attributeMark",
+        "offset": 1712,
+        "line": 48
+      },
+      {
+        "p": "P03",
+        "fn": "reflectedOutline",
+        "label": "inner-voice-ownership.reflectedOutline",
+        "offset": 339,
+        "line": 9
+      }
+    ]
+  },
+  "inner-voice-restoration": {
+    "sha": "9caf6f77d48970ecc02a1b275fda8b1f7d6fde893a800699f2ea8cd614a1f2e1",
+    "items": [
+      {
+        "p": "P04",
+        "fn": "oppositeTest",
+        "label": "inner-voice-restoration.oppositeTest",
+        "offset": 3593,
+        "line": 107
+      },
+      {
+        "p": "P04",
+        "fn": "checkWitness",
+        "label": "inner-voice-restoration.checkWitness",
+        "offset": 2547,
+        "line": 79
+      },
+      {
+        "p": "P04",
+        "fn": "checkRestoration",
+        "label": "inner-voice-restoration.checkRestoration",
+        "offset": 1365,
+        "line": 38
+      }
+    ]
+  },
+  "inner-voice-lineage": {
+    "sha": "7a77e2b49235c36308aeaeedd8d0784f1a305e7c9d24e2643e8feeb1d0aa96f0",
+    "items": [
+      {
+        "p": "P05",
+        "fn": "traceReadings",
+        "label": "inner-voice-lineage.traceReadings",
+        "offset": 942,
+        "line": 19
+      },
+      {
+        "p": "P05",
+        "fn": "distinctPremises",
+        "label": "inner-voice-lineage.distinctPremises",
+        "offset": 449,
+        "line": 11
+      }
+    ]
+  },
+  "inner-voice-created-access": {
+    "sha": "b4359d38449e874e9be815ecf48da4764c3f9d121bb492450fbfa8748fc64b67",
+    "items": [
+      {
+        "p": "P06",
+        "fn": "useCreatedAccess",
+        "label": "inner-voice-created-access.useCreatedAccess",
+        "offset": 1116,
+        "line": 29
+      },
+      {
+        "p": "P06",
+        "fn": "createdAccess",
+        "label": "inner-voice-created-access.createdAccess",
+        "offset": 469,
+        "line": 12
+      }
+    ]
+  },
+  "inner-voice-return": {
+    "sha": "8733dd93147fee52810c331f36948369e8a3b86e3a94c908757618fcf94a8ef1",
+    "items": [
+      {
+        "p": "P07",
+        "fn": "recoverInference",
+        "label": "inner-voice-return.recoverInference",
+        "offset": 2665,
+        "line": 68
+      },
+      {
+        "p": "P07",
+        "fn": "retainedLessons",
+        "label": "inner-voice-return.retainedLessons",
+        "offset": 2000,
+        "line": 46
+      }
+    ]
+  },
+  "inner-voice-role-transfer": {
+    "sha": "788a2907bcf979f1a46f8d4b2bfa515f59f10477610ce8b810c800d1977105c1",
+    "items": [
+      {
+        "p": "P08",
+        "fn": "transferRole",
+        "label": "inner-voice-role-transfer.transferRole",
+        "offset": 1527,
+        "line": 50
+      },
+      {
+        "p": "P08",
+        "fn": "learnRole",
+        "label": "inner-voice-role-transfer.learnRole",
+        "offset": 614,
+        "line": 15
+      }
+    ]
+  },
+  "inner-voice-proof-transfer": {
+    "sha": "86a6f4d4bd0a4e6867e5832987f4bcfa7d102ee12f915154f6eb23dcebd99087",
+    "items": [
+      {
+        "p": "P08",
+        "fn": "transferProof",
+        "label": "inner-voice-proof-transfer.transferProof",
+        "offset": 1686,
+        "line": 35
+      }
+    ]
+  },
+  "inner-voice-transactions": {
+    "sha": "b007c197e5a42012adaeab6cddfc168c2851e1227fb7df4843c1f97b1a3ceed2",
+    "items": [
+      {
+        "p": "P19",
+        "fn": "settleTransaction",
+        "label": "inner-voice-transactions.settleTransaction",
+        "offset": 3157,
+        "line": 89
+      },
+      {
+        "p": "P09",
+        "fn": "sealTransaction",
+        "label": "inner-voice-transactions.sealTransaction",
+        "offset": 1562,
+        "line": 41
+      }
+    ]
+  },
+  "decision-phases": {
+    "sha": "41689633306e73e14f7409a44d66d19d9bd34271b47d484550cf9f10d06578ad",
+    "items": [
+      {
+        "p": "P09",
+        "fn": "phasePlan",
+        "label": "decision-phases.phasePlan",
+        "offset": 1606,
+        "line": 63
+      }
+    ]
+  },
+  "inner-voice-obligations": {
+    "sha": "8d2af08641419ec9768f925673e659cad20e39681c19e32994cf40e0c0d59791",
+    "items": [
+      {
+        "p": "P10",
+        "fn": "observeRepairs",
+        "label": "inner-voice-obligations.observeRepairs",
+        "offset": 2679,
+        "line": 74
+      },
+      {
+        "p": "P10",
+        "fn": "resumeRepairs",
+        "label": "inner-voice-obligations.resumeRepairs",
+        "offset": 1142,
+        "line": 24
+      },
+      {
+        "p": "P10",
+        "fn": "dueRepairs",
+        "label": "inner-voice-obligations.dueRepairs",
+        "offset": 826,
+        "line": 18
+      }
+    ]
+  },
+  "inner-voice-group-viability": {
+    "sha": "0a259ab42e0f681afbe6a2c010bd917c0f86019cfd22f7eb4f2ddbf2bf6f4621",
+    "items": [
+      {
+        "p": "P11",
+        "fn": "groupViability",
+        "label": "inner-voice-group-viability.groupViability",
+        "offset": 893,
+        "line": 20
+      }
+    ]
+  },
+  "inner-voice-viability": {
+    "sha": "f49d4ef3aceb0d56245742c23c16e9d314f52cbfed045c881ff003138787ff84",
+    "items": [
+      {
+        "p": "P11",
+        "fn": "cooperativeSuffix",
+        "label": "inner-voice-viability.cooperativeSuffix",
+        "offset": 3248,
+        "line": 91
+      },
+      {
+        "p": "P11",
+        "fn": "viableSuffix",
+        "label": "inner-voice-viability.viableSuffix",
+        "offset": 2930,
+        "line": 79
+      }
+    ]
+  },
+  "inner-voice-intermediate": {
+    "sha": "97ab3dd73eae9bc9ec6211d3a6f589554c673405732ba8c1a6e6fd6d139bb74d",
+    "items": [
+      {
+        "p": "P12",
+        "fn": "observedUse",
+        "label": "inner-voice-intermediate.observedUse",
+        "offset": 4620,
+        "line": 122
+      },
+      {
+        "p": "P12",
+        "fn": "intermediateAccess",
+        "label": "inner-voice-intermediate.intermediateAccess",
+        "offset": 1923,
+        "line": 55
+      },
+      {
+        "p": "P12",
+        "fn": "comparePreservation",
+        "label": "inner-voice-intermediate.comparePreservation",
+        "offset": 1102,
+        "line": 34
+      }
+    ]
+  },
+  "inner-voice-reserves": {
+    "sha": "47981c55d35a5f13bb511cc334f0dae3b2f076180880a7da0235db25e6142a37",
+    "items": [
+      {
+        "p": "P13",
+        "fn": "compareReserves",
+        "label": "inner-voice-reserves.compareReserves",
+        "offset": 3230,
+        "line": 96
+      },
+      {
+        "p": "P13",
+        "fn": "reserveFor",
+        "label": "inner-voice-reserves.reserveFor",
+        "offset": 821,
+        "line": 23
+      }
+    ]
+  },
+  "inner-voice-handover": {
+    "sha": "a77536f266bcf671c9fecc37cffb0f983753de340c35e272f155f5411a9111b0",
+    "items": [
+      {
+        "p": "P14",
+        "fn": "extendHandover",
+        "label": "inner-voice-handover.extendHandover",
+        "offset": 3813,
+        "line": 124
+      },
+      {
+        "p": "P14",
+        "fn": "assessHandover",
+        "label": "inner-voice-handover.assessHandover",
+        "offset": 1632,
+        "line": 54
+      }
+    ]
+  },
+  "inner-voice-maintenance": {
+    "sha": "0c17f0982bdda2d1b401d0c9a7b946326b62ea2dd1c7fecc92c599a0f4fa23e5",
+    "items": [
+      {
+        "p": "P14",
+        "fn": "verifyRelease",
+        "label": "inner-voice-maintenance.verifyRelease",
+        "offset": 3696,
+        "line": 104
+      },
+      {
+        "p": "P14",
+        "fn": "assessMaintenance",
+        "label": "inner-voice-maintenance.assessMaintenance",
+        "offset": 809,
+        "line": 24
+      }
+    ]
+  },
+  "inner-voice-access-conditions": {
+    "sha": "a82154cd2507a4411dc66aadd32c1f4903c0e04203f182d44042a201265b821c",
+    "items": [
+      {
+        "p": "P15",
+        "fn": "accessConditions",
+        "label": "inner-voice-access-conditions.accessConditions",
+        "offset": 575,
+        "line": 11
+      }
+    ]
+  },
+  "access-questions": {
+    "sha": "423696922314d8cbff13ae31276129b5530414e3f84e018bc4005d25eac186c3",
+    "items": [
+      {
+        "p": "P15",
+        "fn": "opportunity",
+        "label": "access-questions.opportunity",
+        "offset": 2328,
+        "line": 63
+      },
+      {
+        "p": "P15",
+        "fn": "opening",
+        "label": "access-questions.opening",
+        "offset": 1953,
+        "line": 49
+      },
+      {
+        "p": "P17",
+        "fn": "preparation",
+        "label": "access-questions.preparation",
+        "offset": 1045,
+        "line": 25
+      }
+    ]
+  },
+  "relay-requirements": {
+    "sha": "eab8c629006517db91efbd9520de65af2457e2ad763af7cc426094e7d43a9e96",
+    "items": [
+      {
+        "p": "P15",
+        "fn": "accessibleCells",
+        "label": "relay-requirements.accessibleCells",
+        "offset": 2139,
+        "line": 64
+      }
+    ]
+  },
+  "mechanism-contact-routes": {
+    "sha": "1c0c93eaac630372c2b7f15e4764e3c09c835570b8cfcd61c0592e049642c3f0",
+    "items": [
+      {
+        "p": "P15",
+        "fn": "pathToContact",
+        "label": "mechanism-contact-routes.pathToContact",
+        "offset": 310,
+        "line": 5
+      }
+    ]
+  },
+  "inner-voice-correction": {
+    "sha": "7aa9fd62b4dca52981d575e2cc93af527a1113f26e11923b0d96d0d1bf28cbff",
+    "items": [
+      {
+        "p": "P16",
+        "fn": "reviewCorrection",
+        "label": "inner-voice-correction.reviewCorrection",
+        "offset": 4220,
+        "line": 124
+      },
+      {
+        "p": "P16",
+        "fn": "forecastCorrection",
+        "label": "inner-voice-correction.forecastCorrection",
+        "offset": 1048,
+        "line": 35
+      }
+    ]
+  },
+  "composition-frontier": {
+    "sha": "ce0201ab06ce50f9544bd6aebff24d839fe5b11ea1032b2104a3569503e35188",
+    "items": [
+      {
+        "p": "P17",
+        "fn": "findCompositionFrontier",
+        "label": "composition-frontier.findCompositionFrontier",
+        "offset": 350,
+        "line": 9
+      }
+    ]
+  },
+  "inner-voice-prerequisite": {
+    "sha": "1468d14330b9be36d377abf2041f6d23fe99699c62527005c3d4877c785dcb78",
+    "items": [
+      {
+        "p": "P17",
+        "fn": "anticipateUse",
+        "label": "inner-voice-prerequisite.anticipateUse",
+        "offset": 486,
+        "line": 17
+      }
+    ]
+  },
+  "inner-voice-joint-assignments": {
+    "sha": "19c8717d7d54a983c903babdde0f469de78fdc856220c4076e8741522f1a2ccc",
+    "items": [
+      {
+        "p": "P18",
+        "fn": "jointAssignments",
+        "label": "inner-voice-joint-assignments.jointAssignments",
+        "offset": 1024,
+        "line": 22
+      }
+    ]
+  },
+  "inner-voice-joint-condition": {
+    "sha": "37098738eef8009f3e5d7ddf996b2e8cd26760ec3c52fa430b02a8d1b1fd5e56",
+    "items": [
+      {
+        "p": "P18",
+        "fn": "explainJointCondition",
+        "label": "inner-voice-joint-condition.explainJointCondition",
+        "offset": 2031,
+        "line": 67
+      },
+      {
+        "p": "P18",
+        "fn": "jointContrast",
+        "label": "inner-voice-joint-condition.jointContrast",
+        "offset": 1320,
+        "line": 39
+      }
+    ]
+  },
+  "inner-voice-experiment-comparison": {
+    "sha": "0f957e73488c1a32db89cee093230533c96700de69039dcd6c08d6088d4a2cf4",
+    "items": [
+      {
+        "p": "P20",
+        "fn": "judgeExperiment",
+        "label": "inner-voice-experiment-comparison.judgeExperiment",
+        "offset": 6031,
+        "line": 175
+      },
+      {
+        "p": "P20",
+        "fn": "compareExperiments",
+        "label": "inner-voice-experiment-comparison.compareExperiments",
+        "offset": 4819,
+        "line": 131
+      },
+      {
+        "p": "P20",
+        "fn": "predictExperiment",
+        "label": "inner-voice-experiment-comparison.predictExperiment",
+        "offset": 1668,
+        "line": 48
+      }
+    ]
+  },
+  "inner-voice-scheduled-route": {
+    "sha": "c800c4025cf54a8012096e5968298114a534a32fb8ef041b1da86c119c8754f7",
+    "items": [
+      {
+        "p": "P21",
+        "fn": "compareTimedReturn",
+        "label": "inner-voice-scheduled-route.compareTimedReturn",
+        "offset": 3581,
+        "line": 91
+      },
+      {
+        "p": "P21",
+        "fn": "scheduledRoute",
+        "label": "inner-voice-scheduled-route.scheduledRoute",
+        "offset": 829,
+        "line": 18
+      }
+    ]
+  },
+  "inner-voice-windows": {
+    "sha": "4f3b2e53ba0dd4f41c5a9e2b972772d06ae485be0376e60ba01b9031f374eaae",
+    "items": [
+      {
+        "p": "P22",
+        "fn": "simultaneous",
+        "label": "inner-voice-windows.simultaneous",
+        "offset": 2040,
+        "line": 48
+      },
+      {
+        "p": "P22",
+        "fn": "commonWindow",
+        "label": "inner-voice-windows.commonWindow",
+        "offset": 550,
+        "line": 9
+      }
+    ]
+  },
+  "inner-voice-reactions": {
+    "sha": "a261dd83c8e51c9b18a9265ff65b8ab2dacf23573a83db75d537bb37fdc276e2",
+    "items": [
+      {
+        "p": "P23",
+        "fn": "reviewReaction",
+        "label": "inner-voice-reactions.reviewReaction",
+        "offset": 2201,
+        "line": 51
+      },
+      {
+        "p": "P23",
+        "fn": "chooseReaction",
+        "label": "inner-voice-reactions.chooseReaction",
+        "offset": 1112,
+        "line": 27
+      },
+      {
+        "p": "P23",
+        "fn": "distinguishReaction",
+        "label": "inner-voice-reactions.distinguishReaction",
+        "offset": 464,
+        "line": 13
+      }
+    ]
+  },
+  "inner-voice-histories": {
+    "sha": "be8a81dc1035e53efcbc697e3eb3496e05e760a40746d08aea187a5c3229df95",
+    "items": [
+      {
+        "p": "P24",
+        "fn": "compatiblePhases",
+        "label": "inner-voice-histories.compatiblePhases",
+        "offset": 2332,
+        "line": 58
+      },
+      {
+        "p": "P24",
+        "fn": "periodicHistories",
+        "label": "inner-voice-histories.periodicHistories",
+        "offset": 1247,
+        "line": 28
+      },
+      {
+        "p": "P24",
+        "fn": "compareHistories",
+        "label": "inner-voice-histories.compareHistories",
+        "offset": 315,
+        "line": 7
+      }
+    ]
+  },
+  "inner-voice-delayed-effect": {
+    "sha": "31c4b309b9af84ec7189ccb0ed0f81708b8060fb4fad86d72f79efc49a2a35d9",
+    "items": [
+      {
+        "p": "P25",
+        "fn": "settleDelay",
+        "label": "inner-voice-delayed-effect.settleDelay",
+        "offset": 7117,
+        "line": 222
+      },
+      {
+        "p": "P25",
+        "fn": "askDelay",
+        "label": "inner-voice-delayed-effect.askDelay",
+        "offset": 5068,
+        "line": 154
+      }
+    ]
+  },
+  "inner-voice-refutations": {
+    "sha": "840b18f8ec79ea32196f9dfe88be6150f4e99cc72823d43f55952508eddca5fc",
+    "items": [
+      {
+        "p": "P26",
+        "fn": "adjudicate",
+        "label": "inner-voice-refutations.adjudicate",
+        "offset": 624,
+        "line": 11
+      }
+    ]
+  },
+  "inner-voice-recovery-value": {
+    "sha": "e6603a08bac0cbd9060327aae59518c1e3bcf390bad41fc1ce81084566460933",
+    "items": [
+      {
+        "p": "P27",
+        "fn": "examineRecovery",
+        "label": "inner-voice-recovery-value.examineRecovery",
+        "offset": 2206,
+        "line": 63
+      },
+      {
+        "p": "P27",
+        "fn": "compareRecovery",
+        "label": "inner-voice-recovery-value.compareRecovery",
+        "offset": 697,
+        "line": 17
+      }
+    ]
+  },
+  "plan-step": {
+    "sha": "655c76bad38c5e57c9ee06a532725522e4b5c4add229419f8eb103cb231bc6b2",
+    "items": [
+      {
+        "p": "P28",
+        "fn": "decidePlanContinuation",
+        "label": "plan-step.decidePlanContinuation",
+        "offset": 1256,
+        "line": 30
+      }
+    ]
+  },
+  "inner-voice-paired-test": {
+    "sha": "a24e8488ae3ebbfebfcc6719b49a2bb1142ec28cbdc435808727d954132985f2",
+    "items": [
+      {
+        "p": "P29",
+        "fn": "comparePair",
+        "label": "inner-voice-paired-test.comparePair",
+        "offset": 1942,
+        "line": 50
+      },
+      {
+        "p": "P29",
+        "fn": "pairPreparations",
+        "label": "inner-voice-paired-test.pairPreparations",
+        "offset": 689,
+        "line": 21
+      }
+    ]
+  },
+  "inner-voice-common": {
+    "sha": "22f89e31bb5741b37fbdc95ee125793fe61927430519d6bbfd10c6e028476e82",
+    "items": [
+      {
+        "p": "P30",
+        "fn": "review",
+        "label": "inner-voice-common.review",
+        "offset": 1678,
+        "line": 21
+      }
+    ]
+  },
+  "inner-voice-experiment": {
+    "sha": "cf806c5c645e017e7de32e3005a2ccacca3c9dc880d713d5277c6dd43e39939c",
+    "items": [
+      {
+        "p": "P30",
+        "fn": "qualifyPrediction",
+        "label": "inner-voice-experiment.qualifyPrediction",
+        "offset": 3451,
+        "line": 122
+      }
+    ]
+  },
+  "inner-voice-progress": {
+    "sha": "6bc9b3c015a0baf0615fc3ad22ad7956e39c039b7107fb78ad62d32f438f113e",
+    "items": [
+      {
+        "p": "P31",
+        "fn": "assessProgress",
+        "label": "inner-voice-progress.assessProgress",
+        "offset": 657,
+        "line": 17
+      }
+    ]
+  },
+  "inner-voice-information": {
+    "sha": "405cf3b081449c6e9192986038cf9f8b160f71c95d188a67b08cc209f6992dc6",
+    "items": [
+      {
+        "p": "P32",
+        "fn": "compareSearchAccess",
+        "label": "inner-voice-information.compareSearchAccess",
+        "offset": 5261,
+        "line": 165
+      },
+      {
+        "p": "P32",
+        "fn": "valueInformation",
+        "label": "inner-voice-information.valueInformation",
+        "offset": 1887,
+        "line": 54
+      },
+      {
+        "p": "P32",
+        "fn": "usefulExperiment",
+        "label": "inner-voice-information.usefulExperiment",
+        "offset": 606,
+        "line": 19
+      }
+    ]
+  }
+}

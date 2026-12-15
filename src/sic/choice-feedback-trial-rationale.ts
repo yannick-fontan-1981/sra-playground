@@ -1,3 +1,4 @@
+import type { PlacementProof } from './ordered-placement.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
@@ -18,7 +19,7 @@ export interface FeedbackChoiceFacts {
   palettePoint?: NativePoint; slotPoints?: readonly NativePoint[]; entryRows?: readonly NativePoint[];
   submissionEvidence?: FeedbackSubmissionEvidence;
   submissionControls?: readonly string[]; feedbackRuleCount?: number;
-  openingForecast?: OpeningForecast;
+  openingForecast?: OpeningForecast; columnProof?: PlacementProof;
 }
 export const feedbackPixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 
@@ -31,11 +32,24 @@ const openingRule = () => action('use', { subject: noun('model'), object: count(
 /** The retained plan supplies a conditional bound, not a count observed after
  * this entry. Past submission claims require their own durable public witness. */
 export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: readonly string[]) {
-  if (facts.active && facts.value !== null && facts.candidates === null) return undefined;
+  if (facts.active && facts.value !== null && facts.candidates === null && !facts.columnProof) return undefined;
   const command = input(Number(facts.command.replace(/^ACTION/, '')));
   const tile = noun('tile', { ...(facts.value !== null ? { ink: facts.value } : {}), ...(facts.palettePoint ? { location: feedbackPixel(facts.palettePoint) } : {}) });
   const next = facts.slotPoints?.[facts.prefix.length];
   const slot = noun('slot', { modifier: 'next', ...(next ? { location: feedbackPixel(next) } : {}) });
+  if (facts.columnProof) {
+    const proof = facts.columnProof, source = facts.slotPoints?.[proof.column];
+    if (!facts.active || facts.value === null || !next || !source || proof.law !== 'column' ||
+      !evidence.includes(proof.before) || !evidence.includes(proof.after) || proof.before === proof.after ||
+      !facts.palettePoint || facts.palettePoint[0] !== next[0]) return undefined;
+    const seen = action('appear', { subject: noun('tile', { ink: proof.value }), tense: 'past',
+      destination: { preposition: 'in', term: noun('slot', { location: feedbackPixel(source) }) } });
+    const fill = action('fill', { subject: tile, object: slot, tense: 'should' });
+    return choiceRationale('feedback.measured_column', sentences(seen, fill), { ...facts }, evidence, {
+      goal: action('fill', { object: slot, instrument: command }),
+      expected: check(action('appear', { subject: tile, destination: { preposition: 'in', term: slot } })),
+    });
+  }
   const prefix = termList(...facts.prefix.map((ink, index) => {
     const position = facts.slotPoints?.[index];
     return noun('tile', { ink, ...(position ? { location: feedbackPixel(position) } : {}) });

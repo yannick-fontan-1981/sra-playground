@@ -1,0 +1,96 @@
+﻿De;Vers;Relation;Apport
+P11;P02;Entrée proposée;suites admissibles
+P05;P02;Appui facultatif;Détecter une prémisse commune entre stratégies
+P01;P02;Appui facultatif;Départager deux modèles par leurs prédictions
+P32;P02;Appui facultatif;Décider si apprendre vaut le coût de l’essai
+P30;P03;Entrée proposée;verdict local
+P29;P03;Appui facultatif;Construire deux essais qui ne diffèrent que par une condition
+P30;P04;Entrée proposée;verdict du témoin
+P24;P04;Appui facultatif;Conserver une préparation invisible
+P15;P04;Appui facultatif;Calculer la position d’action accessible
+P30;P05;Appui facultatif;Séparer absence de mesure et réfutation
+P09;P06;Entrée proposée;étape réalisée
+P11;P06;Entrée proposée;accès futur
+P30;P06;Entrée proposée;effet mesuré
+P05;P06;Appui facultatif;Détecter une prémisse commune entre stratégies
+P26;P06;Appui facultatif;Réfuter précisément ce qui a échoué
+P04;P07;Entrée proposée;comparabilité
+P30;P07;Entrée proposée;verdict
+P20;P07;Appui facultatif;Comparer séparément effet et information de deux commandes
+P05;P07;Appui facultatif;Détecter une prémisse commune entre stratégies
+P03;P08;Entrée proposée;attributs liés
+P30;P08;Entrée proposée;verdict
+P29;P08;Appui facultatif;Construire deux essais qui ne diffèrent que par une condition
+P05;P08;Appui facultatif;Détecter une prémisse commune entre stratégies
+P30;P09;Entrée proposée;verdict par effet
+P19;P09;Appui facultatif;Vérifier la réception effective
+P25;P09;Appui facultatif;Relier un effet tardif à une action antérieure
+P09;P10;Entrée proposée;étapes
+P17;P10;Entrée proposée;composition
+P29;P10;Entrée proposée;interventions appariées
+P11;P10;Appui facultatif;Préserver la possibilité d’achever la suite
+P25;P10;Appui facultatif;Relier un effet tardif à une action antérieure
+P17;P11;Entrée proposée;transitions sous conditions
+P15;P11;Appui facultatif;Calculer la position d’action accessible
+P13;P11;Appui facultatif;Réserver les ressources nécessaires à la suite
+P18;P11;Appui facultatif;Résoudre plusieurs contraintes ensemble
+P11;P12;Entrée proposée;viabilité
+P17;P12;Entrée proposée;composition
+P06;P12;Appui facultatif;Transmettre une possibilité créée pendant l’exploration
+P16;P12;Appui facultatif;Conserver les acquis pendant une correction
+P11;P13;Entrée proposée;suite témoin
+P18;P13;Appui facultatif;Résoudre plusieurs contraintes ensemble
+P27;P13;Appui facultatif;Valoriser l’option d’annuler une expérience
+P17;P14;Entrée proposée;maintien
+P19;P14;Entrée proposée;réception
+P22;P14;Appui facultatif;Synchroniser les arrivées et les ouvertures
+P08;P14;Appui facultatif;Retrouver un rôle dans une autre disposition
+P17;P16;Entrée proposée;composition
+P18;P16;Entrée proposée;contraintes conjointes
+P13;P16;Appui facultatif;Réserver les ressources nécessaires à la suite
+P14;P16;Appui facultatif;Transmettre le maintien d’une condition
+P17;P18;Entrée proposée;transitions admissibles
+P15;P18;Appui facultatif;Calculer la position d’action accessible
+P30;P19;Entrée proposée;vérification locale
+P03;P19;Appui facultatif;Isoler ce qui appartient à un objet
+P25;P19;Appui facultatif;Relier un effet tardif à une action antérieure
+P01;P20;Entrée proposée;prédictions
+P11;P20;Entrée proposée;suites comparables
+P30;P20;Entrée proposée;observations
+P32;P20;Appui facultatif;Décider si apprendre vaut le coût de l’essai
+P29;P20;Appui facultatif;Construire deux essais qui ne diffèrent que par une condition
+P04;P21;Entrée proposée;retour compatible
+P22;P21;Entrée proposée;fenêtre temporelle
+P13;P21;Appui facultatif;Réserver les ressources nécessaires à la suite
+P15;P21;Appui facultatif;Calculer la position d’action accessible
+P17;P22;Entrée proposée;états successifs
+P15;P22;Appui facultatif;Calculer la position d’action accessible
+P24;P22;Appui facultatif;Conserver une préparation invisible
+P17;P23;Entrée proposée;transition
+P30;P23;Entrée proposée;évaluation
+P01;P23;Appui facultatif;Départager deux modèles par leurs prédictions
+P29;P23;Appui facultatif;Construire deux essais qui ne diffèrent que par une condition
+P30;P24;Entrée proposée;verdict
+P01;P24;Appui facultatif;Départager deux modèles par leurs prédictions
+P22;P24;Appui facultatif;Synchroniser les arrivées et les ouvertures
+P09;P25;Entrée proposée;phases
+P30;P25;Entrée proposée;verdict
+P24;P25;Appui facultatif;Conserver une préparation invisible
+P29;P25;Appui facultatif;Construire deux essais qui ne diffèrent que par une condition
+P30;P26;Entrée proposée;verdict
+P05;P26;Appui facultatif;Détecter une prémisse commune entre stratégies
+P24;P26;Appui facultatif;Conserver une préparation invisible
+P28;P26;Appui facultatif;Interrompre un plan au premier démenti mesuré
+P04;P27;Entrée proposée;restauration
+P11;P27;Entrée proposée;suites
+P32;P27;Entrée proposée;valeur de l’essai
+P13;P27;Appui facultatif;Réserver les ressources nécessaires à la suite
+P07;P27;Appui facultatif;Garder l’information d’un détour
+P01;P29;Entrée proposée;contraste
+P04;P29;Entrée proposée;contexte comparable
+P03;P29;Appui facultatif;Isoler ce qui appartient à un objet
+P17;P29;Appui facultatif;Composer des effets sous conditions
+P30;P31;Entrée proposée;effet évalué
+P11;P31;Appui facultatif;Préserver la possibilité d’achever la suite
+P05;P31;Appui facultatif;Détecter une prémisse commune entre stratégies
+P32;P31;Appui facultatif;Décider si apprendre vaut le coût de l’essai

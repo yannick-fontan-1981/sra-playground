@@ -1,0 +1,387 @@
+{
+  "continuity": [
+    {
+      "level": 1,
+      "sameBody": 10
+    },
+    {
+      "level": 2,
+      "sameBody": 11
+    }
+  ],
+  "code": "HDLE",
+  "revision": "b34b3275a7230f39f4dbe6e5cffc585950f8bbc2",
+  "game": "aec9317a74aa13ae53c085adbe59879b54b12b46",
+  "mode": "active",
+  "workers": 1,
+  "cap": 240,
+  "target": 2,
+  "credit": 2,
+  "reason": "target_levels_completed",
+  "levels": [
+    {
+      "level": 1,
+      "actions": 82,
+      "undo": 0,
+      "reset": 0,
+      "won": true,
+      "trace": "99341bbe9dd506a0c5228156d4762441ba45b8ab5af8ee1c61816f2f80b7d931",
+      "tickets": "080194c75df8e485cf76be9bf8810b8a0ca0a8c39d7933e8f291ca5b2f7dcee6",
+      "elapsedMs": 15995,
+      "continued": 55,
+      "distinct": 78
+    },
+    {
+      "level": 2,
+      "actions": 56,
+      "undo": 0,
+      "reset": 0,
+      "won": true,
+      "trace": "c187869e420da3093b7dc3b8deff876b89e57d0918d3525cf419abea0ce33db7",
+      "tickets": "d79852e1ef323d248ea37aa5e6eeda6e4ce90b63271d9034b56ca190cdb80ba8",
+      "elapsedMs": 31303,
+      "continued": 29,
+      "distinct": 55
+    }
+  ],
+  "guards": 138,
+  "contrast": {
+    "motion": {
+      "at": 1,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:83:frame:1a2bdec88310df01",
+      "full": {
+        "input": "ACTION5"
+      },
+      "removed": {
+        "input": "ACTION6",
+        "actor": 1
+      }
+    },
+    "turn": {
+      "at": 6,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:88:frame:f989d5fc4caa4ae9",
+      "full": {
+        "input": "ACTION1"
+      },
+      "removed": {
+        "input": "ACTION5"
+      }
+    },
+    "commitment": {
+      "at": 22,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:104:frame:2df659b58b012ce8",
+      "full": {
+        "input": "ACTION5"
+      },
+      "removed": {
+        "input": "ACTION3"
+      }
+    }
+  },
+  "control": {
+    "input": "ACTION5",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:84:frame:1a2bdec88310df01"
+  },
+  "uses": [
+    {
+      "at": 1,
+      "from": 36
+    },
+    {
+      "at": 2,
+      "from": 36
+    },
+    {
+      "at": 13,
+      "from": 17
+    },
+    {
+      "at": 13,
+      "from": 37
+    },
+    {
+      "at": 14,
+      "from": 17
+    },
+    {
+      "at": 15,
+      "from": 17
+    },
+    {
+      "at": 16,
+      "from": 17
+    },
+    {
+      "at": 17,
+      "from": 17
+    },
+    {
+      "at": 18,
+      "from": 17
+    },
+    {
+      "at": 19,
+      "from": 17
+    },
+    {
+      "at": 20,
+      "from": 17
+    },
+    {
+      "at": 21,
+      "from": 17
+    },
+    {
+      "at": 30,
+      "from": 18
+    }
+  ],
+  "continuedMotion": [
+    4,
+    8,
+    10,
+    11,
+    19,
+    20,
+    21,
+    27,
+    28,
+    32,
+    33,
+    36,
+    37,
+    41,
+    49,
+    50
+  ],
+  "evidence": [
+    {
+      "at": 2,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:85:frame:be8d7654ef37fbb5"
+    },
+    {
+      "at": 3,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:86:frame:9191b8c7aace1fb5"
+    },
+    {
+      "at": 4,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:87:frame:d38594b54cf2766c"
+    },
+    {
+      "at": 5,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:88:frame:f989d5fc4caa4ae9",
+      "index": 0,
+      "pattern": "0000001100000100001000000",
+      "predicted": false
+    },
+    {
+      "at": 8,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:91:frame:f18e6618f0e51de9"
+    },
+    {
+      "at": 9,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:92:frame:f1c649bdea2764e8"
+    },
+    {
+      "at": 10,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:93:frame:c66fd368285be25d"
+    },
+    {
+      "at": 11,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:94:frame:53c70490bc40752f"
+    },
+    {
+      "at": 12,
+      "effect": "extended",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:95:frame:cbb38290e5e57ed6",
+      "index": 0,
+      "pattern": "0000001000011000100000000",
+      "predicted": false
+    },
+    {
+      "at": 13,
+      "effect": "separated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:96:frame:889f58be7be1bfcd"
+    },
+    {
+      "at": 19,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:102:frame:59c56334899d3018"
+    },
+    {
+      "at": 20,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:103:frame:4c75d52fa60cf2e2"
+    },
+    {
+      "at": 21,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:104:frame:2df659b58b012ce8"
+    },
+    {
+      "at": 22,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:105:frame:6c74d8e928fb0310",
+      "index": 0,
+      "pattern": "0000001100000100001000000",
+      "predicted": true
+    },
+    {
+      "at": 23,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:106:frame:1f7fdfc2387359e8",
+      "index": 0,
+      "pattern": "0000001100000100001000000",
+      "predicted": true
+    },
+    {
+      "at": 24,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:107:frame:45498278b02a7c3f",
+      "index": 0,
+      "pattern": "0000001100000100001000000",
+      "predicted": true
+    },
+    {
+      "at": 25,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:108:frame:143a8e71b345e5d7"
+    },
+    {
+      "at": 26,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:109:frame:c17833a0e3db5a05"
+    },
+    {
+      "at": 27,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:110:frame:5f825e9bbe2dc416"
+    },
+    {
+      "at": 28,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:111:frame:109871a070048416"
+    },
+    {
+      "at": 29,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:112:frame:edb6a70ed5136f1c",
+      "index": 0,
+      "pattern": "0000001100000100001000000",
+      "predicted": true
+    },
+    {
+      "at": 30,
+      "effect": "separated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:113:frame:7db84a414ae8c561"
+    },
+    {
+      "at": 32,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:115:frame:ecbd6e3a066463c5"
+    },
+    {
+      "at": 33,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:116:frame:b94dd6594be98d21"
+    },
+    {
+      "at": 35,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:118:frame:66c38b29e8d38688"
+    },
+    {
+      "at": 36,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:119:frame:25f1042e51fb3fec"
+    },
+    {
+      "at": 37,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:120:frame:82aec83bf16fdf3f"
+    },
+    {
+      "at": 38,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:121:frame:ee2de5ef33c532ac",
+      "index": 2,
+      "pattern": "0000001100000100001000000",
+      "predicted": true
+    },
+    {
+      "at": 41,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:124:frame:191c20d25ce1097d"
+    },
+    {
+      "at": 43,
+      "effect": "separated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:126:frame:3550741da832b74f"
+    },
+    {
+      "at": 45,
+      "effect": "separated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:128:frame:602743d426e9dc15"
+    },
+    {
+      "at": 49,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:132:frame:99eb0399e87dab50"
+    },
+    {
+      "at": 50,
+      "effect": "coupled",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:133:frame:5c30742a10962f15"
+    },
+    {
+      "at": 51,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:134:frame:da9a0900ac29a449",
+      "index": 1,
+      "pattern": "0000001100000100001000000",
+      "predicted": true
+    },
+    {
+      "at": 52,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:135:frame:fcd2d06742d96161",
+      "index": 1,
+      "pattern": "0000001100000100001000000",
+      "predicted": true
+    },
+    {
+      "at": 53,
+      "effect": "rotated",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:136:frame:c150fe20c35f22f0",
+      "index": 1,
+      "pattern": "0000001100000100001000000",
+      "predicted": true
+    }
+  ],
+  "goals": [
+    {
+      "at": 33,
+      "index": 0,
+      "goal": 583
+    },
+    {
+      "at": 41,
+      "index": 2,
+      "goal": 394
+    },
+    {
+      "at": 56,
+      "index": 1,
+      "goal": 450
+    }
+  ],
+  "boundary": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:139:frame:cc0ffffef519e29c"
+}

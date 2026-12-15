@@ -1,0 +1,27 @@
+{
+  "revision": "f11d81221330fc35307d8910248cf75a2a428c57",
+  "runtime": "v24.22.3",
+  "tests": [
+    "T12 and T13: one fit does not establish functional symmetry or authorize a repair",
+    "T14: joint contribution requires three qualified separate interventions at matched starts",
+    "T15: sufficiency is local and does not require B",
+    "T16: inability of simultaneous activation leaves order versus timing open",
+    "T17: successful forecast alone gives no usable option or terminal credit",
+    "T18 and T19: give a verified suffix its local value and keep loss under another goal",
+    "T20 and T21: reverse intervention can fail in one phase without refuting the forward effect",
+    "T22: common cause and a missing reverse intervention do not support reciprocity",
+    "T11: translation and reflection agree on the observed anchor and disagree on a new site",
+    "T33: memory merge allows phase-specific choices only when public histories distinguish phases",
+    "T42: proposal coinciding with SIC gives no causal credit",
+    "T45: two explanations survive a shared prediction",
+    "T46: unexpected effect reopens the model space, an unreadable witness leaves both live",
+    "T55: model and trial exhaustion are reported and never increase certainty",
+    "T23 and T24: two claims, one ticket and no surviving cache after withdrawal",
+    "T25: alternative explanations survive. Losing all support does not prove a negation",
+    "T26: remove only dependents and preserve an explicit contrary witness",
+    "T27: circular derivation collapses without its external witness",
+    "T28: distinct events do not establish statistical independence",
+    "T43/T44: a real foreign witness and an absent name yield distinct withdrawal receipts",
+    "Support budget exhaustion is explicit and cannot justify a negative decision"
+  ]
+}

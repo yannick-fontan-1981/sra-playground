@@ -1,0 +1,4728 @@
+[
+  {
+    "code": "VOIS",
+    "revision": "6f67556e7f61cb108f5bd519f39e3b0d9fd6407b",
+    "reference": "0998f557d71c9261e78961a19a896bbdd8af65ad",
+    "prior": {
+      "trace": "751c1913d3e7d2850239daadcc2fb26e3bc5211f335b81173b6330187ef3b2ec",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14,
+          "limit": 19,
+          "hash": "cbba416cc9be373a894c1ee08324922d8c0eb71a7dcad2c551a2593bee83f186"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18,
+          "limit": 23,
+          "hash": "3f135185cabbc08b0b18ba5be3eeb843689afbfafe442b2acd752d6998899439"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 34,
+          "limit": 41,
+          "hash": "a973efa26aeddc92bbc8f941bc11ec99d561fef31953b7e90eb393425150671f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23,
+          "limit": 28,
+          "hash": "490c1ffbfc4fe7b94d5bc4d3893c316e7d838c46351399b9400c9481e751cd19"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 36,
+          "limit": 45,
+          "hash": "6548237e4ed5d62b7b38e01186e22a03ec1e283a8e338deeff1d341ed588cf79"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 71,
+          "limit": 80,
+          "hash": "751c1913d3e7d2850239daadcc2fb26e3bc5211f335b81173b6330187ef3b2ec"
+        }
+      ]
+    },
+    "current": {
+      "trace": "751c1913d3e7d2850239daadcc2fb26e3bc5211f335b81173b6330187ef3b2ec",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 14,
+          "limit": 19,
+          "hash": "cbba416cc9be373a894c1ee08324922d8c0eb71a7dcad2c551a2593bee83f186"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 18,
+          "limit": 23,
+          "hash": "3f135185cabbc08b0b18ba5be3eeb843689afbfafe442b2acd752d6998899439"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 34,
+          "limit": 41,
+          "hash": "a973efa26aeddc92bbc8f941bc11ec99d561fef31953b7e90eb393425150671f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 23,
+          "limit": 28,
+          "hash": "490c1ffbfc4fe7b94d5bc4d3893c316e7d838c46351399b9400c9481e751cd19"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 36,
+          "limit": 45,
+          "hash": "6548237e4ed5d62b7b38e01186e22a03ec1e283a8e338deeff1d341ed588cf79"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 71,
+          "limit": 80,
+          "hash": "751c1913d3e7d2850239daadcc2fb26e3bc5211f335b81173b6330187ef3b2ec"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 196,
+    "durations": [
+      4674,
+      5784,
+      8233,
+      5613,
+      9792,
+      20384
+    ],
+    "series": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      2,
+      6,
+      4,
+      4,
+      5,
+      4,
+      2,
+      4,
+      2,
+      4,
+      4,
+      5,
+      6,
+      3,
+      5,
+      7,
+      7,
+      2,
+      9,
+      2,
+      4,
+      5,
+      6,
+      6,
+      7,
+      9,
+      2,
+      12,
+      11,
+      5
+    ],
+    "previousSeries": [
+      3,
+      4,
+      3,
+      3,
+      3,
+      2,
+      6,
+      4,
+      4,
+      5,
+      4,
+      4,
+      2,
+      4,
+      4,
+      5,
+      6,
+      3,
+      4,
+      7,
+      7,
+      2,
+      9,
+      2,
+      4,
+      5,
+      6,
+      6,
+      5,
+      7,
+      2,
+      10,
+      10
+    ],
+    "decisions": 61,
+    "previousDecisions": 74,
+    "perLevel": [
+      {
+        "level": 1,
+        "decisions": 9,
+        "reset": 0,
+        "clicks": 2,
+        "events": 0
+      },
+      {
+        "level": 2,
+        "decisions": 12,
+        "reset": 0,
+        "clicks": 4,
+        "events": 0
+      },
+      {
+        "level": 3,
+        "decisions": 11,
+        "reset": 0,
+        "clicks": 7,
+        "events": 3
+      },
+      {
+        "level": 4,
+        "decisions": 7,
+        "reset": 0,
+        "clicks": 5,
+        "events": 0
+      },
+      {
+        "level": 5,
+        "decisions": 9,
+        "reset": 0,
+        "clicks": 7,
+        "events": 1
+      },
+      {
+        "level": 6,
+        "decisions": 13,
+        "reset": 0,
+        "clicks": 10,
+        "events": 12
+      }
+    ],
+    "events": [
+      {
+        "order": 59,
+        "level": 3,
+        "action": "ACTION1",
+        "actionIndex": 3,
+        "decisionRevision": 56,
+        "sealCount": 1,
+        "origins": [
+          null,
+          {
+            "at": 46,
+            "level": 3
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:59:frame:758c066cd4560fd8",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:55ba0975c8b44abd",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "expected": "[5,5]",
+          "observed": "[5,5]",
+          "obligations": [
+            {
+              "role": "[4,6]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[4,7]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,8]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,6]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,7]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,8]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[6,7]",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,6]\",12]",
+              "value": "12"
+            },
+            {
+              "name": "[\"[5,5]\",8]",
+              "value": "8",
+              "prior": {
+                "value": "8",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "new",
+          "kept": [
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,6]",
+            "[6,7]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680"
+          ],
+          "redundant": false
+        }
+      },
+      {
+        "order": 60,
+        "level": 3,
+        "action": "ACTION1",
+        "actionIndex": 0,
+        "decisionRevision": 60,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 46,
+            "level": 3
+          },
+          {
+            "at": 2,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:55ba0975c8b44abd",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:b2911563a375a89c",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "expected": "[4,5]",
+          "observed": "[4,5]",
+          "obligations": [
+            {
+              "role": "[4,6]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[4,7]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,8]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,6]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,7]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,8]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[6,7]",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,6]\",8]",
+              "value": "8",
+              "prior": {
+                "value": "8",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680"
+              }
+            },
+            {
+              "name": "[\"[4,5]\",0]",
+              "value": "13",
+              "prior": {
+                "value": "13",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,6]",
+            "[6,7]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:47:frame:f53908b59a7bb680",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 65,
+        "level": 3,
+        "action": "ACTION3",
+        "actionIndex": 3,
+        "decisionRevision": 62,
+        "sealCount": 1,
+        "origins": [
+          null,
+          {
+            "at": 27,
+            "level": 2
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:65:frame:de49a595472f3bd0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:7dd4ca4100a4b83f",
+          "goal": "fee13689e7b5c7cec3296c7c9bd4196a206a6ec9a925cc03e21a62d4be99ebfe",
+          "expected": "[6,8]",
+          "observed": "[6,8]",
+          "obligations": [
+            {
+              "role": "[4,6]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,7]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,8]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,6]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,7]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,8]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[6,7]",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,8]\",7]",
+              "value": "15"
+            },
+            {
+              "name": "[\"[6,8]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "new",
+          "kept": [
+            "[4,6]",
+            "[4,7]",
+            "[4,8]",
+            "[5,6]",
+            "[5,7]",
+            "[5,8]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[6,7]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+          ],
+          "redundant": false
+        }
+      },
+      {
+        "order": 99,
+        "level": 5,
+        "action": "ACTION4",
+        "actionIndex": 3,
+        "decisionRevision": 96,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 27,
+            "level": 2
+          },
+          {
+            "at": 27,
+            "level": 2
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:e79919655ce33060",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:47fed18175d720e3",
+          "goal": "17d1912e92ea54d8e0b9ca50526205cf5b5308e6ca4f23fc66bbde7270dd59d1",
+          "expected": "[4,4]",
+          "observed": "[4,4]",
+          "obligations": [
+            {
+              "role": "[3,5]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[3,6]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[4,5]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[4,6]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[3,4]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[2,6]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[3,4]\",2]",
+              "value": "11",
+              "prior": {
+                "value": "11",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            },
+            {
+              "name": "[\"[4,4]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,4]",
+            "[2,6]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[3,5]",
+            "[3,6]",
+            "[4,5]",
+            "[4,6]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 155,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 4,
+        "decisionRevision": 151,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 114,
+            "level": 5
+          },
+          {
+            "at": 27,
+            "level": 2
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:8338f411246f174a",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:156:frame:0bbdc9871f52649d",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[6,9]",
+          "observed": "[6,9]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,9]\",3]",
+              "value": "12",
+              "prior": {
+                "value": "12",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138"
+              }
+            },
+            {
+              "name": "[\"[6,9]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,11]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[3,10]",
+            "[4,11]",
+            "[5,10]",
+            "[4,10]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 156,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 5,
+        "decisionRevision": 151,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 27,
+            "level": 2
+          },
+          {
+            "at": 2,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:156:frame:0bbdc9871f52649d",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:273a147d48a6000a",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[6,10]",
+          "observed": "[6,10]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,9]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            },
+            {
+              "name": "[\"[6,10]\",0]",
+              "value": "13",
+              "prior": {
+                "value": "13",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,11]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[3,10]",
+            "[4,11]",
+            "[5,10]",
+            "[4,10]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 164,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 6,
+        "decisionRevision": 158,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 114,
+            "level": 5
+          },
+          {
+            "at": 27,
+            "level": 2
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:164:frame:8627e2d194cfb12a",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:981fcd926e51a53c",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[2,9]",
+          "observed": "[2,9]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[3,9]\",3]",
+              "value": "12",
+              "prior": {
+                "value": "12",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138"
+              }
+            },
+            {
+              "name": "[\"[2,9]\",2]",
+              "value": "11",
+              "prior": {
+                "value": "11",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[3,10]",
+            "[4,11]",
+            "[4,10]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 165,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 7,
+        "decisionRevision": 158,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 27,
+            "level": 2
+          },
+          {
+            "at": 2,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:981fcd926e51a53c",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:166:frame:b834dfaa34579eb4",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[2,10]",
+          "observed": "[2,10]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[3,9]\",2]",
+              "value": "11",
+              "prior": {
+                "value": "11",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            },
+            {
+              "name": "[\"[2,10]\",0]",
+              "value": "13",
+              "prior": {
+                "value": "13",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[3,10]",
+            "[4,11]",
+            "[4,10]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 178,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 9,
+        "decisionRevision": 169,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 114,
+            "level": 5
+          },
+          {
+            "at": 27,
+            "level": 2
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:178:frame:91f4b1c7db6e5d4d",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:179:frame:46b09ea3690ad275",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[6,9]",
+          "observed": "[6,9]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,9]\",3]",
+              "value": "12",
+              "prior": {
+                "value": "12",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138"
+              }
+            },
+            {
+              "name": "[\"[6,9]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,11]",
+            "[5,10]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:424a4a5c0f4ce138",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 179,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 10,
+        "decisionRevision": 169,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 27,
+            "level": 2
+          },
+          {
+            "at": 2,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:179:frame:46b09ea3690ad275",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:180:frame:3baca0a519b940f6",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[6,10]",
+          "observed": "[6,10]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,9]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            },
+            {
+              "name": "[\"[6,10]\",0]",
+              "value": "13",
+              "prior": {
+                "value": "13",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,11]",
+            "[5,10]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 190,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 9,
+        "decisionRevision": 181,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 168,
+            "level": 6
+          },
+          {
+            "at": 27,
+            "level": 2
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:190:frame:39c5e54f16e780a0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:191:frame:ff29e1435df9d1a4",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[6,9]",
+          "observed": "[6,9]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,9]\",11]",
+              "value": "15",
+              "prior": {
+                "value": "15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44"
+              }
+            },
+            {
+              "name": "[\"[6,9]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,11]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:169:frame:f5568ea3c118cb44",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 191,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 10,
+        "decisionRevision": 181,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 61,
+            "level": 3
+          },
+          null,
+          {
+            "at": 27,
+            "level": 2
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:191:frame:ff29e1435df9d1a4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:20a2c1c4126d5218",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[6,10]",
+          "observed": "[6,10]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,9]\",9]",
+              "value": "12",
+              "prior": {
+                "value": "12",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b"
+              }
+            },
+            {
+              "name": "[\"[5,10]\",15]",
+              "value": "10"
+            },
+            {
+              "name": "[\"[6,10]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "new",
+          "kept": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,11]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:0dc6391691dc842b",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+          ],
+          "redundant": false
+        }
+      },
+      {
+        "order": 192,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 0,
+        "decisionRevision": 192,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 50,
+            "level": 3
+          },
+          {
+            "at": 55,
+            "level": 3
+          },
+          {
+            "at": 27,
+            "level": 2
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:20a2c1c4126d5218",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:193:frame:071851b38f853b0c",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[6,11]",
+          "observed": "[6,11]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,10]\",13]",
+              "value": "15",
+              "prior": {
+                "value": "15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e"
+              }
+            },
+            {
+              "name": "[\"[5,11]\",6]",
+              "value": "12",
+              "prior": {
+                "value": "12",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9"
+              }
+            },
+            {
+              "name": "[\"[6,11]\",1]",
+              "value": "9",
+              "prior": {
+                "value": "9",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,11]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:326e82b4ac9358b9",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:ce58543858871650"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 193,
+        "level": 6,
+        "action": "ACTION4",
+        "actionIndex": 1,
+        "decisionRevision": 192,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 50,
+            "level": 3
+          },
+          {
+            "at": 2,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:193:frame:071851b38f853b0c",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:194:frame:549e7b2e78094fbc",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[6,12]",
+          "observed": "[6,12]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,11]\",4]",
+              "value": "14",
+              "prior": {
+                "value": "14",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e"
+              }
+            },
+            {
+              "name": "[\"[6,12]\",0]",
+              "value": "13",
+              "prior": {
+                "value": "13",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,11]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 194,
+        "level": 6,
+        "action": "ACTION1",
+        "actionIndex": 2,
+        "decisionRevision": 192,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 59,
+            "level": 3
+          },
+          {
+            "at": 50,
+            "level": 3
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:194:frame:549e7b2e78094fbc",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:53c44a1cdfe7648b",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[5,12]",
+          "observed": "[5,12]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,11]\",12]",
+              "value": "12",
+              "prior": {
+                "value": "12",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:55ba0975c8b44abd"
+              }
+            },
+            {
+              "name": "[\"[5,12]\",4]",
+              "value": "14",
+              "prior": {
+                "value": "14",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,11]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:55ba0975c8b44abd",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 195,
+        "level": 6,
+        "action": "ACTION1",
+        "actionIndex": 3,
+        "decisionRevision": 192,
+        "sealCount": 0,
+        "origins": [
+          {
+            "at": 50,
+            "level": 3
+          },
+          {
+            "at": 2,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:53c44a1cdfe7648b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:064fb4fed0f0a19e",
+          "goal": "066fae55ff868da51c6d622da0e9e12de3468c18842069dd274876d3fca7d4a1",
+          "expected": "[4,12]",
+          "observed": "[4,12]",
+          "obligations": [
+            {
+              "role": "[3,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[3,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,11]",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "[5,9]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,10]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[5,11]",
+              "before": true,
+              "after": true
+            },
+            {
+              "role": "[4,10]",
+              "before": true,
+              "after": true
+            }
+          ],
+          "readings": [
+            {
+              "name": "[\"[5,11]\",4]",
+              "value": "14",
+              "prior": {
+                "value": "14",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e"
+              }
+            },
+            {
+              "name": "[\"[4,12]\",0]",
+              "value": "13",
+              "prior": {
+                "value": "13",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [
+            "[3,9]",
+            "[3,10]",
+            "[3,11]",
+            "[4,9]",
+            "[5,9]",
+            "[5,10]",
+            "[5,11]",
+            "[4,10]"
+          ],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "[4,11]"
+          ],
+          "preserved": true,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:51:frame:2fef7d324241158e",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c778aa74399a47f0"
+          ],
+          "redundant": true
+        }
+      }
+    ]
+  },
+  {
+    "code": "SS08",
+    "revision": "6f67556e7f61cb108f5bd519f39e3b0d9fd6407b",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 42,
+          "limit": 51,
+          "hash": "b861da554924c9c77fbe3fbd8b6651f6987604657ced8f6b8090138c14a399af"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 51,
+          "limit": 62,
+          "hash": "6ae7e9a77d54cd6ea8eece38355270701b156ce90758ce0fd67b7a2971516d7c"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 59,
+          "limit": 71,
+          "hash": "665dc397b0c9746d763e6748300f0183686003e2b9bee8660c92ad916e0b8bb4"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 66,
+          "limit": 80,
+          "hash": "3f4c7cf95ef8089bd109f9722bf99bb1b5970a5febffbcf7c6eca953626e8d12"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 95,
+          "limit": 114,
+          "hash": "e8e3f8e4593c76b207f804166aac086db4816da7159915c0b7c2f3d043fee503"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 46,
+          "limit": 56,
+          "hash": "3af73a5b00db24499d94fb72004929ba21771236f21a2ba6d5e2540fdc29b23c"
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 66,
+          "limit": 80,
+          "hash": "05b6de2450c79dfdfe60fcd1f7a236403ef83a5a65a1f2e05fcb60d16ab1b13d"
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 38,
+          "limit": 46,
+          "hash": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb"
+        }
+      ]
+    },
+    "current": {
+      "trace": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 42,
+          "limit": 51,
+          "hash": "b861da554924c9c77fbe3fbd8b6651f6987604657ced8f6b8090138c14a399af"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 51,
+          "limit": 62,
+          "hash": "6ae7e9a77d54cd6ea8eece38355270701b156ce90758ce0fd67b7a2971516d7c"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 59,
+          "limit": 71,
+          "hash": "665dc397b0c9746d763e6748300f0183686003e2b9bee8660c92ad916e0b8bb4"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 66,
+          "limit": 80,
+          "hash": "3f4c7cf95ef8089bd109f9722bf99bb1b5970a5febffbcf7c6eca953626e8d12"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 95,
+          "limit": 114,
+          "hash": "e8e3f8e4593c76b207f804166aac086db4816da7159915c0b7c2f3d043fee503"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 46,
+          "limit": 56,
+          "hash": "3af73a5b00db24499d94fb72004929ba21771236f21a2ba6d5e2540fdc29b23c"
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 66,
+          "limit": 80,
+          "hash": "05b6de2450c79dfdfe60fcd1f7a236403ef83a5a65a1f2e05fcb60d16ab1b13d"
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 38,
+          "limit": 46,
+          "hash": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb"
+        }
+      ]
+    },
+    "target": 8,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 1,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 463,
+    "durations": [
+      12706,
+      13045,
+      21574,
+      20127,
+      27328,
+      19216,
+      64760,
+      16543
+    ],
+    "series": [
+      5,
+      7,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      3,
+      4,
+      3,
+      3,
+      7,
+      11,
+      5,
+      2,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4,
+      3,
+      2,
+      5,
+      2,
+      12,
+      5,
+      16,
+      8,
+      4,
+      3,
+      3,
+      3,
+      15,
+      8,
+      16,
+      15,
+      3,
+      2,
+      3,
+      5,
+      2,
+      6,
+      7,
+      2,
+      2,
+      2,
+      13,
+      9,
+      11,
+      2,
+      3,
+      3,
+      3,
+      8,
+      6,
+      12,
+      6,
+      2,
+      7,
+      10,
+      7,
+      4,
+      2
+    ],
+    "previousSeries": [
+      5,
+      7,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      3,
+      4,
+      3,
+      3,
+      7,
+      11,
+      5,
+      2,
+      4,
+      4,
+      4,
+      3,
+      3,
+      4,
+      3,
+      2,
+      5,
+      2,
+      12,
+      5,
+      16,
+      8,
+      4,
+      3,
+      3,
+      3,
+      15,
+      8,
+      16,
+      15,
+      3,
+      2,
+      3,
+      5,
+      2,
+      6,
+      7,
+      2,
+      2,
+      2,
+      13,
+      9,
+      11,
+      2,
+      3,
+      3,
+      3,
+      8,
+      6,
+      12,
+      6,
+      2,
+      7,
+      10,
+      7,
+      4,
+      2
+    ],
+    "decisions": 178,
+    "previousDecisions": 178,
+    "perLevel": [
+      {
+        "level": 1,
+        "decisions": 26,
+        "reset": 0,
+        "clicks": 4,
+        "events": 2
+      },
+      {
+        "level": 2,
+        "decisions": 22,
+        "reset": 0,
+        "clicks": 7,
+        "events": 0
+      },
+      {
+        "level": 3,
+        "decisions": 35,
+        "reset": 0,
+        "clicks": 14,
+        "events": 0
+      },
+      {
+        "level": 4,
+        "decisions": 19,
+        "reset": 0,
+        "clicks": 5,
+        "events": 0
+      },
+      {
+        "level": 5,
+        "decisions": 19,
+        "reset": 0,
+        "clicks": 3,
+        "events": 0
+      },
+      {
+        "level": 6,
+        "decisions": 14,
+        "reset": 0,
+        "clicks": 4,
+        "events": 1
+      },
+      {
+        "level": 7,
+        "decisions": 31,
+        "reset": 1,
+        "clicks": 7,
+        "events": 3
+      },
+      {
+        "level": 8,
+        "decisions": 12,
+        "reset": 0,
+        "clicks": 3,
+        "events": 0
+      }
+    ],
+    "events": [
+      {
+        "order": 12,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 12,
+        "sealCount": 1,
+        "origins": [
+          null
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:7e713cbfa7e89768",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31",
+          "goal": "[12,[[\"14,12\",\"13,13,13,13,5,13,13,13,13\"],[\"15,9\",\"7,0,7,3,3,0,7,0,7\"],[\"8,12\",\"0,3,3,5,0,3,5,5,0\"]],[[15,\"9,6\"]],[],[\"16,7\",\"17,9\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "13,12",
+          "observed": "13,12",
+          "obligations": [
+            {
+              "role": "16,7",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,9",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5"
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "new",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "16,7",
+            "17,9"
+          ],
+          "preserved": false,
+          "evidence": [],
+          "redundant": false
+        }
+      },
+      {
+        "order": 33,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 33,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 12,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:9722d341b958e841",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:34:frame:23b779b6706d8fe1",
+          "goal": "[15,[[\"15,9\",\"7,0,7,3,3,0,7,0,7\"],[\"8,12\",\"0,3,3,5,0,3,5,5,0\"]],[[12,\"17,9\"]],[],[\"16,7\",\"17,9\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "14,12",
+          "observed": "14,12",
+          "obligations": [
+            {
+              "role": "16,7",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,9",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "16,7",
+            "17,9"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 316,
+        "level": 6,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 316,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 12,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:316:frame:d97716571d0cff68",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:317:frame:a6c41976c7abe194",
+          "goal": "[15,[[\"13,8\",\"13,13,13,13,5,13,13,13,13\"],[\"15,10\",\"13,13,13,13,5,13,13,13,13\"],[\"7,11\",\"13,13,13,13,5,13,13,13,13\"],[\"8,13\",\"0,3,3,5,0,3,5,5,0\"]],[[12,\"4,6\"]],[[\"13,13\",false]],[\"14,12\",\"17,14\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "13,13",
+          "observed": "13,13",
+          "obligations": [
+            {
+              "role": "14,12",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,14",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "14,12",
+            "17,14"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 362,
+        "level": 7,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 362,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 12,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:362:frame:fe6e74ec341337b0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:363:frame:794b50ecb074c57f",
+          "goal": "[12,[[\"11,12\",\"13,13,13,13,5,13,13,13,13\"],[\"16,14\",\"7,14,7,7,5,14,7,14,7\"],[\"16,16\",\"13,13,13,13,5,13,13,13,13\"],[\"3,13\",\"0,3,3,5,0,3,5,5,0\"]],[[15,\"4,9\"]],[[\"4,9\",true]],[\"18,13\",\"18,16\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "4,13",
+          "observed": "4,13",
+          "obligations": [
+            {
+              "role": "18,13",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "18,16",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "18,13",
+            "18,16"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 368,
+        "level": 7,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 368,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 12,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:368:frame:db1b782844dd6865",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:369:frame:78bc34cf3a0c04c1",
+          "goal": "[12,[[\"11,12\",\"13,13,13,13,5,13,13,13,13\"],[\"16,14\",\"7,14,7,7,5,14,7,14,7\"],[\"16,16\",\"13,13,13,13,5,13,13,13,13\"],[\"2,13\",\"0,3,3,5,0,3,5,5,0\"]],[[15,\"4,9\"]],[[\"4,9\",true]],[\"18,13\",\"18,16\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "3,13",
+          "observed": "3,13",
+          "obligations": [
+            {
+              "role": "18,13",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "18,16",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "18,13",
+            "18,16"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 375,
+        "level": 7,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 375,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 12,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:375:frame:db1b782844dd6865",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:376:frame:78bc34cf3a0c04c1",
+          "goal": "[12,[[\"11,12\",\"13,13,13,13,5,13,13,13,13\"],[\"16,14\",\"7,14,7,7,5,14,7,14,7\"],[\"16,16\",\"13,13,13,13,5,13,13,13,13\"],[\"2,13\",\"0,3,3,5,0,3,5,5,0\"]],[[15,\"4,9\"]],[[\"4,9\",true]],[\"18,13\",\"18,16\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "3,13",
+          "observed": "3,13",
+          "obligations": [
+            {
+              "role": "18,13",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "18,16",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "18,13",
+            "18,16"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31"
+          ],
+          "redundant": true
+        }
+      }
+    ]
+  },
+  {
+    "code": "SS09",
+    "revision": "6f67556e7f61cb108f5bd519f39e3b0d9fd6407b",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "withdrawal": {
+      "result": {
+        "trace": "408aad38593337ff7a9d364fa608020173e0f6e8dfd6cdc2c8099679e9926abc",
+        "levels": [
+          {
+            "level": 1,
+            "won": true,
+            "actions": 133,
+            "limit": 184,
+            "hash": "408aad38593337ff7a9d364fa608020173e0f6e8dfd6cdc2c8099679e9926abc"
+          }
+        ]
+      },
+      "differences": [
+        {
+          "order": 20,
+          "now": [
+            1,
+            null,
+            97,
+            [
+              17,
+              17,
+              31,
+              34
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            6,
+            {
+              "x": 9,
+              "y": 36
+            },
+            24,
+            [
+              10,
+              20,
+              31,
+              36
+            ],
+            1,
+            0
+          ]
+        },
+        {
+          "order": 21,
+          "now": [
+            5,
+            null,
+            60,
+            [
+              17,
+              14,
+              34,
+              31
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            6,
+            {
+              "x": 24,
+              "y": 27
+            },
+            24,
+            [
+              10,
+              20,
+              31,
+              36
+            ],
+            1,
+            0
+          ]
+        },
+        {
+          "order": 22,
+          "now": [
+            4,
+            null,
+            72,
+            [
+              20,
+              14,
+              37,
+              28
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            5,
+            null,
+            56,
+            [
+              17,
+              14,
+              37,
+              34
+            ],
+            3,
+            0
+          ]
+        },
+        {
+          "order": 42,
+          "now": [
+            5,
+            null,
+            59,
+            [
+              17,
+              14,
+              37,
+              34
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            5,
+            null,
+            56,
+            [
+              17,
+              14,
+              37,
+              34
+            ],
+            3,
+            0
+          ]
+        },
+        {
+          "order": 43,
+          "now": [
+            1,
+            null,
+            107,
+            [
+              17,
+              17,
+              31,
+              34
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            1,
+            null,
+            106,
+            [
+              17,
+              17,
+              31,
+              34
+            ],
+            3,
+            0
+          ]
+        },
+        {
+          "order": 45,
+          "now": [
+            4,
+            null,
+            80,
+            [
+              20,
+              14,
+              37,
+              28
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            4,
+            null,
+            72,
+            [
+              20,
+              14,
+              37,
+              28
+            ],
+            3,
+            0
+          ]
+        },
+        {
+          "order": 46,
+          "now": [
+            6,
+            {
+              "x": 21,
+              "y": 21
+            },
+            25,
+            [
+              20,
+              14,
+              37,
+              28
+            ],
+            1,
+            0
+          ],
+          "prior": [
+            6,
+            {
+              "x": 21,
+              "y": 21
+            },
+            28,
+            [
+              20,
+              14,
+              37,
+              28
+            ],
+            1,
+            0
+          ]
+        },
+        {
+          "order": 69,
+          "now": [
+            6,
+            {
+              "x": 21,
+              "y": 30
+            },
+            29,
+            [
+              14,
+              23,
+              28,
+              37
+            ],
+            1,
+            0
+          ],
+          "prior": [
+            6,
+            {
+              "x": 21,
+              "y": 30
+            },
+            27,
+            [
+              14,
+              23,
+              28,
+              37
+            ],
+            1,
+            0
+          ]
+        },
+        {
+          "order": 70,
+          "now": [
+            5,
+            null,
+            61,
+            [
+              14,
+              14,
+              37,
+              37
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            5,
+            null,
+            62,
+            [
+              14,
+              14,
+              37,
+              37
+            ],
+            3,
+            0
+          ]
+        },
+        {
+          "order": 71,
+          "now": [
+            6,
+            {
+              "x": 24,
+              "y": 24
+            },
+            26,
+            [
+              23,
+              14,
+              37,
+              28
+            ],
+            1,
+            0
+          ],
+          "prior": [
+            6,
+            {
+              "x": 24,
+              "y": 24
+            },
+            29,
+            [
+              23,
+              14,
+              37,
+              28
+            ],
+            1,
+            0
+          ]
+        },
+        {
+          "order": 74,
+          "now": [
+            6,
+            {
+              "x": 21,
+              "y": 30
+            },
+            30,
+            [
+              14,
+              23,
+              28,
+              37
+            ],
+            1,
+            0
+          ],
+          "prior": [
+            6,
+            {
+              "x": 21,
+              "y": 30
+            },
+            28,
+            [
+              14,
+              23,
+              28,
+              37
+            ],
+            1,
+            0
+          ]
+        },
+        {
+          "order": 75,
+          "now": [
+            5,
+            null,
+            63,
+            [
+              14,
+              14,
+              37,
+              37
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            5,
+            null,
+            64,
+            [
+              14,
+              14,
+              37,
+              37
+            ],
+            3,
+            0
+          ]
+        },
+        {
+          "order": 76,
+          "now": [
+            3,
+            null,
+            86,
+            [
+              20,
+              14,
+              37,
+              31
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            3,
+            null,
+            78,
+            [
+              20,
+              14,
+              37,
+              31
+            ],
+            3,
+            0
+          ]
+        },
+        {
+          "order": 77,
+          "now": [
+            3,
+            null,
+            70,
+            [
+              17,
+              14,
+              34,
+              28
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            3,
+            null,
+            77,
+            [
+              17,
+              14,
+              34,
+              28
+            ],
+            3,
+            0
+          ]
+        },
+        {
+          "order": 78,
+          "now": [
+            2,
+            null,
+            105,
+            [
+              17,
+              14,
+              31,
+              31
+            ],
+            3,
+            0
+          ],
+          "prior": [
+            2,
+            null,
+            74,
+            [
+              17,
+              14,
+              31,
+              31
+            ],
+            3,
+            0
+          ]
+        }
+      ],
+      "frameDifferences": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "clicks": 23,
+      "decisions": 101,
+      "duration": 60435
+    },
+    "prior": {
+      "trace": "aef28ecd11837bac3bbf7fffb606906de16e0b9f2f80908e4379f9007f178eb9",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 133,
+          "limit": 184,
+          "hash": "408aad38593337ff7a9d364fa608020173e0f6e8dfd6cdc2c8099679e9926abc"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 35,
+          "limit": 42,
+          "hash": "bd57d5907f24b2cb064bc92dd4c31752e055b98dd703175564c7663863110d1c"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 49,
+          "limit": 59,
+          "hash": "a2a8ea47909e616dbbc95f4399dac46048dd1d69dc0f886778138fb47c4907b0"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 117,
+          "limit": 141,
+          "hash": "271d388e524b37d0adbd4067eaca3789fa8f5a7b25d68f60d74636d7ce65a65f"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 22,
+          "limit": 27,
+          "hash": "32189f5ccb2e8b2ae3ad3841bdd9fc598cdbe8f841f54751c740ed2b00b8b57c"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 120,
+          "limit": 144,
+          "hash": "911b6fccf4b9550280f5baad82277734bc9c2ae1e8ac3b3c6d38516f1facc288"
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 128,
+          "limit": 154,
+          "hash": "97c0775c8010170926c20fa9415808947705064846cb04e62931b59ffccb3880"
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 135,
+          "limit": 162,
+          "hash": "aef28ecd11837bac3bbf7fffb606906de16e0b9f2f80908e4379f9007f178eb9"
+        }
+      ]
+    },
+    "current": {
+      "trace": "402fd45846e09aa6ef69bea3f55cfb10d20bb3ecfc2445f3a8a5939648e17581",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 133,
+          "limit": 184,
+          "hash": "f319d195db36e77552674f7033d095793005dc9cb6528eb77cfaec0416dae929"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 35,
+          "limit": 42,
+          "hash": "87237d961aa6ce402e24af8435a7061b98289a9ac39817e58bd5f00296921738"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 49,
+          "limit": 59,
+          "hash": "7fabc9a6d7a512e6a278919e161588bde6c2146d33e64923127a6938f7dc186b"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 117,
+          "limit": 141,
+          "hash": "d861df20c45f19ed3c75d211be56791f9bc9211087a76aefb1149d6503634c4c"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 22,
+          "limit": 27,
+          "hash": "83a74d06bfa0f948c09a2c2e8e53ce297c6b445ca1173de7d9224a3a93b4819e"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 120,
+          "limit": 144,
+          "hash": "3410c0c789542229b68464e5fb73e545b1728c154dadc1fa007b9f4026a46447"
+        },
+        {
+          "level": 7,
+          "won": true,
+          "actions": 128,
+          "limit": 154,
+          "hash": "86de63eb945c104e878e8193fa3e35cdc61873f07b057c100dff0e6720a777c5"
+        },
+        {
+          "level": 8,
+          "won": true,
+          "actions": 135,
+          "limit": 162,
+          "hash": "402fd45846e09aa6ef69bea3f55cfb10d20bb3ecfc2445f3a8a5939648e17581"
+        }
+      ]
+    },
+    "target": 8,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 2,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 739,
+    "durations": [
+      61292,
+      17950,
+      13622,
+      53411,
+      12626,
+      61110,
+      92382,
+      68814
+    ],
+    "series": [
+      2,
+      2,
+      9,
+      2,
+      2,
+      3,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      5,
+      2,
+      3,
+      12,
+      4,
+      16,
+      2,
+      4,
+      2,
+      2,
+      3,
+      12,
+      4,
+      2,
+      16,
+      16,
+      2,
+      2,
+      2,
+      2,
+      7,
+      2,
+      8,
+      7,
+      3,
+      7,
+      2,
+      2,
+      2,
+      5,
+      2,
+      7,
+      2,
+      3,
+      4,
+      2,
+      3,
+      2,
+      2,
+      10,
+      5,
+      5,
+      4,
+      13,
+      3,
+      16,
+      11,
+      2,
+      5,
+      2,
+      6,
+      8,
+      8,
+      2,
+      8,
+      2,
+      15,
+      12,
+      8,
+      15,
+      12,
+      8,
+      11,
+      8,
+      2,
+      2
+    ],
+    "previousSeries": [
+      2,
+      2,
+      9,
+      2,
+      2,
+      3,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      5,
+      2,
+      3,
+      12,
+      4,
+      16,
+      2,
+      4,
+      2,
+      2,
+      3,
+      12,
+      4,
+      2,
+      16,
+      16,
+      2,
+      2,
+      2,
+      2,
+      7,
+      2,
+      8,
+      7,
+      3,
+      7,
+      2,
+      2,
+      2,
+      5,
+      2,
+      7,
+      2,
+      3,
+      4,
+      2,
+      3,
+      2,
+      2,
+      10,
+      5,
+      5,
+      4,
+      13,
+      3,
+      16,
+      11,
+      2,
+      5,
+      2,
+      6,
+      8,
+      8,
+      2,
+      8,
+      2,
+      15,
+      12,
+      8,
+      15,
+      12,
+      8,
+      11,
+      8,
+      2,
+      2
+    ],
+    "decisions": 389,
+    "previousDecisions": 389,
+    "perLevel": [
+      {
+        "level": 1,
+        "decisions": 101,
+        "reset": 0,
+        "clicks": 21,
+        "events": 17
+      },
+      {
+        "level": 2,
+        "decisions": 34,
+        "reset": 0,
+        "clicks": 2,
+        "events": 0
+      },
+      {
+        "level": 3,
+        "decisions": 12,
+        "reset": 0,
+        "clicks": 3,
+        "events": 0
+      },
+      {
+        "level": 4,
+        "decisions": 52,
+        "reset": 0,
+        "clicks": 28,
+        "events": 0
+      },
+      {
+        "level": 5,
+        "decisions": 6,
+        "reset": 0,
+        "clicks": 1,
+        "events": 0
+      },
+      {
+        "level": 6,
+        "decisions": 38,
+        "reset": 1,
+        "clicks": 9,
+        "events": 0
+      },
+      {
+        "level": 7,
+        "decisions": 94,
+        "reset": 0,
+        "clicks": 22,
+        "events": 0
+      },
+      {
+        "level": 8,
+        "decisions": 52,
+        "reset": 1,
+        "clicks": 12,
+        "events": 1
+      }
+    ],
+    "events": [
+      {
+        "order": 11,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 11,
+        "sealCount": 1,
+        "origins": [
+          null
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:bbdf8137e7a1ea0c",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272",
+          "goal": "[6,[[\"7,6\",\"5,5,0,5,0,3,0,3,3\"]],[[12,\"2,11\"],[7,\"3,12\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "8,6",
+          "observed": "8,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5"
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "new",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [],
+          "redundant": false
+        }
+      },
+      {
+        "order": 13,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 13,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:bbdf8137e7a1ea0c",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:0236ad65fc046272",
+          "goal": "[6,[[\"7,6\",\"5,5,0,5,0,3,0,3,3\"]],[[12,\"2,11\"],[7,\"3,12\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "8,6",
+          "observed": "8,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 21,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 21,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:9a5e07a341f62c30",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:a914013bb28cbc13",
+          "goal": "[6,[[\"7,6\",\"5,5,0,5,0,3,0,3,3\"]],[[12,\"2,11\"],[7,\"3,12\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "8,6",
+          "observed": "8,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 33,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 33,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:967c8d7caa45c5e4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:34:frame:826e5506a0a27044",
+          "goal": "[12,[[\"7,6\",\"5,5,0,5,0,3,0,3,3\"]],[[6,\"9,6\"],[7,\"3,12\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "8,6",
+          "observed": "8,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 35,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 35,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:35:frame:967c8d7caa45c5e4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:826e5506a0a27044",
+          "goal": "[12,[[\"7,6\",\"5,5,0,5,0,3,0,3,3\"]],[[6,\"9,6\"],[7,\"3,12\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "8,6",
+          "observed": "8,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 49,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 49,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:49:frame:30e90a29f1e56dbf",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:50:frame:d94dc20d80479cd7",
+          "goal": "[12,[[\"7,6\",\"5,5,0,5,0,3,0,3,3\"]],[[6,\"9,6\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "8,6",
+          "observed": "8,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 54,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 54,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:54:frame:236c94d832a3c843",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:55:frame:e228f7f9f2828950",
+          "goal": "[12,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[[6,\"9,6\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "8,6",
+          "observed": "8,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 58,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 58,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:58:frame:a69666c0868abae4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:59:frame:f809e421d6991305",
+          "goal": "[12,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[[6,\"9,6\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "7,6",
+          "observed": "7,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 62,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 62,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:62:frame:236c94d832a3c843",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:63:frame:e228f7f9f2828950",
+          "goal": "[12,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[[6,\"9,6\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "8,6",
+          "observed": "8,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 66,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 66,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:66:frame:a69666c0868abae4",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:67:frame:f809e421d6991305",
+          "goal": "[12,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[[6,\"9,6\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "7,6",
+          "observed": "7,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 70,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 70,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:70:frame:602649750e0bbc0b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:71:frame:5c13865273fefd3b",
+          "goal": "[6,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[[12,\"7,7\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "9,6",
+          "observed": "9,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 80,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 80,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:80:frame:64962601dc483fd1",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:81:frame:a0b934d1cecd3a8a",
+          "goal": "[6,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "7,6",
+          "observed": "7,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 88,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 88,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:88:frame:a31f4975e5cd412f",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:89:frame:2deb318c30c1f0d9",
+          "goal": "[6,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[[12,\"4,8\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "7,6",
+          "observed": "7,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 96,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 96,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:96:frame:5ec445ab917b4e6f",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:97:frame:6b6ec26c9f510075",
+          "goal": "[6,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "7,6",
+          "observed": "7,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 104,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 104,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:104:frame:ec54b0da03125eac",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:105:frame:a82eba94ea0a2185",
+          "goal": "[6,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[[12,\"4,6\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "7,6",
+          "observed": "7,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 118,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 118,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:118:frame:539071e0c333c252",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:119:frame:a58c9ddcbe4e4402",
+          "goal": "[6,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "13,6",
+          "observed": "13,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 128,
+        "level": 1,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 128,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:128:frame:325b129c1e82d06f",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:129:frame:1eb8e3ad9f560862",
+          "goal": "[12,[[\"6,6\",\"5,5,0,5,0,3,0,3,3\"]],[[6,\"17,6\"]],[],[\"17,5\",\"17,6\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "13,6",
+          "observed": "13,6",
+          "obligations": [
+            {
+              "role": "17,5",
+              "before": false,
+              "after": false
+            },
+            {
+              "role": "17,6",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "unchanged",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [],
+          "missing": [
+            "17,5",
+            "17,6"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": true
+        }
+      },
+      {
+        "order": 739,
+        "level": 8,
+        "action": "ACTION5",
+        "actionIndex": 0,
+        "decisionRevision": 741,
+        "sealCount": 1,
+        "origins": [
+          {
+            "at": 11,
+            "level": 1
+          }
+        ],
+        "e": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:741:frame:d14569ee3c66facd",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:742:frame:eee3e2714f5f7f2c",
+          "goal": "[12,[[\"11,4\",\"5,5,0,5,0,3,0,3,3\"],[\"4,13\",\"7,13,7,13,5,13,7,13,7\"],[\"5,7\",\"5,5,0,5,0,3,0,3,3\"],[\"6,7\",\"7,7,7,7,3,7,7,3,7\"]],[[6,\"18,5\"]],[[\"4,13\",true]],[\"17,4\",\"18,5\"],[\"ACTION1\",\"ACTION2\",\"ACTION3\",\"ACTION4\",\"ACTION5\",\"ACTION6\"]]",
+          "expected": "17,4",
+          "observed": "17,4",
+          "obligations": [
+            {
+              "role": "17,4",
+              "before": false,
+              "after": true
+            },
+            {
+              "role": "18,5",
+              "before": false,
+              "after": false
+            }
+          ],
+          "readings": [
+            {
+              "name": "transfer",
+              "value": "ACTION5",
+              "prior": {
+                "value": "ACTION5",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+              }
+            }
+          ]
+        },
+        "result": {
+          "effect": "confirmed",
+          "progress": "gain",
+          "information": "known",
+          "kept": [],
+          "lost": [],
+          "gained": [
+            "17,4"
+          ],
+          "missing": [
+            "18,5"
+          ],
+          "preserved": false,
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272"
+          ],
+          "redundant": false
+        }
+      }
+    ]
+  }
+]

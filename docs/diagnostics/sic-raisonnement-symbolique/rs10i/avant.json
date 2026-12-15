@@ -1,0 +1,41 @@
+{
+  "revision": "9227879881c9b6ab411499c54360aca290e5d740",
+  "first": 23,
+  "decision": 19,
+  "cap": 44,
+  "prior": 36,
+  "original": [
+    "ACTION1",
+    "ACTION1",
+    "ACTION1",
+    "ACTION1",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION1",
+    "ACTION1"
+  ],
+  "alternative": [
+    "ACTION1",
+    "ACTION1",
+    "ACTION1",
+    "ACTION1",
+    "ACTION3",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4",
+    "ACTION1",
+    "ACTION1"
+  ],
+  "reason": "session_action_budget",
+  "trace": "dcf05c03d8900c89e12c749d36884fae753dc35c16564b39c99b1c269fdbc373"
+}

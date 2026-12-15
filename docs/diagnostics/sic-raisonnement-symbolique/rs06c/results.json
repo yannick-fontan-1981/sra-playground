@@ -1,0 +1,150 @@
+[
+  {
+    "code": "DICO",
+    "level": 2,
+    "ref": "27d236e1c999562e",
+    "reason": "no preference"
+  },
+  {
+    "code": "DICO",
+    "level": 3,
+    "ref": "1e17cb1765c056e9",
+    "reason": "no preference"
+  },
+  {
+    "code": "DICO",
+    "level": 4,
+    "ref": "2092ce2b8cc82a90",
+    "reason": "no preference"
+  },
+  {
+    "code": "DICO",
+    "level": 5,
+    "ref": "463abf1a0a0f0274",
+    "reason": "no preference"
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "ref": "f2a25c54f4c4f98c",
+    "reason": "no preference"
+  },
+  {
+    "code": "HOLE",
+    "level": 2,
+    "ref": "5c3c6c22c9e45731",
+    "current": "ink/8",
+    "need": "ink/9",
+    "produced": "ink/9",
+    "choice": {
+      "order": [
+        "{\"id\":6,\"data\":{\"x\":22,\"y\":59}}",
+        "{\"id\":6,\"data\":{\"x\":10,\"y\":13}}"
+      ],
+      "reason": "enable",
+      "links": [
+        "C21",
+        "C28"
+      ],
+      "sources": [
+        "5c3c6c22c9e45731",
+        "5c3c6c22c9e45731#active",
+        "5c3c6c22c9e45731#need",
+        "5c3c6c22c9e45731#effect"
+      ]
+    },
+    "direct": "{\"id\":6,\"data\":{\"x\":22,\"y\":59}}",
+    "withdrawals": 6,
+    "direction": "small",
+    "result": "credit",
+    "opposite": "budget"
+  },
+  {
+    "code": "HOLE",
+    "level": 3,
+    "ref": "f1bf30b736aeb0b8",
+    "current": "ink/8",
+    "need": "ink/10",
+    "produced": "ink/10",
+    "choice": {
+      "order": [
+        "{\"id\":6,\"data\":{\"x\":40,\"y\":59}}",
+        "{\"id\":6,\"data\":{\"x\":8,\"y\":2}}"
+      ],
+      "reason": "enable",
+      "links": [
+        "C21",
+        "C28"
+      ],
+      "sources": [
+        "f1bf30b736aeb0b8",
+        "f1bf30b736aeb0b8#active",
+        "f1bf30b736aeb0b8#need",
+        "f1bf30b736aeb0b8#effect"
+      ]
+    },
+    "direct": "{\"id\":6,\"data\":{\"x\":40,\"y\":59}}",
+    "withdrawals": 6,
+    "direction": "small",
+    "result": "credit",
+    "opposite": "budget"
+  },
+  {
+    "code": "HOLE",
+    "level": 4,
+    "ref": "d416d4690cbf941f",
+    "current": "ink/8",
+    "need": "ink/8",
+    "produced": "ink/10",
+    "choice": {
+      "order": [
+        "{\"id\":6,\"data\":{\"x\":14,\"y\":8}}",
+        "{\"id\":6,\"data\":{\"x\":40,\"y\":59}}"
+      ],
+      "reason": "preserve",
+      "links": [
+        "C25"
+      ],
+      "sources": [
+        "d416d4690cbf941f",
+        "d416d4690cbf941f#active",
+        "d416d4690cbf941f#need",
+        "d416d4690cbf941f#effect"
+      ]
+    },
+    "direct": "{\"id\":6,\"data\":{\"x\":14,\"y\":8}}",
+    "withdrawals": 5,
+    "direction": "large",
+    "result": "credit",
+    "opposite": "budget"
+  },
+  {
+    "code": "HOLE",
+    "level": 6,
+    "ref": "039abd35d0d4ed73",
+    "current": "ink/8",
+    "need": "ink/8",
+    "produced": "ink/11",
+    "choice": {
+      "order": [
+        "{\"id\":6,\"data\":{\"x\":14,\"y\":48}}",
+        "{\"id\":6,\"data\":{\"x\":31,\"y\":59}}"
+      ],
+      "reason": "preserve",
+      "links": [
+        "C25"
+      ],
+      "sources": [
+        "039abd35d0d4ed73",
+        "039abd35d0d4ed73#active",
+        "039abd35d0d4ed73#need",
+        "039abd35d0d4ed73#effect"
+      ]
+    },
+    "direct": "{\"id\":6,\"data\":{\"x\":14,\"y\":48}}",
+    "withdrawals": 5,
+    "direction": "large",
+    "result": "credit",
+    "opposite": "budget"
+  }
+]

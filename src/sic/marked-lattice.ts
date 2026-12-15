@@ -1,3 +1,4 @@
+import { timedOperation } from './observed-timing.ts';
 import { latticeChoiceRationale, type LatticeChoiceFacts } from './choice-route-rationales.ts';
 import { markerStepChoiceRationale } from './choice-marker-step-rationale.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -444,7 +445,8 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
   const { command, target, landing } = step, { at, scene } = field;
   const [x, y] = target.point, size = scene.extent - 1;
   const ref = observation.observation_ref;
-  const evidence: [string, ...string[]] = [ref, ...new Set([...field.evidence, ...(field.calibration ? [field.calibration] : [])]
+  const cadence = step.mobileContact ? field.mobile?.cycle?.cadence?.question : undefined;
+  const evidence: [string, ...string[]] = [ref, ...new Set([...field.evidence, ...(cadence ? [cadence.source] : []), ...(field.calibration ? [field.calibration] : [])]
     .filter(item => item !== ref))];
   const mode = execution?.reasoningMode ?? (landing ? 'solving' : 'exploration');
   const routeSupported = landing !== null && field.movements.includes(command.action_ref);
@@ -467,6 +469,7 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
   const walk = step.walk?.legs;
   const id = `marked-lattice:${need.id}`, actions = walk ? walk.map(leg => leg.command) : [command];
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, field, step, needId: need.id,
+    ...timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.mobileContact?.turns),
     steps: walk ? walk.map((leg, index) => ({ action: leg.command, expected_after: leg.landing,
       resolutionExplanation: fieldExplanation(field, step, leg.landing, index, evidence) }))
       : [{ action: command, expected_after: landing, resolutionExplanation: fieldExplanation(field, step, landing, 0, evidence) }],
@@ -488,7 +491,8 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
 async function rendezvousProposal(observation: Parameters<NativeFamily['propose']>[0], patrol: RendezvousField, step: RendezvousStep,
   decide: NativeProgramHandle | undefined, execution: Parameters<NativeFamily['propose']>[4]): Promise<PatrolProposal | null> {
   const ref = observation.observation_ref;
-  const evidence: [string, ...string[]] = [ref, ...new Set(patrol.evidence.filter(value => value !== ref))];
+  const cadence = step.timing ? patrol.cycle?.cadence?.question : undefined;
+  const evidence: [string, ...string[]] = [ref, ...new Set([...patrol.evidence, ...(cadence ? [cadence.source] : [])].filter(value => value !== ref))];
   const mode = execution?.reasoningMode ?? (step.landing || patrol.cycle ? 'solving' : 'exploration');
   const routeSupported = !!step.landing && patrol.movements.includes(step.command.action_ref);
   const knownInteraction = step.finish === true;
@@ -532,6 +536,7 @@ async function rendezvousProposal(observation: Parameters<NativeFamily['propose'
         : timing && timing.turns > 0 ? `Check that the cursor stays at ${site(step.at)}. ${markerForecast}`
           : 'Compare the preparation indicator and counter while the cursor stays over the contact site.';
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, patrol, rendezvous: step, needId: need.id,
+    ...timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.timing?.turns),
     steps: [{ action: step.command, expected_after: step.landing, resolutionExplanation: { why, expected,
       choice: latticeChoiceRationale({ phase: 'rendezvous', at: step.at, target: step.target, landing: step.landing, targetKind: step.kind,
         prepared: !!step.finish, cycle: patrol.cycle, history: patrol.history, timing, window: !!step.window,

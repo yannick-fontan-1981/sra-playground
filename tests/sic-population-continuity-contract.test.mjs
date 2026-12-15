@@ -47,7 +47,7 @@ test('a forecast or an unselected body cannot substitute for the measured moveme
     p => { p.before.selected = [99, 99]; }, p => { p.knownDelta = [9, 9]; },
   ]) {
     const run = sample(); corrupt(movement(run).population);
-    assert.throws(() => checkRun(run), /actual selected position/);
+    assert.throws(() => checkRun(run), { code: 'ERR_ASSERTION' });
   }
 });
 

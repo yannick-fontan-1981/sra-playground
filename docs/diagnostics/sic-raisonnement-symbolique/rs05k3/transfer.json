@@ -1,0 +1,132 @@
+{
+  "manifest": "36a60ebcb7a7acac750541e19d2616e26129a9df2a022e2ce75d2502658d8441",
+  "revision": "a063b1f5565fb5f1a3e9393b7878f15ada3676b4",
+  "report": [
+    {
+      "code": "CGWL",
+      "levels": 6,
+      "actions": 167,
+      "controls": {
+        "reset": 0,
+        "undo": 0
+      },
+      "reason": "target_levels_completed",
+      "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "perLevel": [
+        {
+          "actions": 15,
+          "won": true,
+          "hash": "5220df2eaf6f89a0e088ad929d4b80e941c428fae787b8d81da5447d3b8c00ab"
+        },
+        {
+          "actions": 16,
+          "won": true,
+          "hash": "341ca45122db320efcbd3ec71237b0d2899ab9e6934249cbc0182f918a3b4797"
+        },
+        {
+          "actions": 15,
+          "won": true,
+          "hash": "852ebf42d400f37a057dd819141d53a7439d7a3b07c1f03afa17fcfc6159ae5a"
+        },
+        {
+          "actions": 18,
+          "won": true,
+          "hash": "562fb445993c78e172e6367d69e0bbf32ddf15127d6177ec8d4fe7448a0fab37"
+        },
+        {
+          "actions": 61,
+          "won": true,
+          "hash": "f7cbc495aa4b8d93952c1add72a9ac19467182e87cce5362625f2f673910dac9"
+        },
+        {
+          "actions": 42,
+          "won": true,
+          "hash": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99"
+        }
+      ],
+      "samePrefixUntil": null,
+      "reuses": 0,
+      "causal": 0,
+      "withinCosts": true,
+      "audit": {
+        "released": 167,
+        "consumed": 167,
+        "questions": 0,
+        "experiments": [],
+        "H": {
+          "scanned": 167,
+          "results": []
+        },
+        "decisions": [],
+        "usage": {
+          "cpuMs": 78718,
+          "wallMs": 81474,
+          "peakBytes": 1779589120
+        }
+      }
+    },
+    {
+      "code": "ESCT",
+      "levels": 6,
+      "actions": 118,
+      "controls": {
+        "reset": 0,
+        "undo": 0
+      },
+      "reason": "target_levels_completed",
+      "trace": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+      "perLevel": [
+        {
+          "actions": 16,
+          "won": true,
+          "hash": "9861fc98ec4274351a8b2e035076a5356bd18a012440ce37a5933a6800e8357e"
+        },
+        {
+          "actions": 17,
+          "won": true,
+          "hash": "aa17dde1be31cda1c70095f977a29e0816ac7101981a9b72f17249bda1edebd8"
+        },
+        {
+          "actions": 21,
+          "won": true,
+          "hash": "96583f36a5010d8e7a1ac71aa8625b263d15bd950f113c8ccaa75e1ef1c17a1b"
+        },
+        {
+          "actions": 22,
+          "won": true,
+          "hash": "56225454e20ebe7ba19d59de8ef77bfbe66d6039b170cec77908573a6e04681d"
+        },
+        {
+          "actions": 17,
+          "won": true,
+          "hash": "dbbc34afa6e7e28d81068cb69b5ddd15ca9b2441223b92d576ccf0edfc4cfaa2"
+        },
+        {
+          "actions": 25,
+          "won": true,
+          "hash": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8"
+        }
+      ],
+      "samePrefixUntil": null,
+      "reuses": 0,
+      "causal": 0,
+      "withinCosts": true,
+      "audit": {
+        "released": 118,
+        "consumed": 118,
+        "questions": 0,
+        "experiments": [],
+        "H": {
+          "scanned": 118,
+          "results": []
+        },
+        "decisions": [],
+        "usage": {
+          "cpuMs": 76437,
+          "wallMs": 76023,
+          "peakBytes": 1837858816
+        }
+      }
+    }
+  ]
+}

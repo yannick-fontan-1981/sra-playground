@@ -1,5 +1,7 @@
 /** Only reads the evidence already selected by the family. This presentation
  * never assigns a source or changes a command, a score or a verdict. */
+import {action, noun, site, sentences, renderSentence} from './reasoning-english.ts';
+import type {Result} from './inner-voice-port-evidence.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { Trial, Fact } from './expected-coherence.ts';
 import { observeLinks, reading, fieldState, type Interface } from './linked-displays.ts';
@@ -55,8 +57,22 @@ function focus(label:string,b:Cell) {
   return {label,box:[b.x-b.w-1,b.y-b.h-1,b.x+b.w+1,b.y+b.h+1]};
 }
 
+function explainContrast(against:Result,selected:string) {
+  const position=(id:string)=>{
+    const [x,y]=id.split(',').map(Number);
+    return site(x!+1,y!+1,'pixel');
+  };
+  const control=(id:string)=>noun('control',{location:position(id)});
+  const target=noun('source',{location:position(against.site)});
+  const subject=control(against.input);
+  const reason=against.property==='reading'?
+    action('measure',{subject,object:target,tense:'past',negative:true}):
+    action('change',{subject,object:noun('connection',{plural:true,of:target}),tense:'past',negative:true});
+  return renderSentence(sentences(reason,action('test',{object:control(selected)})));
+}
+
 export function explainSelection(m:Interface,q:Trial,prior:{after:string}|null|undefined,
-    excluded:readonly string[],last?:string) {
+    excluded:readonly string[],last?:string,against?:Result) {
   const reply=q.kind==='reply',bank=reply?m.buttons:m.ports;
   const source=name(m.fields,q.source,'source');
   const control=name(bank,q.control,reply?'answer':'reader');
@@ -98,10 +114,11 @@ export function explainSelection(m:Interface,q:Trial,prior:{after:string}|null|u
     expected='Watch the '+source+' at '+at(q.source)+'. Its '+stateEdge(m)+' edge should change while the display shows a symbol. '+
       (prior?'Check whether the readers then point to different sources.':'A symbol alone cannot confirm which source it came from.');
   }
-  return {why,expected,primaryEvidence:[...(fact?[fact.returned]:peer?[peer.returned]:[]),...(prior?[prior.after]:[])],
+  if(against)why=explainContrast(against,q.control);
+  return {why,expected,primaryEvidence:[...(against?[against.after]:[]),...(fact?[fact.returned]:peer?[peer.returned]:[]),...(prior?[prior.after]:[])],
     boardFocus:[focus(title(source),target),focus(title(control),button),...(!reply?[focus('Display',m.display)]:[])],
     retainDecisionBoard:true,
-    ...(refused && last?{revision:{observationRef:last,explanation:why}}:{})};
+    ...(against?{revision:{observationRef:against.after,explanation:why}}:refused && last?{revision:{observationRef:last,explanation:why}}:{})};
 }
 
 export function explainReturn(m:Interface,q:Trial,status:string,first:NativeRows,second:NativeRows) {

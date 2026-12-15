@@ -1,8 +1,8 @@
+import {cellCenter, type AxisGrid as Grid} from './axis-grid.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 type Cell = { col: number; row: number };
-type Grid = { x: number; y: number; pitch: number };
 type Move = { train: number; rail: Cell; col: number; travel: number };
 type Train = Cell & { length: number; bays?: { box: string | null }[] };
 export type RailTransferEffect = { source: Cell; arm: Cell; destination: Cell; load: string; fills: boolean; exposes: boolean };
@@ -23,17 +23,18 @@ export interface RailChoiceFacts {
     firstRetainedReception?: { afterMoves: number; effect: RailTransferEffect } | null;
     terminalEffect: RailTransferEffect | null } | null;
   retainedReturn: string | null;
+  response?: {before:string;at:string;changed:boolean;recipients:Train[];predictions: (import('./inner-voice-reactions.ts').Reaction & {contrast:boolean})[] };
 }
 
-export const point = (grid: Grid, cell: Cell): readonly [number, number] =>
-  [grid.x + cell.col * grid.pitch + Math.floor(grid.pitch / 2), grid.y + cell.row * grid.pitch + Math.floor(grid.pitch / 2)];
+export const point = (grid: Grid, cell: Cell): readonly [number, number] => cellCenter(grid, cell);
 export const position = (grid: Grid, cell: Cell) => {
   const [x, y] = point(grid, cell);
   return site(x + 1, y + 1, 'pixel');
 };
-export const trainCenter = (grid: Grid, train: Train) => site(
-  grid.x + train.col * grid.pitch + Math.floor(train.length * grid.pitch / 2) + 1,
-  grid.y + train.row * grid.pitch + Math.floor(grid.pitch / 2) + 1, 'pixel');
+export const trainCenter = (grid: Grid, train: Train) => {
+  const [x, y] = cellCenter(grid, train, train.length);
+  return site(x + 1, y + 1, 'pixel');
+};
 const trainAt = (grid: Grid, train: Train) => noun('train', { location: trainCenter(grid, train),
   ...(train.bays?.length ? { modifier: train.bays.some(bay => bay.box) ? 'loaded' as const : 'empty' as const } : {}) });
 const receiverAt = (grid: Grid, effect: RailTransferEffect) => effect.fills
@@ -159,6 +160,15 @@ function preference(facts: RailChoiceFacts): { criterion: string; clause: Clause
     action('project', { subject: pair(selected, rival), object: noun('effect', { modifier: 'same', plural: true }) }),
     relate('while', action('require', { subject: selected, object: noun('shift', { of: count('cell', facts.move.travel) }) }),
       action('require', { subject: rival, object: noun('shift', { of: count('cell', other.move.travel) }) }), 'comma')) };
+  if (facts.response?.changed && facts.response.recipients.length && facts.response.predictions.some(p=>p.contrast)) {
+    const recipients = facts.response.recipients.map(t=>trainAt(facts.grid,t));
+    return { criterion:'test_reciprocal_transfer', clause: sentences(
+      action('project', { subject:noun('alignment',{modifier:'both', plural:true}),
+        object:termList(count('slot',current.filled,undefined,'filled'),count('slot',current.exposed,undefined,'exposed'),count('transfer',current.transfers)) }),
+      action('require', { subject:pair(selected,rival), object:noun('shift',{of:count('cell',facts.move.travel)}) }),
+      action('test', {subject:selected, object:noun('transfer', {of:noun('load',{article:'a'})}),
+        origin:trainAt(facts.grid,facts.before), destination:{preposition:'to',term:recipients.length===1?recipients[0]!:termList(...recipients)}})) };
+  }
   return { criterion: 'retain_search_order', clause: sentences(
     action('have', { subject: pair(selected, rival), object: pair(noun('effect', { modifier: 'same', plural: true }), noun('distance', { modifier: 'same' })) }),
     action('select', { subject: noun('search'), object: noun('alignment', { modifier: 'earlier' }), instrument: noun('order', { of: noun('search') }) })) };
@@ -218,7 +228,8 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
   const emptied = !!before.bays?.some(bay => bay.box) && !!after.bays?.length && after.bays.every(bay => !bay.box);
   const shift = action('use', { object: noun('rail', { location: position(grid, move.rail) }),
     purpose: movement(grid, before, after) });
-  const direction = after.col < before.col ? 'leftward' : 'rightward';
+  const direction = grid.columns ? (after.col < before.col ? 'upward' : 'downward')
+    : after.col < before.col ? 'leftward' : 'rightward';
   const orientation = check(action('complete', { subject: trainAt(grid, before),
     object: noun('shift', { article: 'a', modifier: direction, of: count('railCell', move.travel) }),
     destination: { preposition: 'with', term: noun('rear', { article: 'its', location: position(grid, after) }) } }));

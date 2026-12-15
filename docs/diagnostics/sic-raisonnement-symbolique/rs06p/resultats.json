@@ -1,0 +1,402 @@
+{
+  "decisions": [
+    {
+      "vertical": false,
+      "size": 4,
+      "before": [
+        [
+          10,
+          19
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          38,
+          19
+        ],
+        [
+          52,
+          19
+        ],
+        [
+          10,
+          19
+        ],
+        [
+          24,
+          19
+        ]
+      ],
+      "after": [
+        [
+          10,
+          19
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          38,
+          19
+        ],
+        [
+          52,
+          19
+        ],
+        [
+          38,
+          19
+        ]
+      ],
+      "seenIn": "0ea195b06a455954:ACTION6",
+      "now": "320d6d02d670ed94:ACTION6",
+      "source": 4,
+      "retry": 5,
+      "proposal": "ACTION6:38,19",
+      "returned": "credit",
+      "forecast": {
+        "axis": 2,
+        "value": 4,
+        "protect": 3,
+        "retained": 4
+      }
+    },
+    {
+      "vertical": true,
+      "size": 4,
+      "before": [
+        [
+          30,
+          9
+        ],
+        [
+          30,
+          23
+        ],
+        [
+          30,
+          37
+        ],
+        [
+          30,
+          51
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          30,
+          23
+        ]
+      ],
+      "after": [
+        [
+          30,
+          9
+        ],
+        [
+          30,
+          23
+        ],
+        [
+          30,
+          37
+        ],
+        [
+          30,
+          51
+        ],
+        [
+          30,
+          37
+        ]
+      ],
+      "seenIn": "3393eda2a72968f9:ACTION6",
+      "now": "e6a19e98be4237df:ACTION6",
+      "source": 4,
+      "retry": 5,
+      "proposal": "ACTION6:30,37",
+      "returned": "credit",
+      "forecast": {
+        "axis": 2,
+        "value": 11,
+        "protect": 3,
+        "retained": 11
+      }
+    },
+    {
+      "vertical": false,
+      "size": 5,
+      "before": [
+        [
+          9,
+          41
+        ],
+        [
+          20,
+          41
+        ],
+        [
+          31,
+          41
+        ],
+        [
+          42,
+          41
+        ],
+        [
+          53,
+          41
+        ],
+        [
+          9,
+          41
+        ]
+      ],
+      "after": [
+        [
+          9,
+          41
+        ],
+        [
+          20,
+          41
+        ],
+        [
+          31,
+          41
+        ],
+        [
+          42,
+          41
+        ],
+        [
+          53,
+          41
+        ],
+        [
+          42,
+          41
+        ]
+      ],
+      "seenIn": "7d36ede7862c7819:ACTION6",
+      "now": "b17de4e83b3cfcfa:ACTION6",
+      "source": 5,
+      "retry": 6,
+      "proposal": "ACTION6:42,41",
+      "returned": "credit",
+      "forecast": {
+        "axis": 3,
+        "value": 1,
+        "protect": 4,
+        "retained": 1
+      },
+      "withoutC24": [
+        [
+          9,
+          41
+        ],
+        [
+          20,
+          41
+        ],
+        [
+          31,
+          41
+        ],
+        [
+          42,
+          41
+        ],
+        [
+          53,
+          41
+        ],
+        [
+          9,
+          41
+        ]
+      ],
+      "direct": {
+        "values": [
+          1,
+          1,
+          1,
+          12,
+          1
+        ],
+        "command": "ACTION6:42,41"
+      }
+    },
+    {
+      "vertical": true,
+      "size": 5,
+      "before": [
+        [
+          18,
+          6
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          18,
+          39
+        ],
+        [
+          18,
+          50
+        ],
+        [
+          18,
+          6
+        ]
+      ],
+      "after": [
+        [
+          18,
+          6
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          18,
+          39
+        ],
+        [
+          18,
+          50
+        ],
+        [
+          18,
+          39
+        ]
+      ],
+      "seenIn": "64ad1a421cafef05:ACTION6",
+      "now": "ff7cdb72375f4dfa:ACTION6",
+      "source": 5,
+      "retry": 6,
+      "proposal": "ACTION6:18,39",
+      "returned": "credit",
+      "forecast": {
+        "axis": 3,
+        "value": 9,
+        "protect": 4,
+        "retained": 9
+      },
+      "withoutC24": [
+        [
+          18,
+          6
+        ],
+        [
+          18,
+          17
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          18,
+          39
+        ],
+        [
+          18,
+          50
+        ],
+        [
+          18,
+          6
+        ]
+      ],
+      "direct": {
+        "values": [
+          9,
+          9,
+          9,
+          6,
+          9
+        ],
+        "command": "ACTION6:18,39"
+      }
+    }
+  ],
+  "negative": [
+    {
+      "vertical": false,
+      "path": [
+        [
+          10,
+          19
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          52,
+          19
+        ],
+        [
+          38,
+          19
+        ],
+        [
+          10,
+          19
+        ],
+        [
+          24,
+          19
+        ]
+      ],
+      "verdict": "contradicted"
+    },
+    {
+      "vertical": true,
+      "path": [
+        [
+          30,
+          9
+        ],
+        [
+          30,
+          23
+        ],
+        [
+          30,
+          51
+        ],
+        [
+          30,
+          37
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          30,
+          23
+        ]
+      ],
+      "verdict": "contradicted"
+    }
+  ]
+}

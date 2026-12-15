@@ -1,0 +1,557 @@
+[
+  {
+    "mode": "native",
+    "revision": "3e56743cd0a55b1068d3fe3feb5077c272fefc3e",
+    "mask": "active",
+    "trace": "3252409d7e2deea0874d2bc48854b0c83ae835de1c2c5a54b839f4c0754543ae",
+    "credit": 6,
+    "actions": 28,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4518,
+        "cap": 254000,
+        "hash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4103,
+        "cap": 254000,
+        "hash": "623394c67170b9cc6324f9e4145427bbdd9e5adafc2c514018503498a0550daf"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4019,
+        "cap": 254000,
+        "hash": "f7ee37f34b2dd5e7f95a331a7d801c8f56144d2c8696cb20f984712ec37b89c6"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4186,
+        "cap": 254000,
+        "hash": "4f87d3047f230e7c6ac85e3ddabdaa5540de6a225ae5356df5d718852b477785"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 7,
+        "limit": 150,
+        "ms": 6750,
+        "cap": 254000,
+        "hash": "910963ad81dac91877dc12c1d826b05bf122762247707da44ddc00649ffa2a44"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 5,
+        "limit": 150,
+        "ms": 5325,
+        "cap": 254000,
+        "hash": "3252409d7e2deea0874d2bc48854b0c83ae835de1c2c5a54b839f4c0754543ae"
+      }
+    ],
+    "phases": 28,
+    "rules": {
+      "C13": 16,
+      "C24": 19,
+      "C10": 7,
+      "C27": 7,
+      "C01": 12
+    },
+    "measures": {
+      "confirmed": 12,
+      "next_request": 6,
+      "credit": 6,
+      "contradicted": 4
+    },
+    "corrections": [
+      {
+        "order": 2,
+        "matched": true
+      },
+      {
+        "order": 6,
+        "matched": true
+      },
+      {
+        "order": 10,
+        "matched": true
+      },
+      {
+        "order": 14,
+        "matched": true
+      },
+      {
+        "order": 20,
+        "matched": false
+      },
+      {
+        "order": 21,
+        "matched": true
+      },
+      {
+        "order": 26,
+        "matched": true
+      }
+    ],
+    "memory": [
+      {
+        "order": 5,
+        "role": 1
+      },
+      {
+        "order": 9,
+        "role": 5
+      },
+      {
+        "order": 13,
+        "role": 9
+      },
+      {
+        "order": 17,
+        "role": 13
+      },
+      {
+        "order": 24,
+        "role": 17,
+        "contrast": 20
+      }
+    ]
+  },
+  {
+    "mode": "transpose",
+    "revision": "3e56743cd0a55b1068d3fe3feb5077c272fefc3e",
+    "mask": "active",
+    "trace": "52d3df4d965019724a005087efa952bd4748f0a0e50aeac4a838a199c034c552",
+    "credit": 6,
+    "actions": 28,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4059,
+        "cap": 254000,
+        "hash": "4831e8d6e4e00cda9944010fdc63e339851c7c0de88fc95a0200850fc7ee2d47"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 3926,
+        "cap": 254000,
+        "hash": "76cec0b57b731e68b18dbd5cfad5e08a6e65bb03d458e7b1843df380ed6c4e6c"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 3807,
+        "cap": 254000,
+        "hash": "2b17b9089b53586f34ad56c3fcd6a7d538de6a0eb4d65d1aa491b3c8e80d26ce"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4012,
+        "cap": 254000,
+        "hash": "b0e990d77e737b5608bfd8487df12e13033bbe1e33e76a203163cba34c4f7713"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 7,
+        "limit": 150,
+        "ms": 6878,
+        "cap": 254000,
+        "hash": "47401d4f079d414002b3e2f350d58452eeb85e15047c6231b0ebbbd978b632b7"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 5,
+        "limit": 150,
+        "ms": 5420,
+        "cap": 254000,
+        "hash": "52d3df4d965019724a005087efa952bd4748f0a0e50aeac4a838a199c034c552"
+      }
+    ],
+    "phases": 28,
+    "rules": {
+      "C13": 16,
+      "C24": 19,
+      "C10": 7,
+      "C27": 7,
+      "C01": 12
+    },
+    "measures": {
+      "confirmed": 12,
+      "next_request": 6,
+      "credit": 6,
+      "contradicted": 4
+    },
+    "corrections": [
+      {
+        "order": 2,
+        "matched": true
+      },
+      {
+        "order": 6,
+        "matched": true
+      },
+      {
+        "order": 10,
+        "matched": true
+      },
+      {
+        "order": 14,
+        "matched": true
+      },
+      {
+        "order": 20,
+        "matched": false
+      },
+      {
+        "order": 21,
+        "matched": true
+      },
+      {
+        "order": 26,
+        "matched": true
+      }
+    ],
+    "memory": [
+      {
+        "order": 5,
+        "role": 1
+      },
+      {
+        "order": 9,
+        "role": 5
+      },
+      {
+        "order": 13,
+        "role": 9
+      },
+      {
+        "order": 17,
+        "role": 13
+      },
+      {
+        "order": 24,
+        "role": 17,
+        "contrast": 20
+      }
+    ]
+  },
+  {
+    "mode": "mirror",
+    "revision": "3e56743cd0a55b1068d3fe3feb5077c272fefc3e",
+    "mask": "active",
+    "trace": "00f2097936264eabd5ca559fe0a6996ef79256e4eaade7d24f4e187ce5c26a35",
+    "credit": 6,
+    "actions": 30,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 6,
+        "limit": 150,
+        "ms": 7257,
+        "cap": 254000,
+        "hash": "f357e1de8b13a19a1e2dfa9dace2b66831d3164a765e1162390556510edeff15"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4198,
+        "cap": 254000,
+        "hash": "58aec42252d27e09d4d39698881f92acb3f41397a5b127375f812d89da3a70b7"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4000,
+        "cap": 254000,
+        "hash": "cecb6e3168c40d4d696388885c09cc3a7dd8e35b3e4ebfe17f92d06d22076a60"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4345,
+        "cap": 254000,
+        "hash": "b8703e1adc54e2c2e3682344357ef804971e2d539d29d4411d04e4fce441f0f9"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 5,
+        "limit": 150,
+        "ms": 5115,
+        "cap": 254000,
+        "hash": "1717298543cd7b09697859a06d5e6deb889d2e3aeb4768f64d05c94b2da76e72"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 7,
+        "limit": 150,
+        "ms": 7318,
+        "cap": 254000,
+        "hash": "00f2097936264eabd5ca559fe0a6996ef79256e4eaade7d24f4e187ce5c26a35"
+      }
+    ],
+    "phases": 30,
+    "rules": {
+      "C13": 16,
+      "C24": 21,
+      "C10": 7,
+      "C27": 7,
+      "C01": 12
+    },
+    "measures": {
+      "confirmed": 12,
+      "contradicted": 5,
+      "access": 1,
+      "next_request": 6,
+      "credit": 6
+    },
+    "corrections": [
+      {
+        "order": 4,
+        "matched": true
+      },
+      {
+        "order": 8,
+        "matched": true
+      },
+      {
+        "order": 12,
+        "matched": true
+      },
+      {
+        "order": 16,
+        "matched": true
+      },
+      {
+        "order": 21,
+        "matched": true
+      },
+      {
+        "order": 27,
+        "matched": false
+      },
+      {
+        "order": 28,
+        "matched": true
+      }
+    ],
+    "memory": [
+      {
+        "order": 7,
+        "role": 3
+      },
+      {
+        "order": 11,
+        "role": 7
+      },
+      {
+        "order": 15,
+        "role": 11
+      },
+      {
+        "order": 19,
+        "role": 15
+      }
+    ]
+  },
+  {
+    "mode": "sans-gain",
+    "revision": "3e56743cd0a55b1068d3fe3feb5077c272fefc3e",
+    "mask": "without-gain",
+    "trace": "37c6537be14a788ff7c625a5c71f17812bd16d5712bf42ceb2496862bece4a90",
+    "credit": 6,
+    "actions": 30,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 5,
+        "limit": 150,
+        "ms": 5429,
+        "cap": 254000,
+        "hash": "cf1508ea19d3166e76059d41132325d374366fcf879766a0390414024170ad45"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4064,
+        "cap": 254000,
+        "hash": "66dc5a93fba1fc38023b7e9778b86a47e0bffa686b2bf8e76a225c25c134ac59"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 5,
+        "limit": 150,
+        "ms": 5289,
+        "cap": 254000,
+        "hash": "0db60a1c8b9b052069a34fb499e314590688c0341dcd59635895d671554950a0"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 4,
+        "limit": 150,
+        "ms": 4234,
+        "cap": 254000,
+        "hash": "f61c609fc1261f467c637d5f509d3d3bfea96a86d0a5bd7f0853c7348875956b"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 7,
+        "limit": 150,
+        "ms": 7137,
+        "cap": 254000,
+        "hash": "28789dd9491985741eab78f5a1a3074294e10c5d1bab8c45597c77cabf20217b"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 5,
+        "limit": 150,
+        "ms": 5519,
+        "cap": 254000,
+        "hash": "37c6537be14a788ff7c625a5c71f17812bd16d5712bf42ceb2496862bece4a90"
+      }
+    ],
+    "phases": 21,
+    "rules": {
+      "C24": 21,
+      "C10": 7,
+      "C27": 7,
+      "C01": 12
+    },
+    "measures": {
+      "confirmed": 12,
+      "contradicted": 6,
+      "next_request": 6,
+      "credit": 6
+    },
+    "corrections": [
+      {
+        "order": 3,
+        "matched": true
+      },
+      {
+        "order": 7,
+        "matched": true
+      },
+      {
+        "order": 12,
+        "matched": true
+      },
+      {
+        "order": 16,
+        "matched": true
+      },
+      {
+        "order": 22,
+        "matched": false
+      },
+      {
+        "order": 23,
+        "matched": true
+      },
+      {
+        "order": 28,
+        "matched": true
+      }
+    ],
+    "memory": [
+      {
+        "order": 6,
+        "role": 1
+      },
+      {
+        "order": 10,
+        "role": 6
+      },
+      {
+        "order": 15,
+        "role": 10
+      },
+      {
+        "order": 19,
+        "role": 15
+      },
+      {
+        "order": 26,
+        "role": 19,
+        "contrast": 22
+      }
+    ]
+  },
+  {
+    "mode": "sans-source",
+    "revision": "3e56743cd0a55b1068d3fe3feb5077c272fefc3e",
+    "mask": "without-source",
+    "trace": "58fb93fd7279653b02a3573fbfa6a2179f0f60397868eee732bc6e9fbd25f7aa",
+    "credit": 1,
+    "actions": 10,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 10,
+        "limit": 150,
+        "ms": 8617,
+        "cap": 254000,
+        "hash": "58fb93fd7279653b02a3573fbfa6a2179f0f60397868eee732bc6e9fbd25f7aa"
+      }
+    ],
+    "phases": 2,
+    "rules": {
+      "C13": 2,
+      "C24": 1,
+      "C10": 1,
+      "C27": 1
+    },
+    "measures": {
+      "confirmed": 2
+    },
+    "corrections": [
+      {
+        "order": 2,
+        "matched": true
+      }
+    ],
+    "memory": []
+  }
+]

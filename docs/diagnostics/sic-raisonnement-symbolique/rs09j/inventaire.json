@@ -1,0 +1,1736 @@
+{
+  "coherences": [
+    {
+      "id": "C01",
+      "nom": "Correspondance",
+      "minimum": "Deux éléments distincts portent un même signe discriminant.",
+      "concurrent": "simple ressemblance",
+      "verification": "Modifier A seul et suivre B puis un témoin.",
+      "example": "COMB",
+      "facts": [
+        [
+          "marque",
+          "19,15,29,25",
+          "ink/9"
+        ],
+        [
+          "marque",
+          "22,46,30,48",
+          "ink/9"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 54,
+        "proposed": 2,
+        "executed": 2,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS10",
+          "SS11",
+          "SS12",
+          "SS13",
+          "SS14",
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P03"
+      ]
+    },
+    {
+      "id": "C02",
+      "nom": "Complétude",
+      "minimum": "Un motif se répète et une place attendue de ce motif est visible et vide.",
+      "concurrent": "vide intentionnel",
+      "verification": "Comparer la réponse au remplissage de P et d’une autre place.",
+      "example": "CONN",
+      "facts": [
+        [
+          "répétition",
+          "11/2/2/3/-1/0"
+        ],
+        [
+          "place",
+          "11/2/2/3/-1/0",
+          "47,22"
+        ],
+        [
+          "vide",
+          "47,22"
+        ]
+      ],
+      "formalCuts": 3,
+      "history111": {
+        "consulted": 54,
+        "proposed": 3,
+        "executed": 3,
+        "compared": 1,
+        "changed": 1
+      },
+      "panel7": {
+        "opened": [
+          "SS10",
+          "SS11",
+          "SS12",
+          "SS13",
+          "SS14",
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P10"
+      ]
+    },
+    {
+      "id": "C03",
+      "nom": "Symétrie",
+      "minimum": "Un axe est repérable et un élément se trouve hors de cet axe.",
+      "concurrent": "translation",
+      "verification": "Tester une position où réflexion et translation donnent deux résultats distincts.",
+      "example": "SYME",
+      "facts": [
+        [
+          "axe",
+          "horizontal"
+        ],
+        [
+          "horsAxe",
+          "5,3",
+          "horizontal"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P03"
+      ]
+    },
+    {
+      "id": "C04",
+      "nom": "Conservation",
+      "minimum": "Une grandeur mesurable est attachée à une entité qui peut être transformée.",
+      "concurrent": "perte ou gain",
+      "verification": "Remesurer G sur la même entité après T. Contrôler les entrées et sorties.",
+      "example": "HANO",
+      "facts": [
+        [
+          "mesuré",
+          "piece/0/1",
+          "width",
+          "7"
+        ],
+        [
+          "transformation",
+          "transfer/0",
+          "piece/0/1"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS11",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P04",
+        "P13"
+      ]
+    },
+    {
+      "id": "C05",
+      "nom": "Continuité",
+      "minimum": "Deux segments distincts présentent des extrémités en contact et compatibles.",
+      "concurrent": "jonction seulement graphique",
+      "verification": "Vérifier le passage à la jonction dans le sens proposé.",
+      "example": "GARE",
+      "facts": [
+        [
+          "bout",
+          "3,2",
+          "4,2"
+        ],
+        [
+          "départ",
+          "4,2",
+          "4,2"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS11",
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P15"
+      ]
+    },
+    {
+      "id": "C06",
+      "nom": "Exclusivité",
+      "minimum": "Deux candidats distincts visent la même ressource délimitée.",
+      "concurrent": "partage possible",
+      "verification": "Essayer B pendant la présence de A puis après sa libération.",
+      "example": "HANO",
+      "facts": [
+        [
+          "vise",
+          "piece/0/0",
+          "support/2/0"
+        ],
+        [
+          "vise",
+          "piece/1/0",
+          "support/2/0"
+        ],
+        [
+          "ressourceDélimitée",
+          "support/2/0"
+        ]
+      ],
+      "formalCuts": 3,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS11"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P11",
+        "P18"
+      ]
+    },
+    {
+      "id": "C07",
+      "nom": "Complémentarité",
+      "minimum": "Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes.",
+      "concurrent": "une contribution suffit",
+      "verification": "Comparer A seul, B seul et leur combinaison.",
+      "example": "SMLP",
+      "facts": [
+        [
+          "partie",
+          "receiver/56,34",
+          "arrival/9"
+        ],
+        [
+          "partie",
+          "receiver/56,34",
+          "arrival/12"
+        ],
+        [
+          "offre",
+          "route/12,26",
+          "arrival/9"
+        ],
+        [
+          "offre",
+          "route/12,42",
+          "arrival/12"
+        ]
+      ],
+      "formalCuts": 4,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS11",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P17",
+        "P18"
+      ]
+    },
+    {
+      "id": "C08",
+      "nom": "Dépendance",
+      "minimum": "Une commande variable et un élément à deux états partagent un indice.",
+      "concurrent": "inhibition ou indépendance",
+      "verification": "Comparer P sous appui et après libération, autres causes stables. Distinguer activation, inhibition et absence de variation.",
+      "example": "SS10",
+      "facts": [
+        [
+          "commande",
+          "11,38,13,40"
+        ],
+        [
+          "variable",
+          "41,29,43,31"
+        ],
+        [
+          "marque",
+          "11,38,13,40",
+          "ink/7"
+        ],
+        [
+          "marque",
+          "41,29,43,31",
+          "ink/7"
+        ]
+      ],
+      "formalCuts": 4,
+      "history111": {
+        "consulted": 3,
+        "proposed": 3,
+        "executed": 3,
+        "compared": 1,
+        "changed": 1
+      },
+      "panel7": {
+        "opened": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS14",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P29"
+      ]
+    },
+    {
+      "id": "C09",
+      "nom": "Utilité fonctionnelle",
+      "minimum": "Un élément devient accessible et offre une interaction possible.",
+      "concurrent": "élément sans effet pertinent",
+      "verification": "Vérifier qu’une possibilité utile apparaît réellement.",
+      "example": "KEYD",
+      "facts": [
+        [
+          "nouvelAccès",
+          "site/14"
+        ],
+        [
+          "interaction",
+          "ACTION5",
+          "site/14"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS10"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P06",
+        "P31"
+      ]
+    },
+    {
+      "id": "C10",
+      "nom": "Progression",
+      "minimum": "Un acquis est observable et il reste une obligation ouverte du même but.",
+      "concurrent": "sacrifice nécessaire",
+      "verification": "Tester la suite avec maintien puis mesurer ce que change la perte de A.",
+      "example": "SYME",
+      "facts": [
+        [
+          "acquis",
+          "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+          "11,21"
+        ],
+        [
+          "reste",
+          "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+          "11,33"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P10",
+        "P20",
+        "P31"
+      ]
+    },
+    {
+      "id": "C11",
+      "nom": "Cohérence causale",
+      "minimum": "Une intervention datée précède un changement observable dans le même intervalle.",
+      "concurrent": "évolution spontanée",
+      "verification": "Comparer à une attente de même durée sans T en contrôlant les autres causes.",
+      "example": "COMB",
+      "facts": [
+        [
+          "intervention",
+          "ACTION1",
+          "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a188f019a6b99b2b\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194\"]"
+        ],
+        [
+          "changement",
+          "[0,4,9]",
+          "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a188f019a6b99b2b\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194\"]"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 2,
+        "proposed": 2,
+        "executed": 2,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS13",
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P19",
+        "P24",
+        "P25",
+        "P30"
+      ]
+    },
+    {
+      "id": "C12",
+      "nom": "Cohérence temporelle",
+      "minimum": "Une même transition de phase est observée deux fois à intervalles comparables.",
+      "concurrent": "coïncidence ou dépendance à une commande",
+      "verification": "Prédire la prochaine occurrence avant de recevoir son retour.",
+      "example": "SMLP",
+      "facts": [
+        [
+          "succession",
+          "at/12",
+          "advance/12",
+          "3",
+          "0-3"
+        ],
+        [
+          "succession",
+          "at/12",
+          "advance/12",
+          "3",
+          "3-6"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P21",
+        "P22",
+        "P25"
+      ]
+    },
+    {
+      "id": "C13",
+      "nom": "Cohérence informationnelle",
+      "minimum": "Deux modèles compatibles prédisent des observations différentes pour le même essai disponible.",
+      "concurrent": "résultat illisible ou commun",
+      "verification": "Choisir un essai sûr dont les prédictions sont incompatibles et le résultat lisible.",
+      "example": "COMB",
+      "facts": [
+        [
+          "prévoit",
+          "selective",
+          "ACTION6:38,20",
+          "stable"
+        ],
+        [
+          "prévoit",
+          "coupled",
+          "ACTION6:38,20",
+          "changed"
+        ],
+        [
+          "disponible",
+          "ACTION6:38,20"
+        ]
+      ],
+      "formalCuts": 3,
+      "history111": {
+        "consulted": 10,
+        "proposed": 10,
+        "executed": 10,
+        "compared": 6,
+        "changed": 6
+      },
+      "panel7": {
+        "opened": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 3,
+      "ss13J": {
+        "interventions": 1,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": true
+          },
+          {
+            "variant": 1,
+            "changed": true
+          },
+          {
+            "variant": 2,
+            "changed": true
+          }
+        ]
+      },
+      "planned": [
+        "P01",
+        "P02",
+        "P07",
+        "P20",
+        "P26",
+        "P32"
+      ]
+    },
+    {
+      "id": "C14",
+      "nom": "Cohérence du but",
+      "minimum": "Un but présumé présente au moins deux contraintes distinctes.",
+      "concurrent": "condition supplémentaire",
+      "verification": "Observer le crédit officiel à la satisfaction conjointe puis tester le retrait d’une condition.",
+      "example": "SMLP",
+      "facts": [
+        [
+          "critère",
+          "receiver/56,34",
+          "arrival/9"
+        ],
+        [
+          "critère",
+          "receiver/56,34",
+          "arrival/12"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS10",
+          "SS13",
+          "SS14",
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 1,
+        "choices": []
+      },
+      "planned": [
+        "P18"
+      ]
+    },
+    {
+      "id": "C15",
+      "nom": "Consensus",
+      "minimum": "Deux modèles encore possibles recommandent indépendamment le même geste.",
+      "concurrent": "accord accidentel",
+      "verification": "Comparer les deux prévisions au même retour. Un accord sur le geste laisse la cause ouverte.",
+      "example": "MIND",
+      "facts": [
+        [
+          "recommande",
+          "sequence",
+          "0"
+        ],
+        [
+          "recommande",
+          "column",
+          "0"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P02",
+        "P05",
+        "P24",
+        "P32"
+      ]
+    },
+    {
+      "id": "C16",
+      "nom": "Réciprocité",
+      "minimum": "Un effet orienté de A vers B a été observé et B peut agir en retour.",
+      "concurrent": "sens unique",
+      "verification": "Inverser les rôles dans des conditions comparables et vérifier l’effet sur A.",
+      "example": "GARE",
+      "facts": [
+        [
+          "effet",
+          "train/3",
+          "train/2"
+        ],
+        [
+          "peutAgir",
+          "train/2"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P23"
+      ]
+    },
+    {
+      "id": "C17",
+      "nom": "Réversibilité",
+      "minimum": "Une transition est attestée et une opération de sens opposé est disponible.",
+      "concurrent": "irréversibilité ou état caché différent",
+      "verification": "Retrouver l’état et vérifier une possibilité qu’il offrait.",
+      "example": "SKBN",
+      "facts": [
+        [
+          "transition",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:397457b492afea44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b72b22cb3b82751b",
+          "ACTION4"
+        ],
+        [
+          "opposé",
+          "ACTION4",
+          "ACTION3"
+        ],
+        [
+          "disponible",
+          "ACTION3"
+        ]
+      ],
+      "formalCuts": 3,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P04",
+        "P16",
+        "P27"
+      ]
+    },
+    {
+      "id": "C18",
+      "nom": "Compensation",
+      "minimum": "Deux contributions jouent sur une même grandeur bornée et l’une peut varier.",
+      "concurrent": "variation libre du total",
+      "verification": "Mesurer le signe et l’amplitude de la variation de B et du total.",
+      "example": "RECR",
+      "facts": [
+        [
+          "contribue",
+          "quota",
+          "allocation"
+        ],
+        [
+          "contribue",
+          "queue",
+          "allocation"
+        ],
+        [
+          "borne",
+          "allocation"
+        ],
+        [
+          "variable",
+          "quota"
+        ]
+      ],
+      "formalCuts": 4,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P13"
+      ]
+    },
+    {
+      "id": "C19",
+      "nom": "Substitution",
+      "minimum": "Un corps occupe un contact et un autre corps de gabarit compatible est visible.",
+      "concurrent": "effet propre au premier occupant",
+      "verification": "Identifier l’effet à suivre, puis contrôler la relève sans interruption et la libération réelle. Le gabarit seul ne garantit ni l’accès ni le maintien.",
+      "example": "HANO",
+      "facts": [
+        [
+          "contact",
+          "support/0/0"
+        ],
+        [
+          "occupe",
+          "piece/0/0",
+          "support/0/0"
+        ],
+        [
+          "compatible",
+          "piece/1/0",
+          "support/0/0"
+        ]
+      ],
+      "formalCuts": 3,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS11",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 2,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": false
+          },
+          {
+            "variant": 1,
+            "changed": false
+          },
+          {
+            "variant": 2,
+            "changed": false
+          }
+        ]
+      },
+      "planned": [
+        "P14"
+      ]
+    },
+    {
+      "id": "C20",
+      "nom": "Équivalence fonctionnelle",
+      "minimum": "Deux formes différentes offrent la même interface observable.",
+      "concurrent": "interface semblable mais fonctions différentes",
+      "verification": "Soumettre séparément A et B à la même demande et comparer les effets.",
+      "example": "UPST",
+      "facts": [
+        [
+          "forme",
+          "ACTION6:21,11",
+          "1x2"
+        ],
+        [
+          "forme",
+          "ACTION6:8,31",
+          "2x1"
+        ],
+        [
+          "interface",
+          "ACTION6:21,11",
+          "13/1/2"
+        ],
+        [
+          "interface",
+          "ACTION6:8,31",
+          "13/1/2"
+        ]
+      ],
+      "formalCuts": 4,
+      "history111": {
+        "consulted": 2,
+        "proposed": 2,
+        "executed": 2,
+        "compared": 2,
+        "changed": 2
+      },
+      "panel7": {
+        "opened": [
+          "SS11",
+          "SS13",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 3,
+      "ss13J": {
+        "interventions": 1,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": true
+          },
+          {
+            "variant": 1,
+            "changed": true
+          },
+          {
+            "variant": 2,
+            "changed": true
+          }
+        ]
+      },
+      "planned": [
+        "P03",
+        "P08",
+        "P26"
+      ]
+    },
+    {
+      "id": "C21",
+      "nom": "Composition",
+      "minimum": "La sortie possible d’une opération correspond à l’entrée d’une autre.",
+      "concurrent": "précondition intermédiaire perdue",
+      "verification": "Vérifier X après T puis l’admission et le résultat de U.",
+      "example": "KEYD",
+      "facts": [
+        [
+          "produit",
+          "ACTION5/14",
+          "slot/1"
+        ],
+        [
+          "requiert",
+          "gate/0",
+          "slot/1"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P09",
+        "P12",
+        "P17"
+      ]
+    },
+    {
+      "id": "C22",
+      "nom": "Propagation",
+      "minimum": "Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte.",
+      "concurrent": "effet local ou chaîne bloquée",
+      "verification": "Observer en ordre le départ et la dernière cellule touchée. Tester une rupture de liaison.",
+      "example": "SK48",
+      "facts": [
+        [
+          "impulsionPossible",
+          "actor/3,3",
+          "ACTION3"
+        ],
+        [
+          "contactOrienté",
+          "actor/3,3",
+          "body/2,3",
+          "ACTION3"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P19",
+        "P23"
+      ]
+    },
+    {
+      "id": "C23",
+      "nom": "Synchronisation",
+      "minimum": "Deux conditions variables distinctes concernent le même événement.",
+      "concurrent": "mémoire séquentielle",
+      "verification": "Comparer un recouvrement à une réalisation décalée des mêmes conditions.",
+      "example": "SMLP",
+      "facts": [
+        [
+          "condition",
+          "receiver/56,34",
+          "arrival/9"
+        ],
+        [
+          "condition",
+          "receiver/56,34",
+          "arrival/12"
+        ],
+        [
+          "variable",
+          "arrival/9"
+        ],
+        [
+          "variable",
+          "arrival/12"
+        ]
+      ],
+      "formalCuts": 4,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 3,
+      "ss13J": {
+        "interventions": 1,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": true
+          },
+          {
+            "variant": 1,
+            "changed": true
+          },
+          {
+            "variant": 2,
+            "changed": true
+          }
+        ]
+      },
+      "planned": [
+        "P22"
+      ]
+    },
+    {
+      "id": "C24",
+      "nom": "Provenance",
+      "minimum": "Un fait a une source identifiée et une utilisation ultérieure est possible.",
+      "concurrent": "valeur indépendante de la source",
+      "verification": "Échanger les sources à valeur constante puis inverser les valeurs.",
+      "example": "COMB",
+      "facts": [
+        [
+          "origine",
+          "[\"axis\",0,9]",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194"
+        ],
+        [
+          "utilisation",
+          "ACTION6:38,20",
+          "[\"axis\",0,9]"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 2,
+        "proposed": 2,
+        "executed": 2,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS10",
+          "SS13",
+          "SS15"
+        ],
+        "proposed": []
+      },
+      "localChangeI": 3,
+      "ss13J": {
+        "interventions": 0,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": true
+          },
+          {
+            "variant": 1,
+            "changed": true
+          },
+          {
+            "variant": 2,
+            "changed": true
+          }
+        ]
+      },
+      "planned": [
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P27",
+        "P28",
+        "P30"
+      ]
+    },
+    {
+      "id": "C25",
+      "nom": "Persistance conditionnelle",
+      "minimum": "Un effet actif coexiste avec une condition active dont on peut provoquer la fin.",
+      "concurrent": "effet mémorisé ou retardé",
+      "verification": "Observer pendant le maintien puis après libération et après le délai attendu.",
+      "example": "SS10",
+      "facts": [
+        [
+          "actif",
+          "41,29,43,31"
+        ],
+        [
+          "actif",
+          "11,38,13,40"
+        ],
+        [
+          "libérable",
+          "11,38,13,40"
+        ],
+        [
+          "indiceLien",
+          "11,38,13,40",
+          "41,29,43,31"
+        ]
+      ],
+      "formalCuts": 4,
+      "history111": {
+        "consulted": 3,
+        "proposed": 3,
+        "executed": 3,
+        "compared": 1,
+        "changed": 1
+      },
+      "panel7": {
+        "opened": [
+          "SS10",
+          "SS11",
+          "SS13",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P14",
+        "P29"
+      ]
+    },
+    {
+      "id": "C26",
+      "nom": "Déblocage",
+      "minimum": "Un accès est indisponible et une commande modifiable porte un indice lié à cet accès.",
+      "concurrent": "changement visuel sans ouverture",
+      "verification": "Tester le franchissement après variation et vérifier que le passage était inaccessible avant.",
+      "example": "KEYD",
+      "facts": [
+        [
+          "bloqué",
+          "gate/7"
+        ],
+        [
+          "commande",
+          "ACTION1"
+        ],
+        [
+          "indiceLien",
+          "ACTION1",
+          "gate/7"
+        ]
+      ],
+      "formalCuts": 3,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS11"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P06",
+        "P15"
+      ]
+    },
+    {
+      "id": "C27",
+      "nom": "Minimalité",
+      "minimum": "Un même ensemble comporte une relation satisfaite et une relation insatisfaite.",
+      "concurrent": "réorganisation globale nécessaire",
+      "verification": "Corriger seulement B et vérifier A ainsi que le résultat global.",
+      "example": "SYME",
+      "facts": [
+        [
+          "satisfaite",
+          "[[5,11,17,23,29,35,41,47,53],[3,9,15,21,27,33,39,45,51],[5,5]]",
+          "5,27"
+        ],
+        [
+          "insatisfaite",
+          "[[5,11,17,23,29,35,41,47,53],[3,9,15,21,27,33,39,45,51],[5,5]]",
+          "53,27"
+        ]
+      ],
+      "formalCuts": 2,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS11",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
+      "planned": [
+        "P16"
+      ]
+    },
+    {
+      "id": "C28",
+      "nom": "Hiérarchie des contraintes",
+      "minimum": "Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire.",
+      "concurrent": "ordre indifférent ou autre voie",
+      "verification": "Comparer l’admission de U avant et après T et rechercher une autre manière d’obtenir X.",
+      "example": "KEYD",
+      "facts": [
+        [
+          "requiert",
+          "gate/0",
+          "slot/1"
+        ],
+        [
+          "manque",
+          "slot/1"
+        ],
+        [
+          "produit",
+          "ACTION5/14",
+          "slot/1"
+        ]
+      ],
+      "formalCuts": 3,
+      "history111": {
+        "consulted": 0,
+        "proposed": 0,
+        "executed": 0,
+        "compared": 0,
+        "changed": 0
+      },
+      "panel7": {
+        "opened": [
+          "SS11",
+          "SS15"
+        ],
+        "proposed": [
+          "SS11"
+        ]
+      },
+      "localChangeI": 0,
+      "ss13J": {
+        "interventions": 1,
+        "choices": []
+      },
+      "planned": [
+        "P10",
+        "P11",
+        "P12",
+        "P21",
+        "P28"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "id": "P01",
+      "name": "Départager",
+      "shared": true,
+      "rules": [
+        "C13"
+      ],
+      "test": "Opposer la moindre dépense immédiate au premier retour réellement discriminant."
+    },
+    {
+      "id": "P02",
+      "name": "Choix commun",
+      "shared": true,
+      "rules": [
+        "C15",
+        "C13"
+      ],
+      "test": "Comparer les choix encore viables dans chaque modèle. Conserver l’ambiguïté lorsque le geste est commun."
+    },
+    {
+      "id": "P03",
+      "name": "Appartenance",
+      "shared": true,
+      "rules": [
+        "C01",
+        "C03",
+        "C20"
+      ],
+      "test": "Déplacer l’objet, garder le fond. Inverser ensuite les deux variations pour séparer marque et substrat."
+    },
+    {
+      "id": "P04",
+      "name": "Restauration",
+      "shared": true,
+      "rules": [
+        "C17",
+        "C04"
+      ],
+      "test": "Vérifier le retour de l’acteur, des charges et du contrôle avant de répéter une expérience."
+    },
+    {
+      "id": "P05",
+      "name": "Prémisse commune",
+      "shared": true,
+      "rules": [
+        "C24",
+        "C15"
+      ],
+      "test": "Retirer une source et toutes ses copies dans deux stratégies de la même décision."
+    },
+    {
+      "id": "P06",
+      "name": "Possibilité créée",
+      "shared": true,
+      "rules": [
+        "C09",
+        "C26"
+      ],
+      "test": "Établir quelle opération nouvelle devient admissible et contrôler son premier effet."
+    },
+    {
+      "id": "P07",
+      "name": "Information conservée",
+      "shared": true,
+      "rules": [
+        "C13",
+        "C24"
+      ],
+      "test": "Rétablir la scène et comparer le coût avec et sans le fait appris pendant le détour."
+    },
+    {
+      "id": "P08",
+      "name": "Transfert de rôle",
+      "shared": true,
+      "rules": [
+        "C20",
+        "C24"
+      ],
+      "test": "Changer la forme et les commandes. Vérifier le réemploi au premier geste utile et la révision locale."
+    },
+    {
+      "id": "P09",
+      "name": "Étapes",
+      "shared": true,
+      "rules": [
+        "C24",
+        "C21"
+      ],
+      "test": "Distinguer le choix d’un acteur, la préparation et l’intervention sur le même plan interrompu."
+    },
+    {
+      "id": "P10",
+      "name": "Obligation créée",
+      "shared": true,
+      "rules": [
+        "C02",
+        "C28",
+        "C10"
+      ],
+      "test": "Provoquer un besoin par sa propre action, puis vérifier que le besoin expire au retour adéquat."
+    },
+    {
+      "id": "P11",
+      "name": "Viabilité",
+      "shared": true,
+      "rules": [
+        "C28",
+        "C06"
+      ],
+      "test": "Rejeter une option qui condamne la suite. Distinguer limite de recherche et impossibilité."
+    },
+    {
+      "id": "P12",
+      "name": "État intermédiaire",
+      "shared": true,
+      "rules": [
+        "C21",
+        "C28"
+      ],
+      "test": "Vérifier qu’une étape sans gain immédiat permet la suivante sur un terrain d’une autre famille."
+    },
+    {
+      "id": "P13",
+      "name": "Réserve",
+      "shared": true,
+      "rules": [
+        "C04",
+        "C18"
+      ],
+      "test": "Comparer deux usages de réserve, dont un seul permet de satisfaire les obligations à venir."
+    },
+    {
+      "id": "P14",
+      "name": "Relève",
+      "shared": true,
+      "rules": [
+        "C19",
+        "C25"
+      ],
+      "test": "Distinguer un effet continu d’un effet perdu puis rétabli pendant la relève."
+    },
+    {
+      "id": "P15",
+      "name": "Accès",
+      "shared": true,
+      "rules": [
+        "C26",
+        "C05"
+      ],
+      "test": "Comparer l’ouverture visible, l’accès depuis la bonne position et la traversée."
+    },
+    {
+      "id": "P16",
+      "name": "Correction",
+      "shared": true,
+      "rules": [
+        "C27",
+        "C17"
+      ],
+      "test": "Corriger un défaut tout en mesurant séparément chaque acquis préservé."
+    },
+    {
+      "id": "P17",
+      "name": "Composition",
+      "shared": true,
+      "rules": [
+        "C21",
+        "C07"
+      ],
+      "test": "Permuter l’ordre des opérations et vérifier l’effet de chacune en gardant les autres conditions fixes."
+    },
+    {
+      "id": "P18",
+      "name": "Contraintes conjointes",
+      "shared": true,
+      "rules": [
+        "C06",
+        "C07",
+        "C14"
+      ],
+      "test": "Chercher une affectation conjointe quand plusieurs solutions locales sont incompatibles."
+    },
+    {
+      "id": "P19",
+      "name": "Réception",
+      "shared": true,
+      "rules": [
+        "C11",
+        "C22"
+      ],
+      "test": "Comparer deux récepteurs plausibles. Exiger l’effet sur la bonne cible et suspendre en cas de masquage."
+    },
+    {
+      "id": "P20",
+      "name": "Effet et information",
+      "shared": true,
+      "rules": [
+        "C13",
+        "C10"
+      ],
+      "test": "Séparer la valeur d’un effet visible de la réduction d’incertitude pour un choix futur."
+    },
+    {
+      "id": "P21",
+      "name": "Détour et attente",
+      "shared": true,
+      "rules": [
+        "C12",
+        "C28"
+      ],
+      "test": "Comparer deux détours de durées différentes à destination et ressources égales."
+    },
+    {
+      "id": "P22",
+      "name": "Synchronisation",
+      "shared": true,
+      "rules": [
+        "C12",
+        "C23"
+      ],
+      "test": "Déplacer l’arrivée d’un instant avant et après la fenêtre prévue, sans changer la géométrie."
+    },
+    {
+      "id": "P23",
+      "name": "Réaction",
+      "shared": true,
+      "rules": [
+        "C16",
+        "C22"
+      ],
+      "test": "Prédire quel partenaire réagit. Distinguer réaction provoquée et simple mouvement concomitant."
+    },
+    {
+      "id": "P24",
+      "name": "Histoires compatibles",
+      "shared": true,
+      "rules": [
+        "C11",
+        "C15"
+      ],
+      "test": "Garder séparés deux historiques de même image qui prévoient des suites différentes."
+    },
+    {
+      "id": "P25",
+      "name": "Effet tardif",
+      "shared": true,
+      "rules": [
+        "C12",
+        "C11"
+      ],
+      "test": "Rattacher le retour retardé à la bonne impulsion en présence de deux causes candidates."
+    },
+    {
+      "id": "P26",
+      "name": "Réfutation locale",
+      "shared": true,
+      "rules": [
+        "C13",
+        "C20"
+      ],
+      "test": "Contredire une seule propriété. Garder les autres preuves quand le sujet est retrouvé."
+    },
+    {
+      "id": "P27",
+      "name": "Option d’annulation",
+      "shared": true,
+      "rules": [
+        "C17",
+        "C24"
+      ],
+      "test": "Comparer annulation, réparation et abandon à information conservée égale."
+    },
+    {
+      "id": "P28",
+      "name": "Interruption",
+      "shared": true,
+      "rules": [
+        "C24",
+        "C28"
+      ],
+      "test": "Vérifier que l’interruption suspend le plan sans transformer une absence de témoin en réfutation."
+    },
+    {
+      "id": "P29",
+      "name": "Comparaison appariée",
+      "shared": true,
+      "rules": [
+        "C08",
+        "C25"
+      ],
+      "test": "Isoler une condition libre dans deux interventions dont tous les autres effets restent comparables."
+    },
+    {
+      "id": "P30",
+      "name": "Qualification",
+      "shared": true,
+      "rules": [
+        "C11",
+        "C24"
+      ],
+      "test": "Distinguer le retour observé, le retour contradictoire et l’absence de mesure."
+    },
+    {
+      "id": "P31",
+      "name": "Progrès utile",
+      "shared": true,
+      "rules": [
+        "C09",
+        "C10"
+      ],
+      "test": "Comparer deux effets confirmés dont un seul donne accès à la suite."
+    },
+    {
+      "id": "P32",
+      "name": "Valeur de l’information",
+      "shared": true,
+      "rules": [
+        "C13",
+        "C15"
+      ],
+      "test": "Mesurer combien de décisions ultérieures réutilisent une distinction qui a coûté des gestes."
+    }
+  ]
+}

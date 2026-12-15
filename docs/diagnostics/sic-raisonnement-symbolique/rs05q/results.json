@@ -1,0 +1,5389 @@
+{
+  "base": "69a074aab",
+  "summary": {
+    "scenes": 101,
+    "held": 71,
+    "mismatch": [],
+    "ties": 43,
+    "changedWithoutRisk": [
+      77,
+      78,
+      79,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      111,
+      112,
+      113,
+      128,
+      129,
+      130,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      153,
+      154,
+      155
+    ],
+    "temporary": [
+      113,
+      155
+    ],
+    "cases": 7500,
+    "wins": 1205
+  },
+  "rows": [
+    {
+      "n": 65,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:db0c1878a43ebcce",
+      "at": {
+        "actor": [
+          20,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 18,
+      "ties": 2,
+      "nextTake": [
+        3,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          18
+        ],
+        [
+          "ACTION2",
+          "move",
+          20
+        ],
+        [
+          "ACTION3",
+          "move",
+          18
+        ],
+        [
+          "ACTION4",
+          "cross",
+          20
+        ]
+      ]
+    },
+    {
+      "n": 66,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:66:frame:017dae5835427307",
+      "at": {
+        "actor": [
+          20,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 17,
+      "ties": 1,
+      "nextTake": [
+        2,
+        0
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          19
+        ],
+        [
+          "ACTION2",
+          "move",
+          19
+        ],
+        [
+          "ACTION3",
+          "move",
+          17
+        ],
+        [
+          "ACTION4",
+          "cross",
+          19
+        ]
+      ]
+    },
+    {
+      "n": 67,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:49298fbe77f62d32",
+      "at": {
+        "actor": [
+          16,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 16,
+      "ties": 1,
+      "nextTake": [
+        1,
+        0
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          18
+        ],
+        [
+          "ACTION2",
+          "move",
+          18
+        ],
+        [
+          "ACTION3",
+          "move",
+          18
+        ],
+        [
+          "ACTION4",
+          "move",
+          18
+        ],
+        [
+          "ACTION5",
+          "take",
+          16
+        ]
+      ]
+    },
+    {
+      "n": 68,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "at": {
+        "actor": [
+          16,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 15,
+      "ties": 2,
+      "nextTake": [
+        12,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          17
+        ],
+        [
+          "ACTION2",
+          "move",
+          15
+        ],
+        [
+          "ACTION3",
+          "move",
+          17
+        ],
+        [
+          "ACTION4",
+          "move",
+          15
+        ],
+        [
+          "ACTION5",
+          "release",
+          17
+        ]
+      ]
+    },
+    {
+      "n": 69,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:2db036ee69730bb2",
+      "at": {
+        "actor": [
+          16,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 14,
+      "ties": 2,
+      "nextTake": [
+        11,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          16
+        ],
+        [
+          "ACTION2",
+          "move",
+          14
+        ],
+        [
+          "ACTION3",
+          "move",
+          16
+        ],
+        [
+          "ACTION4",
+          "move",
+          14
+        ],
+        [
+          "ACTION5",
+          "release",
+          18
+        ]
+      ]
+    },
+    {
+      "n": 70,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:5fae875968d37b18",
+      "at": {
+        "actor": [
+          16,
+          24
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 13,
+      "ties": 2,
+      "nextTake": [
+        10,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          15
+        ],
+        [
+          "ACTION2",
+          "move",
+          13
+        ],
+        [
+          "ACTION3",
+          "move",
+          15
+        ],
+        [
+          "ACTION4",
+          "move",
+          13
+        ],
+        [
+          "ACTION5",
+          "release",
+          19
+        ]
+      ]
+    },
+    {
+      "n": 71,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:bc8e40e4726d3ac9",
+      "at": {
+        "actor": [
+          16,
+          28
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 12,
+      "ties": 2,
+      "nextTake": [
+        9,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          14
+        ],
+        [
+          "ACTION2",
+          "move",
+          12
+        ],
+        [
+          "ACTION3",
+          "move",
+          14
+        ],
+        [
+          "ACTION4",
+          "move",
+          12
+        ],
+        [
+          "ACTION5",
+          "release",
+          20
+        ]
+      ]
+    },
+    {
+      "n": 72,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:72:frame:1f2d31be51e83e29",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 11,
+      "ties": 2,
+      "nextTake": [
+        8,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          13
+        ],
+        [
+          "ACTION2",
+          "move",
+          11
+        ],
+        [
+          "ACTION3",
+          "move",
+          13
+        ],
+        [
+          "ACTION4",
+          "move",
+          11
+        ],
+        [
+          "ACTION5",
+          "release",
+          19
+        ]
+      ]
+    },
+    {
+      "n": 73,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:8dd58b107590bf60",
+      "at": {
+        "actor": [
+          16,
+          36
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 10,
+      "ties": 2,
+      "nextTake": [
+        7,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          12
+        ],
+        [
+          "ACTION2",
+          "move",
+          10
+        ],
+        [
+          "ACTION3",
+          "move",
+          12
+        ],
+        [
+          "ACTION4",
+          "move",
+          10
+        ],
+        [
+          "ACTION5",
+          "release",
+          18
+        ]
+      ]
+    },
+    {
+      "n": 74,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:1ccf46e417a740b1",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 9,
+      "ties": 1,
+      "nextTake": [
+        6,
+        1
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          11
+        ],
+        [
+          "ACTION2",
+          "move",
+          10
+        ],
+        [
+          "ACTION3",
+          "move",
+          11
+        ],
+        [
+          "ACTION4",
+          "move",
+          9
+        ],
+        [
+          "ACTION5",
+          "release",
+          17
+        ]
+      ]
+    },
+    {
+      "n": 75,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:75:frame:25ead3083a5fc011",
+      "at": {
+        "actor": [
+          20,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 8,
+      "ties": 1,
+      "nextTake": [
+        5,
+        1
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          10
+        ],
+        [
+          "ACTION2",
+          "move",
+          9
+        ],
+        [
+          "ACTION3",
+          "move",
+          10
+        ],
+        [
+          "ACTION4",
+          "cross",
+          8
+        ],
+        [
+          "ACTION5",
+          "release",
+          18
+        ]
+      ]
+    },
+    {
+      "n": 76,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:76:frame:9748c1ab856905a0",
+      "at": {
+        "actor": [
+          40,
+          40
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 7,
+      "ties": 1,
+      "freed": 0,
+      "nextTake": [
+        4,
+        1
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          9
+        ],
+        [
+          "ACTION2",
+          "move",
+          8
+        ],
+        [
+          "ACTION3",
+          "cross",
+          9
+        ],
+        [
+          "ACTION4",
+          "move",
+          9
+        ],
+        [
+          "ACTION5",
+          "release",
+          7
+        ]
+      ]
+    },
+    {
+      "n": 77,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:db0c1878a43ebcce",
+      "at": {
+        "actor": [
+          20,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 22,
+      "ties": 2,
+      "nextTake": [
+        7,
+        1
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          24
+        ],
+        [
+          "ACTION2",
+          "move",
+          22
+        ],
+        [
+          "ACTION3",
+          "move",
+          22
+        ],
+        [
+          "ACTION4",
+          "cross",
+          24
+        ]
+      ]
+    },
+    {
+      "n": 78,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:c95322289387fa4c",
+      "at": {
+        "actor": [
+          20,
+          24
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 21,
+      "ties": 2,
+      "nextTake": [
+        6,
+        1
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          23
+        ],
+        [
+          "ACTION2",
+          "move",
+          21
+        ],
+        [
+          "ACTION3",
+          "move",
+          21
+        ],
+        [
+          "ACTION4",
+          "cross",
+          23
+        ]
+      ]
+    },
+    {
+      "n": 79,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:dbda0adeed013add",
+      "at": {
+        "actor": [
+          20,
+          28
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 20,
+      "ties": 2,
+      "nextTake": [
+        5,
+        1
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          22
+        ],
+        [
+          "ACTION2",
+          "move",
+          20
+        ],
+        [
+          "ACTION3",
+          "move",
+          20
+        ],
+        [
+          "ACTION4",
+          "cross",
+          22
+        ]
+      ]
+    },
+    {
+      "n": 80,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:5cfc8b9990a84b69",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 19,
+      "ties": 2,
+      "nextTake": [
+        4,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          21
+        ],
+        [
+          "ACTION2",
+          "move",
+          19
+        ],
+        [
+          "ACTION3",
+          "move",
+          19
+        ],
+        [
+          "ACTION4",
+          "cross",
+          21
+        ]
+      ]
+    },
+    {
+      "n": 81,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd0fb4fd75aa51d8",
+      "at": {
+        "actor": [
+          20,
+          36
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 18,
+      "ties": 2,
+      "nextTake": [
+        3,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          20
+        ],
+        [
+          "ACTION2",
+          "move",
+          18
+        ],
+        [
+          "ACTION3",
+          "move",
+          18
+        ],
+        [
+          "ACTION4",
+          "cross",
+          20
+        ]
+      ]
+    },
+    {
+      "n": 82,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:f79b4530e02d1f8b",
+      "at": {
+        "actor": [
+          20,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 17,
+      "ties": 1,
+      "nextTake": [
+        2,
+        1
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          19
+        ],
+        [
+          "ACTION2",
+          "move",
+          19
+        ],
+        [
+          "ACTION3",
+          "move",
+          17
+        ],
+        [
+          "ACTION4",
+          "cross",
+          19
+        ]
+      ]
+    },
+    {
+      "n": 83,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:93d9470f0783afe3",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 16,
+      "ties": 1,
+      "nextTake": [
+        1,
+        1
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          18
+        ],
+        [
+          "ACTION2",
+          "move",
+          18
+        ],
+        [
+          "ACTION3",
+          "move",
+          18
+        ],
+        [
+          "ACTION4",
+          "move",
+          18
+        ],
+        [
+          "ACTION5",
+          "take",
+          16
+        ]
+      ]
+    },
+    {
+      "n": 84,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 15,
+      "ties": 2,
+      "nextTake": [
+        12,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          15
+        ],
+        [
+          "ACTION2",
+          "move",
+          17
+        ],
+        [
+          "ACTION3",
+          "move",
+          17
+        ],
+        [
+          "ACTION4",
+          "move",
+          15
+        ],
+        [
+          "ACTION5",
+          "release",
+          17
+        ]
+      ]
+    },
+    {
+      "n": 85,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:2027eacac5501da5",
+      "at": {
+        "actor": [
+          16,
+          36
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 14,
+      "ties": 2,
+      "nextTake": [
+        11,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          14
+        ],
+        [
+          "ACTION2",
+          "move",
+          16
+        ],
+        [
+          "ACTION3",
+          "move",
+          16
+        ],
+        [
+          "ACTION4",
+          "move",
+          14
+        ],
+        [
+          "ACTION5",
+          "release",
+          18
+        ]
+      ]
+    },
+    {
+      "n": 86,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:024fb6bdabdcf7a8",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 13,
+      "ties": 2,
+      "nextTake": [
+        10,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          13
+        ],
+        [
+          "ACTION2",
+          "move",
+          15
+        ],
+        [
+          "ACTION3",
+          "move",
+          15
+        ],
+        [
+          "ACTION4",
+          "move",
+          13
+        ],
+        [
+          "ACTION5",
+          "release",
+          19
+        ]
+      ]
+    },
+    {
+      "n": 87,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:bbd5c93c47491b48",
+      "at": {
+        "actor": [
+          16,
+          28
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 12,
+      "ties": 2,
+      "nextTake": [
+        9,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          12
+        ],
+        [
+          "ACTION2",
+          "move",
+          14
+        ],
+        [
+          "ACTION3",
+          "move",
+          14
+        ],
+        [
+          "ACTION4",
+          "move",
+          12
+        ],
+        [
+          "ACTION5",
+          "release",
+          20
+        ]
+      ]
+    },
+    {
+      "n": 88,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:033a35fc5802964f",
+      "at": {
+        "actor": [
+          16,
+          24
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 11,
+      "ties": 2,
+      "nextTake": [
+        8,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          11
+        ],
+        [
+          "ACTION2",
+          "move",
+          13
+        ],
+        [
+          "ACTION3",
+          "move",
+          13
+        ],
+        [
+          "ACTION4",
+          "move",
+          11
+        ],
+        [
+          "ACTION5",
+          "release",
+          21
+        ]
+      ]
+    },
+    {
+      "n": 89,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:89:frame:f16eb17a5a4b6c03",
+      "at": {
+        "actor": [
+          16,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 10,
+      "ties": 2,
+      "nextTake": [
+        7,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          10
+        ],
+        [
+          "ACTION2",
+          "move",
+          12
+        ],
+        [
+          "ACTION3",
+          "move",
+          12
+        ],
+        [
+          "ACTION4",
+          "move",
+          10
+        ],
+        [
+          "ACTION5",
+          "release",
+          22
+        ]
+      ]
+    },
+    {
+      "n": 90,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:90:frame:9725ae879a43777b",
+      "at": {
+        "actor": [
+          16,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 9,
+      "ties": 1,
+      "nextTake": [
+        6,
+        0
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          10
+        ],
+        [
+          "ACTION2",
+          "move",
+          11
+        ],
+        [
+          "ACTION3",
+          "move",
+          11
+        ],
+        [
+          "ACTION4",
+          "move",
+          9
+        ],
+        [
+          "ACTION5",
+          "release",
+          23
+        ]
+      ]
+    },
+    {
+      "n": 91,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:91:frame:e5f0147628685fb7",
+      "at": {
+        "actor": [
+          20,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 8,
+      "ties": 1,
+      "nextTake": [
+        5,
+        0
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          9
+        ],
+        [
+          "ACTION2",
+          "move",
+          10
+        ],
+        [
+          "ACTION3",
+          "move",
+          10
+        ],
+        [
+          "ACTION4",
+          "cross",
+          8
+        ],
+        [
+          "ACTION5",
+          "release",
+          24
+        ]
+      ]
+    },
+    {
+      "n": 92,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:92:frame:ccd9d216095aaea4",
+      "at": {
+        "actor": [
+          40,
+          16
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 7,
+      "ties": 1,
+      "freed": 1,
+      "nextTake": [
+        4,
+        0
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          8
+        ],
+        [
+          "ACTION2",
+          "move",
+          9
+        ],
+        [
+          "ACTION3",
+          "cross",
+          9
+        ],
+        [
+          "ACTION4",
+          "move",
+          9
+        ],
+        [
+          "ACTION5",
+          "release",
+          7
+        ]
+      ]
+    },
+    {
+      "n": 93,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:93:frame:0588d457c554b7e0",
+      "at": {
+        "actor": [
+          40,
+          16
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          1,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "cross",
+      "cost": 6,
+      "ties": 1,
+      "nextTake": [
+        3,
+        0
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          7
+        ],
+        [
+          "ACTION2",
+          "move",
+          8
+        ],
+        [
+          "ACTION3",
+          "cross",
+          6
+        ],
+        [
+          "ACTION4",
+          "move",
+          8
+        ]
+      ]
+    },
+    {
+      "n": 94,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:94:frame:db0c1878a43ebcce",
+      "at": {
+        "actor": [
+          20,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 32,
+      "ties": 2,
+      "nextTake": [
+        3,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          32
+        ],
+        [
+          "ACTION2",
+          "move",
+          34
+        ],
+        [
+          "ACTION3",
+          "move",
+          32
+        ],
+        [
+          "ACTION4",
+          "cross",
+          34
+        ]
+      ]
+    },
+    {
+      "n": 95,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:95:frame:017dae5835427307",
+      "at": {
+        "actor": [
+          20,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 31,
+      "ties": 1,
+      "nextTake": [
+        2,
+        0
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          33
+        ],
+        [
+          "ACTION2",
+          "move",
+          33
+        ],
+        [
+          "ACTION3",
+          "move",
+          31
+        ],
+        [
+          "ACTION4",
+          "cross",
+          33
+        ]
+      ]
+    },
+    {
+      "n": 96,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:96:frame:49298fbe77f62d32",
+      "at": {
+        "actor": [
+          16,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 30,
+      "ties": 1,
+      "nextTake": [
+        1,
+        0
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          32
+        ],
+        [
+          "ACTION2",
+          "move",
+          32
+        ],
+        [
+          "ACTION3",
+          "move",
+          32
+        ],
+        [
+          "ACTION4",
+          "move",
+          32
+        ],
+        [
+          "ACTION5",
+          "take",
+          30
+        ]
+      ]
+    },
+    {
+      "n": 97,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "at": {
+        "actor": [
+          16,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 29,
+      "ties": 2,
+      "nextTake": [
+        10,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          31
+        ],
+        [
+          "ACTION2",
+          "move",
+          29
+        ],
+        [
+          "ACTION3",
+          "move",
+          31
+        ],
+        [
+          "ACTION4",
+          "move",
+          29
+        ],
+        [
+          "ACTION5",
+          "release",
+          31
+        ]
+      ]
+    },
+    {
+      "n": 98,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:2db036ee69730bb2",
+      "at": {
+        "actor": [
+          16,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 28,
+      "ties": 2,
+      "nextTake": [
+        9,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          30
+        ],
+        [
+          "ACTION2",
+          "move",
+          28
+        ],
+        [
+          "ACTION3",
+          "move",
+          30
+        ],
+        [
+          "ACTION4",
+          "move",
+          28
+        ],
+        [
+          "ACTION5",
+          "release",
+          32
+        ]
+      ]
+    },
+    {
+      "n": 99,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:5fae875968d37b18",
+      "at": {
+        "actor": [
+          16,
+          24
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 27,
+      "ties": 2,
+      "nextTake": [
+        8,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          29
+        ],
+        [
+          "ACTION2",
+          "move",
+          27
+        ],
+        [
+          "ACTION3",
+          "move",
+          29
+        ],
+        [
+          "ACTION4",
+          "move",
+          27
+        ],
+        [
+          "ACTION5",
+          "release",
+          33
+        ]
+      ]
+    },
+    {
+      "n": 100,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:bc8e40e4726d3ac9",
+      "at": {
+        "actor": [
+          16,
+          28
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 26,
+      "ties": 2,
+      "nextTake": [
+        7,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          28
+        ],
+        [
+          "ACTION2",
+          "move",
+          26
+        ],
+        [
+          "ACTION3",
+          "move",
+          28
+        ],
+        [
+          "ACTION4",
+          "move",
+          26
+        ],
+        [
+          "ACTION5",
+          "release",
+          34
+        ]
+      ]
+    },
+    {
+      "n": 101,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:1f2d31be51e83e29",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 25,
+      "ties": 1,
+      "nextTake": [
+        6,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          27
+        ],
+        [
+          "ACTION2",
+          "move",
+          27
+        ],
+        [
+          "ACTION3",
+          "move",
+          27
+        ],
+        [
+          "ACTION4",
+          "move",
+          25
+        ],
+        [
+          "ACTION5",
+          "release",
+          33
+        ]
+      ]
+    },
+    {
+      "n": 102,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:571bce061b466716",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 24,
+      "ties": 1,
+      "nextTake": [
+        5,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          26
+        ],
+        [
+          "ACTION2",
+          "move",
+          26
+        ],
+        [
+          "ACTION3",
+          "move",
+          26
+        ],
+        [
+          "ACTION4",
+          "cross",
+          24
+        ],
+        [
+          "ACTION5",
+          "release",
+          34
+        ]
+      ]
+    },
+    {
+      "n": 103,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:a2eeb5fd13149aeb",
+      "at": {
+        "actor": [
+          40,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 23,
+      "ties": 2,
+      "nextTake": [
+        4,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          25
+        ],
+        [
+          "ACTION2",
+          "move",
+          25
+        ],
+        [
+          "ACTION3",
+          "cross",
+          25
+        ],
+        [
+          "ACTION4",
+          "move",
+          23
+        ],
+        [
+          "ACTION5",
+          "release",
+          23
+        ]
+      ]
+    },
+    {
+      "n": 104,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:7909c1e4adddd449",
+      "at": {
+        "actor": [
+          44,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 22,
+      "ties": 2,
+      "nextTake": [
+        3,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          24
+        ],
+        [
+          "ACTION2",
+          "move",
+          24
+        ],
+        [
+          "ACTION3",
+          "move",
+          24
+        ],
+        [
+          "ACTION4",
+          "move",
+          22
+        ],
+        [
+          "ACTION5",
+          "release",
+          22
+        ]
+      ]
+    },
+    {
+      "n": 105,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:da7cbd3d39c13af6",
+      "at": {
+        "actor": [
+          48,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          0,
+          1
+        ],
+        "held": 0
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 21,
+      "ties": 1,
+      "freed": 0,
+      "nextTake": [
+        2,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          23
+        ],
+        [
+          "ACTION2",
+          "move",
+          23
+        ],
+        [
+          "ACTION3",
+          "move",
+          23
+        ],
+        [
+          "ACTION4",
+          "move",
+          23
+        ],
+        [
+          "ACTION5",
+          "release",
+          21
+        ]
+      ]
+    },
+    {
+      "n": 106,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:07b950142878de66",
+      "at": {
+        "actor": [
+          48,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 20,
+      "ties": 1,
+      "nextTake": [
+        1,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          22
+        ],
+        [
+          "ACTION2",
+          "move",
+          "rejected"
+        ],
+        [
+          "ACTION3",
+          "move",
+          22
+        ],
+        [
+          "ACTION4",
+          "move",
+          22
+        ],
+        [
+          "ACTION5",
+          "take",
+          20
+        ]
+      ]
+    },
+    {
+      "n": 107,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "at": {
+        "actor": [
+          48,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 2
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 19,
+      "ties": 2,
+      "nextTake": [
+        8,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          21
+        ],
+        [
+          "ACTION2",
+          "move",
+          19
+        ],
+        [
+          "ACTION3",
+          "move",
+          19
+        ],
+        [
+          "ACTION4",
+          "move",
+          21
+        ],
+        [
+          "ACTION5",
+          "release",
+          21
+        ]
+      ]
+    },
+    {
+      "n": 108,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:108:frame:51197a786b134790",
+      "at": {
+        "actor": [
+          48,
+          36
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 2
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 18,
+      "ties": 2,
+      "nextTake": [
+        7,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          20
+        ],
+        [
+          "ACTION2",
+          "move",
+          18
+        ],
+        [
+          "ACTION3",
+          "move",
+          18
+        ],
+        [
+          "ACTION4",
+          "move",
+          20
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 109,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:109:frame:f6da07cd1f871032",
+      "at": {
+        "actor": [
+          48,
+          40
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 2
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 17,
+      "ties": 1,
+      "nextTake": [
+        6,
+        1
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          19
+        ],
+        [
+          "ACTION2",
+          "move",
+          19
+        ],
+        [
+          "ACTION3",
+          "move",
+          17
+        ],
+        [
+          "ACTION4",
+          "move",
+          19
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 110,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:110:frame:29417636174a0026",
+      "at": {
+        "actor": [
+          44,
+          40
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 2
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 16,
+      "ties": 1,
+      "nextTake": [
+        5,
+        1
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          18
+        ],
+        [
+          "ACTION2",
+          "move",
+          18
+        ],
+        [
+          "ACTION3",
+          "move",
+          16
+        ],
+        [
+          "ACTION4",
+          "move",
+          18
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 111,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:3860303ee067148e",
+      "at": {
+        "actor": [
+          40,
+          40
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 2
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "cross",
+      "cost": 15,
+      "ties": 1,
+      "nextTake": [
+        4,
+        1
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          17
+        ],
+        [
+          "ACTION2",
+          "move",
+          17
+        ],
+        [
+          "ACTION3",
+          "cross",
+          15
+        ],
+        [
+          "ACTION4",
+          "move",
+          17
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 112,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:112:frame:f20d3d1f3d961b17",
+      "at": {
+        "actor": [
+          20,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 2
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 14,
+      "ties": 2,
+      "nextTake": [
+        3,
+        1
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          16
+        ],
+        [
+          "ACTION2",
+          "move",
+          16
+        ],
+        [
+          "ACTION3",
+          "move",
+          14
+        ],
+        [
+          "ACTION4",
+          "cross",
+          16
+        ],
+        [
+          "ACTION5",
+          "release",
+          14
+        ]
+      ]
+    },
+    {
+      "n": 113,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:29376d4f48b44b63",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 2
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 13,
+      "ties": 1,
+      "freed": 2,
+      "nextTake": [
+        2,
+        1
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          15
+        ],
+        [
+          "ACTION2",
+          "move",
+          15
+        ],
+        [
+          "ACTION3",
+          "move",
+          15
+        ],
+        [
+          "ACTION4",
+          "move",
+          15
+        ],
+        [
+          "ACTION5",
+          "release",
+          13
+        ]
+      ]
+    },
+    {
+      "n": 114,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:114:frame:69580c661e9d7b1c",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 12,
+      "ties": 1,
+      "nextTake": [
+        1,
+        1
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          14
+        ],
+        [
+          "ACTION2",
+          "move",
+          14
+        ],
+        [
+          "ACTION3",
+          "move",
+          14
+        ],
+        [
+          "ACTION4",
+          "move",
+          14
+        ],
+        [
+          "ACTION5",
+          "take",
+          12
+        ]
+      ]
+    },
+    {
+      "n": 115,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 11,
+      "ties": 2,
+      "nextTake": [
+        8,
+        2
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          11
+        ],
+        [
+          "ACTION2",
+          "move",
+          13
+        ],
+        [
+          "ACTION3",
+          "move",
+          13
+        ],
+        [
+          "ACTION4",
+          "move",
+          11
+        ],
+        [
+          "ACTION5",
+          "release",
+          13
+        ]
+      ]
+    },
+    {
+      "n": 116,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:fa24b06a442b387e",
+      "at": {
+        "actor": [
+          16,
+          36
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 10,
+      "ties": 2,
+      "nextTake": [
+        7,
+        2
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          10
+        ],
+        [
+          "ACTION2",
+          "move",
+          12
+        ],
+        [
+          "ACTION3",
+          "move",
+          12
+        ],
+        [
+          "ACTION4",
+          "move",
+          10
+        ],
+        [
+          "ACTION5",
+          "release",
+          14
+        ]
+      ]
+    },
+    {
+      "n": 117,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:7743ff33faff0255",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 9,
+      "ties": 1,
+      "nextTake": [
+        6,
+        2
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          10
+        ],
+        [
+          "ACTION2",
+          "move",
+          11
+        ],
+        [
+          "ACTION3",
+          "move",
+          11
+        ],
+        [
+          "ACTION4",
+          "move",
+          9
+        ],
+        [
+          "ACTION5",
+          "release",
+          15
+        ]
+      ]
+    },
+    {
+      "n": 118,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:118:frame:854d09125a640f18",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 8,
+      "ties": 1,
+      "nextTake": [
+        5,
+        2
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          9
+        ],
+        [
+          "ACTION2",
+          "move",
+          10
+        ],
+        [
+          "ACTION3",
+          "move",
+          10
+        ],
+        [
+          "ACTION4",
+          "cross",
+          8
+        ],
+        [
+          "ACTION5",
+          "release",
+          16
+        ]
+      ]
+    },
+    {
+      "n": 119,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:119:frame:3cb1cd30f31b7a7b",
+      "at": {
+        "actor": [
+          40,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 7,
+      "ties": 1,
+      "freed": 1,
+      "nextTake": [
+        4,
+        2
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          8
+        ],
+        [
+          "ACTION2",
+          "move",
+          9
+        ],
+        [
+          "ACTION3",
+          "cross",
+          9
+        ],
+        [
+          "ACTION4",
+          "move",
+          9
+        ],
+        [
+          "ACTION5",
+          "release",
+          7
+        ]
+      ]
+    },
+    {
+      "n": 120,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "at": {
+        "actor": [
+          40,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "cross",
+      "cost": 6,
+      "ties": 1,
+      "nextTake": [
+        3,
+        2
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          7
+        ],
+        [
+          "ACTION2",
+          "move",
+          8
+        ],
+        [
+          "ACTION3",
+          "cross",
+          6
+        ],
+        [
+          "ACTION4",
+          "move",
+          8
+        ]
+      ]
+    },
+    {
+      "n": 121,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:121:frame:0300971c00e15743",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 5,
+      "ties": 1,
+      "nextTake": [
+        2,
+        2
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          6
+        ],
+        [
+          "ACTION2",
+          "move",
+          7
+        ],
+        [
+          "ACTION3",
+          "move",
+          5
+        ],
+        [
+          "ACTION4",
+          "cross",
+          7
+        ]
+      ]
+    },
+    {
+      "n": 122,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:122:frame:dbe2c71912e227e3",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 4,
+      "ties": 1,
+      "nextTake": [
+        1,
+        2
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          5
+        ],
+        [
+          "ACTION2",
+          "move",
+          6
+        ],
+        [
+          "ACTION3",
+          "move",
+          6
+        ],
+        [
+          "ACTION4",
+          "move",
+          6
+        ],
+        [
+          "ACTION5",
+          "take",
+          4
+        ]
+      ]
+    },
+    {
+      "n": 123,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:123:frame:51c26c059ca8682a",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 2
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 3,
+      "ties": 1,
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          4
+        ],
+        [
+          "ACTION2",
+          "move",
+          4
+        ],
+        [
+          "ACTION3",
+          "move",
+          5
+        ],
+        [
+          "ACTION4",
+          "move",
+          3
+        ],
+        [
+          "ACTION5",
+          "release",
+          5
+        ]
+      ]
+    },
+    {
+      "n": 124,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:124:frame:9c6fc153913f3498",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 2
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 2,
+      "ties": 1,
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          3
+        ],
+        [
+          "ACTION2",
+          "move",
+          3
+        ],
+        [
+          "ACTION3",
+          "move",
+          4
+        ],
+        [
+          "ACTION4",
+          "cross",
+          2
+        ],
+        [
+          "ACTION5",
+          "release",
+          6
+        ]
+      ]
+    },
+    {
+      "n": 125,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:cad87d1c91abc40e",
+      "at": {
+        "actor": [
+          40,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 2
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 1,
+      "ties": 1,
+      "freed": 2,
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          2
+        ],
+        [
+          "ACTION2",
+          "move",
+          2
+        ],
+        [
+          "ACTION3",
+          "cross",
+          3
+        ],
+        [
+          "ACTION4",
+          "move",
+          2
+        ],
+        [
+          "ACTION5",
+          "release",
+          1
+        ]
+      ]
+    },
+    {
+      "n": 128,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:128:frame:7ed8e0119b0502f7",
+      "at": {
+        "actor": [
+          20,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 40,
+      "ties": 1,
+      "nextTake": [
+        3,
+        1
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          "rejected"
+        ],
+        [
+          "ACTION2",
+          "move",
+          40
+        ],
+        [
+          "ACTION3",
+          "move",
+          "rejected"
+        ],
+        [
+          "ACTION4",
+          "cross",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 129,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:129:frame:a2272e3701ef0095",
+      "at": {
+        "actor": [
+          20,
+          24
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 39,
+      "ties": 1,
+      "nextTake": [
+        2,
+        1
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          "rejected"
+        ],
+        [
+          "ACTION2",
+          "move",
+          41
+        ],
+        [
+          "ACTION3",
+          "move",
+          39
+        ],
+        [
+          "ACTION4",
+          "cross",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 130,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:130:frame:97933c10f9033b46",
+      "at": {
+        "actor": [
+          16,
+          24
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 38,
+      "ties": 1,
+      "nextTake": [
+        1,
+        1
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          "rejected"
+        ],
+        [
+          "ACTION2",
+          "move",
+          40
+        ],
+        [
+          "ACTION3",
+          "move",
+          40
+        ],
+        [
+          "ACTION4",
+          "move",
+          40
+        ],
+        [
+          "ACTION5",
+          "take",
+          38
+        ]
+      ]
+    },
+    {
+      "n": 131,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:131:frame:474d7848fce22957",
+      "at": {
+        "actor": [
+          16,
+          24
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 37,
+      "ties": 2,
+      "nextTake": [
+        8,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          37
+        ],
+        [
+          "ACTION2",
+          "move",
+          39
+        ],
+        [
+          "ACTION3",
+          "move",
+          39
+        ],
+        [
+          "ACTION4",
+          "move",
+          37
+        ],
+        [
+          "ACTION5",
+          "release",
+          39
+        ]
+      ]
+    },
+    {
+      "n": 132,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:132:frame:c75186be0b8cc690",
+      "at": {
+        "actor": [
+          16,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 36,
+      "ties": 2,
+      "nextTake": [
+        7,
+        0
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          36
+        ],
+        [
+          "ACTION2",
+          "move",
+          38
+        ],
+        [
+          "ACTION3",
+          "move",
+          38
+        ],
+        [
+          "ACTION4",
+          "move",
+          36
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 133,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:133:frame:f824eb2abbdc6ad8",
+      "at": {
+        "actor": [
+          16,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 35,
+      "ties": 1,
+      "nextTake": [
+        6,
+        0
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          37
+        ],
+        [
+          "ACTION2",
+          "move",
+          37
+        ],
+        [
+          "ACTION3",
+          "move",
+          37
+        ],
+        [
+          "ACTION4",
+          "move",
+          35
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 134,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:134:frame:31605f2b80202ff8",
+      "at": {
+        "actor": [
+          20,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 34,
+      "ties": 1,
+      "nextTake": [
+        5,
+        0
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          36
+        ],
+        [
+          "ACTION2",
+          "move",
+          36
+        ],
+        [
+          "ACTION3",
+          "move",
+          36
+        ],
+        [
+          "ACTION4",
+          "cross",
+          34
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 135,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:135:frame:3396d2616a5ed830",
+      "at": {
+        "actor": [
+          40,
+          16
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          0,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 33,
+      "ties": 1,
+      "freed": 1,
+      "nextTake": [
+        4,
+        0
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          35
+        ],
+        [
+          "ACTION2",
+          "move",
+          35
+        ],
+        [
+          "ACTION3",
+          "cross",
+          35
+        ],
+        [
+          "ACTION4",
+          "move",
+          35
+        ],
+        [
+          "ACTION5",
+          "release",
+          33
+        ]
+      ]
+    },
+    {
+      "n": 136,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:136:frame:c23c1559ee6ea227",
+      "at": {
+        "actor": [
+          40,
+          16
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "cross",
+      "cost": 32,
+      "ties": 1,
+      "nextTake": [
+        3,
+        0
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          34
+        ],
+        [
+          "ACTION2",
+          "move",
+          34
+        ],
+        [
+          "ACTION3",
+          "cross",
+          32
+        ],
+        [
+          "ACTION4",
+          "move",
+          34
+        ]
+      ]
+    },
+    {
+      "n": 137,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:137:frame:8c0102dcf28b07dd",
+      "at": {
+        "actor": [
+          20,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 31,
+      "ties": 1,
+      "nextTake": [
+        2,
+        0
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          33
+        ],
+        [
+          "ACTION2",
+          "move",
+          33
+        ],
+        [
+          "ACTION3",
+          "move",
+          31
+        ],
+        [
+          "ACTION4",
+          "cross",
+          33
+        ]
+      ]
+    },
+    {
+      "n": 138,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:138:frame:4c3b104b12e0beb2",
+      "at": {
+        "actor": [
+          16,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 30,
+      "ties": 1,
+      "nextTake": [
+        1,
+        0
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          32
+        ],
+        [
+          "ACTION2",
+          "move",
+          32
+        ],
+        [
+          "ACTION3",
+          "move",
+          32
+        ],
+        [
+          "ACTION4",
+          "move",
+          32
+        ],
+        [
+          "ACTION5",
+          "take",
+          30
+        ]
+      ]
+    },
+    {
+      "n": 139,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "at": {
+        "actor": [
+          16,
+          16
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 29,
+      "ties": 2,
+      "nextTake": [
+        10,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          31
+        ],
+        [
+          "ACTION2",
+          "move",
+          29
+        ],
+        [
+          "ACTION3",
+          "move",
+          31
+        ],
+        [
+          "ACTION4",
+          "move",
+          29
+        ],
+        [
+          "ACTION5",
+          "release",
+          31
+        ]
+      ]
+    },
+    {
+      "n": 140,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:140:frame:f5953b4e22130f7d",
+      "at": {
+        "actor": [
+          16,
+          20
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 28,
+      "ties": 2,
+      "nextTake": [
+        9,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          30
+        ],
+        [
+          "ACTION2",
+          "move",
+          28
+        ],
+        [
+          "ACTION3",
+          "move",
+          30
+        ],
+        [
+          "ACTION4",
+          "move",
+          28
+        ],
+        [
+          "ACTION5",
+          "release",
+          32
+        ]
+      ]
+    },
+    {
+      "n": 141,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:141:frame:edecdaa476eebd49",
+      "at": {
+        "actor": [
+          16,
+          24
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 27,
+      "ties": 2,
+      "nextTake": [
+        8,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          29
+        ],
+        [
+          "ACTION2",
+          "move",
+          27
+        ],
+        [
+          "ACTION3",
+          "move",
+          29
+        ],
+        [
+          "ACTION4",
+          "move",
+          27
+        ],
+        [
+          "ACTION5",
+          "release",
+          33
+        ]
+      ]
+    },
+    {
+      "n": 142,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:142:frame:b6ec782a06054c47",
+      "at": {
+        "actor": [
+          16,
+          28
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 26,
+      "ties": 2,
+      "nextTake": [
+        7,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          28
+        ],
+        [
+          "ACTION2",
+          "move",
+          26
+        ],
+        [
+          "ACTION3",
+          "move",
+          28
+        ],
+        [
+          "ACTION4",
+          "move",
+          26
+        ],
+        [
+          "ACTION5",
+          "release",
+          "limit"
+        ]
+      ]
+    },
+    {
+      "n": 143,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:143:frame:a327b548f0a7b5d9",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 25,
+      "ties": 1,
+      "nextTake": [
+        6,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          27
+        ],
+        [
+          "ACTION2",
+          "move",
+          27
+        ],
+        [
+          "ACTION3",
+          "move",
+          27
+        ],
+        [
+          "ACTION4",
+          "move",
+          25
+        ],
+        [
+          "ACTION5",
+          "release",
+          "limit"
+        ]
+      ]
+    },
+    {
+      "n": 144,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:144:frame:c5a6ac1eaa745178",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 24,
+      "ties": 1,
+      "nextTake": [
+        5,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          26
+        ],
+        [
+          "ACTION2",
+          "move",
+          26
+        ],
+        [
+          "ACTION3",
+          "move",
+          26
+        ],
+        [
+          "ACTION4",
+          "cross",
+          24
+        ],
+        [
+          "ACTION5",
+          "release",
+          "limit"
+        ]
+      ]
+    },
+    {
+      "n": 145,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:145:frame:8f6156f55d2e44ec",
+      "at": {
+        "actor": [
+          40,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 23,
+      "ties": 2,
+      "nextTake": [
+        4,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          25
+        ],
+        [
+          "ACTION2",
+          "move",
+          25
+        ],
+        [
+          "ACTION3",
+          "cross",
+          25
+        ],
+        [
+          "ACTION4",
+          "move",
+          23
+        ],
+        [
+          "ACTION5",
+          "release",
+          23
+        ]
+      ]
+    },
+    {
+      "n": 146,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:146:frame:45fb718cf72710ad",
+      "at": {
+        "actor": [
+          44,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 22,
+      "ties": 2,
+      "nextTake": [
+        3,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          24
+        ],
+        [
+          "ACTION2",
+          "move",
+          24
+        ],
+        [
+          "ACTION3",
+          "move",
+          24
+        ],
+        [
+          "ACTION4",
+          "move",
+          22
+        ],
+        [
+          "ACTION5",
+          "release",
+          22
+        ]
+      ]
+    },
+    {
+      "n": 147,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:61e061f59813389a",
+      "at": {
+        "actor": [
+          48,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          0,
+          1,
+          0
+        ],
+        "held": 0
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 21,
+      "ties": 1,
+      "freed": 0,
+      "nextTake": [
+        2,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          23
+        ],
+        [
+          "ACTION2",
+          "move",
+          23
+        ],
+        [
+          "ACTION3",
+          "move",
+          23
+        ],
+        [
+          "ACTION4",
+          "move",
+          23
+        ],
+        [
+          "ACTION5",
+          "release",
+          21
+        ]
+      ]
+    },
+    {
+      "n": 148,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:148:frame:3ad60ed94502462a",
+      "at": {
+        "actor": [
+          48,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 20,
+      "ties": 1,
+      "nextTake": [
+        1,
+        1
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          22
+        ],
+        [
+          "ACTION2",
+          "move",
+          "rejected"
+        ],
+        [
+          "ACTION3",
+          "move",
+          22
+        ],
+        [
+          "ACTION4",
+          "move",
+          22
+        ],
+        [
+          "ACTION5",
+          "take",
+          20
+        ]
+      ]
+    },
+    {
+      "n": 149,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "at": {
+        "actor": [
+          48,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 19,
+      "ties": 2,
+      "nextTake": [
+        8,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          21
+        ],
+        [
+          "ACTION2",
+          "move",
+          19
+        ],
+        [
+          "ACTION3",
+          "move",
+          19
+        ],
+        [
+          "ACTION4",
+          "move",
+          21
+        ],
+        [
+          "ACTION5",
+          "release",
+          21
+        ]
+      ]
+    },
+    {
+      "n": 150,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:150:frame:6488b23c7c4602c3",
+      "at": {
+        "actor": [
+          48,
+          36
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION2",
+      "decision": "ACTION2",
+      "role": "move",
+      "cost": 18,
+      "ties": 2,
+      "nextTake": [
+        7,
+        2
+      ],
+      "withoutRisk": "ACTION2",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          20
+        ],
+        [
+          "ACTION2",
+          "move",
+          18
+        ],
+        [
+          "ACTION3",
+          "move",
+          18
+        ],
+        [
+          "ACTION4",
+          "move",
+          20
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 151,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:c00cf01c280e3f52",
+      "at": {
+        "actor": [
+          48,
+          40
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 17,
+      "ties": 1,
+      "nextTake": [
+        6,
+        2
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          19
+        ],
+        [
+          "ACTION2",
+          "move",
+          19
+        ],
+        [
+          "ACTION3",
+          "move",
+          17
+        ],
+        [
+          "ACTION4",
+          "move",
+          19
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 152,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:152:frame:3efff7e8f4159131",
+      "at": {
+        "actor": [
+          44,
+          40
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 16,
+      "ties": 1,
+      "nextTake": [
+        5,
+        2
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          18
+        ],
+        [
+          "ACTION2",
+          "move",
+          18
+        ],
+        [
+          "ACTION3",
+          "move",
+          16
+        ],
+        [
+          "ACTION4",
+          "move",
+          18
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 153,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:153:frame:5c390f7267158349",
+      "at": {
+        "actor": [
+          40,
+          40
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "cross",
+      "cost": 15,
+      "ties": 1,
+      "nextTake": [
+        4,
+        2
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          17
+        ],
+        [
+          "ACTION2",
+          "move",
+          17
+        ],
+        [
+          "ACTION3",
+          "cross",
+          15
+        ],
+        [
+          "ACTION4",
+          "move",
+          17
+        ],
+        [
+          "ACTION5",
+          "release",
+          "rejected"
+        ]
+      ]
+    },
+    {
+      "n": 154,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:154:frame:ac9e106eef68bfd7",
+      "at": {
+        "actor": [
+          20,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 14,
+      "ties": 2,
+      "nextTake": [
+        3,
+        2
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          16
+        ],
+        [
+          "ACTION2",
+          "move",
+          16
+        ],
+        [
+          "ACTION3",
+          "move",
+          14
+        ],
+        [
+          "ACTION4",
+          "cross",
+          16
+        ],
+        [
+          "ACTION5",
+          "release",
+          14
+        ]
+      ]
+    },
+    {
+      "n": 155,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:b04066b7bbc76b5a",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          1,
+          0
+        ],
+        "held": 1
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 13,
+      "ties": 1,
+      "freed": 1,
+      "nextTake": [
+        2,
+        2
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          15
+        ],
+        [
+          "ACTION2",
+          "move",
+          15
+        ],
+        [
+          "ACTION3",
+          "move",
+          15
+        ],
+        [
+          "ACTION4",
+          "move",
+          15
+        ],
+        [
+          "ACTION5",
+          "release",
+          13
+        ]
+      ]
+    },
+    {
+      "n": 156,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:156:frame:b2d683eb538fb6de",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 12,
+      "ties": 1,
+      "nextTake": [
+        1,
+        2
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          14
+        ],
+        [
+          "ACTION2",
+          "move",
+          14
+        ],
+        [
+          "ACTION3",
+          "move",
+          14
+        ],
+        [
+          "ACTION4",
+          "move",
+          14
+        ],
+        [
+          "ACTION5",
+          "take",
+          12
+        ]
+      ]
+    },
+    {
+      "n": 157,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7",
+      "at": {
+        "actor": [
+          16,
+          40
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 2
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 11,
+      "ties": 2,
+      "nextTake": [
+        8,
+        1
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          11
+        ],
+        [
+          "ACTION2",
+          "move",
+          13
+        ],
+        [
+          "ACTION3",
+          "move",
+          13
+        ],
+        [
+          "ACTION4",
+          "move",
+          11
+        ],
+        [
+          "ACTION5",
+          "release",
+          13
+        ]
+      ]
+    },
+    {
+      "n": 158,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:158:frame:e3ad844cbcbb146b",
+      "at": {
+        "actor": [
+          16,
+          36
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 2
+      },
+      "actual": "ACTION1",
+      "decision": "ACTION1",
+      "role": "move",
+      "cost": 10,
+      "ties": 2,
+      "nextTake": [
+        7,
+        1
+      ],
+      "withoutRisk": "ACTION1",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          10
+        ],
+        [
+          "ACTION2",
+          "move",
+          12
+        ],
+        [
+          "ACTION3",
+          "move",
+          12
+        ],
+        [
+          "ACTION4",
+          "move",
+          10
+        ],
+        [
+          "ACTION5",
+          "release",
+          14
+        ]
+      ]
+    },
+    {
+      "n": 159,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:6863e1023a9f055d",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 2
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 9,
+      "ties": 1,
+      "nextTake": [
+        6,
+        1
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          10
+        ],
+        [
+          "ACTION2",
+          "move",
+          11
+        ],
+        [
+          "ACTION3",
+          "move",
+          11
+        ],
+        [
+          "ACTION4",
+          "move",
+          9
+        ],
+        [
+          "ACTION5",
+          "release",
+          15
+        ]
+      ]
+    },
+    {
+      "n": 160,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:600cdf45b16911b5",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 2
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 8,
+      "ties": 1,
+      "nextTake": [
+        5,
+        1
+      ],
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          9
+        ],
+        [
+          "ACTION2",
+          "move",
+          10
+        ],
+        [
+          "ACTION3",
+          "move",
+          10
+        ],
+        [
+          "ACTION4",
+          "cross",
+          8
+        ],
+        [
+          "ACTION5",
+          "release",
+          "limit"
+        ]
+      ]
+    },
+    {
+      "n": 161,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:161:frame:bd50e3ba68504260",
+      "at": {
+        "actor": [
+          40,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          0
+        ],
+        "held": 2
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 7,
+      "ties": 1,
+      "freed": 2,
+      "nextTake": [
+        4,
+        1
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          8
+        ],
+        [
+          "ACTION2",
+          "move",
+          9
+        ],
+        [
+          "ACTION3",
+          "cross",
+          9
+        ],
+        [
+          "ACTION4",
+          "move",
+          9
+        ],
+        [
+          "ACTION5",
+          "release",
+          7
+        ]
+      ]
+    },
+    {
+      "n": 162,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:162:frame:26637dd78e6844a5",
+      "at": {
+        "actor": [
+          40,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "cross",
+      "cost": 6,
+      "ties": 1,
+      "nextTake": [
+        3,
+        1
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          7
+        ],
+        [
+          "ACTION2",
+          "move",
+          8
+        ],
+        [
+          "ACTION3",
+          "cross",
+          6
+        ],
+        [
+          "ACTION4",
+          "move",
+          8
+        ]
+      ]
+    },
+    {
+      "n": 163,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:163:frame:5047e29a3301b2b0",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION3",
+      "decision": "ACTION3",
+      "role": "move",
+      "cost": 5,
+      "ties": 1,
+      "nextTake": [
+        2,
+        1
+      ],
+      "withoutRisk": "ACTION3",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          6
+        ],
+        [
+          "ACTION2",
+          "move",
+          7
+        ],
+        [
+          "ACTION3",
+          "move",
+          5
+        ],
+        [
+          "ACTION4",
+          "cross",
+          7
+        ]
+      ]
+    },
+    {
+      "n": 164,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:164:frame:ce2edfd7efedb4cd",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": null
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "take",
+      "cost": 4,
+      "ties": 1,
+      "nextTake": [
+        1,
+        1
+      ],
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          5
+        ],
+        [
+          "ACTION2",
+          "move",
+          6
+        ],
+        [
+          "ACTION3",
+          "move",
+          6
+        ],
+        [
+          "ACTION4",
+          "move",
+          6
+        ],
+        [
+          "ACTION5",
+          "take",
+          4
+        ]
+      ]
+    },
+    {
+      "n": 165,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:0ffb2f491c19523a",
+      "at": {
+        "actor": [
+          16,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "move",
+      "cost": 3,
+      "ties": 1,
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          4
+        ],
+        [
+          "ACTION2",
+          "move",
+          4
+        ],
+        [
+          "ACTION3",
+          "move",
+          5
+        ],
+        [
+          "ACTION4",
+          "move",
+          3
+        ],
+        [
+          "ACTION5",
+          "release",
+          5
+        ]
+      ]
+    },
+    {
+      "n": 166,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:166:frame:da897822152e8c2c",
+      "at": {
+        "actor": [
+          20,
+          32
+        ],
+        "bank": 0,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION4",
+      "decision": "ACTION4",
+      "role": "cross",
+      "cost": 2,
+      "ties": 1,
+      "withoutRisk": "ACTION4",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          3
+        ],
+        [
+          "ACTION2",
+          "move",
+          3
+        ],
+        [
+          "ACTION3",
+          "move",
+          4
+        ],
+        [
+          "ACTION4",
+          "cross",
+          2
+        ],
+        [
+          "ACTION5",
+          "release",
+          6
+        ]
+      ]
+    },
+    {
+      "n": 167,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:241d607ebfbdbee1",
+      "at": {
+        "actor": [
+          40,
+          32
+        ],
+        "bank": 1,
+        "banks": [
+          1,
+          0,
+          1
+        ],
+        "held": 1
+      },
+      "actual": "ACTION5",
+      "decision": "ACTION5",
+      "role": "release",
+      "cost": 1,
+      "ties": 1,
+      "freed": 1,
+      "withoutRisk": "ACTION5",
+      "options": [
+        [
+          "ACTION1",
+          "move",
+          2
+        ],
+        [
+          "ACTION2",
+          "move",
+          2
+        ],
+        [
+          "ACTION3",
+          "cross",
+          3
+        ],
+        [
+          "ACTION4",
+          "move",
+          2
+        ],
+        [
+          "ACTION5",
+          "release",
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -49,6 +49,7 @@ test('continuity requires the original run, cohort identity, budget, sequential 
   const request = { name: 'example', cohort: 'source:ABCD', end: 2, cap: 80 };
   const raw = JSON.stringify({
     code: 'ABCD',
+    relationMode:'active',
     start: 1,
     initialCompleted: 0,
     finish: 2,
@@ -95,6 +96,7 @@ test('a completed audit is insufficient if its budget, history, credited levels 
     recoveries: { reset: 0, undo: 0 },
     parallelWorkers: 1,
     mode: 'sic',
+    relations: {mode:'active'},
     levels: 9,
     target: 9,
     reason: 'target_levels_completed',
@@ -114,6 +116,8 @@ test('a completed audit is insufficient if its budget, history, credited levels 
     { authority: 0 },
     { levels: 8 },
     { mode: 'sic-fallback' },
+    { relations: undefined },
+    { relations: {mode:'observe'} },
     { recoveries: { reset: 0, undo: 1 } },
   ])
     assert.throws(() => validateStrict({ ...row, ...fields }, 'WA30'));

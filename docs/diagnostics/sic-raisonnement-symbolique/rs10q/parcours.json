@@ -1,0 +1,1654 @@
+[
+  {
+    "code": "HOLE",
+    "name": "transpose",
+    "revision": "51c47473460a84ac27ddd579e25985759617abc7",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 78,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 5,
+        "limit": 10,
+        "cap": 11000,
+        "ms": 2775,
+        "hash": "8c0fa968551adfac414ddc1d7e27102fb3c9df09a3093787c2a0de766b6d7f28"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1821,
+        "hash": "1ef12a0c09d90db3d637335d1f7ce5bb617d8403d193b96bc4ac5b3e88cf2acd"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 10,
+        "limit": 15,
+        "cap": 15000,
+        "ms": 4140,
+        "hash": "5007deb97c63a48b69375554e8590f3e5cf0431d5945ec005f17b5a35bfddb20"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 9,
+        "limit": 14,
+        "cap": 14000,
+        "ms": 3929,
+        "hash": "2ddfd86992a0cdf30b3fcfcf0b32ade901c76d99ed34c303372ab13c74d0505d"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 21,
+        "limit": 24,
+        "cap": 29000,
+        "ms": 7568,
+        "hash": "a744b5c4d90319eff7d0b8bb92219ee98f7545cb946bec4157ce8ad516131eec"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 27,
+        "limit": 33,
+        "cap": 33000,
+        "ms": 11748,
+        "hash": "780201ec6ad54842e900993439dd24506c84b5d01cc7ac4e6d36782696e29fcc"
+      }
+    ],
+    "trace": "780201ec6ad54842e900993439dd24506c84b5d01cc7ac4e6d36782696e29fcc",
+    "counts": {
+      "C21": 77,
+      "C28": 73,
+      "C03": 77,
+      "C09": 1,
+      "C24": 74,
+      "C20": 72
+    },
+    "decisions": 34,
+    "byLevel": [
+      {
+        "starts": 4,
+        "interrupted": 0
+      },
+      {
+        "starts": 3,
+        "interrupted": 0
+      },
+      {
+        "starts": 5,
+        "interrupted": 0
+      },
+      {
+        "starts": 5,
+        "interrupted": 0
+      },
+      {
+        "starts": 8,
+        "interrupted": 0
+      },
+      {
+        "starts": 9,
+        "interrupted": 2
+      }
+    ],
+    "uses": {
+      "used": 46,
+      "collateral": 5
+    },
+    "transfers": 28,
+    "changes": [
+      {
+        "obtained": 1,
+        "end": 2,
+        "use": "paint/8,12,20,24",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 1,
+        "end": 3,
+        "use": "paint/32,20,43,31",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 4,
+        "end": 5,
+        "use": "paint/8,36,15,51",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 6,
+        "end": 7,
+        "use": "paint/4,10,16,21",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 8,
+        "end": 9,
+        "use": "paint/4,36,11,51",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 10,
+        "end": 11,
+        "use": "paint/28,18,37,41",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 12,
+        "end": 13,
+        "use": "paint/2,8,13,19",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 14,
+        "end": 15,
+        "use": "paint/2,36,9,51",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 16,
+        "end": 17,
+        "use": "paint/26,8,35,31",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 18,
+        "end": 19,
+        "use": "paint/26,36,35,63",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 20,
+        "end": 21,
+        "use": "paint/0,6,54,63",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 23,
+        "end": 24,
+        "use": "paint/2,36,9,51",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 25,
+        "end": 26,
+        "use": "paint/16,8,25,31",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 27,
+        "end": 28,
+        "use": "paint/27,8,36,38",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 29,
+        "end": 30,
+        "use": "paint/37,8,46,45",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 32,
+        "end": 33,
+        "use": "paint/1,8,12,19",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 34,
+        "end": 35,
+        "use": "paint/1,40,8,55",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 36,
+        "end": 37,
+        "use": "paint/12,8,21,31",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 38,
+        "end": 39,
+        "use": "paint/24,8,33,38",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 40,
+        "end": 41,
+        "use": "paint/34,8,43,45",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 42,
+        "end": 43,
+        "use": "paint/45,8,54,52",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 44,
+        "end": 45,
+        "use": "paint/0,6,54,63",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 44,
+        "end": 46,
+        "use": "paint/4,41,7,46",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 44,
+        "end": 47,
+        "use": "paint/15,9,20,14",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 44,
+        "end": 48,
+        "use": "paint/15,17,19,22",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 44,
+        "end": 49,
+        "use": "paint/27,9,32,14",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 44,
+        "end": 50,
+        "use": "paint/27,16,31,21",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 44,
+        "end": 51,
+        "use": "paint/27,23,31,28",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 53,
+        "end": 54,
+        "use": "paint/1,11,3,30",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 53,
+        "end": 55,
+        "use": "paint/1,36,17,60",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 53,
+        "end": 56,
+        "use": "paint/29,38,37,58",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 53,
+        "end": 57,
+        "use": "paint/36,8,41,13",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 53,
+        "end": 58,
+        "use": "paint/50,52,53,58",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 59,
+        "end": 60,
+        "use": "paint/5,10,21,45",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 61,
+        "end": 62,
+        "use": "paint/20,23,27,59",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 63,
+        "end": 64,
+        "use": "paint/32,15,42,42",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 65,
+        "end": 66,
+        "use": "paint/0,6,54,63",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 65,
+        "end": 67,
+        "use": "paint/41,34,48,55",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 65,
+        "end": 67,
+        "use": "paint/47,22,48,32",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 68,
+        "end": 69,
+        "use": "paint/6,14,16,25",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 68,
+        "end": 70,
+        "use": "paint/6,24,10,30",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 68,
+        "end": 71,
+        "use": "paint/8,30,16,40",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 68,
+        "end": 72,
+        "use": "paint/13,18,20,30",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 73,
+        "end": 74,
+        "use": "paint/21,48,25,58",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 73,
+        "end": 75,
+        "use": "paint/22,28,25,41",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 73,
+        "end": 76,
+        "use": "paint/23,41,26,50",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 77,
+        "end": 78,
+        "use": "paint/33,17,35,22",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 77,
+        "end": 78,
+        "use": "paint/35,22,37,28",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 77,
+        "end": 78,
+        "use": "paint/36,31,38,40",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 77,
+        "end": 78,
+        "use": "paint/37,17,41,22",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 77,
+        "end": 78,
+        "use": "paint/39,22,40,32",
+        "absence": true,
+        "status": "collateral"
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "native",
+    "revision": "51c47473460a84ac27ddd579e25985759617abc7",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 56,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4627,
+        "hash": "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 9,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4934,
+        "hash": "cbf5e59a0e7da0267b2ce19bfbd9cf51aed6d61d71d01529f55f6b3c138a16b5"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 2,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 597,
+        "hash": "8a654395ddd0f33239bc9ed3a9074da6fb4545b819e3f8ec3c59da92d5cfb277"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 7184,
+        "hash": "b62fbacbe5f3e2c9ac292121bec103c045ca02d69cdccbc0a9e0a64c260c4439"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 6838,
+        "hash": "1702f3d7cc85f353ba05208843723eca6dff35824cef26715710d8fbf2085501"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2420,
+        "hash": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d"
+      }
+    ],
+    "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+    "counts": {
+      "C01": 6,
+      "C24": 6,
+      "C16": 3,
+      "C13": 3
+    },
+    "decisions": 56,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 9,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 6,
+        "interrupted": 0
+      }
+    ],
+    "uses": {},
+    "transfers": 0,
+    "changes": []
+  },
+  {
+    "code": "HOLE",
+    "name": "mirror",
+    "revision": "51c47473460a84ac27ddd579e25985759617abc7",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 76,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 5,
+        "limit": 10,
+        "cap": 11000,
+        "ms": 2174,
+        "hash": "ae6b7f76c99a2bc7f90a4453f8a87f16da5d4c36d27705e6d230bea239cd5fac"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1970,
+        "hash": "7fb4ed4159f39d5fb62d95a2436ec25faaff8a7beebf6650dd112bd85d2ddeed"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 10,
+        "limit": 15,
+        "cap": 15000,
+        "ms": 4255,
+        "hash": "d0d34578f61f2c83d6542089040c87389e2b299adf51b41d4338eef90c4aa2c7"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 9,
+        "limit": 14,
+        "cap": 14000,
+        "ms": 3861,
+        "hash": "527441fbac59864d1e665a2f353601cfdbc8a61da4d04bfc967e6b33ed80a41c"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 19,
+        "limit": 24,
+        "cap": 29000,
+        "ms": 6480,
+        "hash": "febb41b6bddfa2d98fdd603c59d6317799b82f179a127b5938ba9755e549c6bd"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 27,
+        "limit": 33,
+        "cap": 33000,
+        "ms": 11748,
+        "hash": "f6cabea4c06022354aad5d7a8c8fe99f69cd9a283075ac4310fdee13a5deb791"
+      }
+    ],
+    "trace": "f6cabea4c06022354aad5d7a8c8fe99f69cd9a283075ac4310fdee13a5deb791",
+    "counts": {
+      "C21": 76,
+      "C28": 72,
+      "C09": 1,
+      "C24": 72,
+      "C20": 69,
+      "C01": 2
+    },
+    "decisions": 32,
+    "byLevel": [
+      {
+        "starts": 3,
+        "interrupted": 0
+      },
+      {
+        "starts": 3,
+        "interrupted": 0
+      },
+      {
+        "starts": 5,
+        "interrupted": 0
+      },
+      {
+        "starts": 5,
+        "interrupted": 0
+      },
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 9,
+        "interrupted": 2
+      }
+    ],
+    "uses": {
+      "used": 45,
+      "collateral": 5
+    },
+    "transfers": 27,
+    "changes": [
+      {
+        "obtained": 1,
+        "end": 2,
+        "use": "paint/12,8,27,15",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 3,
+        "end": 4,
+        "use": "paint/39,8,51,20",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 3,
+        "end": 5,
+        "use": "paint/32,32,43,43",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 6,
+        "end": 7,
+        "use": "paint/12,4,27,11",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 8,
+        "end": 9,
+        "use": "paint/42,4,53,16",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 10,
+        "end": 11,
+        "use": "paint/22,28,45,37",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 12,
+        "end": 13,
+        "use": "paint/12,2,27,9",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 14,
+        "end": 15,
+        "use": "paint/44,2,55,13",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 16,
+        "end": 17,
+        "use": "paint/0,26,27,35",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 18,
+        "end": 19,
+        "use": "paint/32,26,55,35",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 20,
+        "end": 21,
+        "use": "paint/0,0,57,54",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 23,
+        "end": 24,
+        "use": "paint/12,2,27,9",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 25,
+        "end": 26,
+        "use": "paint/32,16,55,25",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 27,
+        "end": 28,
+        "use": "paint/25,27,55,36",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 29,
+        "end": 30,
+        "use": "paint/18,37,55,46",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 32,
+        "end": 33,
+        "use": "paint/8,1,23,8",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 34,
+        "end": 35,
+        "use": "paint/32,12,55,21",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 36,
+        "end": 37,
+        "use": "paint/25,24,55,33",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 38,
+        "end": 39,
+        "use": "paint/18,34,55,43",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 40,
+        "end": 41,
+        "use": "paint/11,45,55,54",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 42,
+        "end": 43,
+        "use": "paint/0,0,57,54",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 42,
+        "end": 44,
+        "use": "paint/17,4,22,7",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 42,
+        "end": 45,
+        "use": "paint/41,15,46,19",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 42,
+        "end": 46,
+        "use": "paint/49,15,54,20",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 42,
+        "end": 47,
+        "use": "paint/35,27,40,31",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 42,
+        "end": 48,
+        "use": "paint/42,27,47,31",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 42,
+        "end": 49,
+        "use": "paint/49,27,54,32",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 51,
+        "end": 52,
+        "use": "paint/3,1,27,17",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 51,
+        "end": 53,
+        "use": "paint/33,1,52,3",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 51,
+        "end": 54,
+        "use": "paint/5,29,25,37",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 51,
+        "end": 55,
+        "use": "paint/50,36,55,41",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 51,
+        "end": 56,
+        "use": "paint/5,50,11,53",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 57,
+        "end": 58,
+        "use": "paint/18,5,53,21",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 59,
+        "end": 60,
+        "use": "paint/4,20,40,27",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 61,
+        "end": 62,
+        "use": "paint/21,32,48,42",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 63,
+        "end": 64,
+        "use": "paint/0,0,57,54",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 63,
+        "end": 65,
+        "use": "paint/8,41,29,48",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 63,
+        "end": 65,
+        "use": "paint/31,47,41,48",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 66,
+        "end": 67,
+        "use": "paint/33,6,39,10",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 66,
+        "end": 68,
+        "use": "paint/38,6,49,16",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 66,
+        "end": 69,
+        "use": "paint/23,8,33,16",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 66,
+        "end": 70,
+        "use": "paint/33,13,45,20",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 71,
+        "end": 72,
+        "use": "paint/5,21,15,25",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 71,
+        "end": 73,
+        "use": "paint/22,22,35,25",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 71,
+        "end": 74,
+        "use": "paint/13,23,22,26",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 75,
+        "end": 76,
+        "use": "paint/41,33,46,35",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 75,
+        "end": 76,
+        "use": "paint/35,35,41,37",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 75,
+        "end": 76,
+        "use": "paint/23,36,32,38",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 75,
+        "end": 76,
+        "use": "paint/41,37,46,41",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 75,
+        "end": 76,
+        "use": "paint/31,39,41,40",
+        "absence": true,
+        "status": "collateral"
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "mirror",
+    "revision": "51c47473460a84ac27ddd579e25985759617abc7",
+    "reason": "level_action_budget",
+    "credits": 0,
+    "actions": 80,
+    "levels": [
+      {
+        "level": 1,
+        "won": false,
+        "actions": 80,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 51597,
+        "hash": "8bfc17ff030046c4501deebe7001e846f4dbc9116faa141f53203b87507f7f57"
+      }
+    ],
+    "trace": "8bfc17ff030046c4501deebe7001e846f4dbc9116faa141f53203b87507f7f57",
+    "counts": {
+      "C01": 1,
+      "C24": 1
+    },
+    "decisions": 80,
+    "byLevel": [
+      {
+        "starts": 80,
+        "interrupted": 0
+      }
+    ],
+    "uses": {},
+    "transfers": 0,
+    "changes": []
+  },
+  {
+    "code": "HOLE",
+    "name": "vertical",
+    "revision": "51c47473460a84ac27ddd579e25985759617abc7",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 76,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 5,
+        "limit": 10,
+        "cap": 11000,
+        "ms": 2705,
+        "hash": "47c63b54f2ee763f057c92969670222af7e1b30412121d466add21ebaeebb208"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1831,
+        "hash": "149807caa2a492143638935a7c486c08db186a851e4decfe8b2b91ba0c92c096"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 11,
+        "limit": 15,
+        "cap": 15000,
+        "ms": 4905,
+        "hash": "be80d4ca3499b7c76d389b9b7f11fa9fba9a67648cc83eb1370a39d95bb3f5a4"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 9,
+        "limit": 14,
+        "cap": 14000,
+        "ms": 4133,
+        "hash": "00be5dde9e53ef81c904bbcc93f95488408549212a589e0cbce33e827db9f43c"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 19,
+        "limit": 24,
+        "cap": 29000,
+        "ms": 6898,
+        "hash": "b5a2a581f61ff48e7a44864760c8c2204374e1d540477c7e4576ae153b14c4ed"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 26,
+        "limit": 33,
+        "cap": 33000,
+        "ms": 11507,
+        "hash": "d0c856b599d78b222929ef997b949f6bc3a960fb93aab319aee27153e041607f"
+      }
+    ],
+    "trace": "d0c856b599d78b222929ef997b949f6bc3a960fb93aab319aee27153e041607f",
+    "counts": {
+      "C21": 74,
+      "C28": 66,
+      "C09": 1,
+      "C24": 67,
+      "C20": 63,
+      "C01": 2
+    },
+    "decisions": 36,
+    "byLevel": [
+      {
+        "starts": 4,
+        "interrupted": 0
+      },
+      {
+        "starts": 3,
+        "interrupted": 0
+      },
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 5,
+        "interrupted": 0
+      },
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 10,
+        "interrupted": 1
+      }
+    ],
+    "uses": {
+      "used": 42,
+      "collateral": 4
+    },
+    "transfers": 25,
+    "changes": [
+      {
+        "obtained": 1,
+        "end": 2,
+        "use": "paint/20,20,31,31",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 1,
+        "end": 3,
+        "use": "paint/12,43,24,55",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 4,
+        "end": 5,
+        "use": "paint/36,48,51,55",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 6,
+        "end": 7,
+        "use": "paint/18,26,41,35",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 8,
+        "end": 9,
+        "use": "paint/10,47,21,59",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 10,
+        "end": 11,
+        "use": "paint/36,52,51,59",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 15,
+        "end": 16,
+        "use": "paint/36,28,63,37",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 17,
+        "end": 18,
+        "use": "paint/8,50,19,61",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 19,
+        "end": 20,
+        "use": "paint/36,54,51,61",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 21,
+        "end": 22,
+        "use": "paint/6,9,63,63",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 24,
+        "end": 25,
+        "use": "paint/8,17,45,26",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 26,
+        "end": 27,
+        "use": "paint/8,27,38,36",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 28,
+        "end": 29,
+        "use": "paint/8,38,31,47",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 30,
+        "end": 31,
+        "use": "paint/36,54,51,61",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 33,
+        "end": 34,
+        "use": "paint/8,9,52,18",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 35,
+        "end": 36,
+        "use": "paint/8,20,45,29",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 37,
+        "end": 38,
+        "use": "paint/8,30,38,39",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 39,
+        "end": 40,
+        "use": "paint/8,42,31,51",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 41,
+        "end": 42,
+        "use": "paint/40,55,55,62",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 43,
+        "end": 44,
+        "use": "paint/6,9,63,63",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 43,
+        "end": 45,
+        "use": "paint/9,31,14,36",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 43,
+        "end": 46,
+        "use": "paint/16,32,21,36",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 43,
+        "end": 47,
+        "use": "paint/23,32,28,36",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 43,
+        "end": 48,
+        "use": "paint/9,43,14,48",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 43,
+        "end": 49,
+        "use": "paint/17,44,22,48",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 43,
+        "end": 50,
+        "use": "paint/41,56,46,59",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 52,
+        "end": 53,
+        "use": "paint/52,10,58,13",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 52,
+        "end": 54,
+        "use": "paint/8,22,13,27",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 52,
+        "end": 55,
+        "use": "paint/38,26,58,34",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 52,
+        "end": 56,
+        "use": "paint/36,46,60,62",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 52,
+        "end": 57,
+        "use": "paint/11,60,30,62",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 58,
+        "end": 59,
+        "use": "paint/15,21,42,31",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 60,
+        "end": 61,
+        "use": "paint/23,36,59,43",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 62,
+        "end": 63,
+        "use": "paint/10,42,45,58",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 66,
+        "end": 67,
+        "use": "paint/17,22,22,26",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 66,
+        "end": 67,
+        "use": "paint/22,23,32,24",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 66,
+        "end": 67,
+        "use": "paint/31,25,40,27",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 66,
+        "end": 67,
+        "use": "paint/22,26,28,28",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 66,
+        "end": 67,
+        "use": "paint/17,28,22,30",
+        "absence": true,
+        "status": "collateral"
+      },
+      {
+        "obtained": 68,
+        "end": 69,
+        "use": "paint/41,37,50,40",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 68,
+        "end": 70,
+        "use": "paint/28,38,41,41",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 68,
+        "end": 71,
+        "use": "paint/48,38,58,42",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 72,
+        "end": 73,
+        "use": "paint/18,43,30,50",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 72,
+        "end": 74,
+        "use": "paint/14,47,25,57",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 72,
+        "end": 75,
+        "use": "paint/30,47,40,55",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 72,
+        "end": 76,
+        "use": "paint/24,53,30,57",
+        "absence": true,
+        "status": "used",
+        "present": true
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "vertical",
+    "revision": "51c47473460a84ac27ddd579e25985759617abc7",
+    "reason": "level_action_budget",
+    "credits": 0,
+    "actions": 80,
+    "levels": [
+      {
+        "level": 1,
+        "won": false,
+        "actions": 80,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 51998,
+        "hash": "043937a296c3a5408ad316c419c36b3eb7097b8a93957689055b068db61e7c7a"
+      }
+    ],
+    "trace": "043937a296c3a5408ad316c419c36b3eb7097b8a93957689055b068db61e7c7a",
+    "counts": {
+      "C01": 1,
+      "C24": 1
+    },
+    "decisions": 80,
+    "byLevel": [
+      {
+        "starts": 80,
+        "interrupted": 0
+      }
+    ],
+    "uses": {},
+    "transfers": 0,
+    "changes": []
+  }
+]

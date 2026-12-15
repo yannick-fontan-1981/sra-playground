@@ -1,0 +1,521 @@
+[
+  {
+    "level": 3,
+    "i": 18,
+    "period": 192,
+    "now": 200,
+    "pitch": 4,
+    "from": [
+      10,
+      46
+    ],
+    "goal": [
+      50,
+      10
+    ],
+    "target": [
+      26,
+      46
+    ],
+    "steps": 4,
+    "hit": {
+      "at": 218,
+      "phase": 26,
+      "position": [
+        28,
+        46
+      ],
+      "pixel": [
+        31,
+        48
+      ]
+    },
+    "waits": [],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 3,
+    "i": 19,
+    "period": 192,
+    "now": 216,
+    "pitch": 4,
+    "from": [
+      26,
+      46
+    ],
+    "goal": [
+      50,
+      10
+    ],
+    "target": [
+      6,
+      50
+    ],
+    "steps": 6,
+    "hit": {
+      "at": 218,
+      "phase": 26,
+      "position": [
+        28,
+        46
+      ],
+      "pixel": [
+        31,
+        48
+      ]
+    },
+    "waits": [],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 3,
+    "i": 20,
+    "period": 192,
+    "now": 240,
+    "pitch": 4,
+    "from": [
+      6,
+      50
+    ],
+    "goal": [
+      50,
+      10
+    ],
+    "target": [
+      50,
+      10
+    ],
+    "steps": 21,
+    "hit": null,
+    "waits": [
+      0
+    ],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 4,
+    "i": 34,
+    "period": 160,
+    "now": 180,
+    "pitch": 4,
+    "from": [
+      6,
+      38
+    ],
+    "goal": [
+      54,
+      10
+    ],
+    "target": [
+      54,
+      18
+    ],
+    "steps": 17,
+    "hit": {
+      "at": 252,
+      "phase": 92,
+      "position": [
+        54,
+        14
+      ],
+      "pixel": [
+        54,
+        14
+      ]
+    },
+    "waits": [
+      6
+    ],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 4,
+    "i": 35,
+    "period": 160,
+    "now": 248,
+    "pitch": 4,
+    "from": [
+      54,
+      18
+    ],
+    "goal": [
+      54,
+      10
+    ],
+    "target": [
+      18,
+      22
+    ],
+    "steps": 10,
+    "hit": {
+      "at": 252,
+      "phase": 92,
+      "position": [
+        54,
+        14
+      ],
+      "pixel": [
+        54,
+        14
+      ]
+    },
+    "waits": [],
+    "returnAfter": 80,
+    "sameDuration": {
+      "wait": {
+        "at": 290,
+        "phase": 130,
+        "position": [
+          54,
+          18
+        ],
+        "pixel": [
+          54,
+          18
+        ]
+      },
+      "rest": {
+        "at": 290,
+        "phase": 130,
+        "position": [
+          54,
+          18
+        ],
+        "pixel": [
+          54,
+          18
+        ]
+      },
+      "shorter": {
+        "at": 252,
+        "phase": 92,
+        "position": [
+          54,
+          14
+        ],
+        "pixel": [
+          54,
+          14
+        ]
+      }
+    }
+  },
+  {
+    "level": 4,
+    "i": 36,
+    "period": 160,
+    "now": 288,
+    "pitch": 4,
+    "from": [
+      18,
+      22
+    ],
+    "goal": [
+      54,
+      10
+    ],
+    "target": [
+      54,
+      10
+    ],
+    "steps": 12,
+    "hit": null,
+    "waits": [
+      0
+    ],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 5,
+    "i": 60,
+    "period": 160,
+    "now": 180,
+    "pitch": 4,
+    "from": [
+      22,
+      38
+    ],
+    "goal": [
+      50,
+      10
+    ],
+    "target": [
+      18,
+      18
+    ],
+    "steps": 6,
+    "hit": {
+      "at": 192,
+      "phase": 32,
+      "position": [
+        26,
+        30
+      ],
+      "pixel": [
+        29,
+        32
+      ]
+    },
+    "waits": [
+      5,
+      6
+    ],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 5,
+    "i": 61,
+    "period": 160,
+    "now": 204,
+    "pitch": 4,
+    "from": [
+      18,
+      18
+    ],
+    "goal": [
+      50,
+      10
+    ],
+    "target": [
+      34,
+      30
+    ],
+    "steps": 7,
+    "hit": {
+      "at": 228,
+      "phase": 68,
+      "position": [
+        38,
+        22
+      ],
+      "pixel": [
+        41,
+        22
+      ]
+    },
+    "waits": [
+      4
+    ],
+    "returnAfter": 80,
+    "sameDuration": {
+      "wait": null,
+      "rest": null,
+      "shorter": {
+        "at": 228,
+        "phase": 68,
+        "position": [
+          38,
+          22
+        ],
+        "pixel": [
+          41,
+          22
+        ]
+      }
+    }
+  },
+  {
+    "level": 5,
+    "i": 62,
+    "period": 160,
+    "now": 232,
+    "pitch": 4,
+    "from": [
+      34,
+      30
+    ],
+    "goal": [
+      50,
+      10
+    ],
+    "target": [
+      14,
+      26
+    ],
+    "steps": 10,
+    "hit": {
+      "at": 245,
+      "phase": 85,
+      "position": [
+        43,
+        26
+      ],
+      "pixel": [
+        46,
+        26
+      ]
+    },
+    "waits": [
+      3,
+      4,
+      5
+    ],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 5,
+    "i": 63,
+    "period": 160,
+    "now": 272,
+    "pitch": 4,
+    "from": [
+      14,
+      26
+    ],
+    "goal": [
+      50,
+      10
+    ],
+    "target": [
+      50,
+      10
+    ],
+    "steps": 15,
+    "hit": null,
+    "waits": [
+      0
+    ],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 6,
+    "i": 83,
+    "period": 160,
+    "now": 180,
+    "pitch": 4,
+    "from": [
+      26,
+      42
+    ],
+    "goal": [
+      54,
+      6
+    ],
+    "target": [
+      50,
+      18
+    ],
+    "steps": 12,
+    "hit": {
+      "at": 212,
+      "phase": 52,
+      "position": [
+        50,
+        34
+      ],
+      "pixel": [
+        53,
+        34
+      ]
+    },
+    "waits": [],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 6,
+    "i": 84,
+    "period": 160,
+    "now": 228,
+    "pitch": 4,
+    "from": [
+      50,
+      18
+    ],
+    "goal": [
+      54,
+      6
+    ],
+    "target": [
+      34,
+      26
+    ],
+    "steps": 6,
+    "hit": {
+      "at": 230,
+      "phase": 70,
+      "position": [
+        52,
+        18
+      ],
+      "pixel": [
+        55,
+        18
+      ]
+    },
+    "waits": [],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 6,
+    "i": 85,
+    "period": 160,
+    "now": 252,
+    "pitch": 4,
+    "from": [
+      34,
+      26
+    ],
+    "goal": [
+      54,
+      6
+    ],
+    "target": [
+      38,
+      6
+    ],
+    "steps": 6,
+    "hit": {
+      "at": 284,
+      "phase": 124,
+      "position": [
+        54,
+        14
+      ],
+      "pixel": [
+        56,
+        14
+      ]
+    },
+    "waits": [],
+    "returnAfter": null,
+    "sameDuration": null
+  },
+  {
+    "level": 6,
+    "i": 86,
+    "period": 160,
+    "now": 276,
+    "pitch": 4,
+    "from": [
+      38,
+      6
+    ],
+    "goal": [
+      54,
+      6
+    ],
+    "target": [
+      54,
+      6
+    ],
+    "steps": 4,
+    "hit": null,
+    "waits": [
+      0,
+      1,
+      2
+    ],
+    "returnAfter": null,
+    "sameDuration": null
+  }
+]

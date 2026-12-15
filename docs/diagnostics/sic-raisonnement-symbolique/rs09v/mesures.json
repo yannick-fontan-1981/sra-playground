@@ -1,0 +1,182 @@
+{
+  "proof": [
+    {
+      "groups": 31,
+      "terms": 605,
+      "c07": 121,
+      "c14": 121,
+      "c23": 121,
+      "assigned": 121
+    },
+    {
+      "groups": 34,
+      "terms": 237,
+      "c07": 79,
+      "c14": 79,
+      "c23": 0,
+      "assigned": 79
+    }
+  ],
+  "counts": {
+    "witness": 53,
+    "missing": 36,
+    "competition": 12
+  },
+  "fixed": [
+    {
+      "level": 2,
+      "order": 95,
+      "selected": {
+        "criterion": "body/0",
+        "contributor": "destination/583"
+      },
+      "rejected": [
+        "destination/450",
+        "destination/394"
+      ]
+    },
+    {
+      "level": 2,
+      "order": 99,
+      "selected": {
+        "criterion": "body/0",
+        "contributor": "destination/583"
+      },
+      "rejected": [
+        "destination/450",
+        "destination/394"
+      ]
+    },
+    {
+      "level": 2,
+      "order": 111,
+      "selected": {
+        "criterion": "body/0",
+        "contributor": "destination/583"
+      },
+      "rejected": [
+        "destination/450",
+        "destination/394"
+      ]
+    },
+    {
+      "level": 2,
+      "order": 112,
+      "selected": {
+        "criterion": "body/0",
+        "contributor": "destination/583"
+      },
+      "rejected": [
+        "destination/450",
+        "destination/394"
+      ]
+    }
+  ],
+  "enacted": [
+    {
+      "order": 17,
+      "level": 1,
+      "planned": 17,
+      "side": "after",
+      "size": 2
+    },
+    {
+      "order": 63,
+      "level": 1,
+      "planned": 61,
+      "side": "after",
+      "size": 2
+    },
+    {
+      "order": 140,
+      "level": 3,
+      "planned": 140,
+      "side": "before",
+      "size": 3
+    },
+    {
+      "order": 162,
+      "level": 3,
+      "planned": 162,
+      "side": "before",
+      "size": 2
+    },
+    {
+      "order": 163,
+      "level": 3,
+      "planned": 163,
+      "side": "before",
+      "size": 2
+    },
+    {
+      "order": 164,
+      "level": 3,
+      "planned": 164,
+      "side": "before",
+      "size": 2
+    },
+    {
+      "order": 165,
+      "level": 3,
+      "planned": 165,
+      "side": "before",
+      "size": 2
+    },
+    {
+      "order": 188,
+      "level": 3,
+      "planned": 188,
+      "side": "before",
+      "size": 3
+    },
+    {
+      "order": 189,
+      "level": 3,
+      "planned": 189,
+      "side": "before",
+      "size": 3
+    },
+    {
+      "order": 190,
+      "level": 3,
+      "planned": 190,
+      "side": "before",
+      "size": 3
+    },
+    {
+      "order": 191,
+      "level": 3,
+      "planned": 191,
+      "side": "before",
+      "size": 3
+    },
+    {
+      "order": 195,
+      "level": 3,
+      "planned": 195,
+      "side": "before",
+      "size": 3
+    },
+    {
+      "order": 205,
+      "level": 3,
+      "planned": 205,
+      "side": "before",
+      "size": 3
+    },
+    {
+      "order": 206,
+      "level": 3,
+      "planned": 206,
+      "side": "before",
+      "size": 3
+    },
+    {
+      "order": 207,
+      "level": 3,
+      "planned": 207,
+      "side": "before",
+      "size": 3
+    }
+  ]
+}

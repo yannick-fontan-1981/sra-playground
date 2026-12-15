@@ -1,0 +1,506 @@
+{
+  "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+  "levels": [
+    6,
+    10,
+    14,
+    30
+  ],
+  "plain": 883,
+  "actual": 879,
+  "choices": [
+    {
+      "selection": 21,
+      "release": 22,
+      "replace": 24,
+      "use": 28,
+      "holder": 15,
+      "load": 11,
+      "proof": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+        "contact": "support/2/0",
+        "occupant": "piece/2/0",
+        "keep": "piece/0/0",
+        "park": "piece/1/0",
+        "nextUse": "piece/1/0",
+        "competition": {
+          "id": "C06",
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+          "status": "possible",
+          "evidence": [
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+              "terms": [
+                "vise",
+                "piece/1/0",
+                "support/0/1"
+              ]
+            },
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+              "terms": [
+                "vise",
+                "piece/2/0",
+                "support/0/1"
+              ]
+            },
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+              "terms": [
+                "ressourceDélimitée",
+                "support/0/1"
+              ]
+            }
+          ],
+          "probe": [
+            "ajouterOccupant",
+            "piece/2/0",
+            "support/0/1",
+            "piece/1/0"
+          ],
+          "forecasts": [
+            [
+              "occupationExclusive",
+              "piece/1/0",
+              "piece/2/0",
+              "support/0/1"
+            ]
+          ]
+        },
+        "replacements": [
+          {
+            "question": {
+              "id": "C19",
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+              "status": "possible",
+              "evidence": [
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+                  "terms": [
+                    "contact",
+                    "support/2/0"
+                  ]
+                },
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+                  "terms": [
+                    "occupe",
+                    "piece/2/0",
+                    "support/2/0"
+                  ]
+                },
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+                  "terms": [
+                    "compatible",
+                    "piece/0/0",
+                    "support/2/0"
+                  ]
+                }
+              ],
+              "probe": [
+                "remplacer",
+                "piece/2/0",
+                "piece/0/0",
+                "support/2/0"
+              ],
+              "forecasts": [
+                [
+                  "fonctionMaintenue",
+                  "support/2/0"
+                ],
+                [
+                  "fonctionPerdue",
+                  "support/2/0"
+                ]
+              ]
+            },
+            "uses": [
+              "piece/1/0"
+            ]
+          },
+          {
+            "question": {
+              "id": "C19",
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+              "status": "possible",
+              "evidence": [
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+                  "terms": [
+                    "contact",
+                    "support/2/0"
+                  ]
+                },
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+                  "terms": [
+                    "occupe",
+                    "piece/2/0",
+                    "support/2/0"
+                  ]
+                },
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+                  "terms": [
+                    "compatible",
+                    "piece/1/0",
+                    "support/2/0"
+                  ]
+                }
+              ],
+              "probe": [
+                "remplacer",
+                "piece/2/0",
+                "piece/1/0",
+                "support/2/0"
+              ],
+              "forecasts": [
+                [
+                  "fonctionMaintenue",
+                  "support/2/0"
+                ],
+                [
+                  "fonctionPerdue",
+                  "support/2/0"
+                ]
+              ]
+            },
+            "uses": []
+          }
+        ]
+      },
+      "ordinary": 19,
+      "preferred": 17,
+      "small": 17,
+      "large": 19
+    },
+    {
+      "selection": 51,
+      "release": 52,
+      "replace": 54,
+      "use": 58,
+      "holder": 15,
+      "load": 11,
+      "proof": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+        "contact": "support/2/1",
+        "occupant": "piece/2/1",
+        "keep": "piece/1/0",
+        "park": "piece/0/0",
+        "nextUse": "piece/0/0",
+        "competition": {
+          "id": "C06",
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+          "status": "possible",
+          "evidence": [
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+              "terms": [
+                "vise",
+                "piece/0/0",
+                "support/1/1"
+              ]
+            },
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+              "terms": [
+                "vise",
+                "piece/2/1",
+                "support/1/1"
+              ]
+            },
+            {
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+              "terms": [
+                "ressourceDélimitée",
+                "support/1/1"
+              ]
+            }
+          ],
+          "probe": [
+            "ajouterOccupant",
+            "piece/2/1",
+            "support/1/1",
+            "piece/0/0"
+          ],
+          "forecasts": [
+            [
+              "occupationExclusive",
+              "piece/0/0",
+              "piece/2/1",
+              "support/1/1"
+            ]
+          ]
+        },
+        "replacements": [
+          {
+            "question": {
+              "id": "C19",
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+              "status": "possible",
+              "evidence": [
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+                  "terms": [
+                    "contact",
+                    "support/2/1"
+                  ]
+                },
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+                  "terms": [
+                    "occupe",
+                    "piece/2/1",
+                    "support/2/1"
+                  ]
+                },
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+                  "terms": [
+                    "compatible",
+                    "piece/0/0",
+                    "support/2/1"
+                  ]
+                }
+              ],
+              "probe": [
+                "remplacer",
+                "piece/2/1",
+                "piece/0/0",
+                "support/2/1"
+              ],
+              "forecasts": [
+                [
+                  "fonctionMaintenue",
+                  "support/2/1"
+                ],
+                [
+                  "fonctionPerdue",
+                  "support/2/1"
+                ]
+              ]
+            },
+            "uses": []
+          },
+          {
+            "question": {
+              "id": "C19",
+              "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+              "status": "possible",
+              "evidence": [
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+                  "terms": [
+                    "contact",
+                    "support/2/1"
+                  ]
+                },
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+                  "terms": [
+                    "occupe",
+                    "piece/2/1",
+                    "support/2/1"
+                  ]
+                },
+                {
+                  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+                  "terms": [
+                    "compatible",
+                    "piece/1/0",
+                    "support/2/1"
+                  ]
+                }
+              ],
+              "probe": [
+                "remplacer",
+                "piece/2/1",
+                "piece/1/0",
+                "support/2/1"
+              ],
+              "forecasts": [
+                [
+                  "fonctionMaintenue",
+                  "support/2/1"
+                ],
+                [
+                  "fonctionPerdue",
+                  "support/2/1"
+                ]
+              ]
+            },
+            "uses": [
+              "piece/0/0"
+            ]
+          }
+        ]
+      },
+      "ordinary": 22,
+      "preferred": 20,
+      "small": 20,
+      "large": 24
+    }
+  ],
+  "tokens": [
+    {
+      "at": 58,
+      "candidates": [
+        6,
+        7
+      ],
+      "selected": 6,
+      "remaining": [
+        null,
+        null,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "at": 62,
+      "candidates": [
+        2,
+        3
+      ],
+      "selected": 2,
+      "remaining": [
+        null,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "at": 75,
+      "candidates": [
+        0,
+        3
+      ],
+      "selected": 0,
+      "remaining": [
+        null,
+        null,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "at": 81,
+      "candidates": [
+        2,
+        5
+      ],
+      "selected": 2,
+      "remaining": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        1,
+        2,
+        2,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "at": 87,
+      "candidates": [
+        1,
+        4
+      ],
+      "selected": 1,
+      "remaining": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "at": 92,
+      "candidates": [
+        0,
+        2
+      ],
+      "selected": 0,
+      "remaining": [
+        null,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        null
+      ]
+    },
+    {
+      "at": 96,
+      "candidates": [
+        1,
+        4
+      ],
+      "selected": 1,
+      "remaining": [
+        null,
+        null,
+        null,
+        1,
+        2,
+        2,
+        1,
+        1,
+        null
+      ]
+    },
+    {
+      "at": 100,
+      "candidates": [
+        3,
+        5
+      ],
+      "selected": 3,
+      "remaining": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null
+      ]
+    }
+  ]
+}

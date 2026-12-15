@@ -1,0 +1,1908 @@
+{
+  "revision": "dbbcf2476f5beedafd440d899109ae1c2a877efc",
+  "observer": "fe9ff69f072379e715380ad8884b725a2672f6835059f472a4b70a6ed991fdcf",
+  "runner": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965",
+  "totals": {
+    "reference": {
+      "credit": 31,
+      "wonCost": 1549,
+      "actions": 2508
+    },
+    "common": {
+      "credit": 19,
+      "wonCost": 806,
+      "actions": 1981
+    }
+  },
+  "questions": [
+    {
+      "id": "C01",
+      "observations": 495,
+      "atDispatch": 495,
+      "games": [
+        "SS10",
+        "SS11",
+        "SS12",
+        "SS13",
+        "SS14"
+      ],
+      "atFirstDifference": [
+        "SS13"
+      ]
+    },
+    {
+      "id": "C02",
+      "observations": 494,
+      "atDispatch": 494,
+      "games": [
+        "SS10",
+        "SS11",
+        "SS12",
+        "SS13",
+        "SS14"
+      ],
+      "atFirstDifference": [
+        "SS13"
+      ]
+    },
+    {
+      "id": "C03",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C04",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C05",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C06",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C07",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C08",
+      "observations": 30,
+      "atDispatch": 21,
+      "games": [
+        "SS10"
+      ],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C09",
+      "observations": 1,
+      "atDispatch": 1,
+      "games": [
+        "SS10"
+      ],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C10",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C11",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C12",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C13",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C14",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C15",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C16",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C17",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C18",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C19",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C20",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C21",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C22",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C23",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C24",
+      "observations": 1,
+      "atDispatch": 1,
+      "games": [
+        "SS10"
+      ],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C25",
+      "observations": 3,
+      "atDispatch": 3,
+      "games": [
+        "SS10"
+      ],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C26",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C27",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    },
+    {
+      "id": "C28",
+      "observations": 0,
+      "atDispatch": 0,
+      "games": [],
+      "atFirstDifference": []
+    }
+  ],
+  "games": [
+    {
+      "code": "SS10",
+      "cap": 160,
+      "pilot": "1e133b954e8121459127a2ada353ba45e8a77d04",
+      "reference": {
+        "credit": 8,
+        "actions": 562,
+        "wonCost": 563,
+        "levels": [
+          [
+            73,
+            0,
+            0,
+            1
+          ],
+          [
+            61,
+            0,
+            0,
+            1
+          ],
+          [
+            62,
+            0,
+            0,
+            1
+          ],
+          [
+            40,
+            0,
+            1,
+            1
+          ],
+          [
+            18,
+            0,
+            0,
+            1
+          ],
+          [
+            73,
+            0,
+            0,
+            1
+          ],
+          [
+            82,
+            0,
+            0,
+            1
+          ],
+          [
+            153,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "common": {
+        "credit": 7,
+        "actions": 569,
+        "wonCost": 410,
+        "levels": [
+          [
+            73,
+            0,
+            0,
+            1
+          ],
+          [
+            61,
+            0,
+            0,
+            1
+          ],
+          [
+            62,
+            0,
+            0,
+            1
+          ],
+          [
+            40,
+            0,
+            1,
+            1
+          ],
+          [
+            18,
+            0,
+            0,
+            1
+          ],
+          [
+            73,
+            0,
+            0,
+            1
+          ],
+          [
+            82,
+            0,
+            0,
+            1
+          ],
+          [
+            160,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "reason": "level_action_budget",
+      "first": {
+        "step": 410,
+        "prior": {
+          "level": 8,
+          "action": [
+            1,
+            null,
+            null
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+          "strategy": "compose_group_destination_after_access",
+          "reader": "sic_observed_actor_composition"
+        },
+        "now": {
+          "level": 8,
+          "action": [
+            3,
+            null,
+            null
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:411:frame:5042a44f3c04fe5e",
+          "strategy": "test_observed_object_interaction",
+          "reader": "sic_observed_actor_composition"
+        },
+        "questions": [],
+        "sameInput": true
+      },
+      "firstObservationChange": 411,
+      "sameTrace": false,
+      "sameTickets": false,
+      "readers": {
+        "sic_test_opening_sprite_contact": 134,
+        "sic_observed_actor_composition": 435
+      },
+      "observationsWithQuestions": {
+        "C08": 21,
+        "C25": 3,
+        "C01": 97,
+        "C09": 1,
+        "C24": 1,
+        "C02": 96
+      },
+      "atAction": {
+        "C08": 21,
+        "C25": 3,
+        "C01": 97,
+        "C09": 1,
+        "C24": 1,
+        "C02": 96
+      },
+      "firstExamples": {
+        "C08": {
+          "at": 74,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:74:frame:97b6b03984aedadd",
+          "evidence": [
+            [
+              "commande",
+              "11,38,13,40"
+            ],
+            [
+              "variable",
+              "41,29,43,31"
+            ],
+            [
+              "marque",
+              "11,38,13,40",
+              "ink/7"
+            ],
+            [
+              "marque",
+              "41,29,43,31",
+              "ink/7"
+            ]
+          ]
+        },
+        "C25": {
+          "at": 120,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:120:frame:f854757928b8bcbb",
+          "evidence": [
+            [
+              "actif",
+              "41,29,43,31"
+            ],
+            [
+              "actif",
+              "11,38,13,40"
+            ],
+            [
+              "libérable",
+              "11,38,13,40"
+            ],
+            [
+              "indiceLien",
+              "11,38,13,40",
+              "41,29,43,31"
+            ]
+          ]
+        },
+        "C01": {
+          "at": 334,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:335:frame:c1b6f64ffb473ecc",
+          "evidence": [
+            [
+              "marque",
+              "33,22",
+              "14/0"
+            ],
+            [
+              "marque",
+              "33,25",
+              "14/0"
+            ]
+          ]
+        },
+        "C09": {
+          "at": 334,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:335:frame:c1b6f64ffb473ecc",
+          "evidence": [
+            [
+              "nouvelAccès",
+              "compare/11"
+            ],
+            [
+              "interaction",
+              "ACTION6:33,21",
+              "compare/11"
+            ]
+          ]
+        },
+        "C24": {
+          "at": 334,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:335:frame:c1b6f64ffb473ecc",
+          "evidence": [
+            [
+              "origine",
+              "ACTION6:33,21",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:330:frame:85c3c09d74c2f995"
+            ],
+            [
+              "utilisation",
+              "ACTION6:33,21",
+              "ACTION6:33,21"
+            ]
+          ]
+        },
+        "C02": {
+          "at": 465,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:466:frame:216b39b19749a0e6",
+          "evidence": [
+            [
+              "répétition",
+              "[\"0,5,0,0,33\",3]"
+            ],
+            [
+              "place",
+              "[\"0,5,0,0,33\",3]",
+              "36,33,36,33"
+            ],
+            [
+              "vide",
+              "36,33,36,33"
+            ]
+          ]
+        }
+      },
+      "comparisonByLevel": [
+        {
+          "level": 1,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 2,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [
+            "C08"
+          ],
+          "opened": [
+            "C08",
+            "C25"
+          ]
+        },
+        {
+          "level": 3,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 4,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 5,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 6,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 7,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": [
+            "C01",
+            "C09",
+            "C24"
+          ]
+        },
+        {
+          "level": 8,
+          "samePhysicalTrace": false,
+          "samePlanTrace": false,
+          "firstQuestionAtDispatch": [],
+          "opened": [
+            "C01",
+            "C02"
+          ]
+        }
+      ],
+      "relationCounts": {
+        "C01": {
+          "activated": 96,
+          "proposed": 0,
+          "applied": 0,
+          "confirmed": 0,
+          "contradicted": 0
+        },
+        "C02": {
+          "activated": 96,
+          "proposed": 0,
+          "applied": 0,
+          "confirmed": 0,
+          "contradicted": 0
+        }
+      },
+      "coverage": {
+        "geometricGaps": 96,
+        "matchingGroups": 1364,
+        "C01": 275,
+        "C02": 0,
+        "both": 0,
+        "complete": 0,
+        "justified": 0,
+        "conjectures": 0,
+        "conditional": 0,
+        "functional": 0,
+        "testable": 0,
+        "unknown": 0
+      },
+      "trace": "9686c7fb9f7c6eb25429158c6420a87719128393a76b8ae27f5e3b7bcec1ee61",
+      "tickets": "529e41ab57a6171951a33ccc47b9d2c60e332979bf65b1c510abba4176581f7d",
+      "memory": "ca9eac7b088fa34700bd57b658f7e0b45767d36b1e561650c2869d0b52ba4bf3",
+      "levels": [
+        {
+          "level": 1,
+          "actions": 73,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "10d53e59852f376b55dc970b2e283651c05f158e773135089e59f6d09710e253",
+          "tickets": "4595e1b98e42196d4cbebb8f3f2c229bd32ce53fb1f5ec82017fa0b9c037629b",
+          "elapsedMs": 32966
+        },
+        {
+          "level": 2,
+          "actions": 61,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "aef1756ccbf3eab272876a73e6585f3dd59d56b59b280448be63b06837f3efb5",
+          "tickets": "64a518ecd93161d81c70964dd103120a34d3ca31af92cfdbe6f3b33a30a2d563",
+          "elapsedMs": 55824
+        },
+        {
+          "level": 3,
+          "actions": 62,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "726ab16e065a3063a795c1773cf528a949bb1b93d835ad3482f5249b8141d646",
+          "tickets": "21d96662e1daa06254d57287f0a7cbcd2f8986ad55342db0b8dac8b60b8b6c51",
+          "elapsedMs": 88757
+        },
+        {
+          "level": 4,
+          "actions": 40,
+          "undo": 0,
+          "reset": 1,
+          "won": true,
+          "trace": "13ce4bd4a39de2050e425d35a206771eec70e2c74970e51421e03e54cf45d286",
+          "tickets": "2b204ed4ad845efa06e46e387a789083c38829ddfe746f58e5d3d6db0fcce27f",
+          "elapsedMs": 110036
+        },
+        {
+          "level": 5,
+          "actions": 18,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "26eb3d3971fe39d982ad394701f1fdf749e84221d346338b3f7302af543b2944",
+          "tickets": "a5f0b59786870e8c212202e6bf89765f805c17bc5b56dbcb4f78a77b1c5b4dbc",
+          "elapsedMs": 122374
+        },
+        {
+          "level": 6,
+          "actions": 73,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "435a3972b46d6435c8bcbb80131855aa500ec55132f0002a12fd2b15197de544",
+          "tickets": "7b1ea8d5d3a1eb1d4d1816385edc79750386af478cdc0c5e09abedcc132d8371",
+          "elapsedMs": 163005
+        },
+        {
+          "level": 7,
+          "actions": 82,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "fabd8bfa4d74f33afeab79f762d3ac797349f076ab07153bc67a87bd97fbc777",
+          "tickets": "2c8465e9562e38c24446a264fb6ceb54b51221b856a7916a2aa7ff4f7a2a2bc9",
+          "elapsedMs": 210953
+        },
+        {
+          "level": 8,
+          "actions": 160,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "9686c7fb9f7c6eb25429158c6420a87719128393a76b8ae27f5e3b7bcec1ee61",
+          "tickets": "529e41ab57a6171951a33ccc47b9d2c60e332979bf65b1c510abba4176581f7d",
+          "elapsedMs": 327011
+        }
+      ],
+      "peakKiB": 2941720
+    },
+    {
+      "code": "SS11",
+      "cap": 240,
+      "pilot": "5072c073bd237b58fa7ec478dcbb3b71ff14bc17",
+      "reference": {
+        "credit": 8,
+        "actions": 327,
+        "wonCost": 327,
+        "levels": [
+          [
+            63,
+            0,
+            0,
+            1
+          ],
+          [
+            29,
+            0,
+            0,
+            1
+          ],
+          [
+            17,
+            0,
+            0,
+            1
+          ],
+          [
+            31,
+            0,
+            0,
+            1
+          ],
+          [
+            40,
+            0,
+            0,
+            1
+          ],
+          [
+            34,
+            0,
+            0,
+            1
+          ],
+          [
+            44,
+            0,
+            0,
+            1
+          ],
+          [
+            69,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "common": {
+        "credit": 5,
+        "actions": 420,
+        "wonCost": 180,
+        "levels": [
+          [
+            63,
+            0,
+            0,
+            1
+          ],
+          [
+            29,
+            0,
+            0,
+            1
+          ],
+          [
+            17,
+            0,
+            0,
+            1
+          ],
+          [
+            31,
+            0,
+            0,
+            1
+          ],
+          [
+            40,
+            0,
+            0,
+            1
+          ],
+          [
+            240,
+            0,
+            2,
+            0
+          ]
+        ]
+      },
+      "reason": "level_action_budget",
+      "first": {
+        "step": 181,
+        "prior": {
+          "level": 6,
+          "action": [
+            5,
+            null,
+            null
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:e28dd7d860494a1a",
+          "strategy": "compose_group_destination_after_access",
+          "reader": "sic_observed_actor_composition"
+        },
+        "now": {
+          "level": 6,
+          "action": [
+            3,
+            null,
+            null
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:e28dd7d860494a1a",
+          "strategy": "prepare_transfer_by_moving_reflector",
+          "reader": "sic_observed_actor_composition"
+        },
+        "questions": [],
+        "sameInput": true
+      },
+      "firstObservationChange": 182,
+      "sameTrace": false,
+      "sameTickets": false,
+      "readers": {
+        "sic_observed_actor_composition": 420
+      },
+      "observationsWithQuestions": {
+        "C01": 1,
+        "C02": 1
+      },
+      "atAction": {
+        "C01": 1,
+        "C02": 1
+      },
+      "firstExamples": {
+        "C01": {
+          "at": 157,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:157:frame:b5f95425fd6645d1",
+          "evidence": [
+            [
+              "marque",
+              "44,37,44,37",
+              "0,7,0,0,37"
+            ],
+            [
+              "marque",
+              "46,37,46,37",
+              "0,7,0,0,37"
+            ]
+          ]
+        },
+        "C02": {
+          "at": 157,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:157:frame:b5f95425fd6645d1",
+          "evidence": [
+            [
+              "répétition",
+              "[\"0,7,0,0,37\",2]"
+            ],
+            [
+              "place",
+              "[\"0,7,0,0,37\",2]",
+              "48,37,48,37"
+            ],
+            [
+              "vide",
+              "48,37,48,37"
+            ]
+          ]
+        }
+      },
+      "comparisonByLevel": [
+        {
+          "level": 1,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 2,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 3,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 4,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 5,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": [
+            "C01",
+            "C02"
+          ]
+        },
+        {
+          "level": 6,
+          "samePhysicalTrace": false,
+          "samePlanTrace": false,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        }
+      ],
+      "relationCounts": {
+        "C01": {
+          "activated": 1,
+          "proposed": 0,
+          "applied": 0,
+          "confirmed": 0,
+          "contradicted": 0
+        },
+        "C02": {
+          "activated": 1,
+          "proposed": 0,
+          "applied": 0,
+          "confirmed": 0,
+          "contradicted": 0
+        }
+      },
+      "coverage": {
+        "geometricGaps": 1,
+        "matchingGroups": 1263,
+        "C01": 186,
+        "C02": 0,
+        "both": 0,
+        "complete": 0,
+        "justified": 0,
+        "conjectures": 0,
+        "conditional": 0,
+        "functional": 0,
+        "testable": 0,
+        "unknown": 0
+      },
+      "trace": "ff3fa03f04d1d19b26c867692b29ec45914f26662e6b8dd9b9dcfb71f4f4415f",
+      "tickets": "7510833ab3d8a2f3574ede535dcb75e6bae1d553f797b11cb13fccf3e37e40b9",
+      "memory": "60dc8deab4e717bfa22fd7371b5f6f36a6f7f96826cce4a22f5a36ba07d2675f",
+      "levels": [
+        {
+          "level": 1,
+          "actions": 63,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "c13b8c01bc06f41c52d5d8d89cb427ccb6db21a9432625fd8d728aa85ff75dd3",
+          "tickets": "25fe1b216b68fedc8dd3490f3508adce77833c01783abb7baeca2adaf98fae0a",
+          "elapsedMs": 24279
+        },
+        {
+          "level": 2,
+          "actions": 29,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "ab9850ff71f663c3df8e3e4e7ec9233b19c4a397d970872add15e567203df223",
+          "tickets": "7f8c7f5ebfd97ea6b4bb06f1c3d3855cdb313059f9b5ec9a71d9327f8e39b865",
+          "elapsedMs": 40216
+        },
+        {
+          "level": 3,
+          "actions": 17,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "82de6d75e647a929cc54a65d188b3402dad8488144a92775bb801bbd5d1e552d",
+          "tickets": "7a3863bff922590d8c2f05e34d68bcd7df268938e19786b21ed30728f72c7fb3",
+          "elapsedMs": 48717
+        },
+        {
+          "level": 4,
+          "actions": 31,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "690362d7061434da8140effb7a6e41774c6e41398d3b1d78e375b376540c92aa",
+          "tickets": "dff27d38e40988c89b98af21b7e125bfe7f6ecda3394b52221e4b21eaa4bf4d0",
+          "elapsedMs": 62194
+        },
+        {
+          "level": 5,
+          "actions": 40,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "cecc74112f81350209038dc523fc0de61d8fec36cf69c7c8a6c1ec600f05eb9e",
+          "tickets": "92942834373385e063da26a64e3250f23645948fc628bddbc8992fe20008c339",
+          "elapsedMs": 77515
+        },
+        {
+          "level": 6,
+          "actions": 240,
+          "undo": 0,
+          "reset": 2,
+          "won": false,
+          "trace": "ff3fa03f04d1d19b26c867692b29ec45914f26662e6b8dd9b9dcfb71f4f4415f",
+          "tickets": "7510833ab3d8a2f3574ede535dcb75e6bae1d553f797b11cb13fccf3e37e40b9",
+          "elapsedMs": 226864
+        }
+      ],
+      "peakKiB": 2496768
+    },
+    {
+      "code": "SS12",
+      "cap": 240,
+      "pilot": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "reference": {
+        "credit": 0,
+        "actions": 240,
+        "wonCost": 0,
+        "levels": [
+          [
+            240,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "common": {
+        "credit": 0,
+        "actions": 240,
+        "wonCost": 0,
+        "levels": [
+          [
+            240,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "reason": "level_action_budget",
+      "first": null,
+      "firstObservationChange": null,
+      "sameTrace": true,
+      "sameTickets": true,
+      "readers": {
+        "sic_observed_actor_composition": 240
+      },
+      "observationsWithQuestions": {
+        "C01": 128,
+        "C02": 128
+      },
+      "atAction": {
+        "C01": 128,
+        "C02": 128
+      },
+      "firstExamples": {
+        "C01": {
+          "at": 21,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:aedd511849b618e3",
+          "evidence": [
+            [
+              "marque",
+              "26,25,26,25",
+              "0,6,0,0,25"
+            ],
+            [
+              "marque",
+              "28,25,28,25",
+              "0,6,0,0,25"
+            ]
+          ]
+        },
+        "C02": {
+          "at": 21,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:aedd511849b618e3",
+          "evidence": [
+            [
+              "répétition",
+              "[\"0,6,0,0,25\",2]"
+            ],
+            [
+              "place",
+              "[\"0,6,0,0,25\",2]",
+              "30,25,30,25"
+            ],
+            [
+              "vide",
+              "30,25,30,25"
+            ]
+          ]
+        }
+      },
+      "comparisonByLevel": [
+        {
+          "level": 1,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": [
+            "C01",
+            "C02"
+          ]
+        }
+      ],
+      "relationCounts": {
+        "C01": {
+          "activated": 128,
+          "proposed": 0,
+          "applied": 0,
+          "confirmed": 0,
+          "contradicted": 0
+        },
+        "C02": {
+          "activated": 128,
+          "proposed": 0,
+          "applied": 0,
+          "confirmed": 0,
+          "contradicted": 0
+        }
+      },
+      "coverage": {
+        "geometricGaps": 128,
+        "matchingGroups": 1471,
+        "C01": 152,
+        "C02": 0,
+        "both": 0,
+        "complete": 0,
+        "justified": 0,
+        "conjectures": 0,
+        "conditional": 0,
+        "functional": 0,
+        "testable": 0,
+        "unknown": 0
+      },
+      "trace": "c33aaa1caefb29a585aa1826ba7a330ba001f401cea24839969af81c58e76840",
+      "tickets": "13dd1f7f598eb587f48fe2460648b9cd6f6c886de3528ce9714ab63917c2f39f",
+      "memory": "ef4b727ccd3803ebfbe30820f631926acbb27a7abb221e87a5754bc53bd540d9",
+      "levels": [
+        {
+          "level": 1,
+          "actions": 240,
+          "undo": 1,
+          "reset": 0,
+          "won": false,
+          "trace": "c33aaa1caefb29a585aa1826ba7a330ba001f401cea24839969af81c58e76840",
+          "tickets": "13dd1f7f598eb587f48fe2460648b9cd6f6c886de3528ce9714ab63917c2f39f",
+          "elapsedMs": 160387
+        }
+      ],
+      "peakKiB": 1576364
+    },
+    {
+      "code": "SS13",
+      "cap": 240,
+      "pilot": "af2e5e8d7931100e29862c1d2543d8016ac4d029",
+      "reference": {
+        "credit": 5,
+        "actions": 553,
+        "wonCost": 313,
+        "levels": [
+          [
+            68,
+            0,
+            0,
+            1
+          ],
+          [
+            82,
+            0,
+            0,
+            1
+          ],
+          [
+            94,
+            0,
+            0,
+            1
+          ],
+          [
+            31,
+            0,
+            0,
+            1
+          ],
+          [
+            38,
+            0,
+            0,
+            1
+          ],
+          [
+            240,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "common": {
+        "credit": 0,
+        "actions": 240,
+        "wonCost": 0,
+        "levels": [
+          [
+            240,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "reason": "level_action_budget",
+      "first": {
+        "step": 1,
+        "prior": {
+          "level": 1,
+          "action": [
+            5,
+            null,
+            null
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "strategy": "compare_visible_motion_hypotheses",
+          "reader": "sic_observed_actor_composition"
+        },
+        "now": {
+          "level": 1,
+          "action": [
+            1,
+            null,
+            null
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "strategy": "calibrate_actor_action",
+          "reader": "sic_observed_actor_composition"
+        },
+        "questions": [
+          "C01",
+          "C02"
+        ],
+        "sameInput": true
+      },
+      "firstObservationChange": 2,
+      "sameTrace": false,
+      "sameTickets": false,
+      "readers": {
+        "sic_observed_actor_composition": 240
+      },
+      "observationsWithQuestions": {
+        "C01": 90,
+        "C02": 90
+      },
+      "atAction": {
+        "C01": 90,
+        "C02": 90
+      },
+      "firstExamples": {
+        "C01": {
+          "at": 1,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "evidence": [
+            [
+              "marque",
+              "11,38,11,38",
+              "0,8,0,0,38"
+            ],
+            [
+              "marque",
+              "13,38,13,38",
+              "0,8,0,0,38"
+            ]
+          ]
+        },
+        "C02": {
+          "at": 1,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "evidence": [
+            [
+              "répétition",
+              "[\"0,8,0,0,38\",2]"
+            ],
+            [
+              "place",
+              "[\"0,8,0,0,38\",2]",
+              "15,38,15,38"
+            ],
+            [
+              "vide",
+              "15,38,15,38"
+            ]
+          ]
+        }
+      },
+      "comparisonByLevel": [
+        {
+          "level": 1,
+          "samePhysicalTrace": false,
+          "samePlanTrace": false,
+          "firstQuestionAtDispatch": [
+            "C01",
+            "C02"
+          ],
+          "opened": [
+            "C01",
+            "C02"
+          ]
+        }
+      ],
+      "relationCounts": {},
+      "coverage": {
+        "geometricGaps": 0,
+        "matchingGroups": 542,
+        "C01": 90,
+        "C02": 0,
+        "both": 0,
+        "complete": 0,
+        "justified": 0,
+        "conjectures": 0,
+        "conditional": 0,
+        "functional": 0,
+        "testable": 0,
+        "unknown": 0
+      },
+      "trace": "ba356ae7f1416dcf428b448c788b81cc621c55cd867353608ab2b1caad1217f4",
+      "tickets": "647c356b55e079dcd9c7c4ea9097b42e876721ae0b7912ebf57ecd09d2bec6e9",
+      "memory": "d842c5813d737509c427b76b230857a75ea1aad49285a6cd8cacd885b38538cc",
+      "levels": [
+        {
+          "level": 1,
+          "actions": 240,
+          "undo": 0,
+          "reset": 1,
+          "won": false,
+          "trace": "ba356ae7f1416dcf428b448c788b81cc621c55cd867353608ab2b1caad1217f4",
+          "tickets": "647c356b55e079dcd9c7c4ea9097b42e876721ae0b7912ebf57ecd09d2bec6e9",
+          "elapsedMs": 118765
+        }
+      ],
+      "peakKiB": 1791988
+    },
+    {
+      "code": "SS14",
+      "cap": 240,
+      "pilot": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "reference": {
+        "credit": 1,
+        "actions": 428,
+        "wonCost": 188,
+        "levels": [
+          [
+            188,
+            0,
+            0,
+            1
+          ],
+          [
+            240,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "common": {
+        "credit": 1,
+        "actions": 244,
+        "wonCost": 188,
+        "levels": [
+          [
+            188,
+            0,
+            0,
+            1
+          ],
+          [
+            56,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "reason": null,
+      "error": "Native retained state requires explicit JSON values Start a new reasoning session to continue.",
+      "nextPilotCommand": {
+        "level": 2,
+        "action": [
+          6,
+          39,
+          18
+        ],
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:245:frame:d24a5550485cffca",
+        "strategy": "verify_controller_for_cooperative_coverage",
+        "reader": "sic_observed_actor_composition"
+      },
+      "first": null,
+      "firstObservationChange": null,
+      "sameTrace": null,
+      "sameTickets": null,
+      "readers": {
+        "sic_test_opening_sprite_contact": 1,
+        "sic_observed_actor_composition": 243
+      },
+      "observationsWithQuestions": {
+        "C01": 179,
+        "C02": 179,
+        "C08": 9
+      },
+      "atAction": {
+        "C01": 179,
+        "C02": 179
+      },
+      "firstExamples": {
+        "C01": {
+          "at": 1,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1539cb57c93ca51c",
+          "evidence": [
+            [
+              "marque",
+              "50,8,50,8",
+              "0,8,0,0,8"
+            ],
+            [
+              "marque",
+              "52,8,52,8",
+              "0,8,0,0,8"
+            ]
+          ]
+        },
+        "C02": {
+          "at": 1,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:1539cb57c93ca51c",
+          "evidence": [
+            [
+              "répétition",
+              "[\"0,8,0,0,8\",2]"
+            ],
+            [
+              "place",
+              "[\"0,8,0,0,8\",2]",
+              "54,8,54,8"
+            ],
+            [
+              "vide",
+              "54,8,54,8"
+            ]
+          ]
+        }
+      },
+      "comparisonByLevel": [
+        {
+          "level": 1,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [
+            "C01",
+            "C02"
+          ],
+          "opened": [
+            "C01",
+            "C02"
+          ]
+        },
+        {
+          "level": 2,
+          "samePhysicalTrace": null,
+          "samePlanTrace": null,
+          "firstQuestionAtDispatch": [],
+          "opened": [
+            "C01",
+            "C02"
+          ]
+        }
+      ],
+      "relationCounts": {
+        "C01": {
+          "activated": 2,
+          "proposed": 0,
+          "applied": 0,
+          "confirmed": 0,
+          "contradicted": 0
+        },
+        "C02": {
+          "activated": 2,
+          "proposed": 0,
+          "applied": 0,
+          "confirmed": 0,
+          "contradicted": 0
+        }
+      },
+      "coverage": {
+        "geometricGaps": 2,
+        "matchingGroups": 1655,
+        "C01": 202,
+        "C02": 0,
+        "both": 0,
+        "complete": 0,
+        "justified": 0,
+        "conjectures": 0,
+        "conditional": 0,
+        "functional": 0,
+        "testable": 0,
+        "unknown": 0
+      },
+      "trace": "344268173767f9856062d36fcc73fc8b2f897765c07a254714dfe8a1cfdcd06f",
+      "tickets": "a2288d856e4b6797f58e55d57a0c381777f08583577d38ef654cefef99e1ab4f",
+      "memory": null,
+      "levels": [
+        {
+          "level": 1,
+          "actions": 188,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "e7fa503124153ee890e3bd745d50d8c2d516600942a8374fd9334f8882ef1463",
+          "tickets": "6c695b62d0a16448e141514788cd5bfd95209638268da5361ccbf6985135ae55",
+          "elapsedMs": 147117
+        },
+        {
+          "level": 2,
+          "actions": 56,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "344268173767f9856062d36fcc73fc8b2f897765c07a254714dfe8a1cfdcd06f",
+          "tickets": "a2288d856e4b6797f58e55d57a0c381777f08583577d38ef654cefef99e1ab4f",
+          "elapsedMs": 163320
+        }
+      ],
+      "peakKiB": null
+    },
+    {
+      "code": "SS15",
+      "cap": 240,
+      "pilot": "7c4173f1b7c32e4a22a112db024426698ba1d466",
+      "reference": {
+        "credit": 3,
+        "actions": 370,
+        "wonCost": 130,
+        "levels": [
+          [
+            47,
+            0,
+            0,
+            1
+          ],
+          [
+            34,
+            0,
+            0,
+            1
+          ],
+          [
+            49,
+            0,
+            0,
+            1
+          ],
+          [
+            240,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "common": {
+        "credit": 0,
+        "actions": 240,
+        "wonCost": 0,
+        "levels": [
+          [
+            240,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "reason": "level_action_budget",
+      "first": {
+        "step": 1,
+        "prior": {
+          "level": 1,
+          "action": [
+            6,
+            18,
+            21
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+          "strategy": "compare_visible_motion_hypotheses",
+          "reader": "sic_observed_actor_composition"
+        },
+        "now": {
+          "level": 1,
+          "action": [
+            1,
+            null,
+            null
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+          "strategy": "calibrate_actor_action",
+          "reader": "sic_observed_actor_composition"
+        },
+        "questions": [],
+        "sameInput": true
+      },
+      "firstObservationChange": 2,
+      "sameTrace": false,
+      "sameTickets": false,
+      "readers": {
+        "sic_observed_actor_composition": 240
+      },
+      "observationsWithQuestions": {},
+      "atAction": {},
+      "firstExamples": {},
+      "comparisonByLevel": [
+        {
+          "level": 1,
+          "samePhysicalTrace": false,
+          "samePlanTrace": false,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        }
+      ],
+      "relationCounts": {},
+      "coverage": {
+        "geometricGaps": 0,
+        "matchingGroups": 883,
+        "C01": 240,
+        "C02": 0,
+        "both": 0,
+        "complete": 0,
+        "justified": 0,
+        "conjectures": 0,
+        "conditional": 0,
+        "functional": 0,
+        "testable": 0,
+        "unknown": 0
+      },
+      "trace": "bde5f775e87921701010cda59280b681142d746c6698962be5b1741fee63f43b",
+      "tickets": "399720242d7c0027b075d2db378fff5daae0a5d06035565524780742438f5440",
+      "memory": "38b64b7b0324270c1e45d3dac31a03fbcee52673242540984943786e273b6f37",
+      "levels": [
+        {
+          "level": 1,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "bde5f775e87921701010cda59280b681142d746c6698962be5b1741fee63f43b",
+          "tickets": "399720242d7c0027b075d2db378fff5daae0a5d06035565524780742438f5440",
+          "elapsedMs": 138219
+        }
+      ],
+      "peakKiB": 1194824
+    },
+    {
+      "code": "PRSM",
+      "cap": 150,
+      "pilot": "1e133b954e8121459127a2ada353ba45e8a77d04",
+      "reference": {
+        "credit": 6,
+        "actions": 28,
+        "wonCost": 28,
+        "levels": [
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            7,
+            0,
+            0,
+            1
+          ],
+          [
+            5,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "common": {
+        "credit": 6,
+        "actions": 28,
+        "wonCost": 28,
+        "levels": [
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1
+          ],
+          [
+            7,
+            0,
+            0,
+            1
+          ],
+          [
+            5,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "reason": "target_levels_completed",
+      "first": null,
+      "firstObservationChange": null,
+      "sameTrace": true,
+      "sameTickets": true,
+      "readers": {
+        "sic_measure_and_match": 28
+      },
+      "observationsWithQuestions": {},
+      "atAction": {},
+      "firstExamples": {},
+      "comparisonByLevel": [
+        {
+          "level": 1,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 2,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 3,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 4,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 5,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        },
+        {
+          "level": 6,
+          "samePhysicalTrace": true,
+          "samePlanTrace": true,
+          "firstQuestionAtDispatch": [],
+          "opened": []
+        }
+      ],
+      "relationCounts": {},
+      "coverage": {
+        "geometricGaps": 0,
+        "matchingGroups": 1012,
+        "C01": 28,
+        "C02": 0,
+        "both": 0,
+        "complete": 0,
+        "justified": 0,
+        "conjectures": 0,
+        "conditional": 0,
+        "functional": 0,
+        "testable": 0,
+        "unknown": 0
+      },
+      "trace": "878ecf370115509b9b81e3fd22a06444de0da6bd94a81870f0a17629fd34a2f5",
+      "tickets": "8332f23e9848d83036128aefae53ea3f18067d35110ec15817ed3328607c3c21",
+      "memory": "5305002bd1e0b7a5b0f90c6ba725f92d2085508d9cf1429b35f562d4194f0730",
+      "levels": [
+        {
+          "level": 1,
+          "actions": 4,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "9aafb931e038de2d466a42e4e83da4f80cb98b3300991a959efd92af7319ba25",
+          "tickets": "a1c754efa20844382acbf94fd7e4cf64995b7472f39bd68edaa087be85daa413",
+          "elapsedMs": 6566
+        },
+        {
+          "level": 2,
+          "actions": 4,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "32ca2b3ff32627a38d85bf5d86f41beda79d2412296da5d650dc8870c7699403",
+          "tickets": "5e3cc600c792e03822d456ee1f7e6e8ce73060f85595185a780b262c7b1e5860",
+          "elapsedMs": 12987
+        },
+        {
+          "level": 3,
+          "actions": 4,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "c7e5b8dd8ea4a67d0117d56656166bd00721fc744392d6490a38430064f01ea5",
+          "tickets": "2d7fdc8137987e9d42eb4bce0f77a947e5e344cd5c055a7176b217ce0fb223cf",
+          "elapsedMs": 19146
+        },
+        {
+          "level": 4,
+          "actions": 4,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "fbbcce5422adacb13bff90a34e1842991fe4af2be147422f04da92b554761bff",
+          "tickets": "a2b810258aaab6074534c087c6c4dacbb3882ded27dd24ef38b39de07b8095c7",
+          "elapsedMs": 26043
+        },
+        {
+          "level": 5,
+          "actions": 7,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "e299b12a087f7bfebc4178cda783988ed2d2dd4fd033ccf947d9bf1b1af12212",
+          "tickets": "5ddf1fd7a5ee1d03e668b0b5d8f0c3943bb77f3d5778681be618efcf36c8c92b",
+          "elapsedMs": 36861
+        },
+        {
+          "level": 6,
+          "actions": 5,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "878ecf370115509b9b81e3fd22a06444de0da6bd94a81870f0a17629fd34a2f5",
+          "tickets": "8332f23e9848d83036128aefae53ea3f18067d35110ec15817ed3328607c3c21",
+          "elapsedMs": 45021
+        }
+      ],
+      "peakKiB": 999156
+    }
+  ]
+}

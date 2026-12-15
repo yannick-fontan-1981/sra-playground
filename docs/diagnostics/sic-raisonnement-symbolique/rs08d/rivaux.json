@@ -1,0 +1,96 @@
+[
+  {
+    "code": "SS13",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+    "models": 2,
+    "contrasts": [
+      {
+        "trial": "projection",
+        "cost": 1,
+        "pairs": 1,
+        "worst": 1,
+        "outcomes": 2
+      }
+    ],
+    "preferred": [
+      "projection"
+    ],
+    "direct": [
+      "projection"
+    ],
+    "retained": [
+      "reflet"
+    ],
+    "observed": "0|258,388|194,396,643",
+    "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:df5a1ed0fbab5b37",
+    "firstCommands": [
+      {
+        "id": 5
+      }
+    ],
+    "nativeQuestions": [
+      "C01",
+      "C02"
+    ]
+  },
+  {
+    "code": "SS15",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+    "models": 7,
+    "contrasts": [
+      {
+        "trial": "1/-1",
+        "cost": 2,
+        "pairs": 10,
+        "worst": 5,
+        "outcomes": 2
+      },
+      {
+        "trial": "1/-64",
+        "cost": 2,
+        "pairs": 10,
+        "worst": 5,
+        "outcomes": 2
+      },
+      {
+        "trial": "1/1",
+        "cost": 2,
+        "pairs": 14,
+        "worst": 4,
+        "outcomes": 3
+      },
+      {
+        "trial": "1/64",
+        "cost": 2,
+        "pairs": 10,
+        "worst": 5,
+        "outcomes": 2
+      }
+    ],
+    "preferred": [
+      "1/1"
+    ],
+    "direct": [
+      "1/1"
+    ],
+    "retained": [
+      "champ-collectif",
+      "champ"
+    ],
+    "observed": "1|194,390|392",
+    "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+    "firstCommands": [
+      {
+        "id": 6,
+        "data": {
+          "x": 18,
+          "y": 21
+        }
+      },
+      {
+        "id": 4
+      }
+    ],
+    "nativeQuestions": []
+  }
+]

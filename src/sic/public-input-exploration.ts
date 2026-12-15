@@ -40,6 +40,7 @@ import { componentCenterPoint } from './interior-shape-targets.ts';
 import { compareControls } from './control-memory.ts';
 import type { SeriesSource } from './functional-memory.ts';
 import { checkSeries, compareSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
+import { rankInputTrials, type InputTrial } from './input-trial-evidence.ts';
 import { compareVisibleRole } from './visible-relations.ts';
 import { compareProbeClasses, visibleControl, type ResponseSource, type Control } from './coherence-probe.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
@@ -61,7 +62,8 @@ import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesP
   type PullCircuitBinding, type PullCircuitPlan, type PullKnowledge } from './observed-pull-circuits.ts';
 import { describeCoveragePullReturn, describePullCircuitReturn, explainCoverageMovementStep, explainPullCircuitStep,
   observePullCircuitCompletion, observePullCircuitInteraction } from './pull-circuit-explanation.ts';
-import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
+import { retainConversion, type Conversion } from './inner-voice-conversion.ts';
+import { fieldControlPhases, fieldReserveReview, measureFieldConversion, admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
   fieldResourceRestored, observeFieldCarry, observeFieldCarryAnimation, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
   type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
   type FieldResourceLoss } from './observed-field-carry.ts';
@@ -73,7 +75,7 @@ import { bindContactPullSeries, checkContactPrediction, chooseContactExperiment,
   contactPullReturn, observeContactExperiment, type ContactExperiment, type ContactMemory } from './contact-transfer.ts';
 import { assessPressurePlan, choosePressureReserve, observePressureReserve, retainPressureReserve,
   type PressurePlan, type PressureReserve } from './observed-pressure-reserve.ts';
-import { sicObservedGameOver, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
+import { sicObservedGameOver, sicObservedWeightShortage, sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
 import { chooseObservedClickFocus, type ObservedClickFocus } from './observed-click-focus.ts';
 import { chooseJointInput, observeJointInput, type JointProposal, type ObservedJointInput } from './observed-joint-input.ts';
 import { chooseReferenceSearch, observeReferenceView, type ReferenceView } from './observed-reference-search.ts';
@@ -169,6 +171,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   reflectiveSelection?: { outline: LandingOutline; frame: string; trigger: string; outlineColor: string; evidence: string };
   reflectiveRoster?: ObservedMechanism;
   fieldCarry?: FieldCarryMemory;
+  fieldConversion?: Conversion;
   fieldCarryMarks?: FieldCarryPlan['marks'];
   fieldCarryRefuted?: true;
   fieldCompositionsTested?: string[];
@@ -787,7 +790,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
   const interruptedWalks = new WeakMap<Proposal, { ref: string; focus: NonNullable<ReturnType<typeof reviewInterruptedWalk>['focus']> }>();
   function fieldCarryForEpoch(epoch: number) {
     if (!state.fieldCarry || state.epoch === epoch) return state.fieldCarry;
-    const { supportAt: _supportAt, seenFloor: _seenFloor, gateReturns: _gateReturns, ...retained } = state.fieldCarry;
+    const { supportAt: _supportAt, seenFloor: _seenFloor, gateReturns: _gateReturns, releases: _releases, ...retained } = state.fieldCarry;
     return retained;
   }
   function enterEpoch(epoch: number): void {
@@ -859,7 +862,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     if (before.level_epoch !== after.level_epoch || before.state !== after.state) return;
     const prior = fieldCarryForEpoch(before.level_epoch);
     const knownMarks = marks ?? (state.epoch === before.level_epoch ? state.fieldCarryMarks : undefined);
-    const next = observeFieldCarry(prior, rows, afterRows, command, after.observation_ref, before.available_action_refs, knownMarks);
+    const next = observeFieldCarry(prior, rows, afterRows, command, after.observation_ref, before.available_action_refs, knownMarks, before.observation_ref);
     if (next && next !== state.fieldCarry) {
       enterEpoch(before.level_epoch);
       state.fieldCarry = next;
@@ -898,7 +901,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: plan.evidence };
     const id = `field-carry:${need.id}`;
     const explanations = explainFieldCarrySteps(plan, rows);
-    return { status: 'proposed', kind: publicInputExplorationId, actions, fieldCarryPlan: plan,
+    const phases = fieldControlPhases(publicInputExplorationId, ref, plan);
+    return { status: 'proposed', kind: publicInputExplorationId, actions, fieldCarryPlan: plan, ...(phases ? { phasePlan: phases } : {}),
       source: explorationKey(observation, rows), candidates: inputs.map(commandKey), needId: need.id,
       steps: plan.steps.map((step, index) => ({ action: step.action, expected_after: pushAccessBox(step.after.actor, 3),
         resolutionExplanation: explanations[index] })),
@@ -1153,7 +1157,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const ref = observation.observation_ref;
       const nonPoint = inputs.filter(command => /^ACTION[1-5]$/.test(command.action_ref));
       const panel = nonPoint.length > 1 && observation.available_action_refs.includes('ACTION6') ? visibleCommandPanel(rows) : null;
-      const pressure = !panel ? choosePressureReserve(local.pressureReserve, local.travel, rows, nonPoint) : undefined;
+      const pressure = !panel ? choosePressureReserve(local.pressureReserve, local.travel, rows, nonPoint, observation.observation_ref) : undefined;
       const pressureKey = pressure?.command.action_ref;
       const recalledJoint = state.jointTransfer?.epoch === observation.level_epoch - 1 ? state.jointTransfer.measured : undefined;
       const joint = fallback && !panel && !pressure ? chooseJointInput(local.jointInput ?? recalledJoint, rows, nonPoint, remaining, !!recalledJoint) : undefined;
@@ -1191,7 +1195,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const attempted = new Set(local.transitions[source]?.map(edge => edge.action));
       const referenceSearch = fallback ? chooseReferenceSearch(local.referenceView, rows, inputs, attempted) : undefined;
       const linkedTarget = fallback && !nonPoint.length && observation.available_action_refs.includes('ACTION6')
-        ? chooseLinkedTarget(local.measuredLink, rows, attempted) : undefined;
+        ? chooseLinkedTarget(local.measuredLink, rows, attempted,observation.observation_ref) : undefined;
       const panelPreparation = fallback && !panel && nonPoint.length === 1 && observation.available_action_refs.includes('ACTION6')
         ? choosePanelPreparation(rows, nonPoint[0]!) : undefined;
       const entry = fallback && !panel && !panelPreparation && nonPoint.length === 1 && observation.available_action_refs.includes('ACTION6')
@@ -1253,7 +1257,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const canDiversifyDirection = keys.includes('ACTION5')
         || (keys.some(key => key === 'ACTION1' || key === 'ACTION2') && keys.some(key => key === 'ACTION3' || key === 'ACTION4'));
       const lastChange = local.lastChange?.destination === source ? local.lastChange : null;
-      const deferred = lastChange && canDiversifyDirection ? oppositeDirection[lastChange.action] : undefined;
+      const frame = execution?.relations;
+      const refusal = frame?.mode === 'active' && frame.ref === observation.observation_ref ? frame.defer : undefined;
+      const peer = frame?.mode === 'active' && frame.ref === observation.observation_ref ? frame.peer?.evaluation.selected : undefined;
+      const demoted = refusal && keys.includes(refusal.action) && keys.length > 1 ? refusal : undefined;
+      const deferred = demoted?.action ?? (lastChange && canDiversifyDirection ? oppositeDirection[lastChange.action] : undefined);
       const recheck = local.recheck && local.experiments < local.recheck.until ? local.recheck : null;
       const rememberedDirections = fallback && state.directionTransfer?.epoch === observation.level_epoch - 1
         && (stationaryClicks.length >= 2 || lastChange?.action.startsWith('ACTION6:'))
@@ -1380,6 +1388,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const memory=execution?.readFunctionalMemory?.();
       const foreign=memory?.series;
       let inputChoice: ObservedCommandChoice | undefined;
+      let inputTrial: InputTrial | undefined;
       const frontier = projectionOnly
         ? projected ?? (recalledJoint && jointKey ? { action: jointKey, probe: jointKey, depth: 0, first: null } : null)
         : outlineProbe ?? peerFrontier ?? (contextualCommand ? { action: contextualCommand, probe: contextualCommand, depth: walk?.route.length ?? 0, first: null }
@@ -1394,11 +1403,17 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ?? observedCommandFrontier(local.transitions, source, keys, budget,
           board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; },
           !panel && source === interfaceKey(observation)
-            ? tied => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect)
-              ?? (foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined)
-              ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange)
-              ?? compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates)
-              ?? compareVisibleRole(memory?.role, tied, candidates) : undefined));
+            ? tied => rankInputTrials(tied, peer?.edit.action, [
+                () => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect),
+                () => foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined,
+                () => compareProbeClasses(tied, candidates, local.transitions, source, lastChange),
+                () => compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates),
+                actual => compareVisibleRole(memory?.role, tied, candidates, actual ? execution?.recordRelationRead : undefined, observation.observation_ref),
+              ], execution?.relations ? evidence => {
+                inputTrial = { at: observation.observation_ref, ...evidence };
+                execution.recordRelationRead?.(evidence.rules,evidence.action);
+              } : undefined)
+            : undefined, peer?.edit.action));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
@@ -1440,7 +1455,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const stationaryClickRefs = recalledDirection && !panelBounds && !changedByClick
         ? stationaryClicks.slice(-2).map(edge => edge.evidence) : [];
       const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
-      const proof: [string, ...string[]] = [ref, ...(inputChoice?.discrimination
+      const proof: [string, ...string[]] = [ref, ...(peer && inputChoice?.relationChoice ? [peer.trial.fact.before] : []), ...(demoted && inputChoice ? [demoted.before] : []), ...(inputChoice?.discrimination
           ? [inputChoice.discrimination.ref, inputChoice.discrimination.evidence,
              ...('shift' in inputChoice.discrimination ? [inputChoice.discrimination.shift.before, inputChoice.discrimination.shift.after] : [])].filter(item=>item!==ref) : []),
         ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
@@ -1634,7 +1649,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           } : {}),
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
-      const inputExplanation = inputChoice &&
+      const inputExplanation = inputChoice && !inputChoice.relationChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
       const previousDirection = inputExplanation && frontier.depth === 0 && command.action_ref === inputChoice?.probe
@@ -1858,6 +1873,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(panelBounds ? { panel: panelBounds } : {}), ...(panelTest ? { panelTest: testKey(frontier.action) } : {}),
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
+        ...(inputTrial && inputTrial.action === frontier.action && !frontier.depth ? { inputTrial } : {}),
+        ...(peer && inputChoice?.relationChoice ? { relationSource: ref } : {}),
+        ...(demoted && inputChoice && !frontier.depth ? { relationDeferral: demoted.action } : {}),
         ...(inputChoice?.discrimination && 'shift' in inputChoice.discrimination ? {roleTest:inputChoice.discrimination} : {}),
         ...(inputChoice?.discrimination && 'extension' in inputChoice.discrimination ? { seriesTest: inputChoice.discrimination } : {}),
         ...(inputChoice && !frontier.depth && !panel && visibleControl(offer) ? { testedControl: visibleControl(offer) } : {}),
@@ -1965,7 +1983,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         if (tracked?.grid.annotatedMarks) {
           enterEpoch(before.level_epoch);
           state.travel = tracked;
-          const pressure = observePressureReserve(state.pressureReserve, tracked, rows, afterRows, command, after.observation_ref);
+          const pressure = observePressureReserve(state.pressureReserve, tracked, rows, afterRows, command, after.observation_ref, undefined,
+            {before:before.observation_ref, available:after.available_action_refs});
           if (pressure) state.pressureReserve = pressure;
         }
       }
@@ -2058,7 +2077,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'current_public_input_bound' : 'public_input_scope_changed' };
     },
-    async after(proposal, index, before, after, rows, afterRows) {
+    async after(proposal, index, before, after, rows, afterRows, _frames, undoAvailable, controls) {
       const scored = after.levels_completed > before.levels_completed;
       if (proposal.landingPeer && before.level_epoch === after.level_epoch) {
         const matched = selectionReachedPeer(afterRows, proposal.landingPeer);
@@ -2080,6 +2099,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       if (carry) {
         const matched = !carry.observe && checkFieldCarryReturn(carry, index, rows, afterRows);
         const observed = scored ? {} : { observed: describeFieldCarryReturn(carry, index, rows, afterRows, matched) };
+        if (!scored && carry.inventory && controls && index === 0) {
+          const returnReview = fieldReserveReview(carry, rows, afterRows, before, after, undoAvailable === true, controls.budget);
+          if (returnReview) return { matched: null, seal_prefix: true, returnReview, reason: 'local_carry_probe_observed', ...observed };
+        }
         if (carry.bridge?.probeAt === index) return { matched: scored || matched, seal_prefix: true,
           reason: matched || scored ? 'support_crossing_effect_observed' : 'support_crossing_effect_unconfirmed', ...observed };
         if (carry.composition?.at === index) return { matched: scored || matched, seal_prefix: true,
@@ -2310,6 +2333,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     async record(before, after, command, rows, afterRows, proposal, index, frames) {
       acquireFieldCarry(before, after, command, rows, afterRows, proposal.fieldCarryPlan?.marks);
       const carry = proposal.fieldCarryPlan;
+      if (carry?.inventory && index === 0) {
+        const observation = measureFieldConversion(carry, rows, afterRows, before, after);
+        if (observation) state.fieldConversion = observation.fact;
+      }
       let carryAnimation: ReturnType<typeof observeFieldCarryAnimation>;
       if (carry && !carry.observe && before.level_epoch === after.level_epoch) {
         const matched = checkFieldCarryReturn(carry, index, rows, afterRows);
@@ -2506,7 +2533,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           const view = observeReferenceView(state.referenceView, rows, afterRows, command, after.observation_ref);
           if (view) state.referenceView = view;
         } else {
-          const link = observeLink(state.measuredLink, rows, afterRows, command, after.observation_ref);
+          const link = observeLink(state.measuredLink, rows, afterRows, command, after.observation_ref,before.observation_ref);
           if (link) state.measuredLink = link;
         }
       }
@@ -2521,7 +2548,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const travel = before.available_action_refs.includes('ACTION5') ? annotateTravelMarks(measured, rows) : measured;
         if (travel) state.travel = travel;
         if (travel?.grid.annotatedMarks) {
-          const pressure = observePressureReserve(state.pressureReserve, travel, rows, afterRows, command, after.observation_ref, proposal.pressurePlan);
+          const pressure = observePressureReserve(state.pressureReserve, travel, rows, afterRows, command, after.observation_ref, proposal.pressurePlan,
+            {before:before.observation_ref, available:after.available_action_refs});
           if (pressure) state.pressureReserve = pressure;
         }
         if (before.available_action_refs.length === 4 && before.available_action_refs.every(input => /^ACTION[1-4]$/.test(input))) {
@@ -2634,7 +2662,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       state.lastChange = destination === source ? null : { destination, action, evidence: after.observation_ref,
         ...(clickEffect ? { clickEffect } : {}),
         ...(index === 0 && proposal.testedControl && proposal.selectedBox && changedWithin(rows, afterRows, proposal.selectedBox)
-          ? { response: { before: source, ref: before.observation_ref, control: proposal.testedControl } } : {}) };
+          ? { response: { before: source, ref: before.observation_ref, control: proposal.testedControl, box: proposal.selectedBox } } : {}) };
       const events: NativeRecord[] = motionReceipt ? [{ kind: 'sic_selected_piece_motion', ...motionReceipt }] : [];
       const reflected = command.action_ref === 'ACTION5' && before.frame_hash !== after.frame_hash && !proposal.landingOutline
         ? measureReflectedSupport(rows, afterRows, before.palette ?? []) : undefined;
@@ -2959,6 +2987,50 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { pieces: coverage.deadlock.bodies, marks: coverage.layout.marks, rejectedSurfaces: coverage.walls, assignmentPossible: false },
         [ref, ...coverage.refs]);
       return undefined;
+    },
+    stateAfterActionUndo(entry, { cause, observed, restored }) {
+      const fact = state.fieldConversion;
+      const measured = state.fieldCarry;
+      if (
+        cause !== sicReversibleProbe ||
+        !fact ||
+        !measured ||
+        observed.level_epoch !== restored.level_epoch ||
+        observed.level_epoch !== state.epoch ||
+        observed.frame_hash !== fact.change.returnedImage
+      )
+        return;
+      const acquired = retainConversion(
+        fact,
+        observed.observation_ref,
+        restored.observation_ref,
+        restored.frame_hash,
+      );
+      if (!acquired || !restored.available_action_refs.includes(acquired.action)) return;
+      const step = measured.controls[acquired.action];
+      if (
+        !step ||
+        step.ref !== observed.observation_ref ||
+        measured.supportRef !== step.ref ||
+        measured.support !== acquired.product
+      )
+        return;
+      // Only the direction and the observed change of role survive. The
+      // new support no longer exists. Carrying a weight intact still has
+      // to be witnessed separately on the restored board.
+      const earlier = entry as State;
+      const start = earlier.epoch === restored.level_epoch ? earlier : initial(restored.level_epoch);
+      const old = start.fieldCarry;
+      const fieldCarry: FieldCarryMemory = {
+        ...old,
+        profile: measured.profile,
+        controls: { ...old?.controls, [acquired.action]: step },
+        tried: [...new Set([...(old?.tried ?? []), acquired.action])],
+        support: acquired.product,
+        supportRef: step.ref,
+        acquired,
+      };
+      return { ...start, fieldCarry };
     },
     stateAfterLevelReset(observation, rows, entry, cause) {
       const { fieldLoss, fieldCarry, fieldConsumption } = state;

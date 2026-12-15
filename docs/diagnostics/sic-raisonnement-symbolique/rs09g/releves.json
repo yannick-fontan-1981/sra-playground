@@ -1,0 +1,316 @@
+[
+  {
+    "vacated": 22,
+    "filled": 24,
+    "site": "support/2/0",
+    "old": 7,
+    "width": 15,
+    "nextLoad": {
+      "step": 28,
+      "load": 11,
+      "oldFits": false,
+      "newFits": true
+    },
+    "predictions": [
+      {
+        "load": 11,
+        "oldFits": false,
+        "newFits": true
+      }
+    ],
+    "coverage": {
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:8d46312327e31b29",
+      "arrival": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:9a577082c5b85fdd",
+      "contact": "support/2/0",
+      "occupant": "width/7",
+      "substitute": "width/15",
+      "replaced": "confirmed",
+      "preserved": "confirmed",
+      "continuity": "contradicted",
+      "labels": [
+        {
+          "id": "occupied",
+          "trace": [
+            true,
+            false,
+            true
+          ],
+          "status": "contradicted",
+          "through": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:6d7f71b5af4a5e15",
+          "measured": 3,
+          "interruption": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:9a577082c5b85fdd",
+          "use": {
+            "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:486a67beedb97fd9",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:6d7f71b5af4a5e15",
+            "operation": "enter",
+            "prior": "contradicted",
+            "carried": true
+          }
+        }
+      ]
+    },
+    "noMiddle": "unknown"
+  },
+  {
+    "vacated": 24,
+    "filled": 26,
+    "site": "support/0/0",
+    "old": 15,
+    "width": 7,
+    "predictions": [
+      {
+        "load": 11,
+        "oldFits": true,
+        "newFits": false
+      }
+    ],
+    "coverage": {
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:925ee6b7a193416e",
+      "arrival": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:486a67beedb97fd9",
+      "contact": "support/0/0",
+      "occupant": "width/15",
+      "substitute": "width/7",
+      "replaced": "confirmed",
+      "preserved": "confirmed",
+      "continuity": "contradicted",
+      "labels": [
+        {
+          "id": "occupied",
+          "trace": [
+            true,
+            false,
+            true
+          ],
+          "status": "contradicted",
+          "through": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:385d72e7faae2e25",
+          "measured": 3,
+          "interruption": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:486a67beedb97fd9",
+          "use": {
+            "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:6d7f71b5af4a5e15",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:385d72e7faae2e25",
+            "operation": "release",
+            "prior": "contradicted",
+            "carried": false
+          }
+        }
+      ]
+    },
+    "noMiddle": "unknown"
+  },
+  {
+    "vacated": 36,
+    "filled": 38,
+    "site": "support/1/0",
+    "old": 7,
+    "width": 15,
+    "nextLoad": {
+      "step": 42,
+      "load": 11,
+      "oldFits": false,
+      "newFits": true
+    },
+    "predictions": [
+      {
+        "load": 19,
+        "oldFits": false,
+        "newFits": false
+      },
+      {
+        "load": 11,
+        "oldFits": false,
+        "newFits": true
+      }
+    ],
+    "coverage": {
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:7b23f06aaaa2f6a8",
+      "arrival": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:dfc222ab274f21e3",
+      "contact": "support/1/0",
+      "occupant": "width/7",
+      "substitute": "width/15",
+      "replaced": "confirmed",
+      "preserved": "confirmed",
+      "continuity": "contradicted",
+      "labels": [
+        {
+          "id": "occupied",
+          "trace": [
+            true,
+            false,
+            true
+          ],
+          "status": "contradicted",
+          "through": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+          "measured": 3,
+          "interruption": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:dfc222ab274f21e3",
+          "use": {
+            "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+            "operation": "enter",
+            "prior": "contradicted",
+            "carried": true
+          }
+        }
+      ]
+    },
+    "noMiddle": "unknown"
+  },
+  {
+    "vacated": 38,
+    "filled": 40,
+    "site": "support/0/1",
+    "old": 15,
+    "width": 7,
+    "predictions": [
+      {
+        "load": 19,
+        "oldFits": false,
+        "newFits": false
+      },
+      {
+        "load": 11,
+        "oldFits": true,
+        "newFits": false
+      }
+    ],
+    "coverage": {
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:a857867917b01674",
+      "arrival": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+      "contact": "support/0/1",
+      "occupant": "width/15",
+      "substitute": "width/7",
+      "replaced": "confirmed",
+      "preserved": "confirmed",
+      "continuity": "contradicted",
+      "labels": [
+        {
+          "id": "occupied",
+          "trace": [
+            true,
+            false,
+            true
+          ],
+          "status": "contradicted",
+          "through": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:1a746debdaa53fd4",
+          "measured": 3,
+          "interruption": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:ca90e6bef071e8d2",
+          "use": {
+            "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:d6da37882c56a7a7",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:1a746debdaa53fd4",
+            "operation": "release",
+            "prior": "contradicted",
+            "carried": false
+          }
+        }
+      ]
+    },
+    "noMiddle": "unknown"
+  },
+  {
+    "vacated": 52,
+    "filled": 54,
+    "site": "support/2/1",
+    "old": 7,
+    "width": 15,
+    "nextLoad": {
+      "step": 58,
+      "load": 11,
+      "oldFits": false,
+      "newFits": true
+    },
+    "predictions": [
+      {
+        "load": 11,
+        "oldFits": false,
+        "newFits": true
+      },
+      {
+        "load": 19,
+        "oldFits": false,
+        "newFits": false
+      }
+    ],
+    "coverage": {
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:2e8329d66cb72cf8",
+      "arrival": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:327e894404afbc0c",
+      "contact": "support/2/1",
+      "occupant": "width/7",
+      "substitute": "width/15",
+      "replaced": "confirmed",
+      "preserved": "confirmed",
+      "continuity": "contradicted",
+      "labels": [
+        {
+          "id": "occupied",
+          "trace": [
+            true,
+            false,
+            true
+          ],
+          "status": "contradicted",
+          "through": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+          "measured": 3,
+          "interruption": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:327e894404afbc0c",
+          "use": {
+            "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:7d971375e0f42643",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+            "operation": "enter",
+            "prior": "contradicted",
+            "carried": true
+          }
+        }
+      ]
+    },
+    "noMiddle": "unknown"
+  },
+  {
+    "vacated": 54,
+    "filled": 56,
+    "site": "support/1/0",
+    "old": 15,
+    "width": 7,
+    "predictions": [
+      {
+        "load": 11,
+        "oldFits": true,
+        "newFits": false
+      },
+      {
+        "load": 19,
+        "oldFits": false,
+        "newFits": false
+      }
+    ],
+    "coverage": {
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:c3eecca256d0b87c",
+      "arrival": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:7d971375e0f42643",
+      "contact": "support/1/0",
+      "occupant": "width/15",
+      "substitute": "width/7",
+      "replaced": "confirmed",
+      "preserved": "confirmed",
+      "continuity": "contradicted",
+      "labels": [
+        {
+          "id": "occupied",
+          "trace": [
+            true,
+            false,
+            true
+          ],
+          "status": "contradicted",
+          "through": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:61:frame:3c490535a7dd5448",
+          "measured": 3,
+          "interruption": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:7d971375e0f42643",
+          "use": {
+            "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:59:frame:a5bdf6225131700c",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:61:frame:3c490535a7dd5448",
+            "operation": "release",
+            "prior": "contradicted",
+            "carried": false
+          }
+        }
+      ]
+    },
+    "noMiddle": "unknown"
+  }
+]

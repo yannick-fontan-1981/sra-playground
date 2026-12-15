@@ -1,3 +1,4 @@
+import { preparationOrder } from './preparation-order.ts';
 import type { StagedMarkFacts } from './choice-structure-rationales.ts';
 import { locatedStagedMarkChoice, locatedSpanChoice, retainStagedMarksReturn, type StagedMarksReturn } from './staged-marks-clarity.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -9,7 +10,8 @@ import { observedCompletionFrame, observedTrackedRegions } from './completion-ev
 import { colorName } from './contact-discoveries.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
-import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, observedSpanPlacement, planSpan, readSpanPose, spanStock,
+import { observeIntervention, assessPersistence, type Intervention, type PersistenceTest } from './selective-dependence.ts';
+import { reconsiderSpan, assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, observedSpanPlacement, planSpan, readSpanPose, spanStock,
   type SpanLayout, type SpanMemory, type SpanPose, type SpanStep } from './supported-span.ts';
 
 export const stagedMarksId = 'sic_staged_marks';
@@ -25,9 +27,9 @@ type State = { epoch: number; model: Model; refs: string[]; resizeRef: string | 
 type Choice = { input: string; reason: string; target: NativeBox; click?: NativePoint; prepared?: true; why?: string; expected?: string;
   selectedMark?: NativeBox; otherMarks?: readonly NativeBox[]; alternatives?: readonly AgendaEntry[]; choiceFacts?: StagedMarkFacts };
 type MarksProposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
-type SpanState = { epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
+export type SpanState = { intervention?: Intervention | null; suspended?:boolean; epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
   refs: string[]; refused: boolean; stopped: boolean; distributed?: true; alignedAt?: { box: NativeBox; ref: string } | null };
-type SpanProposal = NativeProposal & { span: SpanState; pose: SpanPose; step: SpanStep; needId: string };
+type SpanProposal = NativeProposal & { dependence?: PersistenceTest; span: SpanState; pose: SpanPose; step: SpanStep; needId: string };
 type Proposal = MarksProposal | SpanProposal;
 const isSpan = (proposal: Proposal): proposal is SpanProposal => 'span' in proposal;
 
@@ -122,7 +124,7 @@ function reviewStagedMarkReturn({ choice, scene }: MarksProposal, confirmed: str
   return { reviewEvidence, resolutionObservation: retain(observed), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
-export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<State, 'model' | 'resizeRef' | 'rejected'>): Choice | null {
+export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<State, 'model' | 'resizeRef' | 'rejected'>, source = 'comparison'): Choice | null {
   const { model: { reference, donors }, resizeRef, rejected } = local;
   const contributors = donors.map(d => layers.find(layer => coversX(layer.box, d.mark) && layer.box[1] > d.box[3] && layer.marks.length === 1));
   const missing = donors.filter((_d, i) => !contributors[i]);
@@ -136,8 +138,12 @@ export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<Sta
       : `The mark at ${markPosition(source.mark)} is still missing from the placed layers and lies outside the outline. Click its source to line up a deposit test.`,
     expected: 'The outline moves and spans the selected source horizontally.' });
   if (missing.length) {
-    const next = missing.find(d => coversX(preview, d.mark)) ?? missing[0]!;
-    const covered = coversX(preview, next.mark);
+    const order = preparationOrder(missing, (donor, index) => [{
+      condition: 'aligned/' + donor.mark.join(','), producer: 'align/' + donor.box.join(','),
+      consumer: 'deposit/' + index, present: coversX(preview, donor.mark),
+    }], source);
+    if (!order) return null;
+    const next = order.option, covered = order.prerequisites.length === 0;
     const others = missing.filter(source => source !== next);
     const choice = covered ? confirm(next.box, 'Test a deposit aligned with a missing contribution',
       `The mark at ${markPosition(next.mark)} is still missing from the placed layers. The outline already spans the mark horizontally, so this source is ready for a deposit test.`,
@@ -201,11 +207,18 @@ async function spanProposal(
   span: SpanState, pose: SpanPose, observation: NativeObservation, rows: NativeRows,
   decide: NativeProgramHandle | undefined, execution?: NativeExecution,
 ): Promise<SpanProposal | null> {
+  const frame = execution?.relations;
+  const active = frame?.mode === 'active' && frame.ref === observation.observation_ref;
+  const revised = active ? (frame.span?.evaluation.selected ? frame.span.revised : undefined)
+    : span.intervention && !span.suspended && !span.stopped && !span.refused
+    ? reconsiderSpan(span.layout,pose,span.plan,span.placed,span.intervention,observation.observation_ref,
+      span.layout.slots.reduce((n,slot)=>n+spanStock(rows,slot),0)) : undefined;
+  if(revised)span={...span,plan:revised.plan};
   const beam = span.plan[span.placed];
   const step = beam && !span.stopped ? nextSpanStep(span.layout, pose, beam, span.refused) : null;
   if (!step || !observation.available_action_refs.includes(step.action)) return null;
   const { layout } = span, ref = observation.observation_ref;
-  const evidence: [string, ...string[]] = [ref, ...span.refs.filter(value => value !== ref)];
+  const evidence: [string, ...string[]] = [ref, ...new Set([...span.refs,...(revised?[revised.trial.fact.before]:[])].filter(value => value !== ref))];
   const mode = execution?.reasoningMode ?? 'assimilation';
   const placed = step.kind === 'place';
   const knownEdit = step.action === 'ACTION2' || step.action === 'ACTION6';
@@ -261,7 +274,7 @@ async function spanProposal(
         reason: span.refused ? 'The previous click failed to confirm the expected alignment.' : 'The outline only needs to move one grid unit.' });
     }
   }
-  return { status: 'proposed', kind: verifyCombinedMarksId, span, pose, step, needId: need.id, actions: [action],
+  return { status: 'proposed', kind: verifyCombinedMarksId, span, pose, step, ...(revised?{dependence:revised.trial}:{}), ...(active && revised ? { relationSource: ref } : {}), needId: need.id, actions: [action],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: { why, expected, evidence,
       choice: locatedSpanChoice({ kind: step.kind, width: pose.w, targetWidth: step.beam.w, x: pose.x, targetX: step.beam.x,
@@ -317,7 +330,7 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
       const local = prior ?? { epoch: observation.level_epoch, model, refs: [], resizeRef: null, rejected: [] };
       const scene = readStagedMarks(parts, model);
       if (!scene) return null;
-      const choice = chooseStagedMarkStep(scene, local);
+      const choice = chooseStagedMarkStep(scene, local, observation.observation_ref);
       if (!choice) return null;
       const ref = observation.observation_ref;
       const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(local.depositRef ? [local.depositRef] : [])].filter(v => v !== ref))];
@@ -395,11 +408,19 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
           ...(stock ? [{ label: `Stock for width ${step.beam.w}`, box: stock.box }] : [])];
         if (before.level_epoch === after.level_epoch) {
           const confirmed = assessSpanStep(span.layout, step, pose, first, second);
-          const nextPose = confirmed && step.kind !== 'place'
+          const nextPose = confirmed
             ? readSpanPose(geometricComponents(second), layout.pitch, layout.h * layout.pitch, layout.validPaint,
               { rows: second, slots: layout.slots }) : null;
-          const alignedAt = nextPose && same(nextPose.box, location) ? { box: nextPose.box, ref: after.observation_ref } : null;
-          planning = { ...span, placed: span.placed + Number(step.kind === 'place' && !!confirmed),
+          const alignedAt = step.kind!=='place' && nextPose && same(nextPose.box, location) ? { box: nextPose.box, ref: after.observation_ref } : null;
+          const units=(rows:NativeRows)=>layout.slots.reduce((n,slot)=>n+spanStock(rows,slot),0);
+          const actual=nextPose?[nextPose.x,nextPose.w,units(second)]:undefined;
+          const verdicts=proposal.dependence && assessPersistence(proposal.dependence,actual,!!confirmed);
+          const suspended=span.suspended||!!verdicts&&verdicts.selective!=='confirmed';
+          const intervention=actual && !suspended
+            ? observeIntervention(before.observation_ref,after.observation_ref,
+              step.point ? 'ACTION6:'+step.point.join(',') : step.action,[pose.x,pose.w,units(first)],actual)
+            : undefined;
+          planning = { ...span, intervention: intervention ?? null, suspended, placed: span.placed + Number(step.kind === 'place' && !!confirmed),
             refused: !!step.point && !confirmed, stopped: !confirmed && !step.point,
             refs: [...span.refs.slice(-5), after.observation_ref], alignedAt };
           if (confirmed && after.levels_completed === before.levels_completed) {

@@ -1,3 +1,7 @@
+import {assignmentEffect,assignmentResult} from './assignment-transaction.ts';
+import { rankQueueReserves } from './queue-reserves.ts';
+import type { Reserve } from './inner-voice-reserves.ts';
+import { queueQuestions, queueBalance, projectCompensation, assessCompensation } from './resource-questions.ts';
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { measureOrderedRecruitment } from '../logos-engine/v6-ordered-recruitment-geometry.ts';
 import { orderedRecruitmentAlternativesCooperative, orderedRecruitmentSummary } from '../logos-engine/v6-ordered-recruitment-projection.ts';
@@ -46,7 +50,7 @@ type Plan = { steps: Step[]; cost: number; survivors: number; trace: Duel[] };
 type Button = { point: NativePoint; type: number; value: number };
 type Lineup = { controlled: ReadonlyMap<number, string>; opposing: ReadonlyMap<number, string> };
 type State = { epoch: number; order: NativeBox[] | null; count: number; stopped: boolean; evidence: string[]; interactionRef?: string };
-type Proposal = NativeProposal & { order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean;
+type Proposal = NativeProposal & { assignment?: ReturnType<typeof assignmentEffect>;reserve:Reserve; balance?: ReturnType<typeof projectCompensation>; balanceRoom?: number; order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean;
   finalEncounter?: { room: number; survivors: number; types?: number[]; order?: string } };
 const empty = (epoch = 0): State => ({ epoch, order: null, count: 0, stopped: false, evidence: [] });
 const matches = (a: Encounter, b: Encounter | null) => b !== null && a.room === b.room && a.phase === b.phase
@@ -105,14 +109,19 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       if (local.stopped || local.count >= 32) return null;
       const scene = measureOrderedRecruitment(rows, local.order);
       if (!scene) return null;
+      const resources = queueQuestions(observation.observation_ref, scene.quota,
+        (scene.buttons as Button[]).map(button => 'ACTION6/' + button.point.join(',')));
+      const current = orderedRecruitmentSummary(scene) as Encounter;
+      const balance = projectCompensation(observation.observation_ref, resources, queueBalance, [current.quota, current.queue.length], 1);
       const [candidates, result] = await orderedRecruitmentAlternativesCooperative(scene, hypotheses, observation,
         Math.min(remaining, 32 - local.count), execution);
       if (result.truncated || !candidates.length) return null;
-      const plans = (candidates as Plan[]).filter(plan => plan.steps.length)
-        .sort((a, b) => a.cost - b.cost || b.survivors - a.survivors);
-      const best = plans[0];
-      if (!best) return null;
-      const offers = plans.filter(plan => plan.cost === best.cost && plan.survivors === best.survivors);
+      const ranked = rankQueueReserves(observation.observation_ref, current, Math.min(remaining, 32 - local.count),
+        (candidates as Plan[]).filter(plan => plan.steps.length), balance);
+      if (!ranked) return null;
+      const plans = ranked.supported.map(p => p.route);
+      const best = plans[0]!;
+      const offers = ranked.ties.map(p => p.route);
       const move = best.steps[0]!;
       if (offers.some(plan => JSON.stringify(plan.steps[0]) !== JSON.stringify(move))) return null;
       const command: NativeCommand = { action_ref: move.action.action_ref, data: move.action.data ?? {} };
@@ -120,6 +129,8 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const ref = observation.observation_ref;
       const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(local.interactionRef ? [local.interactionRef] : [])].filter(item => item !== ref))];
       const engage = move.kind === 'engage';
+      const assignment=!engage && move.projected_context ? assignmentEffect(observation,command,scene,move.projected_context):undefined;
+      if(!engage&&!assignment)return null;
       const situation = { eligibleProbe: engage && !local.interactionRef, routeSupported: !engage,
         knownInteraction: engage && !!local.interactionRef, mode: execution?.reasoningMode ?? 'exploration' };
       const decision = learns ? await choose?.run({ situation }, { signal: execution?.signal }) : null;
@@ -140,7 +151,6 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `ordered-replenishment:${need.id}`, actions = [command];
       const binding = point ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
-      const current = orderedRecruitmentSummary(scene) as Encounter;
       const buttons = scene.buttons as Button[];
       const selectedColor = point ? buttons.find(button => button.point[0] === point[0] && button.point[1] === point[1])?.value : undefined;
       const selectedPiece = selectedColor === undefined ? 'this piece' : `the ${colorName(selectedColor, observation.palette ?? [])} piece`;
@@ -196,7 +206,8 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const choice = family === orderedReplenishmentId
         ? replenishmentClarityRationale({ ...choiceFacts, clarity: replenishmentClarityContext(scene as Parameters<typeof replenishmentClarityContext>[0], best, finalEncounter?.types) }, evidence)
         : replenishmentChoiceRationale(choiceFacts, evidence);
-      return { status: 'proposed', kind: family, actions, order: scene.order, prediction: move.projected_context, needId: need.id, local,
+      return { status: 'proposed', kind: family, actions, resources, reserve: ranked.best.reserve,...(assignment?{assignment}:{}),
+        ...(balance && !engage ? { balance, balanceRoom: current.room } : {}), order: scene.order, prediction: move.projected_context, needId: need.id, local,
         ...(finalEncounter ? { finalEncounter } : {}),
         ...(decision ? { engage, sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation } } : {}),
@@ -215,12 +226,21 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'ordered_encounter_bound' : 'ordered_encounter_changed' };
     },
-    after(proposal, _index, before, after, _first, second) {
+    after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       const scene = measureOrderedRecruitment(second, proposal.order);
-      const matched = !!scene && matches(orderedRecruitmentSummary(scene) as Encounter, proposal.prediction);
-      return { matched, seal_prefix: true, reason: matched ? 'ordered_encounter_confirmed' : 'ordered_encounter_contradicted' };
+      const actual = scene ? orderedRecruitmentSummary(scene) as Encounter : null;
+      const transaction=proposal.assignment?assignmentResult(proposal.assignment,before,after,proposal.actions[0]!,
+        measureOrderedRecruitment(first,proposal.order),scene):undefined;
+      const feedback=transaction?{resolutionObservation:{transaction}}:{};
+      const matched = !!actual && matches(actual, proposal.prediction)&&(!proposal.assignment||
+        (transaction?.verdicts.receipt==='confirmed'&&!transaction.refuted));
+      const balanceResult = assessCompensation(proposal.balance, actual && actual.room === proposal.balanceRoom
+        ? [actual.quota, actual.queue.length] : null);
+      if (!matched && balanceResult === 'contradicted')
+        return { ...feedback,matched: false, seal_prefix: true, reason: 'allocation_balance_contradicted' };
+      return { ...feedback,matched, seal_prefix: true, reason: matched ? 'ordered_encounter_confirmed' : 'ordered_encounter_contradicted' };
     },
     record(before, after, command, _first, second, proposal, _index, frames) {
       const piecesSeen = (line: readonly { type: number; value: number }[]) =>
@@ -257,7 +277,10 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const scene = measureOrderedRecruitment(second, proposal.order), local = proposal.local;
       const actual = scene ? orderedRecruitmentSummary(scene) as Encounter : null;
-      const matched = !!actual && matches(actual, proposal.prediction);
+      const transaction=proposal.assignment?assignmentResult(proposal.assignment,before,after,command,
+        measureOrderedRecruitment(_first,proposal.order),scene):undefined;
+      const matched = !!actual && matches(actual, proposal.prediction)&&(!proposal.assignment||
+        (transaction?.verdicts.receipt==='confirmed'&&!transaction.refuted));
       state = { ...local, order: proposal.order, count: local.count + 1, stopped: !matched,
         ...(proposal.engage && matched ? { interactionRef: after.observation_ref } : {}),
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
@@ -275,7 +298,7 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
           : 'The returned board leaves the forecast order unverified. SIC ends this plan to measure the new arrangement.';
       const room = scene?.rooms[scene.current];
       return { events: [], reviewEvidence, ...(matched && room && actual ? { resolutionObservation: {
-        ...refs, frame: null, room: actual.room, queue: piecesSeen(room.left),
+        ...refs, ...(transaction?{transaction}:{}),frame: null, room: actual.room, queue: piecesSeen(room.left),
         enemy: piecesSeen(room.right), quota: actual.quota, phase: actual.phase,
       } } : {}) };
     },

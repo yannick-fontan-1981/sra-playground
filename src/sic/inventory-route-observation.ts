@@ -1,3 +1,4 @@
+import { recognizeEnclosure } from './recognized-enclosure.ts';
 import { complements, current_goal_witnesses } from '../logos-engine/v6-inventory-boundary.ts';
 import { display_matches, normalized, reverse_transfer, world_complements } from '../logos-engine/v6-inventory-contrast.ts';
 import { _unique_action_conditioned_control_centered_grid_candidate, box, detect_components, patch } from '../logos-engine/v6-inventory-measurements.ts';
@@ -10,7 +11,7 @@ type Link = { source_cell: NativePoint; target_cell: NativePoint; source_mask: n
 type ActorTemplate = { relativeBox: NativeBox; pixels: NativeRows };
 export type InventoryEvidence = { actor: string; slot: Slot; pitch: number; travel: number[]; scoredPattern: number[];
   controls: Record<string, NativePoint>; meter: Gauge; before: string; after: string; recharge?: number; interaction?: string };
-export type InventoryRouteScene = { map: InventoryRouteMap; actor: string; boxes: NativeBox[];
+export type InventoryRouteScene = { enclosure?: ReturnType<typeof recognizeEnclosure>; map: InventoryRouteMap; actor: string; boxes: NativeBox[];
   links: Link[]; slot: Slot; slots?: Slot[]; meter: Gauge; moves: { input: string; delta: NativePoint }[]; interaction: string; actorTemplate?: ActorTemplate;
   opaqueSlotInk?: number };
 type GridCell = { row: number; col: number; bbox: { left: number; top: number; right: number; bottom: number };
@@ -87,20 +88,22 @@ export function readInventoryRoute(rows: NativeRows, observation: NativeObservat
     if (opaqueSlotInk === undefined) return null;
     slot = remembered;
   }
-  const width = slot.bounds[2] - slot.bounds[0] + 1;
+  const enclosure = opaqueSlotInk === undefined
+    ? recognizeEnclosure(slot, observation.observation_ref, rows, observation.entities) : undefined;
+  if (opaqueSlotInk === undefined && !enclosure) return null;
+  const [left, top, right, bottom] = enclosure?.bounds ?? slot.bounds;
+  const dx = right - left, dy = bottom - top;
   const frames = observation.entities.filter(entity => {
     const [l, t, r, b] = entity.bbox;
-    return t >= slot.bounds[1] && r - l === width - 1 && b - t === width - 1
-      && entity.area === 4 * (width - 1) && entity.mask.every(([x, y]) => x === 0 || y === 0 || x === width - 1 || y === width - 1);
+    return t >= top && r - l === dx && b - t === dy
+      && entity.area === 2 * (dx + dy) && entity.mask.every(([x, y]) => x === 0 || y === 0 || x === dx || y === dy);
   });
-  const primary = frames.find(frame => inside(frame.bbox, slot.bounds));
-  if (opaqueSlotInk === undefined ? !primary : frames.some(frame => !inside(frame.bbox, slot.bounds))) return null;
-  const emptyFrame = primary ? patch(rows, primary.bbox) : slot.pixels;
+  if (opaqueSlotInk !== undefined && frames.some(frame => !inside(frame.bbox, slot.bounds))) return null;
+  if (enclosure) slot = { bounds: enclosure.bounds, pixels: patch(rows, enclosure.bounds), evidence: observation.observation_ref };
   const slots = frames.length <= 1 ? [slot] : frames.map(({ bbox: bounds }) => ({
     bounds, pixels: patch(rows, bounds), evidence: observation.observation_ref,
   })).sort((a, b) => a.bounds[0] - b.bounds[0]);
-  if (slots.length > 1 && !slots.every(candidate => candidate.bounds[1] === primary!.bbox[1]
-    && same(candidate.pixels, emptyFrame))) return null;
+  if (slots.length > 1 && !slots.every(candidate => candidate.bounds[1] === top && same(candidate.pixels, slot.pixels))) return null;
   const actors = observation.entities.filter(entity => entity.signature === memory.actor);
   if (actors.length !== 1) return null;
   const actor = actors[0]!.bbox;
@@ -168,7 +171,7 @@ export function readInventoryRoute(rows: NativeRows, observation: NativeObservat
     && Math.abs(delta[0]) + Math.abs(delta[1]) === 1 ? [{ input, delta }] : []);
   if (goal < 0 || at < 0 || position.objects.some((node, index) => node < 0 && index !== carriedKey)
     || new Set(moves.map(move => pointKey(move.delta))).size !== 4) return null;
-  const scene: InventoryRouteScene = { map: { nodes, goal, recharge, ...(sharedKeys ? { gateKeys, reusable } : {}) },
+  const scene: InventoryRouteScene = { ...(enclosure ? { enclosure } : {}), map: { nodes, goal, recharge, ...(sharedKeys ? { gateKeys, reusable } : {}) },
     actor: memory.actor, boxes, links, slot: slots.length === 1 ? slot : slots[0]!, meter, moves, interaction,
     ...(opaqueSlotInk === undefined ? {} : { opaqueSlotInk }),
     ...(slots.length > 1 ? { slots } : {}) };

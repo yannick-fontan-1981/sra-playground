@@ -1,0 +1,5 @@
+# RS-06C · Produire un réglage ou le préserver
+
+Reconstruire depuis la seule vue initiale les conditions d’utilisation de deux commandes. Déduire l’ordre qui satisfait les conditions du consommateur. Si le réglage courant est inconnu, si le changement ne peut pas produire la condition ou si les deux ordres sont admissibles, suspendre la préférence. Contrôler séparément la disparition de la preuve de l’état actuel, de l’effet de la commande et du besoin.
+
+Appliquer au banc de RS-06B avec les deux commandes proposées dans les deux sens. Établir la préférence avant de lire le résultat. Garder visibles les cas auxquels le lecteur de palette ne s’applique pas. Un cas sans préférence conserve l’ordre d’origine pour le calcul du coût de compatibilité. Les quatre niveaux pertinents de HOLE sont connus. Ils vérifient l’explication et le maintien des résultats, sans servir de transfert indépendant. Comparer aux deux ordres fixes et à la règle directe informée qui connaît également l’état et le besoin.

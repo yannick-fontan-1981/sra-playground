@@ -1,9 +1,11 @@
+import {pairPreparations,type Pair} from './inner-voice-paired-test.ts';
+
 // Plan two preparations from the same observation. They differ only in the last
 // motion of the first subject. The second subject then receives the same input.
 export type RoleSite = readonly [number, number];
 export type MeasuredMotor = {input: string; dx: number; dy: number; ref: number};
 export type RoleStep = {input: string; site: RoleSite};
-export type OccupancyExperiment = {occupied: RoleStep[]; clear: RoleStep[]; test: MeasuredMotor; destination: RoleSite};
+export type OccupancyExperiment = {comparison?:Pair;occupied: RoleStep[]; clear: RoleStep[]; test: MeasuredMotor; destination: RoleSite};
 const key = (site: RoleSite) => site.join(',');
 
 export function planRoleOccupancy(
@@ -33,7 +35,12 @@ export function planRoleOccupancy(
         for(const clear of endings){
           if(key(clear.site)===key(destination))continue;
           const signature=[key(first),secondKey,...path.map(p=>p.input),occupied.input,clear.input,test.input].join('/');
-          if(!exclude.has(signature))return {occupied:[...path,occupied],clear:[...path,clear],test,destination};
+          if(exclude.has(signature))continue;
+          const setup=(step:RoleStep)=>({witness:test.input,settings:{
+            preparer:key(step.site), second:secondKey, target:key(destination),
+          }});
+          const comparison=pairPreparations('act','preparer',setup(occupied),setup(clear));
+          if(comparison)return {occupied:[...path,occupied],clear:[...path,clear],test,destination,comparison};
         }
       }
       for(const ending of endings)if(!visited.has(key(ending.site))){

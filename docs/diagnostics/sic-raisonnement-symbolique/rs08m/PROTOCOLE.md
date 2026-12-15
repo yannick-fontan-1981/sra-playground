@@ -1,0 +1,7 @@
+# RS-08M · Une interface transformable
+
+Sur la première image de HDLE L2, un corps à prise axiale peut atteindre une surface marquée en trois translations. Le témoin 08L sélectionne un autre acteur. Au geste 2 il se sépare de son objet, puis au troisième choix la recherche ne trouve aucun trajet complet. Aucune garde n’a refusé la préparation. Le lecteur exclut les surfaces à motif et ne reporte pas la translation axiale de même profil attestée au L1. Un retour au geste 138 révèle un changement de côté sans déplacement du corps.
+
+Sur les images publiques, une interaction hors support laisse la prise intacte. Une fois le corps sur un support, un même geste peut faire tourner l’appendice ou en ajouter un, selon le motif. Comparer les configurations locales avant et après à corps fixe, avec conservation des autres pièces. Ne compter un essai qu’après son retour. Le changement de forme sans déplacement est le rôle à apprendre. Une permutation ambiguë reste indécidable. Une absence d’effet, une translation concurrente ou une autre transformation contredisent la prévision dans le contexte testé.
+
+Réutiliser séparément la traduction des mouvements relatifs et la transformation liée au motif, à interface compatible. Relever le premier ticket qui cite le retour antérieur. Chercher le chemin depuis L1 en utilisant exclusivement les observations et les commandes disponibles. La préparation peut continuer jusqu’au premier inconnu ou à la contradiction. Vérifier deux transferts transformés, les contre-exemples, les crédits et la continuité des séries.

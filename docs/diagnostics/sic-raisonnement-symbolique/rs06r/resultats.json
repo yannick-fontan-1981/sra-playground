@@ -1,0 +1,266 @@
+{
+  "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+  "trace": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001",
+  "commands": 93,
+  "authority": 93,
+  "placements": 75,
+  "levels": [
+    {
+      "level": 1,
+      "actions": 8,
+      "agreement": 3,
+      "unavailable": 3,
+      "separation": 0,
+      "afterProof": 0
+    },
+    {
+      "level": 2,
+      "actions": 8,
+      "agreement": 1,
+      "unavailable": 2,
+      "separation": 1,
+      "afterProof": 2,
+      "witness": {
+        "step": 13,
+        "point": {
+          "x": 10,
+          "y": 54
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:3ff33bebb2065060",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:e38beb79f1bbe40f",
+        "initial": [
+          3,
+          3,
+          3
+        ],
+        "choices": [
+          {
+            "law": "sequence",
+            "cells": [
+              14,
+              3,
+              3
+            ]
+          },
+          {
+            "law": "column",
+            "cells": [
+              3,
+              14,
+              3
+            ]
+          }
+        ],
+        "measured": [
+          14,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "level": 3,
+      "actions": 15,
+      "agreement": 1,
+      "unavailable": 3,
+      "separation": 1,
+      "afterProof": 7,
+      "witness": {
+        "step": 22,
+        "point": {
+          "x": 10,
+          "y": 54
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:efbe68a5c88b0ea5",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:46f5d3320e8d7871",
+        "initial": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "choices": [
+          {
+            "law": "sequence",
+            "cells": [
+              14,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "law": "column",
+            "cells": [
+              3,
+              14,
+              3,
+              3
+            ]
+          }
+        ],
+        "measured": [
+          14,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "level": 4,
+      "actions": 20,
+      "agreement": 4,
+      "unavailable": 0,
+      "separation": 1,
+      "afterProof": 11,
+      "witness": {
+        "step": 37,
+        "point": {
+          "x": 10,
+          "y": 54
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:302635f2434f5e6e",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:1432e1c4582a33cd",
+        "initial": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "choices": [
+          {
+            "law": "sequence",
+            "cells": [
+              14,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "law": "column",
+            "cells": [
+              3,
+              14,
+              3,
+              3
+            ]
+          }
+        ],
+        "measured": [
+          14,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "level": 5,
+      "actions": 18,
+      "agreement": 5,
+      "unavailable": 0,
+      "separation": 1,
+      "afterProof": 9,
+      "witness": {
+        "step": 58,
+        "point": {
+          "x": 10,
+          "y": 54
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:96882a2d28afeb80",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:31a69dcbd8c5e5cd",
+        "initial": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "choices": [
+          {
+            "law": "sequence",
+            "cells": [
+              14,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "law": "column",
+            "cells": [
+              3,
+              14,
+              3,
+              3,
+              3
+            ]
+          }
+        ],
+        "measured": [
+          14,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "level": 6,
+      "actions": 24,
+      "agreement": 5,
+      "unavailable": 0,
+      "separation": 1,
+      "afterProof": 14,
+      "witness": {
+        "step": 76,
+        "point": {
+          "x": 16,
+          "y": 54
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:aed80e4733a91b68",
+        "initial": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "choices": [
+          {
+            "law": "sequence",
+            "cells": [
+              9,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "law": "column",
+            "cells": [
+              3,
+              3,
+              9,
+              3,
+              3
+            ]
+          }
+        ],
+        "measured": [
+          9,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    }
+  ]
+}

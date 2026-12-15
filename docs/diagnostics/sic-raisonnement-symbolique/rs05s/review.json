@@ -1,0 +1,106 @@
+[
+  {
+    "code": "GLOB",
+    "actions": 79,
+    "levels": 6,
+    "preview": [
+      77,
+      78
+    ],
+    "changed": []
+  },
+  {
+    "code": "CAVA",
+    "actions": 83,
+    "levels": 6,
+    "preview": [
+      8,
+      20
+    ],
+    "changed": []
+  },
+  {
+    "code": "PRTL",
+    "actions": 108,
+    "levels": 6,
+    "preview": [
+      7,
+      26,
+      39,
+      54,
+      75
+    ],
+    "changed": []
+  },
+  {
+    "code": "ZIPP",
+    "actions": 101,
+    "levels": 6,
+    "preview": [
+      24
+    ],
+    "changed": []
+  },
+  {
+    "code": "TN36",
+    "actions": 138,
+    "levels": 7,
+    "preview": [
+      20,
+      50,
+      72,
+      98
+    ],
+    "changed": []
+  },
+  {
+    "code": "GRIL",
+    "actions": 74,
+    "levels": 6,
+    "preview": [
+      40,
+      41,
+      42
+    ],
+    "changed": []
+  },
+  {
+    "code": "CWSE",
+    "actions": 195,
+    "levels": 6,
+    "preview": [
+      10
+    ],
+    "changed": []
+  },
+  {
+    "code": "TICT",
+    "actions": 58,
+    "levels": 6,
+    "preview": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "changed": []
+  },
+  {
+    "code": "HOLE",
+    "actions": 78,
+    "levels": 6,
+    "preview": [
+      31
+    ],
+    "changed": [
+      31
+    ]
+  },
+  {
+    "code": "HOLE",
+    "actions": 76,
+    "levels": 6,
+    "preview": [],
+    "changed": []
+  }
+]

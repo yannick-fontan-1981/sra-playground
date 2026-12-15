@@ -4,6 +4,7 @@ import { feedbackBorder, feedbackMatches, feedbackPalette, feedbackValues, initi
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseFromFeedback, feedbackChoiceFacts, feedbackChoiceModule } from './feedback-choice-card.ts';
+import { predictPlacement, recommendPlacement, reviewPlacement, type Placement, type PlacementProof } from './ordered-placement.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
@@ -23,13 +24,13 @@ const configuration: FeedbackConfiguration = { stages: [], allocation_orders: ['
   group_equivalent_trials: true, prune_dominated_trials: true, question: 'Separate the possible ordered answers' };
 type TrialPlan = { values: number[]; candidates: number; revealed: (number | null)[]; worstResidual?: number };
 type State = { layout: FeedbackLayout; active: FeedbackSlotRow | null; repeatable: boolean | null; submission: string | null;
-  history: FeedbackHistoryRow[]; blocked: string[]; evidence: string[]; stopped: boolean; plan?: TrialPlan;
+  history: FeedbackHistoryRow[]; blocked: string[]; evidence: string[]; stopped: boolean; placementProof?: PlacementProof; plan?: TrialPlan;
   openingForecast?: OpeningForecast; submissionProjection?: TrialPlan; submissionEvidence?: FeedbackSubmissionEvidence };
 type EntryEvidence = { completed: number; size: FeedbackLayout['size']; pitch: number; rowOffsets: number[];
   activeOffset: number; submit: string; proof: string[]; submissionEvidence?: FeedbackSubmissionEvidence };
 type Choice = { action: NativeCommand; value: number | null; prefix: number[]; candidates: number | null; trial: number[] | null;
   evaluatedTrials?: number; plan?: TrialPlan; continuedPlan?: true; feedbackRuleCount?: number; submissionControls?: string[] };
-type Proposal = NativeProposal & { local: State; choice: Choice; palette: [number, number][]; needId: string };
+type Proposal = NativeProposal & { local: State; choice: Choice; placements?: { row: FeedbackSlotRow; plan: Placement }[]; palette: [number, number][]; needId: string };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 function activePrefix(rows: NativeRows, layout: FeedbackLayout, active: FeedbackSlotRow) {
@@ -38,6 +39,33 @@ function activePrefix(rows: NativeRows, layout: FeedbackLayout, active: Feedback
   const selected = values.filter(value => value !== active.empty);
   return selected.every(value => layout.alphabet.includes(value)) &&
     equal(values, [...selected, ...Array(values.length - selected.length).fill(active.empty)]) ? selected : null;
+}
+
+// A positional insertion can leave holes. Every occupied cell must still
+// match the current control above it, including the original witness.
+function columnPrefix(rows: NativeRows, layout: FeedbackLayout, active: FeedbackSlotRow, proof: PlacementProof) {
+  const cells = feedbackValues(rows, layout, active.y, active.count);
+  if (!cells || cells[proof.column] !== proof.value || cells.some((v,i) => v !== active.empty && v !== layout.alphabet[i])) return null;
+  const gap = cells.indexOf(active.empty);
+  return gap < 0 ? cells : cells.slice(0, gap);
+}
+
+function placementSource(before: string, command: NativeCommand, palette: [number, number][], layout: FeedbackLayout) {
+  const { x, y } = command.data;
+  const column = palette.findIndex(([left]) => x === left + Math.floor(layout.size[0] / 2));
+  return { before, action: JSON.stringify([command.action_ref, x, y]), column, value: palette[column]?.[1] ?? NaN };
+}
+
+function measuredEntry(proposal: Proposal, before: string, after: string, issued: NativeCommand,
+  first: NativeRows, second: NativeRows) {
+  const { placements, palette, local: { layout } } = proposal;
+  if (!placements?.length) return;
+  const source = placementSource(before, issued, palette, layout);
+  const readings = placements.map(({ row, plan }) => ({ row, ...reviewPlacement(plan, source, after,
+    feedbackValues(first, layout, row.y, row.count), feedbackValues(second, layout, row.y, row.count)) }));
+  if (readings.some(r => Object.values(r.verdicts).includes('suspended'))) return;
+  const matches = readings.filter(r => Object.values(r.verdicts).includes('confirmed'));
+  return matches.length === 1 ? matches[0] : undefined;
 }
 
 function recalledEntry(layout: FeedbackLayout, retained: EntryEvidence | null, completed: number) {
@@ -78,10 +106,25 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       const local: State = prior ?? { layout, active: restoredRow, repeatable: null, submission, history: [], blocked: [],
         evidence: restoredRow ? retained!.proof : [], stopped: false,
         ...(restoredRow && retained?.submissionEvidence?.command === submission ? { submissionEvidence: retained.submissionEvidence } : {}) };
-      const prefix = local.active ? activePrefix(rows, layout, local.active) : [];
+      const column = local.placementProof?.law === 'column' ? local.placementProof : undefined;
+      const inks = palette.map(([, ink]) => ink);
+      if (column && (!local.active || !local.repeatable || local.history.length || !equal(inks, layout.alphabet))) return null;
+      const readPrefix = (row: FeedbackSlotRow) => column ? columnPrefix(rows, layout, row, column) : activePrefix(rows, layout, row);
+      const prefix = local.active ? readPrefix(local.active) : [];
       if (!prefix) return null;
       const [w, h] = layout.size;
-      const entry = (value: number, candidates: number | null, trial: number[] | null): Choice | null => {
+      let advice: ReturnType<typeof recommendPlacement>;
+      const entry = (requested: number | null, candidates: number | null, trial: number[] | null): Choice | null => {
+        if (local.active && (column || trial && !local.placementProof)) {
+          const cells = feedbackValues(rows, layout, local.active.y, layout.count);
+          if (!cells) return null;
+          advice = recommendPlacement(observation.observation_ref, inks, cells, local.active.empty, trial, local.placementProof);
+        }
+        // Without a shared move the informative sequence trial remains an
+        // experiment. A confirmed column needs an explicit recommendation.
+        const common = advice?.recommendation;
+        const value = common ? inks[Number(common.command)] : column ? null : requested;
+        if (value == null) return null;
         const tile = palette.find(([, color]) => color === value);
         if (!tile) return null;
         return { action: { action_ref: 'ACTION6', data: { x: tile[0] + Math.floor(w / 2), y: layout.palette_y + Math.floor(h / 2) } },
@@ -97,6 +140,8 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         const submit = local.submission && plain.includes(local.submission) ? local.submission : plain.length === 1 ? plain[0] : null;
         if (submit) choice = { action: { action_ref: submit, data: {} }, value: null, prefix, candidates: null, trial: prefix,
           ...(submit !== local.submission ? { submissionControls: ['ACTION6', ...plain] } : {}) };
+      } else if (column) {
+        choice = entry(null, null, null);
       } else {
         const other = layout.slot_rows.find(row => row.y !== local.active!.y)!;
         const raw = feedbackValues(rows, layout, other.y, layout.count);
@@ -134,14 +179,16 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       if (!choice || local.blocked.includes(JSON.stringify([observation.frame_hash, choice.action]))) return null;
       const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
       const submitting = choice.value === null;
+      const byColumn = column && !submitting ? column : undefined;
+      if (byColumn) for (const source of [byColumn.before, byColumn.after]) if (!evidence.includes(source)) evidence.push(source);
       const knownSubmission = submitting && local.submission === choice.action.action_ref;
       const singleAnswer = choice.candidates === 1;
       const mode = execution?.reasoningMode ?? 'exploration';
-      const facts = feedbackChoiceFacts(mode, { pointedCueNeedsTest: !local.active, feedbackSupportsOneChoice: singleAnswer,
-        trialCanClarifyAlternatives: !!local.active && !submitting && !singleAnswer,
+      const facts = feedbackChoiceFacts(mode, { pointedCueNeedsTest: !local.active, feedbackSupportsOneChoice: singleAnswer || !!byColumn,
+        trialCanClarifyAlternatives: !!local.active && !submitting && !singleAnswer && !byColumn,
         firstSubmissionNeedsFeedback: submitting && !knownSubmission, submissionControlObserved: knownSubmission });
       const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
-      const strategy = singleAnswer || knownSubmission ? 'P02' : 'P05';
+      const strategy = byColumn || singleAnswer || knownSubmission ? 'P02' : 'P05';
       if (decision?.result !== strategy) return null;
       const phase = submitting ? 'submit_ordered_trial' : local.active ? 'refine_ordered_trial' : 'test_ordered_entry';
       const label = feedbackTrialStrategies[phase], parent = 'G_official_completion';
@@ -152,7 +199,7 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       const point: NativePoint | null = choice.value === null ? null : [choice.action.data.x!, choice.action.data.y!];
       const binding = point && await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
       const box = (y: number, count: number): NativeBox => [layout.xs[0]!, y, layout.xs[count - 1]! + w - 1, y + h - 1];
-      const why = submitting ? (knownSubmission
+      const why = byColumn ? undefined : submitting ? (knownSubmission
         ? 'Every slot is filled and this command produced positional feedback for an earlier trial.'
         : 'Every slot is filled. This is the only available command besides choosing a tile, so it can test a submission.')
         : !local.active ? 'One tile has a different outline from every other palette tile. Clicking it can show where an entry goes.'
@@ -193,10 +240,20 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         ...(slotPoints ? { slotPoints } : {}),
         entryRows: layout.slot_rows.map(row => [layout.xs[0]! + Math.floor(w / 2), row.y + Math.floor(h / 2)] as NativePoint),
         ...(submissionEvidence ? { submissionEvidence } : {}),
+        ...(byColumn ? { columnProof: byColumn } : {}),
       }, rationaleEvidence);
+      const placements = choice.value === null ? undefined : layout.slot_rows.flatMap(row => {
+        if (local.active && local.repeatable !== null && row.y !== local.active.y) return [];
+        if (!equal(readPrefix(row), prefix)) return [];
+        const source = placementSource(ref, choice.action, palette, layout);
+        const plan = predictPlacement(source, feedbackValues(rows, layout, row.y, row.count)!, row.empty, local.placementProof);
+        return plan ? [{ row, plan }] : [];
+      });
+      if (placements && !placements.length) return null;
       return { status: 'proposed', kind: verifyOrderedFeedbackId, actions, local, choice, palette, needId: need.id,
+        ...(placements ? { placements } : {}), ...(advice ? { advice } : {}),
         steps: [{ action: choice.action, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-          resolutionExplanation: { why, expected, evidence, ...(rationale ? { choice: rationale } : {}),
+          resolutionExplanation: { ...(why ? { why } : {}), expected, evidence, ...(rationale ? { choice: rationale } : {}),
             boardFocus: [
               ...(point ? [{ label: 'Palette tile to enter', box: [point[0] - Math.floor(w / 2), layout.palette_y,
                 point[0] - Math.floor(w / 2) + w - 1, layout.palette_y + h - 1] as NativeBox }] : []),
@@ -224,13 +281,16 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'ordered_trial_bound' : 'ordered_trial_changed' };
     },
-    after(proposal, _index, before, after, _first, second) {
+    after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const { local, choice } = proposal;
-      const matched = choice.value !== null ? local.layout.slot_rows.filter(row => (!local.active || local.repeatable === null || local.active.y === row.y) &&
-        equal(activePrefix(second, local.layout, row), [...choice.prefix, choice.value])).length === 1 : null;
-      return { matched, seal_prefix: true, reason: matched ? 'ordered_tile_appended' : 'measure_entry_or_feedback_return' };
+      const { choice } = proposal;
+      const entry = choice.value !== null && before.level_epoch === after.level_epoch && before.state === after.state
+        ? measuredEntry(proposal, before.observation_ref, after.observation_ref, choice.action, first, second) : undefined;
+      const positional = entry?.verdicts.column === 'confirmed' && entry.verdicts.sequence !== 'confirmed';
+      const matched = choice.value !== null ? positional || entry?.verdicts.sequence === 'confirmed' : null;
+      return { matched, seal_prefix: true, reason: positional ? 'tile_in_selected_column' :
+        matched ? 'ordered_tile_appended' : 'measure_entry_or_feedback_return' };
     },
     async record(before, after, issued, first, second, proposal) {
       const { local, choice, palette } = proposal, { layout } = local;
@@ -288,12 +348,20 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
           reviewEvidence = `The submitted trial appeared in a feedback row with ${matches[0]!.marks.length} marks. The entry row cleared for the next trial.`;
         } else next.stopped = true;
       } else {
-        const active = layout.slot_rows.filter(row => (!local.active || local.repeatable === null || local.active.y === row.y) &&
-          equal(activePrefix(second, layout, row), [...choice.prefix, choice.value]));
+        const entry = measuredEntry(proposal, before.observation_ref, after.observation_ref, issued, first, second);
         const afterPalette = feedbackPalette(after, layout)?.map(([, color]) => color), beforePalette = palette.map(([, color]) => color);
         const mode = equal(afterPalette, beforePalette) ? true : equal(afterPalette, beforePalette.filter(color => color !== choice.value)) ? false : null;
-        if (active.length === 1 && mode !== null && (local.repeatable === null || local.repeatable === mode)) {
-          next.active = active[0]!;
+        const stable = mode !== null && (local.repeatable === null || local.repeatable === mode);
+        if (entry?.proof && stable) next.placementProof = entry.proof;
+        if (stable && entry?.verdicts.column === 'confirmed' && next.placementProof?.law === 'column') {
+          next.active = entry.row;
+          next.repeatable = mode;
+          // Only complete an unconstrained first trial. Never override a
+          // specific trial or ignore feedback in order to fill the row.
+          next.stopped = !mode || !!choice.trial || !!local.history.length ||
+            !columnPrefix(second, layout, entry.row, next.placementProof);
+        } else if (stable && entry?.verdicts.sequence === 'confirmed') {
+          next.active = entry.row;
           if (afterPalette && issued.action_ref === choice.action.action_ref) resolutionObservation = {
             ...binding, kind: 'entry', y: next.active.y, empty: next.active.empty, beforePalette, afterPalette,
             values: activePrefix(second, layout, next.active) };

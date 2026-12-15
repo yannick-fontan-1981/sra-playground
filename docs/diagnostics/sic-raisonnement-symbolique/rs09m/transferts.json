@@ -1,0 +1,779 @@
+[
+  {
+    "i": 18,
+    "sign": 0,
+    "origin": [
+      10,
+      46
+    ],
+    "target": [
+      26,
+      46
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 3,
+    "substitution": null,
+    "restricted": 13
+  },
+  {
+    "i": 18,
+    "sign": 1,
+    "origin": [
+      12,
+      12
+    ],
+    "target": [
+      12,
+      28
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 3,
+    "substitution": null,
+    "restricted": 13
+  },
+  {
+    "i": 18,
+    "sign": -1,
+    "origin": [
+      52,
+      56
+    ],
+    "target": [
+      52,
+      40
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 3,
+    "substitution": null,
+    "restricted": 13
+  },
+  {
+    "i": 19,
+    "sign": 0,
+    "origin": [
+      26,
+      46
+    ],
+    "target": [
+      6,
+      50
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 2,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 19,
+    "sign": 1,
+    "origin": [
+      12,
+      28
+    ],
+    "target": [
+      8,
+      8
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 2,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 19,
+    "sign": -1,
+    "origin": [
+      52,
+      40
+    ],
+    "target": [
+      56,
+      60
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 2,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 20,
+    "sign": 0,
+    "origin": [
+      6,
+      50
+    ],
+    "target": [
+      50,
+      10
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 20,
+    "sign": 1,
+    "origin": [
+      8,
+      8
+    ],
+    "target": [
+      48,
+      52
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 20,
+    "sign": -1,
+    "origin": [
+      56,
+      60
+    ],
+    "target": [
+      16,
+      16
+    ],
+    "period": 192,
+    "arrival": 324,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 34,
+    "sign": 0,
+    "origin": [
+      6,
+      38
+    ],
+    "target": [
+      54,
+      18
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 3,
+    "substitution": null,
+    "restricted": 7
+  },
+  {
+    "i": 34,
+    "sign": 1,
+    "origin": [
+      20,
+      8
+    ],
+    "target": [
+      40,
+      56
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 3,
+    "substitution": null,
+    "restricted": 7
+  },
+  {
+    "i": 34,
+    "sign": -1,
+    "origin": [
+      44,
+      60
+    ],
+    "target": [
+      24,
+      12
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 3,
+    "substitution": null,
+    "restricted": 7
+  },
+  {
+    "i": 35,
+    "sign": 0,
+    "origin": [
+      54,
+      18
+    ],
+    "target": [
+      18,
+      22
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 2,
+    "substitution": {
+      "elapsed": 80,
+      "before": 88,
+      "after": 8,
+      "crossing": 2,
+      "inside": true,
+      "arrival": 336,
+      "commands": 2,
+      "waits": 4,
+      "alternative": "interrupted",
+      "blocked": 290
+    },
+    "restricted": null
+  },
+  {
+    "i": 35,
+    "sign": 1,
+    "origin": [
+      40,
+      56
+    ],
+    "target": [
+      36,
+      20
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 2,
+    "substitution": {
+      "elapsed": 80,
+      "before": 88,
+      "after": 8,
+      "crossing": 2,
+      "inside": true,
+      "arrival": 336,
+      "commands": 2,
+      "waits": 4,
+      "alternative": "interrupted",
+      "blocked": 290
+    },
+    "restricted": null
+  },
+  {
+    "i": 35,
+    "sign": -1,
+    "origin": [
+      24,
+      12
+    ],
+    "target": [
+      28,
+      48
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 2,
+    "substitution": {
+      "elapsed": 80,
+      "before": 88,
+      "after": 8,
+      "crossing": 2,
+      "inside": true,
+      "arrival": 336,
+      "commands": 2,
+      "waits": 4,
+      "alternative": "interrupted",
+      "blocked": 290
+    },
+    "restricted": null
+  },
+  {
+    "i": 36,
+    "sign": 0,
+    "origin": [
+      18,
+      22
+    ],
+    "target": [
+      54,
+      10
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 36,
+    "sign": 1,
+    "origin": [
+      36,
+      20
+    ],
+    "target": [
+      48,
+      56
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 36,
+    "sign": -1,
+    "origin": [
+      28,
+      48
+    ],
+    "target": [
+      16,
+      12
+    ],
+    "period": 160,
+    "arrival": 336,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 60,
+    "sign": 0,
+    "origin": [
+      22,
+      38
+    ],
+    "target": [
+      18,
+      18
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 4,
+    "substitution": null,
+    "restricted": 6
+  },
+  {
+    "i": 60,
+    "sign": 1,
+    "origin": [
+      20,
+      24
+    ],
+    "target": [
+      40,
+      20
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 4,
+    "substitution": null,
+    "restricted": 6
+  },
+  {
+    "i": 60,
+    "sign": -1,
+    "origin": [
+      44,
+      44
+    ],
+    "target": [
+      24,
+      48
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 4,
+    "substitution": null,
+    "restricted": 6
+  },
+  {
+    "i": 61,
+    "sign": 0,
+    "origin": [
+      18,
+      18
+    ],
+    "target": [
+      34,
+      30
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 3,
+    "substitution": {
+      "elapsed": 80,
+      "before": 44,
+      "after": 124,
+      "crossing": 3,
+      "inside": true,
+      "arrival": 332,
+      "commands": 3,
+      "waits": 4,
+      "alternative": "possible"
+    },
+    "restricted": 5
+  },
+  {
+    "i": 61,
+    "sign": 1,
+    "origin": [
+      40,
+      20
+    ],
+    "target": [
+      28,
+      36
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 3,
+    "substitution": {
+      "elapsed": 80,
+      "before": 44,
+      "after": 124,
+      "crossing": 3,
+      "inside": true,
+      "arrival": 332,
+      "commands": 3,
+      "waits": 4,
+      "alternative": "possible"
+    },
+    "restricted": 5
+  },
+  {
+    "i": 61,
+    "sign": -1,
+    "origin": [
+      24,
+      48
+    ],
+    "target": [
+      36,
+      32
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 3,
+    "substitution": {
+      "elapsed": 80,
+      "before": 44,
+      "after": 124,
+      "crossing": 3,
+      "inside": true,
+      "arrival": 332,
+      "commands": 3,
+      "waits": 4,
+      "alternative": "possible"
+    },
+    "restricted": 5
+  },
+  {
+    "i": 62,
+    "sign": 0,
+    "origin": [
+      34,
+      30
+    ],
+    "target": [
+      14,
+      26
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 2,
+    "substitution": null,
+    "restricted": 4
+  },
+  {
+    "i": 62,
+    "sign": 1,
+    "origin": [
+      28,
+      36
+    ],
+    "target": [
+      32,
+      16
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 2,
+    "substitution": null,
+    "restricted": 4
+  },
+  {
+    "i": 62,
+    "sign": -1,
+    "origin": [
+      36,
+      32
+    ],
+    "target": [
+      32,
+      52
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 2,
+    "substitution": null,
+    "restricted": 4
+  },
+  {
+    "i": 63,
+    "sign": 0,
+    "origin": [
+      14,
+      26
+    ],
+    "target": [
+      50,
+      10
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 63,
+    "sign": 1,
+    "origin": [
+      32,
+      16
+    ],
+    "target": [
+      48,
+      52
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 63,
+    "sign": -1,
+    "origin": [
+      32,
+      52
+    ],
+    "target": [
+      16,
+      16
+    ],
+    "period": 160,
+    "arrival": 332,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 83,
+    "sign": 0,
+    "origin": [
+      26,
+      42
+    ],
+    "target": [
+      50,
+      18
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 4,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 83,
+    "sign": 1,
+    "origin": [
+      16,
+      28
+    ],
+    "target": [
+      40,
+      52
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 4,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 83,
+    "sign": -1,
+    "origin": [
+      48,
+      40
+    ],
+    "target": [
+      24,
+      16
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 4,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 84,
+    "sign": 0,
+    "origin": [
+      50,
+      18
+    ],
+    "target": [
+      34,
+      26
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 3,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 84,
+    "sign": 1,
+    "origin": [
+      40,
+      52
+    ],
+    "target": [
+      32,
+      36
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 3,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 84,
+    "sign": -1,
+    "origin": [
+      24,
+      16
+    ],
+    "target": [
+      32,
+      32
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 3,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 85,
+    "sign": 0,
+    "origin": [
+      34,
+      26
+    ],
+    "target": [
+      38,
+      6
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 2,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 85,
+    "sign": 1,
+    "origin": [
+      32,
+      36
+    ],
+    "target": [
+      52,
+      40
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 2,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 85,
+    "sign": -1,
+    "origin": [
+      32,
+      32
+    ],
+    "target": [
+      12,
+      28
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 2,
+    "substitution": null,
+    "restricted": null
+  },
+  {
+    "i": 86,
+    "sign": 0,
+    "origin": [
+      38,
+      6
+    ],
+    "target": [
+      54,
+      6
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 86,
+    "sign": 1,
+    "origin": [
+      52,
+      40
+    ],
+    "target": [
+      52,
+      56
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  },
+  {
+    "i": 86,
+    "sign": -1,
+    "origin": [
+      12,
+      28
+    ],
+    "target": [
+      12,
+      12
+    ],
+    "period": 160,
+    "arrival": 292,
+    "commands": 1,
+    "substitution": null,
+    "restricted": 1
+  }
+]

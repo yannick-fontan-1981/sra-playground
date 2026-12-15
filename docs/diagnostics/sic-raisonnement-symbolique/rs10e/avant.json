@@ -1,0 +1,65 @@
+{
+  "revision": "d374bc5aab78a959e0e801f37a3e62513d6e9d12",
+  "track": [
+    {
+      "at": 6,
+      "period": 2,
+      "expected": [
+        6,
+        0
+      ],
+      "measured": [
+        0,
+        0
+      ]
+    },
+    {
+      "at": 12,
+      "period": 2,
+      "expected": [
+        6,
+        0
+      ],
+      "measured": [
+        0,
+        0
+      ]
+    },
+    {
+      "at": 18,
+      "period": 2,
+      "expected": [
+        6,
+        0
+      ],
+      "measured": [
+        0,
+        0
+      ]
+    },
+    {
+      "at": 24,
+      "period": 2,
+      "expected": [
+        6,
+        0
+      ],
+      "measured": [
+        0,
+        0
+      ]
+    }
+  ],
+  "gate": {
+    "cycles": [
+      [
+        true,
+        false
+      ]
+    ],
+    "t9": 10,
+    "t10": 10,
+    "t11": 12,
+    "t12": 12
+  }
+}

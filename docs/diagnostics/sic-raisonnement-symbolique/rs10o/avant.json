@@ -1,0 +1,2067 @@
+{
+  "actions": 153,
+  "credits": 6,
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 34,
+      "limit": 41,
+      "cap": 27000,
+      "ms": 7911,
+      "hash": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb"
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 6,
+      "limit": 11,
+      "cap": 10000,
+      "ms": 1904,
+      "hash": "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff"
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 30,
+      "limit": 36,
+      "cap": 23000,
+      "ms": 6913,
+      "hash": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009"
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 26,
+      "limit": 32,
+      "cap": 18000,
+      "ms": 4739,
+      "hash": "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9"
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 26,
+      "limit": 32,
+      "cap": 18000,
+      "ms": 6574,
+      "hash": "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24"
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 31,
+      "limit": 38,
+      "cap": 17000,
+      "ms": 10626,
+      "hash": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514"
+    }
+  ],
+  "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+  "decisions": [
+    {
+      "level": 1,
+      "hash": "1968dffaf6bef933",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "3fcb8be78940fd58",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "84335b413a0327ce",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "091f86f9ab542d33",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "57f1f0fc97970488",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "59df588664ddf890",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "4b4b561ede6348df",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "09c5f5e8a830079a",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "c6fcf7a0d5682e47",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 7,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "5038bcec904167ae",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 6,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "fc959b1e3e9324b0",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 5,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "d912c9d278228fb7",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 4,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "bf78ad408a47eb2b",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 3,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "b20e0a7d9bb4bfd1",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "dfbd59c8c4fbd102",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "d72ce31dd4a3248e",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "0595643be255a831",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 3,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "7a0113b0dd56a0a1",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "d9be335feaf02b58",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "be691d55815f3bd7",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 4,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "e4a117bace8542c8",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 3,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "482d47cef996b7f5",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "a0e331bd4b5d1507",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "5b27339f1629c223",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "86ea57e56ab08d66",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "aa9ff7ae90a95857",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "11fb3a52bbfdcc15",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "e832ebfbca7e3657",
+      "family": "sic_verify_inventory_transfer",
+      "index": 3,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "6b427b7bbadda3cf",
+      "family": "sic_verify_inventory_transfer",
+      "index": 4,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "8f51bd59ea640e1c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 5,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "95133e87bb313a74",
+      "family": "sic_verify_inventory_transfer",
+      "index": 6,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "925b7b1778bd9030",
+      "family": "sic_verify_inventory_transfer",
+      "index": 7,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "cca4c07f59d6dfa8",
+      "family": "sic_verify_inventory_transfer",
+      "index": 8,
+      "length": 10,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "4aa64b41c1aa53d3",
+      "family": "sic_verify_inventory_transfer",
+      "index": 9,
+      "length": 10,
+      "closed": 10,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "c644c821b6563b7c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "e23b524fd861d95c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "0e7ae2cd8a29220f",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "6e18d99f8d5d4cde",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "10fa22517f997b60",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "fbdd5f8be1566644",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "fcc9b0ae55245ea7",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "81d16a2ed54c06a4",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "d849c5888efacb95",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "67725df9151b8510",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 7,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "96a7c32057af1f5a",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 7,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "d26cef3008e000ea",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 7,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "4f1bffda64d975f6",
+      "family": "sic_verify_inventory_transfer",
+      "index": 3,
+      "length": 7,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "8fc0871269f1f63c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 4,
+      "length": 7,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "b1dac2f71da6e3b1",
+      "family": "sic_verify_inventory_transfer",
+      "index": 5,
+      "length": 7,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "64c31990ac2b4d9d",
+      "family": "sic_verify_inventory_transfer",
+      "index": 6,
+      "length": 7,
+      "closed": 7,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "6a47eea3ae5e44e0",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "0563b0ccaa1e83e0",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "1fb981e85b2da795",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "f38afee635753de3",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "75620480f8b19818",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "ddb055bc8f09bbfd",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "75a1d5de4b583055",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "8a0898250bff03cd",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "af1a7ca8067f66e6",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "8c863fe7d4af4494",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C26"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "634c4af3d181b44e",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "b9c8fcacebce20a4",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "17a6f2af4d0460b9",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 3,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "c769db1a410e7a76",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 3,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "3a669e8e13ec2b49",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 3,
+      "closed": 3,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "3b738518dd2c546a",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C26"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "c44f376d505ab300",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 3,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "51b92ce505dd00dd",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 3,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "d18e392fdacf1ee6",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 3,
+      "closed": 3,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "6e4d18d404dc1231",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "083852d8d3aeb659",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "d7be93d8b4837abb",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "1dff29edebbb3a33",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "9c068e8d3abc84e2",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 5,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "352977ab76b44a85",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 5,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "48113d12e5a9a7df",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 5,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "1ce1316922f21f9e",
+      "family": "sic_verify_inventory_transfer",
+      "index": 3,
+      "length": 5,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "2a047b80581e82a6",
+      "family": "sic_verify_inventory_transfer",
+      "index": 4,
+      "length": 5,
+      "closed": 5,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "4f3f6496e98351b4",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C26"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "d87e130c302ee6f1",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "9ba7fa10e2855920",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "49145db3c2a5728c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "ad19d440c9a4f2d4",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "e492ab0395cf72ff",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "ba806a694412674e",
+      "family": "sic_verify_inventory_transfer",
+      "index": 3,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "0579d609b5a40ced",
+      "family": "sic_verify_inventory_transfer",
+      "index": 4,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "cc9e99c269218e56",
+      "family": "sic_verify_inventory_transfer",
+      "index": 5,
+      "length": 6,
+      "closed": 6,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "ce1c7a1e70f3ba84",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "ce338968d4020892",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "c6bf2331bb6292bc",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "c7aef02dda7f9238",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "08dab46a470f7390",
+      "family": "sic_verify_inventory_transfer",
+      "index": 3,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "c79f3392637d2ebc",
+      "family": "sic_verify_inventory_transfer",
+      "index": 4,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "2519f83c17fec21c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 5,
+      "length": 6,
+      "closed": 6,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "9f64db37d92f0848",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C26"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "f3443a3fb7efdf0c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "cfe31a0eb82e722f",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "03d0dc0273fde8ad",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "9f624071cb1ba4d2",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "5f6403e152ad45c7",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 5,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "69ad3708d768e196",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 5,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "5fce6b84a72f98bf",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 5,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "45772e2bb3b16313",
+      "family": "sic_verify_inventory_transfer",
+      "index": 3,
+      "length": 5,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "937cd839a8381f44",
+      "family": "sic_verify_inventory_transfer",
+      "index": 4,
+      "length": 5,
+      "closed": 5,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "16e667f5589440a7",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28",
+        "C26"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "848fe625df1b5cd3",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "abfd78eae5186347",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "7cc678d9a715da15",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "0bc54b16d503131b",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "221aa9ac516a7dac",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "b70d5a50ec4e5a6b",
+      "family": "sic_verify_inventory_transfer",
+      "index": 3,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "f3cf94b5902f122f",
+      "family": "sic_verify_inventory_transfer",
+      "index": 4,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "9b4907515ae59281",
+      "family": "sic_verify_inventory_transfer",
+      "index": 5,
+      "length": 6,
+      "closed": 6,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "c793acf81584cc65",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "7b480ba9bd4820e6",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "5935b85ac3f3c312",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "d2fbaaf7bd11ab8b",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C26"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "889945cb23df419b",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C26"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "d069df1dd66563d1",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 3,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "9c3b6e49287ebe7c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 3,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "d31cf3bf0f2486e3",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 3,
+      "closed": 3,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 5,
+      "hash": "1c4de3f28f6a4907",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "174f7f74a70e8fc2",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "456595b55e04b4f3",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C26"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "beed0ee185549bb2",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "2412536baf4100d5",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "f19eb08c008cec13",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "5a43666851f54b55",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "e5ab99a0449e65f7",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "d0b4c5713801eb97",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "44ec8d736ae73f15",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "3cbdf7c9f810261a",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C26"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "dd37437f31cd655b",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 2,
+      "closed": null,
+      "action": "ACTION2",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "ab2041485ff106af",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 2,
+      "closed": 2,
+      "action": "ACTION2",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "23e88d70b2f6092a",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "43a30530e7644b76",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 3,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "e3d584ffeacdb4d3",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 3,
+      "closed": null,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "b1efce716c8b82cd",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 3,
+      "closed": 3,
+      "action": "ACTION1",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "ed64e78cb7800f55",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION1",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C26"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "cb854d90cede63c8",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "2b09d188fb6f0ae7",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "6661c0479ebd1399",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "760c2cce1b8f02cf",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "7ebe8a8faa3b1f95",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION4",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "65f384d44d84a0d1",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "3bcf71aeac3b214c",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "4221b40df71cff31",
+      "family": "sic_verify_inventory_transfer",
+      "index": 1,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "0b98b67ff62784ac",
+      "family": "sic_verify_inventory_transfer",
+      "index": 2,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "0c15b97e7e82850d",
+      "family": "sic_verify_inventory_transfer",
+      "index": 3,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "0040fb614ceb58e4",
+      "family": "sic_verify_inventory_transfer",
+      "index": 4,
+      "length": 6,
+      "closed": null,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "0ddacd2d956db8f3",
+      "family": "sic_verify_inventory_transfer",
+      "index": 5,
+      "length": 6,
+      "closed": 6,
+      "action": "ACTION3",
+      "data": {},
+      "questions": []
+    },
+    {
+      "level": 6,
+      "hash": "e0db92dd4853fad4",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C26"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "4e78de00e0e1b5fc",
+      "family": "sic_verify_inventory_transfer",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION3",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    }
+  ]
+}

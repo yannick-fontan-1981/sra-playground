@@ -1,18 +1,19 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { findMarkerCycle, markerDirections, readCounter, readPreparationBlocks } from './observed-marker-field.ts';
+import { markerArrival, type MarkerCycle } from './marker-arrival.ts';
+import type { Delay } from './inner-voice-scheduled-route.ts';
+import { updateMarkerTrack, markerDirections, readCounter, readPreparationBlocks } from './observed-marker-field.ts';
 
 type Scene = { sites: string[]; pitch: number; actorColor: number; groundColor: number; markerColor: number; tag: number; size: number;
   fixed: NativePoint[]; counter: NativeBox[]; preparation: NativeBox[] };
-type Cycle = { positions: NativePoint[]; phase: number };
-export type RendezvousField = { epoch: number; scene: Scene; at: NativePoint; history: NativePoint[]; cycle: Cycle | null;
+export type RendezvousField = { epoch: number; scene: Scene; at: NativePoint; history: NativePoint[]; earlier?:NativePoint[]; cycle: MarkerCycle | null;
   fixedTested: string[]; evidence: string[]; movements: string[]; count: number; stopped: boolean;
   initialCounter: string[]; counter: string[]; initialPreparation: string[];
   prepared: { at: NativePoint; kind: 'fixed' | 'mobile' } | null; mobileAcquired?: true };
 export type RendezvousStep = { command: NativeCommand; landing: NativePoint | null; at: NativePoint;
   target: NativePoint; kind: 'fixed' | 'mobile' | 'observe'; finish?: true; window?: true;
-  timing?: { turns: number; markerNext: NativePoint; fixedTurns?: number } };
-type Readout = { at: NativePoint; moving: NativePoint | null; counter: string[]; prepared: number };
+  timing?: { turns: number; markerNext: NativePoint; delay?: Delay; fixedTurns?: number } };
+type Readout = { inferred?: true; at: NativePoint; moving: NativePoint | null; counter: string[]; prepared: number };
 type Return = { kind: 'moved' | 'waited' | 'tested' | 'prepared' | 'acquired' | 'contradicted'; observed: Readout | null };
 const key = (point: NativePoint) => point.join(',');
 const point = (value: string) => value.split(',').map(Number) as [number, number];
@@ -99,31 +100,8 @@ function read(field: RendezvousField, rows: NativeRows): Readout | null {
     }
     if (surround.size === 1 && !surround.has(scene.groundColor) && !surround.has(scene.actorColor)) moving = at;
   }
-  return { at, moving, counter: measureBlocks(scene.counter, rows),
+  return { at, moving, ...(moving && !markers.length ? { inferred: true as const } : {}), counter: measureBlocks(scene.counter, rows),
     prepared: different(field.initialPreparation, measureBlocks(scene.preparation, rows)) };
-}
-
-type Travel = { command: NativeCommand; landing: NativePoint | null };
-function reach(field: RendezvousField, inputs: readonly NativeCommand[], timed: boolean) {
-  const cycle = timed ? field.cycle : null, period = cycle?.positions.length ?? 1;
-  const sites = new Set(field.scene.sites), pitch = field.scene.pitch;
-  const moves = markerDirections.flatMap(([action, x, y]) => {
-    const command = inputs.find(input => input.action_ref === action);
-    return command ? [{ command, x: x * pitch, y: y * pitch }] : [];
-  });
-  const wait = timed ? inputs.find(input => input.action_ref === 'ACTION5') : null;
-  if (wait) moves.push({ command: wait, x: 0, y: 0 });
-  type Node = { at: NativePoint; phase: number; depth: number; first: Travel | null };
-  const queue: Node[] = [{ at: field.at, phase: cycle?.phase ?? 0, depth: 0, first: null }];
-  const visited = new Set([key(field.at) + '/' + queue[0]!.phase]);
-  for (const current of queue) for (const { command, x, y } of moves) {
-    const landing: NativePoint = [current.at[0] + x, current.at[1] + y], phase = (current.phase + 1) % period;
-    const id = key(landing) + '/' + phase;
-    if (!sites.has(key(landing)) || visited.has(id)) continue;
-    visited.add(id);
-    queue.push({ at: landing, phase, depth: current.depth + 1, first: current.first ?? { command, landing: x || y ? landing : null } });
-  }
-  return queue;
 }
 
 export function nextRendezvousStep(field: RendezvousField, rows: NativeRows, inputs: readonly NativeCommand[], remaining: number): RendezvousStep | null {
@@ -135,18 +113,23 @@ export function nextRendezvousStep(field: RendezvousField, rows: NativeRows, inp
     return { command: press, at: field.at, landing: null, target: field.at, kind: field.prepared.kind, finish: true };
   }
   const fixed = new Set(field.scene.fixed.filter(site => !field.fixedTested.includes(key(site))).map(key));
-  const staticRoute = reach(field, inputs, false).find(node => fixed.has(key(node.at)));
+  const sites = new Set(field.scene.sites), pitch = field.scene.pitch;
+  const moves = markerDirections.flatMap(([action, x, y]) => {
+    const command = inputs.find(input => input.action_ref === action);
+    return command ? [{ command, x: x * pitch, y: y * pitch }] : [];
+  });
+  const planning = { at: field.at, sites, remaining: Math.min(remaining, 96 - field.count) };
+  const staticRoute = fixed.size ? markerArrival({ ...planning, moves, fixed }) : null;
   const cycle = field.cycle;
   const mobileRoute = cycle && !field.mobileAcquired && current.moving && same(current.moving, cycle.positions[cycle.phase]!)
-    ? reach(field, inputs, true).find(({ at, phase }) => same(at, cycle.positions[phase]!)
-      && same(at, cycle.positions[(phase + 1) % cycle.positions.length]!)) : null;
+    ? markerArrival({ ...planning, cycle, moves: [...moves, { command: press, x: 0, y: 0 }] }) : null;
   const mobile = mobileRoute && (!staticRoute || mobileRoute.depth < staticRoute.depth);
   const selected = mobile ? mobileRoute : staticRoute;
   if (selected && selected.depth + 2 <= remaining) return { ...(selected.first ?? { command: press, landing: null }),
     at: field.at, target: selected.at, kind: mobile ? 'mobile' : 'fixed',
     ...(mobile && selected.depth === 0 ? { window: true } : {}),
     ...(mobile && cycle ? { timing: { turns: selected.depth, markerNext: cycle.positions[(cycle.phase + 1) % cycle.positions.length]!,
-      ...(staticRoute ? { fixedTurns: staticRoute.depth } : {}) } } : {}) };
+      ...(selected.delay ? { delay: selected.delay } : {}), ...(staticRoute ? { fixedTurns: staticRoute.depth } : {}) } } : {}) };
   return !cycle && current.moving && remaining > 1 ? { command: press, landing: null, at: field.at, target: current.moving, kind: 'observe' } : null;
 }
 
@@ -167,11 +150,10 @@ export function assessRendezvous(field: RendezvousField, step: RendezvousStep, r
 export function retainRendezvous(field: RendezvousField, step: RendezvousStep, result: Return, ref: string): RendezvousField {
   const { observed, kind } = result;
   if (!observed || kind === 'contradicted') return { ...field, stopped: true };
-  const history = observed.moving ? [...field.history.slice(-23), observed.moving] : field.history;
-  const old = field.cycle, next = old ? (old.phase + 1) % old.positions.length : 0;
-  const cycle = old && observed.moving && same(observed.moving, old.positions[next]!)
-    ? { ...old, phase: next } : findMarkerCycle(history);
-  return { ...field, at: observed.at, history, cycle, counter: observed.counter, count: field.count + 1,
+  // A contact highlight can confirm alignment, but is not a tagged sample.
+  const track=updateMarkerTrack(field,observed.moving,ref,observed.inferred);
+  const {earlier:_older,...rest}=field;
+  return { ...rest, at: observed.at,...track, counter: observed.counter, count: field.count + 1,
     fixedTested: step.kind === 'fixed' && (kind === 'tested' || kind === 'acquired') ? [...field.fixedTested, key(step.target)] : field.fixedTested,
     ...(step.kind === 'mobile' && kind === 'acquired' ? { mobileAcquired: true } : {}),
     prepared: kind === 'prepared' && step.kind !== 'observe' ? { at: step.at, kind: step.kind } : null,

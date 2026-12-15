@@ -1,0 +1,1441 @@
+{
+  "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+  "decisions": [
+    {
+      "code": "TEQU",
+      "level": 2,
+      "n": 13,
+      "action": "ACTION5",
+      "status": "no_pair"
+    },
+    {
+      "code": "TEQU",
+      "level": 3,
+      "n": 29,
+      "action": "ACTION5",
+      "status": "no_pair"
+    },
+    {
+      "code": "TEQU",
+      "level": 4,
+      "n": 50,
+      "action": "ACTION5",
+      "status": "no_pair"
+    },
+    {
+      "code": "TEQU",
+      "level": 5,
+      "n": 64,
+      "action": "ACTION5",
+      "status": "no_pair"
+    },
+    {
+      "code": "TEQU",
+      "level": 6,
+      "n": 80,
+      "action": "ACTION3",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 1,
+      "n": 2,
+      "action": "ACTION6:38,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 1,
+      "n": 3,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 2,
+      "n": 5,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 2,
+      "n": 6,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 2,
+      "n": 7,
+      "action": "ACTION6:45,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 2,
+      "n": 8,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 2,
+      "n": 9,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 2,
+      "n": 10,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 12,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 13,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 14,
+      "action": "ACTION6:45,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 15,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 16,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 17,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 18,
+      "action": "ACTION6:45,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 19,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 20,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 3,
+      "n": 21,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 23,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 24,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 25,
+      "action": "ACTION6:38,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 26,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 27,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 28,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 29,
+      "action": "ACTION6:52,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 30,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 31,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 32,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 33,
+      "action": "ACTION6:38,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 34,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 35,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 4,
+      "n": 36,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 38,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 39,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 40,
+      "action": "ACTION6:38,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 41,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 42,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 43,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 44,
+      "action": "ACTION6:52,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 45,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 46,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 47,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 48,
+      "action": "ACTION6:38,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 49,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 50,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 51,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 52,
+      "action": "ACTION6:52,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 53,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 54,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 55,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 56,
+      "action": "ACTION6:38,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 57,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 58,
+      "action": "ACTION6:24,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 5,
+      "n": 59,
+      "action": "ACTION6:10,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 61,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 62,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 63,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 64,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 65,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 66,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 67,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 68,
+      "action": "ACTION6:45,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 69,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 70,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 71,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 72,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 73,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 74,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 75,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 76,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 77,
+      "action": "ACTION6:45,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 78,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 79,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 80,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 81,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 82,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 83,
+      "action": "ACTION6:31,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 84,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "COMB",
+      "level": 6,
+      "n": 85,
+      "action": "ACTION6:17,20",
+      "status": "no_pair"
+    },
+    {
+      "code": "ONDE",
+      "level": 2,
+      "n": 11,
+      "action": "ACTION6:47,1",
+      "status": "pair",
+      "models": [
+        "prior_context_only",
+        "credit_after_shift"
+      ],
+      "outcomes": [
+        "stable",
+        "changed"
+      ],
+      "without": "ACTION6:45,35"
+    },
+    {
+      "code": "RECR",
+      "level": 2,
+      "n": 5,
+      "action": "ACTION6:12,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "observed_labels"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 2,
+      "n": 8,
+      "action": "ACTION6:22,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "observed_labels"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 3,
+      "n": 16,
+      "action": "ACTION6:12,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 4,
+      "n": 25,
+      "action": "ACTION6:12,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 5,
+      "n": 34,
+      "action": "ACTION6:12,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 5,
+      "n": 36,
+      "action": "ACTION6:22,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 5,
+      "n": 37,
+      "action": "ACTION6:32,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "n": 40,
+      "action": "ACTION6:12,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "n": 43,
+      "action": "ACTION6:22,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "n": 47,
+      "action": "ACTION6:32,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "n": 51,
+      "action": "ACTION6:13,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "n": 52,
+      "action": "ACTION6:23,54",
+      "status": "pair",
+      "models": [
+        "family",
+        "inactive"
+      ],
+      "outcomes": [
+        "changed",
+        "stable"
+      ],
+      "without": "ACTION5"
+    },
+    {
+      "code": "UPST",
+      "level": 1,
+      "n": 16,
+      "action": "ACTION6:8,31",
+      "status": "pair",
+      "models": [
+        "local",
+        "equivalent"
+      ],
+      "outcomes": [
+        "stable",
+        "changed"
+      ],
+      "without": "ACTION6:21,10"
+    },
+    {
+      "code": "UPST",
+      "level": 1,
+      "n": 17,
+      "action": "ACTION6:42,11",
+      "status": "pair",
+      "models": [
+        "local",
+        "equivalent"
+      ],
+      "outcomes": [
+        "stable",
+        "changed"
+      ],
+      "without": "ACTION6:7,31"
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "n": 1,
+      "action": "ACTION6:16,3",
+      "status": "pair",
+      "models": [
+        "0",
+        "2"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "n": 2,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "n": 3,
+      "action": "ACTION6:27,3",
+      "status": "pair",
+      "models": [
+        "1",
+        "2"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:37,3"
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "n": 6,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "0",
+        "8"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "n": 8,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "0",
+        "2"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 3,
+      "n": 10,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "0",
+        "4"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 3,
+      "n": 12,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "4",
+        "6"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 3,
+      "n": 14,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "6",
+        "22"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 4,
+      "n": 17,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "0",
+        "32"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 4,
+      "n": 19,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "32",
+        "36"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 4,
+      "n": 21,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "36",
+        "52"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 4,
+      "n": 23,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "36",
+        "38"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "n": 27,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "0",
+        "8"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "n": 29,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "8",
+        "12"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "n": 31,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "12",
+        "76"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "n": 33,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "76",
+        "78"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "n": 35,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "76",
+        "108"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "n": 38,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "0",
+        "10"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "n": 40,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "10",
+        "190"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "n": 42,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "190",
+        "195"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "n": 44,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "195",
+        "275"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "n": 46,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "195",
+        "197"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "n": 48,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "197",
+        "237"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "n": 50,
+      "action": "ACTION6:6,3",
+      "status": "pair",
+      "models": [
+        "237",
+        "238"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": "ACTION6:16,3"
+    },
+    {
+      "code": "CATR",
+      "level": 1,
+      "n": 23,
+      "action": "ACTION6:27,51",
+      "status": "pair",
+      "models": [
+        "local",
+        "equivalent"
+      ],
+      "outcomes": [
+        "stable",
+        "changed"
+      ],
+      "without": "ACTION6:22,17"
+    },
+    {
+      "code": "CONN",
+      "level": 1,
+      "n": 6,
+      "action": "ACTION6:49,15",
+      "status": "pair",
+      "models": [
+        "site",
+        "extend"
+      ],
+      "outcomes": [
+        "stable",
+        "changed"
+      ],
+      "without": "ACTION6:20,15"
+    },
+    {
+      "code": "CONN",
+      "level": 1,
+      "n": 7,
+      "action": "ACTION6:20,43",
+      "status": "pair",
+      "models": [
+        "site",
+        "extend"
+      ],
+      "outcomes": [
+        "stable",
+        "changed"
+      ],
+      "without": "ACTION6:20,15"
+    },
+    {
+      "code": "CONN",
+      "level": 1,
+      "n": 8,
+      "action": "ACTION6:52,43",
+      "status": "pair",
+      "models": [
+        "site",
+        "extend"
+      ],
+      "outcomes": [
+        "stable",
+        "changed"
+      ],
+      "without": "ACTION6:20,15"
+    },
+    {
+      "code": "RLAI",
+      "level": 2,
+      "n": 3,
+      "action": "ACTION6:9,54",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        0,
+        1
+      ],
+      "without": null
+    },
+    {
+      "code": "RLAI",
+      "level": 3,
+      "n": 5,
+      "action": "ACTION6:54,39",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": null
+    },
+    {
+      "code": "RLAI",
+      "level": 4,
+      "n": 8,
+      "action": "ACTION6:39,54",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": null
+    },
+    {
+      "code": "RLAI",
+      "level": 5,
+      "n": 11,
+      "action": "ACTION6:24,39",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        0,
+        1
+      ],
+      "without": null
+    },
+    {
+      "code": "RLAI",
+      "level": 6,
+      "n": 14,
+      "action": "ACTION6:54,39",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        1,
+        0
+      ],
+      "without": null
+    },
+    {
+      "code": "RSRV",
+      "level": 2,
+      "n": 3,
+      "action": "ACTION6:40,23",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        2,
+        1
+      ],
+      "without": null
+    },
+    {
+      "code": "RSRV",
+      "level": 3,
+      "n": 5,
+      "action": "ACTION6:40,8",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        1,
+        2
+      ],
+      "without": null
+    },
+    {
+      "code": "RSRV",
+      "level": 4,
+      "n": 8,
+      "action": "ACTION6:40,23",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        2,
+        1
+      ],
+      "without": null
+    },
+    {
+      "code": "RSRV",
+      "level": 5,
+      "n": 12,
+      "action": "ACTION6:55,23",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        2,
+        1
+      ],
+      "without": null
+    },
+    {
+      "code": "RSRV",
+      "level": 6,
+      "n": 15,
+      "action": "ACTION6:40,8",
+      "status": "pair",
+      "models": [
+        "0",
+        "1"
+      ],
+      "outcomes": [
+        0,
+        1
+      ],
+      "without": null
+    }
+  ]
+}

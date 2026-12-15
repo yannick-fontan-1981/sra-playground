@@ -1,0 +1,9 @@
+# RS-08O · Quel appui est indispensable ?
+
+Base b7175994a. Comparaison sur les décisions déjà archivées de [08D](../rs08d/README.md) et [08K](../rs08k/README.md). SIC actif depuis L1. SS10 jusqu’au L2 (160 par niveau), SS15 et témoin SS13 jusqu’au L4 (240). Même sélection comptée, même budget et même point de départ. Un travailleur par jeu. Conserver les crédits, images, commandes, tickets et continuations. Un coût d’exploration exige une explication et une mesure distincte.
+
+Première décision à expliquer sur SS15 L4 après le second retrait isolé (retour du geste 6). Faut-il préparer le rétablissement du groupe avant de franchir ? Observer l’ouverture en présence de tous et la fermeture sous chaque omission isolée parmi des relations monotones. C07 demande des contributions distinctes, C13 un essai qui départage des prédictions divergentes, C28 un prérequis manquant que la préparation peut produire. Une règle survivante seule ne prouve pas les effets non mesurés. Le groupe suivant à trois sites ne peut hériter d’une certitude à deux.
+
+P05 doit identifier les observations dont dépend la conclusion. P08 doit changer les noms locaux et refuser une transposition incomplète. Soumettre les traces du lecteur de circuits et celles du lecteur de mouvement au même calcul. Refaire la liaison hors ligne à connaissances locales égales. Aucune mémoire de jeu injectée dans une partie. Retirer chaque preuve utile et chaque question séparément. Une décision ou autorisation différente se mesure séparément d’un gain de niveau.
+
+Réfutations attendues avec une ouverture partielle, une fermeture complète, un contrôle en double, un retour absent ou trop tardif. Deux transformations de géométrie, de marques et de commandes. Vérifier les séries sur les archives disponibles. Pas d’assimilation du mouvement commun des poignées à la nécessité de tous les appuis. Pas de solveur par niveau.

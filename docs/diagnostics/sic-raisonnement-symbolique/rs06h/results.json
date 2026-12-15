@@ -1,0 +1,217 @@
+{
+  "prior": 119,
+  "native": 109,
+  "mirror": 109,
+  "deltas": [
+    {
+      "level": 1,
+      "prior": 5,
+      "actions": 5,
+      "change": 0,
+      "budget": 10
+    },
+    {
+      "level": 2,
+      "prior": 20,
+      "actions": 10,
+      "change": -10,
+      "budget": 25
+    },
+    {
+      "level": 3,
+      "prior": 18,
+      "actions": 22,
+      "change": 4,
+      "budget": 23
+    },
+    {
+      "level": 4,
+      "prior": 13,
+      "actions": 14,
+      "change": 1,
+      "budget": 18
+    },
+    {
+      "level": 5,
+      "prior": 18,
+      "actions": 18,
+      "change": 0,
+      "budget": 23
+    },
+    {
+      "level": 6,
+      "prior": 20,
+      "actions": 20,
+      "change": 0,
+      "budget": 25
+    },
+    {
+      "level": 7,
+      "prior": 13,
+      "actions": 9,
+      "change": -4,
+      "budget": 18
+    },
+    {
+      "level": 8,
+      "prior": 12,
+      "actions": 11,
+      "change": -1,
+      "budget": 99
+    }
+  ],
+  "hashes": {
+    "native": "f57cb5dc107f42062265a27d7c3bfa397658a0eaf353e0dbbc0397082dff4bcd",
+    "mirror": "fd4d7622c6d5306a54e441f3556949fffb85fe27260945b195a282e43835786f"
+  },
+  "reflectedClicks": 50,
+  "variants": [
+    {
+      "name": "full",
+      "summaries": [
+        {
+          "mirror": true,
+          "credits": [
+            9
+          ],
+          "actions": 63,
+          "noEffect": 46,
+          "first": [
+            10,
+            24
+          ]
+        },
+        {
+          "mirror": false,
+          "credits": [
+            13,
+            25
+          ],
+          "actions": 25,
+          "noEffect": 0,
+          "first": [
+            32,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "summaries": [
+        {
+          "mirror": true,
+          "credits": [
+            13,
+            25
+          ],
+          "actions": 25,
+          "noEffect": 0,
+          "first": [
+            32,
+            57
+          ]
+        },
+        {
+          "mirror": false,
+          "credits": [
+            9
+          ],
+          "actions": 63,
+          "noEffect": 46,
+          "first": [
+            54,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "name": "integrated",
+      "summaries": [
+        {
+          "mirror": true,
+          "credits": [
+            9,
+            20
+          ],
+          "actions": 20,
+          "noEffect": 0,
+          "first": [
+            32,
+            57
+          ]
+        },
+        {
+          "mirror": false,
+          "credits": [
+            9,
+            20
+          ],
+          "actions": 20,
+          "noEffect": 0,
+          "first": [
+            32,
+            57
+          ]
+        }
+      ]
+    }
+  ],
+  "failed": [
+    {
+      "point": [
+        10,
+        24
+      ],
+      "models": 1,
+      "changed": 2,
+      "open": true
+    },
+    {
+      "point": [
+        10,
+        29
+      ],
+      "models": 1,
+      "changed": 6,
+      "open": true
+    },
+    {
+      "point": [
+        10,
+        34
+      ],
+      "models": 1,
+      "changed": 7,
+      "open": true
+    },
+    {
+      "point": [
+        14,
+        24
+      ],
+      "models": 0,
+      "changed": 2,
+      "open": false
+    }
+  ],
+  "counterexamples": [
+    {
+      "useful": [
+        0,
+        2
+      ],
+      "left": 1,
+      "proximity": 2
+    },
+    {
+      "useful": [
+        8,
+        2
+      ],
+      "left": 2,
+      "proximity": 1
+    }
+  ]
+}

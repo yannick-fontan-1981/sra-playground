@@ -1,0 +1,245 @@
+[
+  {
+    "name": "native",
+    "revision": "667fc2c94f87e035a28f76a653c991cc3d5690d1",
+    "reason": "target_levels_completed",
+    "credits": 4,
+    "actions": 60,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2174,
+        "hash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 10,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 3128,
+        "hash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 14,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4169,
+        "hash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 30,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 11170,
+        "hash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+      }
+    ],
+    "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+    "counts": {
+      "C04": 60,
+      "C27": 19,
+      "C06": 2,
+      "C19": 2,
+      "C21": 4,
+      "C28": 16,
+      "C09": 3,
+      "C24": 2
+    },
+    "decisions": 30,
+    "changes": [
+      {
+        "start": 21,
+        "opened": 22,
+        "end": 24,
+        "contact": "support/2/0",
+        "departing": 7,
+        "arrival": 15,
+        "replaced": "confirmed",
+        "preserved": "confirmed",
+        "continuity": "contradicted"
+      },
+      {
+        "start": 51,
+        "opened": 52,
+        "end": 54,
+        "contact": "support/2/1",
+        "departing": 7,
+        "arrival": 15,
+        "replaced": "confirmed",
+        "preserved": "confirmed",
+        "continuity": "contradicted"
+      }
+    ]
+  },
+  {
+    "name": "mirror",
+    "revision": "667fc2c94f87e035a28f76a653c991cc3d5690d1",
+    "reason": "target_levels_completed",
+    "credits": 4,
+    "actions": 60,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2164,
+        "hash": "5c6c94f32adcc8c233c5ac6171d448eb2470eed93873f4a74d55be46771a3c25"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 10,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2766,
+        "hash": "16d94801431cc48cd94c67b88308d12bd1be2db740517ac8a5cd473242245dec"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 14,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 3991,
+        "hash": "a3bdfce2a69fdd5bfe80bd9df39f392961732ab023e5962f77a3d51d36677150"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 30,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 10308,
+        "hash": "6da5b71feddc1a15fa8c94df0bc5b5ce52e6cde02519d66f91452ff01ef5b2f6"
+      }
+    ],
+    "trace": "6da5b71feddc1a15fa8c94df0bc5b5ce52e6cde02519d66f91452ff01ef5b2f6",
+    "counts": {
+      "C04": 60,
+      "C27": 19,
+      "C06": 2,
+      "C19": 2,
+      "C21": 4,
+      "C28": 16,
+      "C09": 3,
+      "C24": 2
+    },
+    "decisions": 30,
+    "changes": [
+      {
+        "start": 21,
+        "opened": 22,
+        "end": 24,
+        "contact": "support/0/0",
+        "departing": 7,
+        "arrival": 15,
+        "replaced": "confirmed",
+        "preserved": "confirmed",
+        "continuity": "contradicted"
+      },
+      {
+        "start": 51,
+        "opened": 52,
+        "end": 54,
+        "contact": "support/0/1",
+        "departing": 7,
+        "arrival": 15,
+        "replaced": "confirmed",
+        "preserved": "confirmed",
+        "continuity": "contradicted"
+      }
+    ]
+  },
+  {
+    "name": "extended",
+    "revision": "667fc2c94f87e035a28f76a653c991cc3d5690d1",
+    "reason": "target_levels_completed",
+    "credits": 4,
+    "actions": 60,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2228,
+        "hash": "1959b3e658be5c2b5ab0cc4be8f76f26774ff1040416464447910dae8c75a175"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 10,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2604,
+        "hash": "b1f171af29e7bdf4947609758e1ff4d98c52c348d14391aba60cc748b9d1e604"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 14,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4065,
+        "hash": "34f9f95c29ae5b47f1c3317a33d6048a332eb78c3bb434baa13148b6efd98b20"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 30,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 10347,
+        "hash": "bd0d0b28728b21aa48b7dc5eb70941159bc6c369228ea55ebdde8d98f0b23997"
+      }
+    ],
+    "trace": "bd0d0b28728b21aa48b7dc5eb70941159bc6c369228ea55ebdde8d98f0b23997",
+    "counts": {
+      "C04": 60,
+      "C27": 19,
+      "C06": 2,
+      "C19": 2,
+      "C21": 4,
+      "C28": 16,
+      "C09": 3,
+      "C24": 2
+    },
+    "decisions": 30,
+    "changes": [
+      {
+        "start": 21,
+        "opened": 22,
+        "end": 24,
+        "contact": "support/2/0",
+        "departing": 7,
+        "arrival": 15,
+        "replaced": "confirmed",
+        "preserved": "confirmed",
+        "continuity": "contradicted"
+      },
+      {
+        "start": 51,
+        "opened": 52,
+        "end": 54,
+        "contact": "support/2/1",
+        "departing": 7,
+        "arrival": 15,
+        "replaced": "confirmed",
+        "preserved": "confirmed",
+        "continuity": "contradicted"
+      }
+    ]
+  }
+]

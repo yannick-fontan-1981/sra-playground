@@ -1,0 +1,153 @@
+[
+  {
+    "firstDifference": {
+      "at": 5,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:81:frame:fb1995d51a5d3292",
+      "old": {
+        "id": 4
+      },
+      "current": {
+        "id": 2
+      }
+    },
+    "code": "SS15",
+    "revision": "7e21cc68764d54afed6fcc1390f6f3818ed48030",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 9200,
+        "delta": 0,
+        "states": 45
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 27503,
+        "delta": 0,
+        "states": 31
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 44282,
+        "delta": -11,
+        "states": 68
+      }
+    ],
+    "credit": 3,
+    "cap": 240,
+    "reason": "target_levels_completed",
+    "estimate": {
+      "steps": 62,
+      "selections": 6,
+      "gestures": 68,
+      "batches": 66
+    },
+    "firstStable": 35,
+    "trials": [],
+    "selections": 6,
+    "total": 144
+  },
+  {
+    "firstDifference": {
+      "at": 35,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:07ff17a80b0f65ad",
+      "old": {
+        "id": 4
+      },
+      "current": {
+        "id": 6,
+        "data": {
+          "x": 15,
+          "y": 42
+        }
+      }
+    },
+    "code": "SS13",
+    "revision": "7e21cc68764d54afed6fcc1390f6f3818ed48030",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 49,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d4aadd2879749f6e97e2a43d637c65ed996d574d69277ab6c5a3895845ba295d",
+        "tickets": "43dfcfff457f8313cc779cbb1a3d9d10af52f05d6f22539ba509ced06c9edcfc",
+        "elapsedMs": 12094,
+        "delta": 0,
+        "states": 49
+      },
+      {
+        "level": 2,
+        "actions": 115,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "3451e0b7ee33af767601814b2d9c99b45a97cc25004a611caf2bfe6736a58823",
+        "tickets": "bc37ebf28bfc52e143ceb238063fdce1fce4f7af30a47ff7ea801eed28cfed03",
+        "elapsedMs": 77133,
+        "delta": 0,
+        "states": 103
+      },
+      {
+        "level": 3,
+        "actions": 84,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ef10f1e1295fa9a566e081fb91e2405e2c500ca0e3195a5c96ccc36b08b239d9",
+        "tickets": "990bcea382bad06f299a65f3bd991713c0284ed754bff223eb934a38fed33b2e",
+        "elapsedMs": 119495,
+        "delta": -1,
+        "states": 84
+      }
+    ],
+    "credit": 3,
+    "cap": 240,
+    "reason": "target_levels_completed",
+    "estimate": {
+      "steps": 75,
+      "selections": 9,
+      "gestures": 84,
+      "batches": 370
+    },
+    "firstStable": null,
+    "trials": [
+      {
+        "at": 53,
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:217:frame:8e807e611678c839",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:218:frame:69aeab64f90c78d4",
+        "control": 333,
+        "cell": 272,
+        "outcome": "désactivation"
+      },
+      {
+        "at": 81,
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:245:frame:7491353281f013ce",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:246:frame:87e337c90dbff573",
+        "control": 399,
+        "cell": 394,
+        "outcome": "désactivation"
+      }
+    ],
+    "selections": 8,
+    "total": 248
+  }
+]

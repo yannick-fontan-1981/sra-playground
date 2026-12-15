@@ -1,0 +1,166 @@
+[
+  {
+    "code": "SS13",
+    "revision": "e190a0fae4bfd11a9fba0fe2fa9c5202412071bf",
+    "baseline": "deb10ec6729a776707b6e6ca58060311cfb9d6e2",
+    "credit": 4,
+    "cap": 240,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 49,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d4aadd2879749f6e97e2a43d637c65ed996d574d69277ab6c5a3895845ba295d",
+        "tickets": "b13b256c12ee316e9f79889e0a1a38721c4c4840741eaffd09f3d99a3ecfa5a1",
+        "elapsedMs": 12308,
+        "continued": 29,
+        "repeats": 0
+      },
+      {
+        "level": 2,
+        "actions": 115,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "3451e0b7ee33af767601814b2d9c99b45a97cc25004a611caf2bfe6736a58823",
+        "tickets": "fb0a99d7b711c0780b5aa4fbf47ae4cdae81a99c6c096f714db2cd185cd49971",
+        "elapsedMs": 78720,
+        "continued": 55,
+        "repeats": 2
+      },
+      {
+        "level": 3,
+        "actions": 84,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ef10f1e1295fa9a566e081fb91e2405e2c500ca0e3195a5c96ccc36b08b239d9",
+        "tickets": "f0e81985108b6db8bdc477d44031ccdd4670d2a777c4105433129b8398fe1b9f",
+        "elapsedMs": 121189,
+        "continued": 62,
+        "repeats": 0
+      },
+      {
+        "level": 4,
+        "actions": 32,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d358abad62e69bcab0e1558176d91b17d59fc0180a7983496623abeca59eb215",
+        "tickets": "32d6d401145c625db1996c7627a7ce8c2a6cf7cfd888547a33daf0afd6a3291a",
+        "elapsedMs": 134894,
+        "continued": 21,
+        "repeats": 0
+      }
+    ],
+    "role": {
+      "reader": "motion",
+      "level": 1,
+      "gesture": 28,
+      "refs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:4a008b11d89c0aca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:f5cd8a4bd7c3b211",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:f6a9f68c6f9ec296",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:ca594ddebf7c871a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:3d122f29d9bb1631"
+      ],
+      "orderChanged": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:ca594ddebf7c871a"
+      ],
+      "receipt": "d58caf6c3959636c4ebe98f95f409c79076041aa438276b50d42e341eee8f577"
+    }
+  },
+  {
+    "code": "SS15",
+    "revision": "e190a0fae4bfd11a9fba0fe2fa9c5202412071bf",
+    "baseline": "4aa312455df2fb75bde30bb3e8ae39b26ea5300c",
+    "credit": 3,
+    "cap": 240,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 8993,
+        "continued": 29,
+        "repeats": 0
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 27438,
+        "continued": 21,
+        "repeats": 0
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 45133,
+        "continued": 54,
+        "repeats": 0
+      },
+      {
+        "level": 4,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "2cb3b3bcd32d1a4ed6d91cdb490ef29dc008c932c25f8e2c8de33867287667b4",
+        "tickets": "741843fc437cf2b425b37ade89b9d8808e6b2c996eea03dd4c555bcba84c2ed6",
+        "elapsedMs": 306588,
+        "continued": 40,
+        "repeats": 44
+      }
+    ],
+    "role": {
+      "reader": "relay",
+      "level": 4,
+      "gesture": 46,
+      "refs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+      ],
+      "orderChanged": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5"
+      ],
+      "receipt": "e5ab7c65138b54cf4739a3ade0f87e5ef905414fbd4c8307e3e2d43a537901a4"
+    }
+  },
+  {
+    "code": "UPST",
+    "revision": "e190a0fae4bfd11a9fba0fe2fa9c5202412071bf",
+    "baseline": "07D",
+    "credit": 1,
+    "cap": 36,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 18,
+        "elapsedMs": 12734,
+        "trace": "9e67c4eaf123d84beec65df9c2001f8d6b4acb70b8a0f9bce3eeb9a1a2e78f43",
+        "won": true,
+        "reset": 0,
+        "undo": 0,
+        "continued": 0
+      }
+    ]
+  }
+]

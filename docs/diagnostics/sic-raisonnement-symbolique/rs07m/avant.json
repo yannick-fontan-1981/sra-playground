@@ -1,0 +1,14 @@
+{
+  "ordered": {
+    "count": 285,
+    "sha256": "089d7f63c6a63fa9dbbda210efd90b9894ad10580190bc90a4d1df3e57aeea82"
+  },
+  "first": {
+    "count": 495,
+    "sha256": "0fa5a29adb87b0881ce3024150b4ad4c4a4ee9263b1d6adc690462dc0df0565d"
+  },
+  "refused": {
+    "count": 363,
+    "sha256": "6a0429213200074ce7ac3ab4dd23971b60d74e6a38f46268761161c544149e88"
+  }
+}

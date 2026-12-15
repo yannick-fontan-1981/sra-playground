@@ -1,0 +1,1064 @@
+[
+  {
+    "name": "native",
+    "revision": "6fe8ffa9c4ef88fb2a3de69ac83f4724d38db8da",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 153,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "limit": 41,
+        "cap": 27000,
+        "ms": 9121,
+        "hash": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1499,
+        "hash": "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 30,
+        "limit": 36,
+        "cap": 23000,
+        "ms": 10149,
+        "hash": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 7815,
+        "hash": "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 9523,
+        "hash": "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 31,
+        "limit": 38,
+        "cap": 17000,
+        "ms": 14883,
+        "hash": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514"
+      }
+    ],
+    "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+    "counts": {
+      "C21": 11,
+      "C26": 17,
+      "C24": 13,
+      "C09": 11,
+      "C01": 6,
+      "C03": 6,
+      "C28": 10
+    },
+    "decisions": 76,
+    "byLevel": [
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 11,
+        "interrupted": 0
+      },
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 21,
+        "interrupted": 0
+      }
+    ],
+    "changes": [
+      {
+        "obtained": 5,
+        "end": 8,
+        "use": "enter/1,4",
+        "absence": false,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 43,
+        "end": 54,
+        "use": "gate/0",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 57,
+        "end": 60,
+        "use": "gate/7",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 62,
+        "end": 66,
+        "use": "gate/0",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 73,
+        "end": 79,
+        "use": "gate/16",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 88,
+        "end": 95,
+        "use": "gate/1",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 105,
+        "use": "gate/10",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 114,
+        "end": 117,
+        "use": "gate/5",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 118,
+        "use": "gate/0",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/10",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/29",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 135,
+        "end": 139,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 145,
+        "end": 152,
+        "use": "gate/1",
+        "absence": true,
+        "status": "used",
+        "present": false
+      }
+    ]
+  },
+  {
+    "name": "mirror",
+    "revision": "6fe8ffa9c4ef88fb2a3de69ac83f4724d38db8da",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 153,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "limit": 41,
+        "cap": 27000,
+        "ms": 9356,
+        "hash": "e9548eeaed94c7f8427441f1bce56b2c7bde05526838c276a1c45e16bee3969e"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1358,
+        "hash": "4d79d76208fe469a32264ff4ebdfbed67f02c5c4f075ce6a8e5b5d7878e6f889"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 30,
+        "limit": 36,
+        "cap": 23000,
+        "ms": 10019,
+        "hash": "659fd9066894873c9b2e25a321d593bff268d66d81cc3fb0419301742d413d42"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 8015,
+        "hash": "af7b09ec3fb69fb61a0c9128d55222b8601c964e96aed95279578249dfbe2156"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 9758,
+        "hash": "6346cd1e42e02e2b52a99160bb4ced03c073404847ae6fa06961d8c06c2da59a"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 31,
+        "limit": 38,
+        "cap": 17000,
+        "ms": 14890,
+        "hash": "d97195da0494f74d43ad9d1105d027e44f0a968d72285310c113b8c923dcb7fc"
+      }
+    ],
+    "trace": "d97195da0494f74d43ad9d1105d027e44f0a968d72285310c113b8c923dcb7fc",
+    "counts": {
+      "C21": 11,
+      "C26": 17,
+      "C24": 13,
+      "C09": 11,
+      "C01": 6,
+      "C03": 6,
+      "C28": 10
+    },
+    "decisions": 76,
+    "byLevel": [
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 11,
+        "interrupted": 0
+      },
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 21,
+        "interrupted": 0
+      }
+    ],
+    "changes": [
+      {
+        "obtained": 5,
+        "end": 8,
+        "use": "enter/1,6",
+        "absence": false,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 43,
+        "end": 54,
+        "use": "gate/4",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 57,
+        "end": 60,
+        "use": "gate/7",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 62,
+        "end": 66,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 73,
+        "end": 79,
+        "use": "gate/14",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 88,
+        "end": 95,
+        "use": "gate/7",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 105,
+        "use": "gate/12",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 114,
+        "end": 117,
+        "use": "gate/5",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 118,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/10",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/22",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 135,
+        "end": 139,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 145,
+        "end": 152,
+        "use": "gate/7",
+        "absence": true,
+        "status": "used",
+        "present": false
+      }
+    ]
+  },
+  {
+    "name": "axes",
+    "revision": "6fe8ffa9c4ef88fb2a3de69ac83f4724d38db8da",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 153,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "limit": 41,
+        "cap": 27000,
+        "ms": 9175,
+        "hash": "3e0a71dc0d5d03d85987fcee6f1bec8d238345b126251e3faa7b567fc94551be"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1332,
+        "hash": "6cde526b7a69d6d2f25db21ecd609eca8b3a215dbbba9f525a21c3d1dfe592a3"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 30,
+        "limit": 36,
+        "cap": 23000,
+        "ms": 10307,
+        "hash": "58088d0127bd59d8da23f167ee4cf969edf49d61eb301b39c851dd845b593e7f"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 8171,
+        "hash": "5746c2bcdf433d07b719f79d93856b7be3bb19361e2415ad3e9cd9692aa33fd3"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 9328,
+        "hash": "c18800cfe8b590d3d0077e1cbe298e65a154813a114c465959b3c15f7af7ffb3"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 31,
+        "limit": 38,
+        "cap": 17000,
+        "ms": 15220,
+        "hash": "78e66b7d3d91c0fd171ec92b5b8a575e332e562bf8bb29d7a3c20fd8fc11a040"
+      }
+    ],
+    "trace": "78e66b7d3d91c0fd171ec92b5b8a575e332e562bf8bb29d7a3c20fd8fc11a040",
+    "counts": {
+      "C21": 11,
+      "C26": 17,
+      "C24": 13,
+      "C09": 11,
+      "C01": 6,
+      "C03": 6,
+      "C28": 10
+    },
+    "decisions": 76,
+    "byLevel": [
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 11,
+        "interrupted": 0
+      },
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 21,
+        "interrupted": 0
+      }
+    ],
+    "changes": [
+      {
+        "obtained": 5,
+        "end": 8,
+        "use": "enter/4,1",
+        "absence": false,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 43,
+        "end": 54,
+        "use": "gate/12",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 57,
+        "end": 60,
+        "use": "gate/15",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 62,
+        "end": 66,
+        "use": "gate/12",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 73,
+        "end": 79,
+        "use": "gate/14",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 88,
+        "end": 95,
+        "use": "gate/2",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 105,
+        "use": "gate/16",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 114,
+        "end": 117,
+        "use": "gate/13",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 118,
+        "use": "gate/12",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/18",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/39",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 135,
+        "end": 139,
+        "use": "gate/16",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 145,
+        "end": 152,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": false
+      }
+    ]
+  },
+  {
+    "name": "ancien-native",
+    "revision": "4dfbb410e7ab395616285b46d0ba03cb079eec90",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 153,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "limit": 41,
+        "cap": 27000,
+        "ms": 9051,
+        "hash": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1272,
+        "hash": "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 30,
+        "limit": 36,
+        "cap": 23000,
+        "ms": 9807,
+        "hash": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 8014,
+        "hash": "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 9814,
+        "hash": "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 31,
+        "limit": 38,
+        "cap": 17000,
+        "ms": 15373,
+        "hash": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514"
+      }
+    ],
+    "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+    "counts": {
+      "C21": 11,
+      "C26": 17,
+      "C24": 13,
+      "C09": 11,
+      "C28": 10
+    },
+    "decisions": 76,
+    "byLevel": [
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 11,
+        "interrupted": 0
+      },
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 21,
+        "interrupted": 0
+      }
+    ],
+    "changes": [
+      {
+        "obtained": 5,
+        "end": 8,
+        "use": "enter/1,4",
+        "absence": false,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 43,
+        "end": 54,
+        "use": "gate/0",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 57,
+        "end": 60,
+        "use": "gate/7",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 62,
+        "end": 66,
+        "use": "gate/0",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 73,
+        "end": 79,
+        "use": "gate/16",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 88,
+        "end": 95,
+        "use": "gate/1",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 105,
+        "use": "gate/10",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 114,
+        "end": 117,
+        "use": "gate/5",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 118,
+        "use": "gate/0",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/10",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/29",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 135,
+        "end": 139,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 145,
+        "end": 152,
+        "use": "gate/1",
+        "absence": true,
+        "status": "used",
+        "present": false
+      }
+    ]
+  },
+  {
+    "name": "ancien-mirror",
+    "revision": "4dfbb410e7ab395616285b46d0ba03cb079eec90",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 153,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "limit": 41,
+        "cap": 27000,
+        "ms": 9081,
+        "hash": "e9548eeaed94c7f8427441f1bce56b2c7bde05526838c276a1c45e16bee3969e"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1386,
+        "hash": "4d79d76208fe469a32264ff4ebdfbed67f02c5c4f075ce6a8e5b5d7878e6f889"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 30,
+        "limit": 36,
+        "cap": 23000,
+        "ms": 10559,
+        "hash": "659fd9066894873c9b2e25a321d593bff268d66d81cc3fb0419301742d413d42"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 8258,
+        "hash": "af7b09ec3fb69fb61a0c9128d55222b8601c964e96aed95279578249dfbe2156"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "cap": 18000,
+        "ms": 9105,
+        "hash": "6346cd1e42e02e2b52a99160bb4ced03c073404847ae6fa06961d8c06c2da59a"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 31,
+        "limit": 38,
+        "cap": 17000,
+        "ms": 14544,
+        "hash": "d97195da0494f74d43ad9d1105d027e44f0a968d72285310c113b8c923dcb7fc"
+      }
+    ],
+    "trace": "d97195da0494f74d43ad9d1105d027e44f0a968d72285310c113b8c923dcb7fc",
+    "counts": {
+      "C21": 11,
+      "C26": 17,
+      "C24": 13,
+      "C09": 11,
+      "C28": 10
+    },
+    "decisions": 76,
+    "byLevel": [
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 11,
+        "interrupted": 0
+      },
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 21,
+        "interrupted": 0
+      }
+    ],
+    "changes": [
+      {
+        "obtained": 5,
+        "end": 8,
+        "use": "enter/1,6",
+        "absence": false,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 43,
+        "end": 54,
+        "use": "gate/4",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 57,
+        "end": 60,
+        "use": "gate/7",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 62,
+        "end": 66,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 73,
+        "end": 79,
+        "use": "gate/14",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 88,
+        "end": 95,
+        "use": "gate/7",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 105,
+        "use": "gate/12",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 114,
+        "end": 117,
+        "use": "gate/5",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 99,
+        "end": 118,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/10",
+        "absence": true,
+        "status": "used",
+        "present": false
+      },
+      {
+        "obtained": 129,
+        "end": 132,
+        "use": "gate/22",
+        "absence": true,
+        "status": "expired",
+        "present": false
+      },
+      {
+        "obtained": 135,
+        "end": 139,
+        "use": "gate/4",
+        "absence": true,
+        "status": "used",
+        "present": true
+      },
+      {
+        "obtained": 145,
+        "end": 152,
+        "use": "gate/7",
+        "absence": true,
+        "status": "used",
+        "present": false
+      }
+    ]
+  },
+  {
+    "name": "ancien-axes",
+    "revision": "4dfbb410e7ab395616285b46d0ba03cb079eec90",
+    "reason": "level_wall_time_budget",
+    "credits": 2,
+    "actions": 67,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "limit": 41,
+        "cap": 27000,
+        "ms": 9622,
+        "hash": "3e0a71dc0d5d03d85987fcee6f1bec8d238345b126251e3faa7b567fc94551be"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "cap": 10000,
+        "ms": 1345,
+        "hash": "6cde526b7a69d6d2f25db21ecd609eca8b3a215dbbba9f525a21c3d1dfe592a3"
+      },
+      {
+        "level": 3,
+        "won": false,
+        "actions": 27,
+        "limit": 36,
+        "cap": 23000,
+        "ms": null,
+        "hash": null
+      }
+    ]
+  }
+]

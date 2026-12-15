@@ -11,6 +11,8 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { measureContactMotion } from './contact-motion.ts';
 import { planAlignment } from './alignment-exploration.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { pressurePhases } from './pressure-phases.ts';
+import { measureRelease } from './control-questions.ts';
 import { bindPressureCircuit, observePressureCircuit, planPressureCircuit, pressureGroupStatus, retainActorWitness,
   type PressureCircuit, type PressureMemory } from './pressure-group-transfer.ts';
 import type { ObservedMechanism } from './mechanism-evidence.ts';
@@ -146,12 +148,28 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
   const circuitFor = (observation: NativeObservation, rows: NativeRows) => pressureCircuit?.epoch === observation.level_epoch
     ? pressureCircuit : pressureMemory && bindPressureCircuit(pressureMemory, observation, rows);
   const pressureReturn = (follow: FollowUp, index: number, before: NativeObservation, after: NativeObservation,
-    rows: NativeRows, next: NativeRows) => {
+    rows: NativeRows, next: NativeRows, source:unknown) => {
     const settled = assessFollowUp(follow, index, rows, next);
     if (!pressureMemory || !follow.circuit || !follow.choice.pressure) return { verdict: settled };
     const circuit = pressureCircuit?.epoch === after.level_epoch ? pressureCircuit : follow.circuit;
     const prior = observePressureCircuit(pressureMemory, circuit, rows, before.observation_ref);
-    const measured = observePressureCircuit(pressureMemory, circuit, next, after.observation_ref);
+    const observed = observePressureCircuit(pressureMemory, circuit, next, after.observation_ref);
+    // Only a completed withdrawal can settle a question. A path, a switch
+    // of actor or a reset does not constitute a release.
+    const trial = follow.choice.pressure.releases?.find(t=>'pressure:'+t.operation===follow.id);
+    const site=(i:number)=>circuit.plates[i]!.join(',');
+    const occupant=(i:number,c:typeof prior)=>c.held.includes(i)?'weight':c.active.includes(i)?'actor':'empty';
+    const forecast=typeof source==='string' && trial && follow.choice.pressure.kind==='contrast' && prior.gate==='open'
+      && index===follow.choice.steps.length-1 && prior.active.length===circuit.plates.length
+      ? measureRelease(trial,{
+        before:source,after:observed.ref,
+        sites:circuit.plates.map((_,i)=>({site:site(i),before:occupant(i,prior),after:occupant(i,observed)})),
+        released:prior.active.filter(i=>!observed.active.includes(i)).map(site),
+        activated:observed.active.filter(i=>!prior.active.includes(i)).map(site),
+        effect:circuit.gate.join(','),active:observed.gate==='unresolved'?undefined:observed.gate==='open',
+      }) : undefined;
+    const measured = trial && forecast ? {...observed,release:{source:trial.question.source,
+      operation:trial.operation,forecast}} : observed;
     const changed = prior.gate !== measured.gate || !samePixels(prior.active, measured.active) || !samePixels(prior.held, measured.held);
     const kind = follow.choice.pressure.kind;
     const destination = follow.choice.pressure.destinationPlate;
@@ -217,6 +235,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
           { reason: choice.question, evidence: [ref] }) : null;
         const data: NativeCommand['data'] = choice.point ? { x: choice.point[0], y: choice.point[1] } : {};
         const actions = choice.steps.map(step => ({ action_ref: step.action, data }));
+        const phases = choice.pressure ? pressurePhases(frameContactTrialId, ref, next.id, choice.pressure, actions) : undefined;
         const objective = { kind: choice.kind, scope: ref.split(':revision:', 1)[0]!,
           subjects: [next.currentActor.join(','), choice.target.join(',')], parentObjective: 'G_official_completion',
           satisfactionContract: 'observe_the_result_of_the_ranked_discovery_trial' };
@@ -226,7 +245,8 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
           steps: actions.map((action, i) => ({ action, expected_after: i < actions.length - 1 ? { position: choice.steps[i]!.position.slice(0, 2) } : null,
             ...(pointBinding ? { point_binding: pointBinding } : {}) })),
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-          question: { reason: choice.objective, hypothesis_refs: evidence }, route_refs: [ref],
+          question: { reason: choice.objective, hypothesis_refs: evidence }, route_refs: phases?.proof ?? [ref],
+          ...(phases ? { phasePlan: phases } : {}),
           sicLocalDecision: { strategy: 'P05', objective: { id, label: choice.objective, parent: 'G_official_completion' }, need },
           sicSituationCard: { strategy: 'P05', mode: 'exploration', situation: choice.objective, need: choice.question,
             evidence, agenda: [], members: [next.currentActor, choice.target] },
@@ -267,11 +287,11 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
         if (before.level_epoch !== after.level_epoch) return { matched: null, seal_prefix: true, reason: 'official_boundary' };
         if (proposal.discoveryFollowUp.circuit) {
           const follow=proposal.discoveryFollowUp;
-          const result=pressureReturn(follow,index,before,after,rows,next);
+          const result=pressureReturn(follow,index,before,after,rows,next,proposal.binding?.observation_ref);
           if(controls && pressureMemory && result.measured && follow.choice.pressure?.kind==='contrast' &&
              index===follow.choice.steps.length-1 && result.verdict.matched===true){
             const returnReview=pressureReturnOptions(pressureMemory,follow.circuit!,before,after,rows,next,
-              result.measured,undoAvailable===true,controls.reset,controls.budget);
+              result.measured,undoAvailable===true,controls.reset,controls.budget,follow.choice.steps[index]!.action);
             if(returnReview)return {...result.verdict,seal_prefix:true,returnReview};
           }
           return result.verdict;
@@ -286,7 +306,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
         if (before.level_epoch !== after.level_epoch) return { events: [] };
         const follow = proposal.discoveryFollowUp;
         if (follow.circuit && follow.choice.pressure) {
-          const check = pressureReturn(follow, index, before, after, rows, next);
+          const check = pressureReturn(follow, index, before, after, rows, next, proposal.binding?.observation_ref);
           const prior = pressureCircuit?.epoch === after.level_epoch ? pressureCircuit : follow.circuit;
           const refused = ['projected_floor_route_diverged', 'trial_cell_not_occupied_by_actor',
             'no_crate_displacement_observed', 'control_transfer_unresolved'].includes(check.verdict.reason);

@@ -1,0 +1,1001 @@
+{
+  "actions": 59,
+  "credits": 6,
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 3,
+      "limit": 8,
+      "cap": 10000,
+      "ms": 1739,
+      "hash": "98b11e4a22d936380c77194c26216bd0de53cc574f53053b0cce682508625582"
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 28,
+      "limit": 34,
+      "cap": 37000,
+      "ms": 11035,
+      "hash": "72d0ad27bfd9f3119c68680cae52e02b4a6859ffc091cb13f7b98c5fe342d0ab"
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 6,
+      "limit": 11,
+      "cap": 13000,
+      "ms": 2910,
+      "hash": "6f770fb1272890f71d7939bf848f575f4eb2efa199e5d1b19ff32c256309458f"
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 7,
+      "limit": 12,
+      "cap": 15000,
+      "ms": 4003,
+      "hash": "2eb4c9ede65eb2a274a74b7a023edf85dfa505a90656653109d30d33c4c87b93"
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 6,
+      "limit": 11,
+      "cap": 16000,
+      "ms": 4479,
+      "hash": "52c782d45a6883a6ccc361cd0ef6dc2cdb56b06418fd020d00d50e3e62da0672"
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 9,
+      "limit": 14,
+      "cap": 46000,
+      "ms": 23895,
+      "hash": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24"
+    }
+  ],
+  "trace": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24",
+  "decisions": [
+    {
+      "level": 1,
+      "hash": "63772d1746311d0c",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "a69e9c93c4ca3988",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 32,
+        "y": 26
+      },
+      "questions": [
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "bce8c883896b59f4",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "e5988dd7f87420f6",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 7
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 39,
+        "y": 35
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 23,
+        "y": 43
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 1
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 19
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 30,
+        "y": 3
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 3
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 12,
+        "y": 3
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 21
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 51,
+        "y": 17
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 51,
+        "y": 25
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 11,
+        "y": 49
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 38
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 3
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 3,
+        "y": 62
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 62
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 62
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 18,
+        "y": 62
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 23,
+        "y": 62
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 28,
+        "y": 62
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 3,
+        "y": 3
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 21,
+        "y": 3
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 3
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25d648e87fb8f86a",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 51,
+        "y": 30
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "c7c50079a5ba445c",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 35,
+        "y": 38
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "0a218e4b627b2c3b",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 38
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "e3549caaf8847d38",
+      "family": "sic_public_input_exploration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "fface9e1e28549fd",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "b45bcd1c39abbb3d",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 18
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "04f5ea450e956b37",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 22,
+        "y": 21
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "82408f7888a3803a",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 24
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "91019840fd61d57a",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 45
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "f8b1fede3bd25976",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "6d43ed5dd243fea3",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "ee0df3f1db14bf92",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 37,
+        "y": 15
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "e921562608805ecd",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 24
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "54a3967678c8abc3",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 46,
+        "y": 36
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "5c870f614d0ac4f8",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 48
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "62c2a0a15135c709",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 37,
+        "y": 51
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "42b4aeb73aef275e",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "5279bff89ab2cbbd",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "eb97875385374710",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 24
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "db7bd5791bdf20b1",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 55,
+        "y": 30
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "8e555784c9bac34f",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 28,
+        "y": 33
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "1fe9ea180da1187b",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 46,
+        "y": 45
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "a773f33128d1d744",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "ebdea767051f06e4",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "312f5ad88b815ad3",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 10,
+        "y": 18
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "0019081e5b6b47aa",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 55,
+        "y": 21
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "9f08837ec4254cad",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 7,
+        "y": 33
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "ad7d96ab9f262b42",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 28,
+        "y": 36
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "c1ae649b24dec211",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 39
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "e1c221a1893ca1d1",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 39
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "e4bf9463659ff58d",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 42
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "62389517bd2f2676",
+      "family": "sic_verify_shared_arrival_configuration",
+      "index": 0,
+      "action": "ACTION5",
+      "data": {},
+      "questions": [
+        "C01",
+        "C02",
+        "C07",
+        "C14",
+        "C23"
+      ]
+    }
+  ]
+}

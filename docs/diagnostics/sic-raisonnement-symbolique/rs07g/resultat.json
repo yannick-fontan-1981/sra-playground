@@ -1,0 +1,48 @@
+{
+  "normal": 5,
+  "priorCut": 6,
+  "cut": 5,
+  "shared": {
+    "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:8f82d2e7899495d5",
+    "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:08d8a7c2238c320e",
+    "from": 9,
+    "to": 10
+  },
+  "producer": "sic_match_visible_example",
+  "consumer": "sic_legend_recolor",
+  "prefix": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb",
+  "opportunity": {
+    "id": "C09",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:08d8a7c2238c320e",
+    "status": "possible",
+    "evidence": [
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:08d8a7c2238c320e",
+        "terms": [
+          "nouvelAccès",
+          "selection/10"
+        ]
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:08d8a7c2238c320e",
+        "terms": [
+          "interaction",
+          "paint/36,8,51,15",
+          "selection/10"
+        ]
+      }
+    ],
+    "probe": [
+      "appliquer",
+      "paint/36,8,51,15",
+      "selection/10"
+    ],
+    "forecasts": [
+      [
+        "effetUtile",
+        "paint/36,8,51,15",
+        "selection/10"
+      ]
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import {fieldEffect,fieldResult} from './queue-transaction.ts';
 import { queuedGroupChoice, type QueuedGroupFacts, type QueuedGroupDisplay } from './choice-queued-group-rationale.ts';
 import { queuedPlacementChoice } from './choice-visual-rationales.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
@@ -35,7 +36,7 @@ type Grid = number[][];
 type Preparation = { grid: Grid; column: number; values: number[] };
 type Control = { kind: 'translate'; delta: number } | { kind: 'reorder'; permutations: number[][] }
   | { kind: 'receive'; phase_index: number };
-type Proposal = NativeProposal & { model: Model; geometry: NativeRecord; preparations: (Preparation | null)[];
+type Proposal = NativeProposal & { operations:(NonNullable<ReturnType<typeof fieldEffect>>|null)[];model: Model; geometry: NativeRecord; preparations: (Preparation | null)[];
   preview: unknown; needId: string; visibleInks?: number[]; forecastClears: readonly number[] };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -325,7 +326,14 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
         const criterion = item.rank.findIndex((score, i) => score !== best.rank[i]);
         return criterion >= 0 && item.rank[criterion]! > best.rank[criterion]! ? item : best;
       }, null);
-      return { status: 'proposed', kind: family, actions, model: local, geometry: scene.geometry, preparations,
+      const operations=actions.map((action,index)=>{
+        const role=controls[action.action_ref]?.kind;
+        if(!role||!local||!Number.isInteger(local.empty))return null;
+        const prior=preparations[index-1]??mark;
+        const landing=role==='receive'?queuedLanding(scene,local,prior.values,prior.column):[];
+        return fieldEffect(observation,index,action,prior,local.empty,preparations[index]??null,landing,role)??null;
+      });
+      return { status: 'proposed', kind: family, actions, operations,model: local, geometry: scene.geometry, preparations,
         ...(visibleInks ? { visibleInks } : {}),
         preview: scene.preview_alternatives, needId: need.id, forecastClears: clears,
         steps: actions.map((action, index) => {
@@ -390,22 +398,42 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
           && equal(queuedFieldGrid(packet.frame_rows, proposal.geometry), previous.grid);
       return { admitted, reason: admitted ? 'queued_group_observation_bound' : 'queued_group_observation_changed' };
     },
-    after(proposal, index, before, after, _first, second) {
-      if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
+    after(proposal, index, before, after, first, second, frames) {
+      const contract=proposal.operations?.[index];
+      const transaction=contract?fieldResult(contract,index,proposal.actions[index]!,before,after,
+        proposal.geometry,first,second,frames??[]):undefined;
+      const feedback=transaction?{resolutionObservation:{transaction}}:{};
+      if (after.levels_completed > before.levels_completed) return { ...feedback,matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       const expected = proposal.preparations[index];
-      const matched = expected ? equal(queuedFieldGrid(second, proposal.geometry), expected.grid) : null;
+      if(!expected&&transaction?.phase==='transaction'){
+        // A witnessed deposit alone does not settle the subsequent closure.
+        return {...feedback,matched:transaction.refuted?false:null,seal_prefix:true,reason:transaction.complete?'queued_arrival_observed':
+          transaction.refuted?'queued_arrival_contradicted':'queued_arrival_unread'};
+      }
+      const matched = expected ? equal(queuedFieldGrid(second, proposal.geometry), expected.grid)
+        && (!contract||!!transaction?.complete) : null;
       const next = matched && index + 1 < proposal.actions.length
         ? measureQueuedField(second, proposal.geometry, activeQueueMemberCount(proposal.model)) : null;
       const continuePreparation = !!next?.mark && !!expected && next.mark.column === expected.column
         && equal(next.mark.values, expected.values) && equal(next.preview_alternatives, proposal.preview);
-      return { matched, seal_prefix: !continuePreparation, reason: matched === false ? 'queued_preparation_contradicted'
+      return { ...feedback,matched, seal_prefix: !continuePreparation, reason: matched === false ? 'queued_preparation_contradicted'
         : matched ? 'queued_preparation_confirmed' : 'observe_queued_control_or_reception' };
     },
     record(before, after, command, first, second, proposal, index, frames) {
       // The acquisition kernel uses source-shaped commands in its attempt receipts.
       const previous = index > 0 && state?.epoch === before.level_epoch ? state : proposal.model;
       const boundary = before.level_epoch !== after.level_epoch || before.state !== after.state;
+      const expected=proposal.operations?.[index];
+      const receipt=expected?.contract.phase==='transaction'?fieldResult(expected,index,command,before,after,
+        proposal.geometry,first,second,frames):undefined;
+      if(expected?.contract.phase==='transaction'&&!receipt?.complete){
+        if(!boundary&&receipt?.refuted&&previous){
+          const controls={...previous.controls};delete controls[command.action_ref];
+          state={...previous,controls};
+        }
+        return {events:[]};
+      }
       const observed = after.levels_completed > before.levels_completed && proposal.model?.controls[command.action_ref]?.kind === 'receive'
         ? receivedGroup(proposal, first, frames) : undefined;
       const resolution = observed?.clear ? { resolutionCompletion: observed.clear,

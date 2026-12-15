@@ -1,3 +1,4 @@
+import { askDelay, delayPlan, noteStep, settleDelay, type DelayedStep, type DelayQuestion, type DelayedTest } from './inner-voice-delayed-effect.ts';
 import { crossedPrefixCell, crossedPrefixGeometry, crossedPrefixMeasureControls, crossedPrefixReferencePresent, crossedPrefixSlot,
   type CrossedPrefixController, type CrossedPrefixLayout } from '../logos-engine/v6-crossed-prefix-observation.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -23,8 +24,8 @@ export const crossingRowsStrategies = {
 } as const;
 type State = { epoch: number; layout: CrossedPrefixLayout; progress: Record<string, number>; selected: string | null;
   commands: Record<string, string>; axisCommands: [string[], string[]]; crossed: boolean; tried: string[]; stopped: boolean; evidence: string[];
-  pairs?: CrossingPair[]; transferred?: boolean; pattern?: SwatchPattern };
-type CrossingPair = { commands: [string, string]; owner: 0 | 1; proof: string };
+  trail?: DelayedStep[]; pairs?: CrossingPair[]; transferred?: boolean; pattern?: SwatchPattern };
+type CrossingPair = { commands: [string, string]; owner: 0 | 1; proof: string; origins: string[] };
 type Acquired = { axes: [string[], string[]]; pairs: CrossingPair[]; layout: CrossedPrefixLayout;
   boundary?: { scope: string; epoch: number; completed: number; evidence: [string, string] } };
 type Swatch = { point: CrossedPrefixController['point']; color: number };
@@ -34,7 +35,7 @@ type Choice = { controller: CrossedPrefixController; action: NativeCommand; cell
 type CrossingExperiment = { readonly cell: NativePoint; readonly peer: CrossedPrefixController;
   readonly peerReady: boolean; readonly other?: NativePoint };
 type Proposal = NativeProposal & { local: State; choice: Choice; needId: string;
-  route?: Choice[]; cursor?: number };
+  route?: Choice[]; cursor?: number; delays?: (DelayedTest | null)[]; route_refs: string[] };
 const key = (value: unknown) => JSON.stringify(value);
 const equal = (a: unknown, b: unknown) => key(a) === key(b);
 const sourceScope = (observation: NativeObservation) => observation.observation_ref.split(':epoch:')[0]!;
@@ -83,6 +84,45 @@ function initial(epoch: number, rows: NativeRows, acquired: Acquired | null): St
   return { epoch, layout, progress: Object.fromEntries(layout.controllers.map(control => [control.key, 0])), selected: null,
     commands: {}, axisCommands: analogous ? acquired.axes : [[], []], crossed: false, tried: [], stopped: false, evidence: [],
     ...(analogous ? { pairs: acquired.pairs, transferred: true } : {}), ...(pattern ? { pattern } : {}) };
+}
+
+const crossSite = (controller: CrossedPrefixController, cell: NativePoint) => key([controller.key, cell]);
+const crossEvent = (cell: NativePoint) => key(['cross', cell]);
+function crossQuestion(local: State, choice: Choice): DelayQuestion | undefined {
+  const { interaction, controller, cell } = choice;
+  if (!interaction || choice.selecting || !choice.crossing) return;
+  const { peer, input } = interaction;
+  const coordinate = cell[peer.axis];
+  const prior = peer.side < 0 ? coordinate : peer.length - 1 - coordinate;
+  if (
+    controller.axis === peer.axis ||
+    !equal(crossedPrefixCell(peer, prior), cell) ||
+    local.commands[peer.key + ':' + prior] !== input ||
+    local.layout.reference.values[cell[1]]?.[cell[0]] !== interaction.expected
+  )
+    return;
+  return {
+    event: crossEvent(cell),
+    subject: key([controller.key, peer.key, cell]),
+    needs: [{ site: crossSite(peer, cell), command: input, to: String(peer.color) }],
+    alternatives: [
+      { model: 'earlier', value: String(peer.color) },
+      { model: 'incoming', value: String(controller.color) },
+    ],
+  };
+}
+function crossingChange(
+  controller: CrossedPrefixController,
+  cell: NativePoint,
+  layout: CrossedPrefixLayout,
+  first: NativeRows,
+  second: NativeRows,
+) {
+  const prior = painted(first, layout, cell),
+    visible = painted(second, layout, cell);
+  return prior !== undefined && visible === controller.color && prior !== visible
+    ? { site: crossSite(controller, cell), from: String(prior), to: String(visible), watch: crossEvent(cell) }
+    : undefined;
 }
 
 function returnAssessment(local: State, choice: Choice, first: NativeRows, second: NativeRows) {
@@ -305,9 +345,13 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       let local = state?.epoch === observation.level_epoch ? state : null;
       if (!local && family === learnCrossingRowsId && !(transferObservedCrossing && acquired)) {
-        const receipt = execution?.readPriorDirectionalScene?.((earlier, previous) => initial(previous.level_epoch, earlier, null));
-        if (!receipt || receipt.afterRef !== observation.observation_ref) return null;
-        const { layout } = receipt.scene;
+        const receipt = execution?.readPriorDirectionalScene?.((earlier, previous) => {
+          const scene = initial(previous.level_epoch, earlier, null);
+          return scene ? { scene, earlier, previous } : null;
+        });
+        if (!receipt || receipt.afterRef !== observation.observation_ref || receipt.beforeRef !== receipt.scene.previous.observation_ref) return null;
+        const { scene, earlier, previous } = receipt.scene;
+        const { layout } = scene;
         const changed = layout.reference.values.flatMap((row, y) => row.flatMap((_, x) =>
           layout.reference.palette.includes(painted(rows, layout, [x, y])!) ? [[x, y] as NativePoint] : []));
         const returned = crossedPrefixMeasureControls(rows, layout);
@@ -318,7 +362,10 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
         const control = candidates[0]!;
         const axisCommands: State['axisCommands'] = [[], []];
         axisCommands[control.axis] = [receipt.command];
-        local = { ...receipt.scene, progress: { ...receipt.scene.progress, [control.key]: 1 }, selected: control.key,
+        const prior = { action_ref: receipt.command, data: {} };
+        const trail = noteStep([], previous, observation, prior, prior, 'preparation',
+          crossingChange(control, changed[0]!, layout, earlier, rows));
+        local = { ...scene, trail, progress: { ...scene.progress, [control.key]: 1 }, selected: control.key,
           commands: { [`${control.key}:0`]: receipt.command }, axisCommands, evidence: [receipt.beforeRef, receipt.afterRef] };
       }
       local ??= initial(observation.level_epoch, rows, acquired);
@@ -395,8 +442,8 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
       const selectedPair = composed ?? applicable.find(pair => matchingOwner(pair) && pair.commands[controller.axis] === action.action_ref);
       const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref,
         ...new Set([...local.evidence, ...(local.transferred ? acquired?.boundary?.evidence ?? [] : []),
-          ...(local.transferred ? local.pairs?.map(pair => pair.proof) ?? [] : []),
-          ...(selectedPair ? [selectedPair.proof] : [])].filter(value => value !== ref))];
+          ...(local.transferred ? local.pairs?.flatMap(pair => [pair.proof, ...(pair.origins ?? [])]) ?? [] : []),
+          ...(selectedPair ? [selectedPair.proof, ...(selectedPair.origins ?? [])] : [])].filter(value => value !== ref))];
       const mode = execution?.reasoningMode ?? (measured ? 'solving' : 'exploration');
       const facts = { routeSupported: measured, eligibleProbe: !measured, knownInteraction: false, mode };
       const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
@@ -442,12 +489,16 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
       }
       const route = prefix.length > 1 ? prefix : undefined;
       const actions = route?.map(step => step.action) ?? [action];
+      const delays = prefix.map((step, i) => askDelay(observation, i, step.action, local.trail, crossQuestion(local, step)));
+      const phasePlan = delayPlan(family, actions, delays);
+      if (phasePlan) for (const origin of phasePlan.proof) if (!evidence.includes(origin)) evidence.push(origin);
       const binding = selecting && await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
       const left = layout.origin[0] + x * layout.pitch[0], top = layout.origin[1] + y * layout.pitch[1];
       const target: NativeBox = [left, top, left + layout.size[0] - 1, top + layout.size[1] - 1];
       const { origin: [rx, ry], scale: [sx, sy] } = layout.reference;
       const reference: NativeBox = [rx, ry, rx + sx * layout.shape[0] - 1, ry + sy * layout.shape[1] - 1];
       return { status: 'proposed', kind: family, actions, local, choice, ...(route ? { route, cursor } : {}),
+        ...(phasePlan ? { phasePlan, delays: delays.map(t => t ?? null) } : {}),
         needId: need.id,
         steps: actions.map((action, index) => ({ action, expected_after: route ? route[index]!.cell : null,
           ...(binding ? { point_binding: binding } : {}),
@@ -548,18 +599,24 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
       const axisCommands: [string[], string[]] = [[...local.axisCommands[0]], [...local.axisCommands[1]]];
       let pairs = local.pairs ?? [];
       if (result === 'advanced') {
-        const index = progress[controller.key]!;
-        progress[controller.key] = index + 1;
-        commands[`${controller.key}:${index}`] = issued.action_ref;
+        const slot = progress[controller.key]!;
+        progress[controller.key] = slot + 1;
+        commands[`${controller.key}:${slot}`] = issued.action_ref;
         if (!axisCommands[controller.axis].includes(issued.action_ref)) axisCommands[controller.axis].push(issued.action_ref);
         const interaction = choice.interaction;
-        if (interaction && controller.color !== interaction.peer.color) {
+        const conclusion = settleDelay(proposal.delays?.[index] ?? undefined, local.trail, crossQuestion(local, choice),
+          proposal.route_refs, before, after, index, issued, String(painted(second, local.layout, choice.cell)));
+        if (interaction && conclusion?.unique) {
           const pair: CrossingPair = { commands: controller.axis === 0 ? [issued.action_ref, interaction.input] : [interaction.input, issued.action_ref],
-            owner: controller.color === interaction.expected ? controller.axis : interaction.peer.axis, proof: after.observation_ref };
+            owner: conclusion.unique === 'incoming' ? controller.axis : interaction.peer.axis,
+            proof: after.observation_ref, origins: [...new Set([...conclusion.supports, before.observation_ref])] };
           if (!pairs.some(known => known.owner === pair.owner && equal(known.commands, pair.commands))) pairs = [...pairs, pair];
         }
       }
-      state = { ...local, commands, axisCommands, progress, selected: controller.key, stopped: result === 'refuted',
+      const trail = noteStep(local.trail, before, after, choice.action, issued,
+        choice.selecting ? 'selection' : choice.crossing ? 'intervention' : 'preparation',
+        result === 'advanced' && !choice.crossing ? crossingChange(controller, choice.cell, local.layout, first, second) : undefined);
+      state = { ...local, trail, commands, axisCommands, progress, selected: controller.key, stopped: result === 'refuted',
         crossed: local.crossed || result === 'advanced' && choice.crossing,
         tried: [...local.tried, key([controller.key, local.progress[controller.key], choice.interaction?.input ?? null, issued])],
         evidence: [...local.evidence.slice(-4), after.observation_ref], pairs };

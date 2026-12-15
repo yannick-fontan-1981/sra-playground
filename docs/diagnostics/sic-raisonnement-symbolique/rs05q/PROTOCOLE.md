@@ -1,0 +1,5 @@
+# RS-05Q · Quel dépôt permet la suite ?
+
+Reprendre les six crédits CGWL et leurs 167 commandes de M. Mesurer la scène avant chaque ticket, y compris les mains libres. Les projections de M sont insuffisantes pour décider quelle charge sera accessible après un dépôt. D’où ce relevé complémentaire. Interdire au prédicteur de consulter le rôle, le plan, la réponse, le numéro de geste, le jeu et le niveau. Comparer ensuite aux commandes et aux empreintes de M.
+
+À connaissances égales, chercher la suite admissible la plus courte pour chaque premier geste. Distinguer fin prévue, relève temporaire, maintien, coût supplémentaire, impossibilité sous budget et absence de mesure. Aux égalités conserver l’ordre des choix proposés. Vérifier les ex æquo, les prises équidistantes et la disparition d’une contrainte. Tester un second domaine et une transformation avant toute suppression. Le critère de remplacement est la conservation des crédits et des choix à coût égal. L’accord avec une commande ne prouve pas une amélioration du jeu.

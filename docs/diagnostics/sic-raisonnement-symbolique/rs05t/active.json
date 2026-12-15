@@ -1,0 +1,141 @@
+{
+  "version": "973c2e351a3a2bc80047227afbd83fc4b2df4eb1",
+  "rows": [
+    {
+      "code": "HOLE",
+      "actions": 76,
+      "levels": 6,
+      "trace": "232ee6eee709539c9f0fd59a10383dc8b79901f61bd9ed0cc2d854170165c821",
+      "prefix": [
+        {
+          "actions": 5,
+          "budget": {
+            "actions": 10,
+            "activeTimeMs": 11000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "prefixHash": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb"
+        },
+        {
+          "actions": 6,
+          "budget": {
+            "actions": 11,
+            "activeTimeMs": 10000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "prefixHash": "af732526acba237a8c1e085a9d73a9ba48e9e3a52c181a17a138a183c9f71df5"
+        },
+        {
+          "actions": 10,
+          "budget": {
+            "actions": 15,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "prefixHash": "e8e2121889d31df93f3c3aa94e478a1d9ce39385eb36ae4c8921e739f0074c00"
+        },
+        {
+          "actions": 9,
+          "budget": {
+            "actions": 14,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "prefixHash": "c5f15e74aa132b85e6d1fe375529a8353c37a0964457337d03e0002fe20be482"
+        },
+        {
+          "actions": 19,
+          "budget": {
+            "actions": 24,
+            "activeTimeMs": 29000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "prefixHash": "0a851b0541f517d62f432073eb3c65fbb169e23ef321ba1ec789642949724f8f"
+        },
+        {
+          "actions": 27,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 33000,
+            "source": "docs/architecture/sic-v8-validation.md :: HOLE niveau 6, retrouver un contour de la couleur du fond",
+            "timeBasis": "measured"
+          },
+          "prefixHash": "232ee6eee709539c9f0fd59a10383dc8b79901f61bd9ed0cc2d854170165c821"
+        }
+      ],
+      "consulted": 76,
+      "changedFromFirst": 6,
+      "preparations": 28
+    },
+    {
+      "code": "TEQU",
+      "actions": 93,
+      "levels": 6,
+      "trace": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271",
+      "prefix": [
+        {
+          "actions": 8,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "28eaa8b1bcea3ccb1d747b2b70fb48aa3ad6475f1af0934e7e0d8e112163612d"
+        },
+        {
+          "actions": 17,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "001dd67a8b9dec6dc232f5ccc22d817a47d557c9824d43da78ed7ed371509f19"
+        },
+        {
+          "actions": 19,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "13d9a835ef7364483568bad62fd2af0df869a853370a685186ec9aa4c914b2f4"
+        },
+        {
+          "actions": 18,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "a37d5e23a2d38caaa556867e3bcff7ea964e49e1e51d44a327e20b3f2b977ac0"
+        },
+        {
+          "actions": 13,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "eb1bd3a76585eb177b8ee8480c906af54152adb33233b185f1b2355fc36163bd"
+        },
+        {
+          "actions": 18,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271"
+        }
+      ],
+      "consulted": 3,
+      "changedFromFirst": 0,
+      "preparations": 1
+    }
+  ]
+}

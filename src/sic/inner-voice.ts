@@ -3,6 +3,7 @@ import type { NativeProposal, NativeRows } from '../logos-engine/v6-native-types
 import type { AgentAction } from '../runtime/contracts.ts';
 import type { V6AgentSnapshot } from '../runtime/v6-agent.ts';
 import { readNativeResolution } from './native-resolution.ts';
+import { proofSummary } from './inner-voice-proofs.ts';
 import { selectionReference } from './inner-voice-common.ts';
 import type { Dialogue, Prepared, VoiceAdapter, VoiceFact, VoiceRead, VoiceVerdict } from './inner-voice-common.ts';
 import { createActorVoice } from './inner-voice-actors.ts';
@@ -19,6 +20,8 @@ export type VoiceEntry = VoiceLocation & {
   expectations?:CoherenceClaim[]; applications?:Application[];
   before?:Dialogue; after?:Dialogue; read?:VoiceRead; fact?:VoiceFact;
   verdicts?:Record<string,VoiceVerdict>;
+  proof?: import('./inner-voice-proofs.ts').ProofDraft;
+  supports?: ReturnType<typeof proofSummary>;
   source?:VoiceLocation; usedAt?:readonly VoiceLocation[];
 };
 
@@ -95,11 +98,17 @@ export class InnerVoice {
       }
       // Same signed ticket as the summary. Predictions are separate from verdicts.
       const step=(proposal as {steps?:{coherences?:CoherenceClaim[];applications?:Application[]}[]}).steps?.[index];
-      for (const adapt of this.adapters) {
+      const proof = state.voiceProof;
+      const matches = proof && proof.at===ref && proof.order===n && proof.level===level && proof.revision===revision &&
+        proof.index===index && proof.family===plan.family && proof.command===(action.id===6
+          ? 'ACTION6:'+action.data.x+','+action.data.y : 'ACTION'+command);
+      const proofOnly: VoiceAdapter = () => ({acquire:()=>({})});
+      for (const adapt of matches ? [...this.adapters,proofOnly] : this.adapters) {
         const draft = adapt({session,n,level,ref,index,command,before,proposal,plan});
         if (!draft) continue;
         this.lastProposal = proposal;
         this.pending = {session,action:n,level,command,selected:ref,acquire:draft.acquire,revision,use:draft.use,
+          ...(matches ? {proof:structuredClone(proof)} : {}),
           ...(step?.coherences?{expectations:structuredClone(step.coherences),applications:structuredClone(step.applications)}:{}),
           why:plan.resolutionEvidence?.why, check:plan.resolutionEvidence?.expected,
           before:draft.before && Object.freeze({...draft.before}), read:draft.read && Object.freeze({...draft.read})};
@@ -124,8 +133,8 @@ export class InnerVoice {
         return;
       }
       const result = acquire({after, frames, outcome, credit});
-      if (!result && !entry.before && !entry.read) return;
-      return {...entry, returned, ...result};
+      if (!result && !entry.before && !entry.read && !entry.proof) return;
+      return {...entry, returned, ...result, ...(entry.proof && {supports:proofSummary(entry.proof)})};
     } catch { this.reset(); }
   }
 }

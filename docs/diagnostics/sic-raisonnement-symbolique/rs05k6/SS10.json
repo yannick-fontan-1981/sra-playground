@@ -1,0 +1,1202 @@
+{
+  "code": "SS10",
+  "trace": "0df6ce9de2a7c13d4cb3dc00d76523239f8cc83ec8189e4077659debb7ceb212",
+  "credits": 7,
+  "steps": 410,
+  "controls": 1,
+  "acquired": 197,
+  "stats": {
+    "local": {
+      "confirmed": 166,
+      "contradicted": 7,
+      "unknown": 116,
+      "transferred": 0,
+      "transferConfirmed": 0,
+      "transferContradicted": 0
+    },
+    "visual": {
+      "confirmed": 175,
+      "contradicted": 7,
+      "unknown": 122,
+      "transferred": 15,
+      "transferConfirmed": 9,
+      "transferContradicted": 0
+    },
+    "functional": {
+      "confirmed": 184,
+      "contradicted": 9,
+      "unknown": 153,
+      "transferred": 57,
+      "transferConfirmed": 18,
+      "transferContradicted": 2
+    }
+  },
+  "rows": [
+    {
+      "n": 75,
+      "episode": "2",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "54",
+        "episode": "1"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 76,
+      "episode": "2",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "58",
+        "episode": "1"
+      },
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 77,
+      "episode": "2",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "58",
+        "episode": "1"
+      },
+      "actual": "[0,1]",
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 82,
+      "episode": "2",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "54",
+        "episode": "1"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 83,
+      "episode": "2",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "56",
+        "episode": "1"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 84,
+      "episode": "2",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "54",
+        "episode": "1"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 87,
+      "episode": "2",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "56",
+        "episode": "1"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 88,
+      "episode": "2",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "56",
+        "episode": "1"
+      },
+      "actual": "[0,-1]",
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 90,
+      "episode": "2",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "72",
+        "episode": "1"
+      },
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 91,
+      "episode": "2",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "72",
+        "episode": "1"
+      },
+      "actual": "[1,0]",
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 135,
+      "episode": "3",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "129",
+        "episode": "2"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 136,
+      "episode": "3",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "129",
+        "episode": "2"
+      },
+      "actual": "[0,-1]",
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 137,
+      "episode": "3",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "54",
+        "episode": "1"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 138,
+      "episode": "3",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "54",
+        "episode": "1"
+      },
+      "actual": "[-1,0]",
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 142,
+      "episode": "3",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "132",
+        "episode": "2"
+      },
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 143,
+      "episode": "3",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "132",
+        "episode": "2"
+      },
+      "actual": "[1,0]",
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 148,
+      "episode": "3",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "113",
+        "episode": "2"
+      },
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 149,
+      "episode": "3",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "113",
+        "episode": "2"
+      },
+      "actual": "[0,1]",
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 197,
+      "episode": "4",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "177",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 198,
+      "episode": "4",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "195",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 199,
+      "episode": "4",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "181",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 200,
+      "episode": "4",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "179",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 201,
+      "episode": "4",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "179",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 204,
+      "episode": "4",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "179",
+        "episode": "3"
+      },
+      "actual": "[1,0]",
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 206,
+      "episode": "4",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "177",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 208,
+      "episode": "4",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "177",
+        "episode": "3"
+      },
+      "actual": "[0,-1]",
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 209,
+      "episode": "4",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "181",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 226,
+      "episode": "4",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "195",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 229,
+      "episode": "4",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "195",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 230,
+      "episode": "4",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "195",
+        "episode": "3"
+      },
+      "actual": "[0,1]",
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 239,
+      "episode": "5",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "233",
+        "episode": "4"
+      },
+      "actual": "[0,1]",
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 241,
+      "episode": "5",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "181",
+        "episode": "3"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 242,
+      "episode": "5",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "215",
+        "episode": "4"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 243,
+      "episode": "5",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "181",
+        "episode": "3"
+      },
+      "actual": "[-1,0]",
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 245,
+      "episode": "5",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "235",
+        "episode": "4"
+      },
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 250,
+      "episode": "5",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "215",
+        "episode": "4"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 254,
+      "episode": "5",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "235",
+        "episode": "4"
+      },
+      "actual": "[1,0]",
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 256,
+      "episode": "6",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "215",
+        "episode": "4"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 258,
+      "episode": "6",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "240",
+        "episode": "5"
+      },
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 259,
+      "episode": "6",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "240",
+        "episode": "5"
+      },
+      "actual": "[0,1]",
+      "change": {
+        "options": [
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 261,
+      "episode": "6",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "254",
+        "episode": "5"
+      },
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 262,
+      "episode": "6",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[1,0]",
+        "source": "254",
+        "episode": "5"
+      },
+      "actual": "[1,0]",
+      "change": {
+        "options": [
+          "[4,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 266,
+      "episode": "6",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "252",
+        "episode": "5"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 267,
+      "episode": "6",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "252",
+        "episode": "5"
+      },
+      "actual": "[-1,0]",
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [
+          "[3,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 272,
+      "episode": "6",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "215",
+        "episode": "4"
+      },
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 273,
+      "episode": "6",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[0,-1]",
+        "source": "215",
+        "episode": "4"
+      },
+      "actual": "[0,-1]",
+      "change": {
+        "options": [
+          "[1,null]"
+        ],
+        "removed": [
+          "[1,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 330,
+      "episode": "7",
+      "input": "[2,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "305",
+        "episode": "6"
+      },
+      "actual": "[0,1]",
+      "change": {
+        "options": [
+          "[4,null]",
+          "[2,null]"
+        ],
+        "removed": [
+          "[4,null]",
+          "[2,null]"
+        ],
+        "changed": false,
+        "other": true
+      }
+    },
+    {
+      "n": 332,
+      "episode": "7",
+      "input": "[4,null]",
+      "predicted": {
+        "direction": "[0,1]",
+        "source": "314",
+        "episode": "6"
+      },
+      "actual": "[-1,0]",
+      "change": {
+        "options": [
+          "[4,null]",
+          "[2,null]"
+        ],
+        "removed": [
+          "[2,null]"
+        ],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 333,
+      "episode": "7",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "327",
+        "episode": "6"
+      },
+      "change": {
+        "options": [
+          "[1,null]",
+          "[4,null]",
+          "[3,null]"
+        ],
+        "removed": [
+          "[1,null]",
+          "[4,null]"
+        ],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 335,
+      "episode": "7",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "321",
+        "episode": "6"
+      },
+      "change": {
+        "options": [
+          "[1,null]",
+          "[4,null]",
+          "[3,null]"
+        ],
+        "removed": [
+          "[4,null]",
+          "[3,null]"
+        ],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 336,
+      "episode": "7",
+      "input": "[1,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "321",
+        "episode": "6"
+      },
+      "actual": "[0,-1]",
+      "change": {
+        "options": [
+          "[1,null]",
+          "[4,null]",
+          "[3,null]"
+        ],
+        "removed": [
+          "[4,null]",
+          "[3,null]"
+        ],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 341,
+      "episode": "7",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "327",
+        "episode": "6"
+      },
+      "change": {
+        "options": [
+          "[4,null]",
+          "[3,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 346,
+      "episode": "7",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "327",
+        "episode": "6"
+      },
+      "change": {
+        "options": [
+          "[4,null]",
+          "[3,null]"
+        ],
+        "removed": [
+          "[4,null]"
+        ],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 376,
+      "episode": "7",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "327",
+        "episode": "6"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 380,
+      "episode": "7",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "327",
+        "episode": "6"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 400,
+      "episode": "7",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "327",
+        "episode": "6"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [],
+        "changed": true,
+        "other": true
+      }
+    },
+    {
+      "n": 409,
+      "episode": "7",
+      "input": "[3,null]",
+      "predicted": {
+        "direction": "[-1,0]",
+        "source": "327",
+        "episode": "6"
+      },
+      "change": {
+        "options": [
+          "[3,null]"
+        ],
+        "removed": [],
+        "changed": true,
+        "other": true
+      }
+    }
+  ]
+}

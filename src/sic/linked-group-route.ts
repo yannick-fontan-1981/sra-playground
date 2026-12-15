@@ -264,7 +264,7 @@ function identify(observation: NativeObservation, rows: NativeRows, allowPattern
   for (const { side, mask, anchors, selectorColors, carrierMask } of anchorLayouts(entities, rows, band, previous)) {
     let candidates: GroupCandidate[] = parts.flatMap(part => {
       if (!square(part, side) || part.area < side * (side - 1)) return [];
-      const goal = findLinkedGoal(parts, part);
+      const goal = findLinkedGoal(parts, part, observation.observation_ref);
       if (!goal) return [];
       const [left, top, right, bottom] = goal.box;
       const marks = parts.filter(item => item.color === part.color && item.area === 1 && item.bbox[0] >= left &&

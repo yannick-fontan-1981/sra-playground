@@ -1,5 +1,9 @@
+import { dependencyQuestion, isolatedControl, type ControlQuestion } from './control-questions.ts';
+import { conversion, countBefore, protectReserve, type retainConversion } from './inner-voice-conversion.ts';
+import { accessRisk, considerLoss, type AccessModel } from './inner-voice-access-loss.ts';
+import { phasePlan } from './decision-phases.ts';
 import { fieldCarryStepChoice } from './choice-field-carry-step.ts';
-import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { findCompositionFrontier } from './composition-frontier.ts';
@@ -19,6 +23,8 @@ export type FieldCarryMemory = {
   mobile?: Record<string, string>;
   seenFloor?: Cell[];
   reflectedBodyRef?: string;
+  releases?: Record<string, ReleaseResult>;
+  acquired?: NonNullable<ReturnType<typeof retainConversion>>;
   gateReturns?: Record<Cell, Record<string, { closed: boolean; ref: string }>>;
 };
 type Cell = string;
@@ -37,6 +43,8 @@ export type FieldResourceConsumption = { marks: Marks; body: string; previousCou
 export type FieldCarryPlan = {
   memory: FieldCarryMemory; steps: Step[]; start: Pose | BridgePose; target: Cell; label: string;
   marks: Marks; evidence: string[]; observe: boolean; testControl?: true;
+  inventory?: ControlQuestion;
+  control?: { at: string; placement?: ControlQuestion; protected: NonNullable<ReturnType<typeof considerLoss>>[] };
   localRoute?: { purpose: 'hold_control' | 'leave_range' | 'test_control' | 'reach_reflection' | 'reach_exit'; commands: number };
   composition?: { key: string; signatures: string[]; target: readonly [Cell, Cell]; at?: number; opens?: Cell[];
     searches?: { kind: 'exit' | 'access' | 'interaction'; found: boolean; commands: number | null }[] };
@@ -246,8 +254,44 @@ function newSupport(a: Scene, b: Scene, memory: FieldCarryMemory) {
   }
 }
 
+type ReleaseResult = { before: string; source: string; active: boolean | null };
+
+function releasedCondition(
+  controls: readonly string[],
+  site: string,
+  effect: string,
+  operation: string,
+  first: Pose,
+  last: Pose,
+) {
+  const holder = (p: Pose, at: string) =>
+    p.actor === at ? 'actor' : p.bodies.includes(at) ? 'weight' : 'empty';
+  const changes = [...controls]
+    .sort()
+    .map((control) => ({ site: control, before: holder(first, control), after: holder(last, control) }));
+  if (!isolatedControl(site, effect, changes, false)) return;
+  return JSON.stringify([effect, site, operation, changes]);
+}
+
+// Do not mistake a closed initial state for a closure on release. Learn
+// only from removing one occupant while the other settings remain stable.
+function observedReleases(first: Scene, last: Scene, operation: string, before: string, after: string) {
+  const readings: { key: string; value: ReleaseResult }[] = [];
+  if (!before || before === after || !after) return readings;
+  for (const gate of first.gates) {
+    if (gate.closed || gate.at === first.actor || first.bodies.includes(gate.at)) continue;
+    const next = last.gates.find((g) => g.at === gate.at && g.marks.join(';') === gate.marks.join(';'));
+    if (!next || last.actor === gate.at || last.bodies.includes(gate.at)) continue;
+    for (const control of gate.occupied) {
+      const key = releasedCondition(Object.keys(first.marks), control, gate.at, operation, first, last);
+      if (key) readings.push({ key, value: { before, source: after, active: !next.closed } });
+    }
+  }
+  return readings;
+}
+
 export function observeFieldCarry(memory: FieldCarryMemory | undefined, before: NativeRows, after: NativeRows,
-  action: NativeCommand, ref: string, available: readonly string[], marks?: Marks): FieldCarryMemory | undefined {
+  action: NativeCommand, ref: string, available: readonly string[], marks?: Marks, beforeRef?: string): FieldCarryMemory | undefined {
   if (available.length < 4 || available.length > 5) return memory;
   const role = subject(before, memory?.profile);
   if (!role) return memory;
@@ -278,6 +322,13 @@ export function observeFieldCarry(memory: FieldCarryMemory | undefined, before: 
     })) mobile[signature] = ref;
   }
   const created = newSupport(a, b, prior);
+  const releases = { ...prior.releases };
+  if (beforeRef)
+    for (const { key, value } of observedReleases(a, b, action.action_ref, beforeRef, ref)) {
+      const old = releases[key];
+      if (!old) releases[key] = value;
+      else if (old.active !== value.active) releases[key] = { ...value, active: null };
+    }
   const gateReturns = { ...prior.gateReturns };
   for (const gate of b.gates) {
     if (gate.marks.length < 2) continue;
@@ -296,6 +347,7 @@ export function observeFieldCarry(memory: FieldCarryMemory | undefined, before: 
     ...(reflected ? { mirror: { action: action.action_ref, ref, previewInk: a.cells.get(b.actor)![4]! } } : {}),
     ...(reflectedBody && !prior.reflectedBodyRef ? { reflectedBodyRef: ref } : {}),
     ...(seenFloor ? { seenFloor } : {}),
+    ...(Object.keys(releases).length ? { releases } : {}),
     ...(Object.keys(gateReturns).length ? { gateReturns } : {}) };
 }
 
@@ -756,6 +808,223 @@ function sameBridgePose(actual: BridgePose | undefined, expected: Pose | BridgeP
     && sameSet(actual.supports, expected.supports) && sameSet(actual.hazards, expected.hazards);
 }
 
+// Project mark and effect separately. The rim alone cannot merge two
+// controls whose accents differ. Neither common ink nor one joint reading
+// settles the result of releasing the control.
+function fieldDependencies(scene: Scene, source: string) {
+  return scene.gates.flatMap((gate) => {
+    const pixels = scene.cells.get(gate.at);
+    if (!pixels) return [];
+    const rim = pixels[0];
+    const accent = axes
+      .map((i) => pixels[i])
+      .find((c) => c !== undefined && axes.filter((i) => pixels[i] === c).length >= 3);
+    return gate.marks.flatMap((site) => {
+      const mark = scene.marks[site];
+      if (!mark || mark[1] === undefined || mark[4] === undefined || rim === undefined) return [];
+      const cue = mark[4] === mark[1] ? rim : accent;
+      if (cue === undefined) return [];
+      const dependency = dependencyQuestion(
+        source,
+        { site, mark: [mark[1], mark[4]].join('/') },
+        { site: gate.at, mark: [rim, cue].join('/') },
+      );
+      return dependency ? [{ site, gate, dependency }] : [];
+    });
+  });
+}
+
+// This optimistic access graph includes every visible walk and potential
+// reflection. It deliberately leaves other gates and movable pieces free.
+function fieldAccess(scene: Scene, source: string, wall: number): AccessModel {
+  const links = new Map<string, string[]>();
+  for (const p of scene.floor)
+    links.set(
+      p,
+      arms.map((d) => shift(p, d)).filter((s) => scene.floor.has(s)),
+    );
+  const clear = (p: Cell) => {
+    const pixels = scene.cells.get(p);
+    return links.has(p) || (!!pixels && pixels[0] !== wall && pixels.every((c) => c === pixels[0]));
+  };
+  for (const mirror of scene.mirrors)
+    for (const [i, d] of mirror.arms.entries()) {
+      for (let r = 1; r <= scene.cells.size; r++) {
+        const from = shift(mirror.at, d, r * pitch),
+          to = shift(mirror.at, mirror.arms[1 - i]!, r * pitch);
+        if (!clear(from) || !clear(to)) break;
+        if (links.has(to)) links.get(from)?.push(to);
+      }
+    }
+  return { source, goal: scene.exit, links };
+}
+
+// A count change alone cannot identify a precursor. Require one
+// disappearance, all peers rebound, and one distinct product in the
+// measured direction on a different substrate.
+export function measureFieldConversion(
+  plan: FieldCarryPlan,
+  rows: NativeRows,
+  next: NativeRows,
+  before: NativeObservation,
+  after: NativeObservation,
+) {
+  const q = plan.inventory;
+  if (
+    !plan.observe ||
+    !q ||
+    plan.steps.length !== 1 ||
+    before.level_epoch !== after.level_epoch ||
+    before.state !== after.state ||
+    before.levels_completed !== after.levels_completed
+  )
+    return;
+  const memory = plan.memory;
+  const first = picture(rows, memory, plan.marks);
+  if (!first?.body || first.other.size || first.supports.size) return;
+  const last = picture(next, { ...memory, body: first.body }, first.marks);
+  if (
+    !last ||
+    first.bodies.length !== last.bodies.length + 1 ||
+    last.bodies.some((c) => !first.bodies.includes(c)) ||
+    last.supports.size + last.other.size !== 1
+  )
+    return;
+  const created = newSupport(first, last, memory);
+  if (!created || created.support === first.body || (memory.support && created.support !== memory.support))
+    return;
+  const unit = first.bodies.find((k) => !last.bodies.includes(k))!;
+  const delta = arms.find((d) => shift(first.actor, d) === last.actor);
+  if (
+    !delta ||
+    shift(unit, delta) !== created.supportAt ||
+    point(unit).some((p, i) => Math.abs(p - point(first.actor)[i]!) > memory.profile.radius * pitch)
+  )
+    return;
+  const action = plan.steps[0]!.action.action_ref;
+  const fact = conversion(
+    {
+      before: before.observation_ref,
+      after: after.observation_ref,
+      priorImage: before.frame_hash,
+      returnedImage: after.frame_hash,
+      kind: first.body,
+      product: created.support,
+      action,
+      initial: first.bodies.length,
+      remaining: last.bodies.length,
+    },
+    q,
+  );
+  if (!fact) return;
+  return { fact, delta, at: created.supportAt, first };
+}
+
+export function fieldReserveReview(
+  plan: FieldCarryPlan,
+  rows: NativeRows,
+  next: NativeRows,
+  before: NativeObservation,
+  after: NativeObservation,
+  undo: boolean,
+  budget: number,
+) {
+  const observed = measureFieldConversion(plan, rows, next, before, after);
+  if (!observed) return;
+  const { first, at, fact } = observed;
+  const terrain = first.cells.get(at);
+  if (!terrain || !terrain.every((c) => c === terrain[0])) return;
+  const memory = { ...plan.memory, body: fact.change.kind, support: fact.change.product, supportAt: at };
+  const now = picture(next, memory, first.marks);
+  if (!now || now.other.size || now.supports.size !== 1 || !now.supports.has(at)) return;
+  const source = after.observation_ref,
+    wall = memory.profile.wall;
+  const model = fieldAccess(now, source, wall);
+  const eligible = fieldDependencies(now, source).filter(
+    (d) =>
+      d.gate.closed &&
+      d.gate.opensWhenCovered &&
+      d.gate.marks.length === 1 &&
+      !d.gate.occupied.length &&
+      accessRisk(model, now.actor, d.gate.at) === 'unreachable',
+  );
+  if (!eligible.length) return;
+  // Permit the product at every other visible site of the same
+  // substrate. Removing the real one prevents counting it twice.
+  const base = new Set(now.floor);
+  base.delete(at);
+  const candidates = [...now.cells].flatMap(([site, tile]) => {
+    if (site === at || base.has(site) || !tile.every((c) => c === terrain[0])) return [];
+    const floor = new Set(base);
+    floor.add(site);
+    return [{ site, model: fieldAccess({ ...now, floor }, source, wall) }];
+  });
+  for (const { gate, site: control, dependency } of eligible) {
+    const alternatives = candidates.flatMap(({ site, model }) => {
+      const access = accessRisk(model, now.actor, gate.at);
+      return access === 'unreachable' ? [] : [{ site, access, withinOne: adjacent(site, at) } as const];
+    });
+    const result = protectReserve(fact, { control, effect: gate.at, dependency, alternatives }, undo, budget);
+    if (result) return result;
+  }
+}
+
+function weighFieldAccess(
+  scene: Scene,
+  memory: FieldCarryMemory,
+  source: string,
+  dependencies: ReturnType<typeof fieldDependencies>,
+) {
+  let model: AccessModel | undefined;
+  const held = dependencies.filter((d) => scene.bodies.includes(d.site) && !d.gate.closed);
+  const blocked: NonNullable<ReturnType<typeof considerLoss>>[] = [];
+  const avoid = (before: Pose, after: Pose, path: () => string[]) => {
+    for (const { gate, site, dependency } of held) {
+      if (!before.bodies.includes(site) || after.bodies.includes(site) || after.actor === site) continue;
+      const steps = path();
+      const key = releasedCondition(Object.keys(scene.marks), site, gate.at, steps.at(-1)!, before, after);
+      const prior = key ? memory.releases?.[key] : undefined;
+      const decision = considerLoss(
+        {
+          source,
+          dependency,
+          control: site,
+          effect: gate.at,
+          held: gate.occupied.includes(site),
+          live: !gate.closed,
+          steps,
+          from: before.actor,
+          after: after.actor,
+          ...(prior && prior.active !== null
+            ? { observed: { source: prior.source, before: prior.before, active: prior.active } }
+            : {}),
+        },
+        (model ??= fieldAccess(scene, source, memory.profile.wall)),
+      );
+      if (decision?.preserve) {
+        blocked.push(decision);
+        return true;
+      }
+    }
+    return false;
+  };
+  function witnesses(steps: Step[]) {
+    const shared = (c: (typeof blocked)[number]) => {
+      let n = 0;
+      while (n < steps.length && c.steps[n] === steps[n]!.action.action_ref) n++;
+      return n;
+    };
+    const best = new Map<string, (typeof blocked)[number]>();
+    for (const item of blocked) {
+      const key = JSON.stringify([item.control, item.effect]);
+      const previous = best.get(key);
+      if (!previous || shared(item) > shared(previous)) best.set(key, item);
+    }
+    return [...best.values()];
+  }
+  return { avoid, witnesses };
+}
+
 export function planFieldCarry(memory: FieldCarryMemory | undefined, rows: NativeRows, inputs: readonly NativeCommand[],
   ref: string, remaining: number, knownMarks?: Marks, testedCompositions: readonly string[] = [],
   compositionOnly = false): FieldCarryPlan | undefined {
@@ -767,7 +1036,7 @@ export function planFieldCarry(memory: FieldCarryMemory | undefined, rows: Nativ
   const start = { actor: scene.actor, bodies: scene.bodies };
   const evidence = [...new Set([ref, ...Object.values(model.controls).map(move => move.ref),
     ...[model.witness, model.supportRef, model.mirror?.ref, model.contactRef, model.reflectedBodyRef].filter((value): value is string => !!value),
-    ...Object.values(model.mobile ?? {})])];
+    ...Object.values(model.mobile ?? {}), ...(model.acquired ? [...model.acquired.refs, model.acquired.restored] : [])])];
   const moves = inputs.flatMap(action => model.controls[action.action_ref] ? [{ action, delta: model.controls[action.action_ref]!.delta }] : []);
   if (compositionOnly) return planObjectComposition(scene, rows, model, moves, evidence, remaining, testedCompositions);
   const bridge = planBridge(scene, rows, model, moves, evidence, remaining, testedCompositions);
@@ -776,7 +1045,9 @@ export function planFieldCarry(memory: FieldCarryMemory | undefined, rows: Nativ
   if (preserving) return preserving;
   const linked = planLinkedField(scene, rows, model, inputs, evidence, remaining, testedCompositions);
   if (linked) return linked;
-  const missingWeight = scene.gates.filter(gate => gate.opensWhenCovered).flatMap(gate => gate.marks).find(mark => !start.bodies.includes(mark));
+  const dependencies = fieldDependencies(scene, ref);
+  const missingWeight = dependencies.find(d => d.gate.opensWhenCovered && !start.bodies.includes(d.site))?.site;
+  const access = weighFieldAccess(scene, model, ref, dependencies);
   const unset = Object.keys(scene.marks).find(mark => mark !== start.actor && !start.bodies.includes(mark) && !scene.gates.some(gate => gate.marks.includes(mark)));
   const unmapped = inputs.filter(action => !model.controls[action.action_ref]);
   const pulse = model.mirror ? inputs.find(action => action.action_ref === model.mirror!.action)
@@ -816,7 +1087,21 @@ export function planFieldCarry(memory: FieldCarryMemory | undefined, rows: Nativ
         for (let current: Node | undefined = node; current?.action; current = current.prior) path.push({ action: current.action, after: current.pose });
         const purpose = missingWeight ? 'hold_control' : away ? 'leave_range' : unset ? 'test_control'
           : reflected ? 'reach_reflection' : 'reach_exit';
-        return { memory: model, steps: path.reverse().slice(0, maximumCommittedActions), start,
+        const placement =
+          missingWeight && path.length <= maximumCommittedActions
+            ? dependencies.find((d) => d.site === missingWeight && d.gate.opensWhenCovered)?.dependency
+            : undefined;
+        path.reverse();
+        const protectedAccess = access.witnesses(path);
+        const control =
+          placement || protectedAccess.length
+            ? { at: ref, ...(placement ? { placement } : {}), protected: protectedAccess }
+            : undefined;
+        if (control)
+          for (const { observed } of control.protected)
+            if (observed)
+              for (const ref of [observed.before, observed.source]) if (!evidence.includes(ref)) evidence.push(ref);
+        return { memory: model, steps: path.slice(0, maximumCommittedActions), start, ...(control ? { control } : {}),
           target: away || reflected && !missingWeight && !unset ? node.pose.actor : target,
           label: missingWeight ? 'Carry the nearby weight to the visible control'
             : away ? 'Leave the placed weight undisturbed while measuring another direction'
@@ -829,7 +1114,15 @@ export function planFieldCarry(memory: FieldCarryMemory | undefined, rows: Nativ
         const next = project(scene, node.pose, model, delta);
         if (!next || seen.has(key(next))) continue;
         if (unset && !missingWeight && next.bodies.some((cell, index) => cell !== node.pose.bodies[index])) continue;
-        if (!missingWeight && node.pose.bodies.some(cell => scene.marks[cell] && !next.bodies.includes(cell))) continue;
+        if (
+          !missingWeight &&
+          access.avoid(node.pose, next, () => {
+            const route = [action.action_ref];
+            for (let c: Node | undefined = node; c?.action; c = c.prior) route.push(c.action.action_ref);
+            return route.reverse();
+          })
+        )
+          continue;
         const touched = node.touched || next.bodies.some((cell, index) => cell !== node.pose.bodies[index]);
         seen.add(key(next));
         queue[touched ? 0 : 1]!.push({ pose: next, prior: node, action, depth: node.depth + 1, touched });
@@ -843,7 +1136,8 @@ export function planFieldCarry(memory: FieldCarryMemory | undefined, rows: Nativ
     if (peers.length + Number(Object.keys(scene.marks).length > 0) < 2
       || peers.some(cell => arms.some(delta => adjacent(shift(scene.actor, delta), cell)))) return;
   }
-  return { memory: model, steps: [{ action: fresh, after: start }], start, target: start.actor,
+  const inventory = scene.body && countBefore(ref, scene.body, scene.bodies.length, fresh.action_ref);
+  return { memory: model, steps: [{ action: fresh, after: start }], start, target: start.actor, ...(inventory ? { inventory } : {}),
     label: 'Measure a directional response from the visible moving field', marks: scene.marks, evidence, observe: true };
 }
 
@@ -852,11 +1146,80 @@ function samePose(scene: Pose | undefined, expected: Pose) {
     && scene.bodies.every(cell => expected.bodies.includes(cell));
 }
 
+function liveConditions(plan: FieldCarryPlan, scene: Scene, index: number) {
+  for (const item of plan.control?.protected ?? []) {
+    // Once the actual plan gives up a holder after its final use,
+    // its continuing presence is no longer an assumption.
+    const pose = index === 0 ? plan.start : plan.steps[index - 1]!.after;
+    if (!pose.bodies.includes(item.control)) continue;
+    if (!scene.bodies.includes(item.control)) return false;
+    if (scene.actor === item.effect) continue;
+    const signal = scene.gates.find((g) => g.at === item.effect);
+    if (!signal || signal.closed || !signal.marks.includes(item.control)) return false;
+  }
+  return true;
+}
+
+// Only the actual placement tests C08. A guarded alternative remains
+// a preparation. There is no observed release when an order avoided it.
+export function fieldControlPhases(family: string, at: string, plan: FieldCarryPlan) {
+  const study = plan.control;
+  if (!study || study.at !== at || !plan.evidence.includes(at)) return;
+  const commands = plan.steps.map((s) => s.action);
+  const placement = study.placement;
+  if (placement) {
+    if (
+      placement.id !== 'C08' ||
+      placement.source !== at ||
+      placement.probe[1] !== plan.target ||
+      plan.start.bodies.includes(plan.target) ||
+      !plan.steps.at(-1)?.after.bodies.includes(plan.target)
+    )
+      return;
+    return phasePlan(
+      family,
+      at,
+      at,
+      plan.evidence,
+      commands,
+      commands.map((_, i) => ({
+        phase: i + 1 === commands.length ? 'intervention' : 'preparation',
+        question: 'place/' + plan.target,
+        rules: ['C08'],
+      })),
+    );
+  }
+  const item = study.protected.find(
+    (q) =>
+      q.source === at &&
+      q.preserve &&
+      q.steps.some((cmd, i) => commands[i] && commands[i]!.action_ref !== cmd),
+  );
+  if (!item) return;
+  const branch = item.steps.findIndex((cmd, i) => commands[i] && commands[i]!.action_ref !== cmd);
+  return phasePlan(
+    family,
+    at,
+    at,
+    plan.evidence,
+    commands,
+    commands.map((_, i) =>
+      i > branch
+        ? null
+        : {
+            phase: 'preparation',
+            question: 'preserve/' + item.effect,
+            rules: item.contrast ? ['C08', 'C25', 'C13'] : ['C08', 'C25'],
+          },
+    ),
+  );
+}
+
 export function admitFieldCarry(plan: FieldCarryPlan, index: number, rows: NativeRows): boolean {
   const visible = picture(rows, plan.memory, plan.marks);
   const scene = visible && plan.composition ? withMotifs(visible, rows, plan.memory.profile, plan.composition.signatures) : visible;
   const before = index === 0 ? plan.start : plan.steps[index - 1]!.after;
-  if (!scene || !samePose(scene, before)) return false;
+  if (!scene || !samePose(scene, before) || !liveConditions(plan, scene, index)) return false;
   if (plan.observe) return true;
   const next = plan.steps[index]!, direction = plan.memory.controls[next.action.action_ref];
   if (plan.bridge) {

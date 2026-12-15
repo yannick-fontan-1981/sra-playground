@@ -1,0 +1,8 @@
+# K.5 · Contrôle réservé sur une famille de déplacement
+
+Réserver WA30 pour étudier la mémoire d’une commande directionnelle après un premier succès. Les résultats de la campagne historique sont connus. Aucun essai sur cet objectif local n’a servi à régler le départage. La mémoire ne reçoit que la commande publique, son interface et les translations visibles.
+
+- Reconstituer le premier crédit de la référence à partir des commandes enregistrées et valider chaque étape de la trajectoire par son empreinte cumulée au niveau.
+- Garder les deux premières commandes distinctes disposant au terme du L1 de prédictions axiales différentes. Demander chacune des directions au début du L2. Faire la même comparaison avec les deux commandes échangées par un adaptateur de test. L’image de départ est identique.
+- Le témoin privilégie la première entrée en cas d’égalité. Le départage de K.5 peut préférer la commande liée à la direction demandée. Le prix projeté est symétrique entre les deux conventions. Mesurer une première tentative puis, si autorisé et nécessaire, une annulation et la tentative opposée. Un mouvement ambigu reste indécidable. Refaire le préfixe uniquement pour restaurer la position si l’interface ne propose pas d’annulation.
+- Ne compter aucun niveau supplémentaire. Rapporter les absences de réponse et les impossibilités de comparaison, y compris si les conditions d’entrée ne sont pas réunies.

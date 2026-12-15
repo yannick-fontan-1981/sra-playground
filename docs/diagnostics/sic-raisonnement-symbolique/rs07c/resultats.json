@@ -1,0 +1,172 @@
+{
+  "total": 3788,
+  "summary": {
+    "06S": {
+      "unique": 36,
+      "ids": [
+        "C15"
+      ]
+    },
+    "06T": {
+      "unique": 0,
+      "ids": []
+    },
+    "06U": {
+      "unique": 432,
+      "ids": [
+        "C09",
+        "C21",
+        "C26",
+        "C28"
+      ]
+    },
+    "06V": {
+      "unique": 1181,
+      "ids": [
+        "C04",
+        "C06",
+        "C18",
+        "C19"
+      ]
+    },
+    "06W": {
+      "unique": 480,
+      "ids": [
+        "C05",
+        "C16",
+        "C17",
+        "C22"
+      ]
+    },
+    "06X": {
+      "unique": 1144,
+      "ids": [
+        "C07",
+        "C12",
+        "C14",
+        "C23"
+      ]
+    },
+    "06Z": {
+      "unique": 338,
+      "ids": [
+        "C01",
+        "C11",
+        "C13",
+        "C24"
+      ]
+    },
+    "07A/corrected": {
+      "unique": 156,
+      "ids": [
+        "C08",
+        "C25"
+      ]
+    },
+    "07B": {
+      "unique": 21,
+      "ids": [
+        "C08",
+        "C25"
+      ]
+    }
+  },
+  "byRule": {
+    "C01": {
+      "questions": 84,
+      "preceded": {}
+    },
+    "C04": {
+      "questions": 552,
+      "preceded": {}
+    },
+    "C05": {
+      "questions": 249,
+      "preceded": {}
+    },
+    "C06": {
+      "questions": 374,
+      "preceded": {}
+    },
+    "C07": {
+      "questions": 378,
+      "preceded": {}
+    },
+    "C08": {
+      "questions": 152,
+      "preceded": {
+        "C01": 152
+      }
+    },
+    "C09": {
+      "questions": 102,
+      "preceded": {}
+    },
+    "C11": {
+      "questions": 85,
+      "preceded": {}
+    },
+    "C12": {
+      "questions": 10,
+      "preceded": {}
+    },
+    "C13": {
+      "questions": 84,
+      "preceded": {}
+    },
+    "C14": {
+      "questions": 378,
+      "preceded": {}
+    },
+    "C15": {
+      "questions": 36,
+      "preceded": {}
+    },
+    "C16": {
+      "questions": 21,
+      "preceded": {}
+    },
+    "C17": {
+      "questions": 103,
+      "preceded": {}
+    },
+    "C18": {
+      "questions": 133,
+      "preceded": {}
+    },
+    "C19": {
+      "questions": 122,
+      "preceded": {}
+    },
+    "C21": {
+      "questions": 92,
+      "preceded": {}
+    },
+    "C22": {
+      "questions": 107,
+      "preceded": {}
+    },
+    "C23": {
+      "questions": 378,
+      "preceded": {}
+    },
+    "C24": {
+      "questions": 85,
+      "preceded": {}
+    },
+    "C25": {
+      "questions": 25,
+      "preceded": {}
+    },
+    "C26": {
+      "questions": 196,
+      "preceded": {}
+    },
+    "C28": {
+      "questions": 42,
+      "preceded": {
+        "C21": 42
+      }
+    }
+  }
+}

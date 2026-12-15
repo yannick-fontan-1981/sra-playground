@@ -41,6 +41,15 @@ for (const { pitch, inks, pivot, offset } of [
   assert.equal(measured.medium, medium);
   assert.equal(measureReflectedSupport(before, before, []), undefined);
 
+  // A painted aperture is too weak without a measured return and a
+  // separate forecast at the landing. Both readers use the same geometry.
+  const tinted=(x:number,y:number)=> x===pitch-1 && y===pitch-1 ? mark : stripe(x,y);
+  paint(before,pivot,tinted);
+  paint(after,pivot,tinted);
+  assert.deepEqual(measureReflectedSupport(before,after,[]),measured);
+  assert.equal(reflectionBetween(before,undefined,measured.source,measured.landing,floor),undefined);
+  paint(before,pivot,stripe);
+  paint(after,pivot,stripe);
   // A similar new surface without a stationary connecting piece only proves a local change.
   paint(after, pivot, () => floor);
   assert.equal(measureReflectedSupport(before, after, []), undefined);

@@ -10,8 +10,8 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
 const origin = new URL(process.env.BCA_URL || 'http://127.0.0.1:4173').origin;
 const out = process.env.BCA_OUTPUT || 'artifacts/prismes';
 const site = 'https://sra-playground.yannick-fontan.chatgpt.site';
-const select = [2, 6, 7, 17, 20, 21, 24, 28];
-const counts = [4, 4, 4, 4, 7, 5];
+const select = [2, 6, 7, 17, 18, 19, 22, 24, 26];
+const counts = [4, 4, 4, 4, 5, 5];
 
 // Keep the optional credential out of argv, browser traffic to other origins,
 // redirect chains, the evidence files and the job log.
@@ -44,48 +44,13 @@ async function privateAccess(context) {
   });
 }
 
-await mkdir(out, { recursive: true });
-const browser = await chromium.launch({ headless:true, executablePath:process.env.CHROMIUM_EXECUTABLE });
-const report = { origin, chromium:browser.version(), levels:[], rows:[], pageErrors:0, verified:false };
-try {
-  const context = await browser.newContext({ viewport:{width:1520,height:1200}, serviceWorkers:'block' });
-  if (process.argv.includes('--site-stdin')) await privateAccess(context);
-  const page = await context.newPage();
-  page.setDefaultTimeout(90000);
-  page.on('pageerror', () => report.pageErrors++);
+export async function auditSummary(page,report) {
   const q = selector => page.locator(selector);
   const screenshot = (node, name) => node.screenshot({path:join(out, 'bca-' + name + '.png')});
-  const state = () => page.evaluate(() => ({
-    game:document.querySelector('#game-select').value,
-    mode:document.querySelector('#agent-planning').value,
-    level:+new URL(location.href).searchParams.get('level'),
-    completed:+document.querySelector('#agent-level-count').textContent,
-    clicks:+document.querySelector('#agent-action-count').textContent,
-    plans:+document.querySelector('#agent-prefix-count').textContent,
-    status:document.querySelector('#agent-message').dataset.status,
-    message:document.querySelector('#agent-message').textContent.trim(),
-  }));
-  const start = await page.goto(origin + '/?game=PRSM#playground', {waitUntil:'domcontentloaded'});
-  assert.equal(start.status(), 200);
-  assert.equal(new URL(page.url()).origin, origin);
-  await q('#game-availability').filter({hasText:'Ready'}).waitFor();
-  await q('#game-canvas[aria-busy="false"]').waitFor();
-  await q('#agent-tab').click();
-  report.before = await state();
-  const {game, mode, level, completed, clicks} = report.before;
-  assert.deepEqual([game, mode, level, completed, clicks], ['PRSM', 'sic', 1, 0, 0]);
-  const begun = Date.now();
-  await q('#agent-solve-all').click();
-  await page.waitForFunction(() => document.querySelector('#agent-solve-all').textContent.trim() === 'Solve All'
-    && ['stopped','error'].includes(document.querySelector('#agent-message').dataset.status), null, {timeout:600000});
-  report.elapsedMs = Date.now() - begun;
-  report.after = await state();
-  console.log('BCA_SIC', JSON.stringify(report.after));
-  await screenshot(q('#agent-panel'), 'status');
-  await screenshot(q('#game-canvas'), 'final-board');
+  assert.equal(await q('#agent-engine').innerText(),'GSR — General Symbolic Reasoning');
   assert.equal(report.after.status, 'stopped');
   assert.match(report.after.message, /\bWIN\b/);
-  assert.deepEqual([report.after.game,report.after.mode,report.after.completed,report.after.clicks], ['PRSM','sic',6,28]);
+  assert.deepEqual([report.after.game,report.after.mode,report.after.completed,report.after.clicks], ['PRSM','sic',6,26]);
   const victory = q('#win-overlay #win-title');
   await victory.waitFor({state:'visible'});
   assert.equal(await victory.innerText(), 'VICTORY');
@@ -129,25 +94,72 @@ try {
         && !f.text.includes('Structured choice rationale unavailable'), 'A' + item.action + ' ' + f.name);
     }
   }
-  assert.equal(report.rows.length, 28);
+  assert.equal(report.rows.length, report.after.clicks);
+  assert.equal(report.rows.length, counts.reduce((sum,n)=>sum+n,0));
   const field = (action, index) => report.rows[action-1].fields[index].text;
   assert.match(field(2,0), /right reader.*unread right source/);
   assert.match(field(6,0), /right source.*cross.*left reader.*unread left source/);
   assert.match(field(6,1), /top edge should change/);
   assert.match(field(6,2), /left source changed.*ring/);
   assert.match(field(7,0), /left source.*ring.*left answer/);
-  for (const a of [17,24]) assert.match(field(a,2), /top edge.*did not change.*cannot be attributed.*now point to different sources/);
-  assert.match(field(24,1), /Check whether the readers then point to different sources/);
-  assert.doesNotMatch(field(25,2), /now point to different sources/);
-  assert.match(field(18,2), /displayed symbol cannot be attributed/);
-  assert.match(field(20,2), /left source did not change.*cannot be attributed.*diamond.*right source/);
-  assert.match(field(21,0), /already been tried.*right reader/);
-  assert.match(field(21,2), /left source changed.*diamond.*separate readings/);
-  assert.match(field(28,2), /credited the level/);
+  for (const a of [17,22]) assert.match(field(a,2), /top edge.*did not change.*cannot be attributed.*now point to different sources/);
+  assert.match(field(22,1), /Check whether the readers then point to different sources/);
+  assert.doesNotMatch(field(23,2), /now point to different sources/);
+  // L5 now retains the separation witnessed on the failed measurement.
+  assert.match(field(18,0), /did not measure.*[Tt]est the control/);
+  assert.match(field(18,2), /right source changed.*diamond/);
+  assert.match(field(19,2), /left source changed.*diamond.*separate readings/);
+  assert.match(field(21,2), /credited the level/);
+  assert.match(field(22,0), /previously separated their connections/);
+  assert.match(field(24,2), /separate readings/);
+  assert.match(field(26,2), /credited the level/);
   assert.equal(report.pageErrors, 0);
   report.verified = true;
   console.log('BCA_SUMMARY', report.rows.length, 'actions', report.rows.flatMap(r=>r.fields).length, 'visible fields');
+}
+
+if(import.meta.main) {
+await mkdir(out, { recursive: true });
+const browser = await chromium.launch({ headless:true, executablePath:process.env.CHROMIUM_EXECUTABLE });
+const report = { origin, chromium:browser.version(), levels:[], rows:[], pageErrors:0, verified:false };
+try {
+  const context = await browser.newContext({ viewport:{width:1520,height:1200}, serviceWorkers:'block' });
+  if (process.argv.includes('--site-stdin')) await privateAccess(context);
+  const page = await context.newPage();
+  page.setDefaultTimeout(90000);
+  page.on('pageerror', () => report.pageErrors++);
+  const q = selector => page.locator(selector);
+  const state = () => page.evaluate(() => ({
+    game:document.querySelector('#game-select').value,
+    mode:document.querySelector('#agent-planning').value,
+    level:+new URL(location.href).searchParams.get('level'),
+    completed:+document.querySelector('#agent-level-count').textContent,
+    clicks:+document.querySelector('#agent-action-count').textContent,
+    plans:+document.querySelector('#agent-prefix-count').textContent,
+    status:document.querySelector('#agent-message').dataset.status,
+    message:document.querySelector('#agent-message').textContent.trim(),
+  }));
+  const start = await page.goto(origin + '/?game=PRSM#playground', {waitUntil:'domcontentloaded'});
+  assert.equal(start.status(), 200);
+  assert.equal(new URL(page.url()).origin, origin);
+  await q('#game-availability').filter({hasText:'Ready'}).waitFor();
+  await q('#game-canvas[aria-busy="false"]').waitFor();
+  await q('#agent-tab').click();
+  report.before = await state();
+  const {game, mode, level, completed, clicks} = report.before;
+  assert.deepEqual([game, mode, level, completed, clicks], ['PRSM', 'sic', 1, 0, 0]);
+  const begun = Date.now();
+  await q('#agent-solve-all').click();
+  await page.waitForFunction(() => document.querySelector('#agent-solve-all').textContent.trim() === 'Solve All'
+    && ['stopped','error'].includes(document.querySelector('#agent-message').dataset.status), null, {timeout:600000});
+  report.elapsedMs = Date.now() - begun;
+  report.after = await state();
+  console.log('BCA_SIC', JSON.stringify(report.after));
+  await screenshot(q('#agent-panel'), 'status');
+  await screenshot(q('#game-canvas'), 'final-board');
+  await auditSummary(page,report);
 } finally {
   await browser.close();
   await writeFile(join(out,'bca-summary.json'),JSON.stringify(report,null,2)+'\n');
+}
 }

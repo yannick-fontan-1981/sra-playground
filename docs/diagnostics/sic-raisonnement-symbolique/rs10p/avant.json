@@ -1,0 +1,1443 @@
+{
+  "actions": 78,
+  "credits": 6,
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 5,
+      "limit": 10,
+      "cap": 11000,
+      "ms": 2585,
+      "hash": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb"
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 6,
+      "limit": 11,
+      "cap": 10000,
+      "ms": 2029,
+      "hash": "af732526acba237a8c1e085a9d73a9ba48e9e3a52c181a17a138a183c9f71df5"
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 10,
+      "limit": 15,
+      "cap": 15000,
+      "ms": 4105,
+      "hash": "e8e2121889d31df93f3c3aa94e478a1d9ce39385eb36ae4c8921e739f0074c00"
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 9,
+      "limit": 14,
+      "cap": 14000,
+      "ms": 3878,
+      "hash": "c5f15e74aa132b85e6d1fe375529a8353c37a0964457337d03e0002fe20be482"
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 21,
+      "limit": 24,
+      "cap": 29000,
+      "ms": 11676,
+      "hash": "e75b601c864cd6f0a839cba87c9877d8587f7833ee23492f124b88e1a393c7b6"
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 27,
+      "limit": 33,
+      "cap": 33000,
+      "ms": 17384,
+      "hash": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902"
+    }
+  ],
+  "trace": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902",
+  "decisions": [
+    {
+      "level": 1,
+      "hash": "e4e1a575a19b1589",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 22,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "586af580ade038d2",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 18,
+        "y": 14
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "d70ae33fe075a772",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 20,
+        "y": 32
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "8f82d2e7899495d5",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "08d8a7c2238c320e",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 11
+      },
+      "questions": [
+        "C21",
+        "C09"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "5c3c6c22c9e45731",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 22,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "da106093e91fb9ed",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 10,
+        "y": 13
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "62b8e8e4719e006e",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "7f7ccfaaff631dcd",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 7
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "fbef80088db32167",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "1c0355f553e38e5b",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 18,
+        "y": 30
+      },
+      "questions": [
+        "C21",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "f1bf30b736aeb0b8",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "5cc87815f55113bd",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 2
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "d3db385988f750e7",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "161b7d3ef13da601",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 5
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "7ef139af1335fc86",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 22,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "ee116b9c202fc024",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 28
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "3a7a92605d3fbe8c",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 58,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "9e350db30896a317",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 30
+      },
+      "questions": [
+        "C21",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "bc1aa5debe0e5f98",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "eb5286dbeb5a8166",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 27
+      },
+      "questions": [
+        "C21",
+        "C09"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "d416d4690cbf941f",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 14,
+        "y": 8
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "4d626c29aa3d975f",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "5bd48cd36390f51e",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 5
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "127e64ec3be6fcf2",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 22,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "8ebfc705006276b4",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 18
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "c166a9033e08d5be",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "a69f1f7b22328008",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 29
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "a3145e0fb1c62a6d",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "ec8ca5f8c196c294",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 26,
+        "y": 41
+      },
+      "questions": [
+        "C21",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "b65e9214c3db135f",
+      "family": "sic_test_prepared_effects",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 59
+      },
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "19fd9d4bf1021875",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 4,
+        "y": 59
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "b65e9214c3db135f",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 1
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "c7da072db06bb20b",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 59
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "87cb7722e0339941",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 47,
+        "y": 4
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "da110d7ba1490cfa",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 59
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "1302e76632ab6ad4",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 14
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "1893bcda633dd97a",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 22,
+        "y": 59
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "878ac792a0ff41be",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 26
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "b1d157d48e4cc2c1",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 58,
+        "y": 59
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "0c046100db3de5a8",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 26,
+        "y": 38
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "58b072ae32ac8cdd",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 59
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "5dbaa7cf660671f5",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 8,
+        "y": 47
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "82679b8780684185",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 59
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "5c68668b22239ffb",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 6,
+        "y": 0
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21",
+        "C09"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "e09dd6840aa9c11f",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 43,
+        "y": 5
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "aed5cf0a80bd51e3",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 11,
+        "y": 17
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "c6ec551e54beada7",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 19,
+        "y": 17
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "495714310c3e9137",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 11,
+        "y": 29
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "fcb01af497f612c6",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 18,
+        "y": 29
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "8c56496f128a91d6",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 25,
+        "y": 29
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C21"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "039abd35d0d4ed73",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 14,
+        "y": 48
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "8db74f7eab91a954",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "49e35475cfee210f",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 20,
+        "y": 2
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "455c9f9f791bef4b",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 36,
+        "y": 1
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "ce1466f8c8d151f8",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 48,
+        "y": 33
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "cc062799139c6dc3",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 10,
+        "y": 38
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "74381594423f6ef0",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 55,
+        "y": 51
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "4fdd2bc06919e281",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "e0ac1fdb90f5adca",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 10,
+        "y": 16
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "92a30dd20db6a0d2",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "ce92a04ea9af6ca1",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 23,
+        "y": 24
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "e726d44b0715d894",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 22,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "5821173ec31d4852",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 28,
+        "y": 37
+      },
+      "questions": [
+        "C21",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "1b6511e37b9f9d7e",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "06c04535984abc3a",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 27
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "b3a814e78019ed1b",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 48
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "81bc31f33eb4c512",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 4,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "94cd43d6ca1a3c9c",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 19,
+        "y": 11
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "d3eaa1f86c3a52ef",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 27,
+        "y": 8
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "f294f48c9dd54f0b",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 30,
+        "y": 11
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "f864a2b6c3d92da1",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 24,
+        "y": 16
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "b0e51cb849797f90",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 40,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "43b9cabd98fce729",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 53,
+        "y": 23
+      },
+      "questions": [
+        "C21",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "f9b8835237311f41",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 28,
+        "y": 24
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "0938716b64d69052",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 45,
+        "y": 24
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "c69f4a1b09053354",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 59
+      },
+      "questions": [
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "7f971b1d95c196c4",
+      "family": "sic_legend_recolor",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 17,
+        "y": 35
+      },
+      "questions": [
+        "C21",
+        "C09"
+      ]
+    }
+  ]
+}

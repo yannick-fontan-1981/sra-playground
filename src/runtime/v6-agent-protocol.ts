@@ -68,6 +68,7 @@ export interface V6BackendSnapshot {
   reason: string | null;
   sourceCommit: string;
   sourceDigest: string;
+  voiceProof?: import('../sic/inner-voice-proofs.ts').ProofDraft;
   proposal: unknown;
   canResetLevel?: boolean;
   canUndoAction?: boolean;

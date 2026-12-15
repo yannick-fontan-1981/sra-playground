@@ -37,12 +37,28 @@ export function explainConfigurationTrial(trial: ConfigurationTrial, memory: Con
   };
 }
 
+// Evaluate the competing predictions against the measured sites, including
+// on the old board during a transition. Completion alone tells us neither.
+export function reviewContrast(trial: ConfigurationTrial, source: string,
+  sites: readonly {from:number; expected:number; actual:number|null}[]) {
+  const question=trial.questions?.find(q=>q.id==='C13' && q.source===source);
+  if (!question || sites.length!==trial.from.length) return;
+  const predictions=question.evidence.filter(e=>e.terms[0]==='prévoit' && e.terms[2]===trial.action);
+  const observed=sites.some(site=>site.actual===null) ? null
+    : sites.every(site=>site.actual===site.from) ? trial.from
+    : sites.every(site=>site.actual===site.expected) ? trial.expected : undefined;
+  const supported=predictions.filter(e=>e.terms[3]===observed);
+  return {question:question.id,source,action:trial.action,
+    supported:supported.length===1?supported[0]!.terms[1]:null,
+    refuted:observed===null?[]:predictions.filter(e=>e.terms[3]!==observed).map(e=>e.terms[1])};
+}
+
 export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, memory: ConfigurationMemory | undefined,
   before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows,
   frames: readonly NativeRows[]): Pick<NativeRecordResult,
     'reviewEvidence' | 'resolutionFinding' | 'resolutionCompletion' | 'resolutionAnimation' | 'resolutionObservation'> | undefined {
   const view = trialSites(trial, memory);
-  if (!view) return undefined;
+  if (!trial || !view) return undefined;
   const { sites, addressed } = view;
   const read = (rows: NativeRows, [x, y]: readonly [number, number]) => rows[y]?.[x];
   if (!sites.every(site => read(first, site.site) === site.from)) return undefined;
@@ -53,10 +69,13 @@ export function reviewConfigurationTrial(trial: ConfigurationTrial | undefined, 
   const xs = sites.map(({ site }) => site[0]), ys = sites.map(({ site }) => site[1]);
   const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   const observed = (rows: NativeRows, observedIn: 'settled_board' | 'old_board_animation',
-    extra: Record<string, unknown> = {}) => ({ schema: 'sic.configuration-return.v1',
-    beforeRef: before.observation_ref, afterRef: after.observation_ref,
-    sites: sites.map(part => ({ ...part, actual: read(rows, part.site) ?? null })),
-    observedIn, combinationVerified: matches(rows), ...extra });
+    extra: Record<string, unknown> = {}) => {
+    const measured=sites.map(part => ({ ...part, actual: read(rows, part.site) ?? null }));
+    const contrast=reviewContrast(trial,before.observation_ref,measured);
+    return { schema: 'sic.configuration-return.v1',
+      beforeRef: before.observation_ref, afterRef: after.observation_ref, sites:measured,
+      observedIn, combinationVerified: matches(rows), ...(contrast?{contrast}:{}), ...extra };
+  };
   if (after.levels_completed > before.levels_completed) {
     const oldBoard = completionAnimationOnOldBoard(before, after, first, second, frames);
     const witness = observedCompletionFrame(oldBoard, bounds, matches);

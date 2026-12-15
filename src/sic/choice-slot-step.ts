@@ -1,3 +1,4 @@
+import { spatialPriority } from './spatial-priority.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import { slotChoiceRationale, type SlotChoiceFacts } from './choice-family-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
@@ -44,13 +45,23 @@ const controlAt = (p: NativePoint) => noun('control', { location: at(p) });
 function trial(f: SlotChoiceFacts, evidence: readonly string[], revision?: RevisionContext) {
   const s = f.selection;
   if (!s || f.projected !== false || f.alternatives !== 0 || !point(f.target) || !integer(f.targetInk)
-    || s.order !== 'left_then_top' || s.unmeasured !== s.alternatives.length + 1
+    || s.unmeasured !== s.alternatives.length + 1
     || s.novelAlignment !== (s.axis !== null && !s.covered.includes(s.axis))
     || ![null, 0, 1].includes(s.axis)
     || s.alternatives.some(a => !point(a.point) || same(a.point, f.control) || !s.novelAlignment && a.newAlignment)) return;
   const eligible = s.alternatives.filter(a => !s.novelAlignment || a.newAlignment);
-  if (eligible.some(({ point: [x, y] }) => x < f.control[0] || x === f.control[0] && y < f.control[1])) return;
-  const tie = eligible.some(a => a.point[0] === f.control[0]);
+  const focus = s.focus;
+  if (s.order === 'target_distance') {
+    if (!focus || !integer(focus.size) || !focus.size || !focus.origins.every(point)
+      || !focus.origins.some(p => same(p, f.target!))
+      || new Set(focus.origins.map(p => p.join(','))).size !== focus.origins.length
+      || new Set(s.alternatives.map(a => a.point.join(','))).size !== s.alternatives.length) return;
+  } else if (s.order !== 'left_then_top' || focus) return;
+  const compare = focus ? spatialPriority(focus) : () => 0;
+  if (eligible.some(a => compare(a.point, f.control) < 0)) return;
+  const tied = eligible.filter(a => compare(a.point, f.control) === 0);
+  if (tied.some(({ point: [x, y] }) => x < f.control[0] || x === f.control[0] && y < f.control[1])) return;
+  const tie = tied.some(a => a.point[0] === f.control[0]);
   const control = noun('control', { location: at(f.control) });
   const why: Clause[] = [];
   if (revision) {
@@ -68,7 +79,16 @@ function trial(f: SlotChoiceFacts, evidence: readonly string[], revision?: Revis
     term: noun(s.axis === 0 ? 'column' : 'row', { article: 'a', modifier: 'untested', of: noun('slot', { plural: true }) }) } }));
   else if (s.unmeasured === 1) why.push(action('be', { subject: control, object: noun('control', { modifier: 'last' }),
     destination: { preposition: 'with', term: noun('effect', { article: 'a', modifier: 'unknown' }) } }));
-  else why.push(relate('because', action('rank', { subject: control, state: 'first', destination: { preposition: 'among',
+  if (focus && eligible.length) {
+    const centre = focus.origins.length === 1 ? noun('mark', { location: at(focus.origins[0]!) })
+      : noun('averagePosition', { of: count('mark', focus.origins.length, undefined, 'visible') });
+    if (eligible.length > tied.length) why.push(action('be', { subject: control,
+      object: noun('control', { modifier: 'closest', article: tied.length ? 'a' : 'the' }),
+      destination: { preposition: 'to', term: centre } }));
+    if (tied.some(a => a.point[0] !== f.control[0])) why.push(action('resolve', {
+      subject: noun('column', { modifier: 'leftmost' }), object: noun('tie'),
+      destination: { preposition: 'in', term: noun('distance') } }));
+  } else if (!focus && !s.novelAlignment && s.unmeasured > 1) why.push(relate('because', action('rank', { subject: control, state: 'first', destination: { preposition: 'among',
     term: count('control', s.unmeasured, undefined, 'untested') } }),
   action('be', { subject: such('it'), destination: { preposition: 'in', term: noun('column', { modifier: 'leftmost' }) } })));
   if (tie) why.push(action('resolve', { subject: noun('position', { modifier: 'uppermost' }), object: noun('tie'),

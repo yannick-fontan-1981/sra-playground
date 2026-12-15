@@ -1,0 +1,302 @@
+[
+  {
+    "code": "SS13",
+    "level": 5,
+    "frames": 242,
+    "distinct": 115,
+    "groups": [
+      {
+        "cells": [
+          657,
+          785
+        ],
+        "repeated": true,
+        "precedents": 4,
+        "exchanges": []
+      }
+    ],
+    "outcomes": [
+      {
+        "n": 718,
+        "kind": "glyph-changed",
+        "inputs": [
+          452,
+          651
+        ],
+        "steps": [
+          0,
+          92,
+          135
+        ],
+        "reading": {
+          "status": "partial",
+          "remaining": 2,
+          "missing": 0,
+          "table": [
+            {
+              "state": "00",
+              "output": false,
+              "ref": "32da45b480bc4515"
+            },
+            {
+              "state": "01",
+              "output": false,
+              "ref": "2aafbf09f1dd560e"
+            },
+            {
+              "state": "10",
+              "output": false,
+              "ref": "37fcaa5083ddd7c9"
+            },
+            {
+              "state": "11",
+              "output": null
+            }
+          ],
+          "direct": [],
+          "changes": [
+            {
+              "state": "10",
+              "ref": "37fcaa5083ddd7c9",
+              "output": false,
+              "before": 16,
+              "after": 8
+            },
+            {
+              "state": "00",
+              "ref": "32da45b480bc4515",
+              "output": false,
+              "before": 8,
+              "after": 4
+            },
+            {
+              "state": "01",
+              "ref": "2aafbf09f1dd560e",
+              "output": false,
+              "before": 4,
+              "after": 2
+            }
+          ],
+          "questions": [
+            "11"
+          ],
+          "worstRemaining": 1,
+          "causal": false
+        }
+      }
+    ]
+  },
+  {
+    "code": "SS15",
+    "level": 4,
+    "frames": 241,
+    "distinct": 155,
+    "groups": [
+      {
+        "cells": [
+          78,
+          1105
+        ],
+        "repeated": false,
+        "precedents": 0,
+        "exchanges": [
+          {
+            "cell": 78,
+            "other": 273,
+            "step": 101,
+            "before": "36836d59784db41e",
+            "after": "5107c25c35842567"
+          }
+        ]
+      },
+      {
+        "cells": [
+          78,
+          1106
+        ],
+        "repeated": false,
+        "precedents": 0,
+        "exchanges": [
+          {
+            "cell": 78,
+            "other": 273,
+            "step": 101,
+            "before": "36836d59784db41e",
+            "after": "5107c25c35842567"
+          }
+        ]
+      },
+      {
+        "cells": [
+          1105,
+          1106
+        ],
+        "repeated": true,
+        "precedents": 3,
+        "exchanges": []
+      }
+    ],
+    "outcomes": [
+      {
+        "n": 393,
+        "kind": "open",
+        "inputs": [
+          130,
+          324
+        ],
+        "steps": [
+          0,
+          4,
+          8,
+          61
+        ],
+        "reading": {
+          "status": "determined",
+          "remaining": 1,
+          "missing": 0,
+          "table": [
+            {
+              "state": "00",
+              "output": false,
+              "ref": "ccd85edacfb1ba9a"
+            },
+            {
+              "state": "01",
+              "output": false,
+              "ref": "e1113d8ce849bd79"
+            },
+            {
+              "state": "10",
+              "output": false,
+              "ref": "02dbe5b022074c20"
+            },
+            {
+              "state": "11",
+              "output": true,
+              "ref": "799ddc15c3bddb5d"
+            }
+          ],
+          "direct": [],
+          "changes": [
+            {
+              "state": "11",
+              "ref": "799ddc15c3bddb5d",
+              "output": true,
+              "before": 16,
+              "after": 8
+            },
+            {
+              "state": "01",
+              "ref": "e1113d8ce849bd79",
+              "output": false,
+              "before": 8,
+              "after": 4
+            },
+            {
+              "state": "00",
+              "ref": "ccd85edacfb1ba9a",
+              "output": false,
+              "before": 4,
+              "after": 2
+            },
+            {
+              "state": "10",
+              "ref": "02dbe5b022074c20",
+              "output": false,
+              "before": 2,
+              "after": 1
+            }
+          ],
+          "questions": [],
+          "causal": false
+        }
+      },
+      {
+        "n": 1039,
+        "kind": "open",
+        "inputs": [
+          272,
+          322,
+          334
+        ],
+        "steps": [
+          0,
+          8
+        ],
+        "reading": {
+          "status": "partial",
+          "remaining": 64,
+          "missing": 0,
+          "table": [
+            {
+              "state": "000",
+              "output": false,
+              "ref": "ccd85edacfb1ba9a"
+            },
+            {
+              "state": "001",
+              "output": null
+            },
+            {
+              "state": "010",
+              "output": false,
+              "ref": "799ddc15c3bddb5d"
+            },
+            {
+              "state": "011",
+              "output": null
+            },
+            {
+              "state": "100",
+              "output": null
+            },
+            {
+              "state": "101",
+              "output": null
+            },
+            {
+              "state": "110",
+              "output": null
+            },
+            {
+              "state": "111",
+              "output": null
+            }
+          ],
+          "direct": [
+            {
+              "index": 0,
+              "inverted": false
+            },
+            {
+              "index": 2,
+              "inverted": false
+            }
+          ],
+          "changes": [
+            {
+              "state": "010",
+              "ref": "799ddc15c3bddb5d",
+              "output": false,
+              "before": 256,
+              "after": 128
+            },
+            {
+              "state": "000",
+              "ref": "ccd85edacfb1ba9a",
+              "output": false,
+              "before": 128,
+              "after": 64
+            }
+          ],
+          "questions": [
+            "011",
+            "110"
+          ],
+          "worstRemaining": 32,
+          "causal": false
+        }
+      }
+    ]
+  }
+]

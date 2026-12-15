@@ -1,0 +1,15 @@
+# RS-10Q · Quand la forme est identique
+
+## Avant intervention
+
+- [HOLE, 10P](../rs10p/README.md). Dans le reflet gauche-droite, le geste 12 du L3 reproduit la silhouette du premier bénéficiaire, largeur 16, hauteur 8, 92 pixels. Le pigment prescrit passe de 12 à 0. Dans le reflet haut-bas, le geste 17 du L3 retrouve les 95 pixels d’une forme de 12 sur 12 avec passage de 12 à 13. Les empreintes relatives complètes sont identiques. Les deux sélections restent unitaires faute de formes différentes pour C20.
+- Après transposition des axes et permutation de la palette, les six premières images de niveaux de HOLE donnent six absences du lecteur. L’extraction de légende recherche des sélecteurs sur une même ligne. Les mêmes sélecteurs en colonne sont visibles.
+- [GARE, 10G](../rs10g/README.md). Sur les 16 premiers clics, les gestes 4, 5, 7, 12, 14 et 16 transfèrent une réception. Sur 13 références à des réceptions dans les hypothèses, six ont le masque annoncé, sept ont la bonne étendue et un masque différent. La première justification excessive est au geste 4. Le déplacement 3 a le motif courant. Le déplacement 2 ne l’a pas.
+
+## Rôles et épreuves
+
+1. **C01 et C20 dans P08** · Un destinataire de même empreinte peut être candidat pour le rôle appris si l’interface, les prémisses et la provenance C24 le permettent. Un triplet dimensions et aire égal ne suffit jamais. C20 reste une voie distincte pour des formes différentes. Réemployer la fonction en relisant les arguments courants, en particulier la couleur. Attendre un changement des deux séries et la conservation des clics. Retirer séparément l’empreinte, l’interface et chaque preuve.
+2. **C03 et P03** · Éprouver l’appartenance des contrôles à une colonne dont les contours présentent des correspondances de part et d’autre de leurs axes. Ne réinterpréter la disposition que si les sélecteurs, la séparation et les correspondances mesurées sur les deux parties sont compatibles. Reprojeter tous les sites, les contours, les preuves et les clics dans le repère observé. Pas de commande en cas de lecture concurrente indécidable. Contrôler la légende et le pigment à chaque retour.
+3. **GARE, C01, P08 et C24** · Isoler l’unique réception dont la forme a été réellement mesurée et vérifier que l’intervention est encore appuyée par une mesure de déplacement. L’application envisagée concerne le masque qui pourrait entrer dans le cadre. La marque, l’orientation de l’action et la distance sont à relire. Une extension identique avec un autre motif ne soutient pas cette réception. Retirer le témoin exact doit suspendre l’analogie. Un autre lecteur peut éventuellement choisir le même clic. La présence du motif à destination et son absence à l’origine doivent être constatées avant de considérer l’effet comme observé.
+
+Les comparaisons portent sur les choix à état égal, les commandes et les retours natifs de parcours commencés au premier niveau. Une remise en ordre des preuves sans changement de geste compte comme un progrès de justification. Elle ne vaut ni victoire supplémentaire ni économie de gestes.

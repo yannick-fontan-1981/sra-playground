@@ -1,0 +1,55 @@
+[
+  {
+    "code": "HOLE",
+    "normal": 5,
+    "without": 6,
+    "gap": 1,
+    "firstFamily": 1,
+    "firstCommand": 5,
+    "normalPrefix": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb",
+    "otherPrefix": "d1081bae23be908215593ef72f1d845d779ac65dcf16027cff5e1d146c6063be",
+    "comparisons": [
+      {
+        "at": 1,
+        "condition": "selection/9",
+        "preparation": "select/20,58,24,61",
+        "usage": "paint/12,8,24,20",
+        "normal": "ACTION6:22,59",
+        "other": "ACTION6:22,59",
+        "owner": "sic_match_visible_example"
+      },
+      {
+        "at": 4,
+        "condition": "selection/10",
+        "preparation": "select/38,58,42,61",
+        "usage": "paint/36,8,51,15",
+        "normal": "ACTION6:40,59",
+        "other": "ACTION6:40,59",
+        "owner": "sic_match_visible_example"
+      }
+    ],
+    "recordedCuts": 2
+  },
+  {
+    "code": "TEQU",
+    "normal": 8,
+    "without": 57,
+    "gap": 49,
+    "firstFamily": 2,
+    "firstCommand": 2,
+    "normalPrefix": "28eaa8b1bcea3ccb1d747b2b70fb48aa3ad6475f1af0934e7e0d8e112163612d",
+    "otherPrefix": "a87f0d616034cd0ecfe234f83bbb1d7a3deaf17240145a0795caa468fdfc8d6f",
+    "comparisons": [
+      {
+        "at": 2,
+        "condition": "aligned/59,29,61,30",
+        "preparation": "align/56,28,63,31",
+        "usage": "deposit/0",
+        "normal": "ACTION6:60,29",
+        "other": "ACTION1",
+        "owner": "sic_verify_coupled_route"
+      }
+    ],
+    "recordedCuts": 24
+  }
+]

@@ -1,0 +1,9 @@
+# RS-05P · Un seul calcul pour les configurations indépendantes
+
+**111 jeux stables, 720 crédits, 19 632 commandes.** Aucun écart de budget par niveau, de préfixe, de décision ou d’effet dans les [reçus comparés](catalogue.json). La [campagne de P](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49304076197) sur `01e106865` prend 893 secondes, soit 14 min 53 s, avec 20 lots simultanés au maximum. Le témoin [M](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49296268226) est réutilisé. L’[audit](audit.mjs) vérifie les deux empreintes Git et les 27 lots par version. Son entrée est la paire de répertoires décompressés comprenant aussi `run.json` et `jobs.json`.
+
+[Le calcul commun](../../../../src/sic/relation-transitions.ts) recherche un chemin par facteur indépendant. Il additionne les distances et conserve les priorités à égalité. La génération de modifications simples est partagée avec le moteur de relations. La recherche spécifique sur le produit des configurations et un doublon de génération des choix ont été retirés. Les capteurs, les gardes et l’exécution continuent de fournir les faits nécessaires. L’indépendance des facteurs est une condition de validité.
+
+Le [comparateur](compare.mjs) lit l’ancienne version `c3d97120e` dans Git. Accord sur [40 016 situations](oracle.json), dont 24 081 égalités et 5 472 trajets indirects. Les petits ensembles sont exhaustifs jusqu’à douze cartes pour les dimensions testées. Les autres sont échantillonnés. Les tests couvrent aussi les embranchements et 30 facteurs.
+
+Le pilote O ne rencontre aucun épisode de réemploi sur les 111 jeux. Le journal des relations relève C01, C02, C08, C11, C13, C24 et C25 avec 84 applications chacune. Ces comptes se recouvrent et ne démontrent pas sept effets causaux indépendants. L’activation de C21 et C28 est étudiée séparément dans R. La [suite Q](../rs05q/PROTOCOLE.md) traite les états dont les effets sont interdépendants.

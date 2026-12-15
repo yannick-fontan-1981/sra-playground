@@ -1,0 +1,1194 @@
+{
+  "seen": {
+    "tickets": 180,
+    "proposals": 90,
+    "release": 6,
+    "handover": 6
+  },
+  "results": [
+    {
+      "name": "native",
+      "counts": {
+        "C04": {
+          "suspended": 30
+        },
+        "C06": {
+          "same": 28,
+          "work": 2
+        },
+        "C19": {
+          "same": 28,
+          "work": 2
+        },
+        "C27": {
+          "same": 11,
+          "suspended": 19
+        },
+        "C21": {
+          "same": 26,
+          "suspended": 4
+        },
+        "C28": {
+          "same": 14,
+          "suspended": 16
+        },
+        "C09": {
+          "same": 27,
+          "suspended": 3
+        },
+        "C24": {
+          "same": 28,
+          "reception": 2
+        }
+      },
+      "pairs": [
+        {
+          "at": 21,
+          "with": 17,
+          "without": 19,
+          "first": "work",
+          "maskedAtCap": [
+            false,
+            false
+          ]
+        },
+        {
+          "at": 51,
+          "with": 20,
+          "without": 22,
+          "first": "work",
+          "maskedAtCap": [
+            false,
+            false
+          ]
+        }
+      ],
+      "sentences": [
+        "SIC moved the 7-pixel-wide piece from the rightmost support onto the 11-pixel-wide piece at the central support. The rightmost support is empty. SIC selects the 15-pixel-wide top piece at the leftmost support at pixel (14, 51) to transfer it to the rightmost support at pixel (50, 51). The visible reference marks the rightmost support at pixel (50, 51). The plan has 4 remaining transfers to form a stack on the marked support.",
+        "SIC moved the 7-pixel-wide piece from the rightmost support onto the 11-pixel-wide piece at the leftmost support. The 15-pixel-wide piece can fit on the 19-pixel-wide piece. SIC selects the exposed piece at the central support at pixel (32, 50) to transfer it to the rightmost support at pixel (50, 50). The visible reference marks the rightmost support at pixel (50, 50). The plan has 4 remaining transfers to form a stack on the marked support."
+      ],
+      "cuts": [
+        {
+          "at": 1,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 3,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 5,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 7,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 9,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 11,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 13,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 15,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 17,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 19,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 21,
+          "C04": "suspended",
+          "C06": "work",
+          "C19": "work",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 23,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "reception"
+        },
+        {
+          "at": 25,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 27,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 29,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 31,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 33,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 35,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 37,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 39,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 41,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 43,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 45,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "same"
+        },
+        {
+          "at": 47,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 49,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 51,
+          "C04": "suspended",
+          "C06": "work",
+          "C19": "work",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 53,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "reception"
+        },
+        {
+          "at": 55,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 57,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 59,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        }
+      ]
+    },
+    {
+      "name": "mirror",
+      "counts": {
+        "C04": {
+          "suspended": 30
+        },
+        "C06": {
+          "same": 28,
+          "replacement": 1,
+          "work": 1
+        },
+        "C19": {
+          "same": 28,
+          "replacement": 1,
+          "work": 1
+        },
+        "C27": {
+          "same": 11,
+          "suspended": 19
+        },
+        "C21": {
+          "same": 26,
+          "suspended": 4
+        },
+        "C28": {
+          "same": 14,
+          "suspended": 16
+        },
+        "C09": {
+          "same": 27,
+          "suspended": 3
+        },
+        "C24": {
+          "same": 28,
+          "reception": 2
+        }
+      },
+      "pairs": [
+        {
+          "at": 21,
+          "with": 18,
+          "without": 18,
+          "first": "replacement",
+          "maskedAtCap": [
+            true,
+            true
+          ]
+        },
+        {
+          "at": 51,
+          "with": 21,
+          "without": 23,
+          "first": "work",
+          "maskedAtCap": [
+            false,
+            false
+          ]
+        }
+      ],
+      "sentences": [
+        "SIC moved the 7-pixel-wide piece from the leftmost support onto the 11-pixel-wide piece at the central support. The leftmost support is empty. SIC selects the 15-pixel-wide top piece at the rightmost support at pixel (51, 51) to transfer it to the leftmost support at pixel (15, 51). The visible reference marks the leftmost support at pixel (15, 51). The plan has 4 remaining transfers to form a stack on the marked support.",
+        "SIC moved the 7-pixel-wide piece from the leftmost support onto the 11-pixel-wide piece at the rightmost support. The 15-pixel-wide piece can fit on the 19-pixel-wide piece. SIC selects the exposed piece at the central support at pixel (33, 50) to transfer it to the leftmost support at pixel (15, 50). The visible reference marks the leftmost support at pixel (15, 50). The plan has 4 remaining transfers to form a stack on the marked support."
+      ],
+      "cuts": [
+        {
+          "at": 1,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 3,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 5,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 7,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 9,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 11,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 13,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 15,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 17,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 19,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 21,
+          "C04": "suspended",
+          "C06": "replacement",
+          "C19": "replacement",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 23,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "reception"
+        },
+        {
+          "at": 25,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 27,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 29,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 31,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 33,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 35,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 37,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 39,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 41,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 43,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 45,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "same"
+        },
+        {
+          "at": 47,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 49,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 51,
+          "C04": "suspended",
+          "C06": "work",
+          "C19": "work",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 53,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "reception"
+        },
+        {
+          "at": 55,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 57,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 59,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        }
+      ]
+    },
+    {
+      "name": "extended",
+      "counts": {
+        "C04": {
+          "suspended": 30
+        },
+        "C06": {
+          "same": 28,
+          "work": 2
+        },
+        "C19": {
+          "same": 28,
+          "work": 2
+        },
+        "C27": {
+          "same": 11,
+          "suspended": 19
+        },
+        "C21": {
+          "same": 26,
+          "suspended": 4
+        },
+        "C28": {
+          "same": 14,
+          "suspended": 16
+        },
+        "C09": {
+          "same": 27,
+          "suspended": 3
+        },
+        "C24": {
+          "same": 28,
+          "reception": 2
+        }
+      },
+      "pairs": [
+        {
+          "at": 21,
+          "with": 17,
+          "without": 19,
+          "first": "work",
+          "maskedAtCap": [
+            false,
+            false
+          ]
+        },
+        {
+          "at": 51,
+          "with": 20,
+          "without": 22,
+          "first": "work",
+          "maskedAtCap": [
+            false,
+            false
+          ]
+        }
+      ],
+      "sentences": [
+        "SIC moved the 7-pixel-wide piece from the rightmost support onto the 11-pixel-wide piece at the central support. The rightmost support is empty. SIC selects the 15-pixel-wide top piece at the leftmost support at pixel (15, 47) to transfer it to the rightmost support at pixel (51, 47). The visible reference marks the rightmost support at pixel (51, 47). The plan has 4 remaining transfers to form a stack on the marked support.",
+        "SIC moved the 7-pixel-wide piece from the rightmost support onto the 11-pixel-wide piece at the leftmost support. The 15-pixel-wide piece can fit on the 19-pixel-wide piece. SIC selects the exposed piece at the central support at pixel (33, 46) to transfer it to the rightmost support at pixel (51, 46). The visible reference marks the rightmost support at pixel (51, 46). The plan has 4 remaining transfers to form a stack on the marked support."
+      ],
+      "cuts": [
+        {
+          "at": 1,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 3,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 5,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 7,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 9,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 11,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 13,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 15,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 17,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 19,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 21,
+          "C04": "suspended",
+          "C06": "work",
+          "C19": "work",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 23,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "reception"
+        },
+        {
+          "at": 25,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 27,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 29,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 31,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 33,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 35,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 37,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "same",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 39,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 41,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 43,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 45,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "same",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "same"
+        },
+        {
+          "at": 47,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 49,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 51,
+          "C04": "suspended",
+          "C06": "work",
+          "C19": "work",
+          "C27": "suspended",
+          "C21": "suspended",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 53,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "suspended",
+          "C24": "reception"
+        },
+        {
+          "at": 55,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 57,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        },
+        {
+          "at": 59,
+          "C04": "suspended",
+          "C06": "same",
+          "C19": "same",
+          "C27": "suspended",
+          "C21": "same",
+          "C28": "suspended",
+          "C09": "same",
+          "C24": "same"
+        }
+      ]
+    }
+  ]
+}

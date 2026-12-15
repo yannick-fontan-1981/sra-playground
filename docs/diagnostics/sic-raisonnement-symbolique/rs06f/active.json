@@ -1,0 +1,2293 @@
+[
+  {
+    "code": "RLAI",
+    "base": "P",
+    "trace": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67",
+    "levels": 6,
+    "actions": 16,
+    "metrics": {
+      "tickets": 16,
+      "available": 5,
+      "selected": 5,
+      "known": 0,
+      "changed": 0,
+      "usable": 5
+    },
+    "readings": [
+      {
+        "source": "conditional",
+        "level": 1,
+        "ref": "epoch:1:revision:1:frame:7fc22af5abf8f810",
+        "count": 0,
+        "selected": 3,
+        "contrast": null,
+        "other": 3,
+        "change": false,
+        "greedy": 1,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 1,
+        "ref": "epoch:1:revision:2:frame:5eed495ab5add96c",
+        "count": 0,
+        "selected": 4,
+        "contrast": null,
+        "other": 4,
+        "change": false,
+        "greedy": 4,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 2,
+        "ref": "epoch:2:revision:3:frame:5fcd09d7f47b6495",
+        "count": 8,
+        "selected": 4,
+        "contrast": {
+          "rule": "C13",
+          "action": "4",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "other": 4,
+        "change": false,
+        "greedy": 4,
+        "outcome": "model/1"
+      },
+      {
+        "source": "conditional",
+        "level": 2,
+        "ref": "epoch:2:revision:4:frame:71ed21aaad04d1d9",
+        "count": 0,
+        "selected": 5,
+        "contrast": null,
+        "other": 5,
+        "change": false,
+        "greedy": 5,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 3,
+        "ref": "epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+        "count": 8,
+        "selected": 3,
+        "contrast": {
+          "rule": "C13",
+          "action": "3",
+          "pivot": 3,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "other": 3,
+        "change": false,
+        "greedy": 3,
+        "outcome": "model/1"
+      },
+      {
+        "source": "conditional",
+        "level": 3,
+        "ref": "epoch:3:revision:6:frame:08949898056bec4c",
+        "count": 0,
+        "selected": 3,
+        "contrast": null,
+        "other": 3,
+        "change": false,
+        "greedy": 3,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 3,
+        "ref": "epoch:3:revision:7:frame:bb41fb6f6bcc91c2",
+        "count": 0,
+        "selected": 2,
+        "contrast": null,
+        "other": 2,
+        "change": false,
+        "greedy": 2,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 4,
+        "ref": "epoch:4:revision:8:frame:3945c95c420220fd",
+        "count": 7,
+        "selected": 6,
+        "contrast": {
+          "rule": "C13",
+          "action": "6",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "other": 6,
+        "change": false,
+        "greedy": 6,
+        "outcome": "model/1"
+      },
+      {
+        "source": "conditional",
+        "level": 4,
+        "ref": "epoch:4:revision:9:frame:870972d6d2624b97",
+        "count": 0,
+        "selected": 3,
+        "contrast": null,
+        "other": 3,
+        "change": false,
+        "greedy": 3,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 4,
+        "ref": "epoch:4:revision:10:frame:59bf9212f1e272dd",
+        "count": 0,
+        "selected": 1,
+        "contrast": null,
+        "other": 1,
+        "change": false,
+        "greedy": 1,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 5,
+        "ref": "epoch:5:revision:11:frame:754c97b3c464ac8b",
+        "count": 6,
+        "selected": 1,
+        "contrast": {
+          "rule": "C13",
+          "action": "1",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "other": 1,
+        "change": false,
+        "greedy": 1,
+        "outcome": "model/0"
+      },
+      {
+        "source": "conditional",
+        "level": 5,
+        "ref": "epoch:5:revision:12:frame:df3533e17dfe89c0",
+        "count": 0,
+        "selected": 4,
+        "contrast": null,
+        "other": 4,
+        "change": false,
+        "greedy": 4,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 5,
+        "ref": "epoch:5:revision:13:frame:55f94de25c5858c8",
+        "count": 0,
+        "selected": 2,
+        "contrast": null,
+        "other": 2,
+        "change": false,
+        "greedy": 2,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 6,
+        "ref": "epoch:6:revision:14:frame:27babc7721c740e5",
+        "count": 7,
+        "selected": 3,
+        "contrast": {
+          "rule": "C13",
+          "action": "3",
+          "pivot": 2,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "other": 3,
+        "change": false,
+        "greedy": 3,
+        "outcome": "model/1"
+      },
+      {
+        "source": "conditional",
+        "level": 6,
+        "ref": "epoch:6:revision:15:frame:14a3d43ecc04d826",
+        "count": 0,
+        "selected": 0,
+        "contrast": null,
+        "other": 0,
+        "change": false,
+        "greedy": 0,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 6,
+        "ref": "epoch:6:revision:16:frame:9eab879068964be4",
+        "count": 0,
+        "selected": 2,
+        "contrast": null,
+        "other": 2,
+        "change": false,
+        "greedy": 2,
+        "outcome": null
+      }
+    ]
+  },
+  {
+    "code": "RSRV",
+    "base": "P",
+    "trace": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5",
+    "levels": 6,
+    "actions": 18,
+    "metrics": {
+      "tickets": 18,
+      "available": 6,
+      "selected": 5,
+      "known": 0,
+      "changed": 0,
+      "usable": 5
+    },
+    "readings": [
+      {
+        "source": "conditional",
+        "level": 1,
+        "ref": "epoch:1:revision:1:frame:156ef6e34901d18c",
+        "count": 0,
+        "selected": 0,
+        "contrast": null,
+        "other": 0,
+        "change": false,
+        "greedy": 0,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 1,
+        "ref": "epoch:1:revision:2:frame:256b7d5f62340954",
+        "count": 0,
+        "selected": 1,
+        "contrast": null,
+        "other": 1,
+        "change": false,
+        "greedy": 1,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 2,
+        "ref": "epoch:2:revision:3:frame:4ff7532211ff5c43",
+        "count": 8,
+        "selected": 2,
+        "contrast": {
+          "rule": "C13",
+          "action": "2",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            2,
+            1
+          ]
+        },
+        "other": 2,
+        "change": false,
+        "greedy": 2,
+        "outcome": "model/1"
+      },
+      {
+        "source": "conditional",
+        "level": 2,
+        "ref": "epoch:2:revision:4:frame:7ae920fac7e7e5ae",
+        "count": 0,
+        "selected": 3,
+        "contrast": null,
+        "other": 3,
+        "change": false,
+        "greedy": 3,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 3,
+        "ref": "epoch:3:revision:5:frame:9b17a321185b77ee",
+        "count": 7,
+        "selected": 0,
+        "contrast": {
+          "rule": "C13",
+          "action": "0",
+          "pivot": 1,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            1,
+            2
+          ]
+        },
+        "other": 0,
+        "change": false,
+        "greedy": 0,
+        "outcome": "model/1"
+      },
+      {
+        "source": "conditional",
+        "level": 3,
+        "ref": "epoch:3:revision:6:frame:2c5f0239f4e1cd3c",
+        "count": 0,
+        "selected": 0,
+        "contrast": null,
+        "other": 0,
+        "change": false,
+        "greedy": 0,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 3,
+        "ref": "epoch:3:revision:7:frame:b08457d5c0f5af43",
+        "count": 0,
+        "selected": 4,
+        "contrast": null,
+        "other": 4,
+        "change": false,
+        "greedy": 4,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 4,
+        "ref": "epoch:4:revision:8:frame:038d8c501fd210c2",
+        "count": 6,
+        "selected": 2,
+        "contrast": {
+          "rule": "C13",
+          "action": "2",
+          "pivot": 1,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            2,
+            1
+          ]
+        },
+        "other": 2,
+        "change": false,
+        "greedy": 2,
+        "outcome": "model/0"
+      },
+      {
+        "source": "conditional",
+        "level": 4,
+        "ref": "epoch:4:revision:9:frame:e067a9ecf84b1413",
+        "count": 0,
+        "selected": 3,
+        "contrast": null,
+        "other": 3,
+        "change": false,
+        "greedy": 2,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 4,
+        "ref": "epoch:4:revision:10:frame:254c1f8d71412391",
+        "count": 0,
+        "selected": 4,
+        "contrast": null,
+        "other": 4,
+        "change": false,
+        "greedy": 4,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 5,
+        "ref": "epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+        "count": 6,
+        "selected": 0,
+        "contrast": null,
+        "other": 0,
+        "change": false,
+        "greedy": 0,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 5,
+        "ref": "epoch:5:revision:12:frame:334011b0830c0f93",
+        "count": 6,
+        "selected": 2,
+        "contrast": {
+          "rule": "C13",
+          "action": "2",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            2,
+            1
+          ]
+        },
+        "other": 2,
+        "change": false,
+        "greedy": 2,
+        "outcome": "model/0"
+      },
+      {
+        "source": "conditional",
+        "level": 5,
+        "ref": "epoch:5:revision:13:frame:d512850bb60fa92a",
+        "count": 0,
+        "selected": 3,
+        "contrast": null,
+        "other": 3,
+        "change": false,
+        "greedy": 3,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 5,
+        "ref": "epoch:5:revision:14:frame:8b6cf5a7b9206ca4",
+        "count": 0,
+        "selected": 0,
+        "contrast": null,
+        "other": 0,
+        "change": false,
+        "greedy": 0,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 6,
+        "ref": "epoch:6:revision:15:frame:f6008e15c19259fa",
+        "count": 7,
+        "selected": 0,
+        "contrast": {
+          "rule": "C13",
+          "action": "0",
+          "pivot": 1,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "other": 0,
+        "change": false,
+        "greedy": 0,
+        "outcome": "model/0"
+      },
+      {
+        "source": "conditional",
+        "level": 6,
+        "ref": "epoch:6:revision:16:frame:ee806965c0f8d311",
+        "count": 0,
+        "selected": 1,
+        "contrast": null,
+        "other": 1,
+        "change": false,
+        "greedy": 1,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 6,
+        "ref": "epoch:6:revision:17:frame:d4f476b2cd6207ba",
+        "count": 0,
+        "selected": 3,
+        "contrast": null,
+        "other": 3,
+        "change": false,
+        "greedy": 3,
+        "outcome": null
+      },
+      {
+        "source": "conditional",
+        "level": 6,
+        "ref": "epoch:6:revision:18:frame:81eb732fdead4750",
+        "count": 0,
+        "selected": 0,
+        "contrast": null,
+        "other": 0,
+        "change": false,
+        "greedy": 0,
+        "outcome": null
+      }
+    ]
+  },
+  {
+    "code": "DICO",
+    "base": "E",
+    "trace": "73a65aecac6f3602284d8d29e4c71cc41eb33b3a66bb6dced90958ad43196348",
+    "levels": 6,
+    "actions": 52,
+    "metrics": {
+      "tickets": 52,
+      "available": 27,
+      "selected": 24,
+      "known": 22,
+      "changed": 23,
+      "usable": 23
+    },
+    "readings": [
+      {
+        "source": "scope",
+        "level": 1,
+        "ref": "epoch:1:revision:1:frame:4c66a07b55379fb4",
+        "count": 6,
+        "selected": "16,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:16,3",
+          "pivot": 0,
+          "models": [
+            0,
+            2
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": false,
+        "other": "16,3",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 1,
+        "ref": "epoch:1:revision:2:frame:9e2ffdc8dbb22e33",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": false,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 1,
+        "ref": "epoch:1:revision:3:frame:2a7497df8cc93d94",
+        "count": 2,
+        "selected": "27,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:27,3",
+          "pivot": 0,
+          "models": [
+            1,
+            2
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "37,3",
+        "change": true,
+        "outcome": "GLOBAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 1,
+        "ref": "epoch:1:revision:4:frame:fa0bdd2c27cb9a90",
+        "count": 0,
+        "selected": "25,26",
+        "contrast": null,
+        "measured": null,
+        "other": "25,26",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 1,
+        "ref": "epoch:1:revision:5:frame:517d8b9c898d6752",
+        "count": 0,
+        "selected": "25,38",
+        "contrast": null,
+        "measured": null,
+        "other": "25,38",
+        "change": false,
+        "outcome": null,
+        "credit": true
+      },
+      {
+        "source": "scope",
+        "level": 2,
+        "ref": "epoch:2:revision:6:frame:27d236e1c999562e",
+        "count": 6,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            0,
+            8
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "GLOBAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 2,
+        "ref": "epoch:2:revision:7:frame:16c8dbdbd82a4f9a",
+        "count": 2,
+        "selected": "16,3",
+        "contrast": null,
+        "measured": null,
+        "other": "16,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 2,
+        "ref": "epoch:2:revision:8:frame:045dea94808e1683",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            0,
+            2
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 2,
+        "ref": "epoch:2:revision:9:frame:d53425d9702b803c",
+        "count": 0,
+        "selected": "37,14",
+        "contrast": null,
+        "measured": null,
+        "other": "37,14",
+        "change": false,
+        "outcome": null,
+        "credit": true
+      },
+      {
+        "source": "scope",
+        "level": 3,
+        "ref": "epoch:3:revision:10:frame:1e17cb1765c056e9",
+        "count": 6,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            0,
+            4
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 3,
+        "ref": "epoch:3:revision:11:frame:2c00aae7b38938cc",
+        "count": 2,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 3,
+        "ref": "epoch:3:revision:12:frame:0eb7b553ef352528",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            4,
+            6
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 3,
+        "ref": "epoch:3:revision:13:frame:940014cd391edc11",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 3,
+        "ref": "epoch:3:revision:14:frame:8360bdbd63a9b945",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            6,
+            22
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 3,
+        "ref": "epoch:3:revision:15:frame:4a3f3fb52b7b16e4",
+        "count": 0,
+        "selected": "49,38",
+        "contrast": null,
+        "measured": null,
+        "other": "49,38",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 3,
+        "ref": "epoch:3:revision:16:frame:3cfb5ffde217ff79",
+        "count": 0,
+        "selected": "56,38",
+        "contrast": null,
+        "measured": null,
+        "other": "56,38",
+        "change": false,
+        "outcome": null,
+        "credit": true
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:17:frame:2092ce2b8cc82a90",
+        "count": 6,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            0,
+            32
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:18:frame:dbf3f3025f0098ce",
+        "count": 2,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:19:frame:5c2ddae1082d7814",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            32,
+            36
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:20:frame:44ab71426a03dd81",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:21:frame:b47bfdf1839faa4f",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            36,
+            52
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "GLOBAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:22:frame:702b0c3c2c057a7f",
+        "count": 0,
+        "selected": "16,3",
+        "contrast": null,
+        "measured": null,
+        "other": "16,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:23:frame:6ceed90996b754d2",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            36,
+            38
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "GLOBAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:24:frame:8218a7b7be0797af",
+        "count": 0,
+        "selected": "34,37",
+        "contrast": null,
+        "measured": null,
+        "other": "34,37",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:25:frame:59a000f5aaae07b5",
+        "count": 0,
+        "selected": "40,37",
+        "contrast": null,
+        "measured": null,
+        "other": "40,37",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 4,
+        "ref": "epoch:4:revision:26:frame:a81161f02d038905",
+        "count": 0,
+        "selected": "34,43",
+        "contrast": null,
+        "measured": null,
+        "other": "34,43",
+        "change": false,
+        "outcome": null,
+        "credit": true
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:27:frame:463abf1a0a0f0274",
+        "count": 31,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            0,
+            8
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:28:frame:c996048c753f4ae2",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:29:frame:e17239f85be1a03c",
+        "count": 23,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            8,
+            12
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:30:frame:7db63401518f844d",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:31:frame:9929af47f381a4cf",
+        "count": 17,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            12,
+            76
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:32:frame:053dd3b5cc6704fb",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:33:frame:d325d13ae948afad",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            76,
+            78
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "GLOBAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:34:frame:436095c73348d2e2",
+        "count": 0,
+        "selected": "16,3",
+        "contrast": null,
+        "measured": null,
+        "other": "16,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:35:frame:a62cec3beb1891c7",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            76,
+            108
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "GLOBAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:36:frame:7d999f87124acf16",
+        "count": 0,
+        "selected": "44,35",
+        "contrast": null,
+        "measured": null,
+        "other": "44,35",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 5,
+        "ref": "epoch:5:revision:37:frame:8958510b859a3f8a",
+        "count": 0,
+        "selected": "47,35",
+        "contrast": null,
+        "measured": null,
+        "other": "47,35",
+        "change": false,
+        "outcome": null,
+        "credit": true
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:38:frame:f2a25c54f4c4f98c",
+        "count": 31,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            0,
+            10
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:39:frame:67034c17cdaff9c8",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:40:frame:0e2bc777c6d61b1f",
+        "count": 35,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            10,
+            190
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:41:frame:1581db06a0ed50f2",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:42:frame:31c19bb2a323b9cc",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            190,
+            195
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:43:frame:63709f7db77df6a0",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:44:frame:25178256da8e2418",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            195,
+            275
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "GLOBAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:45:frame:8b765bc8e49b60da",
+        "count": 0,
+        "selected": "16,3",
+        "contrast": null,
+        "measured": null,
+        "other": "16,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:46:frame:bc83eee4e64e6da2",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            195,
+            197
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:47:frame:ef05a5279f148b59",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:48:frame:e31a270f7fa58232",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            197,
+            237
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "LOCAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:49:frame:249a75e3b2c6b2db",
+        "count": 0,
+        "selected": "37,3",
+        "contrast": null,
+        "measured": null,
+        "other": "37,3",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:50:frame:4ebe43f1cf8fa51a",
+        "count": 4,
+        "selected": "6,3",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,3",
+          "pivot": 0,
+          "models": [
+            237,
+            238
+          ],
+          "outcomes": [
+            1,
+            0
+          ]
+        },
+        "measured": true,
+        "other": "16,3",
+        "change": true,
+        "outcome": "GLOBAL",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:51:frame:6448f7b0e22fceaa",
+        "count": 0,
+        "selected": "53,41",
+        "contrast": null,
+        "measured": null,
+        "other": "53,41",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 6,
+        "ref": "epoch:6:revision:52:frame:4094db00611d4629",
+        "count": 0,
+        "selected": "53,44",
+        "contrast": null,
+        "measured": null,
+        "other": "53,44",
+        "change": false,
+        "outcome": null,
+        "credit": true
+      }
+    ]
+  },
+  {
+    "code": "LP85",
+    "base": "E",
+    "trace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+    "levels": 8,
+    "actions": 154,
+    "metrics": {
+      "tickets": 35,
+      "available": 23,
+      "selected": 23,
+      "known": 0,
+      "changed": 0,
+      "usable": 0
+    },
+    "readings": [
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:108:frame:d99131cd6f7e95e0",
+        "count": 23,
+        "selected": "6,6",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,6",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "6,6",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:109:frame:d99131cd6f7e95e0",
+        "count": 22,
+        "selected": "24,6",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:24,6",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "24,6",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:110:frame:d99131cd6f7e95e0",
+        "count": 21,
+        "selected": "24,9",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:24,9",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "24,9",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:111:frame:d99131cd6f7e95e0",
+        "count": 20,
+        "selected": "12,12",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:12,12",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "12,12",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:112:frame:d99131cd6f7e95e0",
+        "count": 19,
+        "selected": "36,12",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:36,12",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "36,12",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:113:frame:d99131cd6f7e95e0",
+        "count": 18,
+        "selected": "6,15",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:6,15",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "6,15",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:114:frame:d99131cd6f7e95e0",
+        "count": 17,
+        "selected": "24,15",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:24,15",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "24,15",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:115:frame:d99131cd6f7e95e0",
+        "count": 16,
+        "selected": "42,15",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:42,15",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "42,15",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:116:frame:d99131cd6f7e95e0",
+        "count": 15,
+        "selected": "9,18",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:9,18",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "9,18",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:117:frame:d99131cd6f7e95e0",
+        "count": 14,
+        "selected": "27,18",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:27,18",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "27,18",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:118:frame:d99131cd6f7e95e0",
+        "count": 13,
+        "selected": "30,21",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:30,21",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "30,21",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:119:frame:d99131cd6f7e95e0",
+        "count": 12,
+        "selected": "36,21",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:36,21",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "36,21",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:120:frame:d99131cd6f7e95e0",
+        "count": 11,
+        "selected": "42,21",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:42,21",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "42,21",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:121:frame:d99131cd6f7e95e0",
+        "count": 10,
+        "selected": "15,24",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:15,24",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "15,24",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:122:frame:d99131cd6f7e95e0",
+        "count": 9,
+        "selected": "33,24",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:33,24",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "33,24",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:123:frame:d99131cd6f7e95e0",
+        "count": 8,
+        "selected": "42,24",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:42,24",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "42,24",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:124:frame:d99131cd6f7e95e0",
+        "count": 7,
+        "selected": "21,30",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:21,30",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "21,30",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:125:frame:d99131cd6f7e95e0",
+        "count": 6,
+        "selected": "30,30",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:30,30",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "30,30",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:126:frame:d99131cd6f7e95e0",
+        "count": 5,
+        "selected": "24,33",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:24,33",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "24,33",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:127:frame:d99131cd6f7e95e0",
+        "count": 4,
+        "selected": "42,36",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:42,36",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "42,36",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:128:frame:d99131cd6f7e95e0",
+        "count": 3,
+        "selected": "30,42",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:30,42",
+          "pivot": 0,
+          "models": [
+            0,
+            1
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "30,42",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:129:frame:d99131cd6f7e95e0",
+        "count": 2,
+        "selected": "30,45",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:30,45",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "30,45",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:130:frame:d99131cd6f7e95e0",
+        "count": 1,
+        "selected": "42,45",
+        "contrast": {
+          "rule": "C13",
+          "action": "ACTION6:42,45",
+          "pivot": 0,
+          "models": [
+            0,
+            3
+          ],
+          "outcomes": [
+            0,
+            1
+          ]
+        },
+        "measured": false,
+        "other": "42,45",
+        "change": false,
+        "outcome": "unreadable",
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:131:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "23,50",
+        "contrast": null,
+        "measured": null,
+        "other": "23,50",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:132:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "26,50",
+        "contrast": null,
+        "measured": null,
+        "other": "26,50",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:133:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "29,50",
+        "contrast": null,
+        "measured": null,
+        "other": "29,50",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:134:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "32,50",
+        "contrast": null,
+        "measured": null,
+        "other": "32,50",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:135:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "35,50",
+        "contrast": null,
+        "measured": null,
+        "other": "35,50",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:136:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "38,50",
+        "contrast": null,
+        "measured": null,
+        "other": "38,50",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:137:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "23,53",
+        "contrast": null,
+        "measured": null,
+        "other": "23,53",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:138:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "26,53",
+        "contrast": null,
+        "measured": null,
+        "other": "26,53",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:139:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "29,53",
+        "contrast": null,
+        "measured": null,
+        "other": "29,53",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:140:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "32,53",
+        "contrast": null,
+        "measured": null,
+        "other": "32,53",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:141:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "35,53",
+        "contrast": null,
+        "measured": null,
+        "other": "35,53",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      },
+      {
+        "source": "scope",
+        "level": 8,
+        "ref": "epoch:8:revision:142:frame:d99131cd6f7e95e0",
+        "count": 0,
+        "selected": "38,53",
+        "contrast": null,
+        "measured": null,
+        "other": "38,53",
+        "change": false,
+        "outcome": null,
+        "credit": false
+      }
+    ]
+  }
+]

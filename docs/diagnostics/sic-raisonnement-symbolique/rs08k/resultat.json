@@ -1,0 +1,264 @@
+[
+  {
+    "code": "SS15",
+    "revision": "fc1c43e15efd2eb660b8d1a1e9737de8bd71fc98",
+    "credit": 3,
+    "reason": "level_action_budget",
+    "cap": 240,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 9634,
+        "continued": 29,
+        "distinct": 45
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 28430,
+        "continued": 21,
+        "distinct": 31
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 45768,
+        "continued": 54,
+        "distinct": 68
+      },
+      {
+        "level": 4,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "2ba8c907b3b308d3ee144b4038ffc57c1478819959268b7b393a212274c17bbd",
+        "tickets": "eb9a8cb68dbc6107550dd8266a9d36229ea3d4e874206a29eb6f955457e1caaf",
+        "elapsedMs": 298692,
+        "continued": 41,
+        "distinct": 144
+      }
+    ],
+    "proofs": [
+      [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+      ],
+      [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46"
+      ]
+    ],
+    "measured": [
+      {
+        "at": 1,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+        "cell": 393,
+        "site": 130,
+        "held": false,
+        "open": false,
+        "prior": 4,
+        "retained": [
+          "all/130",
+          "all/130/324"
+        ]
+      },
+      {
+        "at": 4,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:148:frame:329a5b79c09658a9",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+        "cell": 393,
+        "site": 130,
+        "held": true,
+        "open": true,
+        "prior": 2,
+        "retained": [
+          "all/130",
+          "all/130/324"
+        ]
+      },
+      {
+        "at": 6,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:150:frame:6d522ed328f7af97",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+        "cell": 393,
+        "site": 324,
+        "held": false,
+        "open": false,
+        "prior": 2,
+        "retained": [
+          "all/130/324"
+        ]
+      },
+      {
+        "at": 10,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:154:frame:0540158a2ff3138c",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+        "cell": 393,
+        "site": 324,
+        "held": true,
+        "open": true,
+        "prior": 1,
+        "retained": [
+          "all/130/324"
+        ]
+      },
+      {
+        "at": 19,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:163:frame:2aae45cf65260d21",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+        "cell": 393,
+        "site": 324,
+        "held": false,
+        "open": false,
+        "prior": 1,
+        "retained": [
+          "all/130/324"
+        ]
+      },
+      {
+        "at": 28,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:172:frame:efc9ebd1f3f0deb8",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b",
+        "cell": 393,
+        "site": 324,
+        "held": true,
+        "open": true,
+        "prior": 1,
+        "retained": [
+          "all/130/324"
+        ]
+      },
+      {
+        "at": 43,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:187:frame:5b60efcfe24dddf0",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+        "cell": 1039,
+        "site": 272,
+        "held": true,
+        "open": false,
+        "prior": 7,
+        "retained": [
+          "all/334",
+          "all/272/334",
+          "all/322/334",
+          "all/272/322/334"
+        ]
+      }
+    ],
+    "guarded": 43,
+    "passage": [
+      {
+        "at": 16,
+        "actor": 0
+      },
+      {
+        "at": 34,
+        "actor": 1
+      }
+    ]
+  },
+  {
+    "code": "SS13",
+    "revision": "fc1c43e15efd2eb660b8d1a1e9737de8bd71fc98",
+    "credit": 4,
+    "reason": "target_levels_completed",
+    "cap": 240,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 49,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d4aadd2879749f6e97e2a43d637c65ed996d574d69277ab6c5a3895845ba295d",
+        "tickets": "43dfcfff457f8313cc779cbb1a3d9d10af52f05d6f22539ba509ced06c9edcfc",
+        "elapsedMs": 12861,
+        "continued": 29,
+        "distinct": 49
+      },
+      {
+        "level": 2,
+        "actions": 115,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "3451e0b7ee33af767601814b2d9c99b45a97cc25004a611caf2bfe6736a58823",
+        "tickets": "bc37ebf28bfc52e143ceb238063fdce1fce4f7af30a47ff7ea801eed28cfed03",
+        "elapsedMs": 81982,
+        "continued": 55,
+        "distinct": 103
+      },
+      {
+        "level": 3,
+        "actions": 84,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "ef10f1e1295fa9a566e081fb91e2405e2c500ca0e3195a5c96ccc36b08b239d9",
+        "tickets": "990bcea382bad06f299a65f3bd991713c0284ed754bff223eb934a38fed33b2e",
+        "elapsedMs": 125333,
+        "continued": 62,
+        "distinct": 84
+      },
+      {
+        "level": 4,
+        "actions": 32,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d358abad62e69bcab0e1558176d91b17d59fc0180a7983496623abeca59eb215",
+        "tickets": "eeefcf42ef84114ce4b51703cabcf32720738368f34c7001b179a3bbc26c9338",
+        "elapsedMs": 140127,
+        "continued": 21,
+        "distinct": 32
+      }
+    ],
+    "proofs": [
+      [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:3d122f29d9bb1631"
+      ],
+      [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fbe99a268e644147",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:8de9860f0141f4ec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:da865332fd5d8176"
+      ]
+    ],
+    "measured": [],
+    "guarded": 32,
+    "surface": {
+      "cell": 644,
+      "control": 142,
+      "crossed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:255:frame:a13df8a7ae371bed",
+      "pixels": [
+        7,
+        7,
+        7,
+        7,
+        15,
+        7,
+        7,
+        7,
+        7
+      ],
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:249:frame:2301fc2c03af0e73",
+      "at": 6
+    }
+  }
+]

@@ -6,13 +6,16 @@ import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgram
 import { cropReturn, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
+import { commonRecommendation } from './inner-voice-rivals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
-import { explainLabeledRule, measureLabeledSequenceProgress } from './labeled-sequence-explanation.ts';
+import { action, count, noun, renderSentence } from './reasoning-english.ts';
+import { measureLabeledSequenceProgress } from './labeled-sequence-explanation.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { labeledChoiceRationale } from './choice-family-rationales.ts';
-import { labeledRuleChoiceRationale } from './choice-labeled-rule-rationale.ts';
+import { predicateKey } from './predicate-equivalence.ts';
+import { labeledRuleChoiceRationale, type LabeledPredicate } from './choice-labeled-rule-rationale.ts';
 
 export const labeledSequenceId = 'sic_labeled_sequence';
 export const learnLabeledSequenceId = 'sic_apply_consensus_after_observed_submission';
@@ -43,6 +46,32 @@ type State = { cache: TrainingCache; ref: string; attempted: string[]; submissio
 type Proposal = NativeProposal & { cache: TrainingCache; attempt: string; needId: string; query?: string;
   submitted: { color: string; bounds: NativeBox; sequence?: string; ink?: number; queryBounds?: NativeBox } };
 
+/** Resolve each predicted label to an executable point before taking the
+ * intersection. Distinct predicates can share the same training examples. */
+export function labelRecommendation(history: string, buttons: readonly Button[],
+  compatible: readonly NativeRecord[], predictions: readonly NativeRecord[], grammar: readonly LabeledPredicate[]) {
+  const identity = (row: NativeRecord) => typeof row.model_ref === 'string' && row.model_ref &&
+    typeof row.predicate_ref === 'string' && row.predicate_ref ? JSON.stringify([row.model_ref, row.predicate_ref]) : '';
+  const controls = buttons.map(b => JSON.stringify(['ACTION6', ...b.point]));
+  const models = compatible.map(c => c.observation_check_complete === true ? identity(c) : '');
+  const pending = new Set(models);
+  if (pending.has('') || pending.size !== models.length) return;
+  const nodes = new Map(grammar.map(n => [n.node_ref, n]));
+  const votes = new Map<string,string>();
+  for (const p of predictions) {
+    if (!pending.delete(identity(p)) || p.submission_precondition !== true || p.query_ref !== 'current_query') return;
+    const key = predicateKey(String(p.predicate_ref), nodes);
+    const allowed = controls.filter((_, i) => String(buttons[i]!.label) === p.predicted_label_ref);
+    if (!key || allowed.length !== 1 || votes.has(key) && votes.get(key) !== allowed[0]) return;
+    votes.set(key, allowed[0]!);
+  }
+  if (pending.size) return;
+  const views = [...votes].map(([model, command]) => ({ history, model, allowed: [command] }));
+  const recommendation = commonRecommendation(history, controls, [...votes.keys()], views);
+  if (!recommendation) return;
+  return { recommendation: { ...recommendation, predicates: models.length }, control: buttons[controls.indexOf(recommendation.command)]! };
+}
+
 function labelCompletion(proposal: Proposal, progress: State['progress'], beforeRef: string,
   first: NativeRows, frames: readonly NativeRows[]) {
   const { ink, color } = proposal.submitted;
@@ -64,33 +93,58 @@ function labelCompletion(proposal: Proposal, progress: State['progress'], before
 export function createSicLabeledSequence(config: NativeRecord, now: () => number, family = labeledSequenceId): NativeFamily<Proposal> {
   const learns = family === learnLabeledSequenceId;
   let state: State | null = null;
+  // Geometry may be visible even when the predictions are incomplete. The
+  // pre-action reading alone is not a receipt and is never persisted.
+  let inspected: { ref: string; context: string; controls: Button[]; query: ExamplePanel } | null = null;
+  type Receipt = { epoch: number; before: string; after: string; context: string; controls: Button[];
+    progress: NonNullable<State['progress']> };
+  let receipt: Receipt | null = null;
   let decide: NativeProgramHandle | undefined;
   return {
     id: family,
     async attachPrograms(registry) {
       if (learns) decide = await registry.registerProgram(chooseInteraction, {}, await interactionModule());
     },
+    observePublicOutcome(before, after, issued, first, second) {
+      const seen = inspected;
+      inspected = null;
+      receipt = null;
+      if (!seen || seen.ref !== before.observation_ref || issued.action_ref !== 'ACTION6'
+        || before.level_epoch !== after.level_epoch || before.levels_completed !== after.levels_completed
+        || before.state !== after.state || before.frame_hash === after.frame_hash) return;
+      const clicked = seen.controls.filter(b => b.point[0] === issued.data.x && b.point[1] === issued.data.y);
+      if (clicked.length !== 1) return;
+      const returned = measureLabeledSequence(second, seen.controls);
+      const query = returned?.query as ExamplePanel | undefined;
+      if (!query || returned?.context_ref !== seen.context || !seen.query.bbox.every((v, i) => v === query.bbox[i])
+        || symbolicDigest(query.words) === symbolicDigest(seen.query.words)) return;
+      const progress = measureLabeledSequenceProgress(first, second, seen.query.bbox,
+        seen.controls.map(b => b.label), clicked[0]!.label);
+      if (!progress) return;
+      receipt = { epoch: after.level_epoch, before: seen.ref, after: after.observation_ref, context: seen.context,
+        controls: seen.controls, progress: { ...progress, observationRef: after.observation_ref } };
+    },
     async propose(observation, rows, _inputs, remaining, execution) {
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       const prior = state?.cache.epoch === observation.level_epoch ? state : null;
-      const scene = measureLabeledSequence(rows, prior?.cache.controls ?? null);
-      if (!scene) return null;
+      const handoff = !prior && receipt?.epoch === observation.level_epoch && receipt.after === observation.observation_ref ? receipt : null;
+      const scene = measureLabeledSequence(rows, prior?.cache.controls ?? handoff?.controls ?? null);
+      if (!scene || handoff && scene.context_ref !== handoff.context) return null;
+      if (!prior) inspected = { ref: observation.observation_ref, context: scene.context_ref,
+        controls: scene.buttons as Button[], query: scene.query as ExamplePanel };
       const deadline = Math.min(now() + 1000, execution?.deadlineMs ?? Infinity);
       const result = inferComposedLabeledSequence(scene, observation, deadline, config, prior?.cache ?? null, now);
       const induction = result?.induction;
       if (!result || induction?.status !== 'COMPLETE' || induction.domain_complete !== true) return null;
       const values = induction.values;
       const models = values.observation_compatible_version_space.length;
-      const labels = new Set((values.label_predictions as { predicted_label_ref: string }[]).map(item => item.predicted_label_ref));
-      if (!models || values.robust_answer_and_submission_agreement !== true || labels.size !== 1) return null;
-      const controls = (scene.buttons as Button[]).filter(button => labels.has(String(button.label)));
-      if (controls.length !== 1) return null;
-      const control = controls[0]!, [x, y] = control.point;
+      const selection = labelRecommendation(observation.observation_ref, scene.buttons as Button[],
+        values.observation_compatible_version_space, values.label_predictions, result.grammar);
+      if (!selection || values.robust_answer_and_submission_agreement !== true) return null;
+      const { control, recommendation } = selection, [x, y] = control.point;
       const color = colorName(control.label, observation.palette ?? []);
       const panels = scene.panels as ExamplePanel[], sequence = scene.query as ExamplePanel;
       const examples = panels.reduce((count, panel) => count + panel.words.length, 0);
-      const rule = explainLabeledRule(values.observation_compatible_version_space, result.grammar,
-        result.query_features.values.model_feature_rows[0]?.features ?? [], observation.palette ?? [], panels[0]?.label === control.label);
       const submitted = { color, ink: control.label, queryBounds: sequence.bbox,
         bounds: encloseReturnRegions(sequence.bbox, [control.bbox]), sequence: symbolicDigest(sequence.words[0]?.values ?? []) };
       const attempt = `${observation.frame_hash}:${x},${y}`;
@@ -101,9 +155,9 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const query = learns ? symbolicDigest(scene.query) : null;
       const submission = prior?.submission;
       const repeated = submission?.afterRef === ref && result.training_reused && submission.query !== query;
-      const progress = prior?.progress?.observationRef === ref && result.training_reused ? prior.progress : undefined;
+      const progress = prior?.progress?.observationRef === ref && result.training_reused ? prior.progress : handoff?.progress;
       const evidence: [string, ...string[]] = [ref, ...new Set([
-        ...(result.training_reused && prior ? [prior.ref] : []), ...(repeated ? [submission.beforeRef] : []),
+        ...(handoff ? [handoff.before] : []), ...(result.training_reused && prior ? [prior.ref] : []), ...(repeated ? [submission.beforeRef] : []),
       ])];
       const facts = { repeatSupportedInteraction: repeated, probeNeededInteraction: !repeated, mode };
       const decision = learns ? await decide?.run({ situation: facts }, { signal: execution?.signal }) : null;
@@ -121,28 +175,30 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const id = `labeled-sequence:${need.id}`, actions = [command];
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, control.point, { reason: label, evidence });
       if (learns && !pointBinding) return null;
-      return { status: 'proposed', kind: family, actions, attempt, cache: result.training_cache, needId: need.id, submitted,
+      const choice = labeledRuleChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
+        domainComplete: induction.domain_complete, robustAgreement: values.robust_answer_and_submission_agreement,
+        compatible: values.observation_compatible_version_space, predictions: values.label_predictions,
+        grammar: result.grammar, features: result.query_features.values.model_feature_rows[0]?.features ?? [],
+        positiveLabel: panels[0]!.label, negativeLabel: panels[1]!.label,
+        controlPoint: control.point, queryValues: sequence.words[0]?.values ?? [], queryBounds: sequence.bbox,
+        ...(progress ? { progress } : {}),
+      }, evidence) ?? labeledChoiceRationale({ models: recommendation.supports, examples, label: control.label, reused: result.training_reused,
+        agreeingLabels: [String(control.label)], domainComplete: induction.domain_complete,
+        robustAgreement: values.robust_answer_and_submission_agreement,
+      }, evidence);
+      const palette = observation.palette ?? [];
+      const situation = action('select', {
+        subject: count('rule', recommendation.supports, undefined, 'compatible'),
+        object: noun('label', { ink: control.label }),
+        ...(result.native_composition ? { destination: { preposition: 'in' as const, term: noun('andOrGrammar', { modifier: 'tested' }) } } : {}),
+      });
+      return { status: 'proposed', kind: family, actions, recommendation, attempt, cache: result.training_cache, needId: need.id, submitted,
         ...(query ? { query } : {}),
         steps: [{ action: command, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
-          choice: labeledRuleChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
-            domainComplete: induction.domain_complete, robustAgreement: values.robust_answer_and_submission_agreement,
-            compatible: values.observation_compatible_version_space, predictions: values.label_predictions,
-            grammar: result.grammar, features: result.query_features.values.model_feature_rows[0]?.features ?? [],
-            positiveLabel: panels[0]!.label, negativeLabel: panels[1]!.label,
-            controlPoint: control.point, queryValues: sequence.words[0]?.values ?? [], queryBounds: sequence.bbox,
-            ...(progress ? { progress } : {}),
-          }, evidence) ?? labeledChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
-            agreeingLabels: [...labels], domainComplete: induction.domain_complete,
-            robustAgreement: values.robust_answer_and_submission_agreement,
-          }, evidence),
-          purpose: `Test whether the ${color} group fits this sequence`,
-          why: `${result.training_reused ? 'The visible examples match the preceding round. ' : ''}${models === 1
-            ? `One tested rule fits all ${examples} examples and places this sequence in the ${color} group.`
-            : `All ${models} tested rules that fit the ${examples} examples place this sequence in the ${color} group.`}${rule ? ' ' + rule : ''}`,
-          expected: progress ? progress.filled + 1 === progress.marks
-            ? `The counter has ${progress.filled} of ${progress.marks} marks filled. Test whether this submission fills it and completes the level.`
-            : `Check for the next sequence and the next mark filled with ${color}, bringing the counter to ${progress.filled + 1} of ${progress.marks}.`
-            : `Submit the ${color} label. Check whether the game accepts it and shows the next sequence or completes the level.`,
+          choice,
+          purpose: renderSentence(action('test', { object: noun('label', { ink: control.label }) }), palette),
+          why: renderSentence(choice.clause, palette),
+          ...(choice.expected || choice.goal ? { expected: renderSentence((choice.expected ?? choice.goal)!, palette) } : {}),
           ...(progress ? { primaryEvidence: progress.observationRef } : {}),
         } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -150,9 +206,7 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Choose a label supported by the visible examples',
           mode: learns ? mode : result.training_reused ? 'assimilation' : 'solving',
-          situation: result.native_composition
-            ? `${models} compatible rules in the tested AND/OR grammar agree on this label. The submission still needs a return.`
-            : `${models} compatible rules agree on this label. The result of the submission is still open.`,
+          situation: renderSentence(situation, palette),
           agenda: agenda?.entries ?? [], evidence, examples: (scene.panels as Bounds[]).map(panel => panel.bbox),
           ...(decision ? { triggerCard: decision.receipt.workflow } : {}),
           query: (scene.query as Bounds).bbox, addressedRegion: control.bbox },
@@ -174,6 +228,8 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
         : 'labeled_submission_left_observation_unchanged' };
     },
     record(before, after, _command, first, second, proposal, _index, frames = []) {
+      inspected = null;
+      receipt = null;
       const prior = state?.cache.epoch === before.level_epoch ? state : null;
       const proof = after.levels_completed > before.levels_completed
         ? labelCompletion(proposal, prior?.progress, before.observation_ref, first, frames) : undefined;
@@ -213,7 +269,11 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const context = returned?.context_ref === proposal.cache.context_ref ? ' The labeled examples stayed the same.' : ' SIC will read the examples again.';
       return { events: [], reviewEvidence: `The board displayed a new sequence after the ${proposal.submitted.color} submission.${context}` };
     },
-    state: () => ({ state }),
-    restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
+    state: () => ({ state, ...(receipt ? { receipt } : {}) }),
+    restore(value: NativeRecord) {
+      inspected = null;
+      state = structuredClone(value.state as State | null);
+      receipt = structuredClone((value.receipt as Receipt | undefined) ?? null);
+    },
   };
 }

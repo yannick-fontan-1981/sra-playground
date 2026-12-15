@@ -1,0 +1,415 @@
+[
+  {
+    "code": "SMLP",
+    "revision": "88c7f974391746b5e5892b2b10b875a3f153300f",
+    "actions": 55,
+    "authority": 55,
+    "reason": "level_action_budget",
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "trace": "2a4c9f34fa1934248a97ac463d69a8a78f00fade13187bf64a1be03067d9bc60",
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 3,
+        "limit": 8,
+        "hash": "98b11e4a22d936380c77194c26216bd0de53cc574f53053b0cce682508625582"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 28,
+        "limit": 34,
+        "hash": "72d0ad27bfd9f3119c68680cae52e02b4a6859ffc091cb13f7b98c5fe342d0ab"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 6,
+        "limit": 11,
+        "hash": "6f770fb1272890f71d7939bf848f575f4eb2efa199e5d1b19ff32c256309458f"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 7,
+        "limit": 12,
+        "hash": "2eb4c9ede65eb2a274a74b7a023edf85dfa505a90656653109d30d33c4c87b93"
+      },
+      {
+        "level": 5,
+        "won": false,
+        "actions": 11,
+        "limit": 11,
+        "hash": "2a4c9f34fa1934248a97ac463d69a8a78f00fade13187bf64a1be03067d9bc60"
+      }
+    ],
+    "commands": [
+      "ACTION5",
+      "ACTION6:32,26",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:31,7",
+      "ACTION6:39,35",
+      "ACTION6:23,43",
+      "ACTION6:31,1",
+      "ACTION6:31,19",
+      "ACTION6:30,3",
+      "ACTION6:49,3",
+      "ACTION6:12,3",
+      "ACTION6:43,21",
+      "ACTION6:51,17",
+      "ACTION6:51,25",
+      "ACTION6:11,49",
+      "ACTION6:59,38",
+      "ACTION6:59,3",
+      "ACTION6:3,62",
+      "ACTION6:8,62",
+      "ACTION6:13,62",
+      "ACTION6:18,62",
+      "ACTION6:23,62",
+      "ACTION6:28,62",
+      "ACTION6:3,3",
+      "ACTION6:21,3",
+      "ACTION6:40,3",
+      "ACTION6:51,30",
+      "ACTION6:35,38",
+      "ACTION6:43,38",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:49,18",
+      "ACTION6:22,21",
+      "ACTION6:43,24",
+      "ACTION6:34,45",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:37,15",
+      "ACTION6:40,24",
+      "ACTION6:46,36",
+      "ACTION6:34,48",
+      "ACTION6:37,51",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:31,38",
+      "ACTION6:31,13",
+      "ACTION6:40,26",
+      "ACTION6:31,1",
+      "ACTION6:40,33",
+      "ACTION6:22,24",
+      "ACTION6:7,22",
+      "ACTION6:16,36",
+      "ACTION6:49,23"
+    ],
+    "durations": [
+      2471,
+      19237,
+      4383,
+      5957,
+      9459
+    ],
+    "loss": [
+      {
+        "type": "clock",
+        "question": {
+          "ring": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "t": 29,
+          "phase": 1,
+          "alternatives": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "type": "clock",
+        "question": {
+          "ring": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "t": 30,
+          "phase": 2,
+          "alternatives": [
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "delta": {
+      "level": 5,
+      "gesture": 2,
+      "order": 46,
+      "with": "ACTION6:43,24",
+      "without": "ACTION5",
+      "fallback": "sic_public_input_exploration"
+    }
+  },
+  {
+    "code": "SIGN",
+    "revision": "88c7f974391746b5e5892b2b10b875a3f153300f",
+    "actions": 142,
+    "authority": 142,
+    "reason": "level_action_budget",
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "trace": "7c698d6397de1435a2a708faf7be3a7cae7f12049293027096753a6caa4a4654",
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 15,
+        "limit": 20,
+        "hash": "cf397945e80fdf9236f0e861512b29325c2314d928fb4231d2a1ba4ce06883b8"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 44,
+        "limit": 58,
+        "hash": "eaeb6ab4f591fb2fdb8fcb93de526ebc4871e31f79d4dbdbcaedd0e15bad01c0"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 56,
+        "limit": 68,
+        "hash": "9f4b61e81ecdb41e05e630ac6c3cc676c08d083381b6faa36dd396537c1af615"
+      },
+      {
+        "level": 4,
+        "won": false,
+        "actions": 27,
+        "limit": 27,
+        "hash": "7c698d6397de1435a2a708faf7be3a7cae7f12049293027096753a6caa4a4654"
+      }
+    ],
+    "commands": [
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION5",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION2",
+      "ACTION4",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION5",
+      "ACTION2",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION5",
+      "ACTION4",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION3",
+      "ACTION3",
+      "ACTION2",
+      "ACTION4",
+      "ACTION5",
+      "ACTION1",
+      "ACTION3"
+    ],
+    "durations": [
+      8472,
+      9698,
+      16906,
+      16436
+    ],
+    "loss": [
+      {
+        "type": "marker",
+        "question": {
+          "ring": [
+            "26,26",
+            "26,26",
+            "31,26",
+            "26,26",
+            "21,26"
+          ],
+          "phase": 0,
+          "alternatives": [
+            0,
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "type": "marker",
+        "question": {
+          "ring": [
+            "26,26",
+            "26,26",
+            "31,26",
+            "26,26",
+            "21,26"
+          ],
+          "phase": 1,
+          "alternatives": [
+            0,
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "type": "marker",
+        "question": {
+          "ring": [
+            "26,26",
+            "26,26",
+            "31,26",
+            "26,26",
+            "21,26"
+          ],
+          "phase": 3,
+          "alternatives": [
+            0,
+            1,
+            3
+          ]
+        }
+      }
+    ],
+    "delta": {
+      "level": 4,
+      "gesture": 17,
+      "order": 132,
+      "with": "ACTION2",
+      "without": "ACTION4",
+      "fallback": "sic_cursor_role_memory"
+    }
+  }
+]

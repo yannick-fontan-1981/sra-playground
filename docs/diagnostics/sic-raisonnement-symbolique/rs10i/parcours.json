@@ -1,0 +1,309 @@
+[
+  {
+    "mode": "native",
+    "revision": "7317a209b885d04f7b261eb6f0303c1ce3706c50",
+    "trace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+    "actions": 393,
+    "credit": 8,
+    "reason": "target_levels_completed",
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 36,
+        "limit": 44,
+        "ms": 8305,
+        "clock": "scored",
+        "cap": 73000,
+        "hash": "dc8e6b703554964fe38ce6ffd12e38be25c6b4390f6e7e0ea6c65dc0662894fb"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 65,
+        "limit": 78,
+        "ms": 6917,
+        "clock": "scored",
+        "cap": 132000,
+        "hash": "6caab37eb1055492318aef8333ac32dd7241344ebfe8210eeb029455f5c521f5"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 51,
+        "limit": 62,
+        "ms": 4860,
+        "clock": "scored",
+        "cap": 104000,
+        "hash": "8b8e6d359a949a58def35cceef7910ce015c57f9f91cd14aa46d829655c0758b"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 87,
+        "limit": 105,
+        "ms": 9720,
+        "clock": "scored",
+        "cap": 177000,
+        "hash": "2c03c6f9087ab0e57a6632f39a09b5fb93c98e0c17369e54e3a718bd2fefff20"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 31,
+        "limit": 38,
+        "ms": 3509,
+        "clock": "scored",
+        "cap": 63000,
+        "hash": "2abb36726ba80c29432edea110de9ba6310173e52165a4bf053a4dbdbb9d1e40"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 26,
+        "limit": 32,
+        "ms": 2787,
+        "clock": "scored",
+        "cap": 53000,
+        "hash": "de89af8c8774c1384beadcd64e4ab1c4fce0aabe1c63f55a9e24e6ad72247ec9"
+      },
+      {
+        "level": 7,
+        "won": true,
+        "actions": 59,
+        "limit": 71,
+        "ms": 11635,
+        "clock": "scored",
+        "cap": 120000,
+        "hash": "bd6ea578ecc1f72c4e0c8e505dbbe85b76519472b94cfef6d2864bc638dd5a33"
+      },
+      {
+        "level": 8,
+        "won": true,
+        "actions": 38,
+        "limit": 46,
+        "ms": 7755,
+        "clock": "scored",
+        "cap": 77000,
+        "hash": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7"
+      }
+    ],
+    "protect": 19,
+    "opened": [
+      {
+        "order": 2,
+        "ids": [
+          "C01",
+          "C02",
+          "C08"
+        ],
+        "calls": {
+          "decision-phases.phasePlan": 1
+        }
+      },
+      {
+        "order": 19,
+        "ids": [
+          "C08",
+          "C25",
+          "C13"
+        ],
+        "calls": {
+          "inner-voice-paired-test.pairPreparations": 24,
+          "inner-voice-access-conditions.accessConditions": 24,
+          "decision-phases.phasePlan": 1
+        }
+      }
+    ]
+  },
+  {
+    "mode": "palette-active",
+    "revision": "7317a209b885d04f7b261eb6f0303c1ce3706c50",
+    "trace": "2d75cb5bfae8775839d17192d94a5e0fb9f745edce3cc0a3803e2037539db366",
+    "actions": 36,
+    "credit": 1,
+    "reason": "target_levels_completed",
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 36,
+        "limit": 44,
+        "ms": 8742,
+        "clock": "scored",
+        "cap": 73000,
+        "hash": "2d75cb5bfae8775839d17192d94a5e0fb9f745edce3cc0a3803e2037539db366"
+      }
+    ],
+    "protect": 19,
+    "opened": [
+      {
+        "order": 2,
+        "ids": [
+          "C01",
+          "C02",
+          "C08"
+        ],
+        "calls": {
+          "decision-phases.phasePlan": 1
+        }
+      },
+      {
+        "order": 19,
+        "ids": [
+          "C08",
+          "C25",
+          "C13"
+        ],
+        "calls": {
+          "inner-voice-paired-test.pairPreparations": 24,
+          "inner-voice-access-conditions.accessConditions": 24,
+          "decision-phases.phasePlan": 1
+        }
+      }
+    ]
+  },
+  {
+    "mode": "mirror-active",
+    "revision": "7317a209b885d04f7b261eb6f0303c1ce3706c50",
+    "trace": "be5adb7d9fad309cc9fa043ce419ada6fa0715bf73eda809cb53d31ad0eee7fe",
+    "actions": 36,
+    "credit": 1,
+    "reason": "target_levels_completed",
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 36,
+        "limit": 44,
+        "ms": 8391,
+        "clock": "scored",
+        "cap": 73000,
+        "hash": "be5adb7d9fad309cc9fa043ce419ada6fa0715bf73eda809cb53d31ad0eee7fe"
+      }
+    ],
+    "protect": 18,
+    "opened": [
+      {
+        "order": 2,
+        "ids": [
+          "C01",
+          "C02",
+          "C08"
+        ],
+        "calls": {
+          "decision-phases.phasePlan": 1
+        }
+      },
+      {
+        "order": 18,
+        "ids": [
+          "C08",
+          "C25",
+          "C13"
+        ],
+        "calls": {
+          "inner-voice-paired-test.pairPreparations": 24,
+          "inner-voice-access-conditions.accessConditions": 24,
+          "decision-phases.phasePlan": 1
+        }
+      }
+    ]
+  },
+  {
+    "mode": "mirror-C25",
+    "revision": "7317a209b885d04f7b261eb6f0303c1ce3706c50",
+    "trace": "2394cae0f4b1e5f705453164ea686a2a52eb354fb47879f82a7b45592f3f0a44",
+    "actions": 44,
+    "credit": 0,
+    "reason": "session_action_budget",
+    "levels": [
+      {
+        "level": 1,
+        "won": false,
+        "actions": 44,
+        "limit": 44,
+        "ms": 12001,
+        "clock": "active",
+        "cap": 73000,
+        "hash": "2394cae0f4b1e5f705453164ea686a2a52eb354fb47879f82a7b45592f3f0a44"
+      }
+    ],
+    "protect": null,
+    "opened": [
+      {
+        "order": 2,
+        "ids": [
+          "C01",
+          "C02",
+          "C08"
+        ],
+        "calls": {
+          "decision-phases.phasePlan": 1
+        }
+      },
+      {
+        "order": 32,
+        "ids": [
+          "C08"
+        ],
+        "calls": {
+          "decision-phases.phasePlan": 1
+        }
+      },
+      {
+        "order": 43,
+        "ids": [
+          "C08"
+        ],
+        "calls": {
+          "decision-phases.phasePlan": 1
+        }
+      }
+    ]
+  },
+  {
+    "mode": "transpose-active",
+    "revision": "7317a209b885d04f7b261eb6f0303c1ce3706c50",
+    "trace": "f68e7522ec710aa624f0d644a5ad8cca0cf7bd4b0e46efc33759fadc32341d4d",
+    "actions": 44,
+    "credit": 0,
+    "reason": "session_action_budget",
+    "levels": [
+      {
+        "level": 1,
+        "won": false,
+        "actions": 44,
+        "limit": 44,
+        "ms": 26667,
+        "clock": "active",
+        "cap": 73000,
+        "hash": "f68e7522ec710aa624f0d644a5ad8cca0cf7bd4b0e46efc33759fadc32341d4d"
+      }
+    ],
+    "protect": null,
+    "opened": []
+  },
+  {
+    "mode": "sans-garde",
+    "revision": "9227879881c9b6ab411499c54360aca290e5d740",
+    "trace": "dcf05c03d8900c89e12c749d36884fae753dc35c16564b39c99b1c269fdbc373",
+    "actions": 44,
+    "credit": 0,
+    "reason": "session_action_budget",
+    "levels": [
+      {
+        "level": 1,
+        "won": false,
+        "actions": 44,
+        "limit": 44,
+        "ms": 10135,
+        "clock": "active",
+        "cap": 73000,
+        "hash": "dcf05c03d8900c89e12c749d36884fae753dc35c16564b39c99b1c269fdbc373"
+      }
+    ],
+    "protect": null,
+    "opened": []
+  }
+]

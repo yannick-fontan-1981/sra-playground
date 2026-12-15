@@ -51,7 +51,7 @@ const nouns = {
   feedback: 'feedback', group: 'group', inputValue: 'input', label: 'label', layout: 'layout', line: 'line',
   model: 'model', opening: 'opening', operand: 'operand', opponent: 'opponent', orientation: 'orientation',
   outline: 'outline', piece: 'piece', placement: 'placement', point: 'point', recipe: 'recipe', reply: 'reply',
-  badge: 'badge', request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
+  andOrGrammar: 'AND/OR grammar', badge: 'badge', request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
   barrier: 'barrier', segment: 'segment', grip: 'grip', stripe: 'stripe', shape: 'shape', slot: 'slot', stock: 'stock', submission: 'submission', symbol: 'symbol', tile: 'tile',
   turn: 'turn', width: 'width', height: 'height', center: 'center', count: 'count', spacing: 'spacing',
   completion: 'completion', comparison: 'comparison', order: 'order', prefix: 'prefix', fill: 'fill',

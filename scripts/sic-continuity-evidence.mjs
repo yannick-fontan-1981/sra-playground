@@ -17,7 +17,11 @@ export function collectContinuityReturn(ticket, plan, trace) {
   const seals = bound ? trace.filter(event => event.kind === 'sealed_prefix' && event.family === plan.family
     && event.revision === ticket.decisionRevision) : [];
   const actual = outcomes.length === 1 ? outcomes[0] : null;
-  return { planId: bound ? plan.id : null, outcomeCount: outcomes.length,
+  const guard = actual?.family === 'sic_verify_matching_slot_transfers' && actual.seal_prefix === false
+    ? trace.findLast(event => event.kind === 'before_guard' && event.index === ticket.actionIndex + 1
+      && event.observation_ref === actual.observation_ref) : null;
+  return { ...(guard ? { nextGuard: { index: guard.index, admitted: guard.admitted, point: guard.point_bound } } : {}),
+    planId: bound ? plan.id : null, outcomeCount: outcomes.length,
     outcome: actual ? { sic_plan: actual.sic_plan, family: actual.family, index: actual.index,
       matched: typeof actual.matched === 'boolean' ? actual.matched : null,
       seal_prefix: typeof actual.seal_prefix === 'boolean' ? actual.seal_prefix : null,

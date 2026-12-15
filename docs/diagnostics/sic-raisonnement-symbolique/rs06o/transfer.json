@@ -1,0 +1,650 @@
+[
+  {
+    "vertical": false,
+    "mode": "full",
+    "credits": 1,
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "evidence": [
+      {
+        "source": 2,
+        "order": 3,
+        "command": "ACTION6:52,19",
+        "forecast": {
+          "axis": 3,
+          "value": 4,
+          "protect": 1,
+          "retained": 4
+        },
+        "basis": [
+          "C02",
+          "C11",
+          "C13",
+          "C25"
+        ],
+        "derived": [
+          {
+            "id": "C01",
+            "from": [
+              "C02"
+            ]
+          },
+          {
+            "id": "C08",
+            "from": [
+              "C11"
+            ]
+          },
+          {
+            "id": "C24",
+            "from": [
+              "C11",
+              "C25"
+            ]
+          }
+        ],
+        "result": "credit"
+      }
+    ]
+  },
+  {
+    "vertical": false,
+    "mode": "missing",
+    "credits": 1,
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": false,
+    "mode": "foreign",
+    "credits": 1,
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": false,
+    "mode": "without-C01",
+    "credits": 1,
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": false,
+    "mode": "without-C08",
+    "credits": 1,
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": false,
+    "mode": "without-C24",
+    "credits": 1,
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": false,
+    "mode": "ambiguous",
+    "credits": 0,
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ]
+    ],
+    "evidence": [
+      {
+        "source": 4,
+        "order": 5,
+        "command": "ACTION6:10,19",
+        "forecast": {
+          "axis": 2,
+          "value": 4,
+          "protect": 3,
+          "retained": 4
+        },
+        "basis": [
+          "C02",
+          "C11",
+          "C13",
+          "C25"
+        ],
+        "derived": [
+          {
+            "id": "C01",
+            "from": [
+              "C02"
+            ]
+          },
+          {
+            "id": "C08",
+            "from": [
+              "C11"
+            ]
+          },
+          {
+            "id": "C24",
+            "from": [
+              "C11",
+              "C25"
+            ]
+          }
+        ],
+        "result": "unselected"
+      }
+    ]
+  },
+  {
+    "vertical": false,
+    "mode": "contradiction",
+    "credits": 0,
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        52,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ]
+    ],
+    "evidence": [
+      {
+        "source": 2,
+        "order": 3,
+        "command": "ACTION6:52,19",
+        "forecast": {
+          "axis": 3,
+          "value": 4,
+          "protect": 1,
+          "retained": 4
+        },
+        "basis": [
+          "C02",
+          "C11",
+          "C13",
+          "C25"
+        ],
+        "derived": [
+          {
+            "id": "C01",
+            "from": [
+              "C02"
+            ]
+          },
+          {
+            "id": "C08",
+            "from": [
+              "C11"
+            ]
+          },
+          {
+            "id": "C24",
+            "from": [
+              "C11",
+              "C25"
+            ]
+          }
+        ],
+        "result": "contradicted"
+      }
+    ]
+  },
+  {
+    "vertical": true,
+    "mode": "full",
+    "credits": 1,
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "evidence": [
+      {
+        "source": 2,
+        "order": 3,
+        "command": "ACTION6:30,51",
+        "forecast": {
+          "axis": 3,
+          "value": 11,
+          "protect": 1,
+          "retained": 11
+        },
+        "basis": [
+          "C02",
+          "C11",
+          "C13",
+          "C25"
+        ],
+        "derived": [
+          {
+            "id": "C01",
+            "from": [
+              "C02"
+            ]
+          },
+          {
+            "id": "C08",
+            "from": [
+              "C11"
+            ]
+          },
+          {
+            "id": "C24",
+            "from": [
+              "C11",
+              "C25"
+            ]
+          }
+        ],
+        "result": "credit"
+      }
+    ]
+  },
+  {
+    "vertical": true,
+    "mode": "missing",
+    "credits": 1,
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": true,
+    "mode": "foreign",
+    "credits": 1,
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": true,
+    "mode": "without-C01",
+    "credits": 1,
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": true,
+    "mode": "without-C08",
+    "credits": 1,
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": true,
+    "mode": "without-C24",
+    "credits": 1,
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        51
+      ]
+    ],
+    "evidence": []
+  },
+  {
+    "vertical": true,
+    "mode": "ambiguous",
+    "credits": 0,
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        51
+      ],
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ]
+    ],
+    "evidence": [
+      {
+        "source": 4,
+        "order": 5,
+        "command": "ACTION6:30,9",
+        "forecast": {
+          "axis": 2,
+          "value": 11,
+          "protect": 3,
+          "retained": 11
+        },
+        "basis": [
+          "C02",
+          "C11",
+          "C13",
+          "C25"
+        ],
+        "derived": [
+          {
+            "id": "C01",
+            "from": [
+              "C02"
+            ]
+          },
+          {
+            "id": "C08",
+            "from": [
+              "C11"
+            ]
+          },
+          {
+            "id": "C24",
+            "from": [
+              "C11",
+              "C25"
+            ]
+          }
+        ],
+        "result": "unselected"
+      }
+    ]
+  },
+  {
+    "vertical": true,
+    "mode": "contradiction",
+    "credits": 0,
+    "path": [
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ],
+      [
+        30,
+        51
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        30,
+        9
+      ],
+      [
+        30,
+        23
+      ]
+    ],
+    "evidence": [
+      {
+        "source": 2,
+        "order": 3,
+        "command": "ACTION6:30,51",
+        "forecast": {
+          "axis": 3,
+          "value": 11,
+          "protect": 1,
+          "retained": 11
+        },
+        "basis": [
+          "C02",
+          "C11",
+          "C13",
+          "C25"
+        ],
+        "derived": [
+          {
+            "id": "C01",
+            "from": [
+              "C02"
+            ]
+          },
+          {
+            "id": "C08",
+            "from": [
+              "C11"
+            ]
+          },
+          {
+            "id": "C24",
+            "from": [
+              "C11",
+              "C25"
+            ]
+          }
+        ],
+        "result": "contradicted"
+      }
+    ]
+  }
+]

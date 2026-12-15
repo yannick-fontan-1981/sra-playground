@@ -1,0 +1,5 @@
+# RS-06I · Quelle preuve a échoué ?
+
+Sur le premier essai de la quatrième commande de la vue miroir de G, deux places changent sans modèle compatible. Aucune prédiction n’avait été faite. Dans l’autre vue, la cinquième commande du niveau contredit une prédiction explicite. Les deux événements suppriment la priorité. Les trois premiers modèles compatibles du premier cas restent pourtant dans la mémoire locale.
+
+Figer l’ordre de G sur les deux vues déjà mesurées. Comparer l’arrêt de la priorité de G, une exception limitée à une première observation lisible et non expliquée avec au moins un autre modèle indépendant, et le maintien de la priorité même après contradiction. Aucun des trois traitements ne doit utiliser un opérateur réfuté. Comparer les contrôles retenus et les actions effectivement changées sur chaque vue. Maintenir les mêmes budgets et vérifier les préfixes avant intervention. N’attribuer un crédit à la modification qu’après franchissement de la frontière officielle. Le premier bénéfice recherché est la suppression des gestes stériles. La sûreté du modèle et les résultats sur une famille indépendante conditionnent son intégration.

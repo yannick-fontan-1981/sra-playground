@@ -1,0 +1,493 @@
+[
+  {
+    "width": 2,
+    "stats": {
+      "states": 6561,
+      "candidates": 19683,
+      "agreed": 8739,
+      "blocked": 288,
+      "oneModelVeto": 7308,
+      "common": 8451,
+      "distinct": 7992,
+      "combined": 5220,
+      "necessarySplit": 0
+    },
+    "examples": {
+      "blocked": {
+        "scene": {
+          "ink": [
+            2,
+            7
+          ],
+          "capacity": [
+            1,
+            1
+          ],
+          "values": [
+            0,
+            0
+          ],
+          "energy": 2,
+          "offers": [
+            {
+              "box": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "effects": [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ]
+            },
+            {
+              "box": [
+                3,
+                0,
+                5,
+                2
+              ],
+              "effects": [
+                [
+                  1
+                ],
+                [
+                  0
+                ]
+              ]
+            },
+            {
+              "box": [
+                6,
+                0,
+                8,
+                2
+              ],
+              "effects": [
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "index": 2,
+        "row": {
+          "command": "ACTION6:7,1",
+          "support": [
+            "0",
+            "1"
+          ],
+          "veto": [],
+          "policy": false,
+          "admitted": false,
+          "question": {
+            "id": "C15",
+            "source": "case/2/12/0/2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "case/2/12/0/2",
+                "terms": [
+                  "recommande",
+                  "0",
+                  "ACTION6:7,1"
+                ]
+              },
+              {
+                "source": "case/2/12/0/2",
+                "terms": [
+                  "recommande",
+                  "1",
+                  "ACTION6:7,1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION6:7,1"
+            ],
+            "forecasts": [
+              [
+                "compatibleAvec",
+                "0",
+                "1",
+                "ACTION6:7,1"
+              ]
+            ]
+          },
+          "grounds": [
+            [
+              "[[1,0],[0,1],[1,0]]"
+            ],
+            [
+              "[[0,1],[1,0],[1,0]]"
+            ]
+          ]
+        },
+        "chosen": 0
+      }
+    }
+  },
+  {
+    "width": 3,
+    "stats": {
+      "states": 979776,
+      "candidates": 2939328,
+      "agreed": 363168,
+      "blocked": 9000,
+      "oneModelVeto": 1171008,
+      "common": 354168,
+      "distinct": 349776,
+      "combined": 261396,
+      "necessarySplit": 18720
+    },
+    "examples": {
+      "blocked": {
+        "scene": {
+          "ink": [
+            2,
+            7,
+            9
+          ],
+          "capacity": [
+            1,
+            1,
+            1
+          ],
+          "values": [
+            0,
+            0,
+            1
+          ],
+          "energy": 2,
+          "offers": [
+            {
+              "box": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "effects": [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ]
+            },
+            {
+              "box": [
+                3,
+                0,
+                5,
+                2
+              ],
+              "effects": [
+                [
+                  1
+                ],
+                [
+                  0
+                ]
+              ]
+            },
+            {
+              "box": [
+                6,
+                0,
+                8,
+                2
+              ],
+              "effects": [
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "index": 2,
+        "row": {
+          "command": "ACTION6:7,1",
+          "support": [
+            "0",
+            "1"
+          ],
+          "veto": [],
+          "policy": false,
+          "admitted": false,
+          "question": {
+            "id": "C15",
+            "source": "case/3/42/4/2",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "case/3/42/4/2",
+                "terms": [
+                  "recommande",
+                  "0",
+                  "ACTION6:7,1"
+                ]
+              },
+              {
+                "source": "case/3/42/4/2",
+                "terms": [
+                  "recommande",
+                  "1",
+                  "ACTION6:7,1"
+                ]
+              }
+            ],
+            "probe": [
+              "essayer",
+              "ACTION6:7,1"
+            ],
+            "forecasts": [
+              [
+                "compatibleAvec",
+                "0",
+                "1",
+                "ACTION6:7,1"
+              ]
+            ]
+          },
+          "grounds": [
+            [
+              "[[1,0,1],[0,1,1],[1,0,1]]"
+            ],
+            [
+              "[[0,1,1],[1,0,1],[1,0,1]]"
+            ]
+          ]
+        },
+        "chosen": 0
+      },
+      "split": {
+        "scene": {
+          "ink": [
+            2,
+            7,
+            9
+          ],
+          "capacity": [
+            1,
+            1,
+            1
+          ],
+          "values": [
+            0,
+            0,
+            1
+          ],
+          "energy": 2,
+          "offers": [
+            {
+              "box": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "effects": [
+                [
+                  2
+                ],
+                [
+                  1
+                ]
+              ]
+            },
+            {
+              "box": [
+                3,
+                0,
+                5,
+                2
+              ],
+              "effects": [
+                [
+                  1
+                ],
+                [
+                  0
+                ]
+              ]
+            },
+            {
+              "box": [
+                6,
+                0,
+                8,
+                2
+              ],
+              "effects": [
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "choice": 1,
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 4
+          },
+          "rescued": 1,
+          "saved": 0,
+          "decision": "invest",
+          "fixed": 1,
+          "adaptive": 1
+        },
+        "viability": {
+          "history": "case/3/45/4/2",
+          "rows": [
+            {
+              "command": "ACTION6:1,1",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:4,1",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "case/3/45/4/2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "case/3/45/4/2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:4,1"
+                    ]
+                  },
+                  {
+                    "source": "case/3/45/4/2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:4,1"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:4,1"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:4,1"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0],[0,1,1],[1,0,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:7,1",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": false,
+              "admitted": false,
+              "question": {
+                "id": "C15",
+                "source": "case/3/45/4/2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "case/3/45/4/2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:7,1"
+                    ]
+                  },
+                  {
+                    "source": "case/3/45/4/2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:7,1"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:7,1"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:7,1"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0],[0,1,1],[1,0,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,1]]"
+                ]
+              ]
+            }
+          ],
+          "common": [
+            "ACTION6:4,1"
+          ]
+        }
+      }
+    }
+  }
+]

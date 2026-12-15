@@ -1,0 +1,5 @@
+# RS-05V · Raisonner malgré un élément inconnu
+
+Sur SS13 L4 après 244 gestes protégés et SS15 L3 après 81, une forme composée apparaît sous deux orientations. Le lecteur de O refuse une scène entière lorsqu’une case n’a pas de rôle connu. Distinguer une lecture manquante d’une impossibilité physique. Mesurer séparément le refus perceptif, la disponibilité d’une trajectoire et son accord avec les retours.
+
+Comparer d’abord les hypothèses prudentes sans incidence supposée sur les autres objets. Rechercher une voie qui ne touche aucun objet ambigu. Si elle échoue, examiner ce que la première divergence enseigne sur la relation, son étendue et sa persistance. Conserver le contrôle des acteurs, des charges et des passages avant chaque commande. Ne pas conclure à une propriété à partir de la seule ressemblance des motifs. Aucune connaissance issue de la description du niveau ne sert de prémisse. Les deux parcours sont connus et ne constituent pas un transfert aveugle. Un succès doit être validé depuis L1 avec les plafonds antérieurs.

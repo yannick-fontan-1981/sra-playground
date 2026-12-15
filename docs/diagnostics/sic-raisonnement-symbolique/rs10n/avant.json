@@ -1,0 +1,935 @@
+{
+  "actions": 60,
+  "credits": 4,
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 6,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 1405,
+      "hash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 10,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 1520,
+      "hash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 14,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 2272,
+      "hash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 30,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 6251,
+      "hash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+    }
+  ],
+  "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+  "decisions": [
+    {
+      "level": 1,
+      "hash": "b98de996d71bd158",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 51
+      },
+      "questions": [
+        "C04"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "dd9089663f52e835",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 51
+      },
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "b4d48b14e12cfd69",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 51
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "4bb62ad2067a6d80",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 51
+      },
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "870420dc2eeb5a0a",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 51
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27"
+      ]
+    },
+    {
+      "level": 1,
+      "hash": "44349205efdd03cc",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 51
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "cfd429328644402d",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 11,
+        "y": 50
+      },
+      "questions": [
+        "C04"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "c7162b79b3d9a831",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 25,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "736c5dbe124ac5d9",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 11,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "ba7ac8901d371350",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 39,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "3024caf200eb54dd",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 11,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "fc9d2b9fa344bea0",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 53,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "0dab6a1b22bed804",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 39,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "25b172b5ff090fbc",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 53,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "f9c32f360ec9aee6",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 25,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27"
+      ]
+    },
+    {
+      "level": 2,
+      "hash": "0f1a1dfaf9b02819",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 53,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "ca029196f99cec89",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 50
+      },
+      "questions": [
+        "C04"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "32d5a0988c8dcb1d",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "33483bf0647fb46b",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C18",
+        "C10"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "3e741a494990865f",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "8d46312327e31b29",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C18",
+        "C10",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "9b4f4db2a5581734",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "925ee6b7a193416e",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "8bada7771101d918",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "9a577082c5b85fdd",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "a4f17fa643bf8710",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "486a67beedb97fd9",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "49b29735da07dcb6",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "6d7f71b5af4a5e15",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 50
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "fbde2994d14939dd",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 50
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "385d72e7faae2e25",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": [
+        "C04"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "2085c3f5ad9d484e",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "75282029331e215b",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "885477199c2ed09e",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "7b23f06aaaa2f6a8",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C18",
+        "C10"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "6a98073b55666b20",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "a857867917b01674",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C18",
+        "C10"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "882024f4b5209a3c",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "dfc222ab274f21e3",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C18",
+        "C10",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "f08abc803574973a",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "ca90e6bef071e8d2",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C18",
+        "C10",
+        "C28",
+        "C21"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "602f537a2890f1d6",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "d6da37882c56a7a7",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "3b409e7d3c0db361",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "1a746debdaa53fd4",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "83ac9bcf1bf2d15d",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "e508caf54ed51606",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "4a0e309a0d2ffa17",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "cd4bb0db76615d57",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C18",
+        "C10",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "42e9229357e2ac1b",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "2e8329d66cb72cf8",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C18",
+        "C10",
+        "C28",
+        "C21"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "7ed8812c081db401",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "c3eecca256d0b87c",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C28",
+        "C09"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "9424a21f39f4bf24",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "327e894404afbc0c",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "5224285a3856eef7",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "7d971375e0f42643",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 13,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "b5998ba7c9970120",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": []
+    },
+    {
+      "level": 4,
+      "hash": "a5bdf6225131700c",
+      "family": "sic_ordered_support_transfer",
+      "index": 0,
+      "action": "ACTION6",
+      "data": {
+        "x": 31,
+        "y": 49
+      },
+      "questions": [
+        "C04",
+        "C06",
+        "C19",
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "737218370e10585c",
+      "family": "sic_ordered_support_transfer",
+      "index": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 49
+      },
+      "questions": []
+    }
+  ]
+}

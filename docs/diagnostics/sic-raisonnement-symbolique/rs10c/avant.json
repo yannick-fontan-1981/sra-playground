@@ -1,0 +1,19 @@
+{
+  "revision": "fc362a31132de871eaca085e52fc151fc9333606",
+  "click": {
+    "x": 39,
+    "y": 54
+  },
+  "model": [0],
+  "stale": {
+    "recycled": true,
+    "missing": true,
+    "substituted": true,
+    "noSource": true
+  },
+  "pressure": ["a", "b", "c", "d"],
+  "invalid": {
+    "recycled": true,
+    "unresolved": true
+  }
+}

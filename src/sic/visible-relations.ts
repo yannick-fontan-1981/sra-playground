@@ -5,6 +5,7 @@ import type {
   NativeRows,
 } from '../logos-engine/v6-native-types.ts';
 import { rasterComponents, projection } from '../logos-engine/v6-native-observer.ts';
+import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 import { discriminatingTests } from './coherence-probe.ts';
 
@@ -186,27 +187,49 @@ export function compareVisibleRole(
   role: VisibleRole | undefined,
   tied: readonly string[],
   targets: ReadonlyMap<string, { box: NativeBox | null }>,
+  positive?: (rules: ('C24' | 'C11')[]) => void,
+  source = role?.shift?.after ?? role?.evidence ?? '',
 ) {
   if (!role || !tied[0]?.startsWith('ACTION6:')) return;
   const choices = tied.filter((k) => {
     const box = targets.get(k)?.box;
     return box && same(box, role.box);
   });
-  const persistence = choices.length === 1 && !!role.ref && role.ref !== role.evidence;
-  const dependency = !!role.shift && role.shift.before !== role.shift.after;
+  const action = choices[0]!;
+  const reuse =
+    choices.length === 1 && role.ref && role.evidence && role.ref !== role.evidence
+      ? expectationFor('C24', source, ['origine', role.key, role.ref], ['utilisation', action, role.key])
+      : undefined;
+  const move = role.shift;
+  const interval = move && JSON.stringify([move.before, move.after]);
+  const change =
+    move && interval && move.before && move.after && move.before !== move.after && !same(move.from, move.to)
+      ? expectationFor(
+          'C11', source,
+          ['intervention', move.contact, interval],
+          ['changement', JSON.stringify([move.from, move.to]), interval],
+        )
+      : undefined;
+  const observed: ('C24' | 'C11')[] = [];
+  if (reuse?.id === 'C24') observed.push('C24');
+  if (change?.id === 'C11') observed.push('C11');
+  if (observed.length) positive?.(observed);
   const evaluated = review({
     goal: 'probe',
     boundary: true,
     handled: false,
-    premises: { C25: persistence, C08: dependency },
-    claims: [{ id: 'probe', needs: ['C25', 'C08'], tested: true, witness: !!role.shift }],
+    premises: { C24: reuse?.id === 'C24', C11: change?.id === 'C11' },
+    claims: [{ id: 'probe', needs: ['C24', 'C11'], tested: true, witness: !!role.shift }],
   });
-  if (!evaluated.propose.keep.includes('probe') || !role.shift) return;
-  const action = choices[0]!;
-  const [test] = discriminatingTests(tied, [
-    { action, model: 'prior_context_only', outcome: 'stable' },
-    { action, model: 'credit_after_shift', outcome: 'changed' },
-  ]);
+  if (!evaluated.propose.keep.includes('probe') || !role.shift || !reuse || !change) return;
+  const [test] = discriminatingTests(
+    tied,
+    [
+      { action, model: 'prior_context_only', outcome: 'stable' },
+      { action, model: 'credit_after_shift', outcome: 'changed' },
+    ],
+    source,
+  );
   if (!test || action === tied[0]) return;
   return {
     ...test,
@@ -215,7 +238,8 @@ export function compareVisibleRole(
     evidence: role.evidence,
     actionTested: role.actionTested,
     shift: role.shift,
-    relations: ['C25', 'C08'] as const,
+    questions: [reuse, change],
+    relations: ['C24', 'C11'] as const,
   };
 }
 export type RoleTest = NonNullable<ReturnType<typeof compareVisibleRole>>;

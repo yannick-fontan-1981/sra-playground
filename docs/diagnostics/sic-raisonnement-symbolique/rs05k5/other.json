@@ -1,0 +1,91 @@
+{
+  "code": "WA30",
+  "starts": 1,
+  "training": "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0",
+  "pair": [
+    {
+      "command": 1,
+      "direction": "[0,-1]",
+      "source": "t5",
+      "episode": "start"
+    },
+    {
+      "command": 4,
+      "direction": "[1,0]",
+      "source": "t25",
+      "episode": "start"
+    }
+  ],
+  "measures": [
+    {
+      "target": 0,
+      "swap": false,
+      "fresh": {
+        "index": 0,
+        "cost": 1,
+        "undo": false,
+        "result": "unknown"
+      },
+      "retained": {
+        "index": 0,
+        "cost": 1,
+        "undo": false,
+        "result": "unknown"
+      }
+    },
+    {
+      "target": 0,
+      "swap": true,
+      "fresh": {
+        "index": 0,
+        "first": "[1,0]",
+        "cost": 3,
+        "undo": true,
+        "result": "unknown"
+      },
+      "retained": {
+        "index": 0,
+        "first": "[1,0]",
+        "cost": 3,
+        "undo": true,
+        "result": "unknown"
+      }
+    },
+    {
+      "target": 1,
+      "swap": false,
+      "fresh": {
+        "index": 0,
+        "cost": 1,
+        "undo": false,
+        "result": "unknown"
+      },
+      "retained": {
+        "index": 1,
+        "first": "[1,0]",
+        "actual": "[1,0]",
+        "cost": 1,
+        "undo": false,
+        "result": "matched"
+      }
+    },
+    {
+      "target": 1,
+      "swap": true,
+      "fresh": {
+        "index": 0,
+        "first": "[1,0]",
+        "actual": "[1,0]",
+        "cost": 1,
+        "undo": false,
+        "result": "matched"
+      },
+      "retained": {
+        "index": 1,
+        "cost": 1,
+        "undo": false,
+        "result": "unknown"
+      }
+    }
+  ]
+}

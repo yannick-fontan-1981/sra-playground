@@ -1,0 +1,50 @@
+[
+  {
+    "code": "COMB",
+    "levels": 6,
+    "actions": 85,
+    "trace": "57da35f793e781db8ff5cfd7112d68d7b69de954b223c9dd79c8b82dba44899d",
+    "plans": "3bb71927398e864691dec201aa4aa50725db4a98b2057e34e9d58e676e6388a6",
+    "selective": "b9720686f201232e5a91ba907b3cb226adc66cb258b3496f4831e6d3b362aabe",
+    "proposals": 79,
+    "scanned": 85,
+    "counts": {
+      "geometricGaps": 0,
+      "matchingGroups": 1501,
+      "C01": 85,
+      "C02": 85,
+      "both": 85,
+      "complete": 79,
+      "justified": 79,
+      "conjectures": 844,
+      "conditional": 0,
+      "functional": 0,
+      "testable": 79,
+      "unknown": 3
+    }
+  },
+  {
+    "code": "TEQU",
+    "levels": 6,
+    "actions": 93,
+    "trace": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271",
+    "plans": "1aaf52ea186b7b906f61276ad0201a1c439b1c6df63284ad1989a9e963ff4608",
+    "selective": "afe5bb95ae510ce1c2d3713d24c99410af968717bcbabab2a32f1d8a615acdbf",
+    "proposals": 5,
+    "scanned": 93,
+    "counts": {
+      "geometricGaps": 7,
+      "matchingGroups": 1293,
+      "C01": 93,
+      "C02": 5,
+      "both": 5,
+      "complete": 5,
+      "justified": 5,
+      "conjectures": 0,
+      "conditional": 0,
+      "functional": 0,
+      "testable": 5,
+      "unknown": 0
+    }
+  }
+]

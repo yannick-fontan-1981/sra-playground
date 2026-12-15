@@ -5,10 +5,10 @@ import { minimumAssignment } from './minimum-assignment.ts';
  * This module receives a visible scene and control hypotheses. Only the caller
  * can release a command, after binding it to a fresh observation. */
 export type RelayMotion = { action: string; axis: number };
-export type RelayState = { actors: number[]; loads: number[]; reflectors: number[]; supports: number[]; subjects?: number[] };
+export type RelayState = { actors: number[]; loads: number[]; reflectors: number[]; supports: number[]; seated?: number; subjects?: number[] };
 export type RelayStep = { actor: number; action: string; before: RelayState; after: RelayState; projected: number[] };
 export type RelayPlatform = { cell:number; control:number; activeWhenPressed:boolean };
-type Gate = { cell: number; closedWhenPressed: boolean; control?: number };
+type Gate = { cell: number; closedWhenPressed: boolean; control?: number; opensWhen?:(s:RelayState)=>boolean };
 export type RelayModel = {
   floor: Set<number>; water: Set<number>; gates: Gate[]; plate: number | null;
   goals: number[]; orderedGoals?:number[]; cargoGoal?:boolean; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
@@ -20,6 +20,7 @@ export type RelayModel = {
   pull?: boolean[];
   parallel?: (number | undefined)[];
   jointMotion?: readonly ({ peerReach: number; pieceReach: number } | undefined)[];
+  fixedSupports?: ReadonlySet<number>;
   mobileSupports?: (number | undefined)[];
   jointActorsRequireSupport?: boolean;
   rayTransparent?: ReadonlySet<number>;
@@ -27,12 +28,14 @@ export type RelayModel = {
   trialSubjectMotion?: boolean;
   allowIntermediatePeerPush?: boolean;
   nearestReflection?: boolean;
+  requireExposedProjection?: boolean;
   finishAtPlate?: boolean;
   settleSubjectOnControl?: boolean;
   keepSubjectOnControl?: boolean;
   activeActor?: number;
   linkedControls?: boolean;
   actorPiston?:boolean;
+  transmitToReflector?:boolean;
   observedPistons?: Readonly<Record<number,number>>;
   sinkingSubjects?:boolean;
   observedLoadSupport?:boolean;
@@ -51,7 +54,7 @@ const occupied = (s: RelayState, cell:number) => s.reflectors.includes(cell)||s.
 export { occupied as relayControlOccupied };
 export const relayControlWeighted = (s:RelayState,cell:number) => s.reflectors.includes(cell)||s.loads.includes(cell)||!!s.subjects?.includes(cell);
 const pressed = (s:RelayState,plate:number|null) => plate!==null&&occupied(s,plate);
-export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.closedWhenPressed===pressed(s,gate.control??plate);
+export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.opensWhen ? !gate.opensWhen(s) : gate.closedWhenPressed===pressed(s,gate.control??plate);
 
 /** The gate can remain unmeasured only for a witnessed local translation that leaves it untouched. */
 export function relayTranslationIndependentOfGate(step:RelayStep,gate:Gate,plate:number|null,witnessedAxis:number|undefined):boolean {
@@ -70,7 +73,7 @@ export const relayPlatformAvailable=(mark:RelayPlatform,s:RelayState)=>occupied(
 const stands = (m:RelayModel,s:RelayState,p:number) => m.floor.has(p)||s.supports.includes(p)
   ||!!m.platforms?.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,s));
 const sorted=(xs:number[])=>xs.sort((a,b)=>a-b);
-const signature=(s:RelayState)=>[...s.actors,-1,...s.reflectors,-1,...s.loads,-1,...s.supports,-1,...(s.subjects??[])].join(',');
+const signature=(s:RelayState)=>[...s.actors,-1,...s.reflectors,-1,...s.loads,-1,...s.supports,-1,...(s.subjects??[]),...(s.seated===undefined?[]:[-1,s.seated])].join(',');
 export function relayTransitionKey(state: RelayState, actor: number, action: string, after?: RelayState) {
   return JSON.stringify(after ? [signature(state), actor, action, signature(after)] : [signature(state), actor, action]);
 }
@@ -91,6 +94,7 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,s
     first=end;
   }
   const after:RelayState={actors:before.actors.map(position),loads:before.loads.map(position),reflectors,
+    ...(before.seated!==undefined&&reflectors.includes(before.seated)?{seated:before.seated}:{}),
     supports:before.supports.map(cell=>supportMoves?.get(cell)??cell),
     ...(before.subjects?{subjects:sorted(before.subjects.map(position))}:{})};
   if(m.heldBy&&after.actors[m.heldBy.actor]!==m.heldBy.cell)return;
@@ -120,9 +124,12 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,s
       if(!m.actorPiston||index<0)return;
       const next=gate.cell+axis;
       let end=next;
-      while(after.loads.includes(end))end+=axis;
+      while(after.loads.includes(end)||(m.transmitToReflector&&after.reflectors.includes(end)))end+=axis;
       if(blocked(m,after,end)||occupied(after,end)||!stands(m,after,end))return;
-      if(next!==end)after.loads[after.loads.indexOf(next)]=end;
+      for(let cell=end-axis;cell!==gate.cell;cell-=axis){
+        const pieces=after.loads.includes(cell)?after.loads:after.reflectors;
+        pieces[pieces.indexOf(cell)]=cell+axis;
+      }
       after.actors[index]=next;
       continue;
     }
@@ -179,6 +186,8 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
   }
   if(!transfers.size||new Set(transfers.values()).size!==transfers.size
     ||[...ray].some(p=>occupied(s,p)&&!transfers.has(p)))return;
+  // A visible outline cannot be verified under an opaque body.
+  if(m.requireExposedProjection&&[...transfers.values()].some(p=>occupied(s,p)))return;
   const state=shift(m,s,transfers);
   if(state)return {state,keys:[...transfers.values()]};
 }
@@ -190,7 +199,7 @@ function translateUnoccupiedSupports(model:RelayModel,pose:RelayState,at:number,
   for(const source of pose.supports){
     const landing=source+axis;
     const distance=Math.max(Math.abs(source%64-at%64),Math.abs((source>>6)-(at>>6)));
-    if(distance<=radius&&source!==at+axis&&!occupied(pose,source)
+    if(!model.fixedSupports?.has(source)&&distance<=radius&&source!==at+axis&&!occupied(pose,source)
       &&model.water.has(landing)&&!closedGate(model,pose,landing)) moves.set(source,landing);
   }
   return closeParallelTranslation(new Set(pose.supports),moves);
@@ -540,7 +549,7 @@ function unreachableDestinationGroup(model:RelayModel,start:RelayState):RelayDes
 
 export async function findRelayPlan(model:RelayModel,start:RelayState,options:{maxNodes:number; emphasis?:number; yieldControl:()=>Promise<void>;signal?:AbortSignal;
   singleStep?:boolean; onExhausted?:()=>void; onUnreachableDestinations?:(deficit:RelayDestinationDeficit)=>void;
-  objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean}}) {
+  objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean;allowsStep?:(step:RelayStep)=>boolean}}) {
   if (!options.objective && !model.cargoGoal && model.trialControl === undefined
     && (!(model.finishAtPlate || model.settleSubjectOnControl) || model.plate === null)) {
     const deficit = unreachableDestinationGroup(model,start);
@@ -574,6 +583,7 @@ export async function findRelayPlan(model:RelayModel,start:RelayState,options:{m
     }
     for(const branch of branches(model,node.branch.state,false,options.singleStep)){
       if(options.objective?.admit&&!options.objective.admit(branch.state))continue;
+      if(options.objective?.allowsStep&&!branch.steps.every(options.objective.allowsStep))continue;
       const actor=branch.steps[0]!.actor;
       const selection=model.activeActor!==undefined&&actor!==active?1:0;
       const id=stateKey(branch.state,actor), cost=node.cost+branch.steps.length+selection;

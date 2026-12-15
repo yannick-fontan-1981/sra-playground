@@ -1,3 +1,4 @@
+import { jointControls, projectCascade } from './joint-cascade.ts';
 import { framedRows, value } from '../logos-engine/v6-coupled-displays.ts';
 import type { NativeBox, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -8,6 +9,8 @@ export type Cascade = { controls: NativeBox[]; initial: number; gates: Gate[]; l
 export type CascadeReading = { setting: number; active: boolean[]; ports: number[][]; lamp: number; lamps?: number[]; controlInks: number[] };
 export type CascadeChoice = { index: number; setting: number; distance: number; hypotheses: number; settingsCompared: number;
   predictedActivation: number; seen: boolean;
+  joint?: { possible: number; fixed: { index: number; value: number }[]; required: number[];
+    witness: number[]; counter?: { state: number[]; failed: string } };
   ranking: { goalSetting: number; score: number; preparationCost: number; skippedInaccessible: number;
     runner: { setting: number; distance: number; score: number; predictedActivation: number } | null;
     nextClicks: { index: number; setting: number; seen: boolean }[] } };
@@ -145,18 +148,20 @@ function estimate(models: readonly Hypothesis[], probabilities: readonly number[
 }
 
 export function chooseCascade(rows: NativeRows, layout: Cascade, samples: readonly CascadeReading[], current: CascadeReading,
-  blocked: readonly string[], remaining: number): CascadeChoice | null {
+  blocked: readonly string[], remaining: number, source?: string): CascadeChoice | null {
   const models = layout.gates.map((_, index) => gateHypotheses(rows, layout, samples, index));
   const terminals = layout.terminals?.map(terminal => terminal.gate) ?? [layout.terminal];
+  const joint = source ? jointControls(projectCascade(layout.controls.length, models, terminals), source, current.setting, blocked) : undefined;
   const visited = new Set(samples.map(sample => sample.setting));
   const goals: { setting: number; distance: number; score: number; predictedActivation: number }[] = [];
   for (let setting = 0; setting < 1 << layout.controls.length; setting++) {
     const distance = cost(current.setting ^ setting);
-    if (!distance || distance > remaining || visited.has(setting)) continue;
+    if (!distance || distance > remaining || visited.has(setting) || (joint && !joint.assignments.has(setting))) continue;
     const probabilities = layout.controls.map((_, index) => Number(on(setting, index)));
     for (const local of models) probabilities.push(estimate(local, probabilities));
     // Evaluate every terminal on the same switch setting so a shared source is never assigned independently.
-    const probability = terminals.reduce((joint, gate) => joint * probabilities[layout.controls.length + gate]!, 1);
+    const probability = joint && !joint.assignments.get(setting)!.counter ? 1
+      : terminals.reduce((p, gate) => p * probabilities[layout.controls.length + gate]!, 1);
     goals.push({ setting, distance, predictedActivation: probability, score: probability - 0.12 * (distance - 1) });
   }
   goals.sort((a, b) => b.score - a.score || a.distance - b.distance || a.setting - b.setting);
@@ -166,9 +171,13 @@ export function chooseCascade(rows: NativeRows, layout: Cascade, samples: readon
       const setting = current.setting ^ (1 << index);
       return [{ index, setting, seen: visited.has(setting) }];
     });
-    candidates.sort((a, b) => Number(a.seen) - Number(b.seen) || a.index - b.index);
+    candidates.sort((a, b) => Number(joint?.required.includes(b.index) ?? false) - Number(joint?.required.includes(a.index) ?? false)
+      || Number(a.seen) - Number(b.seen) || a.index - b.index);
     const next = candidates[0];
+    const support = joint?.assignments.get(goal.setting);
     if (next) return { ...next, distance: goal.distance, predictedActivation: goal.predictedActivation, settingsCompared: goals.length,
+      ...(joint && support ? { joint: { possible: joint.assignments.size, fixed: joint.fixed, required: joint.required,
+        witness: support.witness, ...(support.counter ? { counter: support.counter } : {}) } } : {}),
       ranking: { goalSetting: goal.setting, score: goal.score, preparationCost: 0.12 * (goal.distance - 1),
         skippedInaccessible: rank, runner: goals[rank + 1] ?? null, nextClicks: candidates },
       hypotheses: terminals.reduce((total, gate) => total + models[gate]!.length, 0) };

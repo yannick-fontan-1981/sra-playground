@@ -1,0 +1,110 @@
+{
+  "FUIT": {
+    "active": {
+      "decisions": 16,
+      "continued": 24,
+      "divergences": [
+        1,
+        14,
+        16,
+        19,
+        22
+      ]
+    },
+    "disabled": {
+      "decisions": 19,
+      "continued": 21,
+      "divergences": [
+        1,
+        14,
+        16,
+        19,
+        22,
+        29,
+        32
+      ]
+    },
+    "pivot": 22,
+    "objection": {
+      "context": "28,17/33,12/23,7;48,17;33,32;23,37;38,37;18,47;33,47",
+      "contrast": true,
+      "epoch": 1,
+      "independent": [
+        [
+          33,
+          22
+        ]
+      ],
+      "observed": [
+        33,
+        12
+      ],
+      "order": [
+        [
+          "ACTION1",
+          0,
+          -1
+        ],
+        [
+          "ACTION4",
+          1,
+          0
+        ],
+        [
+          "ACTION2",
+          0,
+          1
+        ],
+        [
+          "ACTION3",
+          -1,
+          0
+        ]
+      ],
+      "predicted": [
+        33,
+        22
+      ],
+      "review": {
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:b36079d3f3cb565f",
+        "answers": [
+          {
+            "model": "conditional",
+            "status": "compatible",
+            "values": [
+              "33,12"
+            ]
+          },
+          {
+            "model": "independent",
+            "status": "refuted",
+            "values": [
+              "33,22"
+            ]
+          },
+          {
+            "model": "route",
+            "status": "refuted",
+            "values": [
+              "33,22"
+            ]
+          }
+        ],
+        "input": "ACTION2",
+        "observed": "33,12",
+        "scope": "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:8e3f9373627937a9\",\"28,12/33,17/23,7;48,17;33,32;23,37;38,37;18,47;33,47\",\"ACTION2\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:b36079d3f3cb565f\"]",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:8e3f9373627937a9",
+        "subject": "28,12/33,17/23,7;48,17;33,32;23,37;38,37;18,47;33,47",
+        "unique": "conditional"
+      }
+    },
+    "decision": 23,
+    "clause": "The earlier route predicted pixel (34, 23). The autonomous model predicted pixel (34, 23). The conditional model predicted pixel (34, 13). The moving target reached pixel (34, 13) so the measured return supports the conditional model. The modeled route may reach the contact over 18 commands."
+  },
+  "GARE": {
+    "questions": 21,
+    "untested": 18,
+    "dated": 3,
+    "changed": 0
+  }
+}

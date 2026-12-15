@@ -30,6 +30,7 @@ export interface RecoveryPack {
   readonly openingCuriosity?: OpeningCuriosityMode;
   readonly informationPreference?: InformationPreference;
   readonly reasoningMode?: 'adaptive';
+  readonly relationMode?: 'observe' | 'active';
   readonly solver?: 'sic' | 'sic-fallback';
 }
 
@@ -40,7 +41,7 @@ export const defaultRecoveryPack: RecoveryPack = Object.freeze({
 export function compileRecoveryPack(input: unknown = defaultRecoveryPack): RecoveryPack {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError('Expected a recovery configuration.');
   const fields = Object.keys(input);
-  if (fields.some(field => !['version', 'mode', 'maxDepth', 'maxNodes', 'strategyOrder', 'frontier', 'familyAgenda', 'openingCuriosity', 'informationPreference', 'reasoningMode', 'solver'].includes(field))) {
+  if (fields.some(field => !['version', 'mode', 'maxDepth', 'maxNodes', 'strategyOrder', 'frontier', 'familyAgenda', 'openingCuriosity', 'informationPreference', 'reasoningMode', 'solver', 'relationMode'].includes(field))) {
     throw new TypeError('The SIC pack contains an unrecognized field.');
   }
   const pack = input as Record<string, unknown>;
@@ -51,13 +52,18 @@ export function compileRecoveryPack(input: unknown = defaultRecoveryPack): Recov
   if (!bounded(pack.maxDepth, defaultRecoveryPack.maxDepth) || !bounded(pack.maxNodes, defaultRecoveryPack.maxNodes)) {
     throw new RangeError('Recovery limits must be 1–88 moves and 1–1000 states.');
   }
+  if (Object.hasOwn(pack, 'relationMode') && (pack.solver !== 'sic' ||
+      (pack.relationMode !== 'active' && pack.relationMode !== 'observe'))) {
+    throw new TypeError('Expected a standalone SIC relation engine.');
+  }
   if (Object.hasOwn(pack, 'solver')) {
     if ((pack.solver !== 'sic' && pack.solver !== 'sic-fallback') || pack.mode !== 'active'
-      || fields.some(field => !['version', 'mode', 'maxDepth', 'maxNodes', 'solver', 'informationPreference'].includes(field))) {
+      || fields.some(field => !['version', 'mode', 'maxDepth', 'maxNodes', 'solver', 'informationPreference', 'relationMode'].includes(field))) {
       throw new TypeError('SIC-only resolution requires an active standalone pack.');
     }
     const preference = Object.hasOwn(pack, 'informationPreference') ? compileInformationPreference(pack.informationPreference) : undefined;
     return Object.freeze({ version: 1, mode: pack.mode, maxDepth: pack.maxDepth, maxNodes: pack.maxNodes, solver: pack.solver,
+      ...(pack.solver === 'sic' ? { relationMode: pack.relationMode === 'observe' ? 'observe' as const : 'active' as const } : {}),
       ...(preference ? { informationPreference: preference } : {}) });
   }
   const order = pack.strategyOrder;

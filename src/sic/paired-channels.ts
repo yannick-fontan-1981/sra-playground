@@ -5,6 +5,7 @@ import { observedCompletionFrame, observedTrackedRegions } from './completion-ev
 import { channelPigmentName } from './channel-pigment-name.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { opening } from './access-questions.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import type { ChannelChoiceFacts } from './choice-navigation-rationales.ts';
@@ -446,26 +447,44 @@ export function planDistinctChannels(rows: NativeRows, remaining: number) {
   } } : null;
 }
 
-export function nextChannelTile(rows: NativeRows, { layout, threads }: NonNullable<ReturnType<typeof planDistinctChannels>>) {
-  for (const { pair, clicks } of threads) {
+type ChannelOpening = { pair: Pair; tile: Tile; completes: boolean; merging?: true };
+
+// Both readers choose among the first closed cells of their proposed routes.
+// The link must describe the exact click the reader intends to dispatch.
+export function nextChannelTile(rows: NativeRows, { layout, threads }: Pick<State, 'layout' | 'threads'>,
+  source: string, pointFor: (box: NativeBox) => NativePoint) {
+  let selected: (ChannelOpening & { point: NativePoint; questions: ReturnType<typeof opening> }) | null = null;
+  for (const { pair, clicks, mergeAt } of threads) {
     const closed = clicks.filter(tile => measureTile(rows, ...tile.point, layout.pitch).color === layout.closed);
-    if (!closed.length && !endpointReached(rows, pair, layout.pitch)) return null;
-    if (closed.length) {
-      const tile = closed[0]!, mergeAt = threads.find(thread => thread.pair === pair)?.mergeAt;
-      return { pair, tile, completes: closed.length === 1, ...(mergeAt && key(mergeAt.point) === key(tile.point) ? { merging: true as const } : {}) };
+    const tile = closed[0];
+    if (!tile) {
+      if (!endpointReached(rows, pair, layout.pitch)) return null;
+      continue;
     }
+    if (selected) continue;
+    const [l, t, r, b] = tile.box;
+    const point = pointFor(tile.box);
+    const access = 'tile/' + key(tile.point), command = 'ACTION6/' + key(point);
+    const linked = point.every(Number.isSafeInteger) && point[0] >= l && point[0] <= r && point[1] >= t && point[1] <= b;
+    const questions = opening(source, [access], [command], linked ? [[command, access]] : []);
+    if (!questions.length) continue;
+    selected = { pair, tile, point, questions, completes: closed.length === 1,
+      ...(mergeAt && key(mergeAt.point) === key(tile.point) ? { merging: true as const } : {}) };
   }
-  return null;
+  return selected;
 }
 
-export function matchesChannelOpening(before: NativeRows, rows: NativeRows, layout: Layout,
-  step: NonNullable<ReturnType<typeof nextChannelTile>>) {
+export function channelOpeningEffect(before: NativeRows, rows: NativeRows, layout: Layout, step: ChannelOpening) {
   const { pair, tile, completes } = step;
-  return separatedReturn({ ...step, state: { layout } }, before, rows) && measureTile(rows, ...tile.point, layout.pitch).color !== layout.closed
-    && (!completes || endpointReached(rows, pair, layout.pitch));
+  const separated = separatedReturn({ ...step, state: { layout } }, before, rows);
+  const opened = measureTile(rows, ...tile.point, layout.pitch).color !== layout.closed;
+  const reached = endpointReached(rows, pair, layout.pitch);
+  return { separated, opened, reached, matched: separated && opened && (!completes || reached) };
 }
 
-type ChannelOpening = NonNullable<ReturnType<typeof nextChannelTile>>;
+export function matchesChannelOpening(before: NativeRows, rows: NativeRows, layout: Layout, step: ChannelOpening) {
+  return channelOpeningEffect(before, rows, layout, step).matched;
+}
 
 function closedChannelCells(layout: Layout, threads: readonly Thread[], step: ChannelOpening, rows: NativeRows) {
   const route = threads.find(thread => thread.pair === step.pair || key(thread.pair.from.point) === key(step.pair.from.point)
@@ -614,21 +633,16 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
       const state = prior ?? { epoch: observation.level_epoch, layout, threads, rejected: [],
         refs: recipes.slice(-4).flatMap(recipe => [...(recipe.before ? [recipe.before] : []), recipe.evidence]), count: 0,
         ...(selected.choiceSelection?{choiceSelection:selected.choiceSelection}:{}) };
-      const nextTile = (thread: Thread) => thread.clicks.find(tile => measureTile(rows, ...tile.point, layout.pitch).color === layout.closed);
-      const thread = threads.find(t => nextTile(t));
-      const tile = thread && nextTile(thread);
-      if (!thread || !tile || state.rejected.includes(key(tile.point))) return null;
-      if (threads.some(t => !nextTile(t) && !endpointReached(rows, t.pair, layout.pitch))) return null;
-      const { pair } = thread, ref = observation.observation_ref;
-      const completes = thread.clicks.filter(t => measureTile(rows, ...t.point, layout.pitch).color === layout.closed).length === 1;
-      const merging = thread.mergeAt && key(thread.mergeAt.point) === key(tile.point);
+      const offer = nextChannelTile(rows, selected, observation.observation_ref,
+        ([l, t, r, b]) => [Math.ceil((l + r) / 2), Math.ceil((t + b) / 2)]);
+      if (!offer || state.rejected.includes(key(offer.tile.point))) return null;
+      const { pair, tile, point, questions, completes, merging } = offer;
+      const ref = observation.observation_ref;
       const shared = layout.pairs.some(candidate => candidate.branches?.length);
       const unmeasuredMix = shared && merging && pair.other && !recipes.some(recipe => recipe.result === pair.color
         && samePigments(recipe, pair.from.color, pair.other!.color));
       const evidence: [string, ...string[]] = [ref, ...state.refs.filter(value => value !== ref)];
       const mode = execution?.reasoningMode ?? 'exploration';
-      const offset = Math.floor(layout.pitch / 2), [x, y] = tile.point;
-      const point: NativePoint = [x + offset, y + offset];
       const routeSupported = !unmeasuredMix && !!prior && threads.some(candidate => candidate.clicks.some(previous =>
         measureTile(rows, ...previous.point, layout.pitch).color !== layout.closed));
       const facts = { routeSupported, eligibleProbe: !routeSupported, knownInteraction: false, mode };
@@ -649,7 +663,7 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
           : routeSupported ? 'Open the next tile and compare the change with the two paired endpoints' : 'Test whether one closed tile can be opened';
       const action = { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } };
       return {
-        status: 'proposed', kind: verifyChannelAccessId, tile, pair, state, completes, needId: need.id, ...(merging ? { merging: true } : {}),
+        status: 'proposed', kind: verifyChannelAccessId, tile, pair, state, completes, access: questions, needId: need.id, ...(merging ? { merging: true } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, point_binding: witness, expected_after: null,
           resolutionExplanation: { ...explainChannelOpening(layout, threads, { pair, tile, completes, ...(merging ? { merging: true } : {}) },
@@ -677,12 +691,10 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const { layout } = proposal.state;
-      const tile = measureTile(second, ...proposal.tile.point, layout.pitch);
-      const reached = endpointReached(second, proposal.pair, layout.pitch);
+      const { separated, reached, matched } = channelOpeningEffect(first, second, layout, proposal);
+      if (!separated) return { matched: false, seal_prefix: true, reason: 'channel_separation_or_mix_contradicted' };
       const changed = layout.tiles.some(t => key(t.point) !== key(proposal.tile.point)
         && measureTile(first, ...t.point, layout.pitch).color !== measureTile(second, ...t.point, layout.pitch).color);
-      if (!separatedReturn(proposal, first, second)) return { matched: false, seal_prefix: true, reason: 'channel_separation_or_mix_contradicted' };
-      const matched = tile.color !== layout.closed && (!proposal.completes || reached);
       return { matched, seal_prefix: true, reason: proposal.merging && matched ? 'source_mixture_observed' : reached ? 'paired_endpoint_recolored' : proposal.completes && !reached
         ? 'paired_endpoint_did_not_recolor' : matched && changed
         ? 'tile_opened_and_remote_tiles_changed' : matched ? 'tile_opened' : 'tile_did_not_open',

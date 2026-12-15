@@ -1,0 +1,840 @@
+{
+  "budget": {
+    "steps": 4,
+    "nodes": 64,
+    "resource": 1,
+    "closed": true
+  },
+  "records": [
+    {
+      "domain": "field",
+      "variant": "hidden",
+      "worlds": 2,
+      "relearningActions": 0,
+      "arms": {
+        "B": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 0,
+          "paths": [
+            [
+              "rotate"
+            ],
+            [
+              "rotate"
+            ]
+          ]
+        },
+        "C": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 0,
+          "paths": [
+            [
+              "rotate"
+            ],
+            [
+              "rotate"
+            ]
+          ]
+        },
+        "D": {
+          "first": {
+            "commands": [
+              "inspect"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "inspect",
+              "rotate",
+              "turn"
+            ],
+            [
+              "inspect",
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "E": {
+          "first": {
+            "commands": [
+              "inspect"
+            ],
+            "reuse": [],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "inspect",
+              "rotate",
+              "turn"
+            ],
+            [
+              "inspect",
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "F": {
+          "first": {
+            "commands": [
+              "inspect"
+            ],
+            "reuse": [],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "inspect",
+              "rotate",
+              "turn"
+            ],
+            [
+              "inspect",
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "G": {
+          "first": {
+            "commands": [
+              "inspect"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "inspect",
+              "rotate",
+              "turn"
+            ],
+            [
+              "inspect",
+              "rotate",
+              "slide"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "domain": "field",
+      "variant": "readable",
+      "worlds": 2,
+      "relearningActions": 0,
+      "arms": {
+        "B": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "C": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "D": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "E": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "F": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "G": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "domain": "field",
+      "variant": "tie",
+      "worlds": 2,
+      "relearningActions": 0,
+      "arms": {
+        "B": {
+          "first": {
+            "commands": [
+              "inspect",
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "inspect",
+              "turn"
+            ],
+            [
+              "inspect",
+              "slide"
+            ]
+          ]
+        },
+        "C": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "D": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        },
+        "E": {
+          "first": {
+            "commands": [
+              "rotate",
+              "inspect"
+            ],
+            "reuse": [],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "inspect",
+              "turn"
+            ],
+            [
+              "inspect",
+              "slide"
+            ]
+          ]
+        },
+        "F": {
+          "first": {
+            "commands": [
+              "rotate",
+              "inspect"
+            ],
+            "reuse": [],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "inspect",
+              "turn"
+            ],
+            [
+              "inspect",
+              "slide"
+            ]
+          ]
+        },
+        "G": {
+          "first": {
+            "commands": [
+              "rotate"
+            ],
+            "reuse": [
+              "rotate"
+            ],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "rotate",
+              "turn"
+            ],
+            [
+              "rotate",
+              "slide"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "domain": "stock",
+      "variant": "hidden",
+      "worlds": 2,
+      "relearningActions": 0,
+      "arms": {
+        "B": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 0,
+          "paths": [
+            [
+              "refill"
+            ],
+            [
+              "refill"
+            ]
+          ]
+        },
+        "C": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 0,
+          "paths": [
+            [
+              "refill"
+            ],
+            [
+              "refill"
+            ]
+          ]
+        },
+        "D": {
+          "first": {
+            "commands": [
+              "weigh"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "weigh",
+              "refill",
+              "ship"
+            ],
+            [
+              "weigh",
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "E": {
+          "first": {
+            "commands": [
+              "weigh"
+            ],
+            "reuse": [],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "weigh",
+              "refill",
+              "ship"
+            ],
+            [
+              "weigh",
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "F": {
+          "first": {
+            "commands": [
+              "weigh"
+            ],
+            "reuse": [],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "weigh",
+              "refill",
+              "ship"
+            ],
+            [
+              "weigh",
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "G": {
+          "first": {
+            "commands": [
+              "weigh"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "weigh",
+              "refill",
+              "ship"
+            ],
+            [
+              "weigh",
+              "refill",
+              "keep"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "domain": "stock",
+      "variant": "readable",
+      "worlds": 2,
+      "relearningActions": 0,
+      "arms": {
+        "B": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "C": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "D": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "E": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "F": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "G": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "domain": "stock",
+      "variant": "tie",
+      "worlds": 2,
+      "relearningActions": 0,
+      "arms": {
+        "B": {
+          "first": {
+            "commands": [
+              "weigh",
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "weigh",
+              "ship"
+            ],
+            [
+              "weigh",
+              "keep"
+            ]
+          ]
+        },
+        "C": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "D": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        },
+        "E": {
+          "first": {
+            "commands": [
+              "refill",
+              "weigh"
+            ],
+            "reuse": [],
+            "removed": false
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "weigh",
+              "ship"
+            ],
+            [
+              "weigh",
+              "keep"
+            ]
+          ]
+        },
+        "F": {
+          "first": {
+            "commands": [
+              "refill",
+              "weigh"
+            ],
+            "reuse": [],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "weigh",
+              "ship"
+            ],
+            [
+              "weigh",
+              "keep"
+            ]
+          ]
+        },
+        "G": {
+          "first": {
+            "commands": [
+              "refill"
+            ],
+            "reuse": [
+              "refill"
+            ],
+            "removed": true
+          },
+          "credits": 2,
+          "paths": [
+            [
+              "refill",
+              "ship"
+            ],
+            [
+              "refill",
+              "keep"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

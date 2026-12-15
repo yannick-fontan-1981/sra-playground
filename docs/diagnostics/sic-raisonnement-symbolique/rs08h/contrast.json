@@ -1,0 +1,65 @@
+[
+  {
+    "game": "SS15",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+    "known": [
+      {
+        "appearance": "15",
+        "model": "exchange",
+        "proofs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+        ]
+      },
+      {
+        "appearance": "6",
+        "model": "collective",
+        "proofs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46"
+        ]
+      }
+    ],
+    "gate": {
+      "cell": 266,
+      "control": 390,
+      "rim": 7,
+      "accent": 10,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78"
+    },
+    "first": "ACTION2",
+    "withoutDependency": false,
+    "withoutOneRoleProof": false
+  },
+  {
+    "game": "SS13",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:30ee2eda47dd3bc4",
+    "known": [
+      {
+        "appearance": "14",
+        "model": "pull",
+        "proofs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fbe99a268e644147",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:8de9860f0141f4ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:da865332fd5d8176"
+        ]
+      },
+      {
+        "appearance": "15",
+        "model": "exchange",
+        "proofs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:3d122f29d9bb1631"
+        ]
+      }
+    ],
+    "gate": {
+      "cell": 652,
+      "control": 459,
+      "rim": 7,
+      "accent": 14,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:30ee2eda47dd3bc4"
+    },
+    "first": null,
+    "withoutDependency": false,
+    "withoutOneRoleProof": false
+  }
+]

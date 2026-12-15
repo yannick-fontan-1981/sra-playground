@@ -872,7 +872,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         (stalledLocal(m.localCapacity,o.frame_hash) || revisitedChoice(m.localCapacity,o.frame_hash) ||
           canCompareAnotherPreparation(m.localCapacity,o.frame_hash));
       const configurationOpportunity=(group===recurrentExperimentGroup || group===exhaustedGroup) &&
-        !!m.configurationOpportunity && (m.configurations?.factors.length??0)>=2;
+        (!!m.configurationOpportunity || m.comparison?.questions?.[0]?.source===o.observation_ref) &&
+        (m.configurations?.factors.length??0)>=2;
       if (!landmark && !cursor && group === recurrentExperimentGroup && !hasExperimentOpportunity(m) && !localOpportunity && !configurationOpportunity) return null;
       const available = [...inputs];
       for (const op of o.available_action_refs)

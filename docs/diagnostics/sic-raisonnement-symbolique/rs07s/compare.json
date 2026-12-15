@@ -1,0 +1,63 @@
+{
+  "checked": 8166,
+  "same": 7938,
+  "abstain": 222,
+  "other": 6,
+  "example": {
+    "cycle": "00000000001",
+    "history": "00000000001000000000",
+    "period": 11
+  },
+  "directErrors": 2,
+  "contextErrors": 8,
+  "conflicts": [
+    {
+      "cycle": "000000000100",
+      "period": 12,
+      "context": "0",
+      "start": 0,
+      "directWrong": false,
+      "contextWrong": true
+    },
+    {
+      "cycle": "010110101011",
+      "period": 12,
+      "context": "11010",
+      "start": 0,
+      "directWrong": false,
+      "contextWrong": true
+    },
+    {
+      "cycle": "010110101101",
+      "period": 12,
+      "context": "1011010",
+      "start": 0,
+      "directWrong": false,
+      "contextWrong": true
+    },
+    {
+      "cycle": "101001010010",
+      "period": 12,
+      "context": "0100101",
+      "start": 0,
+      "directWrong": false,
+      "contextWrong": true
+    },
+    {
+      "cycle": "101001010100",
+      "period": 12,
+      "context": "00101",
+      "start": 0,
+      "directWrong": false,
+      "contextWrong": true
+    },
+    {
+      "cycle": "111111111011",
+      "period": 12,
+      "context": "1",
+      "start": 0,
+      "directWrong": false,
+      "contextWrong": true
+    }
+  ]
+}

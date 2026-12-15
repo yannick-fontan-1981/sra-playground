@@ -1,0 +1,497 @@
+[
+  {
+    "name": "native",
+    "split": 8,
+    "compared": 15,
+    "evidence": [
+      {
+        "order": 1,
+        "level": 1,
+        "candidates": 3,
+        "measured": [],
+        "original": "ACTION6:4,23",
+        "selected": "ACTION6:4,23",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 3,
+        "extentOnly": 1,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The horizontal bands at pixel (3, 23) and pixel (3, 25) form a unique pair. Test the untried point at pixel (5, 24) between them to identify the possible movement. The horizontal bands at pixel (3, 23) and pixel (3, 25) have a length of 5 pixels. The test of the untested point at pixel (5, 24) may distinguish 2 models."
+      },
+      {
+        "order": 2,
+        "level": 1,
+        "candidates": 2,
+        "measured": [
+          1
+        ],
+        "original": "ACTION6:44,13",
+        "selected": "ACTION6:44,13",
+        "reach": 35,
+        "distance": 20,
+        "infoOnly": 1,
+        "extentOnly": 2,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The horizontal bands at pixel (28, 13) and pixel (28, 15) form a unique pair. Test the untried point at pixel (45, 14) between them to identify the possible movement. The horizontal bands at pixel (28, 13) and pixel (28, 15) have a length of 35 pixels. The test of the untested point at pixel (45, 14) may distinguish 2 models."
+      },
+      {
+        "order": 8,
+        "level": 2,
+        "candidates": 4,
+        "measured": [],
+        "original": "ACTION6:6,13",
+        "selected": "ACTION6:59,23",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 4,
+        "extentOnly": 1,
+        "changed": {
+          "C13": true,
+          "C15": true,
+          "last": true,
+          "refuted": true
+        },
+        "words": "The horizontal bands at pixel (58, 23) and pixel (58, 25) form a unique pair. Test the untried point at pixel (60, 24) between them to identify the possible movement. The horizontal bands at pixel (58, 23) and pixel (58, 25) have a length of 5 pixels. The test of the untested point at pixel (60, 24) may distinguish 2 models."
+      },
+      {
+        "order": 9,
+        "level": 2,
+        "candidates": 3,
+        "measured": [
+          8
+        ],
+        "original": "ACTION6:6,13",
+        "selected": "ACTION6:6,13",
+        "reach": 10,
+        "distance": 10,
+        "infoOnly": 2,
+        "extentOnly": 1,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The horizontal bands at pixel (3, 13) and pixel (3, 15) form a unique pair. Test the untried point at pixel (7, 14) between them to identify the possible movement. The horizontal bands at pixel (3, 13) and pixel (3, 15) have a length of 10 pixels. The test of the untested point at pixel (7, 14) may distinguish 2 models."
+      }
+    ],
+    "uses": [
+      {
+        "order": 4,
+        "origin": 3,
+        "return": "measured"
+      },
+      {
+        "order": 5,
+        "origin": 2,
+        "return": "measured"
+      },
+      {
+        "order": 7,
+        "origin": 6,
+        "return": "animation"
+      },
+      {
+        "order": 11,
+        "origin": 9,
+        "return": "measured"
+      },
+      {
+        "order": 13,
+        "origin": 12,
+        "return": "measured"
+      },
+      {
+        "order": 15,
+        "origin": 14,
+        "return": "animation"
+      }
+    ]
+  },
+  {
+    "name": "mirror",
+    "split": 1,
+    "compared": 16,
+    "evidence": [
+      {
+        "order": 1,
+        "level": 1,
+        "candidates": 3,
+        "measured": [],
+        "original": "ACTION6:16,23",
+        "selected": "ACTION6:59,23",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 3,
+        "extentOnly": 1,
+        "changed": {
+          "C13": true,
+          "C15": true,
+          "last": true,
+          "refuted": true
+        },
+        "words": "The horizontal bands at pixel (58, 23) and pixel (58, 25) form a unique pair. Test the untried point at pixel (60, 24) between them to identify the possible movement. The horizontal bands at pixel (58, 23) and pixel (58, 25) have a length of 5 pixels. The test of the untested point at pixel (60, 24) may distinguish 2 models."
+      },
+      {
+        "order": 2,
+        "level": 1,
+        "candidates": 2,
+        "measured": [
+          1
+        ],
+        "original": "ACTION6:19,13",
+        "selected": "ACTION6:19,13",
+        "reach": 35,
+        "distance": 20,
+        "infoOnly": 1,
+        "extentOnly": 2,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The horizontal bands at pixel (3, 13) and pixel (3, 15) form a unique pair. Test the untried point at pixel (20, 14) between them to identify the possible movement. The horizontal bands at pixel (3, 13) and pixel (3, 15) have a length of 35 pixels. The test of the untested point at pixel (20, 14) may distinguish 2 models."
+      },
+      {
+        "order": 8,
+        "level": 2,
+        "candidates": 4,
+        "measured": [],
+        "original": "ACTION6:4,23",
+        "selected": "ACTION6:4,23",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 4,
+        "extentOnly": 1,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The horizontal bands at pixel (3, 23) and pixel (3, 25) form a unique pair. Test the untried point at pixel (5, 24) between them to identify the possible movement. The horizontal bands at pixel (3, 23) and pixel (3, 25) have a length of 5 pixels. The test of the untested point at pixel (5, 24) may distinguish 2 models."
+      },
+      {
+        "order": 9,
+        "level": 2,
+        "candidates": 3,
+        "measured": [
+          8
+        ],
+        "original": "ACTION6:14,13",
+        "selected": "ACTION6:56,13",
+        "reach": 10,
+        "distance": 5,
+        "infoOnly": 2,
+        "extentOnly": 1,
+        "changed": {
+          "C13": true,
+          "C15": true,
+          "last": true,
+          "refuted": true
+        },
+        "words": "The horizontal bands at pixel (53, 13) and pixel (53, 15) form a unique pair. Test the untried point at pixel (57, 14) between them to identify the possible movement. The horizontal bands at pixel (53, 13) and pixel (53, 15) have a length of 10 pixels. The test of the untested point at pixel (57, 14) may distinguish 2 models."
+      }
+    ],
+    "uses": [
+      {
+        "order": 4,
+        "origin": 3,
+        "return": "measured"
+      },
+      {
+        "order": 5,
+        "origin": 2,
+        "return": "measured"
+      },
+      {
+        "order": 7,
+        "origin": 6,
+        "return": "animation"
+      },
+      {
+        "order": 12,
+        "origin": 10,
+        "return": "measured"
+      },
+      {
+        "order": 14,
+        "origin": 13,
+        "return": "measured"
+      },
+      {
+        "order": 16,
+        "origin": 15,
+        "return": "animation"
+      }
+    ]
+  },
+  {
+    "name": "vertical",
+    "split": 2,
+    "compared": 15,
+    "evidence": [
+      {
+        "order": 1,
+        "level": 1,
+        "candidates": 3,
+        "measured": [],
+        "original": "ACTION6:4,40",
+        "selected": "ACTION6:4,40",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 3,
+        "extentOnly": 1,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The horizontal bands at pixel (3, 40) and pixel (3, 42) form a unique pair. Test the untried point at pixel (5, 41) between them to identify the possible movement. The horizontal bands at pixel (3, 40) and pixel (3, 42) have a length of 5 pixels. The test of the untested point at pixel (5, 41) may distinguish 2 models."
+      },
+      {
+        "order": 2,
+        "level": 1,
+        "candidates": 2,
+        "measured": [
+          1
+        ],
+        "original": "ACTION6:44,40",
+        "selected": "ACTION6:44,50",
+        "reach": 35,
+        "distance": 20,
+        "infoOnly": 1,
+        "extentOnly": 2,
+        "changed": {
+          "C13": true,
+          "C15": true,
+          "last": true,
+          "refuted": true
+        },
+        "words": "The horizontal bands at pixel (28, 50) and pixel (28, 52) form a unique pair. Test the untried point at pixel (45, 51) between them to identify the possible movement. The horizontal bands at pixel (28, 50) and pixel (28, 52) have a length of 35 pixels. The test of the untested point at pixel (45, 51) may distinguish 2 models."
+      },
+      {
+        "order": 8,
+        "level": 2,
+        "candidates": 4,
+        "measured": [],
+        "original": "ACTION6:6,50",
+        "selected": "ACTION6:59,40",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 4,
+        "extentOnly": 1,
+        "changed": {
+          "C13": true,
+          "C15": true,
+          "last": true,
+          "refuted": true
+        },
+        "words": "The horizontal bands at pixel (58, 40) and pixel (58, 42) form a unique pair. Test the untried point at pixel (60, 41) between them to identify the possible movement. The horizontal bands at pixel (58, 40) and pixel (58, 42) have a length of 5 pixels. The test of the untested point at pixel (60, 41) may distinguish 2 models."
+      },
+      {
+        "order": 9,
+        "level": 2,
+        "candidates": 3,
+        "measured": [
+          8
+        ],
+        "original": "ACTION6:6,50",
+        "selected": "ACTION6:6,50",
+        "reach": 10,
+        "distance": 10,
+        "infoOnly": 2,
+        "extentOnly": 1,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The horizontal bands at pixel (3, 50) and pixel (3, 52) form a unique pair. Test the untried point at pixel (7, 51) between them to identify the possible movement. The horizontal bands at pixel (3, 50) and pixel (3, 52) have a length of 10 pixels. The test of the untested point at pixel (7, 51) may distinguish 2 models."
+      }
+    ],
+    "uses": [
+      {
+        "order": 4,
+        "origin": 3,
+        "return": "measured"
+      },
+      {
+        "order": 5,
+        "origin": 2,
+        "return": "measured"
+      },
+      {
+        "order": 7,
+        "origin": 6,
+        "return": "animation"
+      },
+      {
+        "order": 11,
+        "origin": 9,
+        "return": "measured"
+      },
+      {
+        "order": 13,
+        "origin": 12,
+        "return": "measured"
+      },
+      {
+        "order": 15,
+        "origin": 14,
+        "return": "animation"
+      }
+    ]
+  },
+  {
+    "name": "transpose",
+    "split": null,
+    "compared": 20,
+    "evidence": [
+      {
+        "order": 1,
+        "level": 1,
+        "candidates": 3,
+        "measured": [],
+        "original": "ACTION6:13,44",
+        "selected": "ACTION6:23,4",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 3,
+        "extentOnly": 1,
+        "changed": {
+          "C13": true,
+          "C15": true,
+          "last": true,
+          "refuted": true
+        },
+        "words": "The vertical bands at pixel (23, 3) and pixel (25, 3) form a unique pair. Test the untried point at pixel (24, 5) between them to identify the possible movement. The vertical bands at pixel (23, 3) and pixel (25, 3) have a length of 5 pixels. The test of the untested point at pixel (24, 5) may distinguish 2 models."
+      },
+      {
+        "order": 2,
+        "level": 1,
+        "candidates": 2,
+        "measured": [
+          1
+        ],
+        "original": "ACTION6:13,44",
+        "selected": "ACTION6:13,44",
+        "reach": 35,
+        "distance": 20,
+        "infoOnly": 1,
+        "extentOnly": 2,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The vertical bands at pixel (13, 28) and pixel (15, 28) form a unique pair. Test the untried point at pixel (14, 45) between them to identify the possible movement. The vertical bands at pixel (13, 28) and pixel (15, 28) have a length of 35 pixels. The test of the untested point at pixel (14, 45) may distinguish 2 models."
+      },
+      {
+        "order": 8,
+        "level": 2,
+        "candidates": 4,
+        "measured": [],
+        "original": "ACTION6:13,6",
+        "selected": "ACTION6:23,59",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 4,
+        "extentOnly": 1,
+        "changed": {
+          "C13": true,
+          "C15": true,
+          "last": true,
+          "refuted": true
+        },
+        "words": "The vertical bands at pixel (23, 58) and pixel (25, 58) form a unique pair. Test the untried point at pixel (24, 60) between them to identify the possible movement. The vertical bands at pixel (23, 58) and pixel (25, 58) have a length of 5 pixels. The test of the untested point at pixel (24, 60) may distinguish 2 models."
+      },
+      {
+        "order": 9,
+        "level": 2,
+        "candidates": 3,
+        "measured": [
+          8
+        ],
+        "original": "ACTION6:13,6",
+        "selected": "ACTION6:13,6",
+        "reach": 10,
+        "distance": 10,
+        "infoOnly": 2,
+        "extentOnly": 1,
+        "changed": {
+          "C13": false,
+          "C15": false,
+          "last": false,
+          "refuted": false
+        },
+        "words": "The vertical bands at pixel (13, 3) and pixel (15, 3) form a unique pair. Test the untried point at pixel (14, 7) between them to identify the possible movement. The vertical bands at pixel (13, 3) and pixel (15, 3) have a length of 10 pixels. The test of the untested point at pixel (14, 7) may distinguish 2 models."
+      },
+      {
+        "order": 16,
+        "level": 3,
+        "candidates": 8,
+        "measured": [],
+        "original": "ACTION6:13,9",
+        "selected": "ACTION6:43,4",
+        "reach": 5,
+        "distance": 5,
+        "infoOnly": 8,
+        "extentOnly": 1,
+        "changed": {
+          "C13": true,
+          "C15": true,
+          "last": true,
+          "refuted": true
+        },
+        "words": "The vertical bands at pixel (43, 3) and pixel (45, 3) form a unique pair. Test the untried point at pixel (44, 5) between them to identify the possible movement. The vertical bands at pixel (43, 3) and pixel (45, 3) have a length of 5 pixels. The test of the untested point at pixel (44, 5) may distinguish 2 models."
+      }
+    ],
+    "uses": [
+      {
+        "order": 4,
+        "origin": 3,
+        "return": "measured"
+      },
+      {
+        "order": 5,
+        "origin": 2,
+        "return": "measured"
+      },
+      {
+        "order": 7,
+        "origin": 6,
+        "return": "animation"
+      },
+      {
+        "order": 11,
+        "origin": 9,
+        "return": "measured"
+      },
+      {
+        "order": 13,
+        "origin": 12,
+        "return": "measured"
+      },
+      {
+        "order": 15,
+        "origin": 14,
+        "return": "animation"
+      }
+    ]
+  }
+]

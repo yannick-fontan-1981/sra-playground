@@ -1,0 +1,3 @@
+{"mode":"full","firstOnly":[73,150],"counts":[73,61],"firstDifference":2,"controlPairs":2,"releaseAfter":46,"distinctReleasable":2,"outcome":null,"decision":"common"}
+{"mode":"mirror","firstOnly":[73,150],"counts":[73,61],"firstDifference":2,"controlPairs":2,"releaseAfter":46,"distinctReleasable":2,"outcome":null,"decision":"common"}
+{"mode":"contrast","firstOnly":[73,150],"counts":[73,85],"firstDifference":2,"controlPairs":2,"releaseAfter":46,"distinctReleasable":2,"outcome":"désactivation","decision":"contrast"}
