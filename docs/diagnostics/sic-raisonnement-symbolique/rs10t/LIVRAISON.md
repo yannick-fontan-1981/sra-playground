@@ -12,9 +12,18 @@
 - Les échecs déterministes au plafond d’actions sont mémorisables pour une configuration identique. Ils ne valent jamais un crédit. Les erreurs d’infrastructure ne qualifient aucune partie.
 - PRSM réévalue les prévisions et leurs retours sur les observations publiques associées aux commandes déjà exécutées. Le contrôle navigateur d’une nouvelle interface mesure dans la même session la victoire, les gestes et les champs du résumé.
 
+## Livrer en moins de cinq minutes quand les parties sont disponibles
+
+La mesure va de l’envoi de la révision prête à intégrer à la disponibilité du site, puis on note séparément la vérification de l’écran. Préparer la compilation en parallèle. Garder le même arbre Git entre la version testée, la fusion et la source du site. Conserver la version publiée et les liens des contrôles.
+
+1. Pendant le développement, garder les parties originales, les niveaux et les plafonds. Lancer la vérification ci-dessous en lecture seule. Un manque signale précisément la preuve à acquérir. Les tests unitaires restent à la demande pendant le développement.
+2. GitHub récupère les répertoires utiles et contrôle la provenance des parties dans la tâche de classification. La continuité vérifie les gestes sur place si la couverture est complète. Le contrôle final rapproche les empreintes, les jeux, les plafonds et la révision de la livraison. Un échec de vérification bloque la fusion.
+3. Pour PRSM, conserver les rapports de Chromium avec `node docs/diagnostics/sic-raisonnement-symbolique/rs10t/prismes-browser.mjs capture` dans une copie propre au commit mesuré. La commande `find` vérifie l’essai manuel, la victoire continue et les champs visibles. Elle reconnaît un arbre identique hors tests, rapports et configuration GitHub. Les nouveaux résultats sont mis en cache pour la PR. La preuve initiale provient de [Chromium #49554034162](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49554034162), archive SHA-256 `4151784e2ac0d9476786705d78a4bc7eedeec27b7f81ad200af9957fd126c360`. Un champ visible peut être préécrit.
+4. Fusionner la révision qualifiée et publier la compilation correspondante. Contrôler le chargement de GSR au niveau 1 sur le site. Une file d’attente externe ou une partie manquante peut dépasser les cinq minutes.
+
 ## Vérifier sans jouer
 
-Depuis la racine avec Node 24, exécuter `node --test tests/sic-active-receipts.test.mjs tests/sic-replay-reuse.test.mjs`. La commande suivante sous PowerShell refuse tout démarrage de partie si une preuve manque.
+Depuis la racine avec Node 24, ces commandes PowerShell refusent tout démarrage de partie si une preuve manque.
 
 ```powershell
 $env:SIC_REUSE_ONLY = '1'

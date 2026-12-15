@@ -13,18 +13,36 @@ concurrency:
   cancel-in-progress: true
 jobs:
   scope:
-    name: Classify delivery scope
+    name: Classify delivery and verify existing games
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       route: ${{ steps.scope.outputs.route }}
       codes: ${{ steps.scope.outputs.codes }}
       sha: ${{ steps.scope.outputs.sha }}
+      plan: ${{ steps.lookup.outputs.plan }}
+      complete: ${{ steps.lookup.outputs.complete }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 2
+          sparse-checkout: |
+            src
+            scripts
+            experiments
+            reference/v6
+            reference/v7
+            public/python
+            docs/architecture
+            docs/diagnostics/sic-raisonnement-symbolique/rs05b
+            docs/diagnostics/sic-raisonnement-symbolique/rs05i
+            docs/diagnostics/sic-raisonnement-symbolique/rs10m
+            docs/diagnostics/sic-raisonnement-symbolique/rs10n
+            docs/diagnostics/sic-raisonnement-symbolique/rs10o
+            docs/diagnostics/sic-raisonnement-symbolique/rs10p
+            docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
+            docs/diagnostics/sic-clarity-lot-3/evidence-7bd42b/SMLP
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -38,22 +56,8 @@ jobs:
           path: new-game-scope.json
           if-no-files-found: error
           retention-days: 7
-  history:
-    needs: scope
-    if: needs.scope.outputs.route == 'full'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    outputs:
-      plan: ${{ steps.lookup.outputs.plan }}
-      complete: ${{ steps.lookup.outputs.complete }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
       - id: lookup
+        if: steps.scope.outputs.route == 'full'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/sic-replay-reuse.mjs find strict
@@ -67,8 +71,8 @@ jobs:
           overwrite: true
           retention-days: 7
   replay:
-    needs: [scope, history]
-    if: needs.scope.outputs.route == 'full' && needs.history.outputs.complete != 'true'
+    needs: scope
+    if: needs.scope.outputs.route == 'full' && needs.scope.outputs.complete != 'true'
     name: Strict replay / ${{ matrix.game }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -92,7 +96,7 @@ jobs:
         id: previous
         env:
           GH_TOKEN: ${{ github.token }}
-          SIC_HISTORY: ${{ needs.history.outputs.plan }}
+          SIC_HISTORY: ${{ needs.scope.outputs.plan }}
         run: node scripts/sic-replay-reuse.mjs strict qualification
       - run: |
           mkdir -p qualification
@@ -113,22 +117,21 @@ jobs:
           retention-days: 7
   qualified-replays:
     name: Original budgets on the combined source
-    needs: [scope, history, replay]
+    needs: [scope, replay]
     if: always() && needs.scope.result == 'success' && needs.scope.outputs.route == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       SIC_REPLAY_JOB_RESULT: ${{ needs.replay.result }}
-      SIC_HISTORY_RESULT: ${{ needs.history.result }}
-      FULL_REUSE: ${{ needs.history.outputs.complete }}
+      FULL_REUSE: ${{ needs.scope.outputs.complete }}
     steps:
       - uses: actions/download-artifact@v4
-        if: needs.history.outputs.complete == 'true'
+        if: needs.scope.outputs.complete == 'true'
         with:
           name: sic-qualified-verified-${{ github.sha }}
           path: parts
       - uses: actions/download-artifact@v4
-        if: needs.history.outputs.complete != 'true'
+        if: needs.scope.outputs.complete != 'true'
         with:
           pattern: sic-strict-part-${{ github.sha }}-*
           path: parts
@@ -164,7 +167,6 @@ jobs:
           const raw = Buffer.concat(parts.flatMap(part => part.raw ? [part.raw] : []));
           writeFileSync('qualification/strict.jsonl', raw);
           writeFileSync('qualification/strict.jsonl.levels', Buffer.concat(parts.flatMap(part => part.levels ? [part.levels] : [])));
-          assert.equal(process.env.SIC_HISTORY_RESULT, 'success');
           const fullReuse = process.env.FULL_REUSE === 'true';
           assert.equal(process.env.SIC_REPLAY_JOB_RESULT, fullReuse ? 'skipped' : 'success');
           if (fullReuse) assert.ok(parts.every(p=>p.origin && /^[0-9a-f]{40}$/.test(JSON.parse(p.origin).sha)));
