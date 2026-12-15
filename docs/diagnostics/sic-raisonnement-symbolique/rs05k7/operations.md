@@ -19,7 +19,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P14 · Relève | [RS-04E](../rs04/revision/README.md) · Une charge remplace un acteur. | [08V](../rs08v/README.md) raccorde la relève à C19 sur SS15 L4. Le moteur vérifie le changement d’occupant et la persistance de l’effet. Le transfert à SS11 L7 reste à isoler. |
 | P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P18 · Contraintes conjointes | [SS11](../rs05k4/README.md) · La solution requiert appui et contact. | [08X](../rs08x/README.md) fait varier deux appuis, sépare les hypothèses de deux portes et prévoit les deux ouvertures sur une combinaison encore inédite. Éprouver ces relations dans une autre famille. |
-| P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | Transfert non établi sur CGWL et ESCT. |
+| P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | [08Y](../rs08y/README.md) le changement inverse doit rétablir le dessin initial. Un miroir déplacé impose une seconde lecture distincte. Transfert non établi sur CGWL et ESCT. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
 | P21 · Détour et attente | Les essais de restauration ne testent aucune échéance. | Prévoir un témoin où la durée du détour est la seule différence. |
 | P22 · Synchronisation | Le maintien d’un contact dans K.4 ne fixe aucune fenêtre temporelle. | Exiger un cas où la même arrivée survient trop tôt ou trop tard. |
@@ -41,7 +41,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. [U](../rs06u/README.md) distingue accès nouveau et suite possible sur ETAG. |
 | P17 · Composition | Une même recherche accepte plusieurs modèles. [U](../rs06u/README.md) partage la préparation entre HOLE et TEQU. [08U](../rs08u/README.md) réutilise les transitions et unifie le calcul d’occupation pour éprouver un contact distant. Les transitions dépendent toujours d’adaptateurs. |
 | P28 · Interruption | Une recherche interrompue avant sa solution laisse la question ouverte. Ce contrôle ne suffit pas à démontrer un arrêt opportun en cours de jeu. |
-| P30 · Qualification | Une lecture impossible reste indécidable. Un crédit terminal ne confirme pas automatiquement une prédiction locale. |
+| P30 · Qualification | Une lecture impossible reste indécidable. Un crédit terminal ne confirme pas automatiquement une prédiction locale. [08Y](../rs08y/README.md) confronte le miroir déplacé à sa position et vérifie les marques de portée qui le recouvrent. |
 | P32 · Valeur de l’information | La mémoire déplace le coût sous inversion de convention. [06E](../rs06e/README.md) économise quatre gestes sur DICO. Égalité avec la règle directe informée. [06Q](../rs06q/README.md) sépare effet de la mémoire et gain propre d’une observation. [08T](../rs08t/README.md) conserve les sélections qui permettent une mesure. Les répétitions globales augmentent sur SS15 L4. |
 
 ## Prochaine expérience proposée

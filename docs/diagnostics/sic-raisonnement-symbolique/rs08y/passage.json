@@ -1,0 +1,2978 @@
+{
+  "reproduced": 163,
+  "law": {
+    "control": 580,
+    "closedWhenPressed": true,
+    "closed": "7,7,7,15,5,15,7,15,7",
+    "open": "7,3,7,15,3,15,7,15,7",
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a"
+    ]
+  },
+  "forecasts": [
+    [
+      4,
+      390
+    ],
+    [
+      27,
+      330
+    ],
+    [
+      42,
+      330
+    ]
+  ],
+  "legs": [
+    {
+      "gesture": 1,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+      "index": 0,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 15,
+          "y": 27
+        }
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+      "credit": 5,
+      "actors": [
+        258,
+        516
+      ],
+      "loads": [
+        201
+      ],
+      "supports": [],
+      "reflectors": [],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9"
+      ]
+    },
+    {
+      "gesture": 2,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+      "index": 0,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+      "credit": 5,
+      "actors": [
+        258,
+        580
+      ],
+      "loads": [
+        201
+      ],
+      "supports": [],
+      "reflectors": [],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9"
+      ]
+    },
+    {
+      "gesture": 3,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+      "index": 0,
+      "action": {
+        "id": 1
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+      "credit": 5,
+      "actors": [
+        258,
+        516
+      ],
+      "loads": [
+        201
+      ],
+      "supports": [],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8"
+      ]
+    },
+    {
+      "gesture": 4,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+      "index": 0,
+      "action": {
+        "id": 5
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+      "credit": 5,
+      "actors": [
+        258,
+        516
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [
+        390
+      ],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e"
+      ]
+    },
+    {
+      "gesture": 5,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+      "index": 0,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc",
+      "credit": 5,
+      "actors": [
+        258,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a"
+      ]
+    },
+    {
+      "gesture": 6,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc",
+      "index": 0,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 9,
+          "y": 15
+        }
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:359:frame:acde622cf02355dc",
+      "credit": 5,
+      "actors": [
+        258,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc"
+      ]
+    },
+    {
+      "gesture": 7,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:359:frame:acde622cf02355dc",
+      "index": 0,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:360:frame:66c46d3b30ccc8a5",
+      "credit": 5,
+      "actors": [
+        322,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:359:frame:acde622cf02355dc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc"
+      ]
+    },
+    {
+      "gesture": 8,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:360:frame:66c46d3b30ccc8a5",
+      "index": 1,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:361:frame:a2c35ec06340efe1",
+      "credit": 5,
+      "actors": [
+        386,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 9,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:361:frame:a2c35ec06340efe1",
+      "index": 2,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:362:frame:b039dd9409193f4b",
+      "credit": 5,
+      "actors": [
+        387,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 10,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:362:frame:b039dd9409193f4b",
+      "index": 3,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:363:frame:a43b9772251c53f2",
+      "credit": 5,
+      "actors": [
+        388,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 11,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:363:frame:a43b9772251c53f2",
+      "index": 4,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:364:frame:fffa3c0618479a29",
+      "credit": 5,
+      "actors": [
+        389,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 12,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:364:frame:fffa3c0618479a29",
+      "index": 5,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:365:frame:3b531a2b4e8c7565",
+      "credit": 5,
+      "actors": [
+        390,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 13,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:365:frame:3b531a2b4e8c7565",
+      "index": 6,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:366:frame:bf106b57c38f48fc",
+      "credit": 5,
+      "actors": [
+        391,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 14,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:366:frame:bf106b57c38f48fc",
+      "index": 0,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 15,
+          "y": 30
+        }
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:367:frame:e1bceac304b49c8d",
+      "credit": 5,
+      "actors": [
+        391,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:366:frame:bf106b57c38f48fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc"
+      ]
+    },
+    {
+      "gesture": 15,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:367:frame:e1bceac304b49c8d",
+      "index": 0,
+      "action": {
+        "id": 1
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:368:frame:443e65a5c21bdf97",
+      "credit": 5,
+      "actors": [
+        391,
+        516
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:367:frame:e1bceac304b49c8d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc"
+      ]
+    },
+    {
+      "gesture": 16,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:368:frame:443e65a5c21bdf97",
+      "index": 0,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 24,
+          "y": 21
+        }
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:369:frame:05d581b7149a2295",
+      "credit": 5,
+      "actors": [
+        391,
+        516
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:368:frame:443e65a5c21bdf97",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc"
+      ]
+    },
+    {
+      "gesture": 17,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:369:frame:05d581b7149a2295",
+      "index": 0,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:370:frame:6355bc5383664fc8",
+      "credit": 5,
+      "actors": [
+        392,
+        516
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": "occupied"
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:369:frame:05d581b7149a2295",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:368:frame:443e65a5c21bdf97",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc"
+      ]
+    },
+    {
+      "gesture": 18,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:370:frame:6355bc5383664fc8",
+      "index": 0,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 15,
+          "y": 27
+        }
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+      "credit": 5,
+      "actors": [
+        392,
+        516
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        393
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": "occupied"
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:370:frame:6355bc5383664fc8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:368:frame:443e65a5c21bdf97",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc"
+      ]
+    },
+    {
+      "gesture": 19,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+      "index": 0,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+      "credit": 5,
+      "actors": [
+        393,
+        580
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": true,
+          "open": false
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": true,
+          "open": false
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:368:frame:443e65a5c21bdf97",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:358:frame:67bd1289f904c4bc"
+      ]
+    },
+    {
+      "gesture": 20,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+      "index": 0,
+      "action": {
+        "id": 1
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2",
+      "credit": 5,
+      "actors": [
+        393,
+        516
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8"
+      ]
+    },
+    {
+      "gesture": 21,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2",
+      "index": 0,
+      "action": {
+        "id": 1
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:374:frame:a1a056ac3a301349",
+      "credit": 5,
+      "actors": [
+        393,
+        452
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3"
+      ]
+    },
+    {
+      "gesture": 22,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:374:frame:a1a056ac3a301349",
+      "index": 1,
+      "action": {
+        "id": 1
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:375:frame:32967737588927be",
+      "credit": 5,
+      "actors": [
+        393,
+        388
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 23,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:375:frame:32967737588927be",
+      "index": 2,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:376:frame:4cd570494eb51bc2",
+      "credit": 5,
+      "actors": [
+        393,
+        389
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 24,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:376:frame:4cd570494eb51bc2",
+      "index": 3,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:377:frame:a3e345cfacdfab33",
+      "credit": 5,
+      "actors": [
+        393,
+        390
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 25,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:377:frame:a3e345cfacdfab33",
+      "index": 4,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:378:frame:3035430abc07b415",
+      "credit": 5,
+      "actors": [
+        393,
+        391
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 26,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:378:frame:3035430abc07b415",
+      "index": 5,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+      "credit": 5,
+      "actors": [
+        393,
+        392
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": "occupied"
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 27,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+      "index": 0,
+      "action": {
+        "id": 5
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+      "credit": 5,
+      "actors": [
+        330,
+        392
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": "occupied"
+        }
+      ],
+      "targets": [
+        330
+      ],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 28,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+      "index": 0,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:381:frame:bb0fa0df79bdc46d",
+      "credit": 5,
+      "actors": [
+        331,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 29,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:381:frame:bb0fa0df79bdc46d",
+      "index": 0,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 36,
+          "y": 18
+        }
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:382:frame:affdda23772d9e4a",
+      "credit": 5,
+      "actors": [
+        331,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:381:frame:bb0fa0df79bdc46d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 30,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:382:frame:affdda23772d9e4a",
+      "index": 0,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:383:frame:a84cb7ff96764206",
+      "credit": 5,
+      "actors": [
+        395,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:382:frame:affdda23772d9e4a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 31,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:383:frame:a84cb7ff96764206",
+      "index": 1,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:384:frame:234999f96a90a38c",
+      "credit": 5,
+      "actors": [
+        459,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 32,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:384:frame:234999f96a90a38c",
+      "index": 2,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:385:frame:b1e4dec7cc1f0a60",
+      "credit": 5,
+      "actors": [
+        523,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 33,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:385:frame:b1e4dec7cc1f0a60",
+      "index": 3,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:386:frame:39d9d5694b9ac8da",
+      "credit": 5,
+      "actors": [
+        587,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 34,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:386:frame:39d9d5694b9ac8da",
+      "index": 4,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:387:frame:5813976b9fdda5b1",
+      "credit": 5,
+      "actors": [
+        651,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 35,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:387:frame:5813976b9fdda5b1",
+      "index": 5,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:388:frame:e67ac471958a5e9b",
+      "credit": 5,
+      "actors": [
+        715,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 36,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:388:frame:e67ac471958a5e9b",
+      "index": 6,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:389:frame:ed07f36c6655e97a",
+      "credit": 5,
+      "actors": [
+        716,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 37,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:389:frame:ed07f36c6655e97a",
+      "index": 7,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:390:frame:3c4b1dc658152021",
+      "credit": 5,
+      "actors": [
+        780,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": "occupied"
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 38,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:390:frame:3c4b1dc658152021",
+      "index": 8,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:391:frame:b5e6f3bdf3f15a57",
+      "credit": 5,
+      "actors": [
+        844,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 39,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:391:frame:b5e6f3bdf3f15a57",
+      "index": 9,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:392:frame:bb1becb2f0d1bd6f",
+      "credit": 5,
+      "actors": [
+        908,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 40,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:392:frame:bb1becb2f0d1bd6f",
+      "index": 10,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:393:frame:ea8b5430b7ff2ef5",
+      "credit": 5,
+      "actors": [
+        909,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 41,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:393:frame:ea8b5430b7ff2ef5",
+      "index": 11,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:394:frame:04d8450231c09adc",
+      "credit": 5,
+      "actors": [
+        910,
+        393
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 42,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:394:frame:04d8450231c09adc",
+      "index": 0,
+      "action": {
+        "id": 5
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:395:frame:1c5d17105b92ff36",
+      "credit": 5,
+      "actors": [
+        910,
+        330
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [
+        330
+      ],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:394:frame:04d8450231c09adc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 43,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:395:frame:1c5d17105b92ff36",
+      "index": 0,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 33,
+          "y": 18
+        }
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:396:frame:ba2ab568516135ff",
+      "credit": 5,
+      "actors": [
+        910,
+        330
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:395:frame:1c5d17105b92ff36",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:394:frame:04d8450231c09adc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 44,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:396:frame:ba2ab568516135ff",
+      "index": 0,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:397:frame:f2395a8308109009",
+      "credit": 5,
+      "actors": [
+        910,
+        331
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:396:frame:ba2ab568516135ff",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:394:frame:04d8450231c09adc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:395:frame:1c5d17105b92ff36",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 45,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:397:frame:f2395a8308109009",
+      "index": 1,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:398:frame:941b5db1a5577fe7",
+      "credit": 5,
+      "actors": [
+        910,
+        395
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 46,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:398:frame:941b5db1a5577fe7",
+      "index": 2,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:eeecd213d1e55805",
+      "credit": 5,
+      "actors": [
+        910,
+        459
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 47,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:eeecd213d1e55805",
+      "index": 3,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:400:frame:eaa3d7b339527803",
+      "credit": 5,
+      "actors": [
+        910,
+        523
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 48,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:400:frame:eaa3d7b339527803",
+      "index": 0,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:401:frame:af213b13c8b60516",
+      "credit": 5,
+      "actors": [
+        910,
+        587
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:400:frame:eaa3d7b339527803",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:394:frame:04d8450231c09adc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:395:frame:1c5d17105b92ff36",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 49,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:401:frame:af213b13c8b60516",
+      "index": 1,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:402:frame:d56c6ad0c2872f86",
+      "credit": 5,
+      "actors": [
+        910,
+        651
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 50,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:402:frame:d56c6ad0c2872f86",
+      "index": 2,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:403:frame:6313425050154df4",
+      "credit": 5,
+      "actors": [
+        910,
+        715
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 51,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:403:frame:6313425050154df4",
+      "index": 3,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:404:frame:5bf8c1009df83623",
+      "credit": 5,
+      "actors": [
+        910,
+        716
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 52,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:404:frame:5bf8c1009df83623",
+      "index": 4,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:405:frame:3505428d183f3ff3",
+      "credit": 5,
+      "actors": [
+        910,
+        780
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": "occupied"
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 53,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:405:frame:3505428d183f3ff3",
+      "index": 5,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:406:frame:b79fda334517bb7a",
+      "credit": 5,
+      "actors": [
+        974,
+        844
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 54,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:406:frame:b79fda334517bb7a",
+      "index": 6,
+      "action": {
+        "id": 2
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:407:frame:f381373fa597b7b6",
+      "credit": 5,
+      "actors": [
+        974,
+        908
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 55,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:407:frame:f381373fa597b7b6",
+      "index": 7,
+      "action": {
+        "id": 4
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 1,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:408:frame:d84828d355fc753c",
+      "credit": 5,
+      "actors": [
+        975,
+        909
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": []
+    },
+    {
+      "gesture": 56,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:408:frame:d84828d355fc753c",
+      "index": 0,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 48,
+          "y": 48
+        }
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:409:frame:b27f3f3ed50f835a",
+      "credit": 5,
+      "actors": [
+        975,
+        909
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:408:frame:d84828d355fc753c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:394:frame:04d8450231c09adc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:395:frame:1c5d17105b92ff36",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 57,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:409:frame:b27f3f3ed50f835a",
+      "index": 0,
+      "action": {
+        "id": 3
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:410:frame:bc283f52e4cf1593",
+      "credit": 5,
+      "actors": [
+        974,
+        909
+      ],
+      "loads": [],
+      "supports": [
+        390
+      ],
+      "reflectors": [
+        394
+      ],
+      "doors": [
+        {
+          "cell": 518,
+          "control": 647,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 780,
+          "control": 580,
+          "held": false,
+          "open": true
+        },
+        {
+          "cell": 392,
+          "control": 580,
+          "held": false,
+          "open": true
+        }
+      ],
+      "targets": [],
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:409:frame:b27f3f3ed50f835a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:353:frame:89a2fdee3606f8d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:354:frame:b0d8cb02ea9096a8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:355:frame:17dbf256c14b4e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:bf97bb628922f20a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:e265c84b934515fc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:371:frame:ac11c6f18e4feea8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:372:frame:d4e9845d2644f5d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:152264a1d3966f48",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:380:frame:de4f20e234171c2f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:394:frame:04d8450231c09adc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:395:frame:1c5d17105b92ff36",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:373:frame:4e199b8b34b061b2"
+      ]
+    },
+    {
+      "gesture": 58,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:410:frame:bc283f52e4cf1593",
+      "index": 1,
+      "action": {
+        "id": 1
+      },
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "actor": 0,
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:411:frame:c4612fc41784e12c",
+      "credit": 6,
+      "targets": []
+    }
+  ]
+}

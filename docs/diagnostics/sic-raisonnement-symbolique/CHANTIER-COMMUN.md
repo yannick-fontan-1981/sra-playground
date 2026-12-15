@@ -2,9 +2,9 @@
 
 **Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
-## Cap de recherche après RS-08X
+## Cap de recherche après RS-08Y
 
-Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) montre comment conserver deux appuis tout en activant un troisième. [RS-08V](rs08v/README.md) transmet les directions mesurées et conserve l’ouverture pendant le franchissement de deux acteurs. [RS-08W](rs08w/README.md) confronte trois effets à leurs alternatives avant le crédit L4 et révèle une hypothèse d’exclusivité au L5. [RS-08X](rs08x/README.md) réemploie ces effets et prévoit deux ouvertures simultanées sur une combinaison inédite. Le transfert reste à vérifier dans une autre famille de jeux. Pour chaque expérience, documenter ce qui change dans la décision et dans son résultat.
+Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) montre comment conserver deux appuis tout en activant un troisième. [RS-08V](rs08v/README.md) transmet les directions mesurées et conserve l’ouverture pendant le franchissement de deux acteurs. [RS-08W](rs08w/README.md) confronte trois effets à leurs alternatives avant le crédit L4 et révèle une hypothèse d’exclusivité au L5. [RS-08X](rs08x/README.md) réemploie ces effets et prévoit deux ouvertures simultanées sur une combinaison inédite. [RS-08Y](rs08y/README.md) partage le calcul du sens de la dépendance et contrôle la transmission d’un déplacement au miroir. Le transfert reste à vérifier dans une autre famille de jeux. Pour chaque expérience, documenter ce qui change dans la décision et dans son résultat.
 
 | Axe | Ce que l’expérience doit permettre de vérifier |
 | --- | --- |
@@ -194,7 +194,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-08X · Une commande peut avoir plusieurs effets](rs08x/README.md)** · SS15 L5 crédité en 53 gestes, soit 352 depuis L1. Les deux ouvertures sont prévues avant le premier essai conjoint. Après six gestes, parité sur les 47 commandes avec la table directe informée. L6 plafonne avec 192 répétitions.
 
-**Priorité · RS-08Y** · Réunir les lecteurs de mouvement et de relais sur le sens de la dépendance. Comparer ouverture et fermeture lors de l’appui puis du relâchement. Prendre en compte les effets révélés en cours d’action. À parité, remplacer le calcul spécialisé couvert. Viser SS15 L6 depuis L1 et mesurer les répétitions et le transfert sur des dispositions différentes.
+**[RS-08Y · Une fermeture transmet un déplacement](rs08y/README.md)** · SS15 L6 crédité en 58 gestes, soit 410 depuis L1. Le calcul commun du sens d’ouverture remplace trois comparaisons locales. Au 19, C22 et C24 conditionnent la transmission au miroir. L7 plafonne à 240 actions dont 225 répétitions.
+
+**Priorité · RS-08Z** · Conserver la preuve de création du support et la réutiliser sur une autre disposition. Distinguer surface mobile, objet et décor. Vérifier la première commande modifiée au geste 5 de SS15 L7, expliquer l’arrêt après 38 gestes de la reconstitution et viser le crédit depuis L1. Préférer le calcul commun à parité vérifiée. Vérifier au L6 la position courante des acteurs pour éviter la reprise du geste 48.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
