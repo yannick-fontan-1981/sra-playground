@@ -2,10 +2,11 @@ import type { HandleStudy, HandleStep, Pose, Contact } from './handle-study.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { HandlePolicy } from '../logos-engine/v6-handle.ts';
 import { axes, readHandleScene } from './handle-observations.ts';
+import { jointMotion, mixedMotion, tryCoalition } from './handle-coalition.ts';
 import { carry } from './handle-allocation.ts';
 import { walk, transitions } from './handle-access.ts';
-import { occupied, observePassages } from './handle-passages.ts';
-import { tile } from './handle-layers.ts';
+import { occupied, observePassages, outstandingPressure } from './handle-passages.ts';
+import { tile, patternPixels } from './handle-layers.ts';
 import { admitGroup } from './handle-crew.ts';
 import { relation, rotate } from './handle-transform.ts';
 import { expectationFor } from './expected-coherences.ts';
@@ -108,8 +109,7 @@ function project(m: HandleStudy, i: number, marks: Contact[], ground: Set<number
       probe = node;
     const destinations = axes
       .filter((d) => {
-        const law = relation(marks[0]!, d);
-        return marks.every((t) => relation(t, d) === law) && m.known[law + ':group/' + marks.length]?.moves;
+        return jointMotion(m, marks, d);
       })
       .map((d) => at + d);
     if (pair.includes(at)) destinations.push(...pair);
@@ -147,11 +147,7 @@ function route(m: HandleStudy, ground: Set<number>, pair: number[], retain: numb
   for (const [i, body] of p.bodies.entries()) {
     if (solved(m, i)) continue;
     const marks = m.marks.filter((t) => t.index === i);
-    if (
-      marks.length < 2 ||
-      !axes.some((d) => m.known[relation(marks[0]!, d) + ':group/' + marks.length]?.moves)
-    )
-      continue;
+    if (marks.length < 2 || !axes.some((d) => jointMotion(m, marks, d))) continue;
     const plan = project(m, i, marks, ground, pair);
     if (!plan) continue;
     const n = plan.path[0];
@@ -191,6 +187,8 @@ function route(m: HandleStudy, ground: Set<number>, pair: number[], retain: numb
       return { ...jump, trial: movementTrial(context(jump, m.latest)) };
     }
     const lead = occupiedBy(p, i, marks);
+    if (mixedMotion(m, marks) && lead.includes(p.actors[p.active]!))
+      return tryCoalition(m, p, ground, i, n - body);
     const move = transitions(m, p, ground, retain).find((s) =>
       lead.includes(p.actors[p.active]!)
         ? s.after.bodies[i] === n && ready(s.after)
@@ -202,6 +200,26 @@ function route(m: HandleStudy, ground: Set<number>, pair: number[], retain: numb
 }
 // A held resource becomes available again only after the remaining goal
 // can be reached without traversing any of the conditional cells.
+// Reassign an actor when the remaining work is in a component that the
+// crew has left. Clear the crossing before freeing any pressure source.
+function returnCrew(m: HandleStudy, ground: Set<number>, pair: number[], retain: number[]) {
+  const p = m.pose;
+  const remaining = p.bodies.filter((_, i) => !solved(m, i));
+  if (!remaining.length) return;
+  for (const dst of pair) {
+    const region = reach(dst, ground, []);
+    if (p.actors.some((n) => region.has(n)) || !remaining.every((n) => region.has(n)) || occupied(p, dst))
+      continue;
+    const src = pair.find((n) => !region.has(n));
+    if (src === undefined || !requirement(m, 'service/' + remaining.join(), dst, 'transfer/' + src)) continue;
+    const ready = (r: Pose) =>
+      r.actors.includes(src) && m.occlusions!.passages.every((t) => !occupied(r, t.link.site));
+    if (!ready(p)) return walk(m, ground, ready, retain, stable)?.[0];
+    const jump = carry(m, p, ground, pair, m.transfer);
+    if (jump && jump.after.actors.includes(dst))
+      return { ...jump, trial: movementTrial(context(jump, m.latest)) };
+  }
+}
 function finish(m: HandleStudy, ground: Set<number>) {
   const p = m.pose,
     free = new Set(ground);
@@ -273,6 +291,29 @@ function support(m: HandleStudy, s: HandleStep) {
     }
   return [...new Set(proofs)];
 }
+function placeSupport(m: HandleStudy, rows: NativeRows, ground: Set<number>) {
+  if (
+    m.occlusions!.passages.length ||
+    !m.pose.bodies.some((_, i) =>
+      mixedMotion(
+        m,
+        m.marks.filter((t) => t.index === i),
+      ),
+    )
+  )
+    return;
+  const q = outstandingPressure(m, rows);
+  if (!q || !requirement(m, 'pass/' + q.site, q.missing, 'occupy/' + q.missing)) return;
+  const available = new Set([...ground, q.missing]);
+  const path = walk(
+    m,
+    available,
+    (p) => p.bodies.includes(q.missing),
+    q.held,
+    (s) => stable(s) || !!(s.test && m.known[s.test]?.moves && s.after.bodies.includes(q.missing)),
+  );
+  return path?.[0];
+}
 export function compose(m: HandleStudy, rows: NativeRows): HandleStep | undefined {
   const p = m.pose,
     q = m.occlusions!;
@@ -290,15 +331,30 @@ export function compose(m: HandleStudy, rows: NativeRows): HandleStep | undefine
   const pair = m.surfaces.filter((t) => t.pattern === m.transfer?.pattern).map((t) => t.at);
   if (pair.length !== 2 || !m.transfer || m.interact !== m.transfer.input) return;
   const step: HandleStep | undefined =
-    restore(m, ground, pair, retain) ?? route(m, ground, pair, retain) ?? finish(m, ground);
+    placeSupport(m, rows, ground) ??
+    restore(m, ground, pair, retain) ??
+    route(m, ground, pair, retain) ??
+    returnCrew(m, ground, pair, retain) ??
+    finish(m, ground);
   if (!step) return;
   // Recheck the observed terrain and clearance at the actual crossing.
   for (const t of q.passages) {
     const { site, terrain } = t.link;
     if (!occupied(step.after, site)) continue;
     const v = tile(rows, m.grid, site);
+    const tips = m.marks
+      .filter((x) => p.bodies[x.index]! + x.direction === site)
+      .flatMap((x) => {
+        const ix = patternPixels(x.pattern, m.grid.pitch, x.direction);
+        const ink = p.actors.includes(site) ? v[ix[0]!]! : m.colors[x.index]!;
+        if (ink < 0 || [m.ink, m.grid.floor, q.marker].includes(ink) || !ix.every((j) => v[j] === ink))
+          return [];
+        return ix.map((j) => ({ j, ink }));
+      });
+    const revealed = terrain.rim.filter((j) => !tips.some((a) => a.j === j));
     if (
-      !terrain.rim.every((j, i) => v[j] === t.rim[i]) ||
+      revealed.length <= terrain.rim.length / 2 ||
+      !terrain.rim.every((j, i) => v[j] === t.rim[i] || tips.some((a) => a.j === j && a.ink === v[j])) ||
       (!occupied(p, site) && !terrain.visible.every((j) => v[j] === terrain.floor))
     )
       return;
@@ -324,20 +380,32 @@ function transformation(m: HandleStudy, s: HandleStep, rows: NativeRows, ref: st
   const i = s.interaction!.index,
     body = m.pose.bodies[i]!,
     initial = m.marks.filter((t) => t.index === i);
-  const scene = readHandleScene(rows, ref, policy);
+  const scene =
+    readHandleScene(
+      rows,
+      ref,
+      policy,
+      m.grid,
+      m.goals,
+      m.surfaces,
+      m.marks.map((t) => t.pattern),
+    ) ?? readHandleScene(rows, ref, policy);
   if (!scene || !allowed(m, m.pose, rows) || !initial.length) return;
   const now = scene.marks.filter((t) => t.body === body),
     result = profile(now);
   const same = profile(initial) === result;
   const alternatives = [1, 3].filter((k) => profile(rotate(initial, k)) === result);
   const histories = compareHistories(alternatives, (k) => profile(rotate(initial, k)));
+  const added =
+    now.length === initial.length + 1 &&
+    initial.every((t) => now.some((r) => r.direction === t.direction && r.pattern === t.pattern));
   const q = transformQuestion(m, i);
   if (!q) return;
   const review = reviewExposure(
     q,
     s.trial,
     ref,
-    same ? 'stable' : histories.status === 'common' ? 'changed' : null,
+    same ? 'stable' : added || histories.status === 'common' ? 'changed' : null,
   );
   if (!review?.unique) return;
   return { review, now, alternatives };
@@ -351,7 +419,7 @@ export function composedCheck(
 ) {
   if (s.interaction) return !!transformation(m, s, rows, ref, policy);
   const match = allowed(m, s.after, rows);
-  if (s.activation)
+  if (s.activation || (s.trial && s.contact !== undefined))
     return (
       pairedVerdict(s.trial, context(s, m.latest), ref, match, allowed(m, s.before, rows)) === 'movement'
     );
