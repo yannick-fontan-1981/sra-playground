@@ -4,6 +4,8 @@
 
 Cette revue distingue les opérations réutilisables des preuves de transfert entre jeux. La présence d’un calcul partagé pour chaque principe constitue une première étape. Pour établir sa portée, vérifier quand les lecteurs l’appellent, quand son retrait change le raisonnement et quel effet le changement produit sur les parcours.
 
+[RS-10G · Fréquence des 32 calculs sur 111 jeux](../rs10g/BILAN.md) · P07 et P14 restent hors des traces de ce catalogue. P14 est observé sur SS11. La présence de P28 à chaque geste appelle le contrôle séparé des interruptions.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

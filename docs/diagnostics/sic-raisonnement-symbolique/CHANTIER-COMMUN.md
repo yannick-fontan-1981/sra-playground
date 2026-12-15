@@ -264,7 +264,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10F · Les contributions à un effet retardé](rs10f/README.md)** · P25 porte à 32 le nombre de principes disposant d’un calcul partagé. Sur les deux parcours, le retrait d’une origine coûte cinq gestes sur MOTO et empêche de finir WEAV L2 dans le budget. Les douze niveaux gardent leurs 256 gestes avec les preuves.
 
-**Priorité · RS-10G** · Pour chacune des 28 cohérences, vérifier le passage des relations visibles à la décision et les interventions qui en changent le résultat. Employer les 32 principes pour traiter d’abord les lacunes de preuve et d’arbitrage.
+**[RS-10G · Les 28 présuppositions et les 32 principes sur 111 jeux](rs10g/README.md)** · Les 720 crédits sont conservés en 19 558 gestes, dix de moins. Le lecteur ouvre 25 questions avant décision. Le registre relie 10 cohérences à des gestes, dont 8 ouvertes à la source du même plan. Cinq changent au moins un choix par retrait. Le [tableau](rs10g/BILAN.md) sépare ces indicateurs et les 30 calculs communs rencontrés sur 32.
+
+**Priorité · RS-10H** · C08 et C25. Suivre la dépendance d’un signal à l’appui, décider si un relâchement vaut son coût et contrôler le retour. Tester la réutilisation et la relève, dont P07 et P14, en conservant les autres connaissances.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

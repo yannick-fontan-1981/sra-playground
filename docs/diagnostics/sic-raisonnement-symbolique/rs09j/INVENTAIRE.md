@@ -107,5 +107,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10D · P27, C17 et C24](../rs10d/README.md) · Les 622 arbitrages retrouvent les coûts et décisions de la règle directe informée. Les 20 annulations sont confirmées dans le service, ainsi que les deux retraits. Dans SS10 le trajet de réparation remplace le retour si la preuve manque.
 - [10E · P24 et C12](../rs10e/README.md) · À rythme identique le retrait de la phase arrête SIGN en L4 et SMLP en L5. Avec la phase, les douze niveaux gardent leurs 330 gestes.
 - [10F · P25, C11 et C24](../rs10f/README.md) · Les 75 lectures qualifiées relient 25 placements et 69 contributions antérieures à leurs origines. Le retrait d’une preuve coûte cinq gestes à MOTO et bloque WEAV L2 dans son budget.
+- [10G · Table des 28 cohérences et des 32 principes](../rs10g/BILAN.md) · 111 jeux et 720 crédits en 19 558 gestes. 25 ouvertures avant décision, 10 cohérences liées, 5 sensibles aux retraits. 30 calculs observés. Les colonnes historiques de 06M sont conservées.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

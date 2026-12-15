@@ -1,10 +1,12 @@
 # Bilan RS au 15 décembre 2026 · 28 cohérences et 32 principes
 
-[Chantier commun](CHANTIER-COMMUN.md) · [Catalogue BCA](rs04/catalogue.json) · [Architecture des principes](../sic-causal-111/architecture/README.md) · [Mesures des 111 jeux](rs06m/jeux.csv) · [Parcours expérimentaux](rs05y/niveaux.csv)
+[Chantier commun](CHANTIER-COMMUN.md) · [Catalogue BCA](rs04/catalogue.json) · [Architecture des principes](../sic-causal-111/architecture/README.md) · [Dernière mesure des 111 jeux](rs10g/BILAN.md) · [Référence antérieure](rs06m/jeux.csv) · [Parcours expérimentaux](rs05y/niveaux.csv)
 
 Une cohérence ouvre une question à partir de faits visibles. Un principe indique comment y répondre ou comment agir. Inner Voice compare les suites, rattache les preuves à la proposition et révise le choix. Le résumé doit restituer ces faits sans servir de preuve à lui seul.
 
 ## Priorité aux 28 présuppositions
+
+**[Présuppositions et principes sur le même moteur](rs10g/BILAN.md)** · Sur les 111 jeux de 10G, 25 questions ouvertes avant décision, 10 cohérences liées à des commandes et 5 sensibles au retrait local. 30 calculs communs rencontrés sur 32. Les colonnes plus bas conservent leur version de référence.
 
 **[Les 28 cas concrets et les questions qu’ils déclenchent](rs07d/README.md)** · [Témoins vérifiables hors ligne](rs07d/temoins.json). Le lecteur retrouve les 28 questions avec leurs arguments et prévisions. Les 75 retraits d’une condition ferment la question correspondante. Les versions et les périmètres diffèrent. L’effet de chaque cohérence sur les crédits reste à démontrer.
 
@@ -181,6 +183,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 [RS-10E](rs10e/README.md) · P24 et C12 gardent les 330 gestes des douze niveaux de SIGN et SMLP. En conservant le rythme et en retirant la phase, les parcours s’arrêtent en L4 et L5.
 
 [RS-10F](rs10f/README.md) · P25 porte à 32 le nombre de principes disposant d’un calcul partagé. Sur les deux parcours, le retrait d’une origine coûte cinq gestes sur MOTO et empêche de finir WEAV L2 dans le budget. Les douze niveaux gardent leurs 256 gestes avec les preuves.
+
+[RS-10G](rs10g/README.md) · Les 720 crédits sont conservés en 19 558 gestes, dix de moins. Le lecteur ouvre 25 questions avant décision. Le registre relie 10 cohérences à des gestes, dont 8 ouvertes à la source du même plan. Cinq changent au moins un choix par retrait. Le [tableau](rs10g/BILAN.md) sépare ces indicateurs et les 30 calculs communs rencontrés sur 32.
 
 ## Lecture rapide
 
