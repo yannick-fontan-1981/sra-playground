@@ -1,0 +1,150 @@
+{
+  "table": [
+    [
+      null,
+      null,
+      3
+    ],
+    [
+      null,
+      null,
+      3
+    ],
+    [
+      null,
+      null,
+      4
+    ],
+    [
+      4,
+      null,
+      4
+    ],
+    [
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      3,
+      3
+    ],
+    [
+      4,
+      4,
+      4
+    ],
+    [
+      4,
+      4,
+      4
+    ]
+  ],
+  "scenes": [
+    {
+      "r": 0,
+      "keys": [
+        "1,0"
+      ],
+      "choice": [
+        1
+      ],
+      "without": [],
+      "reversed": [
+        0
+      ],
+      "verified": [
+        true,
+        true
+      ]
+    },
+    {
+      "r": 1,
+      "keys": [
+        "0,1"
+      ],
+      "choice": [
+        0
+      ],
+      "without": [],
+      "reversed": [
+        1
+      ],
+      "verified": [
+        true,
+        true
+      ]
+    },
+    {
+      "r": 2,
+      "keys": [
+        "-1,0"
+      ],
+      "choice": [
+        1
+      ],
+      "without": [],
+      "reversed": [
+        0
+      ],
+      "verified": [
+        true,
+        true
+      ]
+    },
+    {
+      "r": 3,
+      "keys": [
+        "0,-1"
+      ],
+      "choice": [
+        0
+      ],
+      "without": [],
+      "reversed": [
+        1
+      ],
+      "verified": [
+        true,
+        true
+      ]
+    }
+  ],
+  "PRSM": {
+    "additional": 0,
+    "afterConflict": 30,
+    "answeredAfterConflict": 21,
+    "unrepresentable": 9,
+    "identicalInputs": 9,
+    "induced_abstain": 108,
+    "direct_abstain": 107,
+    "pairs": 69,
+    "nodes": 144,
+    "directRows": 135,
+    "induced_right": 19,
+    "direct_right": 19,
+    "induced_wrong": 5,
+    "direct_wrong": 6
+  },
+  "example": {
+    "trace": 2,
+    "cutoff": 27,
+    "measurements": {
+      "-1,0": 10,
+      "0,-1": 10,
+      "0,1": 10,
+      "1,0": 10
+    },
+    "returns": [
+      [
+        25,
+        false
+      ],
+      [
+        27,
+        true
+      ]
+    ]
+  }
+}
