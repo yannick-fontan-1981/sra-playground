@@ -1,0 +1,193 @@
+{
+  "plans": 21,
+  "pressures": [
+    {
+      "n": 9,
+      "sites": [
+        198,
+        262,
+        326
+      ],
+      "alternatives": [
+        "closed",
+        "open",
+        "closed",
+        "open"
+      ]
+    },
+    {
+      "n": 10,
+      "sites": [
+        198,
+        262,
+        326
+      ],
+      "alternatives": [
+        "closed",
+        "closed"
+      ]
+    },
+    {
+      "n": 19,
+      "sites": [
+        198,
+        262,
+        326
+      ],
+      "alternatives": [
+        "open",
+        "closed"
+      ]
+    },
+    {
+      "n": 27,
+      "sites": [
+        198,
+        262,
+        326
+      ],
+      "alternatives": [
+        "open"
+      ]
+    },
+    {
+      "n": 39,
+      "sites": [
+        198,
+        262,
+        326
+      ],
+      "alternatives": [
+        "closed"
+      ]
+    },
+    {
+      "n": 50,
+      "sites": [
+        198,
+        262,
+        326
+      ],
+      "alternatives": [
+        "closed"
+      ]
+    }
+  ],
+  "isolated": [
+    198,
+    262,
+    326
+  ],
+  "transfer": [
+    {
+      "cell": 516,
+      "site": 198,
+      "path": [
+        "ACTION6",
+        "ACTION4",
+        "ACTION4",
+        "ACTION4"
+      ]
+    },
+    {
+      "cell": 653,
+      "site": 198,
+      "path": [
+        "ACTION6",
+        "ACTION4",
+        "ACTION4",
+        "ACTION4"
+      ]
+    },
+    {
+      "cell": 516,
+      "site": 262,
+      "path": [
+        "ACTION6",
+        "ACTION4",
+        "ACTION4",
+        "ACTION4"
+      ]
+    },
+    {
+      "cell": 653,
+      "site": 262,
+      "path": [
+        "ACTION6",
+        "ACTION4",
+        "ACTION4",
+        "ACTION4"
+      ]
+    },
+    {
+      "cell": 516,
+      "site": 326,
+      "path": [
+        "ACTION6",
+        "ACTION4",
+        "ACTION4",
+        "ACTION4"
+      ]
+    },
+    {
+      "cell": 653,
+      "site": 326,
+      "path": [
+        "ACTION6",
+        "ACTION4",
+        "ACTION4",
+        "ACTION4"
+      ]
+    }
+  ],
+  "withdrawn": [
+    [
+      1,
+      96
+    ],
+    [
+      31,
+      58
+    ],
+    [
+      31,
+      50
+    ],
+    [
+      31,
+      156
+    ],
+    [
+      31,
+      166
+    ],
+    [
+      31,
+      174
+    ]
+  ],
+  "assignment": {
+    "roles": [
+      132,
+      578
+    ],
+    "ids": [
+      -1,
+      0
+    ],
+    "omitted": 132,
+    "team": 1,
+    "carriers": [
+      1,
+      2
+    ],
+    "law": "0/0:side:group/2"
+  },
+  "local": [
+    "ACTION6",
+    "ACTION4",
+    "ACTION4",
+    "ACTION4"
+  ],
+  "transport": 35
+}
