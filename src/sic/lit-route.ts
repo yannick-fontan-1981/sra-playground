@@ -4,7 +4,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { collectLightTiming, exposureMask, sampledExposureSites, searchLightTiming } from './lit-route-timing.ts';
+import { collectLightTiming, exposureMask, sampledExposureSites, planLightTiming, type TimedLeg } from './lit-route-timing.ts';
 import type { LightTiming } from './lit-route-timing.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -20,7 +20,7 @@ type Recovery = { failedSites: NativePoint[]; exposedSites: string[]; seeking: b
 type Memory = { epoch: number; refs: string[]; rejected: string[]; steps: number; recovery?: Recovery; cycleEvidence?: string | null;
   rejectionEvidence?: Record<string, string>; recoveryEvidence?: string[] };
 type Plan = { target: NativePoint; route: NativePoint[]; lit: number; toward: number; wait?: true; timed?: true; refuge?: true;
-  comparison?: LightRouteFacts['compared'] };
+  window?: TimedLeg[]; comparison?: LightRouteFacts['compared'] };
 type Proposal = NativeProposal & { scene: Scene; plan: Plan; finish?: NativePoint[]; local: Memory; attempt: string; needId: string };
 const pitch = 4;
 const offsets = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
@@ -40,9 +40,8 @@ function matchesStripe(rows: NativeRows, point: NativePoint, colors: Scene['stri
 }
 
 function observedLitArrival(proposal: Proposal, index: number, first: NativeRows, frames: readonly NativeRows[]) {
-  const { scene, plan } = proposal;
-  const origin = index === 0 ? scene.actor : plan.target;
-  const landing = index === 0 ? plan.target : scene.goal;
+  const { scene } = proposal;
+  const { origin, landing } = stepAt(proposal, index);
   if (!same(landing, scene.goal)) return;
   const visibleAtStart = matchesStripe(first, landing, scene.stripe, 1);
   const exitFrame = visibleAtStart ? -1
@@ -177,12 +176,33 @@ function timingPlan(scene: Scene, local: Memory, timing: LightTiming | null, row
     return (timing || (!local.steps && clearStart) || arrivedAtRefuge) ? { target: actor, route: [], lit: 0, toward: 0, wait: true } : null;
   }
   const tiles = new Map(scene.tiles.map(t => [key(t.point), t]));
-  const step = searchLightTiming(timing, { ...scene, guardInk: guards.ink }, pitch, rows[0]!.length,
+  const schedule = planLightTiming(timing, { ...scene, guardInk: guards.ink }, pitch, rows[0]!.length,
     rows.length - pitch, start => paths(tiles, start), remaining);
-  return step ? { target: step.point, route: step.route, lit: 0, toward: 0, timed: true, ...(step.wait ? { wait: true } : {}) } : null;
+  if (!schedule) return null;
+  const window = schedule.legs.slice(0, (local.recovery ? 48 : 16) - local.steps);
+  return window.length ? { ...timedChoice(window[0]!), window } : null;
 }
 
-function checkedPhase(clock: LightTiming, { scene, plan }: Proposal, rows: NativeRows): LightTiming | null {
+function timedChoice(leg: TimedLeg): Plan {
+  return { target: leg.point, route: leg.route, lit: 0, toward: 0, timed: true, ...(leg.wait ? { wait: true } : {}) };
+}
+
+function stepAt(proposal: Proposal, index: number) {
+  const { scene, plan } = proposal, leg = plan.window?.[index];
+  if (leg) return { origin: leg.origin, landing: leg.point };
+  return { origin: index ? plan.target : scene.actor, landing: index ? scene.goal : plan.target };
+}
+
+function retainsTimedRoute(scene: Scene, leg: TimedLeg, clock: LightTiming, rows: NativeRows) {
+  if (!scene.guards || !clock.period || !matchesStripe(rows, leg.origin, scene.stripe, 0)) return false;
+  if (clock.samples[leg.at % clock.period] !== exposureMask(rows, { ...scene, guardInk: scene.guards.ink }, pitch))
+    return false;
+  const seen = measure(rows, scene, true);
+  return !!seen && same(seen.actor, leg.origin) && same(seen.goal, scene.goal) &&
+    seen.tiles.length === scene.tiles.length && seen.tiles.every((t,i) => same(t.point,scene.tiles[i]!.point));
+}
+
+function checkedPhase(clock: LightTiming, scene: Scene, plan: Plan, rows: NativeRows): LightTiming | null {
   if (!clock.period || !scene.guards) return null;
   const elapsed = clock.elapsed + (plan.wait ? clock.waitTicks : plan.route.length * pitch);
   return clock.samples[elapsed % clock.period] === exposureMask(rows, { ...scene, guardInk: scene.guards.ink }, pitch)
@@ -247,7 +267,7 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       const plan = timingPlan(scene, local, clock, rows, remaining) ?? choose(scene, local.rejected);
       if (!plan) return null;
       const ref = before.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(local.recoveryEvidence ?? []),
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(plan.timed && local.cycleEvidence ? [local.cycleEvidence] : []), ...(local.recoveryEvidence ?? []),
         ...local.rejected.flatMap(attempt => local.rejectionEvidence?.[attempt] ?? [])].filter(v => v !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const input = plan.wait ? 'ACTION5' : 'ACTION6';
@@ -271,6 +291,20 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       const action: NativeCommand = { action_ref: input, data: plan.wait ? {} : { x: target[0], y: target[1] } };
       const actions = [action];
       const steps = [{ action, expected_after: plan.target, ...(witness ? { point_binding: witness } : {}) }];
+      for (const leg of plan.window?.slice(1) ?? []) {
+        if (leg.wait) {
+          const action: NativeCommand = { action_ref: 'ACTION5', data: {} };
+          actions.push(action);
+          steps.push({ action, expected_after: leg.point });
+        } else {
+          const point: NativePoint = [leg.point[0] + 1, leg.point[1] + 1];
+          const point_binding = await ObservedInputDomain.makeLocusWitness(before, rows, point,
+            { reason: 'Measured tile on the planned crossing, subject to a phase and position check', evidence });
+          const action: NativeCommand = { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } };
+          actions.push(action);
+          steps.push({ action, expected_after: leg.point, point_binding });
+        }
+      }
       let finish: NativePoint[] | undefined;
       if (routeSupported && remaining > 1 && local.steps < 15 && !plan.wait && !plan.timed && !plan.refuge
         && !local.recovery && !scene.guards && !same(plan.target, scene.goal)
@@ -293,31 +327,42 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         : 'Move to a stopping point with lower visible exposure and assess the new lighting';
       const timingEvidence = plan.timed ? local.cycleEvidence ?? local.refs.at(-1)
         : plan.wait && clock ? local.refs.at(-1) : undefined;
-      const rationale = (index: number) => lightRouteChoice({
-        kind: index ? 'finish' : plan.timed ? plan.wait ? 'timed_wait' : 'timed_route' : plan.wait ? 'sample'
-          : plan.refuge ? 'refuge' : same(plan.target, scene.goal) ? 'direct' : 'ranked',
-        lit: index ? 0 : plan.lit, toward: plan.toward, routeLength: index ? finish!.length : plan.route.length,
-        samples: clock?.samples.length ?? 0, period: clock?.period || null, compared: plan.comparison ?? [],
-        failedSites: local.recovery?.failedSites ?? [], exposedSites: local.recovery?.exposedSites ?? [],
-        interrupted: !!local.recovery, scene, timing: clock, route: index ? finish! : plan.route,
-        origin: index ? plan.target : scene.actor, target: index ? scene.goal : plan.target, goal: scene.goal,
-        transitFrames: (index ? finish!.length : plan.route.length) * pitch, pauseFrames: clock?.waitTicks,
-      }, [...new Set([...evidence, ...(timingEvidence ? [timingEvidence] : [])])]);
+      const explain = (i: number) => {
+        const leg = plan.window?.[i], end = !!i && !leg;
+        const move = leg ? timedChoice(leg) : plan;
+        const from = leg?.origin ?? (end ? plan.target : scene.actor);
+        const board = leg && i ? { ...scene, actor: from } : scene;
+        const clockAtStart = leg && clock ? { ...clock, elapsed: leg.at } : clock;
+        const route = end ? finish! : move.route;
+        const choice = lightRouteChoice({
+          kind: end ? 'finish' : move.timed ? move.wait ? 'timed_wait' : 'timed_route' : move.wait ? 'sample'
+            : move.refuge ? 'refuge' : same(move.target, scene.goal) ? 'direct' : 'ranked',
+          lit: end ? 0 : move.lit, toward: move.toward, routeLength: route.length,
+          samples: clock?.samples.length ?? 0, period: clock?.period || null, compared: move.comparison ?? [],
+          failedSites: local.recovery?.failedSites ?? [], exposedSites: local.recovery?.exposedSites ?? [],
+          interrupted: !!local.recovery, scene: board, timing: clockAtStart, route, origin: from,
+          target: end ? scene.goal : move.target, goal: scene.goal, transitFrames: route.length * pitch,
+          pauseFrames: clock?.waitTicks,
+          ...(leg ? { timingPlan: { start: leg.at, through: leg.through, projected: i > 0,
+            ...(leg.comparison ? { substitution: leg.comparison } : {}) } } : {}),
+        }, [...new Set([...evidence, ...(timingEvidence ? [timingEvidence] : [])])]);
+        return end ? {
+          choice,
+          why: 'Use the rest of the route once the new view confirms that each tile on the corridor is unlit.',
+          expected: 'Check whether the controlled piece reaches the striped exit and the game advances.',
+        } : {
+          choice,
+          why: explainLightRoute(move, board, clockAtStart, local),
+          expected: move.wait ? 'Watch how the light and patrols move while the controlled piece stays on its tile.'
+            : `Check whether the controlled piece reaches ${same(move.target, scene.goal) ? 'the striped exit' : 'the stopping tile'} at ${place(move.target)} as the lighting changes.`,
+          ...(timingEvidence ? { primaryEvidence: timingEvidence } : {}),
+        };
+      };
       return {
         status: 'proposed', kind: family, local, scene, plan, attempt: key(scene.actor) + '/' + key(plan.target), needId: need.id,
         ...(finish?.length ? { finish } : {}),
         binding: { observation_ref: ref, level_epoch: before.level_epoch }, actions,
-        steps: steps.map((step, index) => ({ ...step, resolutionExplanation: index > 0 ? {
-          choice: rationale(index),
-          why: 'Use the rest of the route once the new view confirms that each tile on the corridor is unlit.',
-          expected: 'Check whether the controlled piece reaches the striped exit and the game advances.',
-        } : {
-          choice: rationale(index),
-          why: explainLightRoute(plan, scene, clock, local),
-          expected: plan.wait ? 'Watch how the light and patrols move while the controlled piece stays on its tile.'
-            : `Check whether the controlled piece reaches ${same(plan.target, scene.goal) ? 'the striped exit' : 'the stopping tile'} at ${place(plan.target)} as the lighting changes.`,
-          ...(timingEvidence ? { primaryEvidence: timingEvidence } : {}),
-        } })),
+        steps: steps.map((step, index) => ({ ...step, resolutionExplanation: explain(index) })),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Reach the exit past the changing light', situation, evidence, agenda: navigation?.entries ?? [],
@@ -331,6 +376,14 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       };
     },
     before(proposal, index, packet, before) {
+      if (proposal.plan.window) {
+        const leg = proposal.plan.window[index];
+        const admitted = !!leg && !!timing && before.level_epoch === proposal.local.epoch
+          && before.available_action_refs.includes(proposal.actions[index]!.action_ref)
+          && (index > 0 || proposal.binding?.observation_ref === before.observation_ref)
+          && retainsTimedRoute(proposal.scene, leg, timing, packet.frame_rows);
+        return { admitted, reason: admitted ? 'timed_route_confirmed' : 'timed_route_premise_changed' };
+      }
       if (index === 1 && proposal.finish) {
         const scene = measure(packet.frame_rows, proposal.scene);
         const admitted = before.level_epoch === proposal.local.epoch && !!scene && !scene.guards
@@ -344,13 +397,14 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
     after(proposal, index, before, after, _first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const origin = index === 0 ? proposal.scene.actor : proposal.plan.target;
-      const target = index === 0 ? proposal.plan.target : proposal.scene.goal;
+      const { origin, landing: target } = stepAt(proposal, index);
       const actor = stripes(second, proposal.scene.stripe, 0, origin);
       const matched = actor.length === 1 && same(actor[0]!, target);
-      if (matched && proposal.plan.timed && timing) {
-        const phase = checkedPhase(timing, proposal, second);
-        return { matched: !!phase, seal_prefix: true, reason: phase ? 'patrol_phase_and_arrival_confirmed' : 'patrol_phase_prediction_contradicted' };
+      if (matched && proposal.plan.timed) {
+        const leg = proposal.plan.window?.[index];
+        const phase = timing && leg && checkedPhase({ ...timing, elapsed: leg.at }, proposal.scene, timedChoice(leg), second);
+        return { matched: !!phase, seal_prefix: !phase || index + 1 >= proposal.actions.length,
+          reason: phase ? 'patrol_phase_and_arrival_confirmed' : 'patrol_phase_prediction_contradicted' };
       }
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: matched
         ? proposal.plan.wait ? 'stationary_observation_returned' : 'safe_stopping_point_observed' : 'path_refused_or_interrupted' };
@@ -360,8 +414,11 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         completionAnimationOnOldBoard(before, after, first, second, frames)) : undefined;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const local = (index > 0 && memory?.epoch === before.level_epoch ? memory : null) ?? proposal.local;
-      const scene = index === 0 ? proposal.scene : measure(first, proposal.scene) ?? { ...proposal.scene, actor: proposal.plan.target };
-      const plan = index === 0 ? proposal.plan : { target: scene.goal, route: proposal.finish!, lit: 0, toward: 0 } as Plan;
+      const leg = proposal.plan.window?.[index];
+      const scene = index === 0 ? proposal.scene : measure(first, proposal.scene, !!leg)
+        ?? { ...proposal.scene, actor: leg?.origin ?? proposal.plan.target };
+      const plan = leg ? timedChoice(leg) : index === 0 ? proposal.plan
+        : { target: scene.goal, route: proposal.finish!, lit: 0, toward: 0 } as Plan;
       const actor = stripes(second, scene.stripe, 0, scene.actor);
       const reached = actor.length === 1 && same(actor[0]!, plan.target);
       const movedThroughAnimation = reached && frames.some(rows => stripes(rows, scene.stripe, 0)
@@ -380,7 +437,7 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
             exposedSites: [...new Set([...(recovery?.exposedSites ?? []), ...exposed])] };
         }
       } else if (plan.timed && clock && reached) {
-        timing = checkedPhase(clock, proposal, second);
+        timing = checkedPhase(clock, scene, plan, second);
         timingObserved = timing !== null;
       } else timing = null;
       if (plan.refuge && recovery) {

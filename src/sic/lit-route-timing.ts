@@ -1,3 +1,5 @@
+import { compareTimedReturn, scheduledRoute } from './inner-voice-scheduled-route.ts';
+import { maximumCommittedActions } from './plan-step.ts';
 import { observedPeriod } from './phase-continuation.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -63,11 +65,16 @@ export function sampledExposureSites(samples: readonly string[], points: readonl
   })).map(key);
 }
 
-export function searchLightTiming(timing: LightTiming, view: View, pitch: number, width: number, height: number,
-  routes: (start: NativePoint) => Map<string, LightRoute>, remaining: number): TimedStep | null {
+export function planLightTiming(timing: LightTiming, view: View, pitch: number, width: number, height: number,
+  routes: (start: NativePoint) => Map<string, LightRoute>, remaining: number) {
   const { period, elapsed, waitTicks, samples } = timing;
-  if (!period || elapsed < 0 || remaining < 1) return null;
+  if (!period || samples.length !== period || elapsed < 0 || remaining < 1 || pitch < 1 ||
+    ![pitch, waitTicks, width, height].every(Number.isSafeInteger) ||
+    waitTicks < 0 || width < pitch || height < pitch || timing.stopped) return null;
+  const bytes = Math.ceil(width * height / 8);
+  if (samples.some(s => !/^[A-Za-z0-9+/]+={0,2}$/.test(s) || s.length !== 4 * Math.ceil(bytes / 3))) return null;
   const masks = samples.map(mask => atob(mask));
+  if (masks.some(mask => mask.length !== bytes)) return null;
   const clear = masks.map(() => new Uint8Array(width * height));
   const safe = (x: number, y: number, at: number) => {
     if (x < 0 || y < 0 || x + pitch > width || y + pitch > height) return false;
@@ -84,6 +91,7 @@ export function searchLightTiming(timing: LightTiming, view: View, pitch: number
   const routeSafe = (start: NativePoint, at: number, route: NativePoint[]) => {
     let [x, y] = start;
     for (const [nx, ny] of route) {
+      if ((x !== nx && y !== ny) || Math.abs(nx-x) + Math.abs(ny-y) !== pitch) return false;
       const dx = Math.sign(nx - x), dy = Math.sign(ny - y);
       for (let step = 0; step < pitch; step++) {
         x += dx;
@@ -95,33 +103,53 @@ export function searchLightTiming(timing: LightTiming, view: View, pitch: number
   };
   const goalKey = key(view.goal), toExit = routes(view.goal);
   const ordered = new Map<string, LightRoute[]>();
-  type Node = { point: NativePoint; at: number; depth: number; first: TimedStep | null };
-  const queue: Node[] = [{ point: view.actor, at: elapsed, depth: 0, first: null }];
-  const seen = new Set([key(view.actor) + '/' + (elapsed % period)]);
-  for (let i = 0; i < queue.length && i < 4000; i++) {
-    const { point, at, depth, first } = queue[i]!;
-    if (depth >= remaining) continue;
-    const id = key(point);
-    let options = ordered.get(id);
-    if (!options) {
-      options = [...routes(point).values()].filter(route => route.route.length && toExit.has(key(route.point)))
-        .sort((a, b) => toExit.get(key(a.point))!.route.length - toExit.get(key(b.point))!.route.length);
-      ordered.set(id, options);
-    }
-    if (options[0] && key(options[0].point) === goalKey && routeSafe(point, at, options[0].route)) return first ?? options[0];
-    const offer = (step: TimedStep, next: number) => {
-      const state = key(step.point) + '/' + (next % period);
-      if (seen.has(state)) return;
-      seen.add(state);
-      queue.push({ point: step.point, at: next, depth: depth + 1, first: first ?? step });
-    };
-    if (depth + 1 >= remaining) continue;
-    for (const option of options) if (!equal(option.point, view.goal) && routeSafe(point, at, option.route)) {
-      offer(option, at + option.route.length * pitch);
-    }
-    if (Array.from({ length: waitTicks }, (_, tick) => safe(point[0], point[1], at + tick + 1)).every(Boolean)) {
-      offer({ point, route: [], wait: true }, at + waitTicks);
-    }
-  }
-  return null;
+  const firstExposure = (point: NativePoint, at: number, duration: number) => {
+    for (let i = 1; i <= duration; i++) if (!safe(point[0], point[1], at + i)) return at + i;
+    return null;
+  };
+  const plan = scheduledRoute<NativePoint, TimedStep>({
+    start: view.actor, now: elapsed, period, remaining, identity: key, limit: 4000,
+    accepts: point => equal(point, view.goal),
+    *advance(point, at) {
+      const id = key(point);
+      let options = ordered.get(id);
+      if (!options) {
+        options = [...routes(point).values()].filter(route => route.route.length && toExit.has(key(route.point)))
+          .sort((a, b) => toExit.get(key(a.point))!.route.length - toExit.get(key(b.point))!.route.length);
+        ordered.set(id, options);
+      }
+      for (const action of options) {
+        if (equal(action.point, action.route.at(-1)!) && routeSafe(point, at, action.route))
+          yield { to: action.point, duration: action.route.length * pitch, action };
+      }
+      if (waitTicks > 0 && firstExposure(point, at, waitTicks) === null) {
+        yield { to: point, duration: waitTicks, action: { point, route: [], wait: true } };
+      }
+    },
+  });
+  if (!plan?.first) return null;
+  let at = elapsed, origin = view.actor;
+  const legs=plan.steps.slice(0,maximumCommittedActions).map((step,index)=>{
+    const direct = ordered.get(key(origin))?.find(option => key(option.point) === goalKey);
+    const suffix = plan.steps.slice(index);
+    const comparison = direct && suffix.length>1 && !suffix.some(s=>s.wait)
+      ? compareTimedReturn({
+        departure: key(origin), now: at, period, remaining:remaining-index, waitTicks,
+        steps: suffix.map(s=>s.route.map(key)), direct: direct.route.map(key), tickPerStep: pitch,
+        interrupted: duration => firstExposure(origin, at, duration),
+      }) : undefined;
+    const through=at+(step.wait?waitTicks:step.route.length*pitch);
+    const leg={origin,at,through,point:step.point,route:step.route,...(step.wait?{wait:true as const}:{}),
+      ...(comparison ? {comparison} : {})};
+    origin=step.point;
+    at=through;
+    return leg;
+  });
+  return { first: plan.first, commands: plan.depth, arrival: plan.tick, legs };
+}
+
+export type TimedLeg = NonNullable<ReturnType<typeof planLightTiming>>['legs'][number];
+
+export function searchLightTiming(...input: Parameters<typeof planLightTiming>): TimedStep | null {
+  return planLightTiming(...input)?.first ?? null;
 }

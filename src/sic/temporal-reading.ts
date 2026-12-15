@@ -93,7 +93,12 @@ export function temporalReading(choice: CapturedChoiceRationale, command: Comman
   const [left,top,right,bottom]=s.litBox;
   if (left<0 || top<0 || right>=width || bottom>=height || left>right || top>bottom) return;
   const focus=before[top]!.findIndex((ink,x)=>x>=left && x<=right && ink===s.light);
-  if (focus<0) return;
+  // Later clicks share the original board reference. Its lit region may have
+  // moved. Require the full predicted mask at this instant, already checked
+  // above. Only an actual sample uses the location of the original light.
+  const plan=f.timingPlan;
+  if (plan && (!clock?.period || plan.start!==clock.elapsed || f.transitFrames===undefined || plan.through!==clock.elapsed+f.transitFrames)) return;
+  if (focus<0 && !(plan?.projected && f.kind==='timed_route' && before.some(row=>row.includes(s.light)))) return;
   const source=at(s.actor);
   const waiting=f.kind==='sample';
   const returned=!!after && board(after) && !!frames?.length && frames.every(board) && same(frames.at(-1),after);

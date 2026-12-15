@@ -49,6 +49,7 @@ export function scheduledRoute<S, A>(problem: ClockProblem<S, A>) {
       depth: last.depth,
       tick: last.tick,
       first: chain[1]?.action ?? null,
+      steps: chain.slice(1).map((n) => n.action!),
       ...(delay ? { delay } : {}),
     };
   }
@@ -71,4 +72,62 @@ export function scheduledRoute<S, A>(problem: ClockProblem<S, A>) {
       queue.push(node);
     }
   }
+}
+
+// A crossing inside a command is not an additional decision point.
+// Compare only an identical residual route over the same useful state.
+// The reader certifies that each step has the stated duration and that
+// stationary commands preserve every non-temporal resource being compared.
+export function compareTimedReturn(input: {
+  departure: string;
+  now: number;
+  period: number;
+  remaining: number;
+  steps: readonly (readonly string[])[];
+  direct: readonly string[];
+  tickPerStep: number;
+  waitTicks: number;
+  interrupted: (duration: number) => number | null;
+}) {
+  const { departure, now, period, remaining, steps, direct, tickPerStep, waitTicks, interrupted } = input;
+  if (
+    !departure ||
+    !direct.length ||
+    !steps.length ||
+    steps.some((s) => !s.length || s.some((p) => !p)) ||
+    ![now, period, remaining, tickPerStep, waitTicks].every((n) => Number.isSafeInteger(n) && n >= 0) ||
+    !period ||
+    !tickPerStep ||
+    steps.length > remaining
+  )
+    return;
+  const route = steps.flat();
+  const index = route.length - direct.length;
+  if (index < 1 || route[index - 1] !== departure || direct.some((v, i) => v !== route[index + i])) return;
+  const elapsed = index * tickPerStep,
+    arrival = now + route.length * tickPerStep;
+  if (!Number.isSafeInteger(arrival)) return;
+  let boundary = 0;
+  const crossing = steps.findIndex((s) => (boundary += s.length) >= index) + 1;
+  const result = {
+    elapsed,
+    before: now % period,
+    after: (now + elapsed) % period,
+    crossing,
+    inside: boundary !== index,
+    arrival,
+    commands: steps.length,
+  };
+  if (!waitTicks || elapsed % waitTicks) return { ...result, alternative: 'unavailable' as const };
+  const waits = elapsed / waitTicks;
+  const blocked = interrupted(elapsed);
+  if (blocked !== null) {
+    if (!Number.isSafeInteger(blocked) || blocked <= now || blocked > now + elapsed) return;
+    return { ...result, waits, alternative: 'interrupted' as const, blocked };
+  }
+  return {
+    ...result,
+    waits,
+    alternative: waits + 1 > remaining ? ('over-budget' as const) : ('possible' as const),
+  };
 }
