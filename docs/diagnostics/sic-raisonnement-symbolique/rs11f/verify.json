@@ -1,0 +1,136 @@
+{
+  "plans": [
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      2,
+      "ACTION4"
+    ],
+    [
+      3,
+      "ACTION4"
+    ],
+    [
+      4,
+      "ACTION4"
+    ],
+    [
+      5,
+      "ACTION3 ACTION2 ACTION2 ACTION3 ACTION3"
+    ],
+    [
+      10,
+      "ACTION5"
+    ],
+    [
+      11,
+      "ACTION4 ACTION4"
+    ],
+    [
+      13,
+      "ACTION2"
+    ],
+    [
+      14,
+      "ACTION2 ACTION2 ACTION4 ACTION4 ACTION4"
+    ],
+    [
+      19,
+      "ACTION1 ACTION4 ACTION2 ACTION4"
+    ],
+    [
+      23,
+      "ACTION5"
+    ],
+    [
+      24,
+      "ACTION1 ACTION1"
+    ],
+    [
+      26,
+      "ACTION1"
+    ],
+    [
+      27,
+      "ACTION1 ACTION1 ACTION1"
+    ]
+  ],
+  "learned": [
+    3
+  ],
+  "reuse": [
+    4,
+    14,
+    15,
+    16,
+    17,
+    18,
+    27,
+    28,
+    29
+  ],
+  "attempts": [
+    [
+      2,
+      "connect"
+    ],
+    [
+      3,
+      "transmit"
+    ],
+    [
+      4,
+      "transmit"
+    ],
+    [
+      10,
+      "transform"
+    ],
+    [
+      13,
+      "connect"
+    ],
+    [
+      14,
+      "transmit"
+    ],
+    [
+      15,
+      "transmit"
+    ],
+    [
+      16,
+      "transmit"
+    ],
+    [
+      17,
+      "transmit"
+    ],
+    [
+      18,
+      "transmit"
+    ],
+    [
+      23,
+      "transform"
+    ],
+    [
+      26,
+      "connect"
+    ],
+    [
+      27,
+      "transmit"
+    ],
+    [
+      28,
+      "transmit"
+    ],
+    [
+      29,
+      "transmit"
+    ]
+  ]
+}

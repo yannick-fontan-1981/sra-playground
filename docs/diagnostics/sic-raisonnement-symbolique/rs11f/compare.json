@@ -1,0 +1,287 @@
+{
+  "levels": 244,
+  "actions": 11162,
+  "unchanged": 35,
+  "rows": [
+    {
+      "code": "AR25",
+      "before": 8,
+      "levels": 8,
+      "actions": 255,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "CGWL",
+      "before": 6,
+      "levels": 6,
+      "actions": 167,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "COLM",
+      "before": 6,
+      "levels": 6,
+      "actions": 103,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "DC22",
+      "before": 6,
+      "levels": 6,
+      "actions": 630,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "ESCT",
+      "before": 6,
+      "levels": 6,
+      "actions": 118,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "ETAG",
+      "before": 6,
+      "levels": 6,
+      "actions": 274,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "EVAS",
+      "before": 6,
+      "levels": 6,
+      "actions": 86,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "FUIT",
+      "before": 6,
+      "levels": 6,
+      "actions": 182,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "GABA",
+      "before": 6,
+      "levels": 6,
+      "actions": 447,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "GRAV",
+      "before": 6,
+      "levels": 6,
+      "actions": 80,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "HANO",
+      "before": 4,
+      "levels": 4,
+      "actions": 60,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "LF52",
+      "before": 10,
+      "levels": 10,
+      "actions": 713,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "LKEY",
+      "before": 6,
+      "levels": 6,
+      "actions": 119,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "LS20",
+      "before": 7,
+      "levels": 7,
+      "actions": 393,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "PORT",
+      "before": 6,
+      "levels": 6,
+      "actions": 116,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "PRSM",
+      "before": 6,
+      "levels": 6,
+      "actions": 26,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SB26",
+      "before": 8,
+      "levels": 8,
+      "actions": 124,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SIGN",
+      "before": 6,
+      "levels": 6,
+      "actions": 271,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SK48",
+      "before": 8,
+      "levels": 8,
+      "actions": 348,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SNAR",
+      "before": 6,
+      "levels": 6,
+      "actions": 163,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SPOR",
+      "before": 6,
+      "levels": 6,
+      "actions": 119,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS01",
+      "before": 8,
+      "levels": 8,
+      "actions": 444,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS02",
+      "before": 8,
+      "levels": 8,
+      "actions": 546,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS03",
+      "before": 8,
+      "levels": 8,
+      "actions": 491,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS04",
+      "before": 8,
+      "levels": 8,
+      "actions": 443,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS05",
+      "before": 8,
+      "levels": 8,
+      "actions": 393,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS06",
+      "before": 8,
+      "levels": 8,
+      "actions": 405,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS07",
+      "before": 8,
+      "levels": 8,
+      "actions": 549,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS08",
+      "before": 8,
+      "levels": 8,
+      "actions": 463,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS09",
+      "before": 8,
+      "levels": 8,
+      "actions": 739,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS10",
+      "before": 8,
+      "levels": 8,
+      "actions": 562,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "SS11",
+      "before": 8,
+      "levels": 8,
+      "actions": 325,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "VOIS",
+      "before": 6,
+      "levels": 6,
+      "actions": 196,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "WA30",
+      "before": 9,
+      "levels": 9,
+      "actions": 613,
+      "delta": 0,
+      "same": true
+    },
+    {
+      "code": "WEAV",
+      "before": 6,
+      "levels": 6,
+      "actions": 199,
+      "delta": 0,
+      "same": true
+    }
+  ]
+}

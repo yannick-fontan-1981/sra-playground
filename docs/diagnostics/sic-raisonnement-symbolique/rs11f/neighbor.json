@@ -1,0 +1,104 @@
+{
+  "actions": [
+    {
+      "input": "ACTION1",
+      "match": true,
+      "contact": 0,
+      "role": "outline/258",
+      "at": 194
+    }
+  ],
+  "pose": {
+    "active": 0,
+    "actors": [
+      258,
+      323,
+      386
+    ],
+    "bodies": [
+      194,
+      259,
+      450
+    ]
+  },
+  "goals": [
+    {
+      "at": 516,
+      "ink": 14
+    },
+    {
+      "at": 522,
+      "ink": 13
+    }
+  ],
+  "readings": [
+    "target"
+  ],
+  "stop": "plan",
+  "end": {
+    "active": 0,
+    "actors": [
+      194,
+      323,
+      386
+    ],
+    "bodies": [
+      130,
+      259,
+      450
+    ]
+  },
+  "goalsAfter": [
+    {
+      "at": 516,
+      "ink": 14
+    },
+    {
+      "at": 522,
+      "ink": 13
+    },
+    {
+      "at": 258,
+      "ink": 14
+    }
+  ],
+  "surfaces": [
+    [
+      259,
+      "0000001100000000110000000"
+    ],
+    [
+      261,
+      "0000001110010100111000000"
+    ],
+    [
+      328,
+      "0000001110010100111000000"
+    ],
+    [
+      330,
+      "0000001100000100001000000"
+    ]
+  ],
+  "expected": "0000001110010100111000000",
+  "passages": [],
+  "separateControl": {
+    "body": 259,
+    "other": 195,
+    "readDirections": [
+      64
+    ],
+    "before": [
+      "dddddd00dddddddd00ddddddd",
+      "11111111111111111d1111d11",
+      "eeeeee111ee111ee111eeeeee",
+      "1111111111111111111111111"
+    ],
+    "after": [
+      "dddddd00dddddddd00ddddddd",
+      "11111111111111111d1111d11",
+      "eeeeee11dde111ee11ddeeeee",
+      "1111111111111111111111111"
+    ]
+  }
+}
