@@ -26,6 +26,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10Q · P03 et P08](../rs10q/README.md) · HOLE retrouve les six légendes après permutation des axes. Deux transferts par empreinte identique. GARE garde uniquement le masque réellement observé pour huit analogies. Les deux reflets restent bloqués au L1 malgré les réceptions confirmées.
 
+[RS-10R · P20, P32 et P02](../rs10r/README.md) · Une commande inconnue peut départager deux prédictions et limiter le déplacement prévu. Sur GARE, 17 réponses mesurées. Les deux comparaisons isolées suffisent tour à tour à retrouver le choix, selon la situation.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

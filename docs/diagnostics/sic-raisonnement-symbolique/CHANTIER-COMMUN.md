@@ -286,7 +286,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10Q · Retrouver le rôle d’une forme identique](rs10q/README.md)** · P03 retrouve la légende de HOLE après échange des axes, 6 crédits en 78 clics. P08 rassemble deux nouvelles séries en reflet. Sur GARE, il retire neuf justifications erronées sans changer les huit points retenus. Six crédits en 56 gestes en vue ordinaire. Les deux reflets échouent au L1.
 
-**Priorité · RS-10R** · Sur GARE, comparer les sondes par ce qu’elles permettent d’apprendre, leur portée et l’indépendance des commandes. Relier C13 et C15 à P20 et P32. Viser le L1 des deux reflets, conserver les six crédits ordinaires et distinguer les réceptions testées des connaissances de mouvement.
+**[RS-10R · Comment choisir le premier contrôle à tester ?](rs10r/README.md)** · Sur GARE, C13 et C15 interviennent dans 17 expériences de portée et changent 8 choix. Les deux reflets passent de zéro à six crédits. Le parcours ordinaire demande 55 gestes au lieu de 56. Sur la transposition réservée, le L3 reste en échec après deux crédits.
+
+**Priorité · RS-10S** · Expliquer l’absence de transfert sur les rails perpendiculaires de GARE au L3. Comparer les commandes et les effets avant et après permutation des axes. Établir où C16 et C13 peuvent départager des modèles de réponse, avec vérification du premier retour utile.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

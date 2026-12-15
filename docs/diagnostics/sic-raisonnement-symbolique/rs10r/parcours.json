@@ -1,0 +1,485 @@
+[
+  {
+    "code": "GARE",
+    "name": "native",
+    "revision": "f91301c5a54becdb31fc4f616cd5aca9bb15654a",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 55,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 5021,
+        "hash": "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 8,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4269,
+        "hash": "fc79dd220111cac11ef554ccbb3b43ff987dc0398c8d13bc7c0d3039b382666b"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 2,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 620,
+        "hash": "c0824b40c3f07b295ff0f1612b626eb8f2f2c909c92510eea6ad6ef39310b64c"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 9563,
+        "hash": "d162dd92043a7ec8bba963073d16a53c2ceb833d74f3891584db3fbe4f11990b"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 16,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 7546,
+        "hash": "0876880afc0e08b7d034808d38c1722eb3c2fc7f2bd2bd0e37d7672300adf250"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2416,
+        "hash": "045fbcedf83ae788126bbd994e521c6d97a571bbc7f6414c766605e7487a581c"
+      }
+    ],
+    "trace": "045fbcedf83ae788126bbd994e521c6d97a571bbc7f6414c766605e7487a581c",
+    "counts": {
+      "C13": 7,
+      "C15": 4,
+      "C01": 6,
+      "C24": 6,
+      "C16": 3
+    },
+    "decisions": 55,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 8,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 16,
+        "interrupted": 0
+      },
+      {
+        "starts": 6,
+        "interrupted": 0
+      }
+    ],
+    "probes": [
+      {
+        "order": 1,
+        "original": "ACTION6:4,23",
+        "selected": "ACTION6:4,23",
+        "reach": 5,
+        "distance": 5
+      },
+      {
+        "order": 2,
+        "original": "ACTION6:44,13",
+        "selected": "ACTION6:44,13",
+        "reach": 35,
+        "distance": 20
+      },
+      {
+        "order": 8,
+        "original": "ACTION6:6,13",
+        "selected": "ACTION6:59,23",
+        "reach": 5,
+        "distance": 5
+      },
+      {
+        "order": 9,
+        "original": "ACTION6:6,13",
+        "selected": "ACTION6:6,13",
+        "reach": 10,
+        "distance": 10
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "mirror",
+    "revision": "f91301c5a54becdb31fc4f616cd5aca9bb15654a",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 55,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4449,
+        "hash": "3eb29aba0e8d470a25124d8f1558f19f9f7911f42217192e178c2a0880df7257"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 9,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4829,
+        "hash": "e092109eb143142809b40219cddf324b6141bae567770b184a9f097b76425c00"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 2,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 635,
+        "hash": "a6e3f24f41631f94a3c94dd285ea2d03eb33f28310d01b5ff98a85eb9dfeaf22"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 14,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 5580,
+        "hash": "0861818774a6b6c71e024f978be44ce6c89dd2a85a46399b200a36ae866aa92a"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 17,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 7150,
+        "hash": "70bb93eba683d4d1519a8fca80a10a702b1feb80633f29a00f9f802c1c359e4c"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2340,
+        "hash": "556e0abac971a1d68dc779774602e14f61b7458d564de9c96fef9126a8443d88"
+      }
+    ],
+    "trace": "556e0abac971a1d68dc779774602e14f61b7458d564de9c96fef9126a8443d88",
+    "counts": {
+      "C13": 9,
+      "C15": 4,
+      "C01": 6,
+      "C24": 6,
+      "C16": 5
+    },
+    "decisions": 55,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 9,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 14,
+        "interrupted": 0
+      },
+      {
+        "starts": 17,
+        "interrupted": 0
+      },
+      {
+        "starts": 6,
+        "interrupted": 0
+      }
+    ],
+    "probes": [
+      {
+        "order": 1,
+        "original": "ACTION6:16,23",
+        "selected": "ACTION6:59,23",
+        "reach": 5,
+        "distance": 5
+      },
+      {
+        "order": 2,
+        "original": "ACTION6:19,13",
+        "selected": "ACTION6:19,13",
+        "reach": 35,
+        "distance": 20
+      },
+      {
+        "order": 8,
+        "original": "ACTION6:4,23",
+        "selected": "ACTION6:4,23",
+        "reach": 5,
+        "distance": 5
+      },
+      {
+        "order": 9,
+        "original": "ACTION6:14,13",
+        "selected": "ACTION6:56,13",
+        "reach": 10,
+        "distance": 5
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "vertical",
+    "revision": "f91301c5a54becdb31fc4f616cd5aca9bb15654a",
+    "reason": "target_levels_completed",
+    "credits": 6,
+    "actions": 54,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4623,
+        "hash": "672f40bbf32d0a174e8bed9f0b2d1c68e6534924f2022d46d197287c3f5872a5"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 8,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4393,
+        "hash": "7980fef9733c550b1e9e76092e64a082fbe8c77a9c680e253327888f7d8ca1ec"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 2,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 630,
+        "hash": "307ed4f69a564f6a7eb83beb20211c64274f44f78fd99bd7626e7898aea643fd"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 13,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 5742,
+        "hash": "ab4dc06098c47b0fcc3bcef0f8f1271176e20feb0613b401feedc7b9f43f9c67"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 17,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 7172,
+        "hash": "b5099b43649b054becc66f2752d051a0014b6a3fa320892442de8c7f2b8b3248"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 2786,
+        "hash": "27f844de30cb83200bd483d01947d9137eb2956eff550921453141abbe5249c8"
+      }
+    ],
+    "trace": "27f844de30cb83200bd483d01947d9137eb2956eff550921453141abbe5249c8",
+    "counts": {
+      "C13": 7,
+      "C15": 4,
+      "C01": 6,
+      "C24": 6,
+      "C16": 3
+    },
+    "decisions": 54,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 8,
+        "interrupted": 0
+      },
+      {
+        "starts": 2,
+        "interrupted": 0
+      },
+      {
+        "starts": 13,
+        "interrupted": 0
+      },
+      {
+        "starts": 17,
+        "interrupted": 0
+      },
+      {
+        "starts": 7,
+        "interrupted": 0
+      }
+    ],
+    "probes": [
+      {
+        "order": 1,
+        "original": "ACTION6:4,40",
+        "selected": "ACTION6:4,40",
+        "reach": 5,
+        "distance": 5
+      },
+      {
+        "order": 2,
+        "original": "ACTION6:44,40",
+        "selected": "ACTION6:44,50",
+        "reach": 35,
+        "distance": 20
+      },
+      {
+        "order": 8,
+        "original": "ACTION6:6,50",
+        "selected": "ACTION6:59,40",
+        "reach": 5,
+        "distance": 5
+      },
+      {
+        "order": 9,
+        "original": "ACTION6:6,50",
+        "selected": "ACTION6:6,50",
+        "reach": 10,
+        "distance": 10
+      }
+    ]
+  },
+  {
+    "code": "GARE",
+    "name": "transpose",
+    "revision": "f91301c5a54becdb31fc4f616cd5aca9bb15654a",
+    "reason": "level_action_budget",
+    "credits": 2,
+    "actions": 95,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 7,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4220,
+        "hash": "8ecb9a1bcbfc32172fa82ec713310fb0358e692b9defdc8ac425413567e7b663"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 8,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 4000,
+        "hash": "f45ac7b0ec0b13216ef533674d290805bdd91af7671aeb6a71286f6e9bd7d7f1"
+      },
+      {
+        "level": 3,
+        "won": false,
+        "actions": 80,
+        "limit": 80,
+        "cap": 90000,
+        "ms": 38667,
+        "hash": "a75ed598fcaa08867577ae85e0b1df45f3c2c9054472208d95aa8a6290c8e615"
+      }
+    ],
+    "trace": "a75ed598fcaa08867577ae85e0b1df45f3c2c9054472208d95aa8a6290c8e615",
+    "counts": {
+      "C13": 66,
+      "C15": 5,
+      "C01": 6,
+      "C24": 6
+    },
+    "decisions": 95,
+    "byLevel": [
+      {
+        "starts": 7,
+        "interrupted": 0
+      },
+      {
+        "starts": 8,
+        "interrupted": 0
+      },
+      {
+        "starts": 80,
+        "interrupted": 0
+      }
+    ],
+    "probes": [
+      {
+        "order": 1,
+        "original": "ACTION6:13,44",
+        "selected": "ACTION6:23,4",
+        "reach": 5,
+        "distance": 5
+      },
+      {
+        "order": 2,
+        "original": "ACTION6:13,44",
+        "selected": "ACTION6:13,44",
+        "reach": 35,
+        "distance": 20
+      },
+      {
+        "order": 8,
+        "original": "ACTION6:13,6",
+        "selected": "ACTION6:23,59",
+        "reach": 5,
+        "distance": 5
+      },
+      {
+        "order": 9,
+        "original": "ACTION6:13,6",
+        "selected": "ACTION6:13,6",
+        "reach": 10,
+        "distance": 10
+      },
+      {
+        "order": 16,
+        "original": "ACTION6:13,9",
+        "selected": "ACTION6:43,4",
+        "reach": 5,
+        "distance": 5
+      }
+    ]
+  }
+]
