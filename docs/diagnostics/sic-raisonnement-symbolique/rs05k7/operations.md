@@ -6,6 +6,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10G · Fréquence des 32 calculs sur 111 jeux](../rs10g/BILAN.md) · P07 et P14 restent hors des traces de ce catalogue. P14 est observé sur SS11. La présence de P28 à chaque geste appelle le contrôle séparé des interruptions.
 
+[RS-10H · P32 et le dernier usage](../rs10h/README.md) · Sur SS10, la comparaison utilise le coût du trajet complet et une borne favorable à l’expérience. Vérifier séparément les changements d’occupant et la continuité du signal sous P14.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

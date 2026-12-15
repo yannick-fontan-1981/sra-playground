@@ -207,6 +207,7 @@ const lines = [
   '- [10E · P24 et C12](../rs10e/README.md) · À rythme identique le retrait de la phase arrête SIGN en L4 et SMLP en L5. Avec la phase, les douze niveaux gardent leurs 330 gestes.',
   '- [10F · P25, C11 et C24](../rs10f/README.md) · Les 75 lectures qualifiées relient 25 placements et 69 contributions antérieures à leurs origines. Le retrait d’une preuve coûte cinq gestes à MOTO et bloque WEAV L2 dans son budget.',
   '- [10G · Table des 28 cohérences et des 32 principes](../rs10g/BILAN.md) · 111 jeux et 720 crédits en 19 558 gestes. 25 ouvertures avant décision, 10 cohérences liées, 5 sensibles aux retraits. 30 calculs observés. Les colonnes historiques de 06M sont conservées.',
+  '- [10H · C08, C25, C13 et P32](../rs10h/README.md) · SS10 L2 coûte 61 gestes avec les appuis vérifiés et 85 en retirant le lien de C25 pendant la comparaison. P07 conserve la fermeture après une annulation. Deux changements de vue conservent le coût de 61.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

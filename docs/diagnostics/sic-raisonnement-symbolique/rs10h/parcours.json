@@ -1,0 +1,270 @@
+[
+  {
+    "revision": "fd436a37591815daec0de3740527845285fdb818",
+    "mode": "ordinary",
+    "trace": "29bd9c06cf055a8318f421fdbdfbeb2bc79d1b3f4132a4fda7a27253410512bc",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 73,
+        "limit": 160,
+        "ms": 22202,
+        "cap": 270000,
+        "hash": "6972e66304f317c49feacd0f5e4670b5e13ff4e21eb4a2d3598c42c7cd5c0c63"
+      },
+      {
+        "level": 2,
+        "actions": 61,
+        "limit": 160,
+        "ms": 14786,
+        "cap": 270000,
+        "hash": "29bd9c06cf055a8318f421fdbdfbeb2bc79d1b3f4132a4fda7a27253410512bc"
+      }
+    ],
+    "actions": 134,
+    "tickets": 134,
+    "undo": 0,
+    "roles": [
+      43,
+      16,
+      2
+    ],
+    "first": 120,
+    "through": 13,
+    "entry": {
+      "id": 6,
+      "data": {
+        "x": 18,
+        "y": 24
+      }
+    },
+    "projected": 15,
+    "cuts": 12,
+    "interventions": [
+      {
+        "order": 85,
+        "rules": [
+          "C08"
+        ],
+        "question": "press/11,38,13,40/41,29,43,31",
+        "matched": true
+      },
+      {
+        "order": 119,
+        "rules": [
+          "C08"
+        ],
+        "question": "press/38,38,40,40/41,29,43,31",
+        "matched": true
+      }
+    ],
+    "after": []
+  },
+  {
+    "revision": "fd436a37591815daec0de3740527845285fdb818",
+    "mode": "C25",
+    "trace": "1bf1c7dec87b6825747461da3c37db87dba1aed0141a922cc983a3b4f974dc3b",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 73,
+        "limit": 160,
+        "ms": 21905,
+        "cap": 270000,
+        "hash": "6972e66304f317c49feacd0f5e4670b5e13ff4e21eb4a2d3598c42c7cd5c0c63"
+      },
+      {
+        "level": 2,
+        "actions": 85,
+        "limit": 160,
+        "ms": 18022,
+        "cap": 270000,
+        "hash": "1bf1c7dec87b6825747461da3c37db87dba1aed0141a922cc983a3b4f974dc3b"
+      }
+    ],
+    "actions": 158,
+    "tickets": 157,
+    "undo": 1,
+    "roles": [
+      43,
+      16,
+      2
+    ],
+    "first": 120,
+    "through": 13,
+    "entry": {
+      "id": 6,
+      "data": {
+        "x": 18,
+        "y": 24
+      }
+    },
+    "projected": 15,
+    "cuts": 12,
+    "interventions": [
+      {
+        "order": 85,
+        "rules": [
+          "C08"
+        ],
+        "question": "press/11,38,13,40/41,29,43,31",
+        "matched": true
+      },
+      {
+        "order": 119,
+        "rules": [
+          "C08"
+        ],
+        "question": "press/38,38,40,40/41,29,43,31",
+        "matched": true
+      },
+      {
+        "order": 134,
+        "rules": [
+          "C08",
+          "C25",
+          "C13"
+        ],
+        "question": "release/contrast:243:223",
+        "matched": true
+      }
+    ],
+    "after": [
+      {
+        "order": 135,
+        "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:134:frame:8835cfe3037feeaf",
+        "observed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:135:frame:be65126e43607556",
+        "restored": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:136:frame:8835cfe3037feeaf",
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:86:frame:689f06b102b9b488",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:120:frame:f854757928b8bcbb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:135:frame:be65126e43607556",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:136:frame:8835cfe3037feeaf"
+        ],
+        "kind": "pressure:select:exit:0:232:175"
+      }
+    ]
+  },
+  {
+    "revision": "fd436a37591815daec0de3740527845285fdb818",
+    "mode": "mirror",
+    "trace": "489647cef97eebbee15629dfa4a8c6b2aec92b748bb7650c46632ba1186e2221",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 73,
+        "limit": 160,
+        "ms": 21406,
+        "cap": 270000,
+        "hash": "3bd303621159e747f76cb7c7e6b5e37de36af8e1c7807d9bc755cc163451bdf7"
+      },
+      {
+        "level": 2,
+        "actions": 61,
+        "limit": 160,
+        "ms": 14737,
+        "cap": 270000,
+        "hash": "489647cef97eebbee15629dfa4a8c6b2aec92b748bb7650c46632ba1186e2221"
+      }
+    ],
+    "actions": 134,
+    "tickets": 134,
+    "undo": 0,
+    "roles": [
+      43,
+      16,
+      2
+    ],
+    "first": 120,
+    "through": 13,
+    "entry": {
+      "id": 6,
+      "data": {
+        "x": 45,
+        "y": 24
+      }
+    },
+    "projected": 15,
+    "cuts": 12,
+    "interventions": [
+      {
+        "order": 85,
+        "rules": [
+          "C08"
+        ],
+        "question": "press/50,38,52,40/20,29,22,31",
+        "matched": true
+      },
+      {
+        "order": 119,
+        "rules": [
+          "C08"
+        ],
+        "question": "press/23,38,25,40/20,29,22,31",
+        "matched": true
+      }
+    ],
+    "after": []
+  },
+  {
+    "revision": "fd436a37591815daec0de3740527845285fdb818",
+    "mode": "transpose",
+    "trace": "534cbabfa3a4ebe3b956002f5d7d1a95c9c751bdfcbd102de227c8d15158a33d",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 77,
+        "limit": 160,
+        "ms": 21124,
+        "cap": 270000,
+        "hash": "f47e8cfc92698d55e8a71b640d7d567b79912f264685008132df42718ea42d22"
+      },
+      {
+        "level": 2,
+        "actions": 61,
+        "limit": 160,
+        "ms": 15935,
+        "cap": 270000,
+        "hash": "534cbabfa3a4ebe3b956002f5d7d1a95c9c751bdfcbd102de227c8d15158a33d"
+      }
+    ],
+    "actions": 138,
+    "tickets": 138,
+    "undo": 0,
+    "roles": [
+      43,
+      16,
+      2
+    ],
+    "first": 122,
+    "through": 13,
+    "entry": {
+      "id": 6,
+      "data": {
+        "x": 24,
+        "y": 18
+      }
+    },
+    "projected": 15,
+    "cuts": 12,
+    "interventions": [
+      {
+        "order": 89,
+        "rules": [
+          "C08"
+        ],
+        "question": "press/38,11,40,13/29,41,31,43",
+        "matched": true
+      },
+      {
+        "order": 121,
+        "rules": [
+          "C08"
+        ],
+        "question": "press/38,38,40,40/29,41,31,43",
+        "matched": true
+      }
+    ],
+    "after": []
+  }
+]

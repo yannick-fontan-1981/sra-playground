@@ -266,7 +266,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10G · Les 28 présuppositions et les 32 principes sur 111 jeux](rs10g/README.md)** · Les 720 crédits sont conservés en 19 558 gestes, dix de moins. Le lecteur ouvre 25 questions avant décision. Le registre relie 10 cohérences à des gestes, dont 8 ouvertes à la source du même plan. Cinq changent au moins un choix par retrait. Le [tableau](rs10g/BILAN.md) sépare ces indicateurs et les 30 calculs communs rencontrés sur 32.
 
-**Priorité · RS-10H** · C08 et C25. Suivre la dépendance d’un signal à l’appui, décider si un relâchement vaut son coût et contrôler le retour. Tester la réutilisation et la relève, dont P07 et P14, en conservant les autres connaissances.
+**[RS-10H · Faut-il vraiment relâcher cet appui ?](rs10h/README.md)** · C08 et C25 donnent à P32 deux possibilités de retour. Sur SS10 L2, le maintien coûte 61 gestes et le retrait de l’indice de lien dans le calcul en coûte 85, annulation comprise. Deux transformations conservent les 61 gestes. Les 5 460 vérifications de préfixes sont à parité avec une règle informée.
+
+**Priorité · RS-10I** · Sur SS05, chercher où C08 et C25 peuvent remplacer un jugement spécialisé sur le maintien et la libération. Refuser une relève affirmée sans contrôle du signal. Vérifier le transfert de la relation à un autre lecteur.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
