@@ -81,7 +81,7 @@ export async function relaySuffix(
   s: RelayState,
   remaining: number,
   constraints: {
-    rank: (z: RelayState) => number;
+    rank: (z: RelayState, active: number) => number;
     goal?: (z: RelayState) => boolean;
     permits?: (step: RelayStep) => boolean;
     nodes: number;
@@ -97,7 +97,7 @@ export async function relaySuffix(
       key: ({ z, i }) =>
         JSON.stringify([z.actors, z.reflectors, z.loads, z.supports, z.subjects, z.seated, i]),
       goal: ({ z }) => (goal ? goal(z) : m.goals.every((g) => z.actors.includes(g))),
-      rank: ({ z }) => rank(z),
+      rank: ({ z, i }) => rank(z, i),
       expand: function* ({ z, i }) {
         for (const step of relaySingleSteps(m, z))
           if (!permits || permits(step))
@@ -111,6 +111,19 @@ export async function relaySuffix(
     { gestures: remaining, nodes, width },
     host,
   );
+}
+
+export function conservedStock(s: RelayState, obs: Pick<AccessEvidence, 'source' | 'deposit'>) {
+  const { source } = obs;
+  const stock =
+    obs.deposit &&
+    expectationFor(
+      'C04',
+      source,
+      ['mesuré', 'stock', 'charges+appuis', String(s.loads.length + s.supports.length)],
+      ['transformation', 'déposer', 'stock'],
+    );
+  return stock;
 }
 
 // Under the current hypothesis, a positive contact and a support are both
@@ -156,14 +169,7 @@ export function relayRequirements(
     byCell.set(g.cell, site);
     evidence.set(site, [...(evidence.get(site) ?? []), link, opens]);
   }
-  const stock =
-    obs.deposit &&
-    expectationFor(
-      'C04',
-      source,
-      ['mesuré', 'stock', 'charges+appuis', String(s.loads.length + s.supports.length)],
-      ['transformation', 'déposer', 'stock'],
-    );
+  const stock = conservedStock(s, obs);
   if (stock)
     for (const site of m.water) {
       if (s.supports.includes(site)) continue;

@@ -4,6 +4,7 @@ import { continueHandover, startHandover } from './observed-handover.ts';
 import { readStraightExchange, retainStraightExchange } from './observed-exchange-range.ts';
 import { planExchange, exchangeSpan, checkExchange, type RangeInquiry } from './relay-range-inquiry.ts';
 import type { SpanReceipt } from './inner-voice-span.ts';
+import { planConstruction, checkConstruction, type Construction } from './relay-construction.ts';
 import { solveRequirements } from './relay-requirements.ts';
 import { prepareMaintenance, continueMaintenance, contactResult, testingContact, recordMaintenance, type Maintenance } from './relay-maintenance.ts';
 import {composeAccess,carries,type Access} from './coherence-access.ts';
@@ -2441,7 +2442,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
 
 
 type RelayField = {
-  requirements?:RangeInquiry|Maintenance|NonNullable<Awaited<ReturnType<typeof solveRequirements>>>['reason'];
+  requirements?:RangeInquiry|Maintenance|Construction|NonNullable<Awaited<ReturnType<typeof solveRequirements>>>['reason'];
   access?:Access;
   relationEvidence?:string[];
   cargoGlyph?:string;
@@ -2668,17 +2669,17 @@ async function prepareReflectedExchange(scene:Scene,h:History,o:NativeObservatio
 // their reaction and the continuation remain conditional on physical returns.
 async function prepareSeparatedAccess(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution){
   const shape=h.shape, support=h.transfer?.support, trigger=h.transfer?.triggerEvidence;
-  if(!shape||!support?.subject||!trigger||!h.trigger||h.reflectionTried||h.relay?.length||
+  if(!shape||!support?.subject||h.reflectionTried||h.relay?.length||
     scene.actors.length!==2||scene.goals.length!==2||scene.plates.length||!h.available?.includes('ACTION6'))return;
   const pushers=shape.inks.filter(i=>h.roles[i]?.verifiedPush), pullers=shape.inks.filter(i=>h.roles[i]?.pull);
   if(pushers.length!==1||pullers.length!==1||pushers[0]===pullers[0])return;
   const mirrors=relayReflectors(scene);
-  if(mirrors.length!==1)return;
+  if(mirrors.length>1||mirrors.length&&(!trigger||!h.trigger))return;
   const dirs=shape.inks.map(i=>observedDirections(h,i));
   if(dirs.some(ds=>ds.length!==4))return;
   const push=h.roles[pushers[0]!]!.verifiedPush!,pull=h.roles[pullers[0]!]!.pull!;
   const field:RelayField={floor:[],water:[],waterInks:{},plate:null,gates:[],goals:scene.goals.map(encode),
-    arms:mirrors.map(m=>m.arms),learnedMobility:true,relationEvidence:[support.evidence,trigger,push,pull,o.observation_ref]};
+    arms:mirrors.map(m=>m.arms),learnedMobility:true,relationEvidence:[support.evidence,...(mirrors.length?[trigger!]:[]),push,pull,o.observation_ref]};
   // Rebind the measured surface, so a projected plus hiding the water
   // does not get counted as a new support.
   const imprint=support.pattern.map(ink=>o.palette?o.palette.indexOf(ink):Number(ink));
@@ -2686,12 +2687,13 @@ async function prepareSeparatedAccess(scene:Scene,h:History,o:NativeObservation,
   field.mobileSupportImprint=imprint.join(',');
   const unknown:Tile[]=[];
   for(const [cell,tile] of scene.tiles){
-    if(tile.plate||tile.gate)return;
+    if(tile.plate||tile.gate||!mirrors.length&&tile.preview)return;
     const p=encode(cell);
     if(tile.uniform&&tile.pixels[0]===shape.backing)continue;
     if(!tile.passable&&!tile.mirror&&!scene.goals.includes(cell)&&!scene.actors.some(a=>a.cell===cell)){
       const medium=tile.pixels.find(ink=>color(o,ink)===support.medium);
       if(medium!==undefined){
+        if(!mirrors.length&&!tile.uniform)return;
         field.water.push(p);field.waterInks[p]=medium;
         continue;
       }
@@ -2701,6 +2703,37 @@ async function prepareSeparatedAccess(scene:Scene,h:History,o:NativeObservation,
     }
     field.floor.push(p);
   }
+  if(!mirrors.length){
+    const memory=h.transfer,roster=memory?.verifiedRoster;
+    const axes=[1,-1,64,-64];
+    if(h.relayField||!field.cargoGlyph||unknown.length||!field.water.length||
+      !memory||!memory.goalColor||!roster?.observation||!support.evidence||
+      support.subject.length!==shape.pitch**2||imprint.length!==shape.pitch**2||
+      !compatibleRoles(o,memory)||memory.motif!==JSON.stringify([shape.pitch,shape.mask])||
+      shape.inks.length!==2||roster.colors.length!==shape.inks.length||
+      !shape.inks.every(i=>roster.colors.includes(color(o,i))&&h.roles[i]?.moved)||
+      scene.goals.some(c=>color(o,scene.tiles.get(c)!.pixels[0]!)!==memory.goalColor)||
+      dirs.some(ds=>new Set(ds.map(d=>d.action)).size!==4||ds.some(d=>!d.evidence||!axes.includes(toAxis(d.axis)))||
+        new Set(ds.map(d=>toAxis(d.axis))).size!==4))return;
+    const pose=relayPose(scene,{...h,relayField:field});
+    if(!pose||!pose.loads.length||pose.supports.length)return;
+    field.relationEvidence!.push(roster.observation,...dirs.flatMap(ds=>ds.map(d=>d.evidence)));
+    // The number carried by one push is a hypothesis, not a learned capacity.
+    // Each displacement, including a push through another actor, is checked.
+    const model:RelayModel={floor:new Set(field.floor),water:new Set(field.water),goals:field.goals,
+      arms:[],gates:[],plate:null,trigger:'',allowIntermediatePeerPush:true,
+      activeActor:shape.inks.indexOf(scene.active.ink),
+      controls:dirs.map(ds=>axes.map(axis=>({axis,action:ds.find(d=>toAxis(d.axis)===axis)!.action}))),
+      capacity:shape.inks.map(i=>i===pushers[0]?pose.loads.length+1:0),
+      pull:shape.inks.map(i=>i===pullers[0])};
+    h.reflectionTried=true;
+    const plan=await planConstruction(model,pose,{source:o.observation_ref,deposit:support.evidence,push,pull},remaining,execution);
+    if(!plan)return;
+    field.requirements=plan.reason;
+    h.relayField=field;h.relay=plan.route;
+    return;
+  }
+  if(!h.trigger)return;
   if(!field.cargoGlyph||unknown.length<2||unknown.some(t=>t.uniform||tileKey(t)!==tileKey(unknown[0])))return;
   const glyph=unknown[0]!;
   field.subjectPatterns=[{glyph:tileKey(glyph),interior:inset(glyph.pixels,shape.pitch)}];
@@ -8523,6 +8556,12 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           proceed=checkExchange(range,step.relay,new Set(field.water),b.observation_ref,a.observation_ref,
             sameRelayPose(read,step.relay.after),sameRelayPose(read,step.relay.before));
           if(proceed&&range.observed.length>n)field.relationEvidence!.push(a.observation_ref);
+        }
+        const reason=h.relayField?.requirements;
+        if(reason&&'construction' in reason){
+          const n=reason.construction.receipts.length;
+          proceed=checkConstruction(reason,step.relay,relayPose(after,h),b.observation_ref,a.observation_ref);
+          if(proceed&&reason.construction.receipts.length>n)h.relayField!.relationEvidence!.push(a.observation_ref);
         }
         const interrupted=maintenance?.watch?.evidence.labels.some(t=>t.interruption===a.observation_ref);
         if(proceed&&!interrupted&&relayAgreement(after,h,step.relay.after,policy,'after',step.relay)&&!maintenance?.release?.reopen){

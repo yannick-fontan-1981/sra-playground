@@ -42,6 +42,51 @@ export function measuredDirections(
   return directions;
 }
 
+const axes = [-64, 64, -1, 1];
+// Minimum number of missing floor cells on a walk. Purchased supports
+// belong to floor even when their original substrate is still in water.
+export function missingFloorCosts(
+  floor: ReadonlySet<number>,
+  water: ReadonlySet<number>,
+  roots: readonly number[],
+) {
+  const costs = new Map(roots.map((g) => [g, 0])),
+    queue = [...roots];
+  for (let i = 0; i < queue.length; i++) {
+    const at = queue[i]!;
+    for (const d of axes) {
+      const cell = at + d;
+      if (
+        (Math.abs(d) === 1 && Math.floor(at / 64) !== Math.floor(cell / 64)) ||
+        (!floor.has(cell) && !water.has(cell))
+      )
+        continue;
+      const cost = costs.get(at)! + Number(!floor.has(cell));
+      if (cost >= (costs.get(cell) ?? Infinity)) continue;
+      costs.set(cell, cost);
+      queue.push(cell);
+    }
+  }
+  return costs;
+}
+
+// In any tree connecting three terminals, the three paths meet at one
+// junction. Count its price only once. This is exact for the relaxed walk,
+// a lower bound for delivery with obstacles and orientation constraints.
+export function missingFloorForPair(
+  floor: ReadonlySet<number>,
+  water: ReadonlySet<number>,
+  origin: number,
+  goals: readonly number[],
+) {
+  if (goals.length !== 2 || ![origin, ...goals].every((t) => floor.has(t))) return Infinity;
+  const [a, b, c] = [origin, ...goals].map((t) => missingFloorCosts(floor, water, [t]));
+  let best = Infinity;
+  for (const [p, d] of a!)
+    best = Math.min(best, d + (b!.get(p) ?? Infinity) + (c!.get(p) ?? Infinity) - 2 * Number(!floor.has(p)));
+  return best;
+}
+
 // A dry component is a milestone only when reaching it reduces the minimum
 // number of unsupported cells between each carrier and a destination.
 // A new floating support can move again, so keep the original banks fixed.
@@ -52,20 +97,7 @@ export function nearerBank(
   actors: number[],
 ) {
   if (!water.size || !goals.length || !actors.length) return;
-  const costs = new Map(goals.map((g) => [g, 0])),
-    queue = [...goals],
-    axes = [-64, 64, -1, 1];
-  for (let i = 0; i < queue.length; i++) {
-    const at = queue[i]!;
-    for (const d of axes) {
-      const cell = at + d;
-      if (!floor.has(cell) && !water.has(cell)) continue;
-      const cost = costs.get(at)! + Number(water.has(cell));
-      if (cost >= (costs.get(cell) ?? Infinity)) continue;
-      costs.set(cell, cost);
-      queue.push(cell);
-    }
-  }
+  const costs = missingFloorCosts(floor, water, goals);
   const depth = costs.get(actors[0]!);
   if (!depth || actors.some((a) => costs.get(a) !== depth)) return;
   const shore = new Set([...floor].filter((n) => (costs.get(n) ?? Infinity) < depth));
