@@ -186,8 +186,11 @@ export function rankChoices(
   budget = Infinity,
   history?: string,
 ) {
-  const options = calculateOptions(scene, belief, policy, budget, history);
-  const report = selectProjection(scene, belief, policy, budget, options);
+  // The first effect depends on the visible offer and law, never on the
+  // continuation policy. Keep this table in display order, before ranking.
+  const initial = scene.offers.map((_,i) => belief.models.map(m => advance(scene,scene.values,i,m)));
+  const options = calculateOptions(scene, belief, policy, budget, initial, history);
+  const report = selectProjection(scene, belief, policy, budget, options, initial);
   if (belief.models.length < 2 || (policy !== 'adaptive' && policy !== 'reversible'))
     return { ...report, viability: null };
   // Compare moves under each law in isolation, then under the policy that
@@ -197,7 +200,7 @@ export function rankChoices(
   const views = belief.models.map((model, j) => {
     // Relabelled sides predicting the same transitions over the full set
     // of controls are one functional basis in this observation.
-    const basis = JSON.stringify(scene.offers.map((_, i) => advance(scene, scene.values, i, model)));
+    const basis = JSON.stringify(initial.map(outcomes => outcomes[j]!));
     const allowed = options.filter((o) => o.viable?.individual[j]).map((o) => available[o.index]!);
     return {
       history: context,
@@ -266,7 +269,8 @@ export function bindPreparedContrast(
     : undefined;
 }
 
-function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: number, history?: string) {
+type InitialEffects = readonly number[][][];
+function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: number, initial: InitialEffects, history?: string) {
   const { models } = belief;
   // The counters are both an effect and an observation. Consuming a
   // different button is still handled by the full continuation search.
@@ -303,22 +307,22 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
     let best: Value | undefined;
     for (let i = 0; i < scene.offers.length; i++)
       if (remaining & (1 << i)) {
-        const value = tryChoice(worlds, i, remaining, energy);
+        const next = worlds.map(w => ({ model:w.model, v:advance(scene,w.v,i,w.model) }));
+        const value = scoreAfter(next, i, remaining, energy);
         if (!best || better(value, best)) best = value;
       }
     memo.set(key, best!);
     return best!;
   }
-  function tryChoice(
-    worlds: World[],
+  function scoreAfter(
+    next: World[],
     index: number,
     remaining: number,
     energy: number,
     plan?: ExperimentProjection,
   ) {
-    const next = worlds.map((w) => ({ model: w.model, v: advance(scene, w.v, index, w.model) }));
     const live = next.filter((w) => !goal(scene, w.v));
-    const result = { wins: next.length - live.length, cost: worlds.length };
+    const result = { wins: next.length - live.length, cost: next.length };
     // One continuation per observable group. Retain a common continuation
     // if access to a distinguishing reading has not been established.
     const partition =
@@ -338,24 +342,19 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
   }
   const root = models.map((model) => ({ model, v: scene.values }));
   const options = scene.offers.map((offer, index) => {
-    const predictions = models.map((model) => advance(scene, scene.values, index, model));
+    const predictions = initial[index]!;
+    const next = models.map((model,i) => ({ model, v:predictions[i]! }));
     const all = (1 << scene.offers.length) - 1;
-    const projection = distinguish(
-      index,
-      models.map((model, i) => ({ model, v: predictions[i]! })),
-      all,
-      scene.energy,
-      true,
-    );
+    const projection = distinguish(index, next, all, scene.energy, true);
     const contrast = projection?.contrast,
       pivot = contrast?.pivot ?? -1,
       rule = contrast?.rule ?? null;
     const progress = sum(predictions.map(sum)) - sum(scene.values) * models.length;
-    const value = tryChoice(root, index, all, scene.energy, projection);
+    const value = scoreAfter(next, index, all, scene.energy, projection);
     const viable =
       models.length > 1 && (policy === 'adaptive' || policy === 'reversible')
         ? {
-            individual: root.map((world) => tryChoice([world], index, all, scene.energy).wins === 1),
+            individual: next.map(world => scoreAfter([world], index, all, scene.energy).wins === 1),
             joint: value.wins === root.length,
           }
         : undefined;
@@ -366,7 +365,7 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
       root.forEach((world, j) => {
         const v = predictions[j]!;
         if (goal(scene, v)) return;
-        const keep = project([{ ...world, v }], all & ~(1 << index), scene.energy - 1);
+        const keep = project([next[j]!], all & ~(1 << index), scene.energy - 1);
         const restored = project([world], all, Math.min(scene.energy, budget - 2));
         const choice = weighUndo(keep, restored, budget - 1);
         if (choice.undo) {
@@ -409,6 +408,7 @@ function selectProjection(
   policy: Policy,
   budget: number,
   options: ReturnType<typeof calculateOptions>,
+  initial: InitialEffects,
 ) {
   const { models } = belief;
   const best = options[0]!;
@@ -419,7 +419,7 @@ function selectProjection(
     (policy === 'adaptive' || policy === 'reversible') &&
     options.some((o) => o.informative)
   ) {
-    const fixed = calculateOptions(scene, belief, 'fixed', budget)[0]!;
+    const fixed = calculateOptions(scene, belief, 'fixed', budget, initial)[0]!;
     const value = valueInformation(models.length, fixed, best);
     const common = options.find((o) => o.index === fixed.index)!;
     const chosen =
