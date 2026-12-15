@@ -12,7 +12,7 @@ export function tile(rows: NativeRows, g: Grid, n: number) {
     (_, i) => rows[y - r + Math.floor(i / g.pitch)]?.[x - r + (i % g.pitch)] ?? -1,
   );
 }
-function patternPixels(pattern: string, d: number, side: number) {
+export function patternPixels(pattern: string, d: number, side: number) {
   const mid = d >> 1;
   return pattern.split('/').flatMap((line, h) =>
     line
@@ -111,7 +111,10 @@ export function additions(m: HandleStudy, first: NativeRows, last: NativeRows, i
     const delta = right.flatMap((v, i) => (left[i] !== v ? [i] : []));
     if (!delta.length || delta.some((i) => right[i] !== ink)) continue;
     const options = templates(m).filter((pattern) => {
-      const pixels = patternPixels(pattern, m.grid.pitch, direction);
+      const surface = m.surfaces.find((s) => s.at === n && s.mask.every((v, j) => v === left[j]));
+      const pixels = patternPixels(pattern, m.grid.pitch, direction).filter(
+        (j) => surface?.pattern[j] !== '1',
+      );
       return pixels.length === delta.length && pixels.every((i) => delta.includes(i));
     });
     if (options.length === 1) found.push({ index, direction, pattern: options[0]! });

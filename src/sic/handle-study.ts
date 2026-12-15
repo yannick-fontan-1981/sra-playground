@@ -435,7 +435,7 @@ export function recordHandle(
       a.level_epoch !== b.level_epoch ||
       !observedPose(m, s.before, first) ||
       !observedPose(m, s.after, last) ||
-      !linkedReturn(m, s, first, last, ref)
+      !linkedReturn(m, s, first, last, ref, policy)
     )
       m.suspended = true;
     return;
@@ -477,7 +477,6 @@ export function recordHandle(
       // every contact and carries the counterexample into its next decision.
       if (measured?.predicate === 'separated' && m.surfaces.length && m.interact) {
         m.linked = { refs: [ref] };
-        if (!linkedPlan(m, 16)) delete m.linked;
       }
       delete m.intent;
       return;

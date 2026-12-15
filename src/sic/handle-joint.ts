@@ -1,4 +1,5 @@
-import { axes, onGrid } from './handle-observations.ts';
+import { jointAssignments } from './inner-voice-joint-assignments.ts';
+import { axes, onGrid, readHandleScene } from './handle-observations.ts';
 import { relation } from './handle-transform.ts';
 import { admitGroup, teamFor } from './handle-crew.ts';
 import type { HandleStudy, Pose, Contact, HandleStep } from './handle-study.ts';
@@ -8,12 +9,14 @@ import type { NativeCommand } from '../logos-engine/v6-native-types.ts';
 import { clearForUse, type Clearance } from './inner-voice-occupancy.ts';
 import { observeUse } from './inner-voice-prerequisite.ts';
 import { citePreparation } from './inner-voice-use-chain.ts';
-import { additions, tile } from './handle-layers.ts';
+import { additions, tile, patternPixels } from './handle-layers.ts';
 import { reviewEffects } from './inner-voice-occupancy.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 
 export type Linked = {
   pending?: Clearance;
+  explored?: string[];
+  sufficient?: Record<number, { count: number; source: string }>;
   outcome?: string;
   refs: string[];
   answered?: string[];
@@ -33,14 +36,16 @@ function free(m: HandleStudy, i: number, n: number, marks: Contact[]) {
     marks.every((t) => onGrid(m.grid, n + t.direction) && !others.includes(n + t.direction))
   );
 }
-function movePossible(m: HandleStudy, i: number, n: number, marks: Contact[], d: number) {
-  return (
-    marks.length > 0 &&
-    marks.every(
-      (t) => known(m, t, d) && m.floor.includes(n + t.direction) && m.floor.includes(n + d + t.direction),
-    ) &&
-    free(m, i, n + d, marks)
+// A successful motion supplies an upper bound on the required crew, not
+// a minimum. A new contact need not entail an additional participant.
+function availableCrew(m: HandleStudy, n: number, marks: Contact[], d: number) {
+  return marks.filter(
+    (t) => known(m, t, d) && m.floor.includes(n + t.direction) && m.floor.includes(n + d + t.direction),
   );
+}
+function movePossible(m: HandleStudy, i: number, n: number, marks: Contact[], d: number) {
+  const required = m.linked?.sufficient?.[i]?.count ?? marks.length;
+  return required > 0 && availableCrew(m, n, marks, d).length >= required && free(m, i, n + d, marks);
 }
 
 type Walk = { pose: Pose; path: HandleStep[] };
@@ -49,14 +54,37 @@ type Walk = { pose: Pose; path: HandleStep[] };
 function assemble(m: HandleStudy, index: number, d: number, proofs: string[], budget: number) {
   const origin = m.pose,
     body = origin.bodies[index]!,
-    marks = local(m, index);
+    marks = availableCrew(m, body, local(m, index), d);
   const targets = marks.map((t) => body + t.direction),
     occupied = new Set([...origin.bodies, ...targets]);
   const goal = new Set([body + d, ...targets.map((n) => n + d)].filter((n) => !occupied.has(n)));
   if (!targets.length || targets.length > origin.actors.length) return;
+  // A bystander on a non-selected but compatible grip would also move.
+  const clear = local(m, index)
+    .filter((t) => !marks.includes(t) && known(m, t, d))
+    .map((t) => body + t.direction);
+  for (const site of clear) goal.add(site);
+  // A single carrier cannot cover multiple simultaneous contacts. Bind
+  // distinct actors once, then compare the remaining distance of each team.
+  const indices = origin.actors.map((_, i) => i);
+  const pairings = jointAssignments(
+    targets.map(() => indices),
+    [],
+    [
+      {
+        id: 'distinct carriers',
+        holds: (values) => new Set(values).size === values.length,
+      },
+    ],
+    512,
+  );
+  if (pairings.status !== 'supported') return;
   const heuristic = (p: Pose) =>
-    targets.reduce((sum, n) => sum + Math.min(...p.actors.map((a) => distance(n, a))), 0) +
-    p.actors.filter((n) => goal.has(n)).length;
+    Math.min(
+      ...pairings.possible.map(({ values }) =>
+        values.reduce((sum, a, k) => sum + distance(targets[k]!, p.actors[a]!), 0),
+      ),
+    ) + p.actors.filter((n) => goal.has(n)).length;
   const queue: Walk[][] = [],
     seen = new Map<string, number>();
   let first = Infinity;
@@ -128,7 +156,7 @@ function assemble(m: HandleStudy, index: number, d: number, proofs: string[], bu
   }
 }
 
-function route(m: HandleStudy, index: number) {
+function route(m: HandleStudy, index: number, explore = false) {
   const targets = m.goals
     .filter(
       (g) =>
@@ -143,6 +171,7 @@ function route(m: HandleStudy, index: number) {
     .map((g) => g.at);
   const start = m.pose.bodies[index]!;
   if (targets.includes(start)) return;
+  let experiment: number[] | undefined;
   const queue = [{ at: start, marks: local(m, index), moves: [] as number[] }],
     seen = new Set<string>();
   for (let k = 0; k < queue.length && k < 1024; k++) {
@@ -155,11 +184,14 @@ function route(m: HandleStudy, index: number) {
       if (movePossible(m, index, at, marks, d)) queue.push({ at: at + d, marks, moves: [...moves, d] });
     const site = m.surfaces.find((s) => s.at === at);
     const change = site && m.changes[site.pattern];
+    if (site && !change && !m.linked?.explored?.includes(site.pattern) && !experiment)
+      experiment = [...moves, 0];
     if (change?.turn) {
       const next = turn(marks, change.turn);
       if (free(m, index, at, next)) queue.push({ at, marks: next, moves: [...moves, 0] });
     }
   }
+  return explore ? experiment : undefined;
 }
 function roster(m: HandleStudy) {
   return m.pose.bodies.flatMap((at, i) => {
@@ -192,7 +224,8 @@ function movementProof(m: HandleStudy, i: number, d: number) {
   const group = teamFor(m, i, m.latest);
   return [
     ...new Set([
-      ...local(m, i).map((t) => m.known[relation(t, d)]!.source),
+      ...local(m, i).flatMap((t) => (known(m, t, d) ? [m.known[relation(t, d)]!.source] : [])),
+      ...(m.linked?.sufficient?.[i] ? [m.linked.sufficient[i]!.source] : []),
       ...(group?.proofs ?? []),
       ...m.linked!.refs,
     ]),
@@ -252,9 +285,28 @@ export function linkedPlan(m: HandleStudy, budget: number) {
       return moves?.length ? [{ i, moves }] : [];
     })
     .sort((a, b) => a.moves.length - b.moves.length);
+  if (!options.length)
+    for (const i of m.pose.bodies.keys()) {
+      const moves = route(m, i, true);
+      if (moves) options.push({ i, moves });
+    }
   for (const { i, moves } of options) {
     const d = moves[0]!;
     if (!d) {
+      if (
+        group.length === 1 &&
+        group[0]?.i === i &&
+        !group[0].change &&
+        expectationFor(
+          'C13',
+          m.latest,
+          ['disponible', m.interact],
+          ['prévoit', 'same-sites', m.interact, 'replacement'],
+          ['prévoit', 'more-sites', m.interact, 'addition'],
+          ['prévoit', 'unchanged', m.interact, 'stable'],
+        )
+      )
+        return trigger(m, [m.latest]);
       if (question && group.every((t) => t.expected))
         return trigger(
           m,
@@ -270,7 +322,9 @@ export function linkedPlan(m: HandleStudy, budget: number) {
         const before = prior.after;
         const cur = before.bodies[i]!;
         if (!movePossible(m, i, cur, local(m, i), d)) break;
-        const contactSites = local(m, i).map((t) => cur + t.direction);
+        const available = availableCrew(m, cur, local(m, i), d);
+        const contactSites = available.map((t) => cur + t.direction);
+        if (available.length !== local(m, i).length) break;
         if (
           m.marks.some((t) => t.index !== i && contactSites.includes(before.bodies[t.index]! + t.direction))
         )
@@ -285,7 +339,14 @@ export function linkedPlan(m: HandleStudy, budget: number) {
   }
 }
 
-export function linkedReturn(m: HandleStudy, s: HandleStep, old: NativeRows, next: NativeRows, ref: string) {
+export function linkedReturn(
+  m: HandleStudy,
+  s: HandleStep,
+  old: NativeRows,
+  next: NativeRows,
+  ref: string,
+  policy: import('../logos-engine/v6-handle.ts').HandlePolicy,
+) {
   const state = m.linked!;
   if (s.clearance) {
     const p = {
@@ -320,14 +381,94 @@ export function linkedReturn(m: HandleStudy, s: HandleStep, old: NativeRows, nex
         const complete = expected.every(
           (t) =>
             changed.includes(at + t.direction) ||
-            local(m, i).some((x) => t.direction === x.direction && t.pattern === x.pattern),
+            local(m, i).some((x) => {
+              if (t.direction !== x.direction) return false;
+              if (t.pattern === x.pattern) return true;
+              // A fixed stencil can cover every distinguishing pixel. Require a
+              // separate visible change and verify every exposed pixel of this tip.
+              const site = at + t.direction;
+              const surface = m.surfaces.find((s) => s.at === site);
+              if (!surface || !changed.length || m.pose.actors.includes(site)) return false;
+              const pixels = patternPixels(t.pattern, m.grid.pitch, t.direction);
+              const before = patternPixels(x.pattern, m.grid.pitch, x.direction);
+              const right = tile(next, m.grid, site);
+              return (
+                pixels.some((j) => surface.pattern[j] !== '1') &&
+                right.every((v, j) =>
+                  surface.pattern[j] === '1'
+                    ? v === surface.mask[j]
+                    : pixels.includes(j) === before.includes(j) &&
+                      v === (pixels.includes(j) ? m.colors[i] : surface.mask[j]),
+                )
+              );
+            }),
         );
         effects.push(complete ? true : changed.length ? null : false);
         if (complete) updated.push(...expected);
       } else {
+        // A visible mark can change its role while retaining its site.
+        // Do not infer this from a pixel change or an additional contact.
+        if (group.length === 1) {
+          const slots = local(m, i);
+          const read = (frame: NativeRows, id: string) =>
+            readHandleScene(
+              frame,
+              id,
+              policy,
+              m.grid,
+              m.goals,
+              m.surfaces,
+              m.marks.map((t) => t.pattern),
+              m.attached,
+            )?.marks.filter((t) => t.body === at);
+          const before = read(old, m.latest),
+            after = read(next, ref);
+          if (
+            before &&
+            after &&
+            slots.length === before.length &&
+            after.length === slots.length &&
+            slots.every(
+              (t) =>
+                before.some((b) => b.direction === t.direction && b.pattern === t.pattern) &&
+                after.filter((a) => a.direction === t.direction).length === 1,
+            )
+          ) {
+            const changes = slots.filter(
+              (t) => after.find((a) => a.direction === t.direction)!.pattern !== t.pattern,
+            );
+            const site = group[0]!.s;
+            if (changes.length === 1) {
+              const changed = changes[0]!,
+                pattern = after.find((a) => a.direction === changed.direction)!.pattern;
+              const keys = Object.keys(m.known).filter(
+                (k) => k.split(':')[0] === pattern && m.known[k]!.moves,
+              );
+              if (
+                keys.length &&
+                expectationFor(
+                  'C20',
+                  ref,
+                  ['forme', 'old', changed.pattern],
+                  ['forme', 'new', pattern],
+                  ['interface', 'old', String(at + changed.direction)],
+                  ['interface', 'new', String(at + changed.direction)],
+                )
+              ) {
+                effects.push(true);
+                updated.push(...slots.map((t) => (t === changed ? { ...t, pattern } : t)));
+                (state.explored ??= []).push(site.pattern);
+                continue;
+              }
+            }
+          }
+        }
         const extra = additions(m, old, next, i);
         effects.push(extra.length === 1 ? true : null);
-        if (extra.length === 1) updated.push(...local(m, i), ...extra);
+        if (extra.length === 1) {
+          updated.push(...local(m, i), ...extra);
+          (state.explored ??= []).push(group.find((t) => t.i === i)!.s.pattern);
+        }
       }
     }
     const check = reviewEffects(m.latest, ref, s.input, effects);
@@ -349,6 +490,17 @@ export function linkedReturn(m: HandleStudy, s: HandleStep, old: NativeRows, nex
     if (check?.observed !== 'all') return false;
     m.marks = [...m.marks.filter((t) => !group.some((x) => x.i === t.index)), ...updated];
     state.refs.push(ref);
+  }
+  if (s.contact !== undefined && s.before.bodies[s.contact] !== s.after.bodies[s.contact]) {
+    const index = s.contact;
+    const delta = s.after.bodies[index]! - s.before.bodies[index]!;
+    const count = s.before.actors.filter(
+      (n, i) =>
+        s.after.actors[i] === n + delta &&
+        local(m, index).some((t) => n === s.before.bodies[index]! + t.direction),
+    ).length;
+    const memory = (state.sufficient ??= {});
+    if (count > 0 && count < (memory[index]?.count ?? Infinity)) memory[index] = { count, source: ref };
   }
   m.pose = s.after;
   m.latest = ref;
