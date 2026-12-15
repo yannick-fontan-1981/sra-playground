@@ -41,6 +41,8 @@ test('P20: equal lasting effects and crossed observations; different effects and
   assert.equal(compareExperiments(refined, first)?.information, 'first-finer');
   const silent = project('b', [0, 0, 0, 0]);
   assert.equal(silent.contrast, undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(silent)), silent);
+  assert.deepEqual(JSON.parse(JSON.stringify(first)), first);
   assert.equal(compareExperiments(first, silent)?.information, 'first-finer');
 });
 
@@ -67,6 +69,7 @@ test('P20: require a common frame, horizon, obligation and model identities', ()
     assert.equal(predictExperiment({ ...domain, ...change }, f), undefined);
   const missing = predictExperiment(domain, { ...f, readings: [[1], [NaN], [2], [2]] })!;
   assert.equal(missing.contrast, undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(missing)), missing);
   assert.equal(compareExperiments(missing, b)?.information, 'unknown');
   assert.equal(compareExperiments(missing, b)?.effect, 'unknown');
 });

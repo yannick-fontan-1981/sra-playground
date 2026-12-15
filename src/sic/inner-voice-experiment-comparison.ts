@@ -82,7 +82,13 @@ export function predictExperiment(domain: Domain, offer: Forecast) {
     access,
     evidence: [...new Set(measured.map((m) => m.source).filter(Boolean))],
   };
-  const unresolved = { ...base, contrast: undefined, groups: null, remaining: null };
+  // These plans can survive a native checkpoint. Do not store an explicit
+  // undefined when the command has no distinguishing witness.
+  const unresolved: typeof base & { contrast?: PredictionContrast; groups: null; remaining: null } = {
+    ...base,
+    groups: null,
+    remaining: null,
+  };
   if (!rows) return unresolved;
   const groups = new Map<string, number[]>();
   for (const [i, row] of rows.entries()) {
@@ -111,7 +117,7 @@ export function predictExperiment(domain: Domain, offer: Forecast) {
   }
   const partition = [...groups.values()];
   const remaining = assessHypothesisPartition(partition.map((g) => g.length))!.remaining;
-  return { ...base, contrast, groups: partition, remaining };
+  return { ...base, ...(contrast ? { contrast } : {}), groups: partition, remaining };
 }
 export type ExperimentProjection = NonNullable<ReturnType<typeof predictExperiment>>;
 
