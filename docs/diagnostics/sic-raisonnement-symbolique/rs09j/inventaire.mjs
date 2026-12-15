@@ -190,6 +190,7 @@ const lines = [
   '- [09L · C12, P21 et P22](../rs09l/README.md) · Sur SIGN et SMLP, 47 préparations puis huit interventions datées à parcours inchangés. En retirant la seconde occurrence sur SIGN, le geste 132 change et L4 atteint son plafond. P22 rejoint les calculs partagés.',
   '- [09M · P21, P22 et limite de C12](../rs09m/README.md) · Les décisions sur le temps d’un détour s’étendent aux commandes de durée variable. EVAS conserve ses 86 gestes, les 14 clics chronométrés passent sous six décisions. La projection d’une phase seule ne justifie aucun crédit pour C12.',
   '- [09N · C16, C13 et P23](../rs09n/README.md) · Sur GARE, 21 attentes de réciprocité, quatre testables, trois éprouvées et aucun choix modifié. Le retrait de C16 ou de C13 change le choix dans trois dispositions construites à effort égal.',
+  '- [09O · P23 et C13](../rs09o/README.md) · FUIT conserve ses six niveaux en 182 gestes contre 190. La préférence pour un test séparant les prédictions au geste 12 économise huit gestes au premier niveau. Sur 37 réponses comparables, 30 admettent les deux modèles et deux restent ambiguës.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

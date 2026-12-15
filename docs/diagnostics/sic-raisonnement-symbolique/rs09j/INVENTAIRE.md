@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**13 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 19 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**14 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 18 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P20 · Effet et information | ouvert | C13, C10 | Séparer la valeur d’un effet visible de la réduction d’incertitude pour un choix futur. |
 | P21 · Détour et attente | oui | C12, C28 | Comparer deux détours de durées différentes à destination et ressources égales. |
 | P22 · Synchronisation | oui | C12, C23 | Déplacer l’arrivée d’un instant avant et après la fenêtre prévue, sans changer la géométrie. |
-| P23 · Réaction | ouvert | C16, C22 | Prédire quel partenaire réagit. Distinguer réaction provoquée et simple mouvement concomitant. |
+| P23 · Réaction | oui | C16, C22 | Prédire quel partenaire réagit. Distinguer réaction provoquée et simple mouvement concomitant. |
 | P24 · Histoires compatibles | ouvert | C11, C15 | Garder séparés deux historiques de même image qui prévoient des suites différentes. |
 | P25 · Effet tardif | ouvert | C12, C11 | Rattacher le retour retardé à la bonne impulsion en présence de deux causes candidates. |
 | P26 · Réfutation locale | ouvert | C13, C20 | Contredire une seule propriété. Garder les autres preuves quand le sujet est retrouvé. |
@@ -89,5 +89,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09L · C12, P21 et P22](../rs09l/README.md) · Sur SIGN et SMLP, 47 préparations puis huit interventions datées à parcours inchangés. En retirant la seconde occurrence sur SIGN, le geste 132 change et L4 atteint son plafond. P22 rejoint les calculs partagés.
 - [09M · P21, P22 et limite de C12](../rs09m/README.md) · Les décisions sur le temps d’un détour s’étendent aux commandes de durée variable. EVAS conserve ses 86 gestes, les 14 clics chronométrés passent sous six décisions. La projection d’une phase seule ne justifie aucun crédit pour C12.
 - [09N · C16, C13 et P23](../rs09n/README.md) · Sur GARE, 21 attentes de réciprocité, quatre testables, trois éprouvées et aucun choix modifié. Le retrait de C16 ou de C13 change le choix dans trois dispositions construites à effort égal.
+- [09O · P23 et C13](../rs09o/README.md) · FUIT conserve ses six niveaux en 182 gestes contre 190. La préférence pour un test séparant les prédictions au geste 12 économise huit gestes au premier niveau. Sur 37 réponses comparables, 30 admettent les deux modèles et deux restent ambiguës.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

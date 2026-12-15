@@ -55,7 +55,7 @@ const requiredPhysical = {
   7: ['crate', 'position'],
   8: ['crate', 'mirror', 'position'],
 };
-const sources = { EVAS: 'click', SNAR: 'move', ETAG: 'move', SK48: 'mixed', LF52: 'mixed', AR25: 'move', CGWL: 'move', WEAV: 'move', HANO: 'click', DC22: 'mixed', GRAV: 'move', SIGN: 'move', GABA: 'move', LKEY: 'move', COLM: 'move', ESCT: 'move', VOIS: 'mixed', PORT: 'move', LS20: 'move', WA30: 'move', SS02: 'move', SS03: 'move', SS04: 'move', SS05: 'move', SS06: 'move', SS07: 'move', SS11: 'move' };
+const sources = { FUIT: 'move', EVAS: 'click', SNAR: 'move', ETAG: 'move', SK48: 'mixed', LF52: 'mixed', AR25: 'move', CGWL: 'move', WEAV: 'move', HANO: 'click', DC22: 'mixed', GRAV: 'move', SIGN: 'move', GABA: 'move', LKEY: 'move', COLM: 'move', ESCT: 'move', VOIS: 'mixed', PORT: 'move', LS20: 'move', WA30: 'move', SS02: 'move', SS03: 'move', SS04: 'move', SS05: 'move', SS06: 'move', SS07: 'move', SS11: 'move' };
 const markedFieldContinuity = [[15, 4], [44, 26], [56, 28], [22, 0], [53, 28], [81, 31]];
 const cargoContinuity = [[47, 38], [37, 34], [67, 62], [88, 82], [106, 99], [102, 93]];
 // Actual [commands, continued commands], chronological 165991ec, 2026-11-27.
@@ -1068,7 +1068,7 @@ export function checkRun(run) {
   assert.ok(Array.isArray(tickets) && tickets.length > 0, 'Missing executed tickets');
   assert.equal(tickets.length, run.sic);
   assert.equal(tickets.length, run.issued);
-  const campaignLengths = { EVAS: 6, SS11: 5, SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
+  const campaignLengths = { FUIT: 6, EVAS: 6, SS11: 5, SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
   assert.equal(levels.length, code === 'SS10' ? 7 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
   if (code === 'WA30') {
     assert.equal(run.start, 1, 'WA30 must start at level one');
@@ -1086,7 +1086,7 @@ export function checkRun(run) {
     assert.equal(run.start, 1, 'ESCT must start at level one');
     assert.equal(run.initialCompleted, 0, 'ESCT must preserve one chronological session');
   }
-  if (['EVAS', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'SS10', 'SS11'].includes(code)) {
+  if (['FUIT', 'EVAS', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'SS10', 'SS11'].includes(code)) {
     assert.equal(run.start, 1, code + ' must start at level one');
     assert.equal(run.initialCompleted, 0, code + ' must preserve one chronological session');
     assert.equal(run.parallelWorkers, 1, code + ' must use one native worker');
@@ -1128,7 +1128,7 @@ export function checkRun(run) {
       assert.ok(group.length <= 16, 'More than 16 commands under one decision');
       for (const t of group.slice(0, -1)) assert.equal(t.sealed, null, 'Reconciliation before end of series');
       assert.equal(group.at(-1).sealed, group.length, 'Missing final reconciliation of actual commands');
-      if (['LKEY', 'COLM', 'ESCT', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'EVAS'].includes(code)) requireExecutedPrefix(code, group);
+      if (['LKEY', 'COLM', 'ESCT', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'EVAS', 'FUIT'].includes(code)) requireExecutedPrefix(code, group);
       if (group.length < 2) continue;
       lengths.push(group.length);
       const clicks = group.filter((t) => t.action === 'ACTION6').length;
@@ -1141,7 +1141,7 @@ export function checkRun(run) {
         continued >= Math.min(issued.length - 1, Math.ceil((minContinued * issued.length) / actions)),
         code + ' L' + row.level + ' lost executed continuity (' + continued + '/' + issued.length + ')',
       );
-    } else if (code !== 'EVAS' && code !== 'SIGN' && code !== 'LF52' && code !== 'SK48' && (code !== 'LKEY' || profileContinuity[i][1] > 0)
+    } else if (code !== 'FUIT' && code !== 'EVAS' && code !== 'SIGN' && code !== 'LF52' && code !== 'SK48' && (code !== 'LKEY' || profileContinuity[i][1] > 0)
       && (code !== 'ESCT' || openingContinuity[i][1] > 0)
       && (code !== 'LS20' || workshopPhaseContinuity[i][1] > 0)
       && (code !== 'CGWL' || passengerContinuity[i][1] > 0)
@@ -1167,6 +1167,18 @@ export function checkRun(run) {
         code + ' exceeded its unchanged chronological ceiling or reset');
       assert.ok(continued >= Math.min(issued.length - 1, Math.ceil(minimumContinued * issued.length / actions)),
         code + ' L' + row.level + ' lost acquired-control continuity');
+    }
+    if (code === 'FUIT') {
+      const cap = [58, 23, 30, 57, 32, 32][i];
+      assert.ok(issued.length <= cap && issued.every(t => t.resets === 0), 'FUIT exceeded its budget or reset');
+      // Keep the verified continuations in the tracked and carrying scenes.
+      // A gain in another level or unverified commands cannot compensate.
+      const [size, count] = [[40, 21], [18, 0], [25, 0], [47, 0], [26, 0], [26, 22]][i];
+      const retained = [...groups.values()].reduce((n, group) =>
+        n + group.slice(1).filter((t, index) => /^ACTION[1-4]$/.test(t.action)
+          && group[index].outcome.matched === true && t.outcome.matched === true).length, 0);
+      assert.ok(retained >= Math.min(issued.length - 1, Math.ceil(count * issued.length / size)),
+        'FUIT L' + row.level + ' lost its verified movement series');
     }
     if (code === 'EVAS') {
       assert.ok(issued.length <= 80 && issued.every(t => t.resets === 0),
@@ -1514,6 +1526,7 @@ function main() {
       ['pressure-transfer', 'SS10', '7', '150'],
       ['exchange-access', 'SS11', '5', '240'],
       ['marked-field', 'source:SIGN', '6', '98'],
+      ['reactive-motion', 'source:FUIT', '6', '58'],
       ['timed-crossing', 'source:EVAS', '6', '80'],
       ['cargo-transport', 'source:GABA', String(cargoContinuity.length), '128'],
       ['profile-preparation', 'source:LKEY', String(profileContinuity.length), String(Math.max(...profileCeilings))],
@@ -1545,7 +1558,7 @@ function main() {
       .split(/\r?\n/)
       .map((line) => JSON.parse(line)),
   );
-  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'EVAS', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'SS10', 'SS11', 'VOIS', 'WA30', 'WEAV']);
+  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'EVAS', 'FUIT', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'SS10', 'SS11', 'VOIS', 'WA30', 'WEAV']);
   console.table(runs.flatMap(checkRun));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

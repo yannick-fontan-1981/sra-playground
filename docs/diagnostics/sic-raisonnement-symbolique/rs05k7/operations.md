@@ -1,4 +1,4 @@
-# Revue des 19 opérations ouvertes et des 13 calculs partagés
+# Revue des 18 opérations ouvertes et des 14 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -18,7 +18,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | [08Y](../rs08y/README.md) le changement inverse doit rétablir le dessin initial. Un miroir déplacé impose une seconde lecture distincte. Transfert non établi sur CGWL et ESCT. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
-| P23 · Réaction | [K.3c](../rs05k3/RESULTATS.md) · Réponse orientée sur CWSE. [09N](../rs09n/README.md) confronte le transfert en retour à la projection sans déplacement. | Éprouver le même arbitrage sur un mobile qui pourrait évoluer indépendamment. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
 | P26 · Réfutation locale | [LP85](../rs05k3/withdrawal.json) · Trois gestes deviennent quatre après retrait de la source utile. [06I](../rs06i/README.md) sépare absence de modèle et prédiction démentie. [06J](../rs06j/README.md) suspend puis rétablit une préférence sur ONDE. | Garder les contrôles avec une source étrangère et une source absente. |
@@ -40,13 +39,14 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P18 · Contraintes conjointes | [SS11](../rs05k4/README.md) et [08X](../rs08x/README.md) lient plusieurs appuis à des conditions d’accès. [09C](../rs09c/README.md) partage le calcul des affectations entre SS15 et LOGI. L’action imposée se déplace dans une scène réfléchie et le retrait de C28 inverse le choix. MIND n’est contrôlé qu’en rejeu pour cette opération. |
 | P21 · Détour et attente | [09L](../rs09l/README.md) vérifie la boucle de huit gestes de SIGN. [09M](../rs09m/README.md) réemploie la recherche temporelle sur EVAS. Une attente de 80 instants est interrompue au L4 et possible au L5, au prix de deux commandes de plus que le détour. Les cas où une autre ressource se consomme sont contrôlés en simulation. |
 | P22 · Synchronisation | [09L](../rs09l/README.md) confronte les ouvertures et les dates simultanées de SMLP au maintien de deux instants sur SIGN. Douze niveaux conservent leur empreinte. Le retrait de la seconde succession sur SIGN fait perdre le L4. Une cadence régulière peut encore être trompeuse. |
+| P23 · Réaction | [09N](../rs09n/README.md) et [09O](../rs09o/README.md) confrontent la réponse d’un destinataire ou d’un mobile à son évolution indépendante. Le même arbitrage et le même examen des retours préservent les accords ambigus. Sur FUIT, la comparaison change le geste 12 et réduit le coût du L1 de 48 à 40 gestes. Sur GARE, le choix reste le même. |
 | P28 · Interruption | Une recherche interrompue avant sa solution laisse la question ouverte. Ce contrôle ne suffit pas à démontrer un arrêt opportun en cours de jeu. |
 | P30 · Qualification | Une lecture impossible reste indécidable. Un crédit terminal ne confirme pas automatiquement une prédiction locale. [08Y](../rs08y/README.md) confronte le miroir déplacé à sa position et vérifie les marques de portée qui le recouvrent. |
 | P32 · Valeur de l’information | La mémoire déplace le coût sous inversion de convention. [06E](../rs06e/README.md) économise quatre gestes sur DICO. Égalité avec la règle directe informée. [06Q](../rs06q/README.md) sépare effet de la mémoire et gain propre d’une observation. [08T](../rs08t/README.md) conserve les sélections qui permettent une mesure. Les répétitions globales augmentent sur SS15 L4. |
 
 ## Prochaine expérience proposée
 
-[RS-09N](../rs09n/README.md) éprouve la réciprocité avec les deux sens du transfert. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. La priorité suivante porte sur le transfert de P23 à un mobile.
+[RS-09O](../rs09o/README.md) transfère le calcul de réaction à une cible mobile. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. P04 et C17 doivent maintenant distinguer le retour de l’acteur de celui des conditions de l’essai.
 
 ## Protocole antérieur de la relève
 

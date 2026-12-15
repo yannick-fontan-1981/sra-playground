@@ -228,7 +228,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09N · Réciprocité et réaction](rs09n/README.md)** · C16 ouvre 21 attentes sur GARE. Quatre sont testables, trois sont éprouvées. Les 56 gestes sont identiques. C16 et C13 changent le choix dans trois situations construites à coûts égaux. P23 reste à transférer.
 
-**Priorité · RS-09O** · Transférer P23 à la réaction d’un mobile. Établir si l’action choisie permet vraiment de distinguer un déplacement autonome d’une réponse provoquée. Puis traiter C17 et P04, C18 et les ressources.
+**[RS-09O · Départager deux modèles du mouvement](rs09o/README.md)** · P23 est partagé entre les transferts et le déplacement d’une cible. Sur FUIT, le retrait de la préférence C13 ramène L1 de 40 à 48 gestes. Avec cette préférence, 182 gestes contre 190 de L1 à L6. Les 142 gestes après L1 sont conservés. Le geste 22 isole une question pour P26.
+
+**Priorité · RS-09P** · C17 et P04. Distinguer la réversibilité du déplacement et le rétablissement des conditions d’un essai. Éprouver un témoin opérant, un témoin inactif et les effets irréversibles conservés. Puis traiter C18 et la réserve de ressources, et la réfutation locale P26.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

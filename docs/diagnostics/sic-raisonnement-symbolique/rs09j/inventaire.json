@@ -1635,7 +1635,7 @@
     {
       "id": "P23",
       "name": "Réaction",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C16",
         "C22"
