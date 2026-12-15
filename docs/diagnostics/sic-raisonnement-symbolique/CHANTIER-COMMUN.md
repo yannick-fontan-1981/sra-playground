@@ -282,7 +282,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10O · Quelle préparation est encore valable ?](rs10o/README.md)** · KEYD conserve 6 crédits en 153 gestes et passe de 91 à 76 décisions. P17 suit onze usages et deux expirations. C24 relie douze explications à leur origine. Sur les axes échangés, C01, C03 et P03 retrouvent le cadre malgré une fenêtre de transfert plus étroite. Deux crédits avant, six après. Trois vues finales, 459 gestes et 1 596 retraits locaux.
 
-**Priorité · RS-10P** · Éprouver P17 hors inventaire. Sur HOLE, relier C21 et C28 aux choix de sélection, C09 et C24 aux applications, vérifier un usage multiple et le moment où la sélection devient caduque. Tester si ces preuves suffisent à engager plusieurs actions sans perdre les contrôles physiques.
+**[RS-10P · Une sélection pour plusieurs usages](rs10p/README.md)** · HOLE conserve 6 crédits et 78 clics en 34 décisions au lieu de 78. P17 retrouve 46 usages et cinq effets simultanés. Sur trois parcours, retirer C20, C24 ou l’apprentissage de P08 écourte chacune des 78 séries transférées. C09 empêche de poursuivre sans accès vérifié.
+
+**Priorité · RS-10Q** · Distinguer ressemblance et équivalence. Relier C01 et C03 à P03 et P08 pour retrouver les rôles après permutation des axes et comparer C01 et C20 sur les deux transferts restés unitaires. Contrôler le cas de même surface et de silhouettes différentes, puis vérifier une seconde famille.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

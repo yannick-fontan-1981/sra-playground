@@ -22,6 +22,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10O · P03, P06, P09, P15 et P17](../rs10o/README.md) · KEYD conserve 6 crédits et passe de 91 à 76 décisions en 153 gestes. Onze effets de composition et deux expirations. La consommation contredit la persistance sans réfuter l’usage. Même résultat après réflexion et permutation des axes.
 
+[RS-10P · P08, P09 et P17](../rs10p/README.md) · HOLE passe de 78 à 34 décisions, à 78 clics constants. Les trois vues donnent 78 transferts et 133 usages mesurés, avec 14 régions satisfaites indirectement. Les bénéficiaires sont suivis individuellement.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

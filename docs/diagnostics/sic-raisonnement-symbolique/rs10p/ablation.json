@@ -1,0 +1,123 @@
+[
+  {
+    "view": "native",
+    "actions": 78,
+    "decisions": 34,
+    "transfer": 28,
+    "firstReuse": 4,
+    "continued": 44,
+    "physicalUses": 46,
+    "collateral": 5,
+    "spoken": 77,
+    "learned": 72,
+    "cuts": [
+      [
+        67,
+        4,
+        3
+      ],
+      [
+        78,
+        6,
+        2
+      ]
+    ],
+    "changed": {
+      "C21 / suspended": 29,
+      "C28 / suspended": 29,
+      "C24 / changed citation": 2,
+      "C20 / shorter": 28,
+      "C24 / shorter": 28,
+      "lesson / shorter": 28,
+      "before / shorter": 28,
+      "after / shorter": 28,
+      "acquisition / shorter": 28,
+      "C09 / stop before application": 28
+    },
+    "examples": [
+      {
+        "order": 4,
+        "words": "The region containing pixel (37, 11) and the matching example at pixel (2, 6) have 1 enclosed space. The matching example at pixel (2, 6) uses color 10 for the corresponding outline. SIC gives priority to 1 unfinished outline. The observed pigment stayed active. The selection of the swatch at pixel (39, 59) may prepare 1 unfinished region. The active pigment differs from the pigment of the matching example at pixel (2, 6). Select the swatch at pixel (39, 59) to prepare the recoloring of the region containing pixel (37, 11) with color 10. 1 unfinished region needs the matching colors of their examples."
+      },
+      {
+        "order": 44,
+        "words": "The current model matches the region containing pixel (7, 1) to the enclosing region of the matching example at pixel (1, 1). The matching example at pixel (1, 1) uses color 14 for the corresponding region. The observed pigment stayed active. The selection of the swatch at pixel (12, 59) may prepare 7 unfinished regions. The active pigment differs from the pigment of the matching example at pixel (1, 1). Select the swatch at pixel (12, 59) to prepare the recoloring of the region containing pixel (7, 1) with color 14. 7 unfinished regions need the matching colors of their examples."
+      },
+      {
+        "order": 50,
+        "words": "All pockets of the matching example at pixel (2, 16) are color 14. The observed pigment stayed active. The active pigment matches the color of the matching example at pixel (2, 16). Use Click at pixel (19, 30) to paint the pocket containing pixel (19, 30) with color 14. 2 unfinished regions need the matching colors of their examples."
+      }
+    ]
+  },
+  {
+    "view": "mirror",
+    "actions": 76,
+    "decisions": 33,
+    "transfer": 26,
+    "firstReuse": 3,
+    "continued": 43,
+    "physicalUses": 45,
+    "collateral": 5,
+    "spoken": 76,
+    "learned": 69,
+    "cuts": [
+      [
+        65,
+        4,
+        3
+      ],
+      [
+        76,
+        6,
+        2
+      ]
+    ],
+    "changed": {
+      "C21 / suspended": 28,
+      "C28 / suspended": 28,
+      "C24 / changed citation": 2,
+      "C20 / shorter": 26,
+      "C24 / shorter": 26,
+      "lesson / shorter": 26,
+      "before / shorter": 26,
+      "after / shorter": 26,
+      "acquisition / shorter": 26,
+      "C09 / stop before application": 26,
+      "same form / separate": 1
+    },
+    "examples": []
+  },
+  {
+    "view": "vertical",
+    "actions": 76,
+    "decisions": 37,
+    "transfer": 24,
+    "firstReuse": 4,
+    "continued": 39,
+    "physicalUses": 42,
+    "collateral": 4,
+    "spoken": 74,
+    "learned": 63,
+    "cuts": [
+      [
+        67,
+        6,
+        2
+      ]
+    ],
+    "changed": {
+      "C21 / suspended": 26,
+      "C28 / suspended": 26,
+      "C24 / changed citation": 3,
+      "C20 / shorter": 24,
+      "C24 / shorter": 24,
+      "lesson / shorter": 24,
+      "before / shorter": 24,
+      "after / shorter": 24,
+      "acquisition / shorter": 24,
+      "C09 / stop before application": 24,
+      "same form / separate": 1
+    },
+    "examples": []
+  }
+]

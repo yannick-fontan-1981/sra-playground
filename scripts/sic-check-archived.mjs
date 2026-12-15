@@ -9,7 +9,7 @@ export async function checkArchivedReader(
   limits,
   reader,
   available,
-  { proposed, returned } = {},
+  { proposed, returned, foreign, framesFor } = {},
 ) {
   const { measureNativeObservation, publicFrameHash } = await import(
     '../src/logos-engine/v6-native-observer.ts'
@@ -60,11 +60,18 @@ export async function checkArchivedReader(
       second = frames[i + 1] ?? [];
     const receipt = t.actual.outcome;
     assert.equal(receipt.observation_ref, after.observation_ref);
-    assert.equal(t.family, reader.id);
     const count = attempts.get(t.level) ?? 0;
     const remaining = limits[t.level - 1].limit - count;
     assert.ok(remaining > 0);
     attempts.set(t.level, count + 1);
+    if (t.family !== reader.id && foreign) {
+      assert.equal(t.index, 0);
+      assert.equal(t.length, 1);
+      assert.equal(await foreign({ t, i, before, after, first, second, reader }), true);
+      proposal = undefined;
+      continue;
+    }
+    assert.equal(t.family, reader.id);
     if (!t.index) {
       proposal = await reader.propose(before, first, [], remaining);
       assert.equal(proposal?.actions.length, t.length);
@@ -75,9 +82,10 @@ export async function checkArchivedReader(
     assert.equal(cmd.action_ref, t.actionRef);
     assert.deepEqual(cmd.data, t.data);
     assert.ok((await reader.before(proposal, t.index, { frame_rows: first }, before)).admitted);
-    const check = await reader.after(proposal, t.index, before, after, first, second, []);
+    const animation = framesFor?.(t) ?? [];
+    const check = await reader.after(proposal, t.index, before, after, first, second, animation);
     for (const field of ['matched', 'seal_prefix', 'reason']) assert.equal(check[field], receipt[field]);
-    const result = await reader.record(before, after, cmd, first, second, proposal, t.index, []);
+    const result = await reader.record(before, after, cmd, first, second, proposal, t.index, animation);
     await returned?.({ t, i, proposal, before, after, first, second, cmd, check, result, reader });
   }
   return continued;

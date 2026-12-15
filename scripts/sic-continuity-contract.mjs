@@ -24,7 +24,7 @@ export function continuityObservation(ref) {
 
 // Check the chronological identity of public receipts before using them
 // as a substitute for a second execution in a continuity regression test.
-export function requireRecordedTrajectory(code, trajectory) {
+export function requireRecordedTrajectory(code, trajectory, { verifiedCut } = {}) {
   assert.ok(trajectory[0]?.level === 1 && trajectory.every((r) => r.digest));
   let next;
   for (const [i, t] of trajectory.entries()) {
@@ -37,8 +37,17 @@ export function requireRecordedTrajectory(code, trajectory) {
     assert.equal(t.index + t.decisionRevision, o.revision);
     if (t.index) assert.equal(trajectory[i - 1]?.index, t.index - 1);
     if (t.index === 0) {
-      const plan = trajectory.slice(i, i + t.length);
-      assert.ok(t.length >= 1 && t.length <= 16 && plan.length === t.length);
+      assert.ok(Number.isSafeInteger(t.length) && t.length >= 1 && t.length <= 16);
+      const proposed = trajectory.slice(i, i + t.length);
+      const end = proposed.findIndex(r => r.actual.sealCount === 1);
+      assert.ok(end >= 0);
+      const plan = proposed.slice(0, end + 1);
+      if (plan.length !== t.length) {
+        // Require explicit, independently measured evidence for a discarded suffix.
+        const last = plan.at(-1);
+        assert.equal(last.actual.outcome.seal_prefix, true);
+        assert.equal(verifiedCut?.(t, last), true, code + ' shortened without physical evidence');
+      }
       assert.ok(
         plan.every(
           (r, n) =>

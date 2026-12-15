@@ -1597,4 +1597,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log('Archived transfers and current handovers', await checkRecordedReplacements());
   const { checkRecordedInventory } = await import('./sic-inventory-continuity.mjs');
   console.log('Archived inventory and current prerequisites', await checkRecordedInventory());
+  const { checkRecordedPalette } = await import('./sic-palette-continuity.mjs');
+  console.log('Archived selection and confirmed beneficiaries', await checkRecordedPalette());
 }
