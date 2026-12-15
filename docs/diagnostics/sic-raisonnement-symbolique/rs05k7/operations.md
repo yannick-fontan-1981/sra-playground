@@ -1,4 +1,4 @@
-# Revue des 2 opérations ouvertes et des 30 calculs partagés
+# Revue des 1 opérations ouvertes et des 31 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -6,7 +6,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 | Opération | Preuve disponible | Décision |
 |---|---|---|
-| P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
 
 ## Calculs partagés
@@ -36,6 +35,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P21 · Détour et attente | [09L](../rs09l/README.md) vérifie la boucle de huit gestes de SIGN. [09M](../rs09m/README.md) réemploie la recherche temporelle sur EVAS. Une attente de 80 instants est interrompue au L4 et possible au L5, au prix de deux commandes de plus que le détour. Les cas où une autre ressource se consomme sont contrôlés en simulation. |
 | P22 · Synchronisation | [09L](../rs09l/README.md) confronte les ouvertures et les dates simultanées de SMLP au maintien de deux instants sur SIGN. Douze niveaux conservent leur empreinte. Le retrait de la seconde succession sur SIGN fait perdre le L4. Une cadence régulière peut encore être trompeuse. |
 | P23 · Réaction | [09N](../rs09n/README.md) et [09O](../rs09o/README.md) confrontent la réponse d’un destinataire ou d’un mobile à son évolution indépendante. Le même arbitrage et le même examen des retours préservent les accords ambigus. Sur FUIT, la comparaison change le geste 12 et réduit le coût du L1 de 48 à 40 gestes. Sur GARE, le choix reste le même. |
+| P24 · Histoires compatibles | [10E](../rs10e/README.md) · Accord par question entre histoires compatibles. Le retrait de la phase modifie deux parcours. |
 | P26 · Réfutation locale | [09R](../rs09r/README.md) distingue les prévisions par objet, intervention, origine et retour. Sur FUIT, l’objection au trajet motive une autre suite en conservant le modèle conditionnel. Retrait limité à cette justification. Sur GARE, trois réponses inverses sont établies sans changer le choix. |
 | P27 · Option d’annulation | [10D](../rs10d/README.md) · Les compteurs et le circuit vérifient le prix du contrôle et le futur réemploi. Risque de perte de preuve ou de retour sans effet mesuré sur un modèle. L’égalité favorise la poursuite. |
 | P28 · Interruption | Une recherche interrompue avant sa solution laisse la question ouverte. Ce contrôle ne suffit pas à démontrer un arrêt opportun en cours de jeu. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-10D](../rs10d/README.md) mesure l’option d’annuler. P24 devra préserver les histoires avec des prédictions distinctes quand l’image est identique. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes.
+[RS-10E](../rs10e/README.md) établit le besoin de distinguer deux phases d’un rythme. P25 vérifiera la provenance d’un effet tardif. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes.
 
 ## Protocole antérieur de la relève
 

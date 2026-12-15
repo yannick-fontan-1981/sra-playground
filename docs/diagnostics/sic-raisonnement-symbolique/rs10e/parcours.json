@@ -1,0 +1,3963 @@
+[
+  {
+    "code": "SMLP",
+    "revision": "88c7f974391746b5e5892b2b10b875a3f153300f",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 3,
+          "limit": 8,
+          "hash": "98b11e4a22d936380c77194c26216bd0de53cc574f53053b0cce682508625582"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 28,
+          "limit": 34,
+          "hash": "72d0ad27bfd9f3119c68680cae52e02b4a6859ffc091cb13f7b98c5fe342d0ab"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 6,
+          "limit": 11,
+          "hash": "6f770fb1272890f71d7939bf848f575f4eb2efa199e5d1b19ff32c256309458f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 7,
+          "limit": 12,
+          "hash": "2eb4c9ede65eb2a274a74b7a023edf85dfa505a90656653109d30d33c4c87b93"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 6,
+          "limit": 11,
+          "hash": "52c782d45a6883a6ccc361cd0ef6dc2cdb56b06418fd020d00d50e3e62da0672"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 9,
+          "limit": 14,
+          "hash": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24"
+        }
+      ]
+    },
+    "current": {
+      "trace": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 3,
+          "limit": 8,
+          "hash": "98b11e4a22d936380c77194c26216bd0de53cc574f53053b0cce682508625582"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 28,
+          "limit": 34,
+          "hash": "72d0ad27bfd9f3119c68680cae52e02b4a6859ffc091cb13f7b98c5fe342d0ab"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 6,
+          "limit": 11,
+          "hash": "6f770fb1272890f71d7939bf848f575f4eb2efa199e5d1b19ff32c256309458f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 7,
+          "limit": 12,
+          "hash": "2eb4c9ede65eb2a274a74b7a023edf85dfa505a90656653109d30d33c4c87b93"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 6,
+          "limit": 11,
+          "hash": "52c782d45a6883a6ccc361cd0ef6dc2cdb56b06418fd020d00d50e3e62da0672"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 9,
+          "limit": 14,
+          "hash": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 59,
+    "durations": [
+      3023,
+      20545,
+      4753,
+      6495,
+      7516,
+      33976
+    ],
+    "commands": [
+      "ACTION5",
+      "ACTION6:32,26",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:31,7",
+      "ACTION6:39,35",
+      "ACTION6:23,43",
+      "ACTION6:31,1",
+      "ACTION6:31,19",
+      "ACTION6:30,3",
+      "ACTION6:49,3",
+      "ACTION6:12,3",
+      "ACTION6:43,21",
+      "ACTION6:51,17",
+      "ACTION6:51,25",
+      "ACTION6:11,49",
+      "ACTION6:59,38",
+      "ACTION6:59,3",
+      "ACTION6:3,62",
+      "ACTION6:8,62",
+      "ACTION6:13,62",
+      "ACTION6:18,62",
+      "ACTION6:23,62",
+      "ACTION6:28,62",
+      "ACTION6:3,3",
+      "ACTION6:21,3",
+      "ACTION6:40,3",
+      "ACTION6:51,30",
+      "ACTION6:35,38",
+      "ACTION6:43,38",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:49,18",
+      "ACTION6:22,21",
+      "ACTION6:43,24",
+      "ACTION6:34,45",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:37,15",
+      "ACTION6:40,24",
+      "ACTION6:46,36",
+      "ACTION6:34,48",
+      "ACTION6:37,51",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:43,24",
+      "ACTION6:55,30",
+      "ACTION6:28,33",
+      "ACTION6:46,45",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:10,18",
+      "ACTION6:55,21",
+      "ACTION6:7,33",
+      "ACTION6:28,36",
+      "ACTION6:43,39",
+      "ACTION6:49,39",
+      "ACTION6:40,42",
+      "ACTION5"
+    ],
+    "interventions": [
+      {
+        "order": 37,
+        "level": 3,
+        "gesture": 6,
+        "effects": [
+          [
+            5,
+            null,
+            1446,
+            [
+              6,
+              2,
+              56,
+              62
+            ],
+            63,
+            3,
+            "P05",
+            "sic_verify_shared_arrival_configuration"
+          ]
+        ]
+      },
+      {
+        "order": 44,
+        "level": 4,
+        "gesture": 7,
+        "effects": [
+          [
+            5,
+            null,
+            1404,
+            [
+              3,
+              11,
+              59,
+              62
+            ],
+            87,
+            4,
+            "P02",
+            "sic_verify_shared_arrival_configuration"
+          ]
+        ]
+      },
+      {
+        "order": 50,
+        "level": 5,
+        "gesture": 6,
+        "effects": [
+          [
+            5,
+            null,
+            1778,
+            [
+              3,
+              2,
+              59,
+              62
+            ],
+            87,
+            5,
+            "P02",
+            "sic_verify_shared_arrival_configuration"
+          ]
+        ]
+      },
+      {
+        "order": 59,
+        "level": 6,
+        "gesture": 9,
+        "effects": [
+          [
+            5,
+            null,
+            308,
+            [
+              2,
+              1,
+              61,
+              62
+            ],
+            81,
+            6,
+            "P02",
+            "sic_verify_shared_arrival_configuration"
+          ]
+        ]
+      }
+    ],
+    "C12": {
+      "read": 24,
+      "proposed": 24,
+      "executed": 4,
+      "compared": 0,
+      "decisive": 0
+    },
+    "rows": [
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 3,
+        "index": 0,
+        "order": 33,
+        "command": "ACTION6:49,18",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          49,
+          18
+        ],
+        "gesture": 2,
+        "at": ":epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+        "origin": ":epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+        "after": ":epoch:3:revision:34:frame:04f5ea450e956b37",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 3,
+        "index": 0,
+        "order": 34,
+        "command": "ACTION6:22,21",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          22,
+          21
+        ],
+        "gesture": 3,
+        "at": ":epoch:3:revision:34:frame:04f5ea450e956b37",
+        "origin": ":epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+        "after": ":epoch:3:revision:35:frame:82408f7888a3803a",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 3,
+        "index": 0,
+        "order": 35,
+        "command": "ACTION6:43,24",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          43,
+          24
+        ],
+        "gesture": 4,
+        "at": ":epoch:3:revision:35:frame:82408f7888a3803a",
+        "origin": ":epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+        "after": ":epoch:3:revision:36:frame:91019840fd61d57a",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 3,
+        "index": 0,
+        "order": 36,
+        "command": "ACTION6:34,45",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          34,
+          45
+        ],
+        "gesture": 5,
+        "at": ":epoch:3:revision:36:frame:91019840fd61d57a",
+        "origin": ":epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+        "after": ":epoch:3:revision:37:frame:f8b1fede3bd25976",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 3,
+        "index": 0,
+        "order": 37,
+        "command": "ACTION5",
+        "phase": "intervention",
+        "strategy": "test_projected_arrivals",
+        "edit": null,
+        "gesture": 6,
+        "at": ":epoch:3:revision:37:frame:f8b1fede3bd25976",
+        "origin": ":epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+        "after": ":epoch:4:revision:38:frame:6d43ed5dd243fea3",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": null,
+        "credit": true
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 4,
+        "index": 0,
+        "order": 39,
+        "command": "ACTION6:37,15",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          37,
+          15
+        ],
+        "gesture": 2,
+        "at": ":epoch:4:revision:39:frame:ee0df3f1db14bf92",
+        "origin": ":epoch:4:revision:39:frame:ee0df3f1db14bf92",
+        "after": ":epoch:4:revision:40:frame:e921562608805ecd",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 4,
+        "index": 0,
+        "order": 40,
+        "command": "ACTION6:40,24",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          40,
+          24
+        ],
+        "gesture": 3,
+        "at": ":epoch:4:revision:40:frame:e921562608805ecd",
+        "origin": ":epoch:4:revision:39:frame:ee0df3f1db14bf92",
+        "after": ":epoch:4:revision:41:frame:54a3967678c8abc3",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 4,
+        "index": 0,
+        "order": 41,
+        "command": "ACTION6:46,36",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          46,
+          36
+        ],
+        "gesture": 4,
+        "at": ":epoch:4:revision:41:frame:54a3967678c8abc3",
+        "origin": ":epoch:4:revision:39:frame:ee0df3f1db14bf92",
+        "after": ":epoch:4:revision:42:frame:5c870f614d0ac4f8",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 4,
+        "index": 0,
+        "order": 42,
+        "command": "ACTION6:34,48",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          34,
+          48
+        ],
+        "gesture": 5,
+        "at": ":epoch:4:revision:42:frame:5c870f614d0ac4f8",
+        "origin": ":epoch:4:revision:39:frame:ee0df3f1db14bf92",
+        "after": ":epoch:4:revision:43:frame:62c2a0a15135c709",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 4,
+        "index": 0,
+        "order": 43,
+        "command": "ACTION6:37,51",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          37,
+          51
+        ],
+        "gesture": 6,
+        "at": ":epoch:4:revision:43:frame:62c2a0a15135c709",
+        "origin": ":epoch:4:revision:39:frame:ee0df3f1db14bf92",
+        "after": ":epoch:4:revision:44:frame:42b4aeb73aef275e",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 4,
+        "index": 0,
+        "order": 44,
+        "command": "ACTION5",
+        "phase": "intervention",
+        "strategy": "launch_after_route_edit",
+        "edit": null,
+        "gesture": 7,
+        "at": ":epoch:4:revision:44:frame:42b4aeb73aef275e",
+        "origin": ":epoch:4:revision:39:frame:ee0df3f1db14bf92",
+        "after": ":epoch:5:revision:45:frame:5279bff89ab2cbbd",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": null,
+        "credit": true
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 5,
+        "index": 0,
+        "order": 46,
+        "command": "ACTION6:43,24",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          43,
+          24
+        ],
+        "gesture": 2,
+        "at": ":epoch:5:revision:46:frame:eb97875385374710",
+        "origin": ":epoch:5:revision:46:frame:eb97875385374710",
+        "after": ":epoch:5:revision:47:frame:db7bd5791bdf20b1",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 5,
+        "index": 0,
+        "order": 47,
+        "command": "ACTION6:55,30",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          55,
+          30
+        ],
+        "gesture": 3,
+        "at": ":epoch:5:revision:47:frame:db7bd5791bdf20b1",
+        "origin": ":epoch:5:revision:46:frame:eb97875385374710",
+        "after": ":epoch:5:revision:48:frame:8e555784c9bac34f",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 5,
+        "index": 0,
+        "order": 48,
+        "command": "ACTION6:28,33",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          28,
+          33
+        ],
+        "gesture": 4,
+        "at": ":epoch:5:revision:48:frame:8e555784c9bac34f",
+        "origin": ":epoch:5:revision:46:frame:eb97875385374710",
+        "after": ":epoch:5:revision:49:frame:1fe9ea180da1187b",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 5,
+        "index": 0,
+        "order": 49,
+        "command": "ACTION6:46,45",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          46,
+          45
+        ],
+        "gesture": 5,
+        "at": ":epoch:5:revision:49:frame:1fe9ea180da1187b",
+        "origin": ":epoch:5:revision:46:frame:eb97875385374710",
+        "after": ":epoch:5:revision:50:frame:a773f33128d1d744",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 5,
+        "index": 0,
+        "order": 50,
+        "command": "ACTION5",
+        "phase": "intervention",
+        "strategy": "launch_after_route_edit",
+        "edit": null,
+        "gesture": 6,
+        "at": ":epoch:5:revision:50:frame:a773f33128d1d744",
+        "origin": ":epoch:5:revision:46:frame:eb97875385374710",
+        "after": ":epoch:6:revision:51:frame:ebdea767051f06e4",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": null,
+        "credit": true
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 6,
+        "index": 0,
+        "order": 52,
+        "command": "ACTION6:10,18",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          10,
+          18
+        ],
+        "gesture": 2,
+        "at": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "origin": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "after": ":epoch:6:revision:53:frame:0019081e5b6b47aa",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 6,
+        "index": 0,
+        "order": 53,
+        "command": "ACTION6:55,21",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          55,
+          21
+        ],
+        "gesture": 3,
+        "at": ":epoch:6:revision:53:frame:0019081e5b6b47aa",
+        "origin": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "after": ":epoch:6:revision:54:frame:9f08837ec4254cad",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 6,
+        "index": 0,
+        "order": 54,
+        "command": "ACTION6:7,33",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          7,
+          33
+        ],
+        "gesture": 4,
+        "at": ":epoch:6:revision:54:frame:9f08837ec4254cad",
+        "origin": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "after": ":epoch:6:revision:55:frame:ad7d96ab9f262b42",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 6,
+        "index": 0,
+        "order": 55,
+        "command": "ACTION6:28,36",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          28,
+          36
+        ],
+        "gesture": 5,
+        "at": ":epoch:6:revision:55:frame:ad7d96ab9f262b42",
+        "origin": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "after": ":epoch:6:revision:56:frame:c1ae649b24dec211",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 6,
+        "index": 0,
+        "order": 56,
+        "command": "ACTION6:43,39",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          43,
+          39
+        ],
+        "gesture": 6,
+        "at": ":epoch:6:revision:56:frame:c1ae649b24dec211",
+        "origin": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "after": ":epoch:6:revision:57:frame:e1c221a1893ca1d1",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 6,
+        "index": 0,
+        "order": 57,
+        "command": "ACTION6:49,39",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          49,
+          39
+        ],
+        "gesture": 7,
+        "at": ":epoch:6:revision:57:frame:e1c221a1893ca1d1",
+        "origin": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "after": ":epoch:6:revision:58:frame:e4bf9463659ff58d",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 6,
+        "index": 0,
+        "order": 58,
+        "command": "ACTION6:40,42",
+        "phase": "preparation",
+        "strategy": "test_route_edit",
+        "edit": [
+          40,
+          42
+        ],
+        "gesture": 8,
+        "at": ":epoch:6:revision:58:frame:e4bf9463659ff58d",
+        "origin": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "after": ":epoch:6:revision:59:frame:62389517bd2f2676",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_shared_arrival_configuration",
+        "level": 6,
+        "index": 0,
+        "order": 59,
+        "command": "ACTION5",
+        "phase": "intervention",
+        "strategy": "launch_after_route_edit",
+        "edit": null,
+        "gesture": 9,
+        "at": ":epoch:6:revision:59:frame:62389517bd2f2676",
+        "origin": ":epoch:6:revision:52:frame:312f5ad88b815ad3",
+        "after": ":epoch:6:revision:60:frame:aaaa52a1b27b4407",
+        "transition": [
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "0-3"
+          ],
+          [
+            "succession",
+            "at/12",
+            "advance/12",
+            "3",
+            "3-6"
+          ]
+        ],
+        "matched": null,
+        "credit": true
+      }
+    ]
+  },
+  {
+    "code": "SIGN",
+    "revision": "88c7f974391746b5e5892b2b10b875a3f153300f",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 15,
+          "limit": 20,
+          "hash": "cf397945e80fdf9236f0e861512b29325c2314d928fb4231d2a1ba4ce06883b8"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 44,
+          "limit": 58,
+          "hash": "eaeb6ab4f591fb2fdb8fcb93de526ebc4871e31f79d4dbdbcaedd0e15bad01c0"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 56,
+          "limit": 68,
+          "hash": "9f4b61e81ecdb41e05e630ac6c3cc676c08d083381b6faa36dd396537c1af615"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 22,
+          "limit": 27,
+          "hash": "210cf263ff43ba5f7decfc7f1cee1312d2dab5231c683004e730eb0d842e681e"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 53,
+          "limit": 64,
+          "hash": "d049f7d8fcc57646b25b0ce4db435c400ce41483e0c5035e76a7962b6e401024"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 81,
+          "limit": 98,
+          "hash": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7"
+        }
+      ]
+    },
+    "current": {
+      "trace": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 15,
+          "limit": 20,
+          "hash": "cf397945e80fdf9236f0e861512b29325c2314d928fb4231d2a1ba4ce06883b8"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 44,
+          "limit": 58,
+          "hash": "eaeb6ab4f591fb2fdb8fcb93de526ebc4871e31f79d4dbdbcaedd0e15bad01c0"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 56,
+          "limit": 68,
+          "hash": "9f4b61e81ecdb41e05e630ac6c3cc676c08d083381b6faa36dd396537c1af615"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 22,
+          "limit": 27,
+          "hash": "210cf263ff43ba5f7decfc7f1cee1312d2dab5231c683004e730eb0d842e681e"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 53,
+          "limit": 64,
+          "hash": "d049f7d8fcc57646b25b0ce4db435c400ce41483e0c5035e76a7962b6e401024"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 81,
+          "limit": 98,
+          "hash": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 271,
+    "durations": [
+      8378,
+      9668,
+      16252,
+      9629,
+      16367,
+      33377
+    ],
+    "commands": [
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION5",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION2",
+      "ACTION4",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION5",
+      "ACTION2",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION5",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION5",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION5",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION5",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION2",
+      "ACTION2",
+      "ACTION5",
+      "ACTION5",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION1",
+      "ACTION2",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION5",
+      "ACTION5"
+    ],
+    "interventions": [
+      {
+        "order": 136,
+        "level": 4,
+        "gesture": 21,
+        "effects": [
+          [
+            5,
+            null,
+            16,
+            [
+              37,
+              55,
+              40,
+              58
+            ],
+            3,
+            3,
+            "P05",
+            "sic_verify_marked_lattice"
+          ],
+          [
+            5,
+            null,
+            1207,
+            [
+              2,
+              4,
+              61,
+              62
+            ],
+            11,
+            4,
+            "P02",
+            "sic_verify_marked_lattice"
+          ]
+        ]
+      },
+      {
+        "order": 189,
+        "level": 5,
+        "gesture": 52,
+        "effects": [
+          [
+            5,
+            null,
+            16,
+            [
+              37,
+              55,
+              40,
+              58
+            ],
+            3,
+            4,
+            "P05",
+            "sic_verify_marked_lattice"
+          ],
+          [
+            5,
+            null,
+            897,
+            [
+              6,
+              8,
+              61,
+              62
+            ],
+            11,
+            5,
+            "P05",
+            "sic_verify_marked_lattice"
+          ]
+        ]
+      },
+      {
+        "order": 241,
+        "level": 6,
+        "gesture": 51,
+        "effects": [
+          [
+            5,
+            null,
+            16,
+            [
+              37,
+              55,
+              40,
+              58
+            ],
+            3,
+            5,
+            "P05",
+            "sic_verify_marked_lattice"
+          ],
+          [
+            5,
+            null,
+            101,
+            [
+              15,
+              32,
+              61,
+              59
+            ],
+            4,
+            5,
+            "P05",
+            "sic_verify_marked_lattice"
+          ]
+        ]
+      },
+      {
+        "order": 270,
+        "level": 6,
+        "gesture": 80,
+        "effects": [
+          [
+            5,
+            null,
+            16,
+            [
+              37,
+              55,
+              40,
+              58
+            ],
+            3,
+            5,
+            "P05",
+            "sic_verify_marked_lattice"
+          ],
+          [
+            5,
+            null,
+            102,
+            [
+              17,
+              20,
+              61,
+              62
+            ],
+            11,
+            6,
+            "P05",
+            "sic_verify_marked_lattice"
+          ]
+        ]
+      }
+    ],
+    "C12": {
+      "read": 31,
+      "proposed": 31,
+      "executed": 4,
+      "compared": 0,
+      "decisive": 0
+    },
+    "rows": [
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 4,
+        "index": 0,
+        "order": 132,
+        "command": "ACTION2",
+        "phase": "preparation",
+        "contact": {
+          "turns": 4,
+          "markerNext": [
+            31,
+            26
+          ]
+        },
+        "from": [
+          36,
+          16
+        ],
+        "to": [
+          26,
+          26
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 1,
+        "positions": [
+          [
+            26,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            31,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            21,
+            26
+          ]
+        ],
+        "gesture": 17,
+        "at": ":epoch:4:revision:132:frame:ad29ae2ca865601b",
+        "origin": ":epoch:4:revision:125:frame:43d0edebed6461ce",
+        "after": ":epoch:4:revision:133:frame:277e8c5329690da0",
+        "transition": [
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 4,
+        "index": 0,
+        "order": 133,
+        "command": "ACTION2",
+        "phase": "preparation",
+        "contact": {
+          "turns": 3,
+          "markerNext": [
+            26,
+            26
+          ]
+        },
+        "from": [
+          36,
+          21
+        ],
+        "to": [
+          26,
+          26
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 2,
+        "positions": [
+          [
+            26,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            31,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            21,
+            26
+          ]
+        ],
+        "gesture": 18,
+        "at": ":epoch:4:revision:133:frame:277e8c5329690da0",
+        "origin": ":epoch:4:revision:125:frame:43d0edebed6461ce",
+        "after": ":epoch:4:revision:134:frame:3354529955dee9f8",
+        "transition": [
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 4,
+        "index": 0,
+        "order": 134,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 2,
+          "markerNext": [
+            21,
+            26
+          ]
+        },
+        "from": [
+          36,
+          26
+        ],
+        "to": [
+          26,
+          26
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 3,
+        "positions": [
+          [
+            26,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            31,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            21,
+            26
+          ]
+        ],
+        "gesture": 19,
+        "at": ":epoch:4:revision:134:frame:3354529955dee9f8",
+        "origin": ":epoch:4:revision:125:frame:43d0edebed6461ce",
+        "after": ":epoch:4:revision:135:frame:826476bcb20acbb2",
+        "transition": [
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 4,
+        "index": 0,
+        "order": 135,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 1,
+          "markerNext": [
+            26,
+            26
+          ]
+        },
+        "from": [
+          31,
+          26
+        ],
+        "to": [
+          26,
+          26
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 4,
+        "positions": [
+          [
+            26,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            31,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            21,
+            26
+          ]
+        ],
+        "gesture": 20,
+        "at": ":epoch:4:revision:135:frame:826476bcb20acbb2",
+        "origin": ":epoch:4:revision:125:frame:43d0edebed6461ce",
+        "after": ":epoch:4:revision:136:frame:ea450c56bea83680",
+        "transition": [
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 4,
+        "index": 0,
+        "order": 136,
+        "command": "ACTION5",
+        "phase": "intervention",
+        "contact": {
+          "turns": 0,
+          "markerNext": [
+            26,
+            26
+          ]
+        },
+        "from": [
+          26,
+          26
+        ],
+        "to": [
+          26,
+          26
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 0,
+        "positions": [
+          [
+            26,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            31,
+            26
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            21,
+            26
+          ]
+        ],
+        "gesture": 21,
+        "at": ":epoch:4:revision:136:frame:ea450c56bea83680",
+        "origin": ":epoch:4:revision:125:frame:43d0edebed6461ce",
+        "after": ":epoch:4:revision:137:frame:a8b00abcb537d8a7",
+        "transition": [
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "26,26",
+            "31,26",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 5,
+        "index": 0,
+        "order": 187,
+        "command": "ACTION1",
+        "phase": "preparation",
+        "contact": {
+          "turns": 2,
+          "next": [
+            27,
+            29
+          ]
+        },
+        "from": [
+          27,
+          33
+        ],
+        "to": [
+          31,
+          29
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 4,
+        "positions": [
+          [
+            27,
+            29
+          ],
+          [
+            31,
+            29
+          ],
+          [
+            31,
+            29
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            23,
+            29
+          ]
+        ],
+        "gesture": 50,
+        "at": ":epoch:5:revision:187:frame:0190d64e62218d03",
+        "origin": ":epoch:5:revision:187:frame:0190d64e62218d03",
+        "after": ":epoch:5:revision:188:frame:907ca6b0cde89074",
+        "transition": [
+          [
+            "succession",
+            "27,29",
+            "31,29",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "27,29",
+            "31,29",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 5,
+        "index": 0,
+        "order": 188,
+        "command": "ACTION4",
+        "phase": "preparation",
+        "contact": {
+          "turns": 1,
+          "next": [
+            31,
+            29
+          ]
+        },
+        "from": [
+          27,
+          29
+        ],
+        "to": [
+          31,
+          29
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 0,
+        "positions": [
+          [
+            27,
+            29
+          ],
+          [
+            31,
+            29
+          ],
+          [
+            31,
+            29
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            23,
+            29
+          ]
+        ],
+        "gesture": 51,
+        "at": ":epoch:5:revision:188:frame:907ca6b0cde89074",
+        "origin": ":epoch:5:revision:187:frame:0190d64e62218d03",
+        "after": ":epoch:5:revision:189:frame:5caba7cbdb572181",
+        "transition": [
+          [
+            "succession",
+            "27,29",
+            "31,29",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "27,29",
+            "31,29",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 5,
+        "index": 0,
+        "order": 189,
+        "command": "ACTION5",
+        "phase": "intervention",
+        "contact": {
+          "turns": 0,
+          "next": [
+            31,
+            29
+          ]
+        },
+        "from": [
+          31,
+          29
+        ],
+        "to": [
+          31,
+          29
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 1,
+        "positions": [
+          [
+            27,
+            29
+          ],
+          [
+            31,
+            29
+          ],
+          [
+            31,
+            29
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            23,
+            29
+          ]
+        ],
+        "gesture": 52,
+        "at": ":epoch:5:revision:189:frame:5caba7cbdb572181",
+        "origin": ":epoch:5:revision:187:frame:0190d64e62218d03",
+        "after": ":epoch:5:revision:190:frame:079f507238329213",
+        "transition": [
+          [
+            "succession",
+            "27,29",
+            "31,29",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "27,29",
+            "31,29",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 227,
+        "command": "ACTION1",
+        "phase": "preparation",
+        "contact": {
+          "turns": 14,
+          "next": [
+            27,
+            33
+          ],
+          "delay": {
+            "start": 0,
+            "end": 8,
+            "elapsed": 8,
+            "before": 1,
+            "after": 4
+          }
+        },
+        "from": [
+          47,
+          33
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 1,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 37,
+        "at": ":epoch:6:revision:227:frame:e54cd604d0dd8433",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:228:frame:b316d7f811dc045f",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 228,
+        "command": "ACTION1",
+        "phase": "preparation",
+        "contact": {
+          "turns": 13,
+          "next": [
+            23,
+            33
+          ],
+          "delay": {
+            "start": 0,
+            "end": 6,
+            "elapsed": 6,
+            "before": 2,
+            "after": 3
+          }
+        },
+        "from": [
+          47,
+          29
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 2,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 38,
+        "at": ":epoch:6:revision:228:frame:b316d7f811dc045f",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:229:frame:c3c5c6c1b03ae447",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 229,
+        "command": "ACTION1",
+        "phase": "preparation",
+        "contact": {
+          "turns": 12,
+          "next": [
+            19,
+            33
+          ],
+          "delay": {
+            "start": 0,
+            "end": 4,
+            "elapsed": 4,
+            "before": 3,
+            "after": 2
+          }
+        },
+        "from": [
+          47,
+          25
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 3,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 39,
+        "at": ":epoch:6:revision:229:frame:c3c5c6c1b03ae447",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:230:frame:eb08bb863abda961",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 230,
+        "command": "ACTION1",
+        "phase": "preparation",
+        "contact": {
+          "turns": 11,
+          "next": [
+            23,
+            33
+          ],
+          "delay": {
+            "start": 0,
+            "end": 2,
+            "elapsed": 2,
+            "before": 4,
+            "after": 1
+          }
+        },
+        "from": [
+          47,
+          21
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 4,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 40,
+        "at": ":epoch:6:revision:230:frame:eb08bb863abda961",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:231:frame:6e631ee574d5587f",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 231,
+        "command": "ACTION2",
+        "phase": "preparation",
+        "contact": {
+          "turns": 10,
+          "next": [
+            23,
+            33
+          ]
+        },
+        "from": [
+          47,
+          17
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 0,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 41,
+        "at": ":epoch:6:revision:231:frame:6e631ee574d5587f",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:232:frame:6ed5bb33a8f1ba48",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 232,
+        "command": "ACTION2",
+        "phase": "preparation",
+        "contact": {
+          "turns": 9,
+          "next": [
+            27,
+            33
+          ]
+        },
+        "from": [
+          47,
+          21
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 1,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 42,
+        "at": ":epoch:6:revision:232:frame:6ed5bb33a8f1ba48",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:233:frame:678371bad0c64f5e",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 233,
+        "command": "ACTION2",
+        "phase": "preparation",
+        "contact": {
+          "turns": 8,
+          "next": [
+            23,
+            33
+          ]
+        },
+        "from": [
+          47,
+          25
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 2,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 43,
+        "at": ":epoch:6:revision:233:frame:678371bad0c64f5e",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:234:frame:9943302ef91b338f",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 234,
+        "command": "ACTION2",
+        "phase": "preparation",
+        "contact": {
+          "turns": 7,
+          "next": [
+            19,
+            33
+          ]
+        },
+        "from": [
+          47,
+          29
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 3,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 44,
+        "at": ":epoch:6:revision:234:frame:9943302ef91b338f",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:235:frame:32243759fd196d6c",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 235,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 6,
+          "next": [
+            23,
+            33
+          ]
+        },
+        "from": [
+          47,
+          33
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 4,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 45,
+        "at": ":epoch:6:revision:235:frame:32243759fd196d6c",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:236:frame:0eee5e916c41b1df",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 236,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 5,
+          "next": [
+            23,
+            33
+          ]
+        },
+        "from": [
+          43,
+          33
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 0,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 46,
+        "at": ":epoch:6:revision:236:frame:0eee5e916c41b1df",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:237:frame:6698d1d855efb91d",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 237,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 4,
+          "next": [
+            27,
+            33
+          ]
+        },
+        "from": [
+          39,
+          33
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 1,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 47,
+        "at": ":epoch:6:revision:237:frame:6698d1d855efb91d",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:238:frame:4237793ed5938d1a",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 238,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 3,
+          "next": [
+            23,
+            33
+          ]
+        },
+        "from": [
+          35,
+          33
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 2,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 48,
+        "at": ":epoch:6:revision:238:frame:4237793ed5938d1a",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:239:frame:d34729849cf73f6e",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 239,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 2,
+          "next": [
+            19,
+            33
+          ]
+        },
+        "from": [
+          31,
+          33
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 3,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 49,
+        "at": ":epoch:6:revision:239:frame:d34729849cf73f6e",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:240:frame:7b6ee6618dd3bcb1",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 240,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 1,
+          "next": [
+            23,
+            33
+          ]
+        },
+        "from": [
+          27,
+          33
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 4,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 50,
+        "at": ":epoch:6:revision:240:frame:7b6ee6618dd3bcb1",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:241:frame:10a5c5c658158542",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 241,
+        "command": "ACTION5",
+        "phase": "intervention",
+        "contact": {
+          "turns": 0,
+          "next": [
+            23,
+            33
+          ]
+        },
+        "from": [
+          23,
+          33
+        ],
+        "to": [
+          23,
+          33
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 0,
+        "positions": [
+          [
+            23,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            23,
+            33
+          ],
+          [
+            19,
+            33
+          ]
+        ],
+        "gesture": 51,
+        "at": ":epoch:6:revision:241:frame:10a5c5c658158542",
+        "origin": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+        "after": ":epoch:6:revision:242:frame:4889fe6999653809",
+        "transition": [
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "2"
+          ],
+          [
+            "succession",
+            "23,33",
+            "27,33",
+            "1",
+            "7"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 263,
+        "command": "ACTION2",
+        "phase": "preparation",
+        "contact": {
+          "turns": 7,
+          "next": [
+            31,
+            21
+          ]
+        },
+        "from": [
+          47,
+          13
+        ],
+        "to": [
+          27,
+          21
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 4,
+        "positions": [
+          [
+            31,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            21
+          ]
+        ],
+        "gesture": 73,
+        "at": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "origin": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "after": ":epoch:6:revision:264:frame:16e11301889fe4b8",
+        "transition": [
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 264,
+        "command": "ACTION2",
+        "phase": "preparation",
+        "contact": {
+          "turns": 6,
+          "next": [
+            27,
+            21
+          ]
+        },
+        "from": [
+          47,
+          17
+        ],
+        "to": [
+          27,
+          21
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 0,
+        "positions": [
+          [
+            31,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            21
+          ]
+        ],
+        "gesture": 74,
+        "at": ":epoch:6:revision:264:frame:16e11301889fe4b8",
+        "origin": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "after": ":epoch:6:revision:265:frame:9b92656c62fc41a6",
+        "transition": [
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 265,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 5,
+          "next": [
+            27,
+            21
+          ]
+        },
+        "from": [
+          47,
+          21
+        ],
+        "to": [
+          27,
+          21
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 1,
+        "positions": [
+          [
+            31,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            21
+          ]
+        ],
+        "gesture": 75,
+        "at": ":epoch:6:revision:265:frame:9b92656c62fc41a6",
+        "origin": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "after": ":epoch:6:revision:266:frame:01312415ef0988ac",
+        "transition": [
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 266,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 4,
+          "next": [
+            31,
+            21
+          ]
+        },
+        "from": [
+          43,
+          21
+        ],
+        "to": [
+          27,
+          21
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 2,
+        "positions": [
+          [
+            31,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            21
+          ]
+        ],
+        "gesture": 76,
+        "at": ":epoch:6:revision:266:frame:01312415ef0988ac",
+        "origin": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "after": ":epoch:6:revision:267:frame:8cfdc5c5bc13de8f",
+        "transition": [
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 267,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 3,
+          "next": [
+            35,
+            21
+          ]
+        },
+        "from": [
+          39,
+          21
+        ],
+        "to": [
+          27,
+          21
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 3,
+        "positions": [
+          [
+            31,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            21
+          ]
+        ],
+        "gesture": 77,
+        "at": ":epoch:6:revision:267:frame:8cfdc5c5bc13de8f",
+        "origin": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "after": ":epoch:6:revision:268:frame:ac5d2dd08eb292ae",
+        "transition": [
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 268,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 2,
+          "next": [
+            31,
+            21
+          ]
+        },
+        "from": [
+          35,
+          21
+        ],
+        "to": [
+          27,
+          21
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 4,
+        "positions": [
+          [
+            31,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            21
+          ]
+        ],
+        "gesture": 78,
+        "at": ":epoch:6:revision:268:frame:ac5d2dd08eb292ae",
+        "origin": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "after": ":epoch:6:revision:269:frame:f37f23e5e1e695de",
+        "transition": [
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 269,
+        "command": "ACTION3",
+        "phase": "preparation",
+        "contact": {
+          "turns": 1,
+          "next": [
+            27,
+            21
+          ]
+        },
+        "from": [
+          31,
+          21
+        ],
+        "to": [
+          27,
+          21
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 0,
+        "positions": [
+          [
+            31,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            21
+          ]
+        ],
+        "gesture": 79,
+        "at": ":epoch:6:revision:269:frame:f37f23e5e1e695de",
+        "origin": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "after": ":epoch:6:revision:270:frame:1494d40e453a40cf",
+        "transition": [
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      },
+      {
+        "family": "sic_verify_marked_lattice",
+        "level": 6,
+        "index": 0,
+        "order": 270,
+        "command": "ACTION5",
+        "phase": "intervention",
+        "contact": {
+          "turns": 0,
+          "next": [
+            27,
+            21
+          ]
+        },
+        "from": [
+          27,
+          21
+        ],
+        "to": [
+          27,
+          21
+        ],
+        "counter": [
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[14,14],[0,14],[14,14]]",
+          "[[3,3],[3,3],[3,3]]"
+        ],
+        "position": 1,
+        "positions": [
+          [
+            31,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            27,
+            21
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            21
+          ]
+        ],
+        "gesture": 80,
+        "at": ":epoch:6:revision:270:frame:1494d40e453a40cf",
+        "origin": ":epoch:6:revision:263:frame:62a6d316f105b645",
+        "after": ":epoch:6:revision:271:frame:d143221a5547cdd0",
+        "transition": [
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "1"
+          ],
+          [
+            "succession",
+            "31,21",
+            "27,21",
+            "1",
+            "6"
+          ]
+        ],
+        "matched": true,
+        "credit": false
+      }
+    ]
+  }
+]

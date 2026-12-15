@@ -1,0 +1,530 @@
+{
+  "markerTrials": [
+    {
+      "spec": [
+        "xyabab"
+      ],
+      "firstFullPeriod": 12,
+      "matched": 13,
+      "missedBefore": 0
+    },
+    {
+      "spec": [
+        "xyabab",
+        4,
+        true,
+        12,
+        3
+      ],
+      "firstFullPeriod": 12,
+      "matched": 13,
+      "missedBefore": 0
+    },
+    {
+      "spec": [
+        "ababxy",
+        3,
+        false,
+        5,
+        11
+      ],
+      "firstFullPeriod": 12,
+      "matched": 13,
+      "missedBefore": 1
+    },
+    {
+      "spec": [
+        "xxabcb",
+        5,
+        true,
+        9,
+        1
+      ],
+      "firstFullPeriod": 12,
+      "matched": 13,
+      "missedBefore": 0
+    }
+  ],
+  "gate": {
+    "cycles": [
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        false,
+        true
+      ]
+    ],
+    "t9": null,
+    "t10": null,
+    "t11": null,
+    "t12": 12
+  },
+  "decisions": [
+    {
+      "level": 4,
+      "gesture": 17,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 4,
+      "gesture": 18,
+      "phase": "preparation",
+      "possible": [
+        2
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 4,
+      "gesture": 19,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 4,
+      "gesture": 20,
+      "phase": "preparation",
+      "possible": [
+        4
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 4,
+      "gesture": 21,
+      "phase": "intervention",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 5,
+      "gesture": 50,
+      "phase": "preparation",
+      "possible": [
+        4
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 5,
+      "gesture": 51,
+      "phase": "preparation",
+      "possible": [
+        0,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 5,
+      "gesture": 52,
+      "phase": "intervention",
+      "possible": [
+        1,
+        2
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 37,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 38,
+      "phase": "preparation",
+      "possible": [
+        2
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 6,
+      "gesture": 39,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 40,
+      "phase": "preparation",
+      "possible": [
+        4
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 6,
+      "gesture": 41,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 42,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 43,
+      "phase": "preparation",
+      "possible": [
+        2
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 6,
+      "gesture": 44,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 45,
+      "phase": "preparation",
+      "possible": [
+        4
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 6,
+      "gesture": 46,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 47,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 48,
+      "phase": "preparation",
+      "possible": [
+        2
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 6,
+      "gesture": 49,
+      "phase": "preparation",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 50,
+      "phase": "preparation",
+      "possible": [
+        4
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 6,
+      "gesture": 51,
+      "phase": "intervention",
+      "possible": [
+        0,
+        1,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 73,
+      "phase": "preparation",
+      "possible": [
+        4
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 6,
+      "gesture": 74,
+      "phase": "preparation",
+      "possible": [
+        0,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 75,
+      "phase": "preparation",
+      "possible": [
+        1,
+        2
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 76,
+      "phase": "preparation",
+      "possible": [
+        1,
+        2
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 77,
+      "phase": "preparation",
+      "possible": [
+        0,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 78,
+      "phase": "preparation",
+      "possible": [
+        4
+      ],
+      "differentNext": false,
+      "differentContact": false
+    },
+    {
+      "level": 6,
+      "gesture": 79,
+      "phase": "preparation",
+      "possible": [
+        0,
+        3
+      ],
+      "differentNext": true,
+      "differentContact": true
+    },
+    {
+      "level": 6,
+      "gesture": 80,
+      "phase": "intervention",
+      "possible": [
+        1,
+        2
+      ],
+      "differentNext": true,
+      "differentContact": true
+    }
+  ],
+  "dates": [
+    {
+      "period": 4,
+      "attempted": 29,
+      "at": 31,
+      "possible": 2,
+      "noHistory": null
+    },
+    {
+      "period": 4,
+      "attempted": 23,
+      "at": 23,
+      "possible": 2,
+      "noHistory": 0
+    },
+    {
+      "period": 4,
+      "attempted": 36,
+      "at": 36,
+      "possible": 2,
+      "noHistory": 0
+    },
+    {
+      "period": 4,
+      "attempted": 22,
+      "at": 23,
+      "possible": 2,
+      "noHistory": null
+    },
+    {
+      "period": 4,
+      "attempted": 30,
+      "at": 31,
+      "possible": 2,
+      "noHistory": null
+    },
+    {
+      "period": 4,
+      "attempted": 28,
+      "at": 28,
+      "possible": 2,
+      "noHistory": 0
+    },
+    {
+      "period": 4,
+      "attempted": 25,
+      "at": 27,
+      "possible": 2,
+      "noHistory": null
+    },
+    {
+      "period": 4,
+      "attempted": 24,
+      "at": 24,
+      "possible": 2,
+      "noHistory": 0
+    },
+    {
+      "period": 4,
+      "attempted": 27,
+      "at": 27,
+      "possible": 2,
+      "noHistory": 0
+    },
+    {
+      "period": 4,
+      "attempted": 21,
+      "at": 23,
+      "possible": 2,
+      "noHistory": null
+    },
+    {
+      "period": 4,
+      "attempted": 4,
+      "at": 6,
+      "possible": 2,
+      "noHistory": null
+    },
+    {
+      "period": 4,
+      "attempted": 10,
+      "at": 10,
+      "possible": 2,
+      "noHistory": 0
+    },
+    {
+      "period": 6,
+      "attempted": 8,
+      "at": 8,
+      "possible": 3,
+      "noHistory": 0
+    },
+    {
+      "period": 6,
+      "attempted": 20,
+      "at": 20,
+      "possible": 3,
+      "noHistory": 0
+    },
+    {
+      "period": 6,
+      "attempted": 4,
+      "at": 6,
+      "possible": 3,
+      "noHistory": null
+    },
+    {
+      "period": 6,
+      "attempted": 12,
+      "at": 12,
+      "possible": 3,
+      "noHistory": 0
+    },
+    {
+      "period": 6,
+      "attempted": 18,
+      "at": 18,
+      "possible": 3,
+      "noHistory": 0
+    }
+  ]
+}

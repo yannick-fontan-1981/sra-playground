@@ -1,0 +1,529 @@
+{
+  "markers": [
+    {
+      "source": ":epoch:4:revision:125:frame:43d0edebed6461ce",
+      "history": [
+        "26,26",
+        "26,26",
+        "31,26",
+        "26,26",
+        "21,26",
+        "26,26",
+        "26,26",
+        "31,26",
+        "26,26",
+        "21,26"
+      ],
+      "period": 5,
+      "phases": [
+        4
+      ]
+    },
+    {
+      "source": ":epoch:5:revision:187:frame:0190d64e62218d03",
+      "history": [
+        "27,29",
+        "31,29",
+        "31,29",
+        "27,29",
+        "23,29",
+        "27,29",
+        "31,29",
+        "31,29",
+        "27,29",
+        "23,29"
+      ],
+      "period": 5,
+      "phases": [
+        4
+      ]
+    },
+    {
+      "source": ":epoch:6:revision:200:frame:0f7b784a099525eb",
+      "history": [
+        "23,33",
+        "23,33",
+        "27,33",
+        "23,33",
+        "19,33",
+        "23,33",
+        "23,33",
+        "27,33",
+        "23,33",
+        "19,33"
+      ],
+      "period": 5,
+      "phases": [
+        4
+      ]
+    },
+    {
+      "source": ":epoch:6:revision:263:frame:62a6d316f105b645",
+      "history": [
+        "31,21",
+        "27,21",
+        "27,21",
+        "31,21",
+        "35,21",
+        "31,21",
+        "27,21",
+        "27,21",
+        "31,21",
+        "35,21"
+      ],
+      "period": 5,
+      "phases": [
+        4
+      ]
+    }
+  ],
+  "clocks": [
+    {
+      "samples": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "cycles": [
+        [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "samples": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        null,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        null,
+        true,
+        false,
+        false,
+        true,
+        null,
+        false,
+        false,
+        true
+      ],
+      "cycles": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "samples": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cycles": [
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "samples": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "cycles": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "samples": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "cycles": [
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 29,
+      "at": 31
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 23,
+      "at": 23
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 36,
+      "at": 36
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 22,
+      "at": 23
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 30,
+      "at": 31
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 28,
+      "at": 28
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 25,
+      "at": 27
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 24,
+      "at": 24
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 27,
+      "at": 27
+    },
+    {
+      "candidates": [
+        [
+          true,
+          false,
+          false,
+          true
+        ]
+      ],
+      "attempted": 21,
+      "at": 23
+    },
+    {
+      "candidates": [
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      "attempted": 4,
+      "at": 6
+    },
+    {
+      "candidates": [
+        [
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      "attempted": 10,
+      "at": 10
+    },
+    {
+      "candidates": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "attempted": 8,
+      "at": 8
+    },
+    {
+      "candidates": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "attempted": 20,
+      "at": 20
+    },
+    {
+      "candidates": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "attempted": 4,
+      "at": 6
+    },
+    {
+      "candidates": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "attempted": 12,
+      "at": 12
+    },
+    {
+      "candidates": [
+        [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      ],
+      "attempted": 18,
+      "at": 18
+    }
+  ]
+}

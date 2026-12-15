@@ -1645,7 +1645,7 @@
     {
       "id": "P24",
       "name": "Histoires compatibles",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C11",
         "C15"
