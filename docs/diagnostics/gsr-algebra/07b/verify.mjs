@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { learnApplicability } from '../../../../src/sic/algebra/applicability.ts';
+import { applyApplicability, learnApplicability } from '../../../../src/sic/algebra/applicability.ts';
 import { reader } from './reader.mjs';
 
 const [six,b,c,seven,out,mode]=process.argv.slice(2);
@@ -12,7 +12,7 @@ const digest=s=>createHash('sha256').update(s).digest('hex');
 const raw=readFileSync(join(seven,'model.json'),'utf8');
 assert.equal(digest(raw),protocol.pointsSHA256);
 const points=JSON.parse(raw), lessons=[];
-export const tally=()=>({right:0,wrong:0,abstain:0});
+const tally=()=>({right:0,wrong:0,abstain:0});
 function replay(code,applicability) {
   const cutoff=protocol.trainingThrough[code]??0;
   const file=join(folders[code],code);
@@ -24,6 +24,12 @@ function replay(code,applicability) {
   assert.ok(run.levels>=cutoff);
   const stats={code,actions:0,questions:0,missing:0,original:tally(),selected:tally(),
     removedErrors:[],addedErrors:[],gained:[],lost:[]};
+  const keys=new Set(applicability?.rules.flatMap(r=>r.when.map(([key])=>key)));
+  const without=[...keys].map(key=>[key,{...applicability,rules:applicability.rules.map(r=>({
+    ...r,when:r.when.filter(([k])=>k!==key),
+  }))}]);
+  stats.without=Object.fromEntries(without.map(([k])=>[k,tally()]));
+  const references=new Map();
   let source,inScope;
   const observer=reader({points,applicability},({options,baseline,prediction,outcome})=>{
     if(!inScope)return;
@@ -31,6 +37,12 @@ function replay(code,applicability) {
     if(outcome===undefined){stats.missing++;return;}
     if(!applicability){lessons.push({source,options,outcome});return;}
     const label=v=>v===undefined?'abstain':v===outcome?'right':'wrong';
+    for(const [key,reduced] of without)
+      stats.without[key][label(applyApplicability(reduced,options)?.value)]++;
+    if(prediction) {
+      const used=new Set(prediction.sources);
+      assert.equal(applyApplicability(applicability,options.filter(o=>!used.has(o.source))),undefined);
+    }
     const a=label(baseline), b=label(prediction?.value);
     stats.original[a]++;
     stats.selected[b]++;
@@ -38,7 +50,12 @@ function replay(code,applicability) {
     if(a==='wrong')stats.removedErrors.push(source);
     if(b==='wrong')stats.addedErrors.push(source);
     if(a==='right')stats.lost.push(source);
-    if(b==='right')stats.gained.push(source);
+    if(b==='right'){
+      stats.gained.push(source);
+      stats.example??={source,witnesses:prediction.sources.map(id=>references.get(id)),
+        terrain:options.filter(o=>prediction.sources.includes(o.source)).map(o=>o.facts.terrain),
+        position:JSON.parse(prediction.value)};
+    }
   });
   for(const [i,line] of lines.entries()){
     const row=JSON.parse(line), level=row.before.level;
@@ -48,6 +65,7 @@ function replay(code,applicability) {
     if(inScope)stats.actions++;
     source=code+'/'+level+'/'+(i+1);
     const {id,actionRef,observationRef}=row;
+    references.set(id,source);
     const step=observer.prepare({id,actionRef,observationRef},row.before);
     if(Object.hasOwn(row,'procedure'))assert.deepEqual(step.issued.procedure,row.procedure,source);
     if(code==='SS05')assert.deepEqual(step.issued.selection,row.selection,source);
