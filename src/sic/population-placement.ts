@@ -547,7 +547,11 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       let move: Choice | null = null, probe: Choice | null = null, pick: Choice | null = null;
       let route: Choice[] = [];
       const ordered = local.ordered?.[0];
-      const problem = ordered && !ordered.inquiry
+      // A partial color probe can stop short of the declared slot. It
+      // makes no claim about completion of the entire arrangement.
+      const last = local.ordered?.at(-1);
+      const claimsCompletion = last?.slot && last.expected && key(last.slot) === key(last.expected);
+      const problem = ordered && !ordered.inquiry && claimsCompletion
         ? placementCorrection(observation.observation_ref, scene.reference_digest, scene.bodies.map(b => b.cell),
           targets, local.ordered!, remaining) : undefined;
       const correction = problem && forecastCorrection(problem);
