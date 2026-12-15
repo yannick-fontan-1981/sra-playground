@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
+import { cases } from './serie.mjs';
 import { beforeUndo } from './avant.mjs';
 import { compareRecovery, examineRecovery } from '../../../../src/sic/inner-voice-recovery-value.ts';
 const here = (name) => new URL(name, import.meta.url);
@@ -213,6 +214,28 @@ if (process.argv.includes('--save')) {
   assert.deepEqual(parcours, read('parcours'));
   assert.deepEqual(summary, read('comparaison'));
 }
+const late = read('reprise'),
+  seen = cases();
+assert.equal(late.revision, 'e2841b4a6dc00db711835faea1e9c657585527c3');
+assert.equal(late.result.count, 18);
+assert.equal(late.result.credits, 6);
+const normal = cards.find((x) => x.condition === 'ordinary' && x.result.code === 'RSRV');
+assert.deepEqual(
+  late.result.steps.map((s) => [s.at, command(s), s.index]),
+  normal.result.steps.map((s) => [s.at, command(s), s.index]),
+);
+for (const row of late.review) proof(row, 'ordinary');
+const changed = normal.review.filter((q) => !q.analysis.transferable);
+assert.equal(changed.length, 1);
+const revised = late.review.find((r) => r.trial.before === changed[0].trial.before);
+assert.deepEqual(revised.analysis.sources, [revised.trial.before, revised.trial.after]);
+const step = late.result.steps.find((s) => s.at === revised.trial.before);
+assert.equal(step.index, 1);
+assert.equal(step.level, 5);
+const { choice, ...costs } = step.review;
+assert.equal(choice, 'continue');
+assert.deepEqual(costs, seen[0].price);
+assert.equal(costs.undoCost, 4);
 console.log(overview);
 for (const variant of ['probe', 'C17', 'C24', 'opposite'])
   console.log(

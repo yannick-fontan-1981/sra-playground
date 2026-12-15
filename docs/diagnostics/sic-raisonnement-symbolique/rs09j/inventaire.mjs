@@ -205,6 +205,7 @@ const lines = [
   '- [10A · P20 et C13](../rs10a/README.md) · DICO conserve 6 niveaux en 52 gestes. Retirer le contraste bloque au cinquième après 212 gestes. Sur RLAI et RSRV, cinq départs perdent une garantie de suite commune ou adaptative sans changer le premier geste.',
   '- [10B · P03, C01 et C03](../rs10b/README.md) · CLRS et R11L conservent douze niveaux. Le retrait de C01 bloque le premier niveau des deux jeux et celui de C03 bloque le départ de R11L. HDLE distingue le motif fixe au geste 140.',
   '- [10C · P07, C13, C24 et C25](../rs10c/README.md) · Vingt reprises s’appuient sur 41 observations. Dans les contrôles, l’oubli de la réponse entraîne 17 échecs sur 19 salles et fait répéter le retrait sur SS10 L2.',
+  '- [10D · P27, C17 et C24](../rs10d/README.md) · Les 622 arbitrages retrouvent les coûts et décisions de la règle directe informée. Les 20 annulations sont confirmées dans le service, ainsi que les deux retraits. Dans SS10 le trajet de réparation remplace le retour si la preuve manque.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

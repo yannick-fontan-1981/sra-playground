@@ -258,7 +258,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10C · Le savoir après annulation](rs10c/README.md)** · P07 contrôle la provenance C24 de vingt reprises. Après le même retour physique, oublier la réponse fait perdre 17 salles sur 19 et allonge de deux gestes les deux autres. Sur SS10 L2, le test forcé et l’annulation prennent 85 gestes avec mémoire. L’oubli conduit au plafond de 150. La sortie ordinaire garde ses 61 gestes.
 
-**Priorité · RS-10D** · P27. Mesurer séparément la valeur de poursuivre, de revenir et de conserver le savoir. Étudier une restauration incertaine et le risque de retenter sans apprendre.
+**[RS-10D · La valeur du retour](rs10d/README.md)** · P27 et une règle directe informée retrouvent les mêmes coûts et choix sur les 622 décisions comparables de 640 simulations. Le service confirme 20 retours, chacun dépendant de C17 et C24. Sur SS10 L2, leur retrait conduit à la réparation en 114 gestes contre 85 avec retour et 61 en sortie directe. La reprise en cours de série est vérifiée au L5 de RSRV.
+
+**Priorité · RS-10E** · P24. Garder deux histoires quand une même apparence conduit à des prédictions différentes. Vérifier les conditions qui autorisent un choix commun et la preuve qui permet de séparer les suites.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

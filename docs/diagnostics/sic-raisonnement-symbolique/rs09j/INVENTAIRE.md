@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**29 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 3 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**30 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 2 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P24 · Histoires compatibles | ouvert | C11, C15 | Garder séparés deux historiques de même image qui prévoient des suites différentes. |
 | P25 · Effet tardif | ouvert | C12, C11 | Rattacher le retour retardé à la bonne impulsion en présence de deux causes candidates. |
 | P26 · Réfutation locale | oui | C13, C20 | Contredire une seule propriété. Garder les autres preuves quand le sujet est retrouvé. |
-| P27 · Option d’annulation | ouvert | C17, C24 | Comparer annulation, réparation et abandon à information conservée égale. |
+| P27 · Option d’annulation | oui | C17, C24 | Comparer annulation, réparation et abandon à information conservée égale. |
 | P28 · Interruption | oui | C24, C28 | Vérifier que l’interruption suspend le plan sans transformer une absence de témoin en réfutation. |
 | P29 · Comparaison appariée | oui | C08, C25 | Isoler une condition libre dans deux interventions dont tous les autres effets restent comparables. |
 | P30 · Qualification | oui | C11, C24 | Distinguer le retour observé, le retour contradictoire et l’absence de mesure. |
@@ -104,5 +104,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10A · P20 et C13](../rs10a/README.md) · DICO conserve 6 niveaux en 52 gestes. Retirer le contraste bloque au cinquième après 212 gestes. Sur RLAI et RSRV, cinq départs perdent une garantie de suite commune ou adaptative sans changer le premier geste.
 - [10B · P03, C01 et C03](../rs10b/README.md) · CLRS et R11L conservent douze niveaux. Le retrait de C01 bloque le premier niveau des deux jeux et celui de C03 bloque le départ de R11L. HDLE distingue le motif fixe au geste 140.
 - [10C · P07, C13, C24 et C25](../rs10c/README.md) · Vingt reprises s’appuient sur 41 observations. Dans les contrôles, l’oubli de la réponse entraîne 17 échecs sur 19 salles et fait répéter le retrait sur SS10 L2.
+- [10D · P27, C17 et C24](../rs10d/README.md) · Les 622 arbitrages retrouvent les coûts et décisions de la règle directe informée. Les 20 annulations sont confirmées dans le service, ainsi que les deux retraits. Dans SS10 le trajet de réparation remplace le retour si la preuve manque.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

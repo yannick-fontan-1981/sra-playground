@@ -1675,7 +1675,7 @@
     {
       "id": "P27",
       "name": "Option d’annulation",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C17",
         "C24"
