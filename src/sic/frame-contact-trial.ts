@@ -11,6 +11,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { measureContactMotion } from './contact-motion.ts';
 import { planAlignment } from './alignment-exploration.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { pressurePhases } from './pressure-phases.ts';
 import { measureRelease } from './control-questions.ts';
 import { bindPressureCircuit, observePressureCircuit, planPressureCircuit, pressureGroupStatus, retainActorWitness,
   type PressureCircuit, type PressureMemory } from './pressure-group-transfer.ts';
@@ -234,6 +235,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
           { reason: choice.question, evidence: [ref] }) : null;
         const data: NativeCommand['data'] = choice.point ? { x: choice.point[0], y: choice.point[1] } : {};
         const actions = choice.steps.map(step => ({ action_ref: step.action, data }));
+        const phases = choice.pressure ? pressurePhases(frameContactTrialId, ref, next.id, choice.pressure, actions) : undefined;
         const objective = { kind: choice.kind, scope: ref.split(':revision:', 1)[0]!,
           subjects: [next.currentActor.join(','), choice.target.join(',')], parentObjective: 'G_official_completion',
           satisfactionContract: 'observe_the_result_of_the_ranked_discovery_trial' };
@@ -243,7 +245,8 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
           steps: actions.map((action, i) => ({ action, expected_after: i < actions.length - 1 ? { position: choice.steps[i]!.position.slice(0, 2) } : null,
             ...(pointBinding ? { point_binding: pointBinding } : {}) })),
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-          question: { reason: choice.objective, hypothesis_refs: evidence }, route_refs: [ref],
+          question: { reason: choice.objective, hypothesis_refs: evidence }, route_refs: phases?.proof ?? [ref],
+          ...(phases ? { phasePlan: phases } : {}),
           sicLocalDecision: { strategy: 'P05', objective: { id, label: choice.objective, parent: 'G_official_completion' }, need },
           sicSituationCard: { strategy: 'P05', mode: 'exploration', situation: choice.objective, need: choice.question,
             evidence, agenda: [], members: [next.currentActor, choice.target] },

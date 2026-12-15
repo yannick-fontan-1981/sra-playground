@@ -1,5 +1,5 @@
 import { dependencyQuestion, releaseQuestion, type ControlQuestion } from './control-questions.ts';
-import { valueInformation } from './inner-voice-information.ts';
+import { compareSupport, type SupportStep } from './inner-voice-release.ts';
 import type { NativeBox, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { boardOf, cargoKey, firstCargoMove, routes } from './alignment-exploration.ts';
 import { colorName, dominantColor, findVisibleDestinations, type DiscoveryTrial } from './contact-discoveries.ts';
@@ -26,7 +26,14 @@ export type PressureCircuit = {
   readonly openedIn?: number;
   readonly returnRefs?: readonly string[];
 };
-type ExitReview = { value: ReturnType<typeof valueInformation>; exitSteps: number; probeSteps: number; evidence: string[] };
+type Preservation = Extract<ReturnType<typeof compareSupport>, { reason: 'preserved' }>;
+type ExitReview = {
+  reason: Preservation;
+  value: Preservation['value'];
+  exitSteps: number;
+  probeSteps: number;
+  evidence: string[];
+};
 export type PressureTrial = {
   readonly information?: ExitReview;
   readonly dependencies?: ControlQuestion[];
@@ -213,7 +220,7 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
       const finish = rest.length === 1 ? walkToExit(other, goal).get(rest[0]!) : undefined;
       const total = finish && (active === role || allowed.includes('ACTION6')) &&
         (!finish.length || allowed.includes('ACTION6')) ? cost + finish.length + Number(!!finish.length) : null;
-      return [{ role, goal, path, key, cost, total }];
+      return [{ role, goal, path, key, cost, total, finish }];
     });
   }).sort((a,b) => a.cost - b.cost);
   const next = options[0];
@@ -224,7 +231,7 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
     const reachable = routes(board, actors[puller], walk);
     const contrasts = plates.flatMap((plate, omitted) => {
       const tested = required.some(proof => proof.role === omitted);
-        const control = circuit.plates[omitted]!.join(',');
+      const control = circuit.plates[omitted]!.join(',');
       const linked = dependencies[omitted]!;
       return board.directions.flatMap(dir => {
         const beside = board.move(plate, dir), retreat = board.move(beside, dir), clearance = board.move(retreat, dir);
@@ -243,18 +250,67 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
         if(tested) return [];
         const restored = firstCargoMove(board, { actors: [actors[pusher], retreat], active: puller,
           crates: crates.map(crate => crate === plate ? beside : crate), supports: [], cost: 0 }, dry, plates, gate, [], 'weights');
-        return restored ? [{ plate, beside, retreat, key, steps: [...path, { action: dir.action, position: board.boxes[retreat]! }] }] : [];
+        return restored ? [{ plate, beside, retreat, key, release, steps: [...path, { action: dir.action, position: board.boxes[retreat]! }] }] : [];
       });
     }).sort((a, b) => a.steps.length - b.steps.length);
     const contrast = contrasts[0];
-    if (contrast && next?.total != null && verdict === 'supported' && !refused.length) {
-      // Both hypotheses predict an open door with all contacts held. Price only
-      // the information purchase here. The common suffix cancels, and even
-      // granting a free restoration cannot make this test worth buying.
-      const probeSteps = contrast.steps.length + Number(active !== puller);
-      const value = valueInformation(2, { wins: 2, cost: 0 }, { wins: 2, cost: 2 * probeSteps });
-      information = { value, exitSteps: next.total, probeSteps,
-        evidence: [...new Set([...circuit.checks.filter(c => c.gate !== 'unresolved').map(c => c.ref), current.ref])] };
+    if (contrast && next?.total != null && next.finish && verdict === 'supported' && !refused.length) {
+      // Both paths must keep their supports through the last use. A switch
+      // costs one action and leaves every position unchanged.
+      const initial = plates.map((cell, i) => ({ site: circuit.plates[i]!.join(','), by: 'weight/' + cell }));
+      const steps: SupportStep[] = [];
+      const append = (role: 0 | 1, path: typeof next.path, switching: boolean) => {
+        let from = actors[role];
+        if (switching) steps.push({ action: 'select/' + role, uses: [], held: initial });
+        for (const step of path) {
+          const dir = board.directions.find((d) => d.action === step.action);
+          const to = board.index(step.position);
+          if (!dir || board.move(from, dir) !== to || crates.includes(to)) return false;
+          const dragged = role === 1 ? board.move(from, dir, -1) : -1;
+          if (crates.includes(dragged)) return false;
+          steps.push({
+            action: step.action,
+            uses: from === gate || to === gate ? [variable.site] : [],
+            held: initial.filter((_, i) => crates.includes(plates[i]!)),
+          });
+          from = to;
+        }
+        return true;
+      };
+      const other = next.role === 0 ? 1 : 0;
+      if (
+        append(next.role, next.path, next.role !== active) &&
+        append(other, next.finish, next.finish.length > 0) &&
+        steps.length === next.total
+      ) {
+        // Use the uncovered marks, a closed proper subset and the currently
+        // supported passage. Duplicate sightings add no independent premise.
+        const subset = circuit.checks.find(
+          (c) => c.gate === 'closed' && c.active.length > 0 && c.active.length < plates.length,
+        );
+        const entry = circuit.checks[0];
+        const evidence = [...new Set([entry?.ref ?? '', subset?.ref ?? '', current.ref])];
+        const probe = [
+          ...(active === puller ? [] : ['select/' + puller]),
+          ...contrast.steps.slice(0, -1).map((s) => s.action),
+          contrast.key,
+        ];
+        const reason = compareSupport({
+          route: { source: current.ref, effect: variable.site, initial, steps },
+          dependencies,
+          release: contrast.release,
+          probe,
+          origins: evidence,
+        });
+        if (reason?.reason === 'preserved')
+          information = {
+            value: reason.value,
+            exitSteps: steps.length,
+            probeSteps: probe.length,
+            evidence,
+            reason,
+          };
+      }
     }
     if (contrast && information?.value.decision !== 'common') {
       const objective = 'Check whether the other plate can open the door alone';
