@@ -274,7 +274,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10K · Distinguer l’accès et la mesure](rs10k/README.md)** · PRSM conserve les 28 gestes sur six niveaux. C01, C10, C13, C24 et C27 passent par P05, P16 et P20. Sans priorité à la mesure informative il faut 30 gestes. Retirer une preuve de la réponse coûte six gestes au L1. Ce témoin reste hors des 111 jeux.
 
-**Priorité · RS-10L** · Réviser les effets séparément. À partir des retours 17, 18 et 20 de PRSM, tester si C11 et C24, P26 et P08 permettent de conserver une capacité d’accès tout en contestant la lecture. Arbitrer le premier clic suivant, contrôler le transfert au L6 puis sur la vue miroir et une autre représentation.
+**[RS-10L · Réviser chaque effet et transférer le rôle](rs10l/README.md)** · PRSM conserve les six crédits en 26 gestes contre 28. Sans départage des lecteurs par réfutation, 28 gestes. Sans rappel du rôle, 29. Sans les deux, 33. Miroir en 27 contre 30 et axes échangés en 26 contre 28. Vérification des deux observations pour 40 usages.
+
+**Priorité · RS-10M** · SMLP. Distinguer la contribution de C07, C14 et C23 dans les 31 décisions où ces trois questions s’ouvrent. Vérifier avec P11 et P22 ce qui rend un lancement justifié, ce qui oblige à mesurer et ce qui reste indéterminé. Tester le calcul commun sur une autre géométrie.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

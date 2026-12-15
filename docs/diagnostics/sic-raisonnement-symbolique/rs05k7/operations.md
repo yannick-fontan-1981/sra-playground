@@ -14,6 +14,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10K · P05, P16 et P20](../rs10k/README.md) · PRSM utilise la comparaison commune. Distinguer la disponibilité des sources et l’acquisition d’une valeur. Enlever une racine de la preuve suspend la lecture. Au geste 20, la mesure attendue manque et la précédente est gardée.
 
+[RS-10L · P26 et P08](../rs10l/README.md) · PRSM conserve une séparation malgré une lecture démentie au geste 17. Le démenti départage au 18 et au 19, le rôle se transfère au 22. Miroir en 27 gestes contre 30 avec le premier cas inversé.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |
