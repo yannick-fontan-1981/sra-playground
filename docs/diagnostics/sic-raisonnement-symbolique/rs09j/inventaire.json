@@ -1695,7 +1695,7 @@
     {
       "id": "P29",
       "name": "Comparaison appariée",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C08",
         "C25"

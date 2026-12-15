@@ -196,6 +196,7 @@ const lines = [
   '- [09R · P26 et C13](../rs09r/README.md) · FUIT conserve le modèle conditionnel après un désaccord. Le geste 24 change, 16 décisions au lieu de 19 et cinq écarts au lieu de sept en 40 gestes. Retirer la justification retrouve le parcours de 09O. Sur GARE trois réponses sont départagées, 18 restent sans essai.',
   '- [09S · P09 et P19](../rs09s/README.md) · 107 réceptions observées, 96 départs vérifiés et 11 quotas illisibles sur trois jeux. C11 et C24 soutiennent chacun les 80 continuations de SB26 pour les mêmes dix séries. Six crédits de COLM ont aussi un témoin de réception distinct.',
   '- [09T · P05 et C15](../rs09t/README.md) · Sur 13 gestes communs, dix questions C15 et toujours une lecture de départ. Dans les grilles, 27 retraits sur 192 changent la justification d’un réemploi. Quatorze duplications auraient gonflé le compteur antérieur sur des décisions distinctes.',
+  '- [09U · P29, C08 et C25](../rs09u/README.md) · SS10 L2 garde la sortie directe. Sur SS15 L4 les quatre relâchements sont suivis de quatre fermetures. Les deux lectures nécessaires à chaque rôle sont contrôlées avant transfert.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

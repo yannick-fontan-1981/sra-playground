@@ -1,4 +1,4 @@
-# Revue des 12 opérations ouvertes et des 20 calculs partagés
+# Revue des 11 opérations ouvertes et des 21 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -16,7 +16,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
 | P27 · Option d’annulation | [SS10 L2](../rs05k5/README.md) · Après le test, l’annulation économise 29 gestes face à la réparation. | Séparer la valeur du retour de la valeur du test. |
-| P29 · Comparaison appariée | [RLAI, RSRV et WA30](../rs05k5/README.md) · Convention conservée ou inversée. | Garder les deux sens d’inversion et les observations inconnues. |
 | P31 · Progrès utile | [K.2](../rs05k2/README.md) · Effet et crédit séparés. | [06T](../rs06t/README.md) vérifie le maintien de l’acquis avant 32 continuations. Sa valeur pour le crédit reste à démontrer. |
 
 ## Calculs partagés
@@ -41,12 +40,13 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P23 · Réaction | [09N](../rs09n/README.md) et [09O](../rs09o/README.md) confrontent la réponse d’un destinataire ou d’un mobile à son évolution indépendante. Le même arbitrage et le même examen des retours préservent les accords ambigus. Sur FUIT, la comparaison change le geste 12 et réduit le coût du L1 de 48 à 40 gestes. Sur GARE, le choix reste le même. |
 | P26 · Réfutation locale | [09R](../rs09r/README.md) distingue les prévisions par objet, intervention, origine et retour. Sur FUIT, l’objection au trajet motive une autre suite en conservant le modèle conditionnel. Retrait limité à cette justification. Sur GARE, trois réponses inverses sont établies sans changer le choix. |
 | P28 · Interruption | Une recherche interrompue avant sa solution laisse la question ouverte. Ce contrôle ne suffit pas à démontrer un arrêt opportun en cours de jeu. |
+| P29 · Comparaison appariée | [09U](../rs09u/README.md) isole le facteur modifié et garde la même lecture ou la même commande. SS10 et SS15 documentent les comparaisons de porte. Les deux essais sous commande identique sont testés sur des préparations construites. |
 | P30 · Qualification | Une lecture impossible reste indécidable. Un crédit terminal ne confirme pas automatiquement une prédiction locale. [08Y](../rs08y/README.md) confronte le miroir déplacé à sa position et vérifie les marques de portée qui le recouvrent. |
 | P32 · Valeur de l’information | La mémoire déplace le coût sous inversion de convention. [06E](../rs06e/README.md) économise quatre gestes sur DICO. Égalité avec la règle directe informée. [06Q](../rs06q/README.md) sépare effet de la mémoire et gain propre d’une observation. [08T](../rs08t/README.md) conserve les sélections qui permettent une mesure. Les répétitions globales augmentent sur SS15 L4. |
 
 ## Prochaine expérience proposée
 
-[RS-09T](../rs09t/README.md) relie les appuis à leur origine. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P29, isoler le facteur qui varie entre appui et relâchement.
+[RS-09U](../rs09u/README.md) contrôle les autres occupants. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P11, une paire pour chaque obligation permet-elle réellement de satisfaire tout le groupe ?
 
 ## Protocole antérieur de la relève
 

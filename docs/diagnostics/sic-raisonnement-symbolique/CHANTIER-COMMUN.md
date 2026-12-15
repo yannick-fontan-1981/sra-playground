@@ -240,7 +240,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09T · Identifier la lecture commune aux recommandations](rs09t/README.md)** · Sur les cinq jeux, P05 conserve les 30 crédits et 240 gestes. Chacun des dix accords C15 repose sur une seule lecture. Dans les grilles, 27 retraits sur 192 font perdre la justification du réemploi et quatorze duplications auraient suffi à tromper l’ancien compteur.
 
-**Priorité · RS-09U** · P29, C08 et C25. Construire deux essais qui ne diffèrent que par une condition. Mesurer ce qui est resté constant, le changement observé et les facteurs qui empêchent de conclure.
+**[RS-09U · Isoler la condition modifiée dans une comparaison](rs09u/README.md)** · Le contrôle partagé P29 conserve les 134 gestes de SS10 jusqu’au L2 et les 352 de SS15 jusqu’au L5. Quatre relâchements C25 sont suivis de fermetures. Remplacer aussi l’occupant d’un autre appui invalide l’attribution. Le schéma de SS10 retrouve les deux nécessités de chaque porte de SS15 L5 en relecture.
+
+**Priorité · RS-09V** · P11, C07 et C14. Vérifier qu’une même affectation peut satisfaire tous les critères simultanés. Un accord pour chaque paire suffit-il à établir la viabilité du groupe ?
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
