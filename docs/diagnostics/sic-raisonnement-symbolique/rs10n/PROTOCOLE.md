@@ -1,0 +1,13 @@
+# RS-10N · Substitution, interruption et viabilité
+
+## Observation antérieure
+
+Le parcours HANO de [10G](../rs10g/README.md) contient quatre crédits en 60 gestes. Les 30 décisions engagent chacune une sélection et un dépôt. Les questions C06 et C19 sont ouvertes avant 26 décisions. À deux endroits, l’hypothèse de remplacement donne déjà la priorité à un déplacement qui libère un contact et laisse l’autre pièce disponible. Aux gestes 21 et 51 la recherche spécialisée choisit exactement le même déplacement quand cette préférence est masquée. Avec priorité elle examine 17 puis 20 états, sans priorité 19 puis 22. La recherche complète ne dit pas si la fonction du contact a été maintenue. Ce sont les cas à éprouver. Le premier défaut est un manque d’explication et de vérification de l’intervalle, sans échec de crédit.
+
+## Rôle et preuve attendue
+
+- **C04** lie un transfert à la largeur exposée. **C06** propose une concurrence sur une place délimitée. **C19** ouvre une hypothèse de remplacement si le contact porte encore un membre et qu’un autre est compatible. La priorité ne contraint pas une commande interdite. Vérifier la suite complète par **P11**, à coût égal et dans les bornes de la recherche. Une recherche tronquée ne prouve pas que le transfert est impossible.
+- Le déplacement de l’occupant peut créer une place libre. **C21** et **C28** relient la préparation et son obligation à la réception suivante. **P06**, **C09** et **C24** vérifient si l’accès nouvellement observé est toujours disponible et réellement utilisé, avec les observations à l’origine de cette question.
+- **P14** sépare trois jugements. Le remplaçant a-t-il pris la place visée ? Le contact est-il à nouveau occupé ? A-t-il été occupé pendant tout l’intervalle ? Une seule vacance mesurée réfute la continuité malgré un remplacement réussi. Une sélection n’est jamais une preuve de dépôt. Un contact étranger, un autre membre, une observation absente ou une frontière ne légitime aucun réemploi.
+- Conserver le lecteur des géométries et ses gardes physiques. Partager la recherche bornée entre les deux lecteurs d’appuis et les autres problèmes de viabilité. Comparer les témoins, le nombre d’états examinés, la borne de profondeur et les refus locaux au calcul direct sur de nombreuses configurations nouvelles.
+- Essais natifs depuis L1, avec les plafonds inchangés. Faire varier les formes, les positions, la palette et les points, tester aussi un candidat ambigu et un retour contradictoire. Vérifier chaque sélection et chaque réconciliation. Distinguer résultat à budget complet et test de sensibilité à une borne resserrée, sans attribuer de nouveau crédit à une économie de calcul.
