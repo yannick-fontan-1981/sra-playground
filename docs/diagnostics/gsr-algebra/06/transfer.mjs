@@ -33,12 +33,15 @@ export function tracker(tracking, inspect) {
       const {actionRef:input,observationRef:source,id}=ticket;
       const domain=source.split(':revision:')[0];
       if(scope!==domain) { reset(); scope=domain; }
-      if(!directions.has(input)) {reset();return {end:()=>({status:'outside'})};}
-      const left=locate(board.frame), role=subject, box=left.get(role);
-      inspect?.(box);
-      const before=box && context(box,board.frame,input);
+      const directional=directions.has(input);
+      // An interaction can rotate or transport an existing subject. Track
+      // its return without teaching it as a directional example.
+      if(!directional && !(tracking?.begin && input==='ACTION5')) {reset();return {end:()=>({status:'outside'})};}
+      const left=(tracking?.begin??locate)(board.frame), role=subject, box=left.get(role);
+      inspect?.(box,role);
+      const before=directional && box ? context(box,board.frame,input) : undefined;
       const query={command:'direction',role,scope,asOf:revision};
-      const fit=before && forecast(history,query,before);
+      const fit=before && forecast(tracking?.examples?.(history,box.join(),input)??history,query,before);
       const answers=fit?.value.answers??[];
       const plan=before && compose(source,{x:box[0],y:box[1]},[{
         input,when:{},preserve:[],evidence:answers.flatMap(a=>a.sources??[]),
@@ -57,7 +60,14 @@ export function tracker(tracking, inspect) {
         if(after.level!==board.level || after.levelsCompleted!==board.levelsCompleted ||
            after.state!==board.state) {reset();return {status:'boundary'};}
         const right=locate(after.frame), returned=right.get(role);
+        const link=tracking?.link?.(role);
         inspect?.(returned);
+        if (!directional) {
+          if (!role || !box || !returned) return {status:'outside',...(link?{link}:{})};
+          const actual=displacement(box,returned);
+          const jump=!link && tracking.discontinuous(history,{outcome:actual});
+          return {status:'outside',actual,...(jump?{jump}:{}),...(link?{link}:{})};
+        }
         if (tracking) {
           subject=tracking.focus(left,right,role);
           if(subject!==role)history=[];
@@ -72,16 +82,21 @@ export function tracker(tracking, inspect) {
             subject=moved[0];
           } else if(moved.length || !returned || !box) reset();
         }
-        if(subject){
+        let jump=false;
+        if(subject && left.has(subject) && right.has(subject) && !tracking?.link?.(subject)){
           const start=left.get(subject);
-          history.push({scope,role:subject,command:'direction',source:id,revision,
-            before:context(start,board.frame,input),outcome:displacement(start,right.get(subject))});
+          const sample={scope,role:subject,command:'direction',source:id,revision,
+            ...(tracking?.examples?{origin:start.join()}:{}),
+            before:context(start,board.frame,input),outcome:displacement(start,right.get(subject))};
+          jump=tracking?.discontinuous?.(history,sample);
+          history.push(sample);
           history=history.slice(-limits.history);
         }
+        if(link)return {link,status:predicted?'unreadable':'abstain'};
         if(!before || !returned) return {status:predicted?'unreadable':'abstain'};
         const actual=displacement(box,returned);
         const status=predicted?reviewStep(plan,0,input,source,id,{x:returned[0],y:returned[1]},false):'abstain';
-        return {status,actual};
+        return {status,actual,...(jump?{jump}: {})};
       }};
     },
   };

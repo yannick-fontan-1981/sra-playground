@@ -1,0 +1,10 @@
+{
+  "reference":"509ad2779c5840525725bd15976a47553f33c099",
+  "development":["HDL2","HDL3","SS01"],
+  "evaluation":["SS02","SS03","PORT"],
+  "controls":["RLAI","RSRV"],
+  "maxMissingReturns":2,
+  "history":8,
+  "question":"Can a unique object be associated again without treating absent positions as observations or teaching a discontinuity as an ordinary step?",
+  "decision":"Report identity links, independently verified links, delayed associations and prediction errors separately. No activation on an identity failure, an unverified association or extra errors. Do not tune on evaluation runs."
+}

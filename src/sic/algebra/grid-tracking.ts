@@ -2,7 +2,8 @@ import { geometricComponents, rotateMask, type GeometricComponent, type NativeRo
 import { minimumAssignment } from '../minimum-assignment.ts';
 
 export const trackingLimits = { maxCopies:8, maxArea:256, maxComponents:256 } as const;
-type Sight = { box:PixelBox; id:string };
+type Sight = { box:PixelBox; id:string; color:number; tip?:number; mask:string };
+export type SightGroups = ReadonlyMap<string,readonly Sight[]>;
 type Positions = ReadonlyMap<string,PixelBox>;
 const dx = (a:PixelBox,b:PixelBox) => a[0]-b[0];
 const dy = (a:PixelBox,b:PixelBox) => a[1]-b[1];
@@ -67,7 +68,7 @@ function groups(rows:NativeRows) {
     const mask=[0,1,2,3].map(turn=>JSON.stringify(rotateMask(normalized,turn))).sort()[0];
     const shape=JSON.stringify([color,pair?.tip.color??null,scale,box[2]-box[0],box[3]-box[1],mask]);
     const list=out.get(shape)??[];
-    list.push({box,id:''});
+    list.push({box,id:'',color,tip:pair?.tip.color,mask:mask!});
     out.set(shape,list);
   }
   return out;
@@ -94,7 +95,7 @@ export function focus(left:Positions,right:Positions,prior?:string) {
 }
 
 // One instance per observation stream. No state enters the solver checkpoint.
-export function gridTracking() {
+export function gridTracking(reconcile?:(old:SightGroups, current:SightGroups, rows:NativeRows)=>void) {
   let serial=0, previous=new Map<string,Sight[]>();
   return {
     reset(){ previous.clear(); },
@@ -104,6 +105,10 @@ export function gridTracking() {
         if (items.length>trackingLimits.maxCopies) continue;
         const old=previous.get(key)??[];
         for (const [i,j] of forcedPairs(old.map(t=>t.box),items.map(t=>t.box))) items[j]!.id=old[i]!.id;
+      }
+      reconcile?.(previous,current,rows);
+      for (const items of current.values()) {
+        if (items.length>trackingLimits.maxCopies) continue;
         for (const item of items) {
           item.id ||= 'track/'+(++serial);
           locations.set(item.id,item.box);

@@ -5,7 +5,9 @@ import { V6AgentService } from '../../../../src/runtime/v6-agent-service.ts';
 import { tracker } from './transfer.mjs';
 
 if (process.env.SIC_REPLAY_CHILD === '1') {
-  const tracking = process.env.GSR_GRID_TRACKING === '1'
+  const permanent = process.env.GSR_GRID_TRACKING === 'permanence';
+  const tracking = permanent ? (await import('../../../../src/sic/algebra/grid-permanence.ts')).gridPermanence
+    : process.env.GSR_GRID_TRACKING === '1'
     ? (await import('../../../../src/sic/algebra/grid-tracking.ts')).gridTracking : undefined;
   const handle = V6AgentService.prototype.handle;
   const sessions = new WeakMap();
@@ -23,6 +25,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       appendFileSync(process.argv[4]+'.public', JSON.stringify({
         id, actionRef, data, observationRef, before:take(prior.board), after:take(board),
         ...(tracking ? {gridTracking:true} : {}),
+        ...(permanent ? {permanent:true} : {}),
         ...prior.forecast.issued,...prior.forecast.end(board),
       })+'\n');
     }
