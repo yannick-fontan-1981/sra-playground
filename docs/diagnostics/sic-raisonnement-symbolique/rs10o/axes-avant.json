@@ -1,0 +1,135 @@
+{
+  "code": "KEYD",
+  "target": 6,
+  "status": "stopped",
+  "reason": "level_wall_time_budget",
+  "levels": 2,
+  "actions": 67,
+  "authority": 67,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 10341,
+      "budget": {
+        "actions": 41,
+        "activeTimeMs": 27000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 34,
+      "ms": 10868,
+      "gameMs": 151,
+      "costs": {
+        "init": { "ms": 1339, "count": 1 },
+        "advance": { "ms": 6369, "count": 34 },
+        "resume": { "ms": 2708, "count": 12 }
+      },
+      "graph": "398abeef78f85cfc8bf2ef048cdc44453d907a075a179b9caddcfce3f34186d8",
+      "deltas": 3438,
+      "acquiredRecords": 34,
+      "nodes": 647,
+      "traceEvents": 120,
+      "prefixHash": "3e0a71dc0d5d03d85987fcee6f1bec8d238345b126251e3faa7b567fc94551be",
+      "scoredMs": 9622,
+      "settlementMs": 1245
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 1829,
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 6,
+      "ms": 1919,
+      "gameMs": 34,
+      "costs": {
+        "init": { "ms": 0, "count": 0 },
+        "advance": { "ms": 1318, "count": 6 },
+        "resume": { "ms": 510, "count": 2 }
+      },
+      "graph": "e88217403c89a960b8be065a07369b26390597289be5a0c74c3d3bf0ff765851",
+      "deltas": 3919,
+      "acquiredRecords": 40,
+      "nodes": 696,
+      "traceEvents": 128,
+      "prefixHash": "6cde526b7a69d6d2f25db21ecd609eca8b3a215dbbba9f525a21c3d1dfe592a3",
+      "scoredMs": 1345,
+      "settlementMs": 574
+    },
+    {
+      "level": 3,
+      "won": false,
+      "actions": 27,
+      "ms": 23006,
+      "budget": {
+        "actions": 36,
+        "activeTimeMs": 23000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=3; won=true",
+        "timeBasis": "measured"
+      }
+    }
+  ],
+  "recentCommands": [
+    {
+      "id": 1,
+      "family": "sic_public_input_exploration",
+      "strategy": "compare_public_input",
+      "index": 60,
+      "elapsedMs": 16305
+    },
+    {
+      "id": 3,
+      "family": "sic_public_input_exploration",
+      "strategy": "compare_public_input",
+      "index": 61,
+      "elapsedMs": 17237
+    },
+    {
+      "id": 2,
+      "family": "sic_public_input_exploration",
+      "strategy": "compare_public_input",
+      "index": 62,
+      "elapsedMs": 18055
+    },
+    {
+      "id": 4,
+      "family": "sic_public_input_exploration",
+      "strategy": "compare_public_input",
+      "index": 63,
+      "elapsedMs": 19024
+    },
+    {
+      "id": 5,
+      "family": "sic_public_input_exploration",
+      "strategy": "compare_public_input",
+      "index": 64,
+      "elapsedMs": 19966
+    },
+    {
+      "id": 1,
+      "family": "sic_test_prepared_effects",
+      "strategy": "witnessedPreview",
+      "index": 65,
+      "elapsedMs": 20798
+    },
+    {
+      "id": 5,
+      "family": "sic_test_observed_compositions",
+      "strategy": "test_composition",
+      "index": 66,
+      "elapsedMs": 21753
+    },
+    {
+      "id": 2,
+      "family": "sic_test_observed_compositions",
+      "strategy": "test_composition",
+      "index": 67,
+      "elapsedMs": 22643
+    }
+  ]
+}
