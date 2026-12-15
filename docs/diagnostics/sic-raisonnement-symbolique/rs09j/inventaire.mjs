@@ -199,6 +199,7 @@ const lines = [
   '- [09U · P29, C08 et C25](../rs09u/README.md) · SS10 L2 garde la sortie directe. Sur SS15 L4 les quatre relâchements sont suivis de quatre fermetures. Les deux lectures nécessaires à chaque rôle sont contrôlées avant transfert.',
   '- [09V · P11, C07 et C14](../rs09v/README.md) · Les preuves de chaque paire doivent admettre une même affectation. 65 groupes observés sur SMLP et HDLE, 15 déplacements collectifs reliés aux prises de la même série. Les 328 210 cas construits concordent avec l’énumération.',
   '- [09W · P16, C27, C10 et C18](../rs09w/README.md) · 52 corrections portent sur des acquis identifiés. 22 prévoient un emprunt. En regroupant les réévaluations, six rétablissements sont visibles et quatre restent à vérifier à une frontière.',
+  '- [09X · P10, C11 et C28](../rs09x/README.md) · Les dix pertes temporaires de 09W sont observées puis réparées à échéance, dont quatre sur une image finale. Vingt décisions réutilisent les deux sources de création. Trente variantes physiques isolent le rôle local et la réussite globale.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

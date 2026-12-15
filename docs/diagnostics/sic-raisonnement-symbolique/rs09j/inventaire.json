@@ -1503,7 +1503,7 @@
     {
       "id": "P10",
       "name": "Obligation créée",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C02",
         "C28",
