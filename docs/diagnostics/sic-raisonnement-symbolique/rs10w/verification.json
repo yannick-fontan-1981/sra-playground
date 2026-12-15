@@ -1,0 +1,251 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "actions": 82,
+      "plans": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        7,
+        1,
+        1,
+        1,
+        7,
+        1,
+        1,
+        5,
+        1,
+        3,
+        1,
+        2,
+        1,
+        10,
+        10,
+        3,
+        1,
+        1,
+        12,
+        5
+      ]
+    },
+    {
+      "level": 2,
+      "actions": 56,
+      "plans": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        1,
+        4,
+        5,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        4,
+        1,
+        3,
+        1,
+        3,
+        1,
+        8,
+        1,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "level": 3,
+      "actions": 70,
+      "plans": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        8,
+        1,
+        8,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        8,
+        1,
+        12,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        5,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "level": 4,
+      "actions": 64,
+      "plans": [
+        2,
+        1,
+        9,
+        6,
+        7,
+        15,
+        16,
+        16,
+        3,
+        1,
+        5
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "order": 210,
+      "level": 4,
+      "kind": "preparation",
+      "rules": [
+        "C06",
+        "C13",
+        "C23",
+        "C21",
+        "C28"
+      ],
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:210:frame:65219af662c27314",
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:208:frame:69427b64d725ca87",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:201:frame:d8ebb92adda098d2"
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:211:frame:f0ae05b631921c06",
+      "observed": "available"
+    },
+    {
+      "order": 211,
+      "level": 4,
+      "kind": "activation",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:211:frame:f0ae05b631921c06",
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:210:frame:65219af662c27314",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:211:frame:f0ae05b631921c06",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:201:frame:d8ebb92adda098d2"
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:212:frame:920f6699f90752a3",
+      "observed": "all"
+    },
+    {
+      "order": 267,
+      "level": 4,
+      "kind": "activation",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:267:frame:b4e2a6ba75504d33",
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:201:frame:d8ebb92adda098d2"
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:268:frame:0c43557f75b0cd4d",
+      "observed": "all"
+    }
+  ],
+  "atEntry": {
+    "before": [
+      5,
+      5
+    ],
+    "now": [
+      "ACTION1",
+      "ACTION4"
+    ],
+    "withoutRotation": [
+      [
+        "ACTION6",
+        29,
+        23
+      ],
+      "ACTION1",
+      "ACTION4",
+      "ACTION1",
+      "ACTION4",
+      "ACTION1"
+    ],
+    "withoutPush": [],
+    "withoutHiddenGoals": [
+      "ACTION1",
+      "ACTION4"
+    ]
+  },
+  "counterexample": {
+    "game": "PRSM",
+    "fields": [
+      [
+        2,
+        2
+      ],
+      [
+        14,
+        2
+      ]
+    ],
+    "trial": {
+      "scope": "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fc70456a20b0bbc9\",\"command-effects\",\"ACTION6\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22e91d22b6a58c88\"]",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fc70456a20b0bbc9",
+      "input": "ACTION6",
+      "subject": "command-effects",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22e91d22b6a58c88",
+      "observed": "partial",
+      "answers": [
+        {
+          "model": "inactive",
+          "values": [
+            "none"
+          ],
+          "status": "refuted"
+        },
+        {
+          "model": "shared",
+          "values": [
+            "none",
+            "all"
+          ],
+          "status": "refuted"
+        },
+        {
+          "model": "individual",
+          "values": [
+            "all",
+            "partial",
+            "none"
+          ],
+          "status": "compatible"
+        }
+      ],
+      "unique": null
+    }
+  },
+  "rebinding": {
+    "proposed": "try/b",
+    "allowedOverlap": true
+  }
+}

@@ -1,5 +1,6 @@
 import type { NativeCommand, NativePoint } from '../logos-engine/v6-native-types.ts';
 import { commonWindow, type observedTrack } from './inner-voice-windows.ts';
+import { orderedRoles, reconsiderCadence } from './inner-voice-cadence.ts';
 import { scheduledRoute } from './inner-voice-scheduled-route.ts';
 
 export type MarkerCycle = {
@@ -9,6 +10,37 @@ export type MarkerCycle = {
 };
 type Move = { command: NativeCommand; x: number; y: number };
 const key = (point: NativePoint) => point.join(',');
+
+// Re-identify an ordered track by its repeated roles. The old coordinates
+// may differ. The current phase and location still need a local observation.
+export function recallTrack(cycle: MarkerCycle, at: string, visible: boolean) {
+  const old = cycle.cadence;
+  if (
+    !old ||
+    old.period !== cycle.positions.length ||
+    !Number.isInteger(cycle.phase) ||
+    !cycle.positions[cycle.phase]
+  )
+    return;
+  const values = cycle.positions.map(key);
+  const first = values.findIndex((v, i) => i > 0 && v !== values[i - 1]);
+  const claim = old.question.evidence[0]?.terms;
+  if (first < 1 || !claim?.[1] || !claim[2]) return;
+  const learned = [claim[1], claim[2]] as const;
+  const present = [values[first - 1]!, values[first]!] as const;
+  const shape = orderedRoles(values).join('/');
+  // Archived tracks predate the role sequence. They can only bind the
+  // original measured transition. No new spatial transfer is inferred.
+  const roles = old.roles?.join('/') ?? (learned[0] === present[0] && learned[1] === present[1] ? shape : '');
+  return reconsiderCadence(at, old.question, {
+    unit: 'command',
+    learned,
+    present,
+    scope: roles,
+    currentScope: shape,
+    rebound: visible,
+  });
+}
 
 // The spatial reader supplies measured movements. A stationary operation
 // must be explicitly available as a neutral step in that reader's model.

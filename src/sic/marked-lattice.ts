@@ -201,7 +201,7 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
     async propose(observation, rows, inputs, remaining, execution) {
       if (remaining < 1 || observation.available_action_refs.includes('ACTION6') || !inputs.some(command => command.action_ref === 'ACTION5')) return null;
       if (patrol?.epoch === observation.level_epoch) {
-        const step = nextRendezvousStep(patrol, rows, inputs, remaining);
+        const step = nextRendezvousStep(patrol, rows, inputs, remaining, observation.observation_ref);
         return step ? rendezvousProposal(observation, patrol, step, decide, execution) : null;
       }
       const current = measured?.epoch === observation.level_epoch ? measured : null;
@@ -227,12 +227,12 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
         if (!transfer || transfer.completed !== observation.levels_completed) return null;
         const field = current ?? readMarkerField(rows, observation.level_epoch, transfer.evidence, transfer.movements);
         if (field) {
-          const step = nextMarkerStep(field, rows, inputs, remaining);
+          const step = nextMarkerStep(field, rows, inputs, remaining, observation.observation_ref);
           return step ? fieldProposal(observation, field, step, decide, execution) : null;
         }
         const moving = transfer.preparation ? readRendezvousField(rows, observation.level_epoch,
           [...new Set([...transfer.evidence, transfer.preparation])], transfer.movements) : null;
-        const step = moving ? nextRendezvousStep(moving, rows, inputs, remaining) : null;
+        const step = moving ? nextRendezvousStep(moving, rows, inputs, remaining, observation.observation_ref) : null;
         return moving && step ? rendezvousProposal(observation, moving, step, decide, execution) : null;
       }
       if (local.stopped || local.count >= 32) return null;
@@ -469,7 +469,7 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
   const walk = step.walk?.legs;
   const id = `marked-lattice:${need.id}`, actions = walk ? walk.map(leg => leg.command) : [command];
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, field, step, needId: need.id,
-    ...timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.mobileContact?.turns),
+    ...timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.mobileContact?.turns, step.cadenceUse),
     steps: walk ? walk.map((leg, index) => ({ action: leg.command, expected_after: leg.landing,
       resolutionExplanation: fieldExplanation(field, step, leg.landing, index, evidence) }))
       : [{ action: command, expected_after: landing, resolutionExplanation: fieldExplanation(field, step, landing, 0, evidence) }],
@@ -536,7 +536,7 @@ async function rendezvousProposal(observation: Parameters<NativeFamily['propose'
         : timing && timing.turns > 0 ? `Check that the cursor stays at ${site(step.at)}. ${markerForecast}`
           : 'Compare the preparation indicator and counter while the cursor stays over the contact site.';
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, patrol, rendezvous: step, needId: need.id,
-    ...timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.timing?.turns),
+    ...timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.timing?.turns, step.cadenceUse),
     steps: [{ action: step.command, expected_after: step.landing, resolutionExplanation: { why, expected,
       choice: latticeChoiceRationale({ phase: 'rendezvous', at: step.at, target: step.target, landing: step.landing, targetKind: step.kind,
         prepared: !!step.finish, cycle: patrol.cycle, history: patrol.history, timing, window: !!step.window,

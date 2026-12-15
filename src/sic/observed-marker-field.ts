@@ -1,7 +1,7 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { markerArrival, type MarkerCycle } from './marker-arrival.ts';
+import { markerArrival, recallTrack, type MarkerCycle } from './marker-arrival.ts';
 import { observedTrack } from './inner-voice-windows.ts';
 import type { Delay } from './inner-voice-scheduled-route.ts';
 
@@ -25,6 +25,7 @@ export type MarkerField = {
 export type MarkerLeg = { command: NativeCommand; from: NativePoint; landing: NativePoint };
 type MarkerWalk = { legs: MarkerLeg[]; anchor: NativeBox; pixels: string };
 export type MarkerStep = { target: Target; landing: NativePoint | null; command: NativeCommand; followsMobile?: true; walk?: MarkerWalk;
+  cadenceUse?: ReturnType<typeof recallTrack>;
   mobileContact?: { turns: number; next: NativePoint; delay?: Delay };
   mobileSample?: { point: NativePoint; moves: number };
   markerChoice?: { moves: number; retained: boolean; tie: boolean } };
@@ -237,19 +238,27 @@ function locateActor(scene: Scene, rows: NativeRows, point: NativePoint): boolea
 }
 
 type MarkerMove = { command: NativeCommand; x: number; y: number };
-function approachMobileMarker(state: MarkerField, moves: MarkerMove[], sites: Set<string>, press: NativeCommand, remaining: number): MarkerStep | null {
+function approachMobileMarker(state: MarkerField, moves: MarkerMove[], sites: Set<string>, press: NativeCommand, remaining: number, rows: NativeRows, source?: string): MarkerStep | null {
   const cycle = state.mobile?.cycle;
   if (!cycle) return null;
+  const seen=mobileCandidates(state.scene,rows);
+  const current=cycle.positions[cycle.phase];
+  const aligned=!!current && (seen.length===1
+    ? seen[0]!.tag===state.mobile?.tag && same(current,seen[0]!.at)
+    : seen.length===0 && same(current,state.at));
+  const cadenceUse=source!==undefined ? recallTrack(cycle,source,aligned):undefined;
+  if (source!==undefined && !cadenceUse) return null;
   const plan = markerArrival({ at: state.at, sites, moves, cycle, remaining,
     blocked: (at, command) => state.blocked.includes(edge(at, command.action_ref)) });
   if (!plan) return null;
   const next = cycle.positions[(cycle.phase + 1) % cycle.positions.length]!;
   return { target: { point: plan.at, kind: 'marker' }, followsMobile: true,
+    ...(cadenceUse ? {cadenceUse} : {}),
     mobileContact: { turns: plan.depth, next, ...(plan.delay ? { delay: plan.delay } : {}) },
     ...(plan.first ?? { command: press, landing: null }) };
 }
 
-export function nextMarkerStep(state: MarkerField, rows: NativeRows, inputs: readonly NativeCommand[], remaining = 1): MarkerStep | null {
+export function nextMarkerStep(state: MarkerField, rows: NativeRows, inputs: readonly NativeCommand[], remaining = 1, source?: string): MarkerStep | null {
   const { scene, at, target: retained } = state;
   if (state.stopped || state.count >= 96 || !locateActor(scene, rows, at) || !sameCounter(counterValues(scene, rows), state.counter)) return null;
   if (state.prepared && (!same(at, state.prepared.point)
@@ -282,7 +291,7 @@ export function nextMarkerStep(state: MarkerField, rows: NativeRows, inputs: rea
     }
     else if (changedCounter(state.initialCounter, state.counter) < scene.counter.length) {
       if (state.mobile && operation) {
-        const rendezvous = approachMobileMarker(state, moves, sites, operation, Math.min(remaining, 96 - state.count));
+        const rendezvous = approachMobileMarker(state, moves, sites, operation, Math.min(remaining, 96 - state.count), rows, source);
         if (rendezvous) return rendezvous;
         if (!state.mobile.cycle && state.mobile.history.length < 24) {
           const sample = queue.find(node => node.first && !state.mobile!.history.some(at => same(at, node.point)));

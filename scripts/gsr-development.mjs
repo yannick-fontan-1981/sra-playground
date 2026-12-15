@@ -1,6 +1,8 @@
 // The existing chronological player owns all commands and all scoring. This
 // reader only assembles the matching tickets from that one live session.
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { continuityCohorts, checkRun } from './verify-sic-continuity.mjs';
 import {
   deliveryBudgets,
@@ -25,7 +27,8 @@ export const contracts = new Map(
 export const protectedGames = [...new Set([...contracts.keys(), ...Object.keys(targets)])].sort();
 
 export async function journalFor(code) {
-  if (!contracts.has(code) && code !== 'PRSM') {
+  const archive = process.env.GSR_EXPORT_TRACES === '1';
+  if (!archive && !contracts.has(code) && code !== 'PRSM') {
     let levelCount;
     return {
       observe() {},
@@ -47,7 +50,7 @@ export async function journalFor(code) {
     orientedScene,
     populationScene,
     retain: true,
-    keepFrames: code === 'PRSM',
+    keepFrames: archive || code === 'PRSM',
   });
   let levelCount;
   return {
@@ -57,6 +60,12 @@ export async function journalFor(code) {
       return journal.before(board, snapshot, command);
     },
     result() {
+      if (archive)
+        writeFileSync(
+          process.argv[4] + '.' + code + '.observations.gz',
+          gzipSync(JSON.stringify({ records: journal.records, frames: journal.frames })),
+          { flag: 'wx' },
+        );
       const measured = { levelCount, records: journal.records };
       if (code === 'PRSM') measured.frames = journal.frames;
       if (contracts.has(code)) measured.tickets = journal.executedTickets;

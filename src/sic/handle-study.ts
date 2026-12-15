@@ -25,7 +25,11 @@ import {
 } from './handle-transform.ts';
 import type { Surface } from './handle-observations.ts';
 export type Contact = { index: number; direction: number; pattern: string };
+import { layers, observedPose } from './handle-layers.ts';
+import { linkedPlan, linkedReturn, type Linked } from './handle-joint.ts';
+import type { Clearance } from './inner-voice-occupancy.ts';
 export type HandleStudy = {
+  linked?: Linked;
   grid: HandleGrid;
   surfaces: Surface[];
   changes: Record<string, Change>;
@@ -55,6 +59,8 @@ export type HandleStudy = {
   suspended?: true;
 };
 export type HandleStep = {
+  activation?: boolean;
+  clearance?: Clearance;
   before: Pose;
   after: Pose;
   input: string;
@@ -85,12 +91,21 @@ export function startHandles(
 ) {
   const origin = o.observation_ref;
   const s = readHandleScene(rows, origin, policy);
+  const recovered =
+    s && prior && prior.interact && o.available_action_refs.includes(prior.interact)
+      ? layers(s, rows, prior)
+      : undefined;
+  if (s && recovered) {
+    s.goals = recovered.goals;
+    s.surfaces = recovered.surfaces;
+  }
   if (
     !s ||
-    s.goals.length !== s.bodies.length ||
     s.goals.length < 2 ||
-    sorted(s.goals.map((g) => String(g.ink))) !== sorted(s.bodies.map((b) => String(b.ink))) ||
-    !s.bodies.every((b) => s.marks.some((t) => t.body === b.at))
+    (!recovered &&
+      (s.goals.length !== s.bodies.length ||
+        sorted(s.goals.map((g) => String(g.ink))) !== sorted(s.bodies.map((b) => String(b.ink))) ||
+        !s.bodies.every((b, i) => s.marks.some((t) => t.body === b.at))))
   )
     return;
   const commands = axes.map((_, i) => 'ACTION' + (i + 1));
@@ -136,6 +151,11 @@ export function startHandles(
     m.known = structuredClone(prior.known);
     m.teams = structuredClone(prior.teams);
     if (m.interact && prior.interact === m.interact) m.changes = structuredClone(prior.changes);
+  }
+  if (recovered && m.interact && m.commands.every((v, i) => prior?.commands[i] === v)) {
+    m.linked = { refs: [] };
+    m.marks.push(...recovered.hidden);
+    m.floor = [...new Set([...m.floor, ...m.goals.map((g) => g.at), ...m.surfaces.map((t) => t.at)])];
   }
   if (s.marks.every((t) => t.claim.source === origin)) return m;
 }
@@ -235,6 +255,12 @@ export function nextHandles(
 ) {
   const ref = o.observation_ref;
   if (m.suspended || ref !== m.latest || remaining <= 0) return;
+  if (m.linked) {
+    if (!observedPose(m, m.pose, rows)) return;
+    const path = linkedPlan(m, remaining);
+    if (!path || !path.every((t) => o.available_action_refs.includes(t.input))) return;
+    return path.slice(0, 16);
+  }
   const observed = read(m, rows, ref, policy);
   if (!observed || !matches(observed, m, m.pose)) return;
   const options: HandleStep[][] = [];
@@ -349,6 +375,7 @@ export function handleGuard(
   ref: string,
   policy: HandlePolicy,
 ) {
+  if (m.linked) return observedPose(m, s.before, rows);
   const current = read(m, rows, ref, policy);
   if (!current || !matches(current, m, s.before)) return false;
   if (s.interaction) {
@@ -383,6 +410,7 @@ export function handleCheck(
   ref: string,
   policy: HandlePolicy,
 ) {
+  if (m.linked) return observedPose(m, s.after, rows);
   const after = read(m, rows, ref, policy);
   return !!after && matches(after, m, s.after) && interactionMatches(after, s);
 }
@@ -397,6 +425,18 @@ export function recordHandle(
 ) {
   const old = b.observation_ref,
     ref = a.observation_ref;
+  if (m.linked) {
+    if (
+      old !== m.latest ||
+      ref === old ||
+      a.level_epoch !== b.level_epoch ||
+      !observedPose(m, s.before, first) ||
+      !observedPose(m, s.after, last) ||
+      !linkedReturn(m, s, first, last, ref)
+    )
+      m.suspended = true;
+    return;
+  }
   const prior = read(m, first, old, policy),
     result = read(m, last, ref, policy);
   if (

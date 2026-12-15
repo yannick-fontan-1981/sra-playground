@@ -1,0 +1,239 @@
+{
+  "mode": "archived public observations and controlled contrasts, offline",
+  "acquired": {
+    "priorImages": 208,
+    "motion": 50,
+    "push": 15,
+    "laws": [
+      {
+        "cmd": "ACTION5",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:87:frame:d38594b54cf2766c",
+        "result": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:88:frame:f989d5fc4caa4ae9",
+        "pattern": "0000001100000100001000000",
+        "rotation": 1,
+        "parts": 1
+      },
+      {
+        "cmd": "ACTION5",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:104:frame:2df659b58b012ce8",
+        "result": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:105:frame:6c74d8e928fb0310",
+        "pattern": "0000001100000100001000000",
+        "rotation": 1,
+        "parts": 2
+      }
+    ],
+    "unresolved": 4,
+    "matchedPatternReadings": 57,
+    "otherPatternReadings": [
+      0
+    ]
+  },
+  "before": {
+    "initial": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:209:frame:a35869b485e43741",
+    "detectedBodies": 4,
+    "detectedGoals": 3,
+    "support": 260,
+    "conflict": [
+      [
+        {
+          "role": "contact/259",
+          "kind": "contact",
+          "site": 196
+        },
+        {
+          "role": "body/196",
+          "kind": "body",
+          "site": 196
+        }
+      ]
+    ],
+    "commands": [
+      [
+        "ACTION1",
+        "ACTION4",
+        "ACTION5"
+      ]
+    ],
+    "questions": [
+      "C06",
+      "C13",
+      "C23"
+    ]
+  },
+  "firstReturn": {
+    "recorded": [
+      "ACTION5",
+      "ACTION5"
+    ],
+    "same": true,
+    "next": "ACTION1",
+    "questions": [
+      "C26",
+      "C21",
+      "C28"
+    ],
+    "considered": [
+      [
+        "inactive",
+        "compatible"
+      ],
+      [
+        "unconditional-local",
+        "refuted"
+      ],
+      [
+        "local-condition",
+        "compatible"
+      ],
+      [
+        "joint-condition",
+        "compatible"
+      ]
+    ]
+  },
+  "control": {
+    "trials": [
+      "ACTION1",
+      "ACTION5",
+      "ACTION4",
+      "ACTION3",
+      "ACTION5",
+      "ACTION7",
+      "ACTION7",
+      "ACTION7",
+      "ACTION5",
+      "ACTION4",
+      "ACTION5"
+    ],
+    "paired": {
+      "mode": "act",
+      "factor": "blocker",
+      "witness": "ACTION5",
+      "refs": [
+        "experiment-2-65219af662c27314",
+        "experiment-5-fd2055a3e1f1dd34"
+      ],
+      "outcomes": [
+        "none",
+        "both"
+      ],
+      "different": true
+    },
+    "reverse": {
+      "mode": "act",
+      "factor": "blocker",
+      "witness": "ACTION5",
+      "refs": [
+        "experiment-5-fd2055a3e1f1dd34",
+        "experiment-9-65219af662c27314"
+      ],
+      "outcomes": [
+        "both",
+        "none"
+      ],
+      "different": true
+    },
+    "sameImageAfterReturn": true,
+    "localAndPeerChanges": [
+      196,
+      198,
+      259,
+      261,
+      324
+    ],
+    "alternativeWithActor": {
+      "present": true,
+      "sites": [
+        196,
+        198,
+        259,
+        261,
+        324
+      ],
+      "acceptedAsPair": false
+    },
+    "assessed": [
+      [
+        "inactive",
+        "refuted"
+      ],
+      [
+        "unconditional-local",
+        "compatible"
+      ],
+      [
+        "local-condition",
+        "compatible"
+      ],
+      [
+        "joint-condition",
+        "compatible"
+      ]
+    ],
+    "use": [
+      {
+        "action": "ACTION4",
+        "status": "available"
+      },
+      {
+        "action": "ACTION3",
+        "status": "available"
+      },
+      {
+        "action": "ACTION5",
+        "status": "used",
+        "refs": [
+          "experiment-2-65219af662c27314",
+          "experiment-3-f0ae05b631921c06",
+          "experiment-4-1e50b8897a1d9f11"
+        ]
+      }
+    ],
+    "directUse": [
+      {
+        "action": "ACTION4",
+        "status": "available"
+      },
+      {
+        "action": "ACTION5",
+        "status": "used",
+        "refs": [
+          "experiment-9-65219af662c27314",
+          "experiment-10-f0ae05b631921c06"
+        ]
+      }
+    ]
+  },
+  "limits": {
+    "withoutTurn": false,
+    "contradictoryTurn": false,
+    "withoutPush": false,
+    "noMovementProof": false,
+    "withoutObservation": [
+      [
+        "inactive",
+        "unknown"
+      ],
+      [
+        "unconditional-local",
+        "unknown"
+      ],
+      [
+        "local-condition",
+        "unknown"
+      ],
+      [
+        "joint-condition",
+        "unknown"
+      ]
+    ],
+    "withdrawals": {
+      "C06": false,
+      "C13": false,
+      "C21": false,
+      "C23": true,
+      "C26": false,
+      "C28": false
+    }
+  }
+}

@@ -390,7 +390,6 @@ export function continuityRecorder({ orientedScene, populationScene, retain = fa
         };
     }
     if (plan?.family === 'sic_observed_actor_composition') {
-      const proposal = proposal;
       const access = proposal?.offer?.access,
         experiment = proposal?.offer?.experiment;
       const transition = proposal?.steps?.[pendingTicket?.actionIndex]?.experimentStep;
