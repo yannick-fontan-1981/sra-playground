@@ -1,3 +1,5 @@
+import { bandInput, chooseBandProbe, observeBandProbe } from './framed-control-reach.ts';
+import type { ReachTest } from './inner-voice-control-reach.ts';
 import { phasePlan } from './decision-phases.ts';
 import { supportReception, type ReceptionOrigins } from './framed-reception-transfer.ts';
 import { framedChoice } from './choice-framed-rationale.ts';
@@ -37,10 +39,10 @@ const graph = compileStrategyGraph({
   },
 }, ['analogy', 'matching', 'prepare', 'offset', 'probe']);
 
-type State = { epoch: number; origins?: ReceptionOrigins; spans: FramedRecord[]; receipts: FramedRecord[]; attempts: string[];
+type State = { epoch: number; extentRefuted?: string; origins?: ReceptionOrigins; spans: FramedRecord[]; receipts: FramedRecord[]; attempts: string[];
   evidence: string[]; emptyReturns: number };
 type ReceptionView = { source: NativeBox; marker: NativeBox };
-type Proposal = NativeProposal & { local: State; offer: FramedOffer; needId: string; reception?: ReceptionView };
+type Proposal = NativeProposal & { local: State; offer: FramedOffer; needId: string; reception?: ReceptionView; reach?: ReachTest };
 const byPoint = (a: FramedOffer, b: FramedOffer) =>
   a.point_x - b.point_x || a.point_y - b.point_y || compareUnicode(a.candidate_ref, b.candidate_ref);
 
@@ -96,7 +98,7 @@ function applicableOffers(offers: readonly FramedOffer[]) {
     prepare: reception.find(({ facts }) => facts.framed_reception_locus_same_mask_marker === false),
     offset: ordinary.find(({ facts }) => facts.point_span_recall_domain_complete === true && facts.point_span_locus_binding_count === 1
       && facts.point_span_current_support_exact === true && facts.point_span_locus_expected_distance > 0),
-    probe: ordinary[0],
+    probe: ordinary[0], probes: ordinary,
   };
 }
 
@@ -208,7 +210,11 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
         },
       });
       if (!selected) return null;
-      const strategy = selected.id, offer = selected.plan, label = framedReceptionStrategies[strategy], parent = 'G_official_completion';
+      const strategy = selected.id, label = framedReceptionStrategies[strategy], parent = 'G_official_completion';
+      const reach = !learns && !local.extentRefuted && strategy === 'test_banded_control'
+        ? chooseBandProbe(choices.probes, local.spans, ref, remaining) : undefined;
+      const offer = reach ? choices.probes.find(o => bandInput(o) === reach.selected)! : selected.plan;
+      for (const cited of reach?.refs ?? []) if (!evidence.includes(cited)) evidence.push(cited);
       const mode = execution?.reasoningMode ?? 'exploration';
       const repeated = strategy === 'reuse_measured_offset';
       const facts = { repeatSupportedInteraction: repeated, probeNeededInteraction: !repeated, mode };
@@ -238,13 +244,15 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
         source = componentBox(sourceRef);
         marker = componentBox(markerRef);
       }
-      const choice = framedChoice(strategy, offer, ref, local.spans, local.receipts, source, marker);
-      const phases = proof && strategy === 'test_reception_by_analogy'
+      const choice = framedChoice(strategy, offer, ref, local.spans, local.receipts, source, marker, reach);
+      const phases = reach ? phasePlan(family, ref, reach.refs[0] ?? ref, evidence, actions, [
+          { phase: 'intervention', question: 'measure_new_channel', rules: ['C13', 'C15'] },
+        ]) : proof && strategy === 'test_reception_by_analogy'
         ? phasePlan(family, ref, proof[0]!, evidence, actions, [
           { phase: 'intervention', question: 'test_observed_shape', rules: ['C01', 'C24'] },
         ]) : undefined;
       return { status: 'proposed', kind: family, actions, local, offer, needId: need.id, binding,
-        ...(phases ? { phasePlan: phases } : {}),
+        ...(phases ? { phasePlan: phases } : {}), ...(reach ? { reach, viability: reach.viability } : {}),
         ...(source && marker ? { reception: { source, marker } } : {}),
         steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
           ...explainReception(strategy, offer), ...(choice ? { choice, evidence: choice.evidence } : {}) } }],
@@ -285,17 +293,21 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
       const { spans, receipts, origins, learned } = await measureReturn(first, second, before, after, command, measurement, local);
       state = { ...local, spans, receipts, origins, attempts: [...local.attempts, proposal.offer.candidate_ref],
         evidence: [...local.evidence.slice(-5), after.observation_ref], emptyReturns: learned ? 0 : local.emptyReturns + 1 };
+      const trial = proposal.reach && observeBandProbe(proposal.reach, before.observation_ref,
+        after.observation_ref, command, first, second, spans.slice(local.spans.length));
+      if (trial?.withinExtent === false) state.extentRefuted = trial.after;
+      const events = trial ? [{ kind: 'sic_control_response', ...trial }] : [];
       const receipt = receipts[local.receipts.length], span = spans[local.spans.length];
       const effect = frameReturnEvidence(receipt, span);
       if (effect) {
         const proof = observedTrackedRegions(animation ?? [], second, effect.focus);
-        return { events: [], reviewEvidence: effect.observed, ...(proof ? { resolutionAnimation: proof } : {}),
+        return { events, reviewEvidence: effect.observed, ...(proof ? { resolutionAnimation: proof } : {}),
           resolutionObservation: { ...observed, frameIndex: null,
             source: effect.focus[0]!.box, target: effect.focus[1]!.box,
             ...(receipt ? { kind: 'reception', claim: receipt.source_claim_ref }
               : { kind: 'motion', claim: span!.source_claim_ref, axis: span!.axis, delta: span!.delta }) } };
       }
-      return { events: [], reviewEvidence: receipts.length > local.receipts.length
+      return { events, reviewEvidence: receipts.length > local.receipts.length
         ? 'SIC recorded a frame replacement after comparing the position and shape before and after the click.'
         : spans.length > local.spans.length ? 'SIC measured a displacement and retained the click position relative to the moving support.'
           : 'This click produced no new verified displacement or frame replacement.' };

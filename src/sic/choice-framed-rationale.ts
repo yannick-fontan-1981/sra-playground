@@ -1,3 +1,4 @@
+import type { ReachTest } from './inner-voice-control-reach.ts';
 import type { FramedOffer, FramedRecord } from '../logos-engine/v6-framed-transfer-observation.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
@@ -18,7 +19,7 @@ const shift = (axis: string, delta: number) => noun('shift', { article: 'a', of:
  * premise IDs at that instant, including the observed support of an analogy.
  * A hypothesis ID is never substituted for an observation. */
 export function framedChoice(strategy: Strategy, offer: FramedOffer, ref: string,
-  spans: readonly FramedRecord[], receipts: readonly FramedRecord[], source: NativeBox | null, marker: NativeBox | null) {
+  spans: readonly FramedRecord[], receipts: readonly FramedRecord[], source: NativeBox | null, marker: NativeBox | null, reach?: ReachTest) {
   const { facts: f, point_x: x, point_y: y, patches } = offer;
   if (f.parallel_solid_band_mutually_unique !== true || f.candidate_execution_count !== 0
     || patches.length !== 2 || !validBox(patches[0]?.bbox) || !validBox(patches[1]?.bbox)) return;
@@ -47,6 +48,13 @@ export function framedChoice(strategy: Strategy, offer: FramedOffer, ref: string
     why = sentences(action('form', { subject: bands, object: noun('pair', { article: 'a', modifier: 'unique' }) }),
       action('test', { object: noun('point', { modifier: 'untried', location: at }),
         destination: { preposition: 'between', term: such('them') }, purpose: action('identify', { object: noun('movement', { modifier: 'possible' }) }) }));
+    if (reach) {
+      const probe = noun('point', { modifier: 'untested', location: at });
+      const span = count('pixel', reach.probe.reach);
+      why = sentences(why, action('have', { subject: bands, object: noun('length', { article: 'a', of: span }) }),
+        action('distinguish', { subject: noun('test', { of: probe }), object: count('model', reach.prediction.models.length),
+          tense: 'may' }));
+    }
     expected = check(relate('or', action('move', { subject: noun('band', { plural: true }) }),
       action('move', { subject: noun('piece', { modifier: 'nearby', plural: true }) })));
   } else if (offset) {
@@ -76,9 +84,11 @@ export function framedChoice(strategy: Strategy, offer: FramedOffer, ref: string
   }
   return choiceRationale('framed.' + strategy, why, {
     strategy, point: [x, y], bands: patches, support, source, marker,
+    ...(reach ? { alternatives: reach.alternatives.map(t => ({ reach: t.probe.reach, channel: t.probe.channel,
+      action: t.probe.command, predictions: t.prediction.readings })), responseRefs: reach.refs, extent: reach.probe.reach } : {}),
     ...(probe ? {} : { axis, delta }), unique: f.parallel_solid_band_mutually_unique,
     attempts: f.candidate_execution_count, ...(analogy ? { hypotheses: f.analogy_hypotheses } : {}),
-  }, [ref, ...support.map(s => s.ref), ...(analogy && Array.isArray(f.analogy_proof) ? f.analogy_proof : [])], { expected,
+  }, [ref, ...(reach?.refs ?? []), ...support.map(s => s.ref), ...(analogy && Array.isArray(f.analogy_proof) ? f.analogy_proof : [])], { expected,
     goal: action('test', { object: noun('control', { location: at }),
       purpose: action('identify', { object: noun(probe || offset ? 'movement' : 'reception') }) }) });
 }
