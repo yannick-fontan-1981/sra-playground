@@ -2,7 +2,9 @@
 
 **Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
-## Cap de recherche après RS-09C
+## Cap de recherche après RS-09G
+
+[État scientifique](rs09g/POINT-SCIENTIFIQUE.md) · [Comparaison sur sept parcours](rs09g/README.md) · [Prochain test sur le rôle des appuis intermédiaires](rs09h/PROTOCOLE.md)
 
 Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) montre comment conserver deux appuis tout en activant un troisième. [RS-08V](rs08v/README.md) transmet les directions mesurées et conserve l’ouverture pendant le franchissement de deux acteurs. [RS-08W](rs08w/README.md) confronte trois effets à leurs alternatives avant le crédit L4 et révèle une hypothèse d’exclusivité au L5. [RS-08X](rs08x/README.md) réemploie ces effets et prévoit deux ouvertures simultanées sur une combinaison inédite. [RS-08Y](rs08y/README.md) partage le calcul du sens de la dépendance et contrôle la transmission d’un déplacement au miroir. [RS-09A](rs09a/README.md) évalue le coût futur des affectations. [RS-09B](rs09b/README.md) dégage un appui commun à quatre hypothèses et termine SS15. [RS-09C](rs09c/README.md) partage le calcul entre SS15 et LOGI. Le [point scientifique antérieur](rs09b/POINT-SCIENTIFIQUE.md) reste le repère avant adaptation. Pour chaque expérience, documenter ce qui change dans la décision et dans son résultat.
 
@@ -210,7 +212,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09F · Mesurer la portée des échanges selon la cible](rs09f/README.md)** · À la révision `a00b6012a`, SIC actif retrouve huit crédits de SS11 en 325 gestes. Les 258 premiers tickets restent identiques. Un essai réversible avance le premier résultat discriminant du geste 9 au 4. Le témoin direct termine en 323 gestes et identifie la dernière hypothèse deux commandes plus tôt. Sur les scènes reconstruites, le retrait de C13 retrouve ce témoin, C20 ne change que le domaine comparé et C28 conditionne la proposition. Résultats internes sur un niveau connu.
 
-**Priorité · RS-09G** · Figer cette révision et mesurer ensemble les sept parcours de développement. Réutiliser SS11. Distinguer les crédits des pilotes retrouvés, les niveaux supplémentaires, les gestes et les expériences. Isoler les premières décisions encore manquantes et vérifier la portée de la relève P14 sur HANO, en dehors de Sinking Star.
+**[RS-09G · Mesurer le moteur commun sur les sept parcours](rs09g/README.md)** · SIC actif retrouve 29 des 31 crédits des pilotes (93,5 %) sur une même révision et 5 autres sur SS15. À niveaux communs, 1375 gestes contre 1358. Les écarts restants sont SS10 L8 et SS13 L5. Le générateur ouvre 23/28 cohérences sur ces sept parcours. Les calculs partagés restent à 10/32. Le calcul de relève distingue six interruptions sur les archives de HANO.
+
+**Priorité · RS-09H** · Retrouver SS10 L8 depuis L1 par la construction de ressources intermédiaires. Expliquer pourquoi un appui qui ne rapproche pas immédiatement des objectifs permet d’en créer un autre. Contrôler le maintien des 410 gestes jusqu’au L7, la référence de 153 au L8, la possibilité de tenir en 150 et le rôle des preuves dans la commande retenue. Examiner ensuite SS13 L5 et les essais répétés sans nouvelle connaissance.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
