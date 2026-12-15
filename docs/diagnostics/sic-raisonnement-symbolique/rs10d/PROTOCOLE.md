@@ -10,6 +10,12 @@ P27 compare deux suites vers le même objectif. Le coût de l’expérience est 
 
 C17 s’envisage après une transition observée, si une commande opposée est disponible. Pour le contrôle public d’annulation, elle porte sur le seul geste exécuté, pas sur un préfixe plus long. C24 vérifie les lectures nécessaires au réemploi. La possibilité de payer ou la durée du trajet n’entre pas dans l’ouverture de ces questions. Le transport natif garantit une restauration contrôlée ou refuse la grille incohérente. La vérification après retour reste obligatoire.
 
+## Deuxième décision à contrôler
+
+Après les essais sur le moteur f837f2378, la quatrième révision d’option de RSRV concerne L5, geste 2 du niveau et de la série. Le service juge la suite directe possible en deux gestes mais ne reconnaît aucune lecture transférable. L’[archive](observations.json.gz) conserve le refus. La prédiction avait été calculée dans la scène projetée au geste précédent. Le geste 2 du L5 a aussi ses [observations antérieures conservées](../rs10a/RSRV.json.gz).
+
+Rattacher une projection intermédiaire seulement si la scène mesurée réalise précisément la préparation, si le geste est acquis dans le même épisode et si les prédictions reconstruites sur les deux modèles coïncident. L’accord doit être vérifié dans le jugement du retour et dans la mémoire. Changer une commande, une prédiction, le niveau ou une prémisse visible doit suspendre la reprise. Préserver tous les gestes du L1 au L6. Une annulation simulée au geste 2 du L5 doit rester distincte de la poursuite réellement choisie.
+
 ## Épreuves
 
 - Garder la décision sur la projection intacte et refuser les quatre reprises que P07 ne saurait effectuer. Séparer l’effet d’un retrait de C17 et celui d’une perte de provenance. Vérifier séparément les coûts, la disponibilité, l’égalité et les solutions de secours.

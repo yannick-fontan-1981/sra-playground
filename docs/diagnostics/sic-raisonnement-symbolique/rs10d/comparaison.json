@@ -1,0 +1,600 @@
+{
+  "revision": "f837f237890d20aae061d31bc52a94dc373c44c2",
+  "changes": [
+    {
+      "change": "intact",
+      "decision": "undo",
+      "reusable": true
+    },
+    {
+      "change": "missing",
+      "decision": "continue",
+      "reusable": false
+    },
+    {
+      "change": "earlier",
+      "decision": "continue",
+      "reusable": false
+    },
+    {
+      "change": "otherClick",
+      "decision": "continue",
+      "reusable": false
+    },
+    {
+      "change": "otherResponse",
+      "decision": "continue",
+      "reusable": false
+    }
+  ],
+  "overview": [
+    {
+      "code": "RLAI",
+      "images": 160,
+      "wins": 320,
+      "total": 922,
+      "assessed": 320,
+      "undos": 13
+    },
+    {
+      "code": "RSRV",
+      "images": 160,
+      "wins": 320,
+      "total": 1039,
+      "assessed": 302,
+      "undos": 7
+    }
+  ],
+  "outcomes": [
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        201,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        205,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        209,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        210,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        215,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        219,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        221,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        224,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        227,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        229,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        231,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        2,
+        232,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RLAI",
+      "config": [
+        5,
+        201,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 5
+      },
+      "C17": {
+        "won": false,
+        "count": 3
+      },
+      "C24": {
+        "won": false,
+        "count": 3
+      },
+      "opposite": {
+        "won": true,
+        "count": 3
+      }
+    },
+    {
+      "code": "RSRV",
+      "config": [
+        2,
+        207,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RSRV",
+      "config": [
+        2,
+        214,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RSRV",
+      "config": [
+        2,
+        215,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RSRV",
+      "config": [
+        2,
+        225,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RSRV",
+      "config": [
+        2,
+        231,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RSRV",
+      "config": [
+        2,
+        232,
+        1,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 4
+      },
+      "C17": {
+        "won": false,
+        "count": 2
+      },
+      "C24": {
+        "won": false,
+        "count": 2
+      },
+      "opposite": {
+        "won": true,
+        "count": 2
+      }
+    },
+    {
+      "code": "RSRV",
+      "config": [
+        3,
+        229,
+        0,
+        2
+      ],
+      "probe": {
+        "won": true,
+        "count": 5
+      },
+      "C17": {
+        "won": false,
+        "count": 3
+      },
+      "C24": {
+        "won": false,
+        "count": 3
+      },
+      "opposite": {
+        "won": true,
+        "count": 3
+      }
+    }
+  ],
+  "experimental": [
+    {
+      "variant": "probe",
+      "counts": [
+        73,
+        85
+      ],
+      "credits": 2,
+      "chosen": "undo",
+      "comparison": {
+        "keepCost": 23,
+        "projected": 1,
+        "undoCost": 1,
+        "undo": true,
+        "reason": "shorter"
+      }
+    },
+    {
+      "variant": "C17",
+      "counts": [
+        73,
+        114
+      ],
+      "credits": 2,
+      "chosen": "route",
+      "comparison": {
+        "keepCost": 23,
+        "projected": 1,
+        "undoCost": null,
+        "undo": false,
+        "reason": "keep"
+      }
+    },
+    {
+      "variant": "C24",
+      "counts": [
+        73,
+        114
+      ],
+      "credits": 2,
+      "chosen": "route",
+      "comparison": {
+        "keepCost": 23,
+        "projected": 1,
+        "undoCost": null,
+        "undo": false,
+        "reason": "keep"
+      }
+    }
+  ]
+}
