@@ -1,10 +1,12 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { markerArrival, type MarkerCycle } from './marker-arrival.ts';
+import { observedTrack } from './inner-voice-windows.ts';
+import type { Delay } from './inner-voice-scheduled-route.ts';
 
 type Part = ReturnType<typeof geometricComponents>[number];
 type Target = { point: NativePoint; kind: 'calibration' | 'marker' | 'mode' };
-type MarkerCycle = { positions: NativePoint[]; phase: number };
 type MobileMarker = { tag: string; history: NativePoint[]; cycle: MarkerCycle | null; cycleRef?: string };
 type Scene = {
   ground: NativeBox; pitch: number; sites: string[]; extent: number; actorColor: number;
@@ -22,7 +24,7 @@ export type MarkerField = {
 export type MarkerLeg = { command: NativeCommand; from: NativePoint; landing: NativePoint };
 type MarkerWalk = { legs: MarkerLeg[]; anchor: NativeBox; pixels: string };
 export type MarkerStep = { target: Target; landing: NativePoint | null; command: NativeCommand; followsMobile?: true; walk?: MarkerWalk;
-  mobileContact?: { turns: number; next: NativePoint };
+  mobileContact?: { turns: number; next: NativePoint; delay?: Delay };
   mobileSample?: { point: NativePoint; moves: number };
   markerChoice?: { moves: number; retained: boolean; tie: boolean } };
 type Result = { kind: 'moved' | 'blocked' | 'calibrated' | 'acquired' | 'tested' | 'mode_changed' | 'contradicted'; counter: string[] }
@@ -44,29 +46,30 @@ const changedCounter = (base: string[], next: string[]) => next.filter((block, i
 const edge = (at: NativePoint, id: string) => key(at) + ':' + id;
 const attempt = (phase: number, point: NativePoint) => phase + ':' + key(point);
 
-export function findMarkerCycle(history: NativePoint[]): MarkerCycle | null {
-  for (let period = 2; period <= 12 && history.length >= 2 * period; period++) {
-    const positions = history.slice(-period);
-    const earlier = history.slice(-2 * period, -period);
-    if (new Set(positions.map(key)).size >= 2 && positions.every((position, i) => same(position, earlier[i]!))) {
-      return { positions, phase: period - 1 };
-    }
-  }
-  return null;
+export function findMarkerCycle(history: NativePoint[], source: string): MarkerCycle | null {
+  const cadence = observedTrack(history.map(key), source, 12);
+  if (!cadence) return null;
+  return { positions: history.slice(-cadence.period), phase: cadence.period - 1, cadence };
 }
 
-export function readMobileMarker(scene: Scene, rows: NativeRows) {
-  const candidates = scene.sites.flatMap(site => {
+function mobileCandidates(scene: Scene, rows: NativeRows) {
+  return scene.sites.flatMap(site => {
     const at = site.split(',').map(Number) as [number, number];
     const pixels = rect(rows, boxAt(at, scene.extent)).flat();
     const different = pixels.flatMap((value, i) => value === scene.markerColor ? [] : [i]);
     return different.length === 1 ? [{ at, tag: different[0] + ':' + pixels[different[0]!] }] : [];
   });
+}
+
+export function readMobileMarker(scene: Scene, rows: NativeRows) {
+  const candidates = mobileCandidates(scene, rows);
   return candidates.length === 1 ? candidates[0]! : null;
 }
 
 function retainMobileMarker(state: MarkerField, rows: NativeRows, actor: NativePoint, ref: string): MobileMarker | null {
-  const observed = readMobileMarker(state.scene, rows);
+  const candidates = mobileCandidates(state.scene, rows);
+  if (candidates.length > 1) return null;
+  const observed = candidates[0];
   const previous = state.mobile, cycle = previous?.cycle;
   const nextPhase = cycle ? (cycle.phase + 1) % cycle.positions.length : 0;
   const next = cycle?.positions[nextPhase];
@@ -77,7 +80,7 @@ function retainMobileMarker(state: MarkerField, rows: NativeRows, actor: NativeP
     return { ...previous, cycle: { ...cycle, phase: nextPhase } };
   }
   const history = [...(sameTag && !cycle ? previous!.history.slice(-23) : []), observed.at];
-  const measured = findMarkerCycle(history);
+  const measured = findMarkerCycle(history, ref);
   return { tag: observed.tag, history, cycle: measured, ...(measured ? { cycleRef: ref } : {}) };
 }
 const square = (part: Part) => part.rectangular && width(part.bbox) === height(part.bbox);
@@ -199,30 +202,17 @@ function locateActor(scene: Scene, rows: NativeRows, point: NativePoint): boolea
   return rect(rows, boxAt(point, scene.extent)).every(row => row.length === scene.extent && row.every(value => value === scene.actorColor));
 }
 
-type MarkerTravel = Pick<MarkerStep, 'command' | 'landing'>;
 type MarkerMove = { command: NativeCommand; x: number; y: number };
-
-function approachMobileMarker(state: MarkerField, moves: MarkerMove[], sites: Set<string>, press: NativeCommand): MarkerStep | null {
+function approachMobileMarker(state: MarkerField, moves: MarkerMove[], sites: Set<string>, press: NativeCommand, remaining: number): MarkerStep | null {
   const cycle = state.mobile?.cycle;
   if (!cycle) return null;
-  type Node = { at: NativePoint; phase: number; first: MarkerTravel | null; turns: number };
+  const plan = markerArrival({ at: state.at, sites, moves, cycle, remaining,
+    blocked: (at, command) => state.blocked.includes(edge(at, command.action_ref)) });
+  if (!plan) return null;
   const next = cycle.positions[(cycle.phase + 1) % cycle.positions.length]!;
-  const queue: Node[] = [{ at: state.at, phase: cycle.phase, first: null, turns: 0 }];
-  const seen = new Set([key(state.at) + '/' + cycle.phase]);
-  for (const node of queue) {
-    const phase = (node.phase + 1) % cycle.positions.length;
-    if (same(node.at, cycle.positions[node.phase]!) && same(node.at, cycle.positions[phase]!)) {
-      return { target: { point: node.at, kind: 'marker' }, followsMobile: true, mobileContact: { turns: node.turns, next },
-        ...(node.first ?? { command: press, landing: null }) };
-    }
-    for (const move of moves) {
-      const landing: NativePoint = [node.at[0] + move.x, node.at[1] + move.y], id = key(landing) + '/' + phase;
-      if (!sites.has(key(landing)) || seen.has(id) || state.blocked.includes(edge(node.at, move.command.action_ref))) continue;
-      seen.add(id);
-      queue.push({ at: landing, phase, turns: node.turns + 1, first: node.first ?? { command: move.command, landing } });
-    }
-  }
-  return null;
+  return { target: { point: plan.at, kind: 'marker' }, followsMobile: true,
+    mobileContact: { turns: plan.depth, next, ...(plan.delay ? { delay: plan.delay } : {}) },
+    ...(plan.first ?? { command: press, landing: null }) };
 }
 
 export function nextMarkerStep(state: MarkerField, rows: NativeRows, inputs: readonly NativeCommand[], remaining = 1): MarkerStep | null {
@@ -258,7 +248,7 @@ export function nextMarkerStep(state: MarkerField, rows: NativeRows, inputs: rea
     }
     else if (changedCounter(state.initialCounter, state.counter) < scene.counter.length) {
       if (state.mobile && operation) {
-        const rendezvous = approachMobileMarker(state, moves, sites, operation);
+        const rendezvous = approachMobileMarker(state, moves, sites, operation, Math.min(remaining, 96 - state.count));
         if (rendezvous) return rendezvous;
         if (!state.mobile.cycle && state.mobile.history.length < 24) {
           const sample = queue.find(node => node.first && !state.mobile!.history.some(at => same(at, node.point)));

@@ -1,3 +1,4 @@
+import { commonWindow, simultaneous } from './inner-voice-windows.ts';
 import { recurrentIntervals } from './composed-questions.ts';
 import { configuredCrosses, configuredDistances, configuredPatch, configuredRoute, configuredTrajectories, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -8,7 +9,7 @@ type GateEdit = { point: Point; toggles: Point[] };
 export type GateEffects = Readonly<Record<string, Point[]>>;
 type ClockMark = { point: Point; mark: string };
 export type TimedNetwork = { gates: Gate[]; pads: Map<string, string>; clocks: Map<string, ClockMark>; nodes: Set<string> };
-export type ArrivalTiming = { orders: Point[][]; delays: Record<string, number>; observed: (number | null)[];
+export type ArrivalTiming = { cadence?: ReturnType<typeof recurrentIntervals>['openings'][number]['q']; orders: Point[][]; delays: Record<string, number>; observed: (number | null)[];
   clocks?: Record<string, boolean[]> };
 type ArrivalProjection = { edits: number; matchingOrders: number; example: (number | null)[] };
 export type ArrivalComparisons = {
@@ -109,8 +110,10 @@ function arrivalTicks(path: readonly Point[], network: TimedNetwork, timing: Pic
     let attempted = ticks[i - 1]! + dwell + 1;
     const destination = key(path[i]!), cycle = timing.clocks?.[destination];
     if (network.clocks.has(destination)) {
-      if (!cycle?.includes(true)) return null;
-      while (!cycle[attempted % cycle.length]) attempted++;
+      if (!cycle?.length) return null;
+      const open = commonWindow([{ start: attempted, end: attempted + cycle.length - 1, phases: cycle }]);
+      if (open.status !== 'ready') return null;
+      attempted = open.at;
     }
     ticks.push(attempted);
   }
@@ -209,8 +212,12 @@ export function measureArrivalTiming(scene: ConfiguredScene, network: TimedNetwo
   if (!paths.size || partial && !inherited && !network.clocks.size) return null;
   const rhythm = recurrentIntervals(source, paths, scene.grid[0], scene.target);
   const baseline = rhythm.baseline;
-  if (!baseline) return null;
-  if (network.clocks.size) return measureClockedTiming(scene, network, frames, baseline, paths, inherited);
+  const cadence = rhythm.openings.find(o => o.dt === baseline)?.q;
+  if (!baseline || cadence?.id !== 'C12') return null;
+  if (network.clocks.size) {
+    const result = measureClockedTiming(scene, network, frames, baseline, paths, inherited);
+    return result && { ...result, cadence };
+  }
   const delays: Record<string, number> = {};
   for (const [path, times] of paths.values()) {
     for (let i = 0; i < times.length - 1; i++) {
@@ -246,7 +253,7 @@ export function measureArrivalTiming(scene: ConfiguredScene, network: TimedNetwo
     const frame = paths.get(color)?.[1].at(-1);
     return frame === undefined ? null : frame / baseline;
   });
-  return { orders: compatible, delays: retained, observed };
+  return { orders: compatible, delays: retained, observed, cadence };
 }
 
 function gateEdits(network: TimedNetwork, effects: GateEffects | undefined, rejected: readonly string[]): GateEdit[] {
@@ -288,9 +295,9 @@ export function planTimedArrival(scene: ConfiguredScene, network: TimedNetwork, 
         return path ? arrivalTicks(path, network, timing)?.at(-1) ?? null : null;
       });
       if (comparisons) example ??= arrivals;
-      const first = arrivals[0];
-      if (first != null && arrivals.every(tick => tick === first)) {
-        ticks.add(first);
+      const window = simultaneous(arrivals);
+      if (window.status === 'ready') {
+        ticks.add(window.at);
         matchingOrders++;
       }
     }

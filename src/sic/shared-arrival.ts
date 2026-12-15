@@ -1,3 +1,4 @@
+import { timedOperation } from './observed-timing.ts';
 import { commonGoal, goalCoverage } from './composed-questions.ts';
 import { sharedArrivalStepChoice, type TimingProof } from './choice-shared-arrival-step.ts';
 import { configuredCrosses, configuredRoute, configuredScene, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
@@ -212,7 +213,8 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
         : !local.edited && !equal(lengths) && candidates.length === 1 ? candidates[0]! : null;
       const command: NativeCommand = edit ? { action_ref: 'ACTION6', data: { x: edit[0], y: edit[1] } } : launch;
       const ref = observation.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...new Set([...(local.launchRef ? [local.launchRef] : []),
+      const cadence = timedPlan ? local.timing?.cadence : undefined;
+      const evidence: [string, ...string[]] = [ref, ...new Set([...(cadence ? [cadence.source] : []), ...(local.launchRef ? [local.launchRef] : []),
         ...(local.editRef ? [local.editRef] : []), ...(local.transfer?.evidence ?? [])].filter(item => item !== ref))];
       const verifyTiming = !!timedPlan && timedPlan.edits.length === 0;
       const coordinated = scope.common && scope.complementary && scope.variable;
@@ -264,6 +266,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       const alternatives = timed ? compareTimedRoutes(timed, local, edit, timedPlan, comparisons) : compareMarkedRoutes(scene, local, edit, lengths);
       return { status: 'proposed', kind: verifySharedArrivalId, actions, joint, strategy: phase, grid: scene.grid, actors: scene.actors,
         receiver: scene.target, edit, needId: need.id, timed: !!timed,
+        phasePlan: timedOperation(verifySharedArrivalId, ref, actions, cadence, !!edit),
         ...(local.transfer ? { grouped: true, expectedGates: toggles } : {}),
         steps: [{ action: command, expected_after: null, resolutionExplanation: { why, expected, alternatives,
           choice: sharedArrivalStepChoice({ timed: !!timed, edited: !!edit, ready, lengths, eligibleEdits: candidates.length,

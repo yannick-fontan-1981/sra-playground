@@ -1,0 +1,1344 @@
+[
+  {
+    "i": 1,
+    "at": [
+      15,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      39,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 2,
+    "at": [
+      19,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      39,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 3,
+    "at": [
+      23,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      39,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 4,
+    "at": [
+      27,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      39,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 5,
+    "at": [
+      31,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      39,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 6,
+    "at": [
+      35,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      39,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 7,
+    "at": [
+      39,
+      17
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      39,
+      17
+    ],
+    "learning": false,
+    "actual": "calibrated"
+  },
+  {
+    "i": 8,
+    "at": [
+      39,
+      17
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      39,
+      25
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 9,
+    "at": [
+      39,
+      21
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      39,
+      25
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 10,
+    "at": [
+      39,
+      25
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      39,
+      25
+    ],
+    "phase": 4,
+    "period": 5,
+    "learning": false,
+    "actual": "tested"
+  },
+  {
+    "i": 11,
+    "at": [
+      39,
+      25
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      25
+    ],
+    "phase": 0,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 12,
+    "at": [
+      35,
+      25
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      25
+    ],
+    "phase": 1,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 13,
+    "at": [
+      31,
+      25
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      25
+    ],
+    "phase": 2,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 14,
+    "at": [
+      27,
+      25
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      25
+    ],
+    "phase": 3,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 15,
+    "at": [
+      23,
+      25
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      23,
+      25
+    ],
+    "phase": 4,
+    "period": 5,
+    "learning": false,
+    "actual": "tested"
+  },
+  {
+    "i": 16,
+    "at": [
+      23,
+      25
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      23,
+      17
+    ],
+    "phase": 0,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 17,
+    "at": [
+      23,
+      21
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      23,
+      17
+    ],
+    "phase": 1,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 18,
+    "at": [
+      23,
+      17
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      23,
+      17
+    ],
+    "phase": 2,
+    "period": 5,
+    "learning": false,
+    "actual": "tested"
+  },
+  {
+    "i": 19,
+    "at": [
+      23,
+      17
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      15,
+      25
+    ],
+    "phase": 3,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 20,
+    "at": [
+      23,
+      21
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      15,
+      25
+    ],
+    "phase": 4,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 21,
+    "at": [
+      23,
+      25
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      15,
+      25
+    ],
+    "phase": 0,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 22,
+    "at": [
+      19,
+      25
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      15,
+      25
+    ],
+    "phase": 1,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 23,
+    "at": [
+      15,
+      25
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      15,
+      25
+    ],
+    "phase": 2,
+    "period": 5,
+    "learning": false,
+    "actual": "prepared"
+  },
+  {
+    "i": 24,
+    "at": [
+      15,
+      25
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      15,
+      25
+    ],
+    "phase": 3,
+    "period": 5,
+    "learning": false,
+    "actual": "acquired"
+  },
+  {
+    "i": 25,
+    "at": [
+      15,
+      25
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      15,
+      33
+    ],
+    "phase": 4,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 26,
+    "at": [
+      15,
+      29
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      15,
+      33
+    ],
+    "phase": 0,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 27,
+    "at": [
+      15,
+      33
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      15,
+      33
+    ],
+    "phase": 1,
+    "period": 5,
+    "learning": false,
+    "actual": "tested"
+  },
+  {
+    "i": 28,
+    "at": [
+      15,
+      33
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 2,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 29,
+    "at": [
+      19,
+      33
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 3,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 30,
+    "at": [
+      23,
+      33
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 4,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 31,
+    "at": [
+      27,
+      33
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 0,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 32,
+    "at": [
+      31,
+      33
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 1,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 33,
+    "at": [
+      35,
+      33
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 2,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 34,
+    "at": [
+      39,
+      33
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 3,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 35,
+    "at": [
+      43,
+      33
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 4,
+    "period": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 36,
+    "at": [
+      47,
+      33
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      47,
+      33
+    ],
+    "phase": 0,
+    "period": 5,
+    "learning": false,
+    "actual": "tested"
+  },
+  {
+    "i": 37,
+    "at": [
+      47,
+      33
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 1,
+    "period": 5,
+    "predicted": 14,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 38,
+    "at": [
+      47,
+      29
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 2,
+    "period": 5,
+    "predicted": 13,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 39,
+    "at": [
+      47,
+      25
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 3,
+    "period": 5,
+    "predicted": 12,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 40,
+    "at": [
+      47,
+      21
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 4,
+    "period": 5,
+    "predicted": 11,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 41,
+    "at": [
+      47,
+      17
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 0,
+    "period": 5,
+    "predicted": 10,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 42,
+    "at": [
+      47,
+      21
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 1,
+    "period": 5,
+    "predicted": 9,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 43,
+    "at": [
+      47,
+      25
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 2,
+    "period": 5,
+    "predicted": 8,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 44,
+    "at": [
+      47,
+      29
+    ],
+    "action": "ACTION2",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 3,
+    "period": 5,
+    "predicted": 7,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 45,
+    "at": [
+      47,
+      33
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 4,
+    "period": 5,
+    "predicted": 6,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 46,
+    "at": [
+      43,
+      33
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 0,
+    "period": 5,
+    "predicted": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 47,
+    "at": [
+      39,
+      33
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 1,
+    "period": 5,
+    "predicted": 4,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 48,
+    "at": [
+      35,
+      33
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 2,
+    "period": 5,
+    "predicted": 3,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 49,
+    "at": [
+      31,
+      33
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 3,
+    "period": 5,
+    "predicted": 2,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 50,
+    "at": [
+      27,
+      33
+    ],
+    "action": "ACTION3",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 4,
+    "period": 5,
+    "predicted": 1,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 51,
+    "at": [
+      23,
+      33
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 0,
+    "period": 5,
+    "predicted": 0,
+    "learning": false,
+    "actual": "prepared"
+  },
+  {
+    "i": 52,
+    "at": [
+      23,
+      33
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      23,
+      33
+    ],
+    "phase": 1,
+    "period": 5,
+    "learning": false,
+    "actual": "acquired"
+  },
+  {
+    "i": 53,
+    "at": [
+      23,
+      33
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 54,
+    "at": [
+      23,
+      29
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 55,
+    "at": [
+      23,
+      25
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 56,
+    "at": [
+      23,
+      21
+    ],
+    "action": "ACTION1",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 57,
+    "at": [
+      23,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 58,
+    "at": [
+      27,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 59,
+    "at": [
+      31,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 60,
+    "at": [
+      35,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 61,
+    "at": [
+      39,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 62,
+    "at": [
+      43,
+      17
+    ],
+    "action": "ACTION4",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 63,
+    "at": [
+      47,
+      17
+    ],
+    "action": "ACTION5",
+    "mode": 0,
+    "goal": [
+      47,
+      17
+    ],
+    "learning": false,
+    "actual": "mode_changed"
+  },
+  {
+    "i": 64,
+    "at": [
+      47,
+      17
+    ],
+    "action": "ACTION2",
+    "mode": 1,
+    "goal": [
+      47,
+      25
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 65,
+    "at": [
+      47,
+      21
+    ],
+    "action": "ACTION2",
+    "mode": 1,
+    "goal": [
+      47,
+      25
+    ],
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 66,
+    "at": [
+      47,
+      25
+    ],
+    "action": "ACTION5",
+    "mode": 1,
+    "goal": [
+      47,
+      25
+    ],
+    "learning": false,
+    "actual": "prepared"
+  },
+  {
+    "i": 67,
+    "at": [
+      47,
+      25
+    ],
+    "action": "ACTION5",
+    "mode": 1,
+    "goal": [
+      47,
+      25
+    ],
+    "learning": false,
+    "actual": "acquired"
+  },
+  {
+    "i": 68,
+    "at": [
+      47,
+      25
+    ],
+    "action": "ACTION1",
+    "mode": 1,
+    "goal": [
+      35,
+      21
+    ],
+    "learning": true,
+    "actual": "moved"
+  },
+  {
+    "i": 69,
+    "at": [
+      47,
+      21
+    ],
+    "action": "ACTION1",
+    "mode": 1,
+    "goal": [
+      31,
+      21
+    ],
+    "learning": true,
+    "actual": "moved"
+  },
+  {
+    "i": 70,
+    "at": [
+      47,
+      17
+    ],
+    "action": "ACTION1",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "learning": true,
+    "actual": "moved"
+  },
+  {
+    "i": 71,
+    "at": [
+      47,
+      13
+    ],
+    "action": "ACTION2",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "learning": true,
+    "actual": "moved"
+  },
+  {
+    "i": 72,
+    "at": [
+      47,
+      17
+    ],
+    "action": "ACTION1",
+    "mode": 1,
+    "goal": [
+      31,
+      21
+    ],
+    "learning": true,
+    "actual": "moved"
+  },
+  {
+    "i": 73,
+    "at": [
+      47,
+      13
+    ],
+    "action": "ACTION2",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 4,
+    "period": 5,
+    "predicted": 7,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 74,
+    "at": [
+      47,
+      17
+    ],
+    "action": "ACTION2",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 0,
+    "period": 5,
+    "predicted": 6,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 75,
+    "at": [
+      47,
+      21
+    ],
+    "action": "ACTION3",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 1,
+    "period": 5,
+    "predicted": 5,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 76,
+    "at": [
+      43,
+      21
+    ],
+    "action": "ACTION3",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 2,
+    "period": 5,
+    "predicted": 4,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 77,
+    "at": [
+      39,
+      21
+    ],
+    "action": "ACTION3",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 3,
+    "period": 5,
+    "predicted": 3,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 78,
+    "at": [
+      35,
+      21
+    ],
+    "action": "ACTION3",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 4,
+    "period": 5,
+    "predicted": 2,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 79,
+    "at": [
+      31,
+      21
+    ],
+    "action": "ACTION3",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 0,
+    "period": 5,
+    "predicted": 1,
+    "learning": false,
+    "actual": "moved"
+  },
+  {
+    "i": 80,
+    "at": [
+      27,
+      21
+    ],
+    "action": "ACTION5",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 1,
+    "period": 5,
+    "predicted": 0,
+    "learning": false,
+    "actual": "prepared"
+  },
+  {
+    "i": 81,
+    "at": [
+      27,
+      21
+    ],
+    "action": "ACTION5",
+    "mode": 1,
+    "goal": [
+      27,
+      21
+    ],
+    "phase": 2,
+    "period": 5,
+    "learning": false,
+    "actual": "credit"
+  }
+]
