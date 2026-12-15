@@ -1,0 +1,589 @@
+[
+  {
+    "name": "mesure",
+    "active": [
+      {
+        "g": 37,
+        "from": [
+          47,
+          33
+        ],
+        "first": "ACTION1",
+        "landing": [
+          47,
+          29
+        ],
+        "goal": [
+          23,
+          33
+        ],
+        "probe": false,
+        "phase": 1,
+        "source": "after/9",
+        "contact": {
+          "turns": 14,
+          "next": [
+            27,
+            33
+          ],
+          "delay": {
+            "start": 0,
+            "end": 8,
+            "elapsed": 8,
+            "before": 1,
+            "after": 4
+          }
+        },
+        "delay": {
+          "direct": 6,
+          "neutral": 9,
+          "shifts": [
+            10,
+            14,
+            8,
+            12,
+            6
+          ]
+        }
+      },
+      {
+        "g": 51,
+        "from": [
+          23,
+          33
+        ],
+        "first": "ACTION5",
+        "landing": null,
+        "goal": [
+          23,
+          33
+        ],
+        "probe": false,
+        "phase": 0,
+        "source": "after/9",
+        "contact": {
+          "turns": 0,
+          "next": [
+            23,
+            33
+          ]
+        }
+      },
+      {
+        "g": 73,
+        "from": [
+          47,
+          13
+        ],
+        "first": "ACTION2",
+        "landing": [
+          47,
+          17
+        ],
+        "goal": [
+          27,
+          21
+        ],
+        "probe": false,
+        "phase": 4,
+        "source": "after/72",
+        "contact": {
+          "turns": 7,
+          "next": [
+            31,
+            21
+          ]
+        }
+      },
+      {
+        "g": 80,
+        "from": [
+          27,
+          21
+        ],
+        "first": "ACTION5",
+        "landing": null,
+        "goal": [
+          27,
+          21
+        ],
+        "probe": false,
+        "phase": 1,
+        "source": "after/72",
+        "contact": {
+          "turns": 0,
+          "next": [
+            27,
+            21
+          ]
+        }
+      }
+    ],
+    "withdrawn": [
+      {
+        "g": 37,
+        "from": [
+          47,
+          33
+        ],
+        "first": "ACTION1",
+        "landing": [
+          47,
+          29
+        ],
+        "goal": [
+          47,
+          17
+        ],
+        "probe": false
+      },
+      {
+        "g": 51,
+        "from": [
+          23,
+          33
+        ],
+        "first": "ACTION1",
+        "landing": [
+          23,
+          29
+        ],
+        "goal": [
+          47,
+          17
+        ],
+        "probe": false
+      },
+      {
+        "g": 73,
+        "from": [
+          47,
+          13
+        ],
+        "first": "ACTION2",
+        "landing": [
+          47,
+          17
+        ],
+        "goal": [
+          35,
+          21
+        ],
+        "probe": true
+      },
+      {
+        "g": 80,
+        "from": [
+          27,
+          21
+        ],
+        "first": "ACTION1",
+        "landing": [
+          27,
+          17
+        ],
+        "goal": [
+          47,
+          17
+        ],
+        "probe": false
+      }
+    ],
+    "diffs": [
+      51,
+      80
+    ]
+  },
+  {
+    "name": "quart de tour",
+    "active": [
+      {
+        "g": 37,
+        "from": [
+          24,
+          41
+        ],
+        "first": "ACTION1",
+        "landing": [
+          24,
+          37
+        ],
+        "goal": [
+          24,
+          17
+        ],
+        "probe": false,
+        "phase": 1,
+        "source": "after/9",
+        "contact": {
+          "turns": 14,
+          "next": [
+            24,
+            21
+          ],
+          "delay": {
+            "start": 6,
+            "end": 14,
+            "elapsed": 8,
+            "before": 2,
+            "after": 0
+          }
+        },
+        "delay": {
+          "direct": 6,
+          "neutral": 9,
+          "shifts": [
+            10,
+            14,
+            8,
+            12,
+            6
+          ]
+        }
+      },
+      {
+        "g": 51,
+        "from": [
+          24,
+          17
+        ],
+        "first": "ACTION5",
+        "landing": null,
+        "goal": [
+          24,
+          17
+        ],
+        "probe": false,
+        "phase": 0,
+        "source": "after/9",
+        "contact": {
+          "turns": 0,
+          "next": [
+            24,
+            17
+          ]
+        }
+      },
+      {
+        "g": 73,
+        "from": [
+          44,
+          41
+        ],
+        "first": "ACTION1",
+        "landing": [
+          44,
+          37
+        ],
+        "goal": [
+          36,
+          21
+        ],
+        "probe": false,
+        "phase": 4,
+        "source": "after/72",
+        "contact": {
+          "turns": 7,
+          "next": [
+            36,
+            25
+          ]
+        }
+      },
+      {
+        "g": 80,
+        "from": [
+          36,
+          21
+        ],
+        "first": "ACTION5",
+        "landing": null,
+        "goal": [
+          36,
+          21
+        ],
+        "probe": false,
+        "phase": 1,
+        "source": "after/72",
+        "contact": {
+          "turns": 0,
+          "next": [
+            36,
+            21
+          ]
+        }
+      }
+    ],
+    "withdrawn": [
+      {
+        "g": 37,
+        "from": [
+          24,
+          41
+        ],
+        "first": "ACTION4",
+        "landing": [
+          28,
+          41
+        ],
+        "goal": [
+          40,
+          41
+        ],
+        "probe": false
+      },
+      {
+        "g": 51,
+        "from": [
+          24,
+          17
+        ],
+        "first": "ACTION2",
+        "landing": [
+          24,
+          21
+        ],
+        "goal": [
+          40,
+          41
+        ],
+        "probe": false
+      },
+      {
+        "g": 73,
+        "from": [
+          44,
+          41
+        ],
+        "first": "ACTION1",
+        "landing": [
+          44,
+          37
+        ],
+        "goal": [
+          36,
+          29
+        ],
+        "probe": true
+      },
+      {
+        "g": 80,
+        "from": [
+          36,
+          21
+        ],
+        "first": "ACTION2",
+        "landing": [
+          36,
+          25
+        ],
+        "goal": [
+          40,
+          41
+        ],
+        "probe": false
+      }
+    ],
+    "diffs": [
+      37,
+      51,
+      80
+    ]
+  },
+  {
+    "name": "demi-tour et pas élargi",
+    "active": [
+      {
+        "g": 37,
+        "from": [
+          10,
+          15
+        ],
+        "first": "ACTION1",
+        "landing": [
+          10,
+          10
+        ],
+        "goal": [
+          40,
+          15
+        ],
+        "probe": false,
+        "phase": 1,
+        "source": "after/9",
+        "contact": {
+          "turns": 14,
+          "next": [
+            35,
+            15
+          ],
+          "delay": {
+            "start": 0,
+            "end": 8,
+            "elapsed": 8,
+            "before": 1,
+            "after": 4
+          }
+        },
+        "delay": {
+          "direct": 6,
+          "neutral": 9,
+          "shifts": [
+            10,
+            14,
+            8,
+            12,
+            6
+          ]
+        }
+      },
+      {
+        "g": 51,
+        "from": [
+          40,
+          15
+        ],
+        "first": "ACTION5",
+        "landing": null,
+        "goal": [
+          40,
+          15
+        ],
+        "probe": false,
+        "phase": 0,
+        "source": "after/9",
+        "contact": {
+          "turns": 0,
+          "next": [
+            40,
+            15
+          ]
+        }
+      },
+      {
+        "g": 73,
+        "from": [
+          10,
+          40
+        ],
+        "first": "ACTION1",
+        "landing": [
+          10,
+          35
+        ],
+        "goal": [
+          35,
+          30
+        ],
+        "probe": false,
+        "phase": 4,
+        "source": "after/72",
+        "contact": {
+          "turns": 7,
+          "next": [
+            30,
+            30
+          ]
+        }
+      },
+      {
+        "g": 80,
+        "from": [
+          35,
+          30
+        ],
+        "first": "ACTION5",
+        "landing": null,
+        "goal": [
+          35,
+          30
+        ],
+        "probe": false,
+        "phase": 1,
+        "source": "after/72",
+        "contact": {
+          "turns": 0,
+          "next": [
+            35,
+            30
+          ]
+        }
+      }
+    ],
+    "withdrawn": [
+      {
+        "g": 37,
+        "from": [
+          10,
+          15
+        ],
+        "first": "ACTION2",
+        "landing": [
+          10,
+          20
+        ],
+        "goal": [
+          10,
+          35
+        ],
+        "probe": false
+      },
+      {
+        "g": 51,
+        "from": [
+          40,
+          15
+        ],
+        "first": "ACTION2",
+        "landing": [
+          40,
+          20
+        ],
+        "goal": [
+          10,
+          35
+        ],
+        "probe": false
+      },
+      {
+        "g": 73,
+        "from": [
+          10,
+          40
+        ],
+        "first": "ACTION1",
+        "landing": [
+          10,
+          35
+        ],
+        "goal": [
+          25,
+          30
+        ],
+        "probe": true
+      },
+      {
+        "g": 80,
+        "from": [
+          35,
+          30
+        ],
+        "first": "ACTION2",
+        "landing": [
+          35,
+          35
+        ],
+        "goal": [
+          10,
+          35
+        ],
+        "probe": false
+      }
+    ],
+    "diffs": [
+      37,
+      51,
+      80
+    ]
+  }
+]

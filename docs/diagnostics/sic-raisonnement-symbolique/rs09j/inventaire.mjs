@@ -187,6 +187,7 @@ const lines = [
   '## Résultats après 09J',
   '',
   '- [09K · C15, C13 et P02](../rs09k/README.md) · Sur GMAP, RLAI et RSRV, 13 décisions à explications multiples et 100 options vérifiées. Dix gestes accompagnés par C15. Sur RSRV L3, un accord local est écarté faute de suite sélectionnable. Les trois jeux restent à 18 crédits en 103 gestes. Les colonnes du tableau des cohérences conservent leurs périmètres historiques.',
+  '- [09L · C12, P21 et P22](../rs09l/README.md) · Sur SIGN et SMLP, 47 préparations puis huit interventions datées à parcours inchangés. En retirant la seconde occurrence sur SIGN, le geste 132 change et L4 atteint son plafond. P22 rejoint les calculs partagés.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

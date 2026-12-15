@@ -1,4 +1,4 @@
-# Revue des 21 opérations ouvertes et des 11 calculs partagés
+# Revue des 20 opérations ouvertes et des 12 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -18,8 +18,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | [08Y](../rs08y/README.md) le changement inverse doit rétablir le dessin initial. Un miroir déplacé impose une seconde lecture distincte. Transfert non établi sur CGWL et ESCT. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
-| P21 · Détour et attente | Les essais de restauration ne testent aucune échéance. | Prévoir un témoin où la durée du détour est la seule différence. |
-| P22 · Synchronisation | Le maintien d’un contact dans K.4 ne fixe aucune fenêtre temporelle. | Exiger un cas où la même arrivée survient trop tôt ou trop tard. |
+| P21 · Détour et attente | [09L](../rs09l/README.md) reconstruit une boucle de huit gestes sur SIGN et écarte une boucle qui dépense une ressource nécessaire. | Vérifier sur une seconde mécanique où le temps écoulé diffère du nombre de commandes. |
 | P23 · Réaction | [K.3c](../rs05k3/RESULTATS.md) · Réponse orientée sur CWSE. | Ne pas en déduire la prévision générale d’une réaction autonome. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
@@ -40,13 +39,14 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. [U](../rs06u/README.md) distingue accès nouveau et suite possible sur ETAG. |
 | P17 · Composition | Une même recherche accepte plusieurs modèles. [U](../rs06u/README.md) partage la préparation entre HOLE et TEQU. [08U](../rs08u/README.md) réutilise les transitions et unifie le calcul d’occupation pour éprouver un contact distant. Les transitions dépendent toujours d’adaptateurs. |
 | P18 · Contraintes conjointes | [SS11](../rs05k4/README.md) et [08X](../rs08x/README.md) lient plusieurs appuis à des conditions d’accès. [09C](../rs09c/README.md) partage le calcul des affectations entre SS15 et LOGI. L’action imposée se déplace dans une scène réfléchie et le retrait de C28 inverse le choix. MIND n’est contrôlé qu’en rejeu pour cette opération. |
+| P22 · Synchronisation | [09L](../rs09l/README.md) confronte les ouvertures et les dates simultanées de SMLP au maintien de deux instants sur SIGN. Douze niveaux conservent leur empreinte. Le retrait de la seconde succession sur SIGN fait perdre le L4. Une cadence régulière peut encore être trompeuse. |
 | P28 · Interruption | Une recherche interrompue avant sa solution laisse la question ouverte. Ce contrôle ne suffit pas à démontrer un arrêt opportun en cours de jeu. |
 | P30 · Qualification | Une lecture impossible reste indécidable. Un crédit terminal ne confirme pas automatiquement une prédiction locale. [08Y](../rs08y/README.md) confronte le miroir déplacé à sa position et vérifie les marques de portée qui le recouvrent. |
 | P32 · Valeur de l’information | La mémoire déplace le coût sous inversion de convention. [06E](../rs06e/README.md) économise quatre gestes sur DICO. Égalité avec la règle directe informée. [06Q](../rs06q/README.md) sépare effet de la mémoire et gain propre d’une observation. [08T](../rs08t/README.md) conserve les sélections qui permettent une mesure. Les répétitions globales augmentent sur SS15 L4. |
 
 ## Prochaine expérience proposée
 
-[RS-09K](../rs09k/README.md) documente le recouvrement des commandes et le contrôle des suites. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. La priorité suivante porte sur C12, P21 et P22.
+[RS-09L](../rs09l/README.md) relie C12 à la décision d’attendre ou de préparer un contact. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. La priorité suivante porte sur le transfert temporel de P21, puis la réciprocité.
 
 ## Protocole antérieur de la relève
 

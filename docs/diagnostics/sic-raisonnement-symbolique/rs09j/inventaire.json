@@ -1625,7 +1625,7 @@
     {
       "id": "P22",
       "name": "Synchronisation",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C12",
         "C23"

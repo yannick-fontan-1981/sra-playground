@@ -222,7 +222,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09K · Agir sous plusieurs hypothèses](rs09k/README.md)** · P02 passe au registre des calculs partagés, soit 11/32. La comparaison de toutes les directions utiles corrige trois abstentions sur cartes construites. Sur RSRV L3, un geste admis sous chaque hypothèse ne laisse aucune suite sélectionnable avec les observations disponibles. RLAI, RSRV et GMAP conservent 18 crédits en 103 gestes. C15 accompagne dix décisions, sans gain attribué.
 
-**Priorité · RS-09L** · C12 avec P21 et P22. Faire dépendre le choix d’un délai, d’une attente ou d’un détour de la fenêtre d’arrivée effectivement démontrée. Comparer les observations d’avance, de retard et les cadences ambiguës. Rechercher le même calcul sur deux lecteurs. Continuer avec la réciprocité, la réversibilité et la compensation.
+**[RS-09L · De la cadence au contact](rs09l/README.md)** · P22 devient le douzième calcul partagé. SMLP et SIGN gardent leurs douze crédits et les 330 gestes de référence. Parmi les 55 gestes liés à C12, huit sont des interventions. Retirer la seconde occurrence sur SIGN modifie le geste 132 et fait perdre le L4. La boucle de huit gestes du L6 est identifiée, le transfert de P21 reste ouvert.
+
+**Priorité · RS-09M** · Transférer P21 aux actions de durées différentes sur EVAS. Vérifier la tenue des fenêtres et distinguer prévision de phase, double témoin de C12 et retour observé. Puis travailler la réciprocité, la réversibilité et la compensation.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
