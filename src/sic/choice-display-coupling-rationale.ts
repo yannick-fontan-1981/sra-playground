@@ -108,7 +108,13 @@ export function displayCascadeDetailRationale(facts: DisplayCascadeChoiceFacts, 
   if (reset.length) clauses.push(action('return', { subject: noun('plan'), object: termList(...reset.map(change => controlAt(change.box))),
     destination: { preposition: 'to', term: color(facts.initial) } }));
   clauses.push(action('require', { subject: goal, object: count('click', facts.distance) }));
-  if (ranking.nextClicks.length > 1) clauses.push(ranking.nextClicks[0]!.seen !== ranking.nextClicks[1]!.seen
+  const joint = facts.joint;
+  if (joint?.required.includes(facts.index)) {
+    if (!joint.fixed.some(t => t.index === facts.index && t.value === Number(nextActive))
+      || joint.possible < facts.settingsCompared || joint.witness[facts.index] !== Number(nextActive)) return;
+    clauses.push(action('require', { subject: count('setting', joint.possible, undefined, 'compatible'),
+      object: noun('change', { article: 'a', of: control }) }));
+  } else if (ranking.nextClicks.length > 1) clauses.push(ranking.nextClicks[0]!.seen !== ranking.nextClicks[1]!.seen
     ? action('rank', { subject: noun('search'), object: noun('setting', { modifier: 'new' }),
       destination: { preposition: 'before', term: noun('setting', { modifier: 'known' }) } })
     : action('rank', { subject: noun('order', { modifier: 'rightward', of: noun('control', { plural: true }) }),

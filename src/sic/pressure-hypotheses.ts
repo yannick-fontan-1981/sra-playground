@@ -1,4 +1,5 @@
 import { explainJointCondition, type JointSample } from './inner-voice-joint-condition.ts';
+import { jointAssignments } from './inner-voice-joint-assignments.ts';
 import { review } from './inner-voice-common.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { compareExperiments, type Forecast, type Context } from './inner-voice-rivals.ts';
@@ -19,8 +20,34 @@ export const weighted = (s: RelayState, c: number) =>
   s.loads.includes(c) ||
   !!s.subjects?.includes(c) ||
   (s.seated === c && s.reflectors.includes(c));
-const holds = (rule: Rule, state: RelayState) =>
-  rule.sites.filter((n) => weighted(state, n)).length >= rule.count !== !!rule.inverse;
+const threshold = (rule: Rule, present: (cell: number) => boolean) =>
+  rule.sites.filter(present).length >= rule.count !== !!rule.inverse;
+const holds = (rule: Rule, state: RelayState) => threshold(rule, (n) => weighted(state, n));
+
+// An intervention must keep the same occupants whichever rule is true.
+// Treat the remaining rule as a hidden variable, never as a selectable input.
+export function pressureAssignments(group: PressureGroup) {
+  const { sites, live } = group;
+  if (
+    !sites.length ||
+    sites.length > 5 ||
+    new Set(sites).size !== sites.length ||
+    !live.length ||
+    live.some((r) => !r.sites.length || r.sites.some((c) => !sites.includes(c)))
+  )
+    return;
+  return jointAssignments(
+    sites.map(() => [0, 1]),
+    [live.map((_, i) => i)],
+    [
+      {
+        id: 'open',
+        holds: (state) => threshold(live[state[sites.length]!]!, (c) => state[sites.indexOf(c)] === 1),
+      },
+    ],
+    2048,
+  );
+}
 function sample(sites: number[], state: RelayState, open: boolean, ref: string): JointSample {
   return { active: sites.filter((n) => weighted(state, n)), gate: open ? 'open' : 'closed', ref };
 }

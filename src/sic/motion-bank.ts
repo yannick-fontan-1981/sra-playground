@@ -8,7 +8,7 @@ import { expectationFor } from './expected-coherences.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { findRelayPlan, type RelayModel, type RelayStep, type RelayState } from './observed-relay-plan.ts';
 import { routeCost } from './motion-passage.ts';
-import { weighted } from './pressure-hypotheses.ts';
+import { pressureAssignments, weighted } from './pressure-hypotheses.ts';
 import { review } from './inner-voice-common.ts';
 const axes = [-64, 64, -1, 1];
 const gap = (a: number, b: number) => Math.abs((a % 64) - (b % 64)) + Math.abs((a >> 6) - (b >> 6));
@@ -124,9 +124,12 @@ export function crossingQuestion(m: MotionStudy, model: RelayModel) {
       group.live.some((r) => r.inverse || r.count !== r.sites.length)
     )
       continue;
-    const required = group.sites.filter((c) => group.live.every((r) => r.sites.includes(c)));
-    const target = required[0];
-    if (target === undefined || required.length !== 1 || weighted(state, target)) continue;
+    const joint = pressureAssignments(group);
+    if (joint?.status !== 'supported' || joint.fixed.length !== 1 || joint.fixed[0]!.value !== 1) continue;
+    const target = group.sites[joint.fixed[0]!.index]!;
+    if (weighted(state, target)) continue;
+    const filled = joint.possible.find((option) => option.values.every((v) => v === 1));
+    if (!filled) continue;
     const held = group.sites.filter((c) => c !== target);
     if (
       held.length > state.subjects.length ||
@@ -173,22 +176,17 @@ export function crossingQuestion(m: MotionStudy, model: RelayModel) {
     const mandatory = group.live.map((r) => r.id);
     const decision = review({
       premises: {
-        documented: refs.every(Boolean),
+        documented: refs.every(Boolean) && group.samples.every((s) => group.proofs.includes(s.ref)),
         closed: group.samples.some(
           (t) => t.gate === 'closed' && held.every((n) => t.active.includes(n)) && !t.active.includes(target),
         ),
       },
-      goal: mandatory[0]!,
+      goal: 'joint',
       boundary: true,
       handled: false,
-      claims: group.live.map((r) => ({
-        id: r.id,
-        needs: ['documented', 'closed'],
-        tested: true,
-        witness: r.sites.filter((c) => held.includes(c)).length === r.count - 1 && r.sites.includes(target),
-      })),
+      claims: [{ id: 'joint', needs: ['documented', 'closed'], tested: true, witness: !filled.counter }],
     });
-    if (decision.propose.keep.length !== mandatory.length) continue;
+    if (!decision.propose.keep.includes('joint')) continue;
     answers.push({ target, held, refs, bank, mandatory });
   }
   if (answers.length === 1) return answers[0];

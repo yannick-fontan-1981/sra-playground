@@ -42,7 +42,7 @@ registerHooks({
       edit('target,cap,workers:1', 'target,cap,budgets:globalThis.rsBudgets,workers:1');
       before(
         'stamp(tickets,[ticket.observationRef,',
-        "globalThis.jointObservation('action',{ref:ticket.observationRef,level,action,rows:board.frame,plan,refs:s.proposal?.route_refs});",
+        "globalThis.jointObservation('action',{ref:ticket.observationRef,level,action,rows:board.frame,plan,refs:s.proposal?.route_refs,decision:s.proposal?.sicSituationCard?.joint});",
       );
     } else if (url.endsWith('/sic/motion-bank.ts')) {
       before('const state = m.position.state,', "globalThis.jointObservation('bank',{ref:m.latest});");
