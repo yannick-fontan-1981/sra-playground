@@ -29,7 +29,16 @@ import { layers, observedPose } from './handle-layers.ts';
 import { linkedPlan, linkedReturn, type Linked } from './handle-joint.ts';
 import { supervise, bindMotion, groupReturn, type GroupTrial } from './handle-participation.ts';
 import type { Clearance } from './inner-voice-occupancy.ts';
+import {
+  accessScene,
+  accessPose,
+  accessAfter,
+  accessPlan,
+  recordAccess,
+  type AccessStudy,
+} from './handle-access.ts';
 export type HandleStudy = {
+  access?: AccessStudy;
   linked?: Linked;
   exceptions?: Record<string, { source: string; outcome: string }>;
   grid: HandleGrid;
@@ -93,7 +102,9 @@ export function startHandles(
   prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact' | 'teams'>,
 ) {
   const origin = o.observation_ref;
-  const s = readHandleScene(rows, origin, policy);
+  const scanned = readHandleScene(rows, origin, policy);
+  const extra = scanned ? undefined : accessScene(rows, origin, policy);
+  const s = scanned ?? extra?.scene;
   const recovered =
     s && prior && prior.interact && o.available_action_refs.includes(prior.interact)
       ? layers(s, rows, prior)
@@ -150,6 +161,10 @@ export function startHandles(
     rejected: [],
     verified: [],
   };
+  if (extra) {
+    m.access = extra.access;
+    m.marks.push(...extra.hidden);
+  }
   if (prior && commands.every((v, i) => v === prior.commands[i])) {
     m.known = structuredClone(prior.known);
     m.teams = structuredClone(prior.teams);
@@ -258,6 +273,11 @@ export function nextHandles(
 ) {
   const ref = o.observation_ref;
   if (m.suspended || ref !== m.latest || remaining <= 0) return;
+  if (m.access) {
+    const path = accessPlan(m, rows, remaining);
+    if (path?.every((t) => o.available_action_refs.includes(t.input))) return path;
+    return;
+  }
   if (m.linked) {
     if (!observedPose(m, m.pose, rows)) return;
     const path = linkedPlan(m, remaining);
@@ -378,6 +398,7 @@ export function handleGuard(
   ref: string,
   policy: HandlePolicy,
 ) {
+  if (m.access) return accessPose(m, s.before, rows);
   if (m.linked) return observedPose(m, s.before, rows);
   const current = read(m, rows, ref, policy);
   if (!current || !matches(current, m, s.before)) return false;
@@ -413,6 +434,7 @@ export function handleCheck(
   ref: string,
   policy: HandlePolicy,
 ) {
+  if (m.access) return accessAfter(m, s, rows);
   if (m.linked) return observedPose(m, s.after, rows);
   const after = read(m, rows, ref, policy);
   return !!after && matches(after, m, s.after) && interactionMatches(after, s);
@@ -428,6 +450,10 @@ export function recordHandle(
 ) {
   const old = b.observation_ref,
     ref = a.observation_ref;
+  if (m.access) {
+    if (a.level_epoch !== b.level_epoch || !recordAccess(m, s, first, last, old, ref)) m.suspended = true;
+    return;
+  }
   if (m.linked) {
     if (
       old !== m.latest ||
