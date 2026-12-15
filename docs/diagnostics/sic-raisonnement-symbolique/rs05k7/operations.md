@@ -18,6 +18,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10M · P08, P11, P22 et P24](../rs10m/README.md) · Une fermeture au L1 de SMLP motive un essai d’ouverture au L2. Prévision collective sur trois mobiles, retour et lancement lié. Les trois vues donnent six crédits en 34 gestes. Au L6 ordinaire, 20 680 groupes de dates sont comparés au premier réglage. Sept consultations des histoires suffisent.
 
+[RS-10N · P06, P09, P11 et P14](../rs10n/README.md) · Deux dépôts distincts séparent une libération mesurée du retour d’occupation. La présence finale ne prouve aucune continuité. HANO L3 et L4, puis deux changements de géométrie. Les 33 900 comparaisons du parcours commun et de la recherche directe coïncident.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

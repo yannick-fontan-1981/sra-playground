@@ -4,41 +4,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { requireExecutedPrefix, continuityObservation } from './sic-continuity-contract.mjs';
+import { requireRecordedTrajectory, continuityObservation } from './sic-continuity-contract.mjs';
 
 const decode = (p) =>
   JSON.parse(gunzipSync(readFileSync(new URL('../docs/diagnostics/' + p + '.json.gz', import.meta.url))));
 const archive = () => decode('sic-raisonnement-symbolique/rs10m/temoins').find((r) => r.name === 'ordinaire');
 export function requireArrivalPrefix(records) {
   const trajectory = records.filter((r) => r.level <= 2);
-  assert.ok(trajectory[0]?.level === 1 && trajectory.every((r) => r.digest));
-  let next;
-  for (const [i, t] of trajectory.entries()) {
-    const o = continuityObservation(t.ref);
-    assert.ok(o && o.revision === i + 1 && o.epoch === t.level);
-    if (i) assert.equal(next, t.ref);
-    next = t.actual.outcome.observation_ref;
-    assert.equal(t.actual.outcome.family, t.family);
-    assert.equal(t.index + t.decisionRevision, o.revision);
-    if (t.index === 0) {
-      const plan = trajectory.slice(i, i + t.length);
-      assert.ok(t.length >= 1 && t.length <= 16 && plan.length === t.length);
-      assert.ok(
-        plan.every(
-          (r, n) =>
-            r.index === n &&
-            r.decisionRevision === t.decisionRevision &&
-            r.level === t.level &&
-            r.actual.planId === t.actual.planId,
-        ),
-      );
-      requireExecutedPrefix(
-        'SMLP',
-        plan.map((r) => ({ ...r.actual, actionIndex: r.index })),
-      );
-      assert.equal(plan.at(-1).actual.sealed, plan.length);
-    }
-  }
+  requireRecordedTrajectory('SMLP', trajectory);
   const moves = trajectory.filter((t) => t.level === 2);
   const [last, launch] = moves.slice(-2);
   assert.ok(
