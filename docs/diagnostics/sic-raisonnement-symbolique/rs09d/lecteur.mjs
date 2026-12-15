@@ -104,7 +104,7 @@ export function sceneFrom(frame, variant = 0) {
     if (t.gate) h.gates[key] = t.gate;
     if (t.plateAccent !== null) h.switches[key] = t.plateAccent;
   }
-  return { o, shape, h, memory, scene, remaining, rows, cell, action, ink };
+  return { o, shape, h, memory: h.transfer, scene, remaining, rows, cell, action, ink };
 }
 
 export async function decide(f, omit) {

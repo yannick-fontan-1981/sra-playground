@@ -1,0 +1,324 @@
+[
+  {
+    "niveau": 6,
+    "variantes": [
+      {
+        "variant": 0,
+        "coût": 34,
+        "premier": "ACTION5",
+        "questions": [
+          "C08",
+          "C26",
+          "C28",
+          "C04",
+          "C07",
+          "C06"
+        ],
+        "affectations": [
+          [
+            271,
+            780
+          ],
+          [
+            780,
+            271
+          ]
+        ]
+      },
+      {
+        "variant": 1,
+        "coût": 34,
+        "premier": "ACTION1",
+        "questions": [
+          "C08",
+          "C26",
+          "C28",
+          "C04",
+          "C07",
+          "C06"
+        ],
+        "affectations": [
+          [
+            260,
+            775
+          ],
+          [
+            775,
+            260
+          ]
+        ]
+      },
+      {
+        "variant": 2,
+        "coût": 34,
+        "premier": "ACTION2",
+        "questions": [
+          "C08",
+          "C26",
+          "C28",
+          "C04",
+          "C07",
+          "C06"
+        ],
+        "affectations": [
+          [
+            775,
+            975
+          ],
+          [
+            975,
+            775
+          ]
+        ]
+      }
+    ],
+    "retraits": [
+      "C08",
+      "C26",
+      "C28",
+      "C04",
+      "C07",
+      "C06"
+    ],
+    "prémisses": [
+      "accès mesuré",
+      "échange observé",
+      "identité vérifiée",
+      "action de reflet",
+      "substrat",
+      "direction",
+      "couleur du milieu",
+      "commande ambiguë",
+      "projection visible"
+    ]
+  },
+  {
+    "niveau": 7,
+    "variantes": [
+      {
+        "variant": 0,
+        "coût": 33,
+        "premier": "ACTION4",
+        "questions": [
+          "C08",
+          "C26",
+          "C04",
+          "C19",
+          "C13"
+        ],
+        "continuation": {
+          "suite": 11,
+          "directIdentique": true,
+          "recherches": [
+            {
+              "keep": false,
+              "status": "witness",
+              "cost": 11,
+              "expanded": 29
+            },
+            {
+              "keep": true,
+              "status": "unknown",
+              "expanded": 6
+            }
+          ],
+          "avis": {
+            "complet": "release",
+            "sansOuverture": "unresolved",
+            "sansRelève": "unresolved",
+            "sansRetour": "unresolved",
+            "sansJugement": "unresolved",
+            "témoin": "release"
+          },
+          "relevé": {
+            "control": 528,
+            "holder": 1,
+            "receiver": 0,
+            "substitute": 970,
+            "boundary": 841,
+            "trial": {
+              "site": 1036,
+              "mark": 10
+            },
+            "secured": 74,
+            "outstanding": 774,
+            "bridge": 840,
+            "pivot": 522,
+            "reflector": 0,
+            "releasedAt": 906
+          },
+          "questions": [
+            "C25",
+            "C27",
+            "C28"
+          ],
+          "contradiction": {
+            "before": "28",
+            "after": "b",
+            "retained": true,
+            "enabled": false,
+            "result": "contradicted",
+            "condition": "open/528",
+            "reopen": true,
+            "prior": "release"
+          }
+        }
+      },
+      {
+        "variant": 1,
+        "coût": 33,
+        "premier": "ACTION4",
+        "questions": [
+          "C08",
+          "C26",
+          "C04",
+          "C19",
+          "C13"
+        ],
+        "continuation": {
+          "suite": 11,
+          "directIdentique": true,
+          "recherches": [
+            {
+              "keep": false,
+              "status": "witness",
+              "cost": 11,
+              "expanded": 29
+            },
+            {
+              "keep": true,
+              "status": "unknown",
+              "expanded": 6
+            }
+          ],
+          "avis": {
+            "complet": "release",
+            "sansOuverture": "unresolved",
+            "sansRelève": "unresolved",
+            "sansRetour": "unresolved",
+            "sansJugement": "unresolved",
+            "témoin": "release"
+          },
+          "relevé": {
+            "control": 515,
+            "holder": 1,
+            "receiver": 0,
+            "substitute": 969,
+            "boundary": 842,
+            "trial": {
+              "site": 1031,
+              "mark": 13
+            },
+            "secured": 73,
+            "outstanding": 781,
+            "bridge": 843,
+            "pivot": 521,
+            "reflector": 0,
+            "releasedAt": 905
+          },
+          "questions": [
+            "C25",
+            "C27",
+            "C28"
+          ],
+          "contradiction": {
+            "before": "28",
+            "after": "b",
+            "retained": true,
+            "enabled": false,
+            "result": "contradicted",
+            "condition": "open/515",
+            "reopen": true,
+            "prior": "release"
+          }
+        }
+      },
+      {
+        "variant": 2,
+        "coût": 33,
+        "premier": "ACTION4",
+        "questions": [
+          "C08",
+          "C26",
+          "C04",
+          "C19",
+          "C13"
+        ],
+        "continuation": {
+          "suite": 11,
+          "directIdentique": true,
+          "recherches": [
+            {
+              "keep": false,
+              "status": "witness",
+              "cost": 11,
+              "expanded": 29
+            },
+            {
+              "keep": true,
+              "status": "unknown",
+              "expanded": 6
+            }
+          ],
+          "avis": {
+            "complet": "release",
+            "sansOuverture": "unresolved",
+            "sansRelève": "unresolved",
+            "sansRetour": "unresolved",
+            "sansJugement": "unresolved",
+            "témoin": "release"
+          },
+          "relevé": {
+            "control": 1035,
+            "holder": 1,
+            "receiver": 0,
+            "substitute": 644,
+            "boundary": 582,
+            "trial": {
+              "site": 771,
+              "mark": 0
+            },
+            "secured": 658,
+            "outstanding": 391,
+            "bridge": 518,
+            "pivot": 651,
+            "reflector": 0,
+            "releasedAt": 645
+          },
+          "questions": [
+            "C25",
+            "C27",
+            "C28"
+          ],
+          "contradiction": {
+            "before": "28",
+            "after": "b",
+            "retained": true,
+            "enabled": false,
+            "result": "contradicted",
+            "condition": "open/1035",
+            "reopen": true,
+            "prior": "release"
+          }
+        }
+      }
+    ],
+    "retraits": [
+      "C08",
+      "C26",
+      "C04",
+      "C19",
+      "C13"
+    ],
+    "prémisses": [
+      "accès mesuré",
+      "échange observé",
+      "identité vérifiée",
+      "action de reflet",
+      "substrat",
+      "direction",
+      "couleur du milieu",
+      "commande ambiguë"
+    ]
+  }
+]

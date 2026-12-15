@@ -3166,6 +3166,14 @@ function observedTrialSupport(h:History,step:Step,before:Scene,after:Scene){
   if(candidates.length===1&&supportOpensObjective(after,h,[candidates[0]![0]],candidates[0]![0]))return candidates[0]![0];
 }
 
+// A forecast can have more than one outcome. Accept the productive one
+// only with the matching contact, material balance and newly exposed mark.
+function explainedDeposit(h:History,step:RelayStep,after:Scene,actual:RelayState|undefined){
+  const use=maintenanceOf(h.relayField)?.use;
+  return !!use&&!!actual&&testingContact(use,step)&&
+    contactResult(use,step,actual,after.tiles.get(decodeCell(use.boundary))?.gate)==='support';
+}
+
 function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,trialSupport?:Cell){
   if(!h.transfer?.support)return false;
   const expected=step.transport&&h.transport
@@ -3177,6 +3185,9 @@ function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:Na
       &&!matchesSupport(before,h,b,cell)&&matchesSupport(after,h,a,cell);
   });
   if(!unexpected.length)return false;
+  const use=maintenanceOf(h.relayField)?.use;
+  if(use&&step.relay&&unexpected.length===1&&encode(unexpected[0]!)===use.bridge&&
+    explainedDeposit(h,step.relay,after,relayPose(after,h)))return false;
   const revisionPiston=observedRevisionPiston(h,step,before,after,b,a);
   if(revisionPiston&&unexpected.length===1&&unexpected[0]===revisionPiston.support)return false;
   const phase=step.hydraulicTrial&&measuredPistonLoad(before,after,h,b,a,step.hydraulicTrial);
@@ -4674,9 +4685,7 @@ function learnRemoteBarrier(h:History,before:Scene,after:Scene,step:RelayStep,b:
 function relayAgreement(scene:Scene,h:History,expected:RelayState,policy:Readonly<PhaseResumePolicy>,stage:'before'|'after',step?:RelayStep,
   onPoseMismatch?: (actual: RelayState) => void){
   const actual = relayPose(scene,h);
-  const test=maintenanceOf(h.relayField)?.use;
-  const explained=stage==='after'&&test&&step&&actual&&testingContact(test,step)&&
-    contactResult(test,step,actual,scene.tiles.get(decodeCell(test.boundary))?.gate)==='support';
+  const explained=stage==='after'&&step&&explainedDeposit(h,step,scene,actual);
   if(!sameRelayPose(actual,expected)&&!explained){
     if (actual) onPoseMismatch?.(actual);
     return false;
