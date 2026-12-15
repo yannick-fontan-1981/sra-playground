@@ -122,12 +122,14 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09B](rs09b/README.md) · SS15 L8 crédité en 129 gestes, soit 661 en continu. Le rôle du L4 est repris en présence d’eau et les quatre hypothèses restantes partagent un appui sur l’autre rive. [Point scientifique sur les cinq axes](rs09b/POINT-SCIENTIFIQUE.md).
 
+[RS-09C](rs09c/README.md) · P18 est le neuvième calcul partagé sur 32. SS15 reste à huit crédits en 661 gestes et LOGI à six en 30. C28 change le clic sur la scène réfléchie. Sur MIND, la comparaison des 34 ensembles est hors ligne.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
 - Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - [RS-06K](rs06k/README.md) réunit huit identifiants dans le suivi de sept jeux, dont C20. Les 19 commandes modifiées au retrait sont distinctes des 84 commandes partagées sans retrait mesuré. La matrice couvre les 28 identifiants, les lecteurs restent partiels.
-- **8 calculs partagés sur 32 principes** depuis [08S](rs08s/README.md). Les 24 autres disposent d’une fiche avec preuve disponible et question à trancher. [P05](rs06n/README.md) relie désormais le retrait de la preuve à deux changements de commande sur COMB et TEQU. L’attribution dans le temps reste la moins éprouvée.
+- **9 calculs partagés sur 32 principes** depuis [09C](rs09c/README.md). Les 23 autres disposent d’une fiche avec preuve disponible et question à trancher. [P05](rs06n/README.md) relie désormais le retrait de la preuve à deux changements de commande sur COMB et TEQU. L’attribution dans le temps reste la moins éprouvée.
 - Le [contrôle du bilan](bilan.mjs) rapproche noms, conditions, mesures historiques et identifiants sans relancer un jeu. La portée causale des expériences reste à examiner séparément.
 
 ## Où intervient la BCA ?
@@ -174,16 +176,16 @@ Sources complémentaires · [Revue K.7](rs05k7/coherences.csv) · [Essais K.3](r
 
 ## Où en sont les principes ?
 
-La [revue des opérations](rs05k7/operations.md) suit huit calculs communs et 24 opérations encore ouvertes. P08 a rejoint le premier groupe en 08R et P06 en 08S. Ce découpage décrit l’architecture. Il ne constitue pas un taux de réussite.
+La [revue des opérations](rs05k7/operations.md) suit neuf calculs communs et 23 opérations encore ouvertes. P08 a rejoint le premier groupe en 08R, P06 en 08S et P18 en 09C. Ce découpage décrit l’architecture. Il ne constitue pas un taux de réussite.
 
 | Fonction et principes | Acquis observé | Ce qui reste à prouver |
 |---|---|---|
 | Attribuer et conserver · P03, P05, P24, P07, P08 | [K.2](rs05k2/README.md) relie une décision à ses sources. [M](rs05m/README.md) perd trois crédits sans révision des rôles. [X](rs05x/README.md) conserve les modèles compatibles. | P08 lie une commande, un sujet et une zone dans deux familles. Vérifier les possibilités créées par le retour. |
 | Expérimenter et corriger · P04, P26, P10, P20, P29 | LP85 change après retrait ciblé. [K.5](rs05k5/README.md) sépare le prix du test de celui du retour. [V](rs05v/README.md) suspend deux plans quand le retour manque. | Choisir puis exécuter un essai apparié automatiquement et montrer que l’information sert plus tard. |
-| Préserver une suite possible · P11, P18, P06, P12, P13, P14, P16 | [SS11 L7](rs05l/README.md) atteint en 258 gestes. [CGWL](rs05q/README.md) libère une ressource. [HOLE](rs05u/README.md) passe de 78 à 75 gestes. | À savoir égal le témoin direct atteint aussi 75. Démontrer un gain indépendant et mesurer la correction en cas d’échec. |
+| Préserver une suite possible · P11, P06, P12, P13, P14, P16 | [SS11 L7](rs05l/README.md) atteint en 258 gestes. [CGWL](rs05q/README.md) libère une ressource. [HOLE](rs05u/README.md) passe de 78 à 75 gestes. | À savoir égal le témoin direct atteint aussi 75. Démontrer un gain indépendant et mesurer la correction en cas d’échec. |
 | Attribuer dans le temps · P09, P19, P22, P21, P23, P25 | Réception et préparation suivies jusqu’à leur usage dans [R](rs05r/README.md). | Isoler délai, fenêtre, réaction autonome et effet différé. C’est la famille la moins éprouvée en décision active. |
 | Décider de l’utilité · P31, P02, P27 | Après le test sur SS10 L2, annuler économise 29 gestes face à la réparation. Le passage direct reste préférable. | Évaluer la pertinence du test avant de le payer et le progrès intermédiaire réel. |
-| Calculs communs · P01, P15, P17, P28, P30, P32 | Départage, accès, composition, interruption, qualification du retour, valeur de l’information. [P](rs05p/README.md), [Q](rs05q/README.md) et [T](rs05t/README.md) remplacent des calculs spécifiques. | Appliquer les mêmes responsabilités aux nouvelles scènes et mesurer les régressions avant retrait des adaptateurs. |
+| Calculs communs · P01, P15, P17, P18, P28, P30, P32 | Départage, accès, composition, contraintes conjointes, interruption, qualification du retour, valeur de l’information. [P](rs05p/README.md), [Q](rs05q/README.md) et [T](rs05t/README.md) remplacent des calculs spécifiques. | Appliquer les mêmes responsabilités aux nouvelles scènes et mesurer les régressions avant retrait des adaptateurs. |
 
 ## Contrôles jusqu’au crédit
 
