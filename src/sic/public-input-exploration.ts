@@ -1192,7 +1192,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const attempted = new Set(local.transitions[source]?.map(edge => edge.action));
       const referenceSearch = fallback ? chooseReferenceSearch(local.referenceView, rows, inputs, attempted) : undefined;
       const linkedTarget = fallback && !nonPoint.length && observation.available_action_refs.includes('ACTION6')
-        ? chooseLinkedTarget(local.measuredLink, rows, attempted) : undefined;
+        ? chooseLinkedTarget(local.measuredLink, rows, attempted,observation.observation_ref) : undefined;
       const panelPreparation = fallback && !panel && nonPoint.length === 1 && observation.available_action_refs.includes('ACTION6')
         ? choosePanelPreparation(rows, nonPoint[0]!) : undefined;
       const entry = fallback && !panel && !panelPreparation && nonPoint.length === 1 && observation.available_action_refs.includes('ACTION6')
@@ -2522,7 +2522,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           const view = observeReferenceView(state.referenceView, rows, afterRows, command, after.observation_ref);
           if (view) state.referenceView = view;
         } else {
-          const link = observeLink(state.measuredLink, rows, afterRows, command, after.observation_ref);
+          const link = observeLink(state.measuredLink, rows, afterRows, command, after.observation_ref,before.observation_ref);
           if (link) state.measuredLink = link;
         }
       }

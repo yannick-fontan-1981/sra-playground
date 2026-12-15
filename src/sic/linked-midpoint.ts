@@ -1,3 +1,4 @@
+import { attributeMark, reflectedOutline } from './inner-voice-ownership.ts';
 import { linkedMarkerChoice } from './choice-linked-marker-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -29,8 +30,41 @@ const key = (p: NativePoint) => p.join(',');
 const mark = (p: Part): Mark => ({ point: center(p.bbox), box: p.bbox, color: p.color });
 const distance = (a: NativePoint, b: NativePoint) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 
+// The marker colours distinguish two roles on identical outlines.
+// A switch exchanges these roles without proving that an object moved.
+export function linkedMarkersAgree(
+  scene: Scene,
+  next: Scene | null,
+  target: NativePoint,
+  prediction: NativePoint,
+  selecting: boolean,
+  before: string,
+  after: string,
+) {
+  if (!next || !same(next.actor.point, prediction) || same(scene.active.point, target)) return false;
+  const moved = key(target);
+  const initial = [scene.active, scene.passive];
+  const current = [next.active, next.passive];
+  const readings = new Map(current.map((m) => [key(m.point), String(m.color)]));
+  if (readings.size !== 2) return false;
+  const sites = new Set([...initial.map((m) => key(m.point)), ...readings.keys(), moved]);
+  const inspected = [...sites].map((site) => ({ site, sign: readings.get(site) ?? (false as const) }));
+  const follow = (mark: Mark) =>
+    attributeMark({ before, after, initial: { site: key(mark.point), sign: String(mark.color) }, inspected });
+  const active = follow(scene.active),
+    passive = follow(scene.passive);
+  if (active?.status !== 'relocated' || active.site !== moved) return false;
+  if (selecting)
+    return (
+      same(target, scene.passive.point) &&
+      passive?.status === 'relocated' &&
+      passive.site === key(scene.active.point)
+    );
+  return passive?.status === 'fixed';
+}
+
 export function findLinkedGoal(parts: readonly Pick<Part, 'color' | 'area' | 'bbox'>[],
-  actor: Pick<Part, 'color' | 'bbox'>): { point: NativePoint; box: NativeBox } | null {
+  actor: Pick<Part, 'color' | 'bbox'>, source?:string): { point: NativePoint; box: NativeBox } | null {
   const pins = parts.filter(p => p.color === actor.color && p.area === 1).map(p => center(p.bbox));
   if (pins.length < 8 || pins.length > 48) return null;
   const pinKeys = new Set(pins.map(key));
@@ -42,8 +76,7 @@ export function findLinkedGoal(parts: readonly Pick<Part, 'color' | 'area' | 'bb
       const c: NativePoint = [(x + u) / 2, (y + v) / 2];
       if (pinKeys.has(key(c)) || candidates.has(key(c))) continue;
       const enclosed = pins.filter(([a, b]) => Math.max(Math.abs(a - c[0]), Math.abs(b - c[1])) <= radius);
-      if (enclosed.length < 8 || enclosed.some(([a, b]) => !pinKeys.has(key([2 * c[0] - a, b]))
-        || !pinKeys.has(key([a, 2 * c[1] - b])))) continue;
+      if (enclosed.length < 8 || !reflectedOutline(source??JSON.stringify(pins),c,enclosed)) continue;
       if (!enclosed.some(([a]) => Math.abs(a - c[0]) === radius) || !enclosed.some(([, b]) => Math.abs(b - c[1]) === radius)) continue;
       candidates.set(key(c), { point: c, box: [c[0] - radius, c[1] - radius, c[0] + radius, c[1] + radius] });
     }
@@ -59,14 +92,14 @@ export function readLinkedMarkerScene(parts: Part[], layout: Layout): Scene | nu
     ? { actor: mark(actors[0]!), active: mark(active[0]!), passive: mark(passive[0]!) } : null;
 }
 
-export function measureLinkedMarkerLayout(parts: Part[], rows: NativeRows): Layout | null {
+export function measureLinkedMarkerLayout(parts: Part[], rows: NativeRows,source?:string): Layout | null {
   const ground = parts.find(p => p.area > rows.length * rows[0]!.length * 0.65);
   if (!ground) return null;
   const options: Layout[] = [];
   for (const actor of parts) {
     const side = width(actor.bbox);
     if (side < 3 || side > 7 || side % 2 === 0 || side !== height(actor.bbox) || actor.area < side * (side - 1)) continue;
-    const goal = findLinkedGoal(parts, actor);
+    const goal = findLinkedGoal(parts, actor,source);
     if (!goal) continue;
     const m = parts.filter(p => width(p.bbox) === side && height(p.bbox) === side && p.area === 4 * (side - 2));
     if (m.length !== 2 || m[0]!.color === m[1]!.color || JSON.stringify(m[0]!.mask) !== JSON.stringify(m[1]!.mask)
@@ -118,7 +151,7 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')
         || observation.available_action_refs.some(ref => /^ACTION[1-5]$/.test(ref))) return null;
       const parts = geometricComponents(rows), prior = memory?.epoch === observation.level_epoch ? memory : null;
-      const layout = prior?.layout ?? measureLinkedMarkerLayout(parts, rows);
+      const layout = prior?.layout ?? measureLinkedMarkerLayout(parts, rows,observation.observation_ref);
       if (!layout || (prior?.count ?? 0) >= 16) return null;
       const scene = readLinkedMarkerScene(parts, layout);
       if (!scene) return null;
@@ -197,8 +230,7 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const next = readLinkedMarkerScene(geometricComponents(second), proposal.local.layout);
       const selected = proposal.intent === 'select';
-      const matched = !!next && same(next.actor.point, proposal.prediction) && same(next.active.point, proposal.target)
-        && same(next.passive.point, selected ? proposal.scene.active.point : proposal.scene.passive.point);
+      const matched = linkedMarkersAgree(proposal.scene,next,proposal.target,proposal.prediction,selected,before.observation_ref,after.observation_ref);
       return { matched, seal_prefix: true, reason: matched ? selected ? 'active_marker_switched' : 'linked_midpoint_observed' : 'predicted_linked_motion_missing' };
     },
     record(before, after, _action, first, second, proposal, _index, frames) {
@@ -210,8 +242,7 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
           [x - half, y - half, x + half, y + half]]);
         const witness = observedCompletionFrame(frames ?? [], bounds, frame => {
           const next = readLinkedMarkerScene(geometricComponents(frame), local.layout);
-          return !!next && same(next.actor.point, prediction) && same(next.active.point, target)
-            && same(next.passive.point, scene.passive.point);
+          return linkedMarkersAgree(scene,next,target,prediction,false,before.observation_ref,after.observation_ref);
         });
         if (witness) return { events: [], resolutionCompletion: witness,
           resolutionObservation: { schema: 'sic.linked-finish.v1', kind: 'midpoint', frame: witness.frameIndex,
@@ -221,12 +252,11 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = readLinkedMarkerScene(geometricComponents(second), local.layout);
-      const moved = !!next && same(next.actor.point, prediction) && same(next.active.point, target);
+      const verified = linkedMarkersAgree(scene,next,target,prediction,intent==='select',before.observation_ref,after.observation_ref);
       memory = { ...local, count: local.count + 1,
-        coupling: moved && intent !== 'select' ? after.observation_ref : local.coupling,
-        switches: moved && intent === 'select' ? [...local.switches.slice(-2), after.observation_ref] : local.switches,
-        tried: moved ? local.tried : [...local.tried, key(scene.active.point) + '/' + key(scene.passive.point) + '/' + key(target)] };
-      const verified = moved && same(next.passive.point, intent === 'select' ? scene.active.point : scene.passive.point);
+        coupling: verified && intent !== 'select' ? after.observation_ref : local.coupling,
+        switches: verified && intent === 'select' ? [...local.switches.slice(-2), after.observation_ref] : local.switches,
+        tried: verified ? local.tried : [...local.tried, key(scene.active.point) + '/' + key(scene.passive.point) + '/' + key(target)] };
       const focus = [
         { label: 'Active marker before this click', box: scene.active.box },
         { label: 'Other marker before this click', box: scene.passive.box },

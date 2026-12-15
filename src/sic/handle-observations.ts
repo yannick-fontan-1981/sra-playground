@@ -1,3 +1,4 @@
+import { attributeMark } from './inner-voice-ownership.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observeHandle, type HandleFact, type HandlePolicy } from '../logos-engine/v6-handle.ts';
 
@@ -291,20 +292,41 @@ export function readHandleScene(
   );
   if (candidates.length === 1) return candidates[0];
 }
-export function locateStencil(rows: NativeRows, grid: HandleGrid, layer: Surface, from: number, to: number) {
+export function locateStencil(
+  rows: NativeRows,
+  grid: HandleGrid,
+  layer: Surface,
+  from: number,
+  to: number,
+  refs = { before: 'before', after: 'after' },
+) {
   const left = pixels(rows, grid, from),
     right = pixels(rows, grid, to);
   if (!left || !right || layer.concealed === undefined || from === to || right[0] !== layer.concealed) return;
+  if (
+    layer.mask.length !== left.length ||
+    layer.pattern.length !== left.length ||
+    ![...layer.pattern].some((t) => t !== '0')
+  )
+    return;
   const shows = (p: number[]) => layer.mask.every((v, i) => layer.pattern[i] === '0' || p[i] === v);
   const lost = left.every((v, i) => layer.pattern[i] === '0' || v !== layer.mask[i]);
-  if (shows(left) && left[0] !== right[0] && right.every((v) => v === right[0])) return 'fixed';
-  if (
-    lost &&
-    shows(right) &&
-    right.every((v, i) => v === (layer.pattern[i] === '0' ? layer.concealed : layer.mask[i]))
-  )
-    return 'carried';
+  const sign = JSON.stringify([layer.pattern, layer.mask.filter((_, i) => layer.pattern[i] !== '0')]);
+  const plain = right.every((v) => v === right[0]);
+  const stamped =
+    shows(right) && right.every((v, i) => v === (layer.pattern[i] === '0' ? layer.concealed : layer.mask[i]));
+  const result = attributeMark({
+    ...refs,
+    initial: { site: String(from), sign },
+    inspected: [
+      { site: String(from), sign: shows(left) && left[0] !== right[0] ? sign : lost ? false : null },
+      { site: String(to), sign: stamped ? sign : plain ? false : null },
+    ],
+  });
+  if (result?.status === 'fixed') return 'fixed';
+  if (result?.status === 'relocated') return 'carried';
 }
+
 export function measureHandle(
   policy: HandlePolicy,
   scene: HandleScene,

@@ -1,25 +1,25 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { measureLinkedMarkerLayout, readLinkedMarkerScene, type LinkedMarkerLayout } from './linked-midpoint.ts';
+import { linkedMarkersAgree, measureLinkedMarkerLayout, readLinkedMarkerScene, type LinkedMarkerLayout } from './linked-midpoint.ts';
 
 export type LinkedTarget = { command: NativeCommand; box: NativeBox; evidence: string[]; intent: 'probe' | 'place' | 'switch' };
 export type MeasuredLink = { layout: LinkedMarkerLayout; proof: string };
 const same = ([x, y]: NativePoint, [u, v]: NativePoint) => x === u && y === v;
 
 export function observeLink(local: MeasuredLink | undefined, before: NativeRows, after: NativeRows,
-  command: NativeCommand, proof: string): MeasuredLink | undefined {
+  command: NativeCommand, proof: string, source='before'): MeasuredLink | undefined {
   if (command.action_ref !== 'ACTION6') return local;
-  const first = geometricComponents(before), layout = local?.layout ?? measureLinkedMarkerLayout(first, before);
+  const first = geometricComponents(before), layout = local?.layout ?? measureLinkedMarkerLayout(first, before,source);
   if (!layout) return local;
   const a = readLinkedMarkerScene(first, layout), b = readLinkedMarkerScene(geometricComponents(after), layout);
-  if (!a || !b || !same(a.passive.point, b.passive.point) || same(a.active.point, b.active.point) || same(a.actor.point, b.actor.point)) return local;
-  const [x, y] = b.active.point, [u, v] = b.passive.point;
-  if (x !== command.data.x || y !== command.data.y || !same(b.actor.point, [Math.floor((x + u) / 2), Math.floor((y + v) / 2)])) return local;
+  if (!a || !b || same(a.actor.point,b.actor.point)) return local;
+  const {x,y}=command.data,[u,v]=a.passive.point;
+  if(x===undefined||y===undefined || !linkedMarkersAgree(a,b,[x,y],[Math.floor((x+u)/2),Math.floor((y+v)/2)],false,source,proof))return local;
   return { layout, proof };
 }
 
-export function chooseLinkedTarget(local: MeasuredLink | undefined, rows: NativeRows, tried: ReadonlySet<string>): LinkedTarget | undefined {
-  const parts = geometricComponents(rows), layout = local?.layout ?? measureLinkedMarkerLayout(parts, rows);
+export function chooseLinkedTarget(local: MeasuredLink | undefined, rows: NativeRows, tried: ReadonlySet<string>,source?:string): LinkedTarget | undefined {
+  const parts = geometricComponents(rows), layout = local?.layout ?? measureLinkedMarkerLayout(parts, rows,source);
   if (!layout) return;
   const scene = readLinkedMarkerScene(parts, layout);
   if (!scene) return;

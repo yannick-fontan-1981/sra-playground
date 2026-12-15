@@ -109,7 +109,7 @@ export function describeGroup(
   }
   const layer = m.surfaces.find((t) => t.at === from && t.concealed !== undefined);
   if (!layer) return;
-  const verdict = locateStencil(last, m.grid, layer, from, to);
+  const verdict = locateStencil(last, m.grid, layer, from, to,{before:m.latest,after:ref});
   const candidates = (['fixed', 'carried'] as const).flatMap(
     (id) =>
       policy(id, bindings, {
