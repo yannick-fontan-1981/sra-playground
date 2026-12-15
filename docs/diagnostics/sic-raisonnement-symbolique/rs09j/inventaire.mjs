@@ -184,7 +184,11 @@ const lines = [
       ' |',
   ),
   '',
-  'Les dossiers de chaque étape apportent les preuves d’emploi et les réserves de transfert. La séparation des phases de P09 est maintenant mesurée sur [09J](README.md). La validation indépendante des effets reste à étendre. La prochaine capacité décisionnelle à étendre est C15 avec P02, puis les relations temporelles, la réciprocité, la réversibilité et la compensation.',
+  '## Résultats après 09J',
+  '',
+  '- [09K · C15, C13 et P02](../rs09k/README.md) · Sur GMAP, RLAI et RSRV, 13 décisions à explications multiples et 100 options vérifiées. Dix gestes accompagnés par C15. Sur RSRV L3, un accord local est écarté faute de suite sélectionnable. Les trois jeux restent à 18 crédits en 103 gestes. Les colonnes du tableau des cohérences conservent leurs périmètres historiques.',
+  '',
+  'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];
 write('INVENTAIRE.md', lines.join('\n'));
 write('inventaire.json', JSON.stringify({ coherences, principles }, null, 2));

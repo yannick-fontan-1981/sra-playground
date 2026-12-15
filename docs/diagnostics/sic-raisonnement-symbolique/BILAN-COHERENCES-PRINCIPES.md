@@ -138,12 +138,14 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09J](rs09j/README.md) · [28 cohérences et 32 principes](rs09j/INVENTAIRE.md). P09 distingue les phases de 38 gestes natifs sur SS13 L5 et de 153 gestes relus sur SS10 L8. P14 et C19 distinguent deux relèves et un seul maintien actif. Les cinq crédits de SS13 restent à 318 gestes. Le retrait local de C19 conserve le choix. Ceux de C13, C20, C23 et C24 le modifient sur les trois présentations.
 
+[RS-09K](rs09k/README.md) · P02 passe au registre des calculs partagés, soit 11/32. La comparaison de toutes les directions utiles corrige trois abstentions sur cartes construites. Sur RSRV L3, un geste admis sous chaque hypothèse ne laisse aucune suite sélectionnable avec les observations disponibles. RLAI, RSRV et GMAP conservent 18 crédits en 103 gestes. C15 accompagne dix décisions, sans gain attribué.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
 - Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - [RS-06K](rs06k/README.md) réunit huit identifiants dans le suivi de sept jeux, dont C20. Les 19 commandes modifiées au retrait sont distinctes des 84 commandes partagées sans retrait mesuré. La matrice couvre les 28 identifiants, les lecteurs restent partiels.
-- **10 calculs partagés sur 32 principes** depuis [09E](rs09e/README.md). Les 22 autres disposent d’une fiche avec preuve disponible et question à trancher. [P05](rs06n/README.md) relie désormais le retrait de la preuve à deux changements de commande sur COMB et TEQU. L’attribution dans le temps reste la moins éprouvée.
+- **11 calculs partagés sur 32 principes** depuis [09K](rs09k/README.md). Les 21 autres disposent d’une fiche avec preuve disponible et question à trancher. P02 compare les commandes admissibles par modèle et garde la question d’une suite compatible avec les observations. Le transfert temporel, la réciprocité et la réversibilité restent prioritaires.
 - Le [contrôle du bilan](bilan.mjs) rapproche noms, conditions, mesures historiques et identifiants sans relancer un jeu. La portée causale des expériences reste à examiner séparément.
 
 ## Où intervient la BCA ?
@@ -235,7 +237,7 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 
 [RS-06R](rs06r/README.md) obtient cinq départages par C13 sur MIND. P01 s’applique à des gestes déjà choisis. Les 19 prédictions identiques ne prouvent pas le consensus de C15 sur la commande. Les 93 gestes restent identiques à M.
 
-[RS-06S](rs06s/README.md) partage l’intersection des recommandations de P02 entre deux lecteurs. Un choix modifié grâce au consensus reste à démontrer avant de compter un principe supplémentaire dans le bilan de transfert.
+[RS-06S](rs06s/README.md) partage l’intersection des recommandations de P02 entre deux lecteurs. Sur [09K](rs09k/README.md), l’examen de toutes les recommandations rétablit un geste admissible dans trois cartes construites. Le veto par absence de suite sélectionnable est vérifié sur La Réserve L3. L’utilité causale de C15 sur le catalogue reste à établir.
 
 ## Critère de décision pour la suite
 

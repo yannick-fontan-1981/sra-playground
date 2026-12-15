@@ -46,12 +46,12 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**10 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 22 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**11 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 21 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
 | P01 · Départager | oui | C13 | Opposer la moindre dépense immédiate au premier retour réellement discriminant. |
-| P02 · Choix commun | ouvert | C15, C13 | Comparer les choix encore viables dans chaque modèle. Conserver l’ambiguïté lorsque le geste est commun. |
+| P02 · Choix commun | oui | C15, C13 | Comparer les choix encore viables dans chaque modèle. Conserver l’ambiguïté lorsque le geste est commun. |
 | P03 · Appartenance | ouvert | C01, C03, C20 | Déplacer l’objet, garder le fond. Inverser ensuite les deux variations pour séparer marque et substrat. |
 | P04 · Restauration | ouvert | C17, C04 | Vérifier le retour de l’acteur, des charges et du contrôle avant de répéter une expérience. |
 | P05 · Prémisse commune | ouvert | C24, C15 | Retirer une source et toutes ses copies dans deux stratégies de la même décision. |
@@ -83,4 +83,8 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P31 · Progrès utile | ouvert | C09, C10 | Comparer deux effets confirmés dont un seul donne accès à la suite. |
 | P32 · Valeur de l’information | oui | C13, C15 | Mesurer combien de décisions ultérieures réutilisent une distinction qui a coûté des gestes. |
 
-Les dossiers de chaque étape apportent les preuves d’emploi et les réserves de transfert. La séparation des phases de P09 est maintenant mesurée sur [09J](README.md). La validation indépendante des effets reste à étendre. La prochaine capacité décisionnelle à étendre est C15 avec P02, puis les relations temporelles, la réciprocité, la réversibilité et la compensation.
+## Résultats après 09J
+
+- [09K · C15, C13 et P02](../rs09k/README.md) · Sur GMAP, RLAI et RSRV, 13 décisions à explications multiples et 100 options vérifiées. Dix gestes accompagnés par C15. Sur RSRV L3, un accord local est écarté faute de suite sélectionnable. Les trois jeux restent à 18 crédits en 103 gestes. Les colonnes du tableau des cohérences conservent leurs périmètres historiques.
+
+La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

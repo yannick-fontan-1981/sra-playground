@@ -1,0 +1,4417 @@
+[
+  {
+    "code": "RLAI",
+    "revision": "2ceba299969baa0731e7d4d5618e5e11648d8a99",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "cefb86b9c3703a7ed330ed9541385a1618389f115612a75c220cf031770d490a"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "ad51f92d729c277a208b1d41a0994c91d42d4fd0a85bd855cbf5e7027fd84eaf"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "fe5b0347ffe06101a00a26e8611690757a49aa07c82bb6b42c3f44198ec21605"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "974d725e130c6513c87d5f9bf8e86768697151713a6c47b6968f480617ab8787"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "0207672587ed3b68c7c484e37e662d81a759dfaaa4329be34bfeca0511050582"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67"
+        }
+      ]
+    },
+    "current": {
+      "trace": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "cefb86b9c3703a7ed330ed9541385a1618389f115612a75c220cf031770d490a"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "ad51f92d729c277a208b1d41a0994c91d42d4fd0a85bd855cbf5e7027fd84eaf"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "fe5b0347ffe06101a00a26e8611690757a49aa07c82bb6b42c3f44198ec21605"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "974d725e130c6513c87d5f9bf8e86768697151713a6c47b6968f480617ab8787"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "0207672587ed3b68c7c484e37e662d81a759dfaaa4329be34bfeca0511050582"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 16,
+    "durations": [
+      1817,
+      1694,
+      1949,
+      1838,
+      1599,
+      2379
+    ],
+    "commands": [
+      "ACTION6:54,39",
+      "ACTION6:24,54",
+      "ACTION6:9,54",
+      "ACTION6:39,54",
+      "ACTION6:54,39",
+      "ACTION6:9,54",
+      "ACTION6:39,39",
+      "ACTION6:39,54",
+      "ACTION6:54,39",
+      "ACTION6:24,39",
+      "ACTION6:24,39",
+      "ACTION6:24,54",
+      "ACTION6:54,39",
+      "ACTION6:54,39",
+      "ACTION6:9,39",
+      "ACTION6:9,54"
+    ],
+    "C15": {
+      "read": 5,
+      "proposed": 5,
+      "executed": 5,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C13": {
+      "read": 5,
+      "proposed": 5,
+      "executed": 5,
+      "compared": 0,
+      "decisive": 0
+    },
+    "contrasts": [
+      {
+        "level": 2,
+        "order": 3,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:71ed21aaad04d1d9",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:71ed21aaad04d1d9",
+          "outcome": 1
+        },
+        "command": "ACTION6:9,54"
+      },
+      {
+        "level": 3,
+        "order": 5,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:08949898056bec4c",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:08949898056bec4c",
+          "outcome": 0
+        },
+        "command": "ACTION6:54,39"
+      },
+      {
+        "level": 4,
+        "order": 8,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:9:frame:870972d6d2624b97",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:9:frame:870972d6d2624b97",
+          "outcome": 0
+        },
+        "command": "ACTION6:39,54"
+      },
+      {
+        "level": 5,
+        "order": 11,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:12:frame:df3533e17dfe89c0",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:12:frame:df3533e17dfe89c0",
+          "outcome": 0
+        },
+        "command": "ACTION6:24,39"
+      },
+      {
+        "level": 6,
+        "order": 14,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:14a3d43ecc04d826",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:14a3d43ecc04d826",
+          "outcome": 0
+        },
+        "command": "ACTION6:54,39"
+      }
+    ],
+    "decisions": [
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7fc22af5abf8f810",
+        "command": "ACTION6:54,39",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 1,
+        "level": 1,
+        "revision": 1,
+        "dependencies": [],
+        "experiments": [],
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7fc22af5abf8f810",
+          "rows": [
+            {
+              "command": "ACTION6:9,39",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:24,39",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:39,39",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:54,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true
+            },
+            {
+              "command": "ACTION6:9,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true
+            },
+            {
+              "command": "ACTION6:24,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true
+            },
+            {
+              "command": "ACTION6:39,54",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:54,54",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            }
+          ],
+          "common": [
+            "ACTION6:54,39",
+            "ACTION6:9,54",
+            "ACTION6:24,54"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:5eed495ab5add96c",
+        "credit": false,
+        "effects": []
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+        "command": "ACTION6:9,54",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 3,
+        "level": 2,
+        "revision": 3,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 8,
+          "action": "ACTION6:9,54",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:9,54",
+            "pivot": 0,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              0,
+              1
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:9,54"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+          "rows": [
+            {
+              "command": "ACTION6:9,39",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:24,39",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:39,39",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:54,39",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:9,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:9,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:9,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:9,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:9,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,1,1],[0,0,0,1],[0,0,0,0],[1,0,0,1],[0,1,1,0],[0,0,1,1],[0,1,1,0],[0,1,0,1]]"
+                ],
+                [
+                  "[[0,0,1,0],[0,1,0,0],[1,0,0,1],[0,0,0,0],[1,0,1,0],[0,0,0,0],[0,1,0,1],[1,0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:24,54",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:39,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:39,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:39,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:39,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:39,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,1,1],[0,0,0,1],[0,0,0,0],[1,0,0,1],[0,1,1,0],[0,0,1,1],[0,1,1,0],[0,1,0,1]]"
+                ],
+                [
+                  "[[0,0,1,0],[0,1,0,0],[1,0,0,1],[0,0,0,0],[1,0,1,0],[0,0,0,0],[0,1,0,1],[1,0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:54,54",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            }
+          ],
+          "common": [
+            "ACTION6:9,54",
+            "ACTION6:39,54"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:71ed21aaad04d1d9",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:5fcd09d7f47b6495",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:71ed21aaad04d1d9",
+          "outcome": 1
+        }
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+        "command": "ACTION6:54,39",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 5,
+        "level": 3,
+        "revision": 5,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 8,
+          "action": "ACTION6:54,39",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:54,39",
+            "pivot": 3,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              1,
+              0
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:54,39"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+          "rows": [
+            {
+              "command": "ACTION6:9,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:9,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:9,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:9,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:9,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[1,0,0,0,0],[0,1,0,0,0],[0,1,0,0,1],[1,0,0,1,0],[0,0,1,0,0],[0,0,1,0,1],[0,0,1,0,1],[0,0,1,1,0]]"
+                ],
+                [
+                  "[[0,0,0,0,1],[0,0,1,0,0],[0,1,0,0,0],[1,0,0,0,1],[0,0,1,1,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,0,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:24,39",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:39,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:39,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:39,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:39,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:39,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[1,0,0,0,0],[0,1,0,0,0],[0,1,0,0,1],[1,0,0,1,0],[0,0,1,0,0],[0,0,1,0,1],[0,0,1,0,1],[0,0,1,1,0]]"
+                ],
+                [
+                  "[[0,0,0,0,1],[0,0,1,0,0],[0,1,0,0,0],[1,0,0,0,1],[0,0,1,1,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,0,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:54,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:54,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:54,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:54,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:54,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[1,0,0,0,0],[0,1,0,0,0],[0,1,0,0,1],[1,0,0,1,0],[0,0,1,0,0],[0,0,1,0,1],[0,0,1,0,1],[0,0,1,1,0]]"
+                ],
+                [
+                  "[[0,0,0,0,1],[0,0,1,0,0],[0,1,0,0,0],[1,0,0,0,1],[0,0,1,1,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,0,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:9,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:9,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:9,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:9,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:9,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[1,0,0,0,0],[0,1,0,0,0],[0,1,0,0,1],[1,0,0,1,0],[0,0,1,0,0],[0,0,1,0,1],[0,0,1,0,1],[0,0,1,1,0]]"
+                ],
+                [
+                  "[[0,0,0,0,1],[0,0,1,0,0],[0,1,0,0,0],[1,0,0,0,1],[0,0,1,1,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,0,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:24,54",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:39,54",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:54,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:54,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:54,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:54,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:54,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[1,0,0,0,0],[0,1,0,0,0],[0,1,0,0,1],[1,0,0,1,0],[0,0,1,0,0],[0,0,1,0,1],[0,0,1,0,1],[0,0,1,1,0]]"
+                ],
+                [
+                  "[[0,0,0,0,1],[0,0,1,0,0],[0,1,0,0,0],[1,0,0,0,1],[0,0,1,1,0],[0,0,0,0,0],[0,0,0,1,0],[1,1,0,0,0]]"
+                ]
+              ]
+            }
+          ],
+          "common": [
+            "ACTION6:9,39",
+            "ACTION6:39,39",
+            "ACTION6:54,39",
+            "ACTION6:9,54",
+            "ACTION6:54,54"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:08949898056bec4c",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:d8e38ebc2ead92f9",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:08949898056bec4c",
+          "outcome": 0
+        }
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+        "command": "ACTION6:39,54",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 8,
+        "level": 4,
+        "revision": 8,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 7,
+          "action": "ACTION6:39,54",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:39,54",
+            "pivot": 0,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              1,
+              0
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:39,54"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+          "rows": [
+            {
+              "command": "ACTION6:9,39",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:24,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:24,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:24,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:24,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:24,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,1,0,0],[0,0,0,0,1],[0,0,1,0,0],[0,0,0,0,0],[0,0,1,0,0],[1,0,0,1,0],[0,1,0,0,1]]"
+                ],
+                [
+                  "[[1,0,0,0,0],[0,0,0,0,1],[0,1,1,0,0],[1,1,0,0,0],[0,0,0,0,1],[1,0,0,0,0],[0,0,1,1,0],[0,1,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:39,39",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:54,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:54,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:54,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:54,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:54,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,1,0,0],[0,0,0,0,1],[0,0,1,0,0],[0,0,0,0,0],[0,0,1,0,0],[1,0,0,1,0],[0,1,0,0,1]]"
+                ],
+                [
+                  "[[1,0,0,0,0],[0,0,0,0,1],[0,1,1,0,0],[1,1,0,0,0],[0,0,0,0,1],[1,0,0,0,0],[0,0,1,1,0],[0,1,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:9,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:9,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:9,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:9,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:9,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,1,0,0],[0,0,0,0,1],[0,0,1,0,0],[0,0,0,0,0],[0,0,1,0,0],[1,0,0,1,0],[0,1,0,0,1]]"
+                ],
+                [
+                  "[[1,0,0,0,0],[0,0,0,0,1],[0,1,1,0,0],[1,1,0,0,0],[0,0,0,0,1],[1,0,0,0,0],[0,0,1,1,0],[0,1,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:24,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:24,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:24,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:24,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:24,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,1,0,0],[0,0,0,0,1],[0,0,1,0,0],[0,0,0,0,0],[0,0,1,0,0],[1,0,0,1,0],[0,1,0,0,1]]"
+                ],
+                [
+                  "[[1,0,0,0,0],[0,0,0,0,1],[0,1,1,0,0],[1,1,0,0,0],[0,0,0,0,1],[1,0,0,0,0],[0,0,1,1,0],[0,1,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:39,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:39,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:39,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:39,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:39,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,1,0,0],[0,0,0,0,1],[0,0,1,0,0],[0,0,0,0,0],[0,0,1,0,0],[1,0,0,1,0],[0,1,0,0,1]]"
+                ],
+                [
+                  "[[1,0,0,0,0],[0,0,0,0,1],[0,1,1,0,0],[1,1,0,0,0],[0,0,0,0,1],[1,0,0,0,0],[0,0,1,1,0],[0,1,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:54,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:54,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:54,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:54,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:54,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,1,0,0],[0,0,0,0,1],[0,0,1,0,0],[0,0,0,0,0],[0,0,1,0,0],[1,0,0,1,0],[0,1,0,0,1]]"
+                ],
+                [
+                  "[[1,0,0,0,0],[0,0,0,0,1],[0,1,1,0,0],[1,1,0,0,0],[0,0,0,0,1],[1,0,0,0,0],[0,0,1,1,0],[0,1,0,0,1]]"
+                ]
+              ]
+            }
+          ],
+          "common": [
+            "ACTION6:24,39",
+            "ACTION6:54,39",
+            "ACTION6:9,54",
+            "ACTION6:24,54",
+            "ACTION6:39,54",
+            "ACTION6:54,54"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:9:frame:870972d6d2624b97",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:3945c95c420220fd",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:9:frame:870972d6d2624b97",
+          "outcome": 0
+        }
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+        "command": "ACTION6:24,39",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 11,
+        "level": 5,
+        "revision": 11,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 6,
+          "action": "ACTION6:24,39",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:24,39",
+            "pivot": 0,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              0,
+              1
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:24,39"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+          "rows": [
+            {
+              "command": "ACTION6:9,39",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:24,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:24,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:24,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:24,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:24,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,1,0,0],[0,1,0,0,1],[0,0,1,0,0],[0,0,0,1,0],[0,0,1,0,0],[1,0,1,0,0],[0,1,0,0,1],[0,0,0,1,1]]"
+                ],
+                [
+                  "[[0,0,1,1,0],[1,1,0,0,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,1,0,0],[0,1,0,0,0],[0,0,0,1,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:39,39",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:54,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:54,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:54,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:54,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:54,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,1,0,0],[0,1,0,0,1],[0,0,1,0,0],[0,0,0,1,0],[0,0,1,0,0],[1,0,1,0,0],[0,1,0,0,1],[0,0,0,1,1]]"
+                ],
+                [
+                  "[[0,0,1,1,0],[1,1,0,0,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,1,0,0],[0,1,0,0,0],[0,0,0,1,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:9,54",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:24,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:24,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:24,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:24,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:24,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,1,0,0],[0,1,0,0,1],[0,0,1,0,0],[0,0,0,1,0],[0,0,1,0,0],[1,0,1,0,0],[0,1,0,0,1],[0,0,0,1,1]]"
+                ],
+                [
+                  "[[0,0,1,1,0],[1,1,0,0,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,1,0,0],[0,1,0,0,0],[0,0,0,1,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:39,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:39,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:39,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:39,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:39,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,1,0,0],[0,1,0,0,1],[0,0,1,0,0],[0,0,0,1,0],[0,0,1,0,0],[1,0,1,0,0],[0,1,0,0,1],[0,0,0,1,1]]"
+                ],
+                [
+                  "[[0,0,1,1,0],[1,1,0,0,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,1,0,0],[0,1,0,0,0],[0,0,0,1,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:54,54",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            }
+          ],
+          "common": [
+            "ACTION6:24,39",
+            "ACTION6:54,39",
+            "ACTION6:24,54",
+            "ACTION6:39,54"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:12:frame:df3533e17dfe89c0",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:754c97b3c464ac8b",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:12:frame:df3533e17dfe89c0",
+          "outcome": 0
+        }
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+        "command": "ACTION6:54,39",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 14,
+        "level": 6,
+        "revision": 14,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 7,
+          "action": "ACTION6:54,39",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:54,39",
+            "pivot": 2,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              1,
+              0
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:54,39"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+          "rows": [
+            {
+              "command": "ACTION6:9,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:9,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:9,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:9,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:9,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[0,0,1,1,0],[0,1,1,0,0],[0,0,1,0,0],[0,1,0,0,0],[0,0,0,0,1]]"
+                ],
+                [
+                  "[[1,0,1,0,0],[1,0,0,0,1],[0,0,1,0,0],[0,0,0,1,1],[0,1,0,0,0],[0,0,0,1,0],[0,0,0,0,1],[0,0,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:24,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:24,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:24,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:24,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:24,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[0,0,1,1,0],[0,1,1,0,0],[0,0,1,0,0],[0,1,0,0,0],[0,0,0,0,1]]"
+                ],
+                [
+                  "[[1,0,1,0,0],[1,0,0,0,1],[0,0,1,0,0],[0,0,0,1,1],[0,1,0,0,0],[0,0,0,1,0],[0,0,0,0,1],[0,0,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:39,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:39,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:39,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:39,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:39,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[0,0,1,1,0],[0,1,1,0,0],[0,0,1,0,0],[0,1,0,0,0],[0,0,0,0,1]]"
+                ],
+                [
+                  "[[1,0,1,0,0],[1,0,0,0,1],[0,0,1,0,0],[0,0,0,1,1],[0,1,0,0,0],[0,0,0,1,0],[0,0,0,0,1],[0,0,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:54,39",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:54,39"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:54,39"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:54,39"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:54,39"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[0,0,1,1,0],[0,1,1,0,0],[0,0,1,0,0],[0,1,0,0,0],[0,0,0,0,1]]"
+                ],
+                [
+                  "[[1,0,1,0,0],[1,0,0,0,1],[0,0,1,0,0],[0,0,0,1,1],[0,1,0,0,0],[0,0,0,1,0],[0,0,0,0,1],[0,0,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:9,54",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:24,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:24,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:24,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:24,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:24,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[0,0,1,1,0],[0,1,1,0,0],[0,0,1,0,0],[0,1,0,0,0],[0,0,0,0,1]]"
+                ],
+                [
+                  "[[1,0,1,0,0],[1,0,0,0,1],[0,0,1,0,0],[0,0,0,1,1],[0,1,0,0,0],[0,0,0,1,0],[0,0,0,0,1],[0,0,0,0,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:39,54",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:54,54",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:54,54"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:54,54"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:54,54"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:54,54"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[0,0,1,1,0],[0,1,1,0,0],[0,0,1,0,0],[0,1,0,0,0],[0,0,0,0,1]]"
+                ],
+                [
+                  "[[1,0,1,0,0],[1,0,0,0,1],[0,0,1,0,0],[0,0,0,1,1],[0,1,0,0,0],[0,0,0,1,0],[0,0,0,0,1],[0,0,0,0,1]]"
+                ]
+              ]
+            }
+          ],
+          "common": [
+            "ACTION6:9,39",
+            "ACTION6:24,39",
+            "ACTION6:39,39",
+            "ACTION6:54,39",
+            "ACTION6:24,54",
+            "ACTION6:54,54"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:14a3d43ecc04d826",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:14:frame:27babc7721c740e5",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:14a3d43ecc04d826",
+          "outcome": 0
+        }
+      }
+    ]
+  },
+  {
+    "code": "RSRV",
+    "revision": "2ceba299969baa0731e7d4d5618e5e11648d8a99",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "e780f64e770dd1ec11586d558b94f9eabecc12960f3ab4532f0f9879a09d1d7d"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "a70d9a972e4555d6c73c0a8805066a63b1f5161fc707096e0966a09cb0edba61"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "5282b27a3f5dad040ba4c4692fb0dfbbe5794c91ff5eadbe58066ad2abbf2857"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "2f5d71e891f1acd13d37173f292ae9fac71a01e3ff3409493be0714be148c7b6"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 4,
+          "limit": 80,
+          "hash": "f92e0ba93737f498cd964f0f771f80639c72a2e7456d90d8005a3961c3aeb56a"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 4,
+          "limit": 80,
+          "hash": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5"
+        }
+      ]
+    },
+    "current": {
+      "trace": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "e780f64e770dd1ec11586d558b94f9eabecc12960f3ab4532f0f9879a09d1d7d"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "a70d9a972e4555d6c73c0a8805066a63b1f5161fc707096e0966a09cb0edba61"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "5282b27a3f5dad040ba4c4692fb0dfbbe5794c91ff5eadbe58066ad2abbf2857"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "2f5d71e891f1acd13d37173f292ae9fac71a01e3ff3409493be0714be148c7b6"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 4,
+          "limit": 80,
+          "hash": "f92e0ba93737f498cd964f0f771f80639c72a2e7456d90d8005a3961c3aeb56a"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 4,
+          "limit": 80,
+          "hash": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 18,
+    "durations": [
+      1638,
+      1474,
+      1635,
+      1605,
+      1852,
+      1873
+    ],
+    "commands": [
+      "ACTION6:40,8",
+      "ACTION6:40,23",
+      "ACTION6:40,23",
+      "ACTION6:40,38",
+      "ACTION6:40,8",
+      "ACTION6:55,8",
+      "ACTION6:40,53",
+      "ACTION6:40,23",
+      "ACTION6:40,38",
+      "ACTION6:40,53",
+      "ACTION6:40,8",
+      "ACTION6:55,23",
+      "ACTION6:55,38",
+      "ACTION6:55,8",
+      "ACTION6:40,8",
+      "ACTION6:40,23",
+      "ACTION6:55,38",
+      "ACTION6:55,8"
+    ],
+    "C15": {
+      "read": 5,
+      "proposed": 5,
+      "executed": 5,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C13": {
+      "read": 6,
+      "proposed": 6,
+      "executed": 5,
+      "compared": 0,
+      "decisive": 0
+    },
+    "contrasts": [
+      {
+        "level": 2,
+        "order": 3,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:7ae920fac7e7e5ae",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:7ae920fac7e7e5ae",
+          "outcome": 1
+        },
+        "command": "ACTION6:40,23"
+      },
+      {
+        "level": 3,
+        "order": 5,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:2c5f0239f4e1cd3c",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:2c5f0239f4e1cd3c",
+          "outcome": 2
+        },
+        "command": "ACTION6:40,8"
+      },
+      {
+        "level": 4,
+        "order": 8,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:9:frame:e067a9ecf84b1413",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:9:frame:e067a9ecf84b1413",
+          "outcome": 2
+        },
+        "command": "ACTION6:40,23"
+      },
+      {
+        "level": 5,
+        "order": 12,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:12:frame:334011b0830c0f93",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:13:frame:d512850bb60fa92a",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:12:frame:334011b0830c0f93",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:13:frame:d512850bb60fa92a",
+          "outcome": 2
+        },
+        "command": "ACTION6:55,23"
+      },
+      {
+        "level": 6,
+        "order": 15,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:16:frame:ee806965c0f8d311",
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:16:frame:ee806965c0f8d311",
+          "outcome": 0
+        },
+        "command": "ACTION6:40,8"
+      }
+    ],
+    "decisions": [
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:156ef6e34901d18c",
+        "command": "ACTION6:40,8",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 1,
+        "level": 1,
+        "revision": 1,
+        "dependencies": [],
+        "experiments": [],
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:156ef6e34901d18c",
+          "rows": [
+            {
+              "command": "ACTION6:40,8",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true
+            },
+            {
+              "command": "ACTION6:55,8",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true
+            },
+            {
+              "command": "ACTION6:40,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true
+            },
+            {
+              "command": "ACTION6:55,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true
+            },
+            {
+              "command": "ACTION6:40,38",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:55,38",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:40,53",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:55,53",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            }
+          ],
+          "common": [
+            "ACTION6:40,8",
+            "ACTION6:55,8",
+            "ACTION6:40,23",
+            "ACTION6:55,23"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:256b7d5f62340954",
+        "credit": false,
+        "effects": []
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+        "command": "ACTION6:40,23",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 3,
+        "level": 2,
+        "revision": 3,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 8,
+          "action": "ACTION6:40,23",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:40,23",
+            "pivot": 0,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              2,
+              1
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:40,23"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+          "rows": [
+            {
+              "command": "ACTION6:40,8",
+              "support": [],
+              "veto": [
+                "0",
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:55,8",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:40,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,23"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,23"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,23"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,23"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,3,1],[1,2,2],[2,2,1],[1,2,2],[0,3,2],[1,3,1],[0,3,2],[0,0,1]]"
+                ],
+                [
+                  "[[0,2,0],[0,2,2],[1,3,1],[0,3,2],[1,2,2],[0,2,0],[2,2,1],[2,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,23"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,23"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,23"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,23"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,3,1],[1,2,2],[2,2,1],[1,2,2],[0,3,2],[1,3,1],[0,3,2],[0,0,1]]"
+                ],
+                [
+                  "[[0,2,0],[0,2,2],[1,3,1],[0,3,2],[1,2,2],[0,2,0],[2,2,1],[2,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,38",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,38"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,38"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,38"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,38"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,3,1],[1,2,2],[2,2,1],[1,2,2],[0,3,2],[1,3,1],[0,3,2],[0,0,1]]"
+                ],
+                [
+                  "[[0,2,0],[0,2,2],[1,3,1],[0,3,2],[1,2,2],[0,2,0],[2,2,1],[2,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,38",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:40,53",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,53"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,53"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,53"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,53"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,3,1],[1,2,2],[2,2,1],[1,2,2],[0,3,2],[1,3,1],[0,3,2],[0,0,1]]"
+                ],
+                [
+                  "[[0,2,0],[0,2,2],[1,3,1],[0,3,2],[1,2,2],[0,2,0],[2,2,1],[2,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,53",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            }
+          ],
+          "common": [
+            "ACTION6:40,23",
+            "ACTION6:55,23",
+            "ACTION6:40,38",
+            "ACTION6:40,53"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:7ae920fac7e7e5ae",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:4ff7532211ff5c43",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:7ae920fac7e7e5ae",
+          "outcome": 1
+        }
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+        "command": "ACTION6:40,8",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 5,
+        "level": 3,
+        "revision": 5,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 7,
+          "action": "ACTION6:40,8",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:40,8",
+            "pivot": 1,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              1,
+              2
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:40,8"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+          "rows": [
+            {
+              "command": "ACTION6:40,8",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,8"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,8"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,8"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,8"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,1,2],[0,1,1],[0,1,2],[0,0,2],[1,1,1],[1,0,2],[0,1,2],[0,1,2]]"
+                ],
+                [
+                  "[[0,2,1],[1,0,2],[0,1,1],[1,1,1],[0,1,2],[0,2,1],[1,0,2],[0,1,2]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,8",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:40,23",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:55,23",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:40,38",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,38"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,38"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,38"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,38"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,1,2],[0,1,1],[0,1,2],[0,0,2],[1,1,1],[1,0,2],[0,1,2],[0,1,2]]"
+                ],
+                [
+                  "[[0,2,1],[1,0,2],[0,1,1],[1,1,1],[0,1,2],[0,2,1],[1,0,2],[0,1,2]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,38",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,38"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,38"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,38"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,38"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,1,2],[0,1,1],[0,1,2],[0,0,2],[1,1,1],[1,0,2],[0,1,2],[0,1,2]]"
+                ],
+                [
+                  "[[0,2,1],[1,0,2],[0,1,1],[1,1,1],[0,1,2],[0,2,1],[1,0,2],[0,1,2]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,53",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,53"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,53"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,53"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,53"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,1,2],[0,1,1],[0,1,2],[0,0,2],[1,1,1],[1,0,2],[0,1,2],[0,1,2]]"
+                ],
+                [
+                  "[[0,2,1],[1,0,2],[0,1,1],[1,1,1],[0,1,2],[0,2,1],[1,0,2],[0,1,2]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,53",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": false,
+              "admitted": false,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,53"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,53"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,53"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,53"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,1,2],[0,1,1],[0,1,2],[0,0,2],[1,1,1],[1,0,2],[0,1,2],[0,1,2]]"
+                ],
+                [
+                  "[[0,2,1],[1,0,2],[0,1,1],[1,1,1],[0,1,2],[0,2,1],[1,0,2],[0,1,2]]"
+                ]
+              ]
+            }
+          ],
+          "common": [
+            "ACTION6:40,8",
+            "ACTION6:40,38",
+            "ACTION6:55,38",
+            "ACTION6:40,53"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:2c5f0239f4e1cd3c",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:5:frame:9b17a321185b77ee",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:2c5f0239f4e1cd3c",
+          "outcome": 2
+        }
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+        "command": "ACTION6:40,23",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 8,
+        "level": 4,
+        "revision": 8,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 6,
+          "action": "ACTION6:40,23",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:40,23",
+            "pivot": 1,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              2,
+              1
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:40,23"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+          "rows": [
+            {
+              "command": "ACTION6:40,8",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,8"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,8"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,8"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,8"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,2,0],[0,1,1],[1,2,0],[1,2,0],[0,2,1],[1,1,0],[1,1,1],[0,2,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,2,0],[1,1,1],[0,3,0],[0,2,1],[0,1,1],[1,1,0],[0,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,8",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,8"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,8"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,8"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,8"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,2,0],[0,1,1],[1,2,0],[1,2,0],[0,2,1],[1,1,0],[1,1,1],[0,2,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,2,0],[1,1,1],[0,3,0],[0,2,1],[0,1,1],[1,1,0],[0,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,23"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,23"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,23"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,23"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,2,0],[0,1,1],[1,2,0],[1,2,0],[0,2,1],[1,1,0],[1,1,1],[0,2,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,2,0],[1,1,1],[0,3,0],[0,2,1],[0,1,1],[1,1,0],[0,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,23"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,23"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,23"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,23"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,2,0],[0,1,1],[1,2,0],[1,2,0],[0,2,1],[1,1,0],[1,1,1],[0,2,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,2,0],[1,1,1],[0,3,0],[0,2,1],[0,1,1],[1,1,0],[0,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,38",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,38"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,38"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,38"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,38"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,2,0],[0,1,1],[1,2,0],[1,2,0],[0,2,1],[1,1,0],[1,1,1],[0,2,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,2,0],[1,1,1],[0,3,0],[0,2,1],[0,1,1],[1,1,0],[0,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,38",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,38"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,38"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,38"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,38"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,2,0],[0,1,1],[1,2,0],[1,2,0],[0,2,1],[1,1,0],[1,1,1],[0,2,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,2,0],[1,1,1],[0,3,0],[0,2,1],[0,1,1],[1,1,0],[0,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,53",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,53"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,53"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,53"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,53"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,2,0],[0,1,1],[1,2,0],[1,2,0],[0,2,1],[1,1,0],[1,1,1],[0,2,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,2,0],[1,1,1],[0,3,0],[0,2,1],[0,1,1],[1,1,0],[0,2,1]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,53",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,53"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,53"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,53"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,53"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,2,0],[0,1,1],[1,2,0],[1,2,0],[0,2,1],[1,1,0],[1,1,1],[0,2,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,2,0],[1,1,1],[0,3,0],[0,2,1],[0,1,1],[1,1,0],[0,2,1]]"
+                ]
+              ]
+            }
+          ],
+          "common": [
+            "ACTION6:40,8",
+            "ACTION6:55,8",
+            "ACTION6:40,23",
+            "ACTION6:55,23",
+            "ACTION6:40,38",
+            "ACTION6:55,38",
+            "ACTION6:40,53",
+            "ACTION6:55,53"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:9:frame:e067a9ecf84b1413",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:8:frame:038d8c501fd210c2",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:9:frame:e067a9ecf84b1413",
+          "outcome": 2
+        }
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+        "command": "ACTION6:40,8",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 11,
+        "level": 5,
+        "revision": 11,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 6,
+          "action": "ACTION6:40,8"
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+          "rows": [
+            {
+              "command": "ACTION6:40,8",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,8"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,8"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,8"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,8"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[1,0,1],[0,1,0],[0,1,1],[1,0,1],[1,0,1],[0,2,0],[0,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[1,0,1],[0,0,1],[0,1,0],[0,1,1],[1,0,1],[0,0,1],[1,0,1],[1,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,8",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:40,23",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:55,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,23"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,23"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,23"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,23"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[1,0,1],[0,1,0],[0,1,1],[1,0,1],[1,0,1],[0,2,0],[0,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[1,0,1],[0,0,1],[0,1,0],[0,1,1],[1,0,1],[0,0,1],[1,0,1],[1,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,38",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,38"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:11:frame:9ec1c9a71259f7ea",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,38"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,38"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,38"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[1,0,1],[0,1,0],[0,1,1],[1,0,1],[1,0,1],[0,2,0],[0,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[1,0,1],[0,0,1],[0,1,0],[0,1,1],[1,0,1],[0,0,1],[1,0,1],[1,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,38",
+              "support": [
+                "0"
+              ],
+              "veto": [
+                "1"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:40,53",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            },
+            {
+              "command": "ACTION6:55,53",
+              "support": [
+                "1"
+              ],
+              "veto": [
+                "0"
+              ],
+              "policy": false,
+              "admitted": false
+            }
+          ],
+          "common": [
+            "ACTION6:40,8",
+            "ACTION6:55,23",
+            "ACTION6:40,38"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:12:frame:334011b0830c0f93",
+        "credit": false,
+        "effects": []
+      },
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+        "command": "ACTION6:40,8",
+        "family": "sic_compare_conditional_effects",
+        "index": 0,
+        "order": 15,
+        "level": 6,
+        "revision": 15,
+        "dependencies": [],
+        "experiments": [],
+        "contrast": {
+          "available": 7,
+          "action": "ACTION6:40,8",
+          "selected": {
+            "rule": "C13",
+            "action": "ACTION6:40,8",
+            "pivot": 1,
+            "models": [
+              0,
+              1
+            ],
+            "outcomes": [
+              0,
+              1
+            ]
+          },
+          "comparison": {
+            "policy": "fixed",
+            "action": "ACTION6:40,8"
+          }
+        },
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+          "rows": [
+            {
+              "command": "ACTION6:40,8",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,8"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,8"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,8"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,8"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,2],[1,0,0],[1,1,0],[0,1,1],[1,0,0],[1,1,0],[1,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,0],[0,1,0],[1,1,0],[1,1,0],[2,0,0],[0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,8",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,8"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,8"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,8"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,8"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,2],[1,0,0],[1,1,0],[0,1,1],[1,0,0],[1,1,0],[1,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,0],[0,1,0],[1,1,0],[1,1,0],[2,0,0],[0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,23"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,23"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,23"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,23"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,2],[1,0,0],[1,1,0],[0,1,1],[1,0,0],[1,1,0],[1,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,0],[0,1,0],[1,1,0],[1,1,0],[2,0,0],[0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,23",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,23"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,23"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,23"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,23"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,2],[1,0,0],[1,1,0],[0,1,1],[1,0,0],[1,1,0],[1,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,0],[0,1,0],[1,1,0],[1,1,0],[2,0,0],[0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,38",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,38"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,38"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,38"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,38"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,2],[1,0,0],[1,1,0],[0,1,1],[1,0,0],[1,1,0],[1,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,0],[0,1,0],[1,1,0],[1,1,0],[2,0,0],[0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,38",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,38"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,38"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,38"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,38"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,2],[1,0,0],[1,1,0],[0,1,1],[1,0,0],[1,1,0],[1,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,0],[0,1,0],[1,1,0],[1,1,0],[2,0,0],[0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:40,53",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:40,53"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:40,53"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:40,53"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:40,53"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,2],[1,0,0],[1,1,0],[0,1,1],[1,0,0],[1,1,0],[1,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,0],[0,1,0],[1,1,0],[1,1,0],[2,0,0],[0,1,0]]"
+                ]
+              ]
+            },
+            {
+              "command": "ACTION6:55,53",
+              "support": [
+                "0",
+                "1"
+              ],
+              "veto": [],
+              "policy": true,
+              "admitted": true,
+              "question": {
+                "id": "C15",
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                "status": "possible",
+                "evidence": [
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "0",
+                      "ACTION6:55,53"
+                    ]
+                  },
+                  {
+                    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+                    "terms": [
+                      "recommande",
+                      "1",
+                      "ACTION6:55,53"
+                    ]
+                  }
+                ],
+                "probe": [
+                  "essayer",
+                  "ACTION6:55,53"
+                ],
+                "forecasts": [
+                  [
+                    "compatibleAvec",
+                    "0",
+                    "1",
+                    "ACTION6:55,53"
+                  ]
+                ]
+              },
+              "grounds": [
+                [
+                  "[[0,0,2],[1,0,0],[1,1,0],[0,1,1],[1,0,0],[1,1,0],[1,0,1],[0,1,1]]"
+                ],
+                [
+                  "[[0,1,1],[1,0,1],[1,0,0],[0,1,0],[1,1,0],[1,1,0],[2,0,0],[0,1,0]]"
+                ]
+              ]
+            }
+          ],
+          "common": [
+            "ACTION6:40,8",
+            "ACTION6:55,8",
+            "ACTION6:40,23",
+            "ACTION6:55,23",
+            "ACTION6:40,38",
+            "ACTION6:55,38",
+            "ACTION6:40,53",
+            "ACTION6:55,53"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:16:frame:ee806965c0f8d311",
+        "credit": false,
+        "effects": [],
+        "answer": {
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:15:frame:f6008e15c19259fa",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:16:frame:ee806965c0f8d311",
+          "outcome": 0
+        }
+      }
+    ]
+  },
+  {
+    "code": "GMAP",
+    "revision": "2ceba299969baa0731e7d4d5618e5e11648d8a99",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 5,
+          "limit": 10,
+          "hash": "2965646b168ce1b7f5b9723472b246d71d61d09e1782ba63c58793fa3ca11ef3"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 7,
+          "limit": 12,
+          "hash": "5ac70b0ee99dec70947791f985a0053b4b0555723ed3ef9c744ae860ce54a16c"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 17,
+          "limit": 22,
+          "hash": "eee85e4c16e55d1c9482787b8bd967b8a73ba110edd6c6372906135df21ced9d"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 9,
+          "limit": 14,
+          "hash": "a64100d155b553300443bae1aacdac57abfd1204ef640b4f4cb4e7a412482b6e"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 14,
+          "limit": 19,
+          "hash": "b351ef56bedd09cece423b3a639f0f6537b015bd13adfdc75a63a839afda3d06"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 17,
+          "limit": 22,
+          "hash": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2"
+        }
+      ]
+    },
+    "current": {
+      "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 5,
+          "limit": 10,
+          "hash": "2965646b168ce1b7f5b9723472b246d71d61d09e1782ba63c58793fa3ca11ef3"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 7,
+          "limit": 12,
+          "hash": "5ac70b0ee99dec70947791f985a0053b4b0555723ed3ef9c744ae860ce54a16c"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 17,
+          "limit": 22,
+          "hash": "eee85e4c16e55d1c9482787b8bd967b8a73ba110edd6c6372906135df21ced9d"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 9,
+          "limit": 14,
+          "hash": "a64100d155b553300443bae1aacdac57abfd1204ef640b4f4cb4e7a412482b6e"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 14,
+          "limit": 19,
+          "hash": "b351ef56bedd09cece423b3a639f0f6537b015bd13adfdc75a63a839afda3d06"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 17,
+          "limit": 22,
+          "hash": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 69,
+    "durations": [
+      3214,
+      3646,
+      9326,
+      4209,
+      6084,
+      8185
+    ],
+    "commands": [
+      "ACTION4",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION2",
+      "ACTION3",
+      "ACTION4",
+      "ACTION1",
+      "ACTION3",
+      "ACTION2",
+      "ACTION4",
+      "ACTION1",
+      "ACTION4",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION4",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION4",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4"
+    ],
+    "C15": {
+      "read": 0,
+      "proposed": 0,
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C13": {
+      "read": 0,
+      "proposed": 0,
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "contrasts": [],
+    "decisions": [
+      {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:598a1ac7396e63af",
+        "command": "ACTION4",
+        "family": "sic_chart_route",
+        "index": 0,
+        "order": 5,
+        "level": 1,
+        "revision": 5,
+        "dependencies": [],
+        "experiments": [],
+        "viability": {
+          "history": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:598a1ac7396e63af",
+          "rows": [
+            {
+              "command": "ACTION1",
+              "support": [],
+              "veto": [
+                "[29, 28]",
+                "[35, 28]"
+              ],
+              "policy": null,
+              "admitted": false
+            },
+            {
+              "command": "ACTION2",
+              "support": [],
+              "veto": [
+                "[29, 28]",
+                "[35, 28]"
+              ],
+              "policy": null,
+              "admitted": false
+            },
+            {
+              "command": "ACTION3",
+              "support": [],
+              "veto": [
+                "[29, 28]",
+                "[35, 28]"
+              ],
+              "policy": null,
+              "admitted": false
+            },
+            {
+              "command": "ACTION4",
+              "support": [
+                "[29, 28]",
+                "[35, 28]"
+              ],
+              "veto": [],
+              "policy": null,
+              "admitted": true
+            }
+          ],
+          "common": [
+            "ACTION4"
+          ]
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:16e36c6a9f479c39",
+        "credit": true,
+        "effects": []
+      }
+    ]
+  }
+]

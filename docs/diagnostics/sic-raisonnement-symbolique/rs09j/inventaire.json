@@ -1422,7 +1422,7 @@
     {
       "id": "P02",
       "name": "Choix commun",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C15",
         "C13"
