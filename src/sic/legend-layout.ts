@@ -7,6 +7,7 @@ import type {
   NativeRows,
 } from '../logos-engine/v6-native-types.ts';
 import { measure, pockets } from '../logos-engine/v6-topological-recolor-geometry.ts';
+import {swapBox as exchange, swapRows} from './axis-grid.ts';
 import { reflectedOutline } from './inner-voice-ownership.ts';
 
 export type Region = { bbox: NativeBox; cells: NativePoint[]; value: number };
@@ -27,7 +28,6 @@ export type Scene = {
   column?: { source: string; boxes: NativeBox[] };
 };
 
-const exchange = ([l, t, r, b]: NativeBox): NativeBox => [t, l, b, r];
 const restore = (region: Region): Region => ({
   bbox: exchange(region.bbox),
   value: region.value,
@@ -61,7 +61,7 @@ export function legendLayout(rows: NativeRows, observation: NativeObservation, a
   if (!allowColumn || !rows.length || !rows[0]?.length) return initial;
   const groups = columns(rows, observation.entities ?? []);
   if (!groups.length) return initial;
-  const projected = rows[0]!.map((_, i) => rows.map((row) => row[i]!));
+  const projected = swapRows(rows);
   const other = measure(projected, observation, [], { examples: true }) as Scene | null;
   if (!other) return initial;
   // Two full readings with different axes are underdetermined.
