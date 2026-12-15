@@ -1,0 +1,368 @@
+{
+  "schema": "hdl2.public-replay-report.v1",
+  "verified": true,
+  "mode": "continuous-campaign",
+  "startLevel": 1,
+  "commandSource": "Recorded ACTION1–ACTION6 commands; no intermediate resets or state injection",
+  "backendMirror": "Identical public commands verify the delivered frame and duration contract",
+  "intermediateResets": 0,
+  "blockedActions": 0,
+  "modulesSha256": {
+    "engine.mjs": "f348e36e7bb62558c881993ca32a5cd73cb2c574657dbd0db643e326a86108e5",
+    "levels.mjs": "e42aea151520c5424e8f99dc9804e6f5fafc2eef60469a017b1dd974abe41121",
+    "render.mjs": "f5f01d6cdcc8ef1a4bb4015080615c7f2a4f38820692743cdf5d7130664f546f",
+    "campaign.mjs": "2a3908768e5fff0242b875810fe7f2ee32c71b9269b2753e728d6b0150e13bff",
+    "backend.ts": "04cd269554547cd81afa3445a2032c731bcdae1f5ea975fa5e53ddefd2e26a3f"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "id": "HDL2-01",
+      "title": "The replacement",
+      "actionCount": 51,
+      "counts": {
+        "movements": 45,
+        "clicks": 4,
+        "space": 2,
+        "undo": 0,
+        "resets": 0
+      },
+      "lateralExits": 0,
+      "frames": 56,
+      "completed": true
+    },
+    {
+      "level": 2,
+      "id": "HDL2-02",
+      "title": "Two weights",
+      "actionCount": 41,
+      "counts": {
+        "movements": 37,
+        "clicks": 2,
+        "space": 2,
+        "undo": 0,
+        "resets": 0
+      },
+      "lateralExits": 0,
+      "frames": 48,
+      "completed": true
+    },
+    {
+      "level": 3,
+      "id": "HDL2-03",
+      "title": "Opposite banks",
+      "actionCount": 9,
+      "counts": {
+        "movements": 6,
+        "clicks": 2,
+        "space": 1,
+        "undo": 0,
+        "resets": 0
+      },
+      "lateralExits": 0,
+      "frames": 13,
+      "completed": true
+    },
+    {
+      "level": 4,
+      "id": "HDL2-04",
+      "title": "The two locks",
+      "actionCount": 53,
+      "counts": {
+        "movements": 47,
+        "clicks": 4,
+        "space": 2,
+        "undo": 0,
+        "resets": 0
+      },
+      "lateralExits": 0,
+      "frames": 61,
+      "completed": true
+    },
+    {
+      "level": 5,
+      "id": "HDL2-05",
+      "title": "The service gallery",
+      "actionCount": 40,
+      "counts": {
+        "movements": 35,
+        "clicks": 4,
+        "space": 1,
+        "undo": 0,
+        "resets": 0
+      },
+      "lateralExits": 2,
+      "frames": 48,
+      "completed": true
+    },
+    {
+      "level": 6,
+      "id": "HDL2-06",
+      "title": "The turning shaft",
+      "actionCount": 57,
+      "counts": {
+        "movements": 46,
+        "clicks": 9,
+        "space": 2,
+        "undo": 0,
+        "resets": 0
+      },
+      "lateralExits": 2,
+      "frames": 68,
+      "completed": true
+    },
+    {
+      "level": 7,
+      "id": "HDL2-07",
+      "title": "The three-porters foundry",
+      "actionCount": 52,
+      "counts": {
+        "movements": 39,
+        "clicks": 9,
+        "space": 4,
+        "undo": 0,
+        "resets": 0
+      },
+      "lateralExits": 2,
+      "frames": 64,
+      "completed": true
+    },
+    {
+      "level": 8,
+      "id": "HDL2-08",
+      "title": "The interlocked depot",
+      "actionCount": 148,
+      "counts": {
+        "movements": 117,
+        "clicks": 29,
+        "space": 2,
+        "undo": 0,
+        "resets": 0
+      },
+      "lateralExits": 2,
+      "frames": 164,
+      "completed": true
+    }
+  ],
+  "milestones": [
+    {
+      "level": 1,
+      "key": "plate-replacement",
+      "afterAction": 13,
+      "verified": true,
+      "actors": [
+        {
+          "id": "a",
+          "x": 1,
+          "y": 2,
+          "released": false
+        },
+        {
+          "id": "b",
+          "x": 3,
+          "y": 1,
+          "released": false
+        }
+      ],
+      "pressureCrate": "g2"
+    },
+    {
+      "level": 1,
+      "key": "both-actors-left",
+      "afterAction": 32,
+      "verified": true,
+      "actors": [
+        {
+          "id": "a",
+          "x": 1,
+          "y": 8,
+          "released": false
+        },
+        {
+          "id": "b",
+          "x": 3,
+          "y": 9,
+          "released": false
+        }
+      ],
+      "pressureCrate": "g2"
+    },
+    {
+      "level": 1,
+      "key": "single-actor-exchange",
+      "afterAction": 33,
+      "verified": true,
+      "actors": [
+        {
+          "id": "a",
+          "x": 1,
+          "y": 8,
+          "released": false
+        },
+        {
+          "id": "b",
+          "x": 9,
+          "y": 9,
+          "released": true
+        }
+      ],
+      "pressureCrate": "g2",
+      "exchangeEvidence": {
+        "actorId": "b",
+        "departure": {
+          "x": 3,
+          "y": 9,
+          "released": false,
+          "grips": [
+            {
+              "actorId": "b",
+              "crateId": "g1",
+              "side": "W",
+              "type": "push",
+              "x": 3,
+              "y": 9
+            }
+          ]
+        },
+        "arrival": {
+          "x": 9,
+          "y": 9,
+          "released": true
+        },
+        "automaticRelease": true,
+        "stationaryCratesUnchanged": true,
+        "stationaryCrates": [
+          {
+            "id": "g1",
+            "color": "green",
+            "x": 4,
+            "y": 9,
+            "handles": [
+              {
+                "side": "N",
+                "type": "push"
+              },
+              {
+                "side": "E",
+                "type": "push"
+              },
+              {
+                "side": "S",
+                "type": "push"
+              },
+              {
+                "side": "W",
+                "type": "push"
+              }
+            ]
+          },
+          {
+            "id": "g2",
+            "color": "green",
+            "x": 2,
+            "y": 2,
+            "handles": [
+              {
+                "side": "N",
+                "type": "pull"
+              },
+              {
+                "side": "E",
+                "type": "pull"
+              },
+              {
+                "side": "S",
+                "type": "pull"
+              },
+              {
+                "side": "W",
+                "type": "pull"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "closedGateHandleOverlaps": [
+    {
+      "level": 7,
+      "afterAction": 44,
+      "crate": "m1",
+      "handle": "N",
+      "gate": {
+        "x": 10,
+        "y": 7
+      },
+      "blocked": false
+    }
+  ],
+  "frameContract": {
+    "width": 64,
+    "height": 64,
+    "palette": [
+      0,
+      15
+    ],
+    "checkedFrames": 523,
+    "stableFramesChecked": 452,
+    "animatedObservations": 61,
+    "transientDurationMs": 160,
+    "stableDurationMs": 0
+  },
+  "witnessSha256": "faca01a44dfffff4ed1645b0d0ec406305c3c08ea325a0b8b489e175e08c6af9",
+  "finalState": "WIN",
+  "levelsCompleted": 8,
+  "creditProgression": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "totalActions": 451,
+  "focusedGateChecks": {
+    "level": 7,
+    "approach": [
+      1,
+      3,
+      1,
+      4,
+      4,
+      4,
+      1,
+      4,
+      2,
+      2,
+      5,
+      3,
+      2,
+      4,
+      4,
+      1,
+      4,
+      2
+    ],
+    "actorApproach": [
+      3,
+      2,
+      3,
+      2,
+      2,
+      4,
+      4
+    ],
+    "rejectedActorAction": 1,
+    "closedGate": {
+      "x": 10,
+      "y": 7
+    },
+    "freeHandleEntryAccepted": true,
+    "actorEntryRejected": true
+  },
+  "nativeFramesSha256": "0501577cbf6fde3821113e694fd881b1a4415667e413817712db2947917bfb69",
+  "elapsedMs": 358
+}

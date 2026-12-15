@@ -1,0 +1,126 @@
+{
+  "actions": 48,
+  "plans": 22,
+  "changes": {
+    "proof": 1,
+    "entered": 6,
+    "replaced": 13,
+    "transit": 23,
+    "carried": 41
+  },
+  "mismatches": [
+    34
+  ],
+  "layers": [
+    {
+      "after": 11,
+      "held": 4,
+      "selected": false,
+      "plate": [
+        14,
+        12,
+        12,
+        12,
+        14,
+        12,
+        6,
+        7,
+        11,
+        12,
+        12,
+        7,
+        7,
+        11,
+        11,
+        12,
+        6,
+        7,
+        11,
+        12,
+        14,
+        12,
+        12,
+        12,
+        14
+      ]
+    },
+    {
+      "after": 12,
+      "held": 4,
+      "selected": true,
+      "plate": [
+        14,
+        12,
+        12,
+        12,
+        14,
+        12,
+        6,
+        7,
+        11,
+        12,
+        12,
+        7,
+        0,
+        11,
+        11,
+        12,
+        6,
+        7,
+        11,
+        12,
+        14,
+        12,
+        12,
+        12,
+        14
+      ]
+    }
+  ],
+  "removals": [
+    {
+      "decision": 2,
+      "removal": "support",
+      "continued": false
+    },
+    {
+      "decision": 2,
+      "removal": "colour",
+      "continued": false
+    },
+    {
+      "decision": 2,
+      "removal": "mark",
+      "continued": false
+    }
+  ],
+  "terrain": {
+    "wall": 4,
+    "floor": 1,
+    "visible": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+    ],
+    "rim": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      14,
+      15,
+      19,
+      20,
+      21,
+      23,
+      24
+    ]
+  }
+}
