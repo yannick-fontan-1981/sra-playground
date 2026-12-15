@@ -1,0 +1,13 @@
+{
+  "engineSha256": "f348e36e7bb62558c881993ca32a5cd73cb2c574657dbd0db643e326a86108e5",
+  "status": "PASS",
+  "checks": 6,
+  "cases": [
+    "L1: transfer while holding, without release click; undo restores the grip",
+    "L7: actor on the pad leaves the held brown crate and the other two actors in place",
+    "Solo arrival beside a new handle stays detached until a successful walking step",
+    "Two centered actors swap while both held outside crates remain stationary",
+    "A centered actor has priority over the opposite crate crew; ordinary carriers keep holding",
+    "A failed exchange leaves positions, grips, rotation and undo history unchanged"
+  ]
+}

@@ -239,6 +239,11 @@ app.innerHTML = `
           </div>
 
           <aside class="control-column minimal-control-column">
+            <div id="hdl2-win-panel" class="native-win-panel" role="status" aria-live="polite" hidden>
+              <h3>WIN</h3>
+              <p id="hdl2-win-detail"></p>
+              <button class="primary-button" type="button" id="hdl2-win-restart">Restart from level 1</button>
+            </div>
             <div id="manual-panel" role="tabpanel" aria-labelledby="manual-tab" hidden>
               <div class="level-controls" aria-label="Level navigation">
                 <div class="level-picker">
@@ -2718,6 +2723,14 @@ function updateInterface(): void {
     : victory ? 'VICTORY' : 'Level complete';
   element('#win-continue-label').textContent = nextLevel ? 'Next level' : 'Restart from level 1';
   element<HTMLButtonElement>('#win-continue').disabled = !ready() || Boolean(agentState?.busy);
+  const hdl2Win = gameCode === 'HDL2' && observation?.state === 'WIN';
+  element('#hdl2-win-panel').hidden = !ready() || !hdl2Win;
+  if (hdl2Win && observation) {
+    element('#hdl2-win-detail').textContent = observation.levelsCompleted === observation.levelCount
+      ? `Campaign complete · ${observation.levelsCompleted} / ${observation.levelCount} levels.`
+      : `Practice level ${observation.level} completed.`;
+  }
+  element<HTMLButtonElement>('#hdl2-win-restart').disabled = !ready() || !hdl2Win || Boolean(agentState?.busy);
   element('#runtime-overlay').hidden = !failed && (!loading || gameCode === 'HDLE' || gameCode === 'HDL2' || gameCode === 'PRSM' || gameCode === 'RLAI' || gameCode === 'RSRV');
   element('#runtime-spinner').hidden = !loading;
   element<HTMLButtonElement>('#retry-button').hidden = !failed;
@@ -3257,7 +3270,7 @@ element<HTMLSelectElement>('#level-select').addEventListener('change', event => 
   const level = Number(select.value);
   void run(() => runtime.selectLevel(level), { control: 'selectLevel', announcement: `Level ${level} selected.` });
 });
-element('#win-continue').addEventListener('click', () => {
+function continueAfterWin(): void {
   if (!observation || !ready() || agentState?.busy) return;
   if (mode === 'agent') setMode('manual');
   if (hasNextLevel(observation)) {
@@ -3265,7 +3278,9 @@ element('#win-continue').addEventListener('click', () => {
     void run(() => runtime.selectLevel(level), { control: 'selectLevel', announcement: `Level ${level} selected.` });
   } else restart();
   focusCanvas();
-});
+}
+element('#win-continue').addEventListener('click', continueAfterWin);
+element('#hdl2-win-restart').addEventListener('click', continueAfterWin);
 const fullscreenButton = element<HTMLButtonElement>('#fullscreen-button');
 fullscreenButton.hidden = !document.fullscreenEnabled;
 fullscreenButton.addEventListener('click', () => {

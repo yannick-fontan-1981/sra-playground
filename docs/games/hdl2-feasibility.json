@@ -8,7 +8,7 @@
   "intermediateResets": 0,
   "blockedActions": 0,
   "modulesSha256": {
-    "engine.mjs": "66027e4b5122010de785c92da590b6c7d5dfb5c2ce05e98772b37a74a20ba18b",
+    "engine.mjs": "f348e36e7bb62558c881993ca32a5cd73cb2c574657dbd0db643e326a86108e5",
     "levels.mjs": "e42aea151520c5424e8f99dc9804e6f5fafc2eef60469a017b1dd974abe41121",
     "render.mjs": "735f554f2d232bbaf5985d54b30ae62356b9067074b55344139656480b03ec9c",
     "campaign.mjs": "2a3908768e5fff0242b875810fe7f2ee32c71b9269b2753e728d6b0150e13bff",
@@ -19,16 +19,16 @@
       "level": 1,
       "id": "HDL2-01",
       "title": "The replacement",
-      "actionCount": 52,
+      "actionCount": 51,
       "counts": {
         "movements": 45,
-        "clicks": 5,
+        "clicks": 4,
         "space": 2,
         "undo": 0,
         "resets": 0
       },
       "lateralExits": 0,
-      "frames": 57,
+      "frames": 56,
       "completed": true
     },
     {
@@ -190,7 +190,7 @@
     {
       "level": 1,
       "key": "single-actor-exchange",
-      "afterAction": 34,
+      "afterAction": 33,
       "verified": true,
       "actors": [
         {
@@ -206,7 +206,82 @@
           "released": true
         }
       ],
-      "pressureCrate": "g2"
+      "pressureCrate": "g2",
+      "exchangeEvidence": {
+        "actorId": "b",
+        "departure": {
+          "x": 3,
+          "y": 9,
+          "released": false,
+          "grips": [
+            {
+              "actorId": "b",
+              "crateId": "g1",
+              "side": "W",
+              "type": "push",
+              "x": 3,
+              "y": 9
+            }
+          ]
+        },
+        "arrival": {
+          "x": 9,
+          "y": 9,
+          "released": true
+        },
+        "automaticRelease": true,
+        "stationaryCratesUnchanged": true,
+        "stationaryCrates": [
+          {
+            "id": "g1",
+            "color": "green",
+            "x": 4,
+            "y": 9,
+            "handles": [
+              {
+                "side": "N",
+                "type": "push"
+              },
+              {
+                "side": "E",
+                "type": "push"
+              },
+              {
+                "side": "S",
+                "type": "push"
+              },
+              {
+                "side": "W",
+                "type": "push"
+              }
+            ]
+          },
+          {
+            "id": "g2",
+            "color": "green",
+            "x": 2,
+            "y": 2,
+            "handles": [
+              {
+                "side": "N",
+                "type": "pull"
+              },
+              {
+                "side": "E",
+                "type": "pull"
+              },
+              {
+                "side": "S",
+                "type": "pull"
+              },
+              {
+                "side": "W",
+                "type": "pull"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "closedGateHandleOverlaps": [
@@ -229,13 +304,13 @@
       0,
       15
     ],
-    "checkedFrames": 524,
-    "stableFramesChecked": 453,
+    "checkedFrames": 523,
+    "stableFramesChecked": 452,
     "animatedObservations": 61,
     "transientDurationMs": 160,
     "stableDurationMs": 0
   },
-  "witnessSha256": "580ea868a005223fe0085433f99d9b0dc4393af3c14b3d5feb3ba3a6846ab347",
+  "witnessSha256": "faca01a44dfffff4ed1645b0d0ec406305c3c08ea325a0b8b489e175e08c6af9",
   "finalState": "WIN",
   "levelsCompleted": 8,
   "creditProgression": [
@@ -248,7 +323,7 @@
     7,
     8
   ],
-  "totalActions": 452,
+  "totalActions": 451,
   "focusedGateChecks": {
     "level": 7,
     "approach": [
@@ -288,6 +363,6 @@
     "freeHandleEntryAccepted": true,
     "actorEntryRejected": true
   },
-  "nativeFramesSha256": "584e06b4c4341d42b994bde1caafb27586377c2a787e5f859c354b023fb6d8e6",
-  "elapsedMs": 236
+  "nativeFramesSha256": "a04f04f68f61ab19ecbfd4d4bfacc4ae8acea1655c19e89fcf4336f5e588683f",
+  "elapsedMs": 293
 }

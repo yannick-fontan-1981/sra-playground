@@ -106,7 +106,7 @@ class HDL2Engine {
     return this._state;
   }
 
-  /** Grips follow geometry unless an actor explicitly lets go. Selecting another actor preserves them. */
+  /** Grips follow geometry unless an actor is released. Selecting another actor preserves them. */
   getGrips(crateOrId, direction) {
     const crate = typeof crateOrId === 'object' && crateOrId !== null
       ? crateOrId : this._state.crates.find((c) => c.id === crateOrId);
@@ -406,13 +406,17 @@ class HDL2Engine {
       }
     }
     const stations = (this.level.mechanisms || []).filter((mechanism) => mechanism.kind === 'exchange');
+    // Standing on a station takes priority over holding a crate, even one
+    // on the other station. These actors travel alone and leave their grips.
+    const soloActors = new Set(this._state.actors.filter((actor) => stations.some((station) => sameCell(actor, station)))
+      .map((actor) => actor.id));
     const groups = stations.map((station, index) => {
       const crate = this._state.crates.find((item) => sameCell(item, station));
       const actor = this._state.actors.find((item) => sameCell(item, station));
       const destination = stations[1 - index];
       return {
         crateId: crate ? crate.id : null,
-        actorIds: crate ? [...new Set(this.getGrips(crate).map((grip) => grip.actorId))] : actor ? [actor.id] : [],
+        actorIds: crate ? [...new Set(this.getGrips(crate).map((grip) => grip.actorId).filter((actorId) => !soloActors.has(actorId)))] : actor ? [actor.id] : [],
         dx: destination.x - station.x,
         dy: destination.y - station.y
       };
@@ -425,8 +429,9 @@ class HDL2Engine {
           return this._blocked('mechanisms', 'An actor cannot travel with both exchange groups. Release one grip first.', exchangingCrates, [actorId], mechanisms);
         }
         actorOwners.add(actorId);
-        // An actor can intentionally let go by clicking it again. Keeping
-        // an outside grip during exchange must not silently drag that crate.
+        if (group.crateId == null) continue;
+        // A crate's carriers still have to release any outside crate. Solo
+        // actors release automatically without dragging their outside crates.
         const outside = this._state.crates.filter((crate) => !exchangingCrates.includes(crate.id)
           && this.getGrips(crate).some((grip) => grip.actorId === actorId));
         if (outside.length) {
@@ -445,6 +450,7 @@ class HDL2Engine {
         const actor = candidate.actors.find((item) => item.id === actorId);
         actor.x += group.dx;
         actor.y += group.dy;
+        if (group.crateId == null) actor.released = true;
         carriedActors.push(actor.id);
       }
     }
