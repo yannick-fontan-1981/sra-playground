@@ -1,0 +1,399 @@
+[
+  {
+    "code": "RLAI",
+    "reference": "dd896e9664bb37334e9f29aadd9b32d6d5bacec1",
+    "revision": "b0bf657f5aa762f1eb77e765cddb79774f51a7d8",
+    "prior": {
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "cefb86b9c3703a7ed330ed9541385a1618389f115612a75c220cf031770d490a"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "ad51f92d729c277a208b1d41a0994c91d42d4fd0a85bd855cbf5e7027fd84eaf"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "fe5b0347ffe06101a00a26e8611690757a49aa07c82bb6b42c3f44198ec21605"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "974d725e130c6513c87d5f9bf8e86768697151713a6c47b6968f480617ab8787"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "0207672587ed3b68c7c484e37e662d81a759dfaaa4329be34bfeca0511050582"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67"
+        }
+      ]
+    },
+    "current": {
+      "levels": [
+        {
+          "level": 1,
+          "actions": 2,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 2,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 3,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 3,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 3,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 3,
+          "limit": 50,
+          "won": true
+        }
+      ]
+    },
+    "commands": [
+      "ACTION6:54,39",
+      "ACTION6:24,54",
+      "ACTION6:9,54",
+      "ACTION6:39,54",
+      "ACTION6:54,39",
+      "ACTION6:9,54",
+      "ACTION6:39,39",
+      "ACTION6:39,54",
+      "ACTION6:54,39",
+      "ACTION6:24,39",
+      "ACTION6:24,39",
+      "ACTION6:24,54",
+      "ACTION6:54,39",
+      "ACTION6:54,39",
+      "ACTION6:9,39",
+      "ACTION6:9,54"
+    ]
+  },
+  {
+    "code": "RSRV",
+    "reference": "dd896e9664bb37334e9f29aadd9b32d6d5bacec1",
+    "revision": "b0bf657f5aa762f1eb77e765cddb79774f51a7d8",
+    "prior": {
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "e780f64e770dd1ec11586d558b94f9eabecc12960f3ab4532f0f9879a09d1d7d"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 2,
+          "limit": 80,
+          "hash": "a70d9a972e4555d6c73c0a8805066a63b1f5161fc707096e0966a09cb0edba61"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "5282b27a3f5dad040ba4c4692fb0dfbbe5794c91ff5eadbe58066ad2abbf2857"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "2f5d71e891f1acd13d37173f292ae9fac71a01e3ff3409493be0714be148c7b6"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 4,
+          "limit": 80,
+          "hash": "f92e0ba93737f498cd964f0f771f80639c72a2e7456d90d8005a3961c3aeb56a"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 4,
+          "limit": 80,
+          "hash": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5"
+        }
+      ]
+    },
+    "current": {
+      "levels": [
+        {
+          "level": 1,
+          "actions": 2,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 2,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 3,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 3,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 4,
+          "limit": 50,
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 4,
+          "limit": 50,
+          "won": true
+        }
+      ]
+    },
+    "commands": [
+      "ACTION6:40,8",
+      "ACTION6:40,23",
+      "ACTION6:40,23",
+      "ACTION6:40,38",
+      "ACTION6:40,8",
+      "ACTION6:55,8",
+      "ACTION6:40,53",
+      "ACTION6:40,23",
+      "ACTION6:40,38",
+      "ACTION6:40,53",
+      "ACTION6:40,8",
+      "ACTION6:55,23",
+      "ACTION6:55,38",
+      "ACTION6:55,8",
+      "ACTION6:40,8",
+      "ACTION6:40,23",
+      "ACTION6:55,38",
+      "ACTION6:55,8"
+    ]
+  },
+  {
+    "code": "SS10",
+    "reference": "2feae02f3f35ee55c2fca16418a434a1d0a0f8df",
+    "revision": "b0bf657f5aa762f1eb77e765cddb79774f51a7d8",
+    "prior": {
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "limit": 160,
+          "actions": 73,
+          "hash": "10d53e59852f376b55dc970b2e283651c05f158e773135089e59f6d09710e253",
+          "tickets": "4595e1b98e42196d4cbebb8f3f2c229bd32ce53fb1f5ec82017fa0b9c037629b"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "limit": 160,
+          "actions": 61,
+          "hash": "aef1756ccbf3eab272876a73e6585f3dd59d56b59b280448be63b06837f3efb5",
+          "tickets": "64a518ecd93161d81c70964dd103120a34d3ca31af92cfdbe6f3b33a30a2d563"
+        }
+      ]
+    },
+    "current": {
+      "levels": [
+        {
+          "level": 1,
+          "actions": 73,
+          "limit": 150,
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 61,
+          "limit": 150,
+          "won": true
+        }
+      ]
+    },
+    "commands": [
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION2",
+      "ACTION1",
+      "ACTION6:12,45",
+      "ACTION4",
+      "ACTION6:27,24",
+      "ACTION4",
+      "ACTION6:15,45",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION1",
+      "ACTION6:30,24",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION6:6,39",
+      "ACTION4",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION6:24,45",
+      "ACTION3",
+      "ACTION3",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION2",
+      "ACTION3",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION4",
+      "ACTION6:24,42",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION5",
+      "ACTION6:18,24",
+      "ACTION3",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION6:18,36",
+      "ACTION3",
+      "ACTION1",
+      "ACTION3",
+      "ACTION2",
+      "ACTION6:15,39",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION6:12,36",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION2",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION4",
+      "ACTION2",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION1",
+      "ACTION4",
+      "ACTION6:36,39",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION2",
+      "ACTION4"
+    ]
+  }
+]

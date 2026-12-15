@@ -256,7 +256,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10B · Attribution des marques](rs10b/README.md)** · P03 partage le contrôle d’appartenance. C01 départage les sites et C03 vérifie les points reflétés. CLRS conserve six niveaux en 84 gestes, R11L six en 97 et HDLE trois en 208. Trois retraits ciblés font perdre le premier crédit. Une preuve de mouvement contradictoire n’entre plus dans la mémoire.
 
-**Priorité · RS-10C** · P07. Identifier ce que le moteur sait encore après un détour. Suivre le premier geste qui réemploie la preuve et retirer le souvenir indépendamment du retour.
+**[RS-10C · Le savoir après annulation](rs10c/README.md)** · P07 contrôle la provenance C24 de vingt reprises. Après le même retour physique, oublier la réponse fait perdre 17 salles sur 19 et allonge de deux gestes les deux autres. Sur SS10 L2, le test forcé et l’annulation prennent 85 gestes avec mémoire. L’oubli conduit au plafond de 150. La sortie ordinaire garde ses 61 gestes.
+
+**Priorité · RS-10D** · P27. Mesurer séparément la valeur de poursuivre, de revenir et de conserver le savoir. Étudier une restauration incertaine et le risque de retenter sans apprendre.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

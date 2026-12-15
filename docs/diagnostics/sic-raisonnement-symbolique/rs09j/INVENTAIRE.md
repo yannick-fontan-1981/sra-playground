@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**28 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 4 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**29 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 3 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P04 · Restauration | oui | C17, C04 | Vérifier le retour de l’acteur, des charges et du contrôle avant de répéter une expérience. |
 | P05 · Prémisse commune | oui | C24, C15 | Retirer une source et toutes ses copies dans deux stratégies de la même décision. |
 | P06 · Possibilité créée | oui | C09, C26 | Établir quelle opération nouvelle devient admissible et contrôler son premier effet. |
-| P07 · Information conservée | ouvert | C13, C24 | Rétablir la scène et comparer le coût avec et sans le fait appris pendant le détour. |
+| P07 · Information conservée | oui | C13, C24 | Rétablir la scène et comparer le coût avec et sans le fait appris pendant le détour. |
 | P08 · Transfert de rôle | oui | C20, C24 | Changer la forme et les commandes. Vérifier le réemploi au premier geste utile et la révision locale. |
 | P09 · Étapes | oui | C24, C21 | Distinguer le choix d’un acteur, la préparation et l’intervention sur le même plan interrompu. |
 | P10 · Obligation créée | oui | C02, C28, C10 | Provoquer un besoin par sa propre action, puis vérifier que le besoin expire au retour adéquat. |
@@ -103,5 +103,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09Z · P31, C10 et C24](../rs09z/README.md) · VOIS garde ses 196 gestes avec 61 décisions contre 74. SS08 et SS09 séparent les premières mesures des répétitions. SS09 change trois commandes en L1 et reconnaît une arrivée utile au dernier geste de L8.
 - [10A · P20 et C13](../rs10a/README.md) · DICO conserve 6 niveaux en 52 gestes. Retirer le contraste bloque au cinquième après 212 gestes. Sur RLAI et RSRV, cinq départs perdent une garantie de suite commune ou adaptative sans changer le premier geste.
 - [10B · P03, C01 et C03](../rs10b/README.md) · CLRS et R11L conservent douze niveaux. Le retrait de C01 bloque le premier niveau des deux jeux et celui de C03 bloque le départ de R11L. HDLE distingue le motif fixe au geste 140.
+- [10C · P07, C13, C24 et C25](../rs10c/README.md) · Vingt reprises s’appuient sur 41 observations. Dans les contrôles, l’oubli de la réponse entraîne 17 échecs sur 19 salles et fait répéter le retrait sur SS10 L2.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

@@ -1,4 +1,4 @@
-# Revue des 4 opérations ouvertes et des 28 calculs partagés
+# Revue des 3 opérations ouvertes et des 29 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -6,7 +6,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 | Opération | Preuve disponible | Décision |
 |---|---|---|
-| P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
 | P27 · Option d’annulation | [SS10 L2](../rs05k5/README.md) · Après le test, l’annulation économise 29 gestes face à la réparation. | Séparer la valeur du retour de la valeur du test. |
@@ -21,6 +20,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P04 · Restauration | [09P](../rs09p/README.md) vérifie les conditions de l’essai, la disponibilité et l’effet de sa commande témoin. REGN distingue trois effets reproduits après une inversion, trois retours sans témoin, et un contrôle préparé. SKBN refuse les trois restaurations de charge. La portée est limitée aux propriétés explicitement déclarées. |
 | P05 · Prémisse commune | [09T](../rs09t/README.md) suit les lectures des recommandations et des prédictions. Sur cinq jeux, dix accords C15 avec une seule source et 27 retraits qui font perdre un appui nécessaire. Voir aussi les [retraits de SS15](../rs08p/README.md). |
 | P06 · Possibilité créée | [SS10](../rs05k4/README.md) et [HANO](../rs06v/README.md) ont préparé le contrôle des appuis. [08S](../rs08s/README.md) relie une condition nouvellement satisfaite à une interaction dans deux familles. Le passage au lecteur de compartiments conserve ses preuves et la mesure directionnelle change sur SS15. Le bénéfice global reste à démontrer. |
+| P07 · Information conservée | [10C](../rs10c/README.md) · La mémoire après retour exige les sources de chaque prémisse. Vingt réemplois contrôlés sur les compteurs et le circuit. La stabilité d’une règle cachée après annulation reste une hypothèse. |
 | P08 · Transfert de rôle | [SNAR](../rs05k6/README.md) et [08O](../rs08o/README.md) ont préparé la réapplication hors ligne. [08P](../rs08p/README.md) et [08Q](../rs08q/README.md) transmettent les preuves dans une famille. [08R](../rs08r/README.md) partage la réattribution entre les commandes ponctuelles et les projections, avec deux tests locaux sur UPST et deux sur SS13 et SS15. Parité avec la règle directe informée. [08X](../rs08x/README.md) transporte trois effets de SS15 L4 à L5. Les six observations d’origine sont référencées dans les tickets. Les conditions physiques restent propres aux lecteurs. |
 | P09 · Étapes | [09S](../rs09s/README.md) sépare 58 sélections et huit validations de SB26, 57 préparations de COLM et 107 transactions. Le retrait du changement daté ou de sa provenance empêche de réemployer le rôle dans les dix séries de SB26. |
 | P10 · Obligation créée | [09X](../rs09x/README.md) · Une intervention mesurée ouvre un besoin daté. Vingt décisions réutilisent les preuves sous C28, même quand la pile est vide. Dix obligations sont levées sur leur retour physique. Le retrait conjoint des deux gestes conserve la place dans six cas et échoue dans les dix cas à commandes restantes constantes. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-10B](../rs10b/README.md) vérifie l’appartenance des signes. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Question de P07, quel savoir reste utilisable après un détour ou un retour ?
+[RS-10C](../rs10c/README.md) vérifie la conservation du savoir. P27 évaluera ce que vaut une annulation si la reprise de la preuve ou le retour lui-même échouent. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes.
 
 ## Protocole antérieur de la relève
 
