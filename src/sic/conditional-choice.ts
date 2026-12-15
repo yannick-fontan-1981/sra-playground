@@ -151,6 +151,27 @@ export function compareReturns(
     ...(trial ? { trial } : {}),
   };
 }
+// The return decision and the learner must agree on what identifies the model.
+export function measuredContrast(
+  prior: Belief,
+  projection: ExperimentProjection | undefined,
+  checked: ReturnType<typeof compareReturns>,
+) {
+  const model = checked.belief?.models[0];
+  return projection?.contrast &&
+    model !== undefined &&
+    checked.belief?.models.length === 1 &&
+    checked.trial?.joint?.length === 1 &&
+    checked.trial.joint[0] === model &&
+    prior.models.length > 1 &&
+    projection.contrast.models.includes(model)
+    ? model
+    : undefined;
+}
+export const conditionalReadings = (before: string, after: string) => [
+  { claim: 'alternatives', source: before },
+  { claim: 'response', source: after },
+];
 export const freshBelief = (): Belief => ({ models: [0, 1], proof: [] });
 type Value = { wins: number; cost: number };
 const better = (a: Value, b: Value) => a.wins > b.wins || (a.wins === b.wins && a.cost < b.cost);
@@ -387,8 +408,29 @@ export function assessExperiment(
   budget: number,
   available: boolean,
   sameEpisode: boolean,
+  receipt?: { projection?: ExperimentProjection; action: string; priorImage: string; returnedImage: string },
 ) {
-  const { belief, verdicts } = compareReturns(scene, index, prior, next, before, after);
+  const checked = compareReturns(
+    scene,
+    index,
+    prior,
+    next,
+    before,
+    after,
+    receipt?.projection ? { projection: receipt.projection, action: receipt.action } : undefined,
+  );
+  const { belief, verdicts } = checked;
+  const detour = receipt && {
+    before,
+    after,
+    priorImage: receipt.priorImage,
+    returnedImage: receipt.returnedImage,
+    executed: receipt.action,
+    uses:
+      measuredContrast(prior, receipt.projection, checked) === undefined
+        ? []
+        : conditionalReadings(before, after),
+  };
   const route = (s: Scene | undefined, n: number) => {
     if (!s || !sameEpisode || !belief || belief.models.length !== 1 || n < 1 || !s.offers.length)
       return { wins: 0, cost: 0 };
@@ -396,6 +438,7 @@ export function assessExperiment(
     return { wins, cost };
   };
   return reviewUndo({
+    ...(detour ? { detour } : {}),
     available,
     sameEpisode,
     before,

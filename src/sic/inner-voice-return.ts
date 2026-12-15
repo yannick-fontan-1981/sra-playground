@@ -1,5 +1,5 @@
 import { review } from './inner-voice-common.ts';
-import { traceReadings, type ReadingUse } from './inner-voice-lineage.ts';
+import { distinctPremises, traceReadings, type ReadingUse } from './inner-voice-lineage.ts';
 
 // Compare only routes to the SAME useful state. The caller supplies the cost
 // of reaching it, including setup / reselection. A recovery control is extra.
@@ -80,8 +80,7 @@ export function recoverInference(
     claim,
     source: source && declared.has(source) ? source : null,
   }));
-  const responseClaims = new Set(uses.filter((u) => u.source === at.observed).map((u) => u.claim));
-  if (!uses.some((u) => !responseClaims.has(u.claim))) return;
+  if (!distinctPremises(uses, at.observed)) return;
   const trace = traceReadings(at.restored, uses, without);
   if (trace.unresolved.length) return;
   const roots = new Set(trace.evidence.map((e) => e.source));

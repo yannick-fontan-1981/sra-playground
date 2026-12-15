@@ -8,6 +8,8 @@ import {
   readChoices,
   rankChoices,
   compareReturns,
+  measuredContrast,
+  conditionalReadings,
   assessExperiment,
   freshBelief,
   type Belief,
@@ -63,10 +65,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         return entry;
       const recovered = recoverInference(
         { kind: 'relation', scope: result.scope, verdict: 'confirmed', refs: belief.proof },
-        [
-          { claim: 'alternatives', source: result.source },
-          { claim: 'response', source: result.after },
-        ],
+        conditionalReadings(result.source, result.after),
         {
           observed: observed.observation_ref,
           restored: restored.observation_ref,
@@ -243,6 +242,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           before.level_epoch === after.level_epoch &&
           before.levels_completed === after.levels_completed &&
           before.state === after.state;
+        const command = p.actions[i]!;
         const undoReview = assessExperiment(
           leg.scene,
           leg.ranking.chosen.index,
@@ -253,6 +253,12 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           p.budget - i - 1,
           undoAvailable === true,
           same,
+          {
+            projection: i === 0 ? leg.ranking.chosen.projection : undefined,
+            action: command.action_ref + ':' + command.data.x + ',' + command.data.y,
+            priorImage: before.frame_hash,
+            returnedImage: after.frame_hash,
+          },
         );
         return {
           matched: null,
@@ -290,17 +296,10 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           ? { projection, action: command.action_ref + ':' + command.data.x + ',' + command.data.y }
           : undefined,
       );
-      const model = checked.belief?.models[0];
-      const contrast =
-        projection?.contrast &&
-        model !== undefined &&
-        checked.belief?.models.length === 1 &&
-        checked.trial?.joint?.length === 1 &&
-        checked.trial.joint[0] === model &&
-        p.belief.models.length > 1 &&
-        projection.contrast.models.includes(model)
-          ? { source: before.observation_ref, scope: scope(before), model, after: after.observation_ref }
-          : undefined;
+      const model = measuredContrast(p.belief, projection, checked);
+      const contrast = model !== undefined
+        ? { source: before.observation_ref, scope: scope(before), model, after: after.observation_ref }
+        : undefined;
       memory = boundary
         ? undefined
         : {

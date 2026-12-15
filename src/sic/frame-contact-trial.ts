@@ -288,7 +288,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
           if(controls && pressureMemory && result.measured && follow.choice.pressure?.kind==='contrast' &&
              index===follow.choice.steps.length-1 && result.verdict.matched===true){
             const returnReview=pressureReturnOptions(pressureMemory,follow.circuit!,before,after,rows,next,
-              result.measured,undoAvailable===true,controls.reset,controls.budget);
+              result.measured,undoAvailable===true,controls.reset,controls.budget,follow.choice.steps[index]!.action);
             if(returnReview)return {...result.verdict,seal_prefix:true,returnReview};
           }
           return result.verdict;

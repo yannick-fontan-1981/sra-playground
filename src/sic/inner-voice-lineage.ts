@@ -6,6 +6,13 @@ export type ReadingUse = {
   source?: string | null;
 };
 
+// A replayable inference needs a premise that precedes the response.
+// Two alternative readings for one claim do not establish both roles.
+export function distinctPremises(uses: readonly ReadingUse[], observed: string) {
+  const responseClaims = new Set(uses.filter((u) => u.source === observed).map((u) => u.claim));
+  return responseClaims.size > 0 && uses.some((u) => !responseClaims.has(u.claim));
+}
+
 // P05. Each row is one way of grounding a conclusion in a reading.
 // Several different readings for the same claim are alternatives. Repeated
 // uses of a reading share one root, even when they have different names.
