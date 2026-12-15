@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**31 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 1 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**32 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les associations ci-dessous sont des expériences proposées. Le partage du calcul ne suffit pas à établir son effet sur une décision.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P22 · Synchronisation | oui | C12, C23 | Déplacer l’arrivée d’un instant avant et après la fenêtre prévue, sans changer la géométrie. |
 | P23 · Réaction | oui | C16, C22 | Prédire quel partenaire réagit. Distinguer réaction provoquée et simple mouvement concomitant. |
 | P24 · Histoires compatibles | oui | C11, C15 | Garder séparés deux historiques de même image qui prévoient des suites différentes. |
-| P25 · Effet tardif | ouvert | C12, C11 | Rattacher le retour retardé à la bonne impulsion en présence de deux causes candidates. |
+| P25 · Effet tardif | oui | C12, C11 | Rattacher le retour retardé à la bonne impulsion en présence de deux causes candidates. |
 | P26 · Réfutation locale | oui | C13, C20 | Contredire une seule propriété. Garder les autres preuves quand le sujet est retrouvé. |
 | P27 · Option d’annulation | oui | C17, C24 | Comparer annulation, réparation et abandon à information conservée égale. |
 | P28 · Interruption | oui | C24, C28 | Vérifier que l’interruption suspend le plan sans transformer une absence de témoin en réfutation. |
@@ -106,5 +106,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10C · P07, C13, C24 et C25](../rs10c/README.md) · Vingt reprises s’appuient sur 41 observations. Dans les contrôles, l’oubli de la réponse entraîne 17 échecs sur 19 salles et fait répéter le retrait sur SS10 L2.
 - [10D · P27, C17 et C24](../rs10d/README.md) · Les 622 arbitrages retrouvent les coûts et décisions de la règle directe informée. Les 20 annulations sont confirmées dans le service, ainsi que les deux retraits. Dans SS10 le trajet de réparation remplace le retour si la preuve manque.
 - [10E · P24 et C12](../rs10e/README.md) · À rythme identique le retrait de la phase arrête SIGN en L4 et SMLP en L5. Avec la phase, les douze niveaux gardent leurs 330 gestes.
+- [10F · P25, C11 et C24](../rs10f/README.md) · Les 75 lectures qualifiées relient 25 placements et 69 contributions antérieures à leurs origines. Le retrait d’une preuve coûte cinq gestes à MOTO et bloque WEAV L2 dans son budget.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

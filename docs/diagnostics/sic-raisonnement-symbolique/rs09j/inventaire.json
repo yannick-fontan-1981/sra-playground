@@ -1655,7 +1655,7 @@
     {
       "id": "P25",
       "name": "Effet tardif",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C12",
         "C11"

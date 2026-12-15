@@ -1,6 +1,6 @@
 # SIC · Des relations visibles à une décision qui s’explique
 
-**Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
+**Feuille de route commune mise à jour le 15 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
 ## Cap de recherche après RS-09G
 
@@ -262,7 +262,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10E · Histoires compatibles](rs10e/README.md)** · P24 et C12 gardent les 330 gestes des douze niveaux de SIGN et SMLP. En conservant le rythme et en retirant la phase, les parcours s’arrêtent en L4 et L5.
 
-**Priorité · RS-10F** · P25. Rattacher une conséquence tardive à ses preuves. Distinguer les préparations conjointes des causes encore en concurrence.
+**[RS-10F · Les contributions à un effet retardé](rs10f/README.md)** · P25 porte à 32 le nombre de principes disposant d’un calcul partagé. Sur les deux parcours, le retrait d’une origine coûte cinq gestes sur MOTO et empêche de finir WEAV L2 dans le budget. Les douze niveaux gardent leurs 256 gestes avec les preuves.
+
+**Priorité · RS-10G** · Pour chacune des 28 cohérences, vérifier le passage des relations visibles à la décision et les interventions qui en changent le résultat. Employer les 32 principes pour traiter d’abord les lacunes de preuve et d’arbitrage.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -1,0 +1,1394 @@
+[
+  {
+    "code": "MOTO",
+    "revision": "b8f30afb339b0c7544a83ea64202c8d784ee0a10",
+    "authority": 62,
+    "actions": 62,
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "trace": "dade4a206bfd47ed65e9a288d53a24b3ac396acd64afe9ef9dc6c2895f2b5c2f",
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 6,
+        "limit": 80,
+        "hash": "f1b25c0dc6a07cdb445d0f68b3e29242b52ca6483076b16fb165b88c6355f7d7"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 8,
+        "limit": 80,
+        "hash": "dd45375f9c5dc134f010d16f3468758f26b7d106b899b8a05c3f64d300c5b236"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 10,
+        "limit": 80,
+        "hash": "3a64ae08e7866adba3e4cbf41ddef51371281f9e8fef5384420fcb0be90f83a0"
+      },
+      {
+        "level": 4,
+        "won": true,
+        "actions": 12,
+        "limit": 80,
+        "hash": "c212e89c663e69da7cc266a2c1a6d3acdaa5460509526559833d22f4d6493510"
+      },
+      {
+        "level": 5,
+        "won": true,
+        "actions": 12,
+        "limit": 80,
+        "hash": "050a7c1997679e6e36fde3d8a91a72a045e8497a5b8787fe8aa37a509331b133"
+      },
+      {
+        "level": 6,
+        "won": true,
+        "actions": 14,
+        "limit": 24,
+        "hash": "dade4a206bfd47ed65e9a288d53a24b3ac396acd64afe9ef9dc6c2895f2b5c2f"
+      }
+    ],
+    "ceilings": [
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      39000
+    ],
+    "effects": [
+      [
+        5,
+        null,
+        0,
+        null,
+        12,
+        0,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 34,
+          "y": 30
+        },
+        4,
+        [
+          31,
+          27,
+          37,
+          33
+        ],
+        1,
+        0,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 22,
+          "y": 42
+        },
+        26,
+        [
+          19,
+          27,
+          37,
+          45
+        ],
+        1,
+        0,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 50,
+          "y": 18
+        },
+        8,
+        [
+          19,
+          15,
+          53,
+          45
+        ],
+        1,
+        0,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 30,
+          "y": 18
+        },
+        26,
+        [
+          27,
+          15,
+          53,
+          21
+        ],
+        1,
+        0,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        745,
+        [
+          2,
+          4,
+          63,
+          62
+        ],
+        32,
+        1,
+        "P02",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        0,
+        null,
+        11,
+        1,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 42,
+          "y": 46
+        },
+        4,
+        [
+          39,
+          43,
+          45,
+          49
+        ],
+        1,
+        1,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 54,
+          "y": 34
+        },
+        26,
+        [
+          39,
+          31,
+          57,
+          49
+        ],
+        1,
+        1,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 58,
+          "y": 26
+        },
+        7,
+        [
+          51,
+          23,
+          61,
+          37
+        ],
+        1,
+        1,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 50,
+          "y": 42
+        },
+        24,
+        [
+          47,
+          23,
+          61,
+          45
+        ],
+        1,
+        1,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 54,
+          "y": 30
+        },
+        7,
+        [
+          47,
+          27,
+          57,
+          45
+        ],
+        1,
+        1,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 54,
+          "y": 10
+        },
+        50,
+        [
+          51,
+          7,
+          57,
+          33
+        ],
+        1,
+        1,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        1018,
+        [
+          0,
+          4,
+          63,
+          62
+        ],
+        28,
+        2,
+        "P02",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        0,
+        null,
+        11,
+        2,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 6,
+          "y": 6
+        },
+        4,
+        [
+          3,
+          3,
+          9,
+          9
+        ],
+        1,
+        2,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 22,
+          "y": 18
+        },
+        26,
+        [
+          3,
+          3,
+          25,
+          21
+        ],
+        1,
+        2,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 26,
+          "y": 22
+        },
+        7,
+        [
+          19,
+          15,
+          29,
+          25
+        ],
+        1,
+        2,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 14,
+          "y": 34
+        },
+        25,
+        [
+          11,
+          19,
+          29,
+          37
+        ],
+        1,
+        2,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 30,
+          "y": 50
+        },
+        8,
+        [
+          11,
+          31,
+          33,
+          53
+        ],
+        1,
+        2,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 18,
+          "y": 42
+        },
+        26,
+        [
+          15,
+          39,
+          33,
+          53
+        ],
+        1,
+        2,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 50,
+          "y": 46
+        },
+        8,
+        [
+          15,
+          39,
+          53,
+          49
+        ],
+        1,
+        2,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 30,
+          "y": 34
+        },
+        50,
+        [
+          27,
+          31,
+          53,
+          49
+        ],
+        1,
+        2,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        1067,
+        [
+          0,
+          0,
+          55,
+          62
+        ],
+        37,
+        3,
+        "P02",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        0,
+        null,
+        12,
+        3,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 6,
+          "y": 38
+        },
+        4,
+        [
+          3,
+          35,
+          9,
+          41
+        ],
+        1,
+        3,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 22,
+          "y": 34
+        },
+        26,
+        [
+          3,
+          31,
+          25,
+          41
+        ],
+        1,
+        3,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 18,
+          "y": 38
+        },
+        8,
+        [
+          15,
+          31,
+          25,
+          41
+        ],
+        1,
+        3,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 34,
+          "y": 34
+        },
+        26,
+        [
+          15,
+          31,
+          37,
+          41
+        ],
+        1,
+        3,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 26,
+          "y": 34
+        },
+        8,
+        [
+          23,
+          31,
+          37,
+          37
+        ],
+        1,
+        3,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 14,
+          "y": 26
+        },
+        26,
+        [
+          11,
+          23,
+          29,
+          37
+        ],
+        1,
+        3,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 46,
+          "y": 34
+        },
+        8,
+        [
+          11,
+          23,
+          49,
+          37
+        ],
+        1,
+        3,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 46,
+          "y": 18
+        },
+        50,
+        [
+          43,
+          15,
+          49,
+          37
+        ],
+        1,
+        3,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 42,
+          "y": 50
+        },
+        8,
+        [
+          39,
+          15,
+          49,
+          53
+        ],
+        1,
+        3,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 34,
+          "y": 10
+        },
+        50,
+        [
+          31,
+          7,
+          45,
+          53
+        ],
+        1,
+        3,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        1149,
+        [
+          4,
+          0,
+          59,
+          62
+        ],
+        47,
+        4,
+        "P02",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        0,
+        null,
+        12,
+        4,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 38,
+          "y": 26
+        },
+        4,
+        [
+          35,
+          23,
+          41,
+          29
+        ],
+        1,
+        4,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 30,
+          "y": 14
+        },
+        26,
+        [
+          27,
+          11,
+          41,
+          29
+        ],
+        1,
+        4,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 18,
+          "y": 50
+        },
+        8,
+        [
+          15,
+          11,
+          33,
+          53
+        ],
+        1,
+        4,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 22,
+          "y": 50
+        },
+        24,
+        [
+          15,
+          47,
+          25,
+          53
+        ],
+        1,
+        4,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 10,
+          "y": 30
+        },
+        8,
+        [
+          7,
+          27,
+          25,
+          53
+        ],
+        1,
+        4,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 14,
+          "y": 38
+        },
+        26,
+        [
+          7,
+          27,
+          17,
+          41
+        ],
+        1,
+        4,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 38,
+          "y": 42
+        },
+        8,
+        [
+          11,
+          35,
+          41,
+          45
+        ],
+        1,
+        4,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 26,
+          "y": 22
+        },
+        26,
+        [
+          23,
+          19,
+          41,
+          45
+        ],
+        1,
+        4,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 38,
+          "y": 18
+        },
+        8,
+        [
+          23,
+          15,
+          41,
+          25
+        ],
+        1,
+        4,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 42,
+          "y": 22
+        },
+        48,
+        [
+          35,
+          15,
+          45,
+          25
+        ],
+        1,
+        4,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        1392,
+        [
+          0,
+          0,
+          59,
+          62
+        ],
+        47,
+        5,
+        "P02",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        0,
+        null,
+        11,
+        5,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 14,
+          "y": 50
+        },
+        4,
+        [
+          11,
+          47,
+          17,
+          53
+        ],
+        1,
+        5,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 26,
+          "y": 34
+        },
+        25,
+        [
+          11,
+          31,
+          29,
+          53
+        ],
+        1,
+        5,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 30,
+          "y": 30
+        },
+        7,
+        [
+          23,
+          27,
+          33,
+          37
+        ],
+        1,
+        5,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 34,
+          "y": 18
+        },
+        26,
+        [
+          27,
+          15,
+          37,
+          33
+        ],
+        1,
+        5,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 54,
+          "y": 30
+        },
+        8,
+        [
+          31,
+          15,
+          57,
+          33
+        ],
+        1,
+        5,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 42,
+          "y": 26
+        },
+        26,
+        [
+          39,
+          23,
+          57,
+          33
+        ],
+        1,
+        5,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 46,
+          "y": 42
+        },
+        8,
+        [
+          39,
+          23,
+          49,
+          45
+        ],
+        1,
+        5,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 18,
+          "y": 46
+        },
+        26,
+        [
+          15,
+          39,
+          49,
+          49
+        ],
+        1,
+        5,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 18,
+          "y": 6
+        },
+        8,
+        [
+          15,
+          3,
+          21,
+          49
+        ],
+        1,
+        5,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 18,
+          "y": 18
+        },
+        50,
+        [
+          15,
+          3,
+          21,
+          21
+        ],
+        1,
+        5,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 54,
+          "y": 34
+        },
+        8,
+        [
+          15,
+          15,
+          57,
+          37
+        ],
+        1,
+        5,
+        "P05",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        6,
+        {
+          "x": 54,
+          "y": 18
+        },
+        50,
+        [
+          51,
+          15,
+          57,
+          37
+        ],
+        1,
+        5,
+        "P07",
+        "sic_arrange_turn_posts"
+      ],
+      [
+        5,
+        null,
+        51,
+        [
+          1,
+          8,
+          57,
+          62
+        ],
+        56,
+        6,
+        "P02",
+        "sic_arrange_turn_posts"
+      ]
+    ],
+    "durations": [
+      3515,
+      3737,
+      4731,
+      5479,
+      5254,
+      8108
+    ],
+    "commands": [
+      "ACTION5",
+      "ACTION6:34,30",
+      "ACTION6:22,42",
+      "ACTION6:50,18",
+      "ACTION6:30,18",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:42,46",
+      "ACTION6:54,34",
+      "ACTION6:58,26",
+      "ACTION6:50,42",
+      "ACTION6:54,30",
+      "ACTION6:54,10",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:6,6",
+      "ACTION6:22,18",
+      "ACTION6:26,22",
+      "ACTION6:14,34",
+      "ACTION6:30,50",
+      "ACTION6:18,42",
+      "ACTION6:50,46",
+      "ACTION6:30,34",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:6,38",
+      "ACTION6:22,34",
+      "ACTION6:18,38",
+      "ACTION6:34,34",
+      "ACTION6:26,34",
+      "ACTION6:14,26",
+      "ACTION6:46,34",
+      "ACTION6:46,18",
+      "ACTION6:42,50",
+      "ACTION6:34,10",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:38,26",
+      "ACTION6:30,14",
+      "ACTION6:18,50",
+      "ACTION6:22,50",
+      "ACTION6:10,30",
+      "ACTION6:14,38",
+      "ACTION6:38,42",
+      "ACTION6:26,22",
+      "ACTION6:38,18",
+      "ACTION6:42,22",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:14,50",
+      "ACTION6:26,34",
+      "ACTION6:30,30",
+      "ACTION6:34,18",
+      "ACTION6:54,30",
+      "ACTION6:42,26",
+      "ACTION6:46,42",
+      "ACTION6:18,46",
+      "ACTION6:18,6",
+      "ACTION6:18,18",
+      "ACTION6:54,34",
+      "ACTION6:54,18",
+      "ACTION5"
+    ],
+    "delta": {
+      "order": 7,
+      "level": 2,
+      "gesture": 1,
+      "with": "ACTION6:42,46",
+      "without": "ACTION5",
+      "family": "sic_arrange_turn_posts"
+    },
+    "cuts": [
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:4aa234999f7a4d1b",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:d931b706d32c8027",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:829af8ce55185553",
+        "preferred": "arrangement"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a0fa0cc8c9657a65",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:c83742a3cf6a63fd",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:d93894565f8aa843",
+        "preferred": "arrangement"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:f79058bba832d46a",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:48e7c069acf2f196",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:8f4292583c2772c8",
+        "preferred": "arrangement"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:36:frame:83dca195a3ccd62b",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:e3f97870cf99393a",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:f0d93944c623c837",
+        "preferred": "arrangement"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:94b4de1280387f7e",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:49:frame:6ec073b7613d5b1f",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:2f80f7596bdf2399",
+        "preferred": "arrangement"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:b0a58c58f5089e27",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:41fde60a37653084",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:b0a58c58f5089e27",
+        "preferred": "arrangement"
+      }
+    ]
+  },
+  {
+    "code": "WEAV",
+    "revision": "b8f30afb339b0c7544a83ea64202c8d784ee0a10",
+    "authority": 60,
+    "actions": 60,
+    "target": 6,
+    "reason": "level_wall_time_budget",
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 27,
+        "limit": 33,
+        "hash": "db33112f07ff753fb2ac8ed65958948d68395c7614070387a2293a5ca1fedff8"
+      },
+      {
+        "level": 2,
+        "won": false,
+        "actions": 33,
+        "limit": 34
+      }
+    ],
+    "recentCommands": [
+      {
+        "id": 3,
+        "family": "sic_public_input_exploration",
+        "strategy": "compare_public_input",
+        "index": 53,
+        "elapsedMs": 13170
+      },
+      {
+        "id": 1,
+        "family": "sic_cavity_access",
+        "strategy": "compare_access_to_slot",
+        "index": 54,
+        "elapsedMs": 13868
+      },
+      {
+        "id": 2,
+        "family": "sic_cavity_access",
+        "strategy": "compare_access_to_slot",
+        "index": 55,
+        "elapsedMs": 14555
+      },
+      {
+        "id": 3,
+        "family": "sic_cavity_access",
+        "strategy": "compare_access_to_slot",
+        "index": 56,
+        "elapsedMs": 15292
+      },
+      {
+        "id": 3,
+        "family": "sic_test_prepared_effects",
+        "strategy": "seekTerminalContact",
+        "index": 57,
+        "elapsedMs": 15772
+      },
+      {
+        "id": 4,
+        "family": "sic_cavity_access",
+        "strategy": "compare_access_to_slot",
+        "index": 58,
+        "elapsedMs": 16496
+      },
+      {
+        "id": 6,
+        "family": "sic_test_prepared_effects",
+        "strategy": "selectMarkedCursor",
+        "index": 59,
+        "elapsedMs": 17148
+      },
+      {
+        "id": 2,
+        "family": "sic_test_prepared_effects",
+        "strategy": "verifyMarkedCursor",
+        "index": 60,
+        "elapsedMs": 17631
+      }
+    ],
+    "ceilings": [
+      16000,
+      18000
+    ],
+    "durations": [
+      9805,
+      18007
+    ],
+    "commands": [],
+    "delta": null,
+    "cuts": [
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:4dc5a0253d70ef39",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f77cfa340fd7f400",
+        "preferred": "earlier"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:bc7d0fe4bb158245",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:a198e0ae07ef7ca4",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:af86a7c6860dd4f0",
+        "preferred": null
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:a198e0ae07ef7ca4",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:a68ce67c596dde7f",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:1ced212e7ec803cb",
+        "preferred": "earlier"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:7280fa2fda08901a",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:3afc97f3d5d55cc1",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:57cbd146beb72e4e",
+        "preferred": null
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:3afc97f3d5d55cc1",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:55f6663322395081",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:e5886b3dffcedeae",
+        "preferred": "earlier"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:55f6663322395081",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:720957889bc11840",
+        "index": 1,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:f3c990e7f8484534",
+        "preferred": null
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:15f82e225a3b8616",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:d6ef0ca947cd5345",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:5cc4da853a5a05ae",
+        "preferred": "earlier"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:d6ef0ca947cd5345",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:798382dc48c7c2c2",
+        "index": 1,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:d03d5c85040aa2b1",
+        "preferred": null
+      }
+    ]
+  }
+]

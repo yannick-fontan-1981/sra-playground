@@ -1,0 +1,1016 @@
+[
+  {
+    "code": "WEAV",
+    "revision": "b8f30afb339b0c7544a83ea64202c8d784ee0a10",
+    "authority": 61,
+    "actions": 61,
+    "target": 2,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "level_action_budget",
+    "trace": "5661a172a8617ab8e55cc36bd7727b67189d1c412ac4e11ba8eadfff68a161fd",
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 27,
+        "limit": 33,
+        "hash": "db33112f07ff753fb2ac8ed65958948d68395c7614070387a2293a5ca1fedff8"
+      },
+      {
+        "level": 2,
+        "won": false,
+        "actions": 34,
+        "limit": 34,
+        "hash": "5661a172a8617ab8e55cc36bd7727b67189d1c412ac4e11ba8eadfff68a161fd"
+      }
+    ],
+    "ceilings": [
+      16000,
+      81000
+    ],
+    "effects": [
+      [
+        6,
+        {
+          "x": 15,
+          "y": 20
+        },
+        0,
+        null,
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          18,
+          18,
+          26,
+          21
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 20,
+          "y": 15
+        },
+        28,
+        [
+          13,
+          13,
+          26,
+          22
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        2,
+        null,
+        0,
+        null,
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        6,
+        [
+          18,
+          20,
+          21,
+          26
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 15,
+          "y": 20
+        },
+        28,
+        [
+          13,
+          13,
+          26,
+          26
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          24,
+          18,
+          32,
+          21
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        44,
+        [
+          18,
+          18,
+          38,
+          22
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 15,
+          "y": 26
+        },
+        27,
+        [
+          13,
+          18,
+          20,
+          28
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          18,
+          24,
+          26,
+          27
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          24,
+          24,
+          32,
+          27
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        44,
+        [
+          18,
+          24,
+          38,
+          28
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 15,
+          "y": 32
+        },
+        27,
+        [
+          13,
+          24,
+          20,
+          34
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          18,
+          30,
+          26,
+          33
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          24,
+          30,
+          32,
+          33
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        44,
+        [
+          18,
+          30,
+          38,
+          34
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 20,
+          "y": 15
+        },
+        27,
+        [
+          13,
+          13,
+          22,
+          34
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        2,
+        [
+          20,
+          26,
+          20,
+          32
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        10,
+        [
+          19,
+          32,
+          21,
+          38
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 26,
+          "y": 15
+        },
+        27,
+        [
+          18,
+          13,
+          28,
+          20
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        2,
+        [
+          26,
+          20,
+          26,
+          26
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        2,
+        [
+          26,
+          26,
+          26,
+          32
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        10,
+        [
+          25,
+          32,
+          27,
+          38
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 32,
+          "y": 15
+        },
+        27,
+        [
+          24,
+          13,
+          34,
+          20
+        ],
+        1,
+        0,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        2,
+        [
+          32,
+          20,
+          32,
+          26
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        2,
+        [
+          32,
+          26,
+          32,
+          32
+        ],
+        1,
+        0,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        359,
+        [
+          2,
+          10,
+          62,
+          62
+        ],
+        7,
+        1,
+        "P07",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 15,
+          "y": 20
+        },
+        14,
+        [
+          13,
+          18,
+          20,
+          22
+        ],
+        1,
+        1,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          18,
+          18,
+          26,
+          21
+        ],
+        1,
+        1,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        6,
+        {
+          "x": 20,
+          "y": 15
+        },
+        28,
+        [
+          13,
+          13,
+          26,
+          22
+        ],
+        1,
+        1,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        2,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        3,
+        null,
+        6,
+        [
+          18,
+          20,
+          21,
+          26
+        ],
+        1,
+        1,
+        "P05",
+        "sic_verify_crossing_rows"
+      ],
+      [
+        1,
+        null,
+        0,
+        null,
+        1,
+        1,
+        null,
+        "sic_cavity_access"
+      ],
+      [
+        2,
+        null,
+        0,
+        null,
+        1,
+        1,
+        null,
+        "sic_cavity_access"
+      ],
+      [
+        3,
+        null,
+        21,
+        [
+          18,
+          24,
+          21,
+          32
+        ],
+        1,
+        1,
+        null,
+        "sic_cavity_access"
+      ],
+      [
+        4,
+        null,
+        34,
+        [
+          18,
+          30,
+          22,
+          38
+        ],
+        1,
+        1,
+        null,
+        "sic_cavity_access"
+      ],
+      [
+        1,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "compare_access_to_slot",
+        "sic_cavity_access"
+      ],
+      [
+        1,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "seekTerminalContact",
+        "sic_test_prepared_effects"
+      ],
+      [
+        2,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "compare_access_to_slot",
+        "sic_cavity_access"
+      ],
+      [
+        6,
+        {
+          "x": 11,
+          "y": 20
+        },
+        68,
+        [
+          10,
+          13,
+          26,
+          22
+        ],
+        1,
+        1,
+        "selectMarkedCursor",
+        "sic_test_prepared_effects"
+      ],
+      [
+        4,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "verifyMarkedCursor",
+        "sic_test_prepared_effects"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          24,
+          18,
+          32,
+          21
+        ],
+        1,
+        1,
+        "verifyMarkedCursor",
+        "sic_test_prepared_effects"
+      ],
+      [
+        1,
+        null,
+        40,
+        [
+          22,
+          18,
+          38,
+          22
+        ],
+        1,
+        1,
+        "seekTerminalContact",
+        "sic_test_prepared_effects"
+      ],
+      [
+        3,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "seekTerminalContact",
+        "sic_test_prepared_effects"
+      ],
+      [
+        1,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "P05",
+        "sic_verify_coupled_route"
+      ],
+      [
+        2,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "P05",
+        "sic_verify_coupled_route"
+      ],
+      [
+        6,
+        {
+          "x": 15,
+          "y": 26
+        },
+        27,
+        [
+          13,
+          18,
+          20,
+          28
+        ],
+        1,
+        1,
+        "localCapacity",
+        "sic_test_prepared_effects"
+      ],
+      [
+        3,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "P05",
+        "sic_verify_coupled_route"
+      ],
+      [
+        4,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "P05",
+        "sic_verify_coupled_route"
+      ],
+      [
+        3,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "compare_access_to_slot",
+        "sic_cavity_access"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          18,
+          24,
+          26,
+          27
+        ],
+        1,
+        1,
+        "compare_public_input",
+        "sic_public_input_exploration"
+      ],
+      [
+        4,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "compare_access_to_slot",
+        "sic_cavity_access"
+      ],
+      [
+        3,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "compare_public_input",
+        "sic_public_input_exploration"
+      ],
+      [
+        1,
+        null,
+        21,
+        [
+          24,
+          24,
+          32,
+          27
+        ],
+        1,
+        1,
+        "compare_access_to_slot",
+        "sic_cavity_access"
+      ],
+      [
+        2,
+        null,
+        39,
+        [
+          18,
+          25,
+          38,
+          28
+        ],
+        1,
+        1,
+        "compare_access_to_slot",
+        "sic_cavity_access"
+      ],
+      [
+        3,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "compare_access_to_slot",
+        "sic_cavity_access"
+      ],
+      [
+        3,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "seekTerminalContact",
+        "sic_test_prepared_effects"
+      ],
+      [
+        4,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "compare_access_to_slot",
+        "sic_cavity_access"
+      ],
+      [
+        6,
+        {
+          "x": 20,
+          "y": 11
+        },
+        80,
+        [
+          13,
+          10,
+          22,
+          38
+        ],
+        1,
+        1,
+        "selectMarkedCursor",
+        "sic_test_prepared_effects"
+      ],
+      [
+        2,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "verifyMarkedCursor",
+        "sic_test_prepared_effects"
+      ],
+      [
+        1,
+        null,
+        0,
+        null,
+        1,
+        1,
+        "verifyMarkedCursor",
+        "sic_test_prepared_effects"
+      ]
+    ],
+    "durations": [
+      9623,
+      18939
+    ],
+    "commands": [
+      "ACTION6:15,20",
+      "ACTION1",
+      "ACTION6:20,15",
+      "ACTION2",
+      "ACTION3",
+      "ACTION6:15,20",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:15,26",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:15,32",
+      "ACTION1",
+      "ACTION1",
+      "ACTION1",
+      "ACTION6:20,15",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:26,15",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:32,15",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION6:15,20",
+      "ACTION1",
+      "ACTION6:20,15",
+      "ACTION2",
+      "ACTION3",
+      "ACTION1",
+      "ACTION2",
+      "ACTION3",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION2",
+      "ACTION6:11,20",
+      "ACTION4",
+      "ACTION1",
+      "ACTION1",
+      "ACTION3",
+      "ACTION1",
+      "ACTION2",
+      "ACTION6:15,26",
+      "ACTION3",
+      "ACTION4",
+      "ACTION3",
+      "ACTION1",
+      "ACTION4",
+      "ACTION3",
+      "ACTION1",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION4",
+      "ACTION6:20,11",
+      "ACTION2",
+      "ACTION1"
+    ],
+    "delta": {
+      "order": 29,
+      "level": 2,
+      "gesture": 2,
+      "with": "ACTION2",
+      "without": "ACTION1",
+      "family": "sic_verify_crossing_rows"
+    },
+    "cuts": [
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:4dc5a0253d70ef39",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f77cfa340fd7f400",
+        "preferred": "earlier"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:bc7d0fe4bb158245",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:a198e0ae07ef7ca4",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:af86a7c6860dd4f0",
+        "preferred": null
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:a198e0ae07ef7ca4",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:a68ce67c596dde7f",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:1ced212e7ec803cb",
+        "preferred": "earlier"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:7280fa2fda08901a",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:3afc97f3d5d55cc1",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:57cbd146beb72e4e",
+        "preferred": null
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:3afc97f3d5d55cc1",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:55f6663322395081",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:e5886b3dffcedeae",
+        "preferred": "earlier"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:55f6663322395081",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:720957889bc11840",
+        "index": 1,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:f3c990e7f8484534",
+        "preferred": null
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:15f82e225a3b8616",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:d6ef0ca947cd5345",
+        "index": 0,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:5cc4da853a5a05ae",
+        "preferred": "earlier"
+      },
+      {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:d6ef0ca947cd5345",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:798382dc48c7c2c2",
+        "index": 1,
+        "excluded": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:d03d5c85040aa2b1",
+        "preferred": null
+      }
+    ]
+  }
+]
