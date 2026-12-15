@@ -1,0 +1,32 @@
+{
+  "noRecess": "no match",
+  "no-change/10": {
+    "route": [
+      "ACTION3",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4",
+      "ACTION4"
+    ],
+    "retained": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f653cb82b7f4f9f6"
+  },
+  "transfer": {
+    "clear": "supported",
+    "two": "ambiguous",
+    "missing": "unknown",
+    "opposed": "suspended"
+  },
+  "missing": "suspend without erasure",
+  "noTransport": "reopen transfer and keep activation",
+  "no-change/23": {
+    "route": null,
+    "retained": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f653cb82b7f4f9f6"
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "start": {
+    "active": 0,
+    "actors": [
+      257
+    ],
+    "bodies": [
+      260,
+      456
+    ]
+  },
+  "steps": [
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 54
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 46
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 54
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 46
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 54
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 46
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 54
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 46
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION1",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "role": "connect",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION3",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION4",
+      "match": true,
+      "changed": 42
+    },
+    {
+      "input": "ACTION2",
+      "match": true,
+      "changed": 50
+    }
+  ],
+  "end": {
+    "actors": [
+      389
+    ],
+    "active": 0,
+    "bodies": [
+      260,
+      456
+    ]
+  }
+}

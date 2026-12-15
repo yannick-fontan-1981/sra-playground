@@ -2,6 +2,8 @@
 
 **[GSR · Les 28 cohérences et les 32 principes sur les 111 jeux en RS-10T](rs10t/BILAN.md)** · [Gestes et crédits](rs10t/README.md) · [Conditions de réutilisation des tests](rs10t/LIVRAISON.md)
 
+**[RS-11F · HDL3 L1 en 29 gestes](rs11f/README.md)** · C01, C09, C11, C13, C22, C24 et C27 changent au moins une proposition ou sa validation. P24 et P26 sont sensibles au retrait parmi les cinq principes instrumentés. Les [retraits durables](rs11f/impact.json) distinguent la direction, l’activation et la continuité du transfert EBG. P27 constate une égalité sur [deux retours comparés hors ligne](rs11f/return.json). Le niveau 2 reste ouvert.
+
 **[RS-11E · Six niveaux de HDL2](rs11e/README.md)** · Au L6, 12 cohérences ont un effet local. Une treizième, C23, change le plan plus tard. P24 conserve deux sens de rotation compatibles et P26 contrôle les réponses. Sur les cinq principes instrumentés, ces deux-là affectent le L6. Le contrôle EBG de RS-11D n’est pas sollicité au L6. [Mesures par niveau](rs11e/TABLEAU.md) · [Première divergence](rs11e/persistent.json) · [Superposition encore mal lue au geste 33](rs11e/stale.json).
 
 **[RS-11D · Cinq niveaux de HDL2](rs11d/README.md)** · Dix cohérences affectent une phase du L5. Les retraits locaux de P18, P26 et P29 modifient respectivement 17, 7 et 5 phases. Les cinq effets du retrait de la vérification EBG recoupent ceux de P29. La seule suppression de la mémoire du L2 permet de retrouver la traversée. Le transfert croisé avec SS15 porte sur les justifications et quatre gestes de HDL2. [28 cohérences et 32 principes par niveau](rs11d/TABLEAU.md) · [Retraits](rs11d/impact.json) · [Comparaisons et contradictions](rs11d/verification.json) · [Variantes](rs11d/transfers.json).

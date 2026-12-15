@@ -1,0 +1,53 @@
+{
+  "commands": 80,
+  "noChange": 51,
+  "canUndo": 79,
+  "events": {
+    "walk": 29,
+    "blocked": 12,
+    "mechanisms": 6,
+    "select": 33
+  },
+  "controls": [
+    {
+      "after": 71,
+      "walk": [
+        4,
+        5
+      ],
+      "undo": [
+        7,
+        5
+      ],
+      "before": "053e94de105349b3",
+      "answer": "00f40eba806b194b",
+      "cost": {
+        "keepCost": 2,
+        "projected": 2,
+        "undoCost": 2,
+        "undo": false,
+        "reason": "tie"
+      }
+    },
+    {
+      "after": 75,
+      "walk": [
+        3,
+        5
+      ],
+      "undo": [
+        7,
+        5
+      ],
+      "before": "053e94de105349b3",
+      "answer": "00f40eba806b194b",
+      "cost": {
+        "keepCost": 2,
+        "projected": 2,
+        "undoCost": 2,
+        "undo": false,
+        "reason": "tie"
+      }
+    }
+  ]
+}

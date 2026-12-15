@@ -47,13 +47,28 @@ export function observePassages(
         rim.some((i) => a[i] !== b[i] || b[i] === g.floor || b[i] === wall)
       )
         continue;
-      const held = (open ? fixed : released).filter(
-        (n) =>
-          palette(
-            tile(right, g, n),
-            visible.filter((j) => n !== s.after.actors[s.after.active] || j !== (d * d) >> 1),
-          ) === signature,
-      );
+      // The observed terrain changes even if its cause is hidden. Never
+      // keep predicting an open passage after seeing a closed one.
+      const prior = q.passages.find((t) => t.link.site === site);
+      if (prior && prior.open !== open) {
+        prior.open = open;
+        prior.held = [];
+        prior.source = after;
+      }
+      const held = (open ? fixed : released).filter((n) => {
+        const face = tile(right, g, n);
+        const indices = visible.filter((j) => n !== s.after.actors[s.after.active] || j !== (d * d) >> 1);
+        if (palette(face, indices) === signature) return true;
+        if (open) return false;
+        // Only subtract a uniquely located, fully visible foreground.
+        const contacts = m.marks.filter((t) => s.after.bodies[t.index]! + t.direction === n);
+        if (contacts.length !== 1) return false;
+        const t = contacts[0]!,
+          tip = patternPixels(t.pattern, d, t.direction);
+        if (!tip.length || tip.some((i) => face[i] !== m.colors[t.index])) return false;
+        const rest = indices.filter((i) => !tip.includes(i));
+        return rest.length > indices.length / 2 && palette(face, rest) === signature;
+      });
       const changed = held.filter((n) => occupied(s.before, n) !== occupied(s.after, n));
       if (changed.length !== 1) continue;
       const control = changed[0]!;
