@@ -1,5 +1,6 @@
 import { dueRepairs, resumeRepairs, observeRepairs, type PendingRepairs, type RepairEvidence } from './inner-voice-obligations.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
+import { intermediateAccess, type Intermediate } from './inner-voice-intermediate.ts';
 import { stackCorrection, stackGoal } from './correction-readers.ts';
 import { forecastCorrection, reviewCorrection, type Correction } from './inner-voice-correction.ts';
 import { supportPriority } from './replacement-use.ts';
@@ -22,7 +23,7 @@ const graph = compileStrategyGraph({ id: 'complete_ordered_support', version: 1,
 }, ['referenceBound']);
 
 type Transfer = { source: number; destination: number; member: MaterialBand; expected: number[][]; remaining: number };
-type TransferProposal = NativeProposal & { correction?: Correction; transfer: Transfer; scene: OrderedSupportScene; before: NativeRows; key: string; needId: string };
+type TransferProposal = NativeProposal & { intermediate?: Intermediate; correction?: Correction; transfer: Transfer; scene: OrderedSupportScene; before: NativeRows; key: string; needId: string };
 const same = (a: unknown, b: unknown) => v6Canonical(a) === v6Canonical(b);
 
 async function observeCompletedStack(proposal: TransferProposal, index: number, before: NativeObservation,
@@ -102,6 +103,10 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const correction = problem && scene.configuration[scene.target]!.length ? forecastCorrection(problem) : undefined;
       const resumed = problem && pending.length ? resumeRepairs(repairs, problem) : undefined;
       if (problem === null || correction === null || (pending.length && !resumed)) return null;
+      // To receive a width, every narrower member above its intended position must leave first.
+      const intermediate = problem ? intermediateAccess(problem, correction,
+        new Map(problem.required.map((width, i) => [width, problem.required.slice(i)])), pending, actions.length) : undefined;
+      if (intermediate === null) return null;
       const proof = [...new Set([ref, ...(witnessed?.epoch === observation.level_epoch ? [witnessed.ref] : []),
         ...(resumed?.evidence ?? [])])];
       const goal = { kind: 'reproduce_ordered_support_configuration', scope: ref.split(':revision:', 1)[0]!,
@@ -135,7 +140,8 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         point_binding: await ObservedInputDomain.makeLocusWitness(observation, rows, [action.data.x!, action.data.y!],
           { reason: label, evidence: proof }),
       })));
-      return { status: 'proposed', kind: supportTransferId, actions, steps, resources, ...(correction ? { correction } : {}), ...(resumed ? { repairs: resumed.uses } : {}), ...(priority ? { priority } : {}), key, scene, before: rows, needId: need.id,
+      return { status: 'proposed', kind: supportTransferId, actions, steps, resources,
+        ...(intermediate && (intermediate.offers.length || intermediate.trials.length) ? { intermediate } : {}), ...(correction ? { correction } : {}), ...(resumed ? { repairs: resumed.uses } : {}), ...(priority ? { priority } : {}), key, scene, before: rows, needId: need.id,
         transfer: { source, destination, member, expected, remaining: transfers.length },
         support_plan: { member, destination: scene.structural_supports[destination], scene: { target: scene.target } },
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -177,7 +183,7 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         if (!repairs && !proposal.correction?.gaps.length) return;
         repairs = observeRepairs(repairs, { before: before.observation_ref, after: after.observation_ref,
           goal: stackGoal(proposal.scene.target, proposal.scene.configuration),
-          command: observedCommandKey(_command), boundary, change }, proposal.correction, index + 1).next;
+          command: observedCommandKey(_command), intermediate: proposal.intermediate, boundary, change }, proposal.correction, index + 1).next;
       };
       const prior = proposal.scene.configuration[proposal.scene.target]!.map(String);
       if (boundary) {

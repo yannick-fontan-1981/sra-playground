@@ -2,6 +2,7 @@ import { populationClarityChoice, populationUnconfirmedColors, populationPlaceme
 import { maximumInjectiveMatching } from '../logos-engine/v5-reference-population-calculus.ts';
 import { dueRepairs, resumeRepairs, observeRepairs, type PendingRepairs, type RepairEvidence } from './inner-voice-obligations.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
+import { comparePreservation, intermediateAccess, type Intermediate } from './inner-voice-intermediate.ts';
 import { placementCorrection } from './correction-readers.ts';
 import { forecastCorrection, reviewCorrection, type Correction } from './inner-voice-correction.ts';
 import { composeVacancyMoves } from './vacancy-composition.ts';
@@ -46,7 +47,7 @@ type PlacementWitness = { epoch: number; score: number; pitch: number; controls:
 type Choice = { command: NativeCommand; cell: Cell; expected: Cell | null; slot: Cell | null; retainsSlot?: boolean; ordered?: boolean;
   placementOrder?: 'keep_access' | 'move_vacancy';
   inquiry?: { stationary: Cell; mask: number } };
-type Proposal = NativeProposal & { correction?: Correction; local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
+type Proposal = NativeProposal & { intermediate?: Intermediate; correction?: Correction; local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
 const key = referencePopulationCellKey;
 const supportKey = (cells: readonly Cell[]) => cells.length === 1 ? key(cells[0]!)
   : JSON.stringify([...cells].sort(([row, col], [otherRow, otherCol]) => row - otherRow || col - otherCol));
@@ -246,23 +247,29 @@ export function nextPopulationPlacementPiece(step: Choice, ordered: readonly Cho
   return key(cursor) === key(step.cell) ? next.cell : undefined;
 }
 
+function vacancyOrder(scene: Scene, controls: Controls, targets: Cell[], deadline: number, preserve?: ReadonlySet<string>) {
+  const available = (cell: Cell) => !preserve?.has(key(cell));
+  const composed = composeVacancyMoves(preserve ? scene.floor.filter(available) : scene.floor,
+    scene.bodies.map(body => body.cell).filter(available), targets.filter(available), controls, deadline);
+  if (!composed?.length) return null;
+  const plan: Choice[] = [];
+  for (let i = 0; i < composed.length;) {
+    const start = i++;
+    while (i < composed.length && !composed[i]!.select) i++;
+    const from = composed[start]!.from, slot = composed[i - 1]!.to;
+    plan.push({ cell: from, slot, expected: null, ordered: true, placementOrder: 'move_vacancy',
+      command: { action_ref: 'ACTION6', data: referencePopulationPoint(scene, from) } });
+    for (const {input, from, to} of composed.slice(start, i))
+      plan.push({ cell: from, slot, expected: to, ordered: true, command: { action_ref: input, data: {} } });
+  }
+  return plan;
+}
+
 function orderReferencePlacements(scene: Scene, controls: Controls, deadline: number, positions?: Cell[], useVacancy=false): Choice[] | null {
   const targets = positions ?? scene.target.map(([row, col]): Cell => [row, col]);
-  if(useVacancy && positions){
-    const composed=composeVacancyMoves(scene.floor,scene.bodies.map(b=>b.cell),targets,controls,deadline);
-    if(composed?.length){
-      const plan:Choice[]=[];
-      for(let i=0;i<composed.length;){
-        const start=i++;
-        while(i<composed.length && !composed[i]!.select)i++;
-        const from=composed[start]!.from,slot=composed[i-1]!.to;
-        plan.push({cell:from,slot,expected:null,ordered:true,placementOrder:'move_vacancy',
-          command:{action_ref:'ACTION6',data:referencePopulationPoint(scene,from)}});
-        for(const {input,from,to} of composed.slice(start,i))
-          plan.push({cell:from,slot,expected:to,ordered:true,command:{action_ref:input,data:{}}});
-      }
-      return plan;
-    }
+  if (useVacancy && positions) {
+    const plan = vacancyOrder(scene, controls, targets, deadline);
+    if (plan) return plan;
   }
   const targetKeys = new Set(targets.map(key)), floor = new Set(scene.floor.map(key));
   const openEdges = ([row, col]: Cell) => neighbors
@@ -549,18 +556,34 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const index = unsettled.findIndex(cell => local.selection && key(cell) === key(local.selection));
       let move: Choice | null = null, probe: Choice | null = null, pick: Choice | null = null;
       let route: Choice[] = [];
-      const ordered = local.ordered?.[0];
+      let ordered = local.ordered?.[0];
       // A partial color probe can stop short of the declared slot. It
       // makes no claim about completion of the entire arrangement.
       const last = local.ordered?.at(-1);
       const claimsCompletion = last?.slot && last.expected && key(last.slot) === key(last.expected);
       const pending = dueRepairs(repairs, observation.observation_ref, scene.reference_digest);
-      const problem = ordered && !ordered.inquiry && claimsCompletion
+      let problem = ordered && !ordered.inquiry && claimsCompletion
         ? placementCorrection(observation.observation_ref, scene.reference_digest, scene.bodies.map(b => b.cell),
           targets, local.ordered!, remaining, !!pending.length) : undefined;
-      const correction = problem?.occupants.some(b => b.at !== null) ? forecastCorrection(problem) : undefined;
+      let correction = problem?.occupants.some(b => b.at !== null) ? forecastCorrection(problem) : undefined;
       const resumed = problem && pending.length ? resumeRepairs(repairs, problem) : undefined;
       if (problem === null || correction === null || (pending.length && !resumed)) return null;
+      let preservation: ReturnType<typeof comparePreservation>;
+      if (problem && ordered?.placementOrder === 'move_vacancy' && !pending.length
+        && correction?.gaps.some(gap => gap.left === 2) && Object.keys(controls).length === available.length) {
+        const deadline = Math.min(execution?.deadlineMs ?? Infinity, performance.now() + 100);
+        const alternative = vacancyOrder(scene, controls, targets, deadline, new Set(correction.held));
+        const stable = alternative && placementCorrection(observation.observation_ref, scene.reference_digest,
+          scene.bodies.map(b => b.cell), targets, alternative, remaining);
+        preservation = comparePreservation(problem, stable);
+        if (alternative && stable && preservation?.preferAlternative) {
+          local = { ...local, ordered: alternative };
+          ordered = alternative[0];
+          problem = stable;
+          correction = forecastCorrection(stable);
+          if (!correction) return null;
+        }
+      }
       if (ordered) {
         if (ordered.command.action_ref === 'ACTION6') {
           pick = ordered;
@@ -653,10 +676,15 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const planned = route.length > 1 && (strategy === 'P07' || choice === pick)
         ? route.slice(0, Math.min(remaining, maximumCommittedActions)) : [choice];
       const actions = planned.map(step => step.command);
+      const intermediate = problem ? intermediateAccess(problem, correction,
+        new Map(problem.required.map(target => [target, [target]])), pending, actions.length) : undefined;
+      if (intermediate === null) return null;
       const point = [choice.command.data.x, choice.command.data.y] as NativePoint;
       const binding = phase === 'select_unplaced_piece'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : undefined;
-      return { status: 'proposed', kind: family, actions, local, choice, ...(correction ? { correction } : {}), ...(resumed ? { repairs: resumed.uses } : {}), strategy: phase, needId: need.id,
+      return { status: 'proposed', kind: family, actions, local, choice,
+        ...(intermediate && (intermediate.offers.length || intermediate.trials.length) ? { intermediate } : {}),
+        ...(preservation ? { preservation } : {}), ...(correction ? { correction } : {}), ...(resumed ? { repairs: resumed.uses } : {}), strategy: phase, needId: need.id,
         ...(choice.inquiry?{roleArrangementForecast:{stationary:choice.inquiry.stationary,actor:choice.cell,
           destination:choice.slot,expectedMask:choice.inquiry.mask,reference:scene.reference_digest}}:{}),
         ...(planned.length > 1 ? { route: planned } : {}),
@@ -799,7 +827,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
           || before.levels_completed !== after.levels_completed;
         repairs = observeRepairs(repairs, { before: before.observation_ref, after: after.observation_ref,
           goal: local.scene.reference_digest, command: observedCommandKey(_command),
-          boundary, change }, proposal.correction, index + 1).next;
+          intermediate: proposal.intermediate, boundary, change }, proposal.correction, index + 1).next;
       };
       const accountMove = (next: Scene | null, frame?: number) => account(next && next.reference_digest === local.scene.reference_digest
         ? { prior: local.scene.bodies.map(b => key(b.cell)), present: next.bodies.map(b => key(b.cell)), frame } : null);

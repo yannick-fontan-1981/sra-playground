@@ -1,7 +1,8 @@
+import { observedUse, type AccessDebt, type Intermediate } from './inner-voice-intermediate.ts';
 import { expectationFor } from './expected-coherences.ts';
 import type { Correction, CorrectionProblem } from './inner-voice-correction.ts';
 
-type Liability = { role: string; before: string; created: string; command: string; remaining: number };
+type Liability = AccessDebt & { before: string; command: string; remaining: number };
 export type PendingRepairs = { source: string; goal: string; open: Liability[] };
 export type RepairEvidence = {
   before: string;
@@ -9,6 +10,7 @@ export type RepairEvidence = {
   command: string;
   goal: string;
   boundary: boolean;
+  intermediate?: Intermediate;
   change: { prior: string[]; present: string[]; frame?: number } | 'selection' | null;
 };
 const unique = (xs: string[]) => xs.every(Boolean) && new Set(xs).size === xs.length;
@@ -92,6 +94,7 @@ export function observeRepairs(
     (!boundary || (Number.isSafeInteger(change.frame) && change.frame! >= 0))
       ? change
       : null;
+  const used = observedUse(e.intermediate, tick, visible, outstanding);
   for (const debt of outstanding) {
     if (
       !Number.isSafeInteger(debt.remaining) ||
@@ -126,7 +129,9 @@ export function observeRepairs(
       unknown.push(debt);
       continue;
     }
-    carried.push({ ...debt, remaining: debt.remaining - 1 });
+    const keep = { ...debt, remaining: debt.remaining - 1 };
+    if (used.some((t) => t.openedBy.includes(debt.created))) delete keep.access;
+    carried.push(keep);
   }
   if (visible && !boundary) {
     for (const gap of planned) {
@@ -143,10 +148,18 @@ export function observeRepairs(
       const event = JSON.stringify([before, after]);
       if (!expectationFor('C11', after, ['intervention', command, event], ['changement', gap.role, event]))
         continue;
-      opened.push({ role: gap.role, before, created: after, command, remaining: gap.due - tick });
+      const access = e.intermediate?.offers.find((t) => t.role === gap.role && t.left === tick);
+      opened.push({
+        role: gap.role,
+        before,
+        created: after,
+        command,
+        remaining: gap.due - tick,
+        ...(access ? { access } : {}),
+      });
     }
   }
   const open = carried.concat(opened);
   const next: PendingRepairs | null = open.length ? { source: after, goal, open } : null;
-  return { next, opened, restored, missed, unknown };
+  return { next, opened, restored, missed, unknown, ...(used.length ? { used } : {}) };
 }
