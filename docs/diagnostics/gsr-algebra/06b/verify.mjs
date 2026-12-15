@@ -15,6 +15,8 @@ import * as pull from '../../../../experiments/sinking-star-ss03/src/core.ts';
 import { SS03_LEVELS } from '../../../../experiments/sinking-star-ss03/src/levels.ts';
 import * as wizard from '../../../../experiments/sinking-star-ss04/src/core.ts';
 import { SS04_LEVELS } from '../../../../experiments/sinking-star-ss04/src/levels.ts';
+import * as bard from '../../../../experiments/sinking-star-ss05/src/core.ts';
+import { SS05_LEVELS } from '../../../../experiments/sinking-star-ss05/src/levels.ts';
 import { SS02_LEVELS } from '../../../../experiments/sinking-star-ss02/src/levels.ts';
 
 const [folder,...codes]=process.argv.slice(2);
@@ -27,14 +29,16 @@ for(const [k,v] of Object.entries(trackingLimits))assert.equal(protocol.limits[k
 // The labels are used by the evaluator only, after both readers have
 // returned. Refuse a score if even one replayed frame differs.
 function audit(code) {
-  if(!['HDL2','HDL3','SS01','SS02','SS03','SS04'].includes(code))return;
-  const magic=code==='SS04';
-  const rope=code==='SS03';
-  const boxes=code==='SS02';
-  const star=magic ? new wizard.WizardPuzzleSession(SS04_LEVELS) : rope ? new pull.PullPuzzleSession(SS03_LEVELS)
-    : boxes ? new push.PushPuzzleSession(SS02_LEVELS) : code==='SS01' && new SinkingStarSession(SS01_LEVELS);
-  const physics=magic ? wizard : rope ? pull : boxes ? push : {compileLevel,initialState,stepWorld};
-  const scenes=magic ? SS04_LEVELS : rope ? SS03_LEVELS : boxes ? SS02_LEVELS : SS01_LEVELS;
+  const puzzles={
+    SS01:[SinkingStarSession,SS01_LEVELS,{compileLevel,initialState,stepWorld}],
+    SS02:[push.PushPuzzleSession,SS02_LEVELS,push],
+    SS03:[pull.PullPuzzleSession,SS03_LEVELS,pull],
+    SS04:[wizard.WizardPuzzleSession,SS04_LEVELS,wizard],
+    SS05:[bard.BardPuzzleSession,SS05_LEVELS,bard],
+  };
+  if(!puzzles[code] && !['HDL2','HDL3'].includes(code))return;
+  const [Session,scenes,physics]=puzzles[code]??[];
+  const star=Session && new Session(scenes);
   let world=star && physics.compileLevel(scenes[0]);
   let pose=world && physics.initialState(world);
   const pitch=star?GRID.cellPx:5;

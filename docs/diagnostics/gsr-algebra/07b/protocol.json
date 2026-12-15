@@ -1,0 +1,11 @@
+{
+  "reference":"71a7143536b8cfcb8d5c6c9c3e1bcf9194c3cd3f",
+  "pointsSHA256":"472686d078de20a66509a569e3e2e78105044701dc4db3b312436df350e72b6d",
+  "trainingThrough":{"HDL2":5,"HDL3":3,"SS01":1,"PORT":4,"SS04":1},
+  "evaluation":["PORT","SS04","SS02","SS03","SS05","RLAI","RSRV"],
+  "limit":{"tests":3,"candidates":35000,"penalty":4},
+  "history":8,
+  "selection":"Maximize correct - 4 * incorrect, then fewer errors and fewer tests. Require two distinct successes. Unknown predicates never count as false. Require all selected episodes and tied rules to agree.",
+  "question":"Compare with frozen 07 on every visible target with readable return. Record missing returns, corrections, lost hits and added errors separately. No game control.",
+  "clicks":"Reuse 03B development traces 0 and 2 only. Compare with the local view on the remaining traces. No transfer of labels between tasks."
+}

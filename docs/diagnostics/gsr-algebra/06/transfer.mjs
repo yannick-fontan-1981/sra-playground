@@ -41,7 +41,7 @@ export function tracker(tracking, inspect, {evaluate = (h,q,b) => forecast(h,q,b
       inspect?.(box,role);
       const before=directional && box ? context(box,board.frame,input) : undefined;
       const query={command:'direction',role,scope,asOf:revision};
-      const fit=before && evaluate(tracking?.examples?.(history,box.join(),input)??history,query,before,box);
+      const fit=before && evaluate(tracking?.examples?.(history,box.join(),input)??history,query,before,box,history);
       const answers=fit?.value.answers??[];
       const plan=before && compose(source,{x:box[0],y:box[1]},[{
         input,when:{},preserve:[],evidence:answers.flatMap(a=>a.sources??[]),

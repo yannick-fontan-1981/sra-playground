@@ -20,7 +20,7 @@ export function compare(cost,history,query,before) {
   return next.result;
 }
 
-export function reader(model,cost,consume) {
+export function reader(model,cost,consume,inspectHistory) {
   const prior=new Map();
   let inputs,boxes;
   const base=tracker(gridPermanence(),box=>boxes.push(box),{
@@ -28,7 +28,8 @@ export function reader(model,cost,consume) {
       prior.set(id,[a.slice(0,2),b.slice(0,2)]);
       if(prior.size>8)prior.delete(prior.keys().next().value);
     },
-    evaluate(history,query,before,box) {
+    evaluate(history,query,before,box,all) {
+      inspectHistory?.(all,before,box,prior);
       const last=history.findLast(t=>equal(t.before,before));
       if(last) {
         const pair=prior.get(last.source);
@@ -49,7 +50,7 @@ export function reader(model,cost,consume) {
         issued:{...step.issued,procedure:procedure??null},
         end(after){
           const result=step.end(after);
-          if(inputs && consume)consume({inputs,procedure,baseline:step.issued.predicted,
+          if((inputs || inspectHistory) && consume)consume({inputs,procedure,baseline:step.issued?.predicted,
             output:result.actual!==undefined && !result.link ? boxes[1].slice(0,2) : undefined});
           return result;
         },

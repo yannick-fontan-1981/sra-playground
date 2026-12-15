@@ -19,7 +19,11 @@ const perView = fn => Object.fromEntries(views.map(([name,keys])=>[name,fn(name,
 const scores = () => ({right:0,wrong:0,abstain:0});
 const results = [];
 const recoveries = [];
-for (const [trace,run] of runs.entries()) {
+const selection=process.argv.includes('--applicability') &&
+  (await import('../07b/clicks.mjs')).clicks(protocol.development);
+const order=selection ? [...protocol.development,...protocol.comparison] : [...runs.keys()];
+for (const trace of order) {
+  const run=runs[trace];
   const histories = perView(()=>[]), past = [];
   let layout, entry;
   for (const [i,t] of run.tickets.entries()) {
@@ -59,6 +63,7 @@ for (const [trace,run] of runs.entries()) {
       }
     }
 
+    const review=selection && selection.prepare(trace,query.asOf,measures,predictions);
     // No return, next image or terminal flag is read before all four forecasts.
     const feedback = run.returns[i];
     assert.equal(feedback.at,t.ref);
@@ -71,6 +76,7 @@ for (const [trace,run] of runs.entries()) {
     past.push(p.trial);
     for (const [name] of views) histories[name].push({...p.trial,before:features[name]});
     if (typeof truth !== 'boolean') continue;
+    if(review)review(truth);
     const diagnostics = perView(name=>{
       const {fit,value,direct} = predictions[name];
       return {guess:value.outcome,direct,conflict:fit.status==='complete' && !fit.models.length,
@@ -125,7 +131,8 @@ for (const {diagnostics:{local,time},truth} of results) {
 assert.ok(exploratory.peakPairs<=budget.pairs && exploratory.peakNodes<=budget.nodes);
 assert.deepEqual(exploratory.score,{right:22,wrong:5,abstain:105});
 const part = ids=>report(results.filter(r=>ids.includes(r.trace)));
-console.log(JSON.stringify({
+if(selection)selection.report();
+else console.log(JSON.stringify({
   total, development:part(protocol.development), comparison:part(protocol.comparison),
   exploratory, recoveries,
   conflicts:results.filter(r=>r.diagnostics.local.conflict).map(({trace,asOf,truth,diagnostics:d})=>({
