@@ -244,7 +244,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09V · Établir une affectation commune du groupe](rs09v/README.md)** · P11 vérifie les offres C07 sous un même but C14. Les 65 groupes observés conservent leurs affectations. HDLE et SMLP gardent neuf crédits en 267 gestes. Une énumération indépendante retrouve les mêmes solutions sur 328 210 cas construits.
 
-**Priorité · RS-09W** · P16 et C27. Distinguer les acquis intouchables de ceux qu’une correction peut déplacer temporairement. Vérifier le rétablissement au moment promis et mesurer les effets de C10 et C18.
+**[RS-09W · Acquis intouchables et rétablissement à échéance](rs09w/README.md)** · P16 est le 23e calcul partagé. HANO conserve ses quatre niveaux en 60 gestes et VOIS ses six en 196. C27 autorise 52 corrections. 22 prévoient un emprunt sous C10 et C18. Sur dix interruptions distinctes, six rétablissements sont visibles ensuite et quatre tombent à la frontière du niveau.
+
+**Priorité · RS-09X** · P10. Distinguer le défaut initial de l’obligation créée par un geste, comparer les quatre combinaisons de création et de réparation, vérifier l’expiration sur le retour réel, y compris dans une image de fin de niveau.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

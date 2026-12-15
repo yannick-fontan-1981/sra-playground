@@ -1,4 +1,4 @@
-# Revue des 10 opérations ouvertes et des 22 calculs partagés
+# Revue des 9 opérations ouvertes et des 23 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -10,7 +10,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
 | P10 · Obligation créée | [K.3a](../rs05k3/RESULTATS.md) · Les besoins d’un plan et un vide géométrique ont des sources distinctes. | Étendre les lecteurs, vérifier l’expiration du besoin. |
 | P12 · État intermédiaire | [SS10](../rs05k4/relay.json) · Les étapes de construction guident la recherche. | [08V](../rs08v/README.md) reconnaît une rive intermédiaire en mesurant les cases d’eau restant à traverser. [08W](../rs08w/README.md) calcule un emplacement de support qui relie les régions quand les objets peuvent changer de place. Généralisation à d’autres terrains à tester. |
-| P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
@@ -32,6 +31,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P13 · Réserve | [09Q](../rs09q/README.md) calcule le stock minimal de chaque suite avant consommation et restitution. SB26 conserve les 124 gestes en 44 décisions. Sur RECR le même calcul retrouve le classement de 1 240 routes sur 39 décisions. Le nombre ne remplace ni la marque ni l’ordre. |
 | P14 · Relève | [08V](../rs08v/README.md) et [09D](../rs09d/README.md) partagent l’identification de la substitution. [09E](../rs09e/README.md) contrôle la couverture de l’effet avec deux lecteurs. SS15 L4 l’atteste jusqu’au passage. Sur SS11 L7 une sortie reste incertaine pendant l’échange. Une interruption insérée invalide la suite dépendante. [09J](../rs09j/README.md) distingue le changement d’occupant et le maintien du signal de SS13. Transfert hors de cette famille à mesurer. |
 | P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. [U](../rs06u/README.md) distingue accès nouveau et suite possible sur ETAG. |
+| P16 · Correction | [09W](../rs09w/README.md) · La correction distingue les acquis intouchables des relations restaurables à échéance. Une autre pièce peut réoccuper une place. Sur les piles les largeurs sont individuelles. Six rétablissements sur dix ont une observation ultérieure dans le même niveau. |
 | P17 · Composition | Une même recherche accepte plusieurs modèles. [U](../rs06u/README.md) partage la préparation entre HOLE et TEQU. [08U](../rs08u/README.md) réutilise les transitions et unifie le calcul d’occupation pour éprouver un contact distant. Les transitions dépendent toujours d’adaptateurs. |
 | P18 · Contraintes conjointes | [SS11](../rs05k4/README.md) et [08X](../rs08x/README.md) lient plusieurs appuis à des conditions d’accès. [09C](../rs09c/README.md) partage le calcul des affectations entre SS15 et LOGI. L’action imposée se déplace dans une scène réfléchie et le retrait de C28 inverse le choix. MIND n’est contrôlé qu’en rejeu pour cette opération. |
 | P19 · Réception | [09S](../rs09s/README.md) vérifie le destinataire et la marque ou l’ordre sur SB26, RECR et COLM. 107 réceptions visibles, 96 départs vérifiés. Onze débits indéterminés. Une réception contredite peut coexister avec un crédit. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-09V](../rs09v/README.md) vérifie les affectations simultanées sur deux lecteurs. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P16, quels acquis peut-on déplacer temporairement pendant une correction ?
+[RS-09W](../rs09w/README.md) prévoit les pertes réversibles pendant une correction. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P10, comment séparer un défaut initial d’une obligation créée par le plan et déterminer quand elle expire ?
 
 ## Protocole antérieur de la relève
 

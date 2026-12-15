@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**22 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 10 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**23 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 9 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P13 · Réserve | oui | C04, C18 | Comparer deux usages de réserve, dont un seul permet de satisfaire les obligations à venir. |
 | P14 · Relève | oui | C19, C25 | Distinguer un effet continu d’un effet perdu puis rétabli pendant la relève. |
 | P15 · Accès | oui | C26, C05 | Comparer l’ouverture visible, l’accès depuis la bonne position et la traversée. |
-| P16 · Correction | ouvert | C27, C17 | Corriger un défaut tout en mesurant séparément chaque acquis préservé. |
+| P16 · Correction | oui | C27, C17 | Corriger un défaut tout en mesurant séparément chaque acquis préservé. |
 | P17 · Composition | oui | C21, C07 | Permuter l’ordre des opérations et vérifier l’effet de chacune en gardant les autres conditions fixes. |
 | P18 · Contraintes conjointes | oui | C06, C07, C14 | Chercher une affectation conjointe quand plusieurs solutions locales sont incompatibles. |
 | P19 · Réception | oui | C11, C22 | Comparer deux récepteurs plausibles. Exiger l’effet sur la bonne cible et suspendre en cas de masquage. |
@@ -97,5 +97,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09T · P05 et C15](../rs09t/README.md) · Sur 13 gestes communs, dix questions C15 et toujours une lecture de départ. Dans les grilles, 27 retraits sur 192 changent la justification d’un réemploi. Quatorze duplications auraient gonflé le compteur antérieur sur des décisions distinctes.
 - [09U · P29, C08 et C25](../rs09u/README.md) · SS10 L2 garde la sortie directe. Sur SS15 L4 les quatre relâchements sont suivis de quatre fermetures. Les deux lectures nécessaires à chaque rôle sont contrôlées avant transfert.
 - [09V · P11, C07 et C14](../rs09v/README.md) · Les preuves de chaque paire doivent admettre une même affectation. 65 groupes observés sur SMLP et HDLE, 15 déplacements collectifs reliés aux prises de la même série. Les 328 210 cas construits concordent avec l’énumération.
+- [09W · P16, C27, C10 et C18](../rs09w/README.md) · 52 corrections portent sur des acquis identifiés. 22 prévoient un emprunt. En regroupant les réévaluations, six rétablissements sont visibles et quatre restent à vérifier à une frontière.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

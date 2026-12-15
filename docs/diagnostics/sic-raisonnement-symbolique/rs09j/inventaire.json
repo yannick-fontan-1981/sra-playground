@@ -1564,7 +1564,7 @@
     {
       "id": "P16",
       "name": "Correction",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C27",
         "C17"
