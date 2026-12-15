@@ -89,6 +89,7 @@ export type HandleStudy = {
   suspended?: true;
 };
 export type HandleStep = {
+  orientation?: import('./inner-voice-reorientation.ts').OrientationTrial;
   fit?: import('./inner-voice-fit.ts').FitTest;
   assignment?: import('./inner-voice-support-trials.ts').Allocation & {
     team: number;
@@ -505,7 +506,7 @@ export function handleCheck(
   ref: string,
   policy: HandlePolicy,
 ) {
-  if (m.contours) return contourCheck(m, s, rows);
+  if (m.contours) return contourCheck(m, s, rows, ref);
   if (m.occlusions)
     return m.occlusions.pending.length === 0
       ? composedCheck(m, s, rows, ref, policy)

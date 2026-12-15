@@ -1,0 +1,38 @@
+{
+  "afterStep": 11,
+  "before": "23eb775d40a9fd47",
+  "extra": "ab2109cefb920ffe",
+  "check": {
+    "opposite": true,
+    "transferable": true,
+    "sources": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:23eb775d40a9fd47",
+      "detour/ab2109cefb920ffe"
+    ]
+  },
+  "undo": "23eb775d40a9fd47",
+  "forward": [
+    "42afe42302a5e090",
+    "739b2b2b72f9f99a",
+    "23eb775d40a9fd47"
+  ],
+  "reset": "a283f0b83027582a",
+  "budget": 68,
+  "result": {
+    "keepCost": 3,
+    "projected": 1,
+    "undoCost": 1,
+    "undo": true,
+    "reason": "shorter"
+  },
+  "risk": {
+    "keepCost": 3,
+    "projected": 1,
+    "undoCost": null,
+    "undo": false,
+    "reason": "keep"
+  },
+  "resume": "ACTION4",
+  "archived": "ACTION4",
+  "automatic": false
+}

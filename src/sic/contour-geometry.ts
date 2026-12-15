@@ -64,6 +64,27 @@ export function sweep(a: Contour, b: Contour, d: number) {
   };
 }
 
+// Working coordinates include protrusions a few pixels beyond the origin.
+export function quarterTurn(shape: Contour, d: number): Contour {
+  const rotate = (i: number, width: number) => {
+    const x = width === d ? i % d : ((((i + width / 2) % width) + width) % width) - width / 2;
+    return d - 1 - (i - x) / width + x * width;
+  };
+  return {
+    solid: shape.solid.map((i) => rotate(i, stride)),
+    edges: shape.edges.map((e) => ({
+      side: Math.abs(e.side) === 1 ? e.side * 64 : -e.side / 64,
+      relief: e.relief,
+      pixels: e.pixels.map((i) => rotate(i, d)).sort((a, b) => a - b),
+    })),
+  };
+}
+export function orientations(shape: Contour, d: number) {
+  const result = [shape];
+  for (let k = 1; k < 4; k++) result.push(quarterTurn(result[k - 1]!, d));
+  return result;
+}
+
 function readGrid(rows: NativeRows, g: HandleGrid) {
   const d = g.pitch,
     mid = (d * d) >> 1,
