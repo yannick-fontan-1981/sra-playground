@@ -1,0 +1,464 @@
+[
+  {
+    "code": "SIGN",
+    "order": 132,
+    "level": 4,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:ad29ae2ca865601b",
+    "key": "97ba49c081e780f5aa7b7ea52f3d31a158cf71d6548788434ea9d6cf084f6779",
+    "before": [
+      "ACTION2"
+    ],
+    "priorCriterion": "lattice.arrive_in_predicted_contact_window",
+    "full": {
+      "commands": [
+        "ACTION2"
+      ],
+      "criterion": "lattice.arrive_in_predicted_contact_window",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [
+        "ACTION5"
+      ],
+      "criterion": "lattice.measure_unresolved_cycle",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutP": {
+      "commands": [
+        "ACTION5"
+      ],
+      "criterion": "lattice.measure_unresolved_cycle",
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "proposed"
+    }
+  },
+  {
+    "code": "SIGN",
+    "order": 187,
+    "level": 5,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:187:frame:0190d64e62218d03",
+    "key": "ec7a74ff39a7ecef72d3bd767f6183b2ff6307f25da7f2d9b60638733811e27b",
+    "before": [
+      "ACTION1"
+    ],
+    "priorCriterion": "lattice.arrive_in_predicted_contact_window",
+    "full": {
+      "commands": [
+        "ACTION1"
+      ],
+      "criterion": "lattice.arrive_in_predicted_contact_window",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [
+        "ACTION1",
+        "ACTION1",
+        "ACTION1"
+      ],
+      "criterion": "lattice.switch_exhausted_group",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutP": {
+      "commands": [
+        "ACTION1",
+        "ACTION1",
+        "ACTION1"
+      ],
+      "criterion": "lattice.switch_exhausted_group",
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "proposed"
+    }
+  },
+  {
+    "code": "SIGN",
+    "order": 227,
+    "level": 6,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:227:frame:e54cd604d0dd8433",
+    "key": "7bf8442fcd8497db8206b421f9fd0eff0752afd6ccd44f8b0528e7945e78929f",
+    "before": [
+      "ACTION1"
+    ],
+    "priorCriterion": "lattice.arrive_in_predicted_contact_window",
+    "full": {
+      "commands": [
+        "ACTION1"
+      ],
+      "criterion": "lattice.arrive_in_predicted_contact_window",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [
+        "ACTION1",
+        "ACTION1",
+        "ACTION1",
+        "ACTION1"
+      ],
+      "criterion": "lattice.switch_exhausted_group",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutP": {
+      "commands": [
+        "ACTION1",
+        "ACTION1",
+        "ACTION1",
+        "ACTION1"
+      ],
+      "criterion": "lattice.switch_exhausted_group",
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "proposed"
+    }
+  },
+  {
+    "code": "SMLP",
+    "order": 8,
+    "level": 3,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:8:frame:b45bcd1c39abbb3d",
+    "key": "bf9d663b83440a25287dc1ae1405d32c7dd04767e5551b682168aa2437eed337",
+    "before": [
+      "ACTION6:49,18"
+    ],
+    "priorCriterion": "shared-arrival.prepare-timing",
+    "full": {
+      "commands": [
+        "ACTION6:49,18"
+      ],
+      "criterion": "shared-arrival.prepare-timing",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "no_proposal"
+    },
+    "withoutP": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "no_proposal"
+    }
+  },
+  {
+    "code": "SMLP",
+    "order": 14,
+    "level": 4,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:ee0df3f1db14bf92",
+    "key": "72babd73a6da3634f45a4f84222bb8c9b06fa5747722d1dd6dabca72f417756c",
+    "before": [
+      "ACTION6:37,15"
+    ],
+    "priorCriterion": "shared-arrival.prepare-timing",
+    "full": {
+      "commands": [
+        "ACTION6:37,15"
+      ],
+      "criterion": "shared-arrival.prepare-timing",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "no_proposal"
+    },
+    "withoutP": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "no_proposal"
+    }
+  },
+  {
+    "code": "SMLP",
+    "order": 19,
+    "level": 4,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:19:frame:42b4aeb73aef275e",
+    "key": "8cd755cc37e351be7a97bec403d6245990e5bc35fb3ad1b8d190eea906c07b49",
+    "before": [
+      "ACTION5"
+    ],
+    "priorCriterion": "shared-arrival.test-timing",
+    "full": {
+      "commands": [
+        "ACTION5"
+      ],
+      "criterion": "shared-arrival.test-timing",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "no_proposal"
+    },
+    "withoutP": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "no_proposal"
+    }
+  },
+  {
+    "code": "SMLP",
+    "order": 21,
+    "level": 5,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:eb97875385374710",
+    "key": "2d94d6a1d1670e974d2045695f884bffbb74333e87ff22dd8edaba4801bd909b",
+    "before": [
+      "ACTION6:43,24"
+    ],
+    "priorCriterion": "shared-arrival.prepare-timing",
+    "full": {
+      "commands": [
+        "ACTION6:43,24"
+      ],
+      "criterion": "shared-arrival.prepare-timing",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "no_proposal"
+    },
+    "withoutP": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "no_proposal"
+    }
+  },
+  {
+    "code": "SMLP",
+    "order": 25,
+    "level": 5,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:25:frame:a773f33128d1d744",
+    "key": "6669b2e56dd49847ac126146c65d3083ebd121513cc8b3be3e7e5638cf3b81ab",
+    "before": [
+      "ACTION5"
+    ],
+    "priorCriterion": "shared-arrival.test-timing",
+    "full": {
+      "commands": [
+        "ACTION5"
+      ],
+      "criterion": "shared-arrival.test-timing",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "no_proposal"
+    },
+    "withoutP": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "no_proposal"
+    }
+  },
+  {
+    "code": "SMLP",
+    "order": 27,
+    "level": 6,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:312f5ad88b815ad3",
+    "key": "9c026a378a185007f56d06b36d8a4965b51dc56f984f36004a637e869d13f811",
+    "before": [
+      "ACTION6:10,18"
+    ],
+    "priorCriterion": "shared-arrival.prepare-timing",
+    "full": {
+      "commands": [
+        "ACTION6:10,18"
+      ],
+      "criterion": "shared-arrival.prepare-timing",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "no_proposal"
+    },
+    "withoutP": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "no_proposal"
+    }
+  },
+  {
+    "code": "SMLP",
+    "order": 34,
+    "level": 6,
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:34:frame:62389517bd2f2676",
+    "key": "9d611b74d103e9826ad08da8ce9d271989fa29c735ac2700ab22c3d83eb9d951",
+    "before": [
+      "ACTION5"
+    ],
+    "priorCriterion": "shared-arrival.test-timing",
+    "full": {
+      "commands": [
+        "ACTION5"
+      ],
+      "criterion": "shared-arrival.test-timing",
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "proposed"
+    },
+    "withoutC": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [
+        "C12"
+      ],
+      "status": "no_proposal"
+    },
+    "withoutP": {
+      "commands": [],
+      "criterion": null,
+      "calls": [
+        "P07"
+      ],
+      "ids": [],
+      "status": "no_proposal"
+    }
+  }
+]

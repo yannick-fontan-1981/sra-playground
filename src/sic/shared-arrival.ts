@@ -1,4 +1,5 @@
 import { timedOperation } from './observed-timing.ts';
+import { reconsiderCadence, type CadenceUse } from './inner-voice-cadence.ts';
 import {jointArrival,alignGroup,type Group} from './inner-voice-joint-arrival.ts';
 import {routeChange,routeSteps,arrangePassages,checkPassage,type PassageSeries,type PassageRole} from './arrival-passage.ts';
 import {explainPassages,observedPassage} from './choice-arrival-passage.ts';
@@ -180,11 +181,45 @@ function describeLaunch(proposal: Proposal, observed: readonly Arrival[]) {
   return `The pieces reached the receiver’s approach in different animation frames (${frames.join(', ')}).`;
 }
 
+// A recurrence belongs to a moving role in the launch, not to the ink.
+// Keep the start vectors in receiver coordinates. A route edit may change
+// intermediate cells, but cannot silently replace or duplicate a role.
+type Starts = Pick<TimingProof, 'start' | 'receiver'>;
+function launchRoles({ start, receiver }: Starts) {
+  const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
+  if (!start.length || new Set(start.map(([ink]) => ink)).size !== start.length) return;
+  const offsets = start.map(([ink, x, y]) => [ink, x - receiver[0], y - receiver[1]] as const);
+  if (offsets.some(([, x, y]) => !Number.isSafeInteger(x) || !Number.isSafeInteger(y) || (!x && !y))) return;
+  const unit = offsets.reduce((d, [, x, y]) => gcd(d, gcd(Math.abs(x), Math.abs(y))), 0);
+  const roles = offsets.map(([ink, x, y]) => ({ ink, role: JSON.stringify([x / unit, y / unit]) }));
+  const shape = roles.map(({ role }) => role).sort();
+  if (new Set(shape).size === shape.length) return { roles, scope: JSON.stringify(shape) };
+}
+
+function checkArrivalCadence(ref: string, local: State, scene: ConfiguredScene) {
+  const prior = local.timing?.cadence;
+  if (!prior || prior.source !== local.launchRef || !local.launchScene) return;
+  const original = launchRoles(local.launchScene);
+  const current = launchRoles({ start: scene.actors, receiver: scene.target });
+  if (!original || !current) return;
+  const observed = original.roles.find(({ ink }) => prior.evidence[0]?.terms[1] === 'at/' + ink);
+  const present = observed && current.roles.find(({ role }) => role === observed.role);
+  if (!observed || !present) return;
+  return reconsiderCadence(ref, prior, {
+    unit: 'animation',
+    learned: ['at/' + observed.ink, 'advance/' + observed.ink],
+    present: ['at/' + present.ink, 'advance/' + present.ink],
+    scope: original.scope,
+    currentScope: current.scope,
+    rebound: true,
+  });
+}
+
 // Initial launches ask whether the goal even requires a common arrival.
 // Bind the coordination claims to decisions that actually require them.
 function arrivalOperation(ref:string,actions:NativeCommand[],group:Group,ready:boolean,edit:boolean,
- cadence:ArrivalTiming['cadence'],series?:PassageSeries){
- const timed=timedOperation(verifySharedArrivalId,ref,actions,cadence,edit).phasePlan;
+ cadence:ArrivalTiming['cadence'],series?:PassageSeries,use?:CadenceUse){
+ const timed=timedOperation(verifySharedArrivalId,ref,actions,cadence,edit,use).phasePlan;
  const origin=timed?.origin??ref;
  const support=[ref,...(timed?.proof??[]),...(series?.refs??[])];
  const steps=actions.map((_,i)=>{
@@ -257,7 +292,8 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       const correction=candidates.length===1&& !equal(lengths)
         ?alignGroup(group,candidates.map(key),closed=>routeSteps(scene,[],closed),remaining,interrupted):undefined;
       const comparisons: ArrivalComparisons | undefined = timed && local.timing ? { eligible: new Set(), byFirstEdit: new Map() } : undefined;
-      const timedPlan = timed && local.timing
+      const cadenceUse = timed && local.timing ? checkArrivalCadence(ref, local, scene) : undefined;
+      const timedPlan = timed && local.timing && cadenceUse
         ? planTimedArrival(scene, timed, local.timing, remaining, local.transfer ? local.gateEffects ?? {} : undefined, local.rejected, interrupted, comparisons) : null;
       const edit = timed ? timedPlan?.edits[0]?.point ?? null
         : passages?.sites[0]??(correction?.steps.length===1?candidates[0]!:null);
@@ -326,7 +362,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       const alternatives = passages?[]:timed ? compareTimedRoutes(timed, local, edit, timedPlan, comparisons) : compareMarkedRoutes(scene, local, edit, lengths);
       return { status: 'proposed', kind: verifySharedArrivalId, actions, joint, strategy: phase, grid: scene.grid, actors: scene.actors,
         receiver: scene.target, edit, needId: need.id, timed: !!timed,
-        ...arrivalOperation(ref,actions,group,ready,!!edit,cadence,passages),
+        ...arrivalOperation(ref,actions,group,ready,!!edit,cadence,passages,cadenceUse),
         ...(passages?{passages}:{}),
         ...(local.transfer ? { grouped: true, expectedGates: toggles } : {}),
         steps: passageSteps??[{ action: command, expected_after: null, resolutionExplanation: { why, expected, alternatives,

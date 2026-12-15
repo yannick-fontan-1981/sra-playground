@@ -1,0 +1,25 @@
+{
+  "SIGN": {
+    "observed": true,
+    "changedCoordinates": [
+      [
+        "phase",
+        "53,58"
+      ]
+    ],
+    "occluded": false,
+    "changedRevisit": false,
+    "future": false
+  },
+  "SMLP": {
+    "renamed": true,
+    "missing": false,
+    "duplicated": false,
+    "overlapping": false,
+    "differentSubject": false,
+    "wrongUnit": false,
+    "wrongScope": false,
+    "contradictory": false,
+    "changedDelay": false
+  }
+}
