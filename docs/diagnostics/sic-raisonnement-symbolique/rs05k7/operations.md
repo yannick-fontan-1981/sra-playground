@@ -1,4 +1,4 @@
-# Revue des 8 opérations ouvertes et des 24 calculs partagés
+# Revue des 7 opérations ouvertes et des 25 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -8,7 +8,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 |---|---|---|
 | P03 · Appartenance | [K.2](../rs05k2/README.md) · Une observation et sa copie rattachées au même geste. | Garder la filiation. [08W](../rs08w/README.md) contrôle les positions des deux motifs et préserve les effets indépendants. L’identité individuelle de deux objets indiscernables reste à vérifier. |
 | P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
-| P12 · État intermédiaire | [SS10](../rs05k4/relay.json) · Les étapes de construction guident la recherche. | [08V](../rs08v/README.md) reconnaît une rive intermédiaire en mesurant les cases d’eau restant à traverser. [08W](../rs08w/README.md) calcule un emplacement de support qui relie les régions quand les objets peuvent changer de place. Généralisation à d’autres terrains à tester. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
@@ -28,6 +27,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P09 · Étapes | [09S](../rs09s/README.md) sépare 58 sélections et huit validations de SB26, 57 préparations de COLM et 107 transactions. Le retrait du changement daté ou de sa provenance empêche de réemployer le rôle dans les dix séries de SB26. |
 | P10 · Obligation créée | [09X](../rs09x/README.md) · Une intervention mesurée ouvre un besoin daté. Vingt décisions réutilisent les preuves sous C28, même quand la pile est vide. Dix obligations sont levées sur leur retour physique. Le retrait conjoint des deux gestes conserve la place dans six cas et échoue dans les dix cas à commandes restantes constantes. |
 | P11 · Viabilité | [09V](../rs09v/README.md) distingue une affectation réalisable, un conflit local, une offre manquante et une limite de recherche. Vérifié sur les arrivées et les poignées. Les planificateurs continuent de vérifier les trajets. Voir aussi [K.4](../rs05k4/native.json). |
+| P12 · État intermédiaire | [09Y](../rs09y/README.md) · C21 et C28 relient la préparation au placement ultérieur. C09 devient testable quand les obstacles sont écartés. Six préparations, cinq arrivées mesurées. Une solution de rechange aussi courte change la première sélection de VOIS au geste 151. |
 | P13 · Réserve | [09Q](../rs09q/README.md) calcule le stock minimal de chaque suite avant consommation et restitution. SB26 conserve les 124 gestes en 44 décisions. Sur RECR le même calcul retrouve le classement de 1 240 routes sur 39 décisions. Le nombre ne remplace ni la marque ni l’ordre. |
 | P14 · Relève | [08V](../rs08v/README.md) et [09D](../rs09d/README.md) partagent l’identification de la substitution. [09E](../rs09e/README.md) contrôle la couverture de l’effet avec deux lecteurs. SS15 L4 l’atteste jusqu’au passage. Sur SS11 L7 une sortie reste incertaine pendant l’échange. Une interruption insérée invalide la suite dépendante. [09J](../rs09j/README.md) distingue le changement d’occupant et le maintien du signal de SS13. Transfert hors de cette famille à mesurer. |
 | P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. [U](../rs06u/README.md) distingue accès nouveau et suite possible sur ETAG. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-09X](../rs09x/README.md) vérifie la création et la levée d’obligations. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P12, quelle autre action devient possible grâce au détour et quel est son effet réel ?
+[RS-09Y](../rs09y/README.md) mesure les usages d’un état intermédiaire. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P31, faut-il rouvrir la décision quand une observation confirme une conséquence déjà connue ?
 
 ## Protocole antérieur de la relève
 

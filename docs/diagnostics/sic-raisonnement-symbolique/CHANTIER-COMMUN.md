@@ -248,7 +248,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09X · Origine et expiration des obligations](rs09x/README.md)** · P10 est le 24e calcul partagé. Sur les mêmes parcours de HANO et VOIS, dix besoins créés et dix rétablissements mesurés dont quatre sur la première image de fin. Sans réparation après la libération, la relation manque à l’échéance dans les dix cas. Sans les deux gestes la place reste occupée dans les six cas de VOIS mais aucun trajet ne finit.
 
-**Priorité · RS-09Y** · P12. Quel rôle prend l’état intermédiaire ? Relier la préparation à une intervention ultérieure réellement permise par C21 et C28, vérifier son effet sous C09 ou C26 et comparer à une solution de rechange bornée.
+**[RS-09Y · L’usage d’un état intermédiaire](rs09y/README.md)** · P12 est le 25e calcul partagé. HANO et VOIS conservent leurs dix niveaux. C21 et C28 relient six préparations à cinq arrivées lues sous C09. La comparaison avec une solution préservant les acquis modifie VOIS au geste 151. Le L6 compte quatre sélections de moins mais huit décisions de plus.
+
+**Priorité · RS-09Z** · P31. Séparer effet confirmé, progrès et apport d’information. Vérifier les douze interruptions du L6 de VOIS et comparer à un autre lecteur dont les effets peuvent être connus sans faire progresser l’objectif.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

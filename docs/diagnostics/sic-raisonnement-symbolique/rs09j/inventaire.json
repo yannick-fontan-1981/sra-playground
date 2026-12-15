@@ -1524,7 +1524,7 @@
     {
       "id": "P12",
       "name": "État intermédiaire",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C21",
         "C28"
