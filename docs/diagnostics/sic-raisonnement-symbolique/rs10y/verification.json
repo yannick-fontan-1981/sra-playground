@@ -1,0 +1,272 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "actions": 82,
+      "plans": 27,
+      "matched": 80
+    },
+    {
+      "level": 2,
+      "actions": 56,
+      "plans": 27,
+      "matched": 56
+    },
+    {
+      "level": 3,
+      "actions": 70,
+      "plans": 34,
+      "matched": 69
+    },
+    {
+      "level": 4,
+      "actions": 65,
+      "plans": 10,
+      "matched": 65
+    },
+    {
+      "level": 5,
+      "actions": 131,
+      "plans": 30,
+      "matched": 130,
+      "continued": {
+        "at": 7,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:280:frame:e4d66dca0b5993be",
+        "actions": [
+          "ACTION6",
+          "ACTION2",
+          "ACTION4",
+          "ACTION1",
+          "ACTION1"
+        ]
+      },
+      "comparison": {
+        "step": 127,
+        "actors": 3,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:361:frame:587fcbac041ca13a",
+        "contacts": 3
+      }
+    }
+  ],
+  "trials": [
+    {
+      "level": 1,
+      "step": 17,
+      "choices": [
+        "000",
+        "100",
+        "110",
+        "111"
+      ],
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:14bb9bef55ec98cf",
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:14bb9bef55ec98cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:69e61a5ea96936ba",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:83fdf7505a417ef1"
+      ]
+    },
+    {
+      "level": 5,
+      "step": 6,
+      "choices": [
+        "000",
+        "010",
+        "011",
+        "100",
+        "110",
+        "111"
+      ],
+      "outcome": "100",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:166:frame:97be01d28f2de2bb",
+      "proofs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:275:frame:c8a8f1c0cc0aa651",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:274:frame:24a87b7360271cf2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:166:frame:97be01d28f2de2bb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:192:frame:d2160d661d50e273",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:279:frame:7f9f42847df91cf5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:278:frame:f029a2b153a08486",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:201:frame:d8ebb92adda098d2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:165:frame:8fdcec458459bdea"
+      ]
+    }
+  ],
+  "activations": [
+    {
+      "level": 4,
+      "step": 3,
+      "effect": "all",
+      "contacts": 8
+    },
+    {
+      "level": 4,
+      "step": 61,
+      "effect": "all",
+      "contacts": 8
+    },
+    {
+      "level": 5,
+      "step": 58,
+      "effect": "all",
+      "contacts": 9
+    },
+    {
+      "level": 5,
+      "step": 62,
+      "effect": "all",
+      "contacts": 9
+    },
+    {
+      "level": 5,
+      "step": 88,
+      "effect": "all",
+      "contacts": 9
+    },
+    {
+      "level": 5,
+      "step": 95,
+      "effect": "all",
+      "contacts": 9
+    },
+    {
+      "level": 5,
+      "step": 96,
+      "effect": "all",
+      "contacts": 9
+    },
+    {
+      "level": 5,
+      "step": 97,
+      "effect": "all",
+      "contacts": 9
+    },
+    {
+      "level": 5,
+      "step": 104,
+      "effect": "all",
+      "contacts": 10
+    },
+    {
+      "level": 5,
+      "step": 123,
+      "effect": "all",
+      "contacts": 10
+    }
+  ],
+  "subset": {
+    "level": 5,
+    "decision": 128,
+    "step": 131,
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:361:frame:587fcbac041ca13a",
+    "witnessed": 2,
+    "slots": 3,
+    "plannedCarriers": 2,
+    "withSupport": [
+      "ACTION6",
+      "ACTION3",
+      "ACTION6",
+      "ACTION1"
+    ],
+    "withoutSupport": [],
+    "result": "official_boundary"
+  },
+  "display": [
+    {
+      "step": 1,
+      "level": 1,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 2,
+      "level": 1,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 5,
+      "level": 2,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 6,
+      "level": 2,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 9,
+      "level": 3,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 10,
+      "level": 3,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 13,
+      "level": 4,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 14,
+      "level": 4,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 17,
+      "level": 5,
+      "claims": 4,
+      "observed": "coherence_contradicted",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 18,
+      "level": 5,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 19,
+      "level": 5,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 22,
+      "level": 6,
+      "claims": 4,
+      "observed": "coherence_contradicted",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 23,
+      "level": 6,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    },
+    {
+      "step": 24,
+      "level": 6,
+      "claims": 4,
+      "observed": "coherence_confirmed",
+      "without": "coherence_unreadable"
+    }
+  ]
+}
