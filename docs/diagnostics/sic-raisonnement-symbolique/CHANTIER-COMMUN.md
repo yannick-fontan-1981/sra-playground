@@ -198,7 +198,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-08Z · Reconnaître une surface et vérifier sa mobilité](rs08z/README.md)** · La surface créée au 4 du L6 est reconnue au L7. Au 5, les prévisions mobile et fixe sont départagées. L’autre acteur traverse au 11. Les six crédits restent à 410 gestes, la garde du L6 évite une décision. L7 reste au plafond avec 73 répétitions contre 225. La charge est consommée au 35. Un essai guidé conserve la charge pour l’appui isolé et passe au L8 en 122 gestes, hors crédits autonomes.
 
-**Priorité · RS-09A** · Viser le crédit autonome SS15 L7 en continu. Avant de consommer la dernière charge, comparer les affectations d’une double projection et leur coût pour les acteurs encore requis. Contrôler la fermeture sous le miroir et sa poussée sur un appui. Tester les effets conjoints, les ambiguïtés et les contradictions sur deux autres dispositions en réutilisant les mêmes transitions à parité.
+**[RS-09A · Garder les acteurs disponibles pour les buts](rs09a/README.md)** · SS15 L7 crédité en 122 gestes, sept crédits en 532 gestes. La caisse est choisie au 17, la commande change au 21, la double projection est contrôlée au 39 et le relâchement au 48. L8 atteint le plafond avec un reset. Le retrait séparé de cinq cohérences modifie le geste 21 et deux autres conditionnent le 39.
+
+**Priorité · RS-09B** · Viser SS15 L8 en continu en conservant les 532 gestes acquis. Retrouver un appui sous une charge même si la sortie est ouverte, comparer les conditions directes et inverses, et remplacer l’exclusion globale de l’eau par des contrôles locaux de réutilisation des rôles du L4. Tester l’arbitrage après 19 gestes et comparer à connaissances égales.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

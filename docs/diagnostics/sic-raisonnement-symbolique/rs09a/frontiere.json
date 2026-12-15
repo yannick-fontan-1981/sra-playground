@@ -1,0 +1,2025 @@
+{
+  "first": {
+    "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:533:frame:84081efc53ba10bc",
+    "index": 0,
+    "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+    "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:533:frame:84081efc53ba10bc",
+    "family": "sic_observed_actor_composition",
+    "strategy": "verify_visible_transport_destination",
+    "level": 8,
+    "action": {
+      "id": 6,
+      "data": {
+        "x": 18,
+        "y": 12
+      }
+    },
+    "declared": "verify_visible_transport_destination",
+    "questions": [
+      "C01",
+      "C02",
+      "C08"
+    ]
+  },
+  "masked": [
+    15,
+    13,
+    7,
+    13,
+    5,
+    13,
+    7,
+    13,
+    7
+  ],
+  "clear": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+  ],
+  "without": {
+    "start": {
+      "active": 1,
+      "axis": 64,
+      "state": {
+        "actors": [
+          197,
+          645
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "supports": [
+          905
+        ],
+        "reflectors": [
+          133,
+          140,
+          773
+        ]
+      }
+    },
+    "trace": [
+      {
+        "action": {
+          "id": 3
+        },
+        "matched": true,
+        "expected": "1|197,644|905,966,1037",
+        "observed": {
+          "actors": [
+            197,
+            644
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ]
+        },
+        "actors": [
+          197,
+          644
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "matched": true,
+        "expected": "1|197,580|905,966,1037",
+        "observed": {
+          "actors": [
+            197,
+            580
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ]
+        },
+        "actors": [
+          197,
+          580
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "matched": true,
+        "expected": "1|197,516|905,966,1037",
+        "observed": {
+          "actors": [
+            197,
+            516
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ]
+        },
+        "actors": [
+          197,
+          516
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "matched": true,
+        "expected": "1|197,452|905,966,1037",
+        "observed": {
+          "actors": [
+            197,
+            452
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ]
+        },
+        "actors": [
+          197,
+          452
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 3
+        },
+        "matched": true,
+        "expected": "1|197,451|905,966,1037",
+        "observed": {
+          "actors": [
+            197,
+            451
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ]
+        },
+        "actors": [
+          197,
+          451
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/4",
+          "cell": 207,
+          "site": 451,
+          "active": true,
+          "input": "ACTION3",
+          "forecasts": [
+            {
+              "model": "all/270",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451",
+              "outcome": "open"
+            },
+            {
+              "model": "all/270/451",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "atLeast/1",
+              "outcome": "open"
+            },
+            {
+              "model": "atLeast/2",
+              "outcome": "closed"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 7
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "matched": false,
+        "expected": "1|197,387|905,966,1037",
+        "pixels": [
+          [
+            195,
+            [
+              3,
+              0,
+              3,
+              15,
+              15,
+              15,
+              3,
+              15,
+              3
+            ]
+          ],
+          [
+            451,
+            [
+              10,
+              5,
+              7,
+              5,
+              8,
+              5,
+              7,
+              5,
+              7
+            ]
+          ]
+        ],
+        "actors": [
+          197,
+          451
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/5",
+          "cell": 207,
+          "site": 451,
+          "active": false,
+          "input": "ACTION1",
+          "forecasts": [
+            {
+              "model": "all/270",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "atLeast/2",
+              "outcome": "closed"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 7
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      }
+    ],
+    "live": [
+      [
+        {
+          "id": "all/270",
+          "sites": [
+            270
+          ],
+          "count": 1
+        },
+        {
+          "id": "all/270/451",
+          "sites": [
+            270,
+            451
+          ],
+          "count": 2
+        },
+        {
+          "id": "all/455",
+          "sites": [
+            455
+          ],
+          "count": 1
+        },
+        {
+          "id": "all/270/455",
+          "sites": [
+            270,
+            455
+          ],
+          "count": 2
+        },
+        {
+          "id": "all/451/455",
+          "sites": [
+            451,
+            455
+          ],
+          "count": 2
+        },
+        {
+          "id": "all/270/451/455",
+          "sites": [
+            270,
+            451,
+            455
+          ],
+          "count": 3
+        },
+        {
+          "id": "atLeast/2",
+          "sites": [
+            270,
+            451,
+            455
+          ],
+          "count": 2
+        }
+      ],
+      [
+        {
+          "id": "all/323",
+          "sites": [
+            323
+          ],
+          "count": 1,
+          "inverse": true
+        },
+        {
+          "id": "all/327",
+          "sites": [
+            327
+          ],
+          "count": 1,
+          "inverse": true
+        },
+        {
+          "id": "all/323/327",
+          "sites": [
+            323,
+            327
+          ],
+          "count": 2,
+          "inverse": true
+        },
+        {
+          "id": "atLeast/1",
+          "sites": [
+            323,
+            327
+          ],
+          "count": 1,
+          "inverse": true
+        }
+      ],
+      []
+    ],
+    "refs": []
+  },
+  "withRole": {
+    "start": {
+      "active": 1,
+      "axis": 64,
+      "state": {
+        "actors": [
+          197,
+          645
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "supports": [
+          905
+        ],
+        "reflectors": [
+          133,
+          140,
+          773
+        ],
+        "subjects": [
+          195,
+          199
+        ]
+      }
+    },
+    "trace": [
+      {
+        "action": {
+          "id": 1
+        },
+        "matched": true,
+        "expected": "1|645,197|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            197
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            195,
+            199
+          ]
+        },
+        "subjects": [
+          195,
+          199
+        ],
+        "actors": [
+          645,
+          197
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 3
+        },
+        "matched": true,
+        "expected": "1|645,195|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            195
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          195
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 2
+        },
+        "matched": true,
+        "expected": "1|645,259|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            259
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          259
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 4
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 2
+        },
+        "matched": true,
+        "expected": "1|645,323|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            323
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          323
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/3",
+          "cell": 208,
+          "site": 323,
+          "active": true,
+          "input": "ACTION2",
+          "forecasts": [
+            {
+              "model": "all/323",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/327",
+              "outcome": "open"
+            },
+            {
+              "model": "all/323/327",
+              "outcome": "open"
+            },
+            {
+              "model": "atLeast/1",
+              "outcome": "closed"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 2
+        },
+        "matched": true,
+        "expected": "1|645,387|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            387
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          387
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/4",
+          "cell": 208,
+          "site": 323,
+          "active": false,
+          "input": "ACTION2",
+          "forecasts": [
+            {
+              "model": "all/327",
+              "outcome": "open"
+            },
+            {
+              "model": "all/323/327",
+              "outcome": "open"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 9
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 2
+        },
+        "matched": true,
+        "expected": "1|645,451|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            451
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          451
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/5",
+          "cell": 207,
+          "site": 451,
+          "active": true,
+          "input": "ACTION2",
+          "forecasts": [
+            {
+              "model": "all/270",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451",
+              "outcome": "open"
+            },
+            {
+              "model": "all/270/451",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "atLeast/1",
+              "outcome": "open"
+            },
+            {
+              "model": "atLeast/2",
+              "outcome": "closed"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 7
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "matched": true,
+        "expected": "1|645,452|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            452
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          452
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/6",
+          "cell": 207,
+          "site": 451,
+          "active": false,
+          "input": "ACTION4",
+          "forecasts": [
+            {
+              "model": "all/270",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "atLeast/2",
+              "outcome": "closed"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 7
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "matched": true,
+        "expected": "1|645,453|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            453
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          453
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 7
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "matched": true,
+        "expected": "1|645,454|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            454
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          454
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 7
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 4
+        },
+        "matched": true,
+        "expected": "1|645,455|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            455
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          455
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/9",
+          "cell": 207,
+          "site": 455,
+          "active": true,
+          "input": "ACTION4",
+          "forecasts": [
+            {
+              "model": "all/270",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/455",
+              "outcome": "open"
+            },
+            {
+              "model": "all/270/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "atLeast/2",
+              "outcome": "closed"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 6,
+          "data": {
+            "x": 18,
+            "y": 33
+          }
+        },
+        "matched": true,
+        "expected": "0|645,455|905,966,1037",
+        "observed": {
+          "actors": [
+            645,
+            455
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          645,
+          455
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "matched": true,
+        "expected": "0|581,455|905,966,1037",
+        "observed": {
+          "actors": [
+            581,
+            455
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          581,
+          455
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "matched": true,
+        "expected": "0|517,391|905,966,1037",
+        "observed": {
+          "actors": [
+            517,
+            391
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          517,
+          391
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/12",
+          "cell": 207,
+          "site": 455,
+          "active": false,
+          "input": "ACTION1",
+          "forecasts": [
+            {
+              "model": "all/270",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "atLeast/2",
+              "outcome": "closed"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 2
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 1
+        },
+        "matched": true,
+        "expected": "0|453,327|905,966,1037",
+        "observed": {
+          "actors": [
+            453,
+            327
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          453,
+          327
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/13",
+          "cell": 208,
+          "site": 327,
+          "active": true,
+          "input": "ACTION1",
+          "forecasts": [
+            {
+              "model": "all/327",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/323/327",
+              "outcome": "open"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 1
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 3
+        },
+        "matched": true,
+        "expected": "0|452,327|905,966,1037",
+        "observed": {
+          "actors": [
+            452,
+            327
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          452,
+          327
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 1
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 3
+        },
+        "matched": true,
+        "expected": "0|451,327|905,966,1037",
+        "observed": {
+          "actors": [
+            451,
+            327
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          451,
+          327
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/15",
+          "cell": 207,
+          "site": 451,
+          "active": true,
+          "input": "ACTION3",
+          "forecasts": [
+            {
+              "model": "all/270",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "atLeast/2",
+              "outcome": "closed"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 1
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 6,
+          "data": {
+            "x": 24,
+            "y": 18
+          }
+        },
+        "matched": true,
+        "expected": "1|451,327|905,966,1037",
+        "observed": {
+          "actors": [
+            451,
+            327
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          451,
+          327
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 1
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 2
+        },
+        "matched": true,
+        "expected": "1|451,391|905,966,1037",
+        "observed": {
+          "actors": [
+            451,
+            391
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          451,
+          391
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/17",
+          "cell": 208,
+          "site": 327,
+          "active": false,
+          "input": "ACTION2",
+          "forecasts": [
+            {
+              "model": "all/323/327",
+              "outcome": "open"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 6
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 1
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      },
+      {
+        "action": {
+          "id": 2
+        },
+        "matched": true,
+        "expected": "1|451,455|905,966,1037",
+        "observed": {
+          "actors": [
+            451,
+            455
+          ],
+          "loads": [
+            966,
+            1037
+          ],
+          "supports": [
+            905
+          ],
+          "reflectors": [
+            133,
+            140,
+            773
+          ],
+          "subjects": [
+            197,
+            199
+          ]
+        },
+        "subjects": [
+          197,
+          199
+        ],
+        "actors": [
+          451,
+          455
+        ],
+        "loads": [
+          966,
+          1037
+        ],
+        "pressure": {
+          "source": "trial/18",
+          "cell": 207,
+          "site": 455,
+          "active": true,
+          "input": "ACTION2",
+          "forecasts": [
+            {
+              "model": "all/270",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/451",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/270/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "all/451/455",
+              "outcome": "open"
+            },
+            {
+              "model": "all/270/451/455",
+              "outcome": "closed"
+            },
+            {
+              "model": "atLeast/2",
+              "outcome": "open"
+            }
+          ]
+        },
+        "gates": [
+          {
+            "cell": 207,
+            "open": false,
+            "live": 4
+          },
+          {
+            "cell": 208,
+            "open": true,
+            "live": 1
+          },
+          {
+            "cell": 907,
+            "open": true
+          }
+        ]
+      }
+    ],
+    "live": [
+      [
+        {
+          "id": "all/270",
+          "sites": [
+            270
+          ],
+          "count": 1
+        },
+        {
+          "id": "all/270/451",
+          "sites": [
+            270,
+            451
+          ],
+          "count": 2
+        },
+        {
+          "id": "all/270/455",
+          "sites": [
+            270,
+            455
+          ],
+          "count": 2
+        },
+        {
+          "id": "all/270/451/455",
+          "sites": [
+            270,
+            451,
+            455
+          ],
+          "count": 3
+        }
+      ],
+      [
+        {
+          "id": "all/323/327",
+          "sites": [
+            323,
+            327
+          ],
+          "count": 2,
+          "inverse": true
+        }
+      ],
+      []
+    ],
+    "refs": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:240:frame:3ae6dea060bbea49",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:241:frame:b298ba5b83ba1093",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:243:frame:02dfbe5ea68d83d2",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:244:frame:a0e61499e261258a",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:278:frame:a3047e1211e89a67",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:279:frame:cd149cf6e2e38315"
+    ]
+  }
+}

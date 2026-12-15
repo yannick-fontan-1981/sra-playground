@@ -1,0 +1,77 @@
+{
+  "reproduced": {
+    "commands": 122,
+    "decisions": 29
+  },
+  "contrast": [
+    {
+      "id": "mirror",
+      "changed": 21,
+      "without": "ACTION4",
+      "with": "ACTION1"
+    },
+    {
+      "id": "C24",
+      "changed": 21,
+      "without": "ACTION4",
+      "with": "ACTION1"
+    },
+    {
+      "id": "C08",
+      "changed": 21,
+      "without": "ACTION4",
+      "with": "ACTION1"
+    },
+    {
+      "id": "C22",
+      "changed": 21,
+      "without": "ACTION4",
+      "with": "ACTION1"
+    },
+    {
+      "id": "C07",
+      "changed": 21,
+      "without": "ACTION4",
+      "with": "ACTION1"
+    },
+    {
+      "id": "C20",
+      "changed": 21,
+      "without": "ACTION4",
+      "with": "ACTION1"
+    },
+    {
+      "id": "C21",
+      "changed": 39,
+      "without": null,
+      "with": "ACTION5"
+    },
+    {
+      "id": "C13",
+      "changed": 39,
+      "without": null,
+      "with": "ACTION5"
+    }
+  ],
+  "occluded": "withheld",
+  "missingMirror": "stopped",
+  "choice": {
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:427:frame:7625ce43cdb84a07",
+    "site": 133,
+    "required": 2,
+    "budget": 224,
+    "options": [
+      {
+        "occupant": "actor",
+        "available": 1,
+        "cost": 5
+      },
+      {
+        "occupant": "load",
+        "available": 2,
+        "cost": 23
+      }
+    ],
+    "chosen": "load"
+  }
+}

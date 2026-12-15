@@ -118,6 +118,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08Z](rs08z/README.md) · La surface créée au 4 du L6 est reconnue au L7. Au 5, les prévisions mobile et fixe sont départagées. L’autre acteur traverse au 11. Les six crédits restent à 410 gestes, la garde du L6 évite une décision. L7 reste au plafond avec 73 répétitions contre 225. La charge est consommée au 35. Un essai guidé conserve la charge pour l’appui isolé et passe au L8 en 122 gestes, hors crédits autonomes.
 
+[RS-09A](rs09a/README.md) · SS15 L7 crédité en 122 gestes, sept crédits en 532 gestes. La caisse est choisie au 17, la commande change au 21, la double projection est contrôlée au 39 et le relâchement au 48. L8 atteint le plafond avec un reset. Le retrait séparé de cinq cohérences modifie le geste 21 et deux autres conditionnent le 39.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
