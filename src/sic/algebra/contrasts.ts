@@ -29,6 +29,18 @@ function compare(left: Trial, right: Trial) {
   };
 }
 
+// One measured claim per transition in a given view. A second reader of
+// the same observation must not create an independent witness.
+export function recordTrial(known: Map<string, Trial>, t: Trial) {
+  if (!Number.isSafeInteger(t.revision) || t.revision < 0 || !t.source || !t.command || !t.role)
+    throw new TypeError('Incomplete trial identity');
+  const previous = known.get(t.source);
+  if (previous && (previous.command !== t.command || previous.role !== t.role ||
+      previous.revision !== t.revision || previous.outcome !== t.outcome || !equal(previous.before, t.before)))
+    throw new TypeError('Conflicting source');
+  known.set(t.source, t);
+}
+
 // Compare only observations available at the cutoff. No rule is learned here.
 export function contrasts(trials: readonly Trial[], scope: string, asOf: number, limit: number) {
   checkBudget(limit);
@@ -36,13 +48,7 @@ export function contrasts(trials: readonly Trial[], scope: string, asOf: number,
   const known = new Map<string, Trial>();
   for (const t of trials) {
     if (t.scope !== scope || t.revision > asOf) continue;
-    if (!Number.isSafeInteger(t.revision) || t.revision < 0 || !t.source || !t.command || !t.role)
-      throw new TypeError('Incomplete trial identity');
-    const previous = known.get(t.source);
-    if (previous && (previous.command !== t.command || previous.role !== t.role ||
-        previous.revision !== t.revision || previous.outcome !== t.outcome || !equal(previous.before, t.before)))
-      throw new TypeError('Conflicting source');
-    known.set(t.source, t);
+    recordTrial(known, t);
   }
   const ordered = [...known.values()].sort((a,b) => a.revision - b.revision || compareUnicode(a.source,b.source));
   const unreadable: string[] = [];
