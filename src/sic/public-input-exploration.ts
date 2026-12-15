@@ -62,7 +62,7 @@ import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesP
   type PullCircuitBinding, type PullCircuitPlan, type PullKnowledge } from './observed-pull-circuits.ts';
 import { describeCoveragePullReturn, describePullCircuitReturn, explainCoverageMovementStep, explainPullCircuitStep,
   observePullCircuitCompletion, observePullCircuitInteraction } from './pull-circuit-explanation.ts';
-import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
+import { fieldControlPhases, admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
   fieldResourceRestored, observeFieldCarry, observeFieldCarryAnimation, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
   type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
   type FieldResourceLoss } from './observed-field-carry.ts';
@@ -788,7 +788,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
   const interruptedWalks = new WeakMap<Proposal, { ref: string; focus: NonNullable<ReturnType<typeof reviewInterruptedWalk>['focus']> }>();
   function fieldCarryForEpoch(epoch: number) {
     if (!state.fieldCarry || state.epoch === epoch) return state.fieldCarry;
-    const { supportAt: _supportAt, seenFloor: _seenFloor, gateReturns: _gateReturns, ...retained } = state.fieldCarry;
+    const { supportAt: _supportAt, seenFloor: _seenFloor, gateReturns: _gateReturns, releases: _releases, ...retained } = state.fieldCarry;
     return retained;
   }
   function enterEpoch(epoch: number): void {
@@ -860,7 +860,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     if (before.level_epoch !== after.level_epoch || before.state !== after.state) return;
     const prior = fieldCarryForEpoch(before.level_epoch);
     const knownMarks = marks ?? (state.epoch === before.level_epoch ? state.fieldCarryMarks : undefined);
-    const next = observeFieldCarry(prior, rows, afterRows, command, after.observation_ref, before.available_action_refs, knownMarks);
+    const next = observeFieldCarry(prior, rows, afterRows, command, after.observation_ref, before.available_action_refs, knownMarks, before.observation_ref);
     if (next && next !== state.fieldCarry) {
       enterEpoch(before.level_epoch);
       state.fieldCarry = next;
@@ -899,7 +899,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: plan.evidence };
     const id = `field-carry:${need.id}`;
     const explanations = explainFieldCarrySteps(plan, rows);
-    return { status: 'proposed', kind: publicInputExplorationId, actions, fieldCarryPlan: plan,
+    const phases = fieldControlPhases(publicInputExplorationId, ref, plan);
+    return { status: 'proposed', kind: publicInputExplorationId, actions, fieldCarryPlan: plan, ...(phases ? { phasePlan: phases } : {}),
       source: explorationKey(observation, rows), candidates: inputs.map(commandKey), needId: need.id,
       steps: plan.steps.map((step, index) => ({ action: step.action, expected_after: pushAccessBox(step.after.actor, 3),
         resolutionExplanation: explanations[index] })),

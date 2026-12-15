@@ -70,7 +70,7 @@ export function verifiedDependency(d: ControlQuestion, at: string, control: stri
   const link = checked(d, at, 'C08');
   return !!link && link.probe[1] === control && link.forecasts[0]?.[1] === effect;
 }
-export function releaseAlternatives(at: string, dependency: ControlQuestion, trial: Trial) {
+export function releaseOutcomes(at: string, dependency: ControlQuestion, trial: Trial) {
   const link = checked(dependency, at, 'C08'),
     question = checked(trial.question, at, 'C25');
   if (!link || !question || !trial.operation) return;
@@ -84,6 +84,13 @@ export function releaseAlternatives(at: string, dependency: ControlQuestion, tri
     model: outcome === 'maintien' ? 'persistent' : 'dependent',
     outcome,
   }));
+  return { at, control, effect, input, hypotheses };
+}
+
+export function releaseAlternatives(at: string, dependency: ControlQuestion, trial: Trial) {
+  const outcomes = releaseOutcomes(at, dependency, trial);
+  if (!outcomes) return;
+  const { input, hypotheses } = outcomes;
   const test = expectationFor(
     'C13',
     at,
@@ -91,7 +98,7 @@ export function releaseAlternatives(at: string, dependency: ControlQuestion, tri
     ...hypotheses.map((h) => ['prévoit', h.model, input, h.outcome]),
   );
   if (!test) return;
-  return { at, control, effect, input, hypotheses, test };
+  return { ...outcomes, test };
 }
 
 export type SupportComparison = {
