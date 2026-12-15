@@ -1,3 +1,4 @@
+import type { Coherence } from './coherence-library.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { jointAssignments } from './inner-voice-joint-assignments.ts';
 import { anticipateUse } from './inner-voice-prerequisite.ts';
@@ -112,7 +113,7 @@ export function clearForUse(s: Scope) {
     use,
     joint: !!together,
     questions: [...questions, uncertain, together, access, compose, sequence].flatMap((q) =>
-      q ? [q.id] : [],
+      q ? [q.id as Coherence] : [],
     ),
   };
 }
