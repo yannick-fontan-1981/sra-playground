@@ -4566,7 +4566,9 @@ async function prepareSharedMark(scene:Scene,shape:Shape,h:History,o:NativeObser
   const {base,state}=input;
   const field:RelayField={requirements:plan.reason,learnedMobility:true,
     relationEvidence:[...new Set([o.observation_ref,roster.observation,...input.evidence])],
-    floor:[...base.floor],water:[...base.water],waterInks:{},arms:base.arms.map(a=>[...a]),gates:[],plate:null,goals:base.goals};
+    floor:[...base.floor],water:[...base.water],
+    waterInks:Object.fromEntries([...base.water].map(p=>[p,decoded.tiles.get(decodeCell(p))!.pixels[0]!])),
+    arms:base.arms.map(a=>[...a]),gates:[],plate:null,goals:base.goals};
   test.relayField=field;
   if(!sameRelayPose(relayPose(decoded,test),state))return;
   test.relay=plan.route;
