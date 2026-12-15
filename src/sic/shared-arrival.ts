@@ -266,7 +266,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       const alternatives = timed ? compareTimedRoutes(timed, local, edit, timedPlan, comparisons) : compareMarkedRoutes(scene, local, edit, lengths);
       return { status: 'proposed', kind: verifySharedArrivalId, actions, joint, strategy: phase, grid: scene.grid, actors: scene.actors,
         receiver: scene.target, edit, needId: need.id, timed: !!timed,
-        phasePlan: timedOperation(verifySharedArrivalId, ref, actions, cadence, !!edit),
+        ...timedOperation(verifySharedArrivalId, ref, actions, cadence, !!edit),
         ...(local.transfer ? { grouped: true, expectedGates: toggles } : {}),
         steps: [{ action: command, expected_after: null, resolutionExplanation: { why, expected, alternatives,
           choice: sharedArrivalStepChoice({ timed: !!timed, edited: !!edit, ready, lengths, eligibleEdits: candidates.length,

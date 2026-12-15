@@ -22,13 +22,13 @@ test('C12 requires a repeated measured transition and an entire track for predic
   assert.equal(track?.question.evidence.length, 2);
   assert.equal(observedTrack(path, '', 3), undefined);
   assert.equal(observedTrack(path, 'seen', 2), undefined);
-  assert.equal(timedOperation('reader', 'now', [command], track?.question, true)?.origin, 'seen');
+  assert.equal(timedOperation('reader', 'now', [command], track?.question, true).phasePlan?.origin, 'seen');
   assert.equal(
-    timedOperation('reader', 'now', [command], track?.question, false)?.steps[0]?.phase,
+    timedOperation('reader', 'now', [command], track?.question, false).phasePlan?.steps[0]?.phase,
     'intervention',
   );
-  assert.equal(timedOperation('reader', 'now', [command, command], track?.question, true), undefined);
-  assert.equal(timedOperation('reader', 'now', [command], undefined, true), undefined);
+  assert.deepEqual(timedOperation('reader', 'now', [command, command], track?.question, true), {});
+  assert.deepEqual(timedOperation('reader', 'now', [command], undefined, true), {});
 });
 test('P22 distinguishes a short opening, missing evidence and incompatible dates', () => {
   const span = { start: 0, end: 11 };

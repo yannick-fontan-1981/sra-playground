@@ -469,7 +469,7 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
   const walk = step.walk?.legs;
   const id = `marked-lattice:${need.id}`, actions = walk ? walk.map(leg => leg.command) : [command];
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, field, step, needId: need.id,
-    phasePlan: timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.mobileContact?.turns),
+    ...timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.mobileContact?.turns),
     steps: walk ? walk.map((leg, index) => ({ action: leg.command, expected_after: leg.landing,
       resolutionExplanation: fieldExplanation(field, step, leg.landing, index, evidence) }))
       : [{ action: command, expected_after: landing, resolutionExplanation: fieldExplanation(field, step, landing, 0, evidence) }],
@@ -536,7 +536,7 @@ async function rendezvousProposal(observation: Parameters<NativeFamily['propose'
         : timing && timing.turns > 0 ? `Check that the cursor stays at ${site(step.at)}. ${markerForecast}`
           : 'Compare the preparation indicator and counter while the cursor stays over the contact site.';
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, patrol, rendezvous: step, needId: need.id,
-    phasePlan: timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.timing?.turns),
+    ...timedOperation(verifyMarkedLatticeId, ref, actions, cadence, !!step.timing?.turns),
     steps: [{ action: step.command, expected_after: step.landing, resolutionExplanation: { why, expected,
       choice: latticeChoiceRationale({ phase: 'rendezvous', at: step.at, target: step.target, landing: step.landing, targetKind: step.kind,
         prepared: !!step.finish, cycle: patrol.cycle, history: patrol.history, timing, window: !!step.window,

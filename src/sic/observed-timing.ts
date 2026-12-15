@@ -11,13 +11,15 @@ export function timedOperation(
   cadence: ReturnType<typeof expectationFor>,
   prepare: boolean,
 ) {
-  if (cadence?.id !== 'C12' || actions.length !== 1) return;
+  if (cadence?.id !== 'C12' || actions.length !== 1) return {};
   const origin = cadence.source;
-  return phasePlan(family, source, origin, [origin], actions, [
+  const plan = phasePlan(family, source, origin, [origin], actions, [
     {
       phase: prepare ? 'preparation' : 'intervention',
       rules: ['C12'],
       question: JSON.stringify([cadence.probe, cadence.forecasts, cadence.evidence]),
     },
   ]);
+  // Native snapshots contain explicit JSON fields only.
+  return plan ? { phasePlan: plan } : {};
 }
