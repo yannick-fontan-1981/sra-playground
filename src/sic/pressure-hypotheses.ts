@@ -91,6 +91,7 @@ function predictions(group: PressureGroup, state: RelayState): Forecast[] {
 }
 export type PressureTest = {
   peers?: PressureTest[];
+  joint?: number[];
   source: string;
   cell: number;
   site: number;
@@ -98,9 +99,20 @@ export type PressureTest = {
   input: string;
   forecasts: Forecast[];
 };
-export function pressureTest(group: PressureGroup, cell: number, source: string, step: RelayStep) {
+export function pressureTest(
+  group: PressureGroup,
+  cell: number,
+  source: string,
+  step: RelayStep,
+  compound = false,
+) {
   const changed = group.sites.filter((n) => weighted(step.before, n) !== weighted(step.after, n));
-  if (changed.length !== 1 || weighted(step.before, cell) || weighted(step.after, cell)) return;
+  const joint =
+    compound &&
+    changed.length > 1 &&
+    changed.every((n) => weighted(step.after, n)) &&
+    step.projected.length > 1;
+  if ((!joint && changed.length !== 1) || weighted(step.before, cell) || weighted(step.after, cell)) return;
   const site = changed[0]!,
     forecasts = predictions(group, step.after);
   const input = step.action;
@@ -114,7 +126,15 @@ export function pressureTest(group: PressureGroup, cell: number, source: string,
     )
   )
     return;
-  return { source, cell, site, active: weighted(step.after, site), input, forecasts };
+  return {
+    source,
+    cell,
+    site,
+    active: weighted(step.after, site),
+    input,
+    forecasts,
+    ...(joint ? { joint: changed } : {}),
+  };
 }
 export function revisePressure(
   group: PressureGroup,
@@ -131,6 +151,8 @@ export function revisePressure(
     before === after ||
     open === undefined ||
     !group.sites.includes(test.site) ||
+    (test.joint &&
+      (!test.joint.every((n) => group.sites.includes(n) && weighted(actual, n)) || test.joint.length < 2)) ||
     weighted(actual, test.site) !== test.active ||
     JSON.stringify(predictions(group, actual)) !== JSON.stringify(test.forecasts)
   )

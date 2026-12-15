@@ -22,6 +22,15 @@ import {
   type SurfaceReading,
   type SurfaceProbe,
 } from './motion-surface.ts';
+import {
+  assignProjection,
+  jointProjection,
+  combinedReturn,
+  seatVisible,
+  coveredGate,
+  type Assignment,
+  type MirrorProof,
+} from './motion-allocation.ts';
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { explainHandover, type MeasuredDirection } from './inner-voice-passage.ts';
@@ -102,6 +111,7 @@ export type MotionInstruction = {
   trial?: ReleaseTrial;
   pressure?: PressureTest;
   surfaceProbe?: SurfaceProbe;
+  combined?: { source: string; mark: number };
   phaseTest?: PhaseTest;
   impulse?: number;
   tracked?: { before: number[]; after: number[]; kind?: ReturnType<typeof subjectChange> };
@@ -115,6 +125,8 @@ export type MotionInstruction = {
 export type MotionStudy = {
   gates?: MotionGate[];
   surfaceProof?: SurfaceProof;
+  mirrorProof?: MirrorProof;
+  assignment?: Assignment;
   surfaceReading?: SurfaceReading;
   phase?: PhaseEvidence;
   surfaces?: { control: number; cell: number; source: string; pixels: number[]; crossed?: string }[];
@@ -235,6 +247,7 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
     )
       return;
   }
+  if (m.assignment?.projected && !seatVisible(m, rows, m.assignment.pair)) return;
   const sort = (a: number, b: number) => a - b;
   return {
     active,
@@ -362,6 +375,17 @@ export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRo
     return false;
   if (m.phase?.mirror && (!p || !mirrorVisible(m, rows, m.position.state.reflectors[0]!, p.state.actors)))
     return false;
+  if (s.combined) {
+    const pair = m.assignment?.pair;
+    if (
+      !pair ||
+      s.combined.source !== m.latest ||
+      !contours({ ...m, contour: s.combined.mark }, rows, s.targets) ||
+      tile(m, rows, pair.cell).join() !== pair.masked.join() ||
+      tile(m, rows, pair.free).join() !== pair.mirror.join()
+    )
+      return false;
+  }
   if (s.tracked && p?.state.subjects?.join() !== s.tracked.before.join()) return false;
   if (s.passage?.beforeSubjects && p?.state.subjects?.join() !== s.passage.beforeSubjects.join())
     return false;
@@ -380,7 +404,7 @@ export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRo
   const visible =
     s.corner?.kind === 'image'
       ? contours({ ...m, contour: s.corner.corner.contour }, rows, s.targets)
-      : contours(m, rows, s.targets);
+      : !!s.combined || contours(m, rows, s.targets);
   return !!p && pose(p) === s.before && visible && gateMatches(m, p.state, rows);
 }
 function forecast(m: MotionStudy, state: RelayState, actor: number, action: string) {
@@ -488,6 +512,32 @@ export async function nextMotion(
     const test = phaseStep(m, model) ?? phaseProjection(m, model);
     if (test) return issueMotion(m, o, rows, remaining, model, [test]);
     if (m.phase.pending || (m.phase.mirror && !m.reflection)) return;
+  }
+  if (!m.pending && !m.phase && m.mirrorProof && !m.passage) {
+    if (!m.assignment) {
+      const chosen = await assignProjection(m, o, rows, model, remaining, execution);
+      if (chosen) m.assignment = chosen;
+    }
+    const plan = m.assignment;
+    if (plan) {
+      if (plan.projected && !plan.route.length) {
+        const suffix = await findRelayPlan(model, state, {
+          maxNodes: 52000,
+          singleStep: true,
+          yieldControl: execution?.yieldControl ?? (async () => {}),
+          signal: execution?.signal,
+        });
+        if (suffix && routeCost(suffix, active) <= remaining) plan.route = suffix;
+      }
+      if (plan.route.length) {
+        if (routeCost(plan.route, active) > remaining) return;
+        return issueMotion(m, o, rows, remaining, model, plan.route);
+      }
+      if (!plan.projected) {
+        const combined = jointProjection(m, model, rows);
+        return combined ? [combined] : undefined;
+      }
+    }
   }
   if (!m.phase && model.gates.length > 1) model.guidingControls = model.gates.map((g) => g.control!);
   const turn = !m.pending && challengeExchange(m, o, rows, model);
@@ -720,7 +770,11 @@ function issueMotion(
     const before = step?.before ?? state,
       input = m.pending?.input ?? step!.action;
     if (!o.available_action_refs.includes(input)) break;
-    const projectionInput = m.phase ? m.phase.mirror?.trigger : (m.corner?.trigger ?? 'ACTION5');
+    const projectionInput = m.assignment
+      ? m.assignment.pair.trigger
+      : m.phase
+        ? m.phase.mirror?.trigger
+        : (m.corner?.trigger ?? 'ACTION5');
     const reflected =
       input === projectionInput
         ? model
@@ -774,7 +828,11 @@ function issueMotion(
       if (tests.length > 1) pressure.peers = tests.slice(1);
     }
     const reverse = changes.find(
-      (g) => g.inverse && !m.phase?.confirmed.includes(g.cell) && !m.phase?.mirror,
+      (g) =>
+        g.inverse &&
+        !(m.assignment?.projected && m.assignment.pair.cell === g.cell) &&
+        !m.phase?.confirmed.includes(g.cell) &&
+        !m.phase?.mirror,
     );
     const probe = reverse && step && i === 0 ? phaseTest(m, reverse, rows, step) : undefined;
     if (reverse && !probe) break;
@@ -836,6 +894,7 @@ function readReturn(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
       if (!p || !mirrorVisible(m, rows, pivot, p.state.actors) || pose(p) !== s.expected) return {};
       p.state.reflectors = [pivot];
     }
+    if (s.combined && (!p || pose(p) !== s.expected || !combinedReturn(m, rows, s, p.state))) return {};
     if (s.tracked && p?.state.subjects?.join() !== s.tracked.after.join()) return {};
     if (
       s.passage &&
@@ -1214,6 +1273,41 @@ export function recordMotion(
       }
       plan.route.shift();
       if (!plan.route.length) delete m.passage;
+    }
+  }
+  const plan = m.assignment;
+  if (!m.suspended && plan && !s.selection) {
+    const pair = plan.pair;
+    if (s.combined) {
+      plan.projected = after;
+      plan.pair.refs.push(before, after);
+      m.gates!.push({ ...coveredGate(pair, before), closed: after });
+      m.plates.push(pair.release);
+      m.floor.push(pair.cell);
+      m.arms.push([...m.arms[0]!]);
+      delete m.reflection;
+    } else {
+      const next = plan.route[0];
+      if (
+        !next ||
+        next.actor !== s.actor ||
+        next.action !== s.input ||
+        observed !== s.expected ||
+        next.after.supports.join() !== p.state.supports.join()
+      ) {
+        m.suspended = true;
+      } else {
+        plan.route.shift();
+        if (
+          plan.projected &&
+          !plan.released &&
+          coveredMotionSite(m.position.state, pair.release) &&
+          !coveredMotionSite(p.state, pair.release)
+        ) {
+          plan.released = after;
+          pair.refs.push(before, after);
+        }
+      }
     }
   }
   m.position = { state: p.state, active: p.active };

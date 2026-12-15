@@ -1,3 +1,4 @@
+import { rememberMirror, type MirrorProof } from './motion-allocation.ts';
 import { closesOnPress } from './remote-phase-barrier.ts';
 import { expectationFor } from './expected-coherences.ts';
 import type { SubjectMemory } from './motion-subjects.ts';
@@ -33,6 +34,7 @@ export type MotionTransfer = {
   directions: string[];
   subjects?: SubjectMemory;
   surfaceProof?: SurfaceProof;
+  mirrorProof?: MirrorProof;
 };
 import { appearance, pattern, recoverSurfaces, type SurfaceProof } from './motion-surface.ts';
 const signature = (s: Shape) => JSON.stringify([s.pitch, s.mask]);
@@ -56,6 +58,7 @@ export function preserveMotion(
     proofs: [...m.proofs[i]!],
   }));
   if (new Set(members.map((r) => r.appearance)).size !== members.length) return;
+  const mirrorProof = rememberMirror(m, b);
   return {
     geometry: {
       pitch: m.shape.pitch,
@@ -72,6 +75,7 @@ export function preserveMotion(
     verified: [...m.verified],
     directions: [...m.directions],
     boundary: a.observation_ref,
+    ...(mirrorProof ? { mirrorProof } : {}),
     ...(m.surfaceProof ? { surfaceProof: m.surfaceProof } : {}),
     ...(m.subjectMemory ? { subjects: m.subjectMemory } : {}),
   };
@@ -265,6 +269,7 @@ export function transferMotion(
   }
   const surfaceReading = memory.surfaceProof && recoverSurfaces(memory.surfaceProof, scene, base, state, o);
   return {
+    ...(memory.mirrorProof ? { mirrorProof: memory.mirrorProof } : {}),
     ...(memory.surfaceProof ? { surfaceProof: memory.surfaceProof } : {}),
     ...(surfaceReading ? { surfaceReading } : {}),
     initial: source,
@@ -302,8 +307,10 @@ export function gateMatches(m: MotionStudy, p: RelayState, rows: NativeRows, pro
       const changed = g.sites.filter((n) => weighted(m.position.state, n) !== weighted(p, n));
       if (changed.length) {
         if (
-          changed.length !== 1 ||
           !test ||
+          (test.joint
+            ? changed.join() !== test.joint.join() || !changed.every((n) => weighted(p, n))
+            : changed.length !== 1) ||
           test.site !== changed[0] ||
           test.input !== probe?.input ||
           test.source !== m.latest ||
