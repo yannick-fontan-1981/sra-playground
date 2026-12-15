@@ -203,75 +203,94 @@ export async function prepareCrossing(
   const question = crossingQuestion(m, model);
   if (!question) return;
   const { target, held, refs, bank, mandatory } = question;
-  const route: RelayStep[] = [],
-    costs: number[] = [];
-  let { state, active } = m.position;
-  const extend = async (objective?: Parameters<typeof findRelayPlan>[2]['objective']) => {
-    const leg = await findRelayPlan({ ...model, activeActor: active }, state, {
-      objective,
-      maxNodes: 32000,
-      singleStep: true,
-      yieldControl: execution?.yieldControl ?? (async () => {}),
-      signal: execution?.signal,
-    });
-    if (!leg?.length) return false;
-    costs.push(routeCost(leg, active));
-    if (costs.reduce((a, b) => a + b, 0) > remaining) return false;
-    route.push(...leg);
-    state = leg.at(-1)!.after;
-    active = leg.at(-1)!.actor;
-    return true;
-  };
-  const penalties = held.map((c) => new Map([...model.floor].map((n) => [n, gap(c, n)])));
-  const parked = (s: RelayState) => held.every((c) => s.subjects?.includes(c));
-  if (
-    !(await extend({
-      accept: parked,
-      admit: (s) => (s.subjects?.length ?? 0) >= held.length,
-      rank: (s) =>
-        5 * minimumAssignment(s.subjects!, penalties) +
-        Math.min(...s.subjects!.flatMap((n) => s.actors.map((a) => gap(n, a)))),
-    }))
-  )
-    return;
-  const safe = (s: RelayState) => parked(s) && s.loads.some((n) => bank.has(n));
-  const distance = new Map(
-    [...model.floor, ...model.water].map((n) => [n, Math.min(...[...bank].map((t) => gap(n, t)))]),
-  );
-  const span = (s: RelayState) => s.supports.some((n) => axes.some((d) => s.supports.includes(n + d)));
-  if (
-    !(await extend({
-      accept: (s) => s.actors.every((n) => bank.has(n)),
-      admit: safe,
-      rank: (s) =>
-        3 *
+  const build = async (clearance: boolean): Promise<Crossing | undefined> => {
+    const route: RelayStep[] = [],
+      costs: number[] = [];
+    let { state, active } = m.position;
+    const extend = async (objective?: Parameters<typeof findRelayPlan>[2]['objective']) => {
+      const leg = await findRelayPlan({ ...model, activeActor: active }, state, {
+        objective,
+        maxNodes: 32000,
+        singleStep: true,
+        yieldControl: execution?.yieldControl ?? (async () => {}),
+        signal: execution?.signal,
+      });
+      if (!leg?.length) return false;
+      costs.push(routeCost(leg, active));
+      if (costs.reduce((a, b) => a + b, 0) > remaining) return false;
+      route.push(...leg);
+      state = leg.at(-1)!.after;
+      active = leg.at(-1)!.actor;
+      return true;
+    };
+    const penalties = held.map((c) => new Map([...model.floor].map((n) => [n, gap(c, n)])));
+    const parked = (s: RelayState) => held.every((c) => s.subjects?.includes(c));
+    if (
+      !(await extend({
+        accept: (s) =>
+          parked(s) &&
+          (!clearance ||
+            s.actors.every((n, i) => {
+              const range = model.jointMotion?.[i]?.peerReach;
+              return (
+                !range ||
+                held.every(
+                  (c) => Math.max(Math.abs((c >> 6) - (n >> 6)), Math.abs((c % 64) - (n % 64))) > range,
+                )
+              );
+            })),
+        admit: (s) => (s.subjects?.length ?? 0) >= held.length,
+        rank: (s) =>
+          5 * minimumAssignment(s.subjects!, penalties) +
+          Math.min(...s.subjects!.flatMap((n) => s.actors.map((a) => gap(n, a)))),
+      }))
+    )
+      return;
+    const safe = (s: RelayState) => parked(s) && s.loads.some((n) => bank.has(n));
+    const distance = new Map(
+      [...model.floor, ...model.water].map((n) => [n, Math.min(...[...bank].map((t) => gap(n, t)))]),
+    );
+    const span = (s: RelayState) => s.supports.some((n) => axes.some((d) => s.supports.includes(n + d)));
+    if (
+      !(await extend({
+        accept: (s) => s.actors.every((n) => bank.has(n)),
+        admit: safe,
+        rank: (s) =>
+          3 *
+            Math.min(
+              ...s.supports.map((n) =>
+                s.actors.reduce((r, a) => r + (bank.has(a) ? 0 : gap(a, n) + 2 * distance.get(a)!), 0),
+              ),
+            ) -
+          (span(s) ? 30 : 0),
+      }))
+    ) {
+      // If the approach leaves a carrier pulling a weight off its mark,
+      // try a second placement outside the measured field before dispatch.
+      if (!clearance && !execution?.signal?.aborted && model.jointMotion?.some((t) => t?.peerReach))
+        return build(true);
+      return;
+    }
+    const movers = m.candidates.flatMap((r, i) =>
+      r.some((c) => ['field', 'collective', 'near', 'push', 'pull'].includes(c)) ? [i] : [],
+    );
+    if (!movers.length) return;
+    if (
+      !state.loads.includes(target) &&
+      !(await extend({
+        accept: (s) => s.loads.includes(target),
+        admit: safe,
+        rank: (s) =>
           Math.min(
-            ...s.supports.map((n) =>
-              s.actors.reduce((r, a) => r + (bank.has(a) ? 0 : gap(a, n) + 2 * distance.get(a)!), 0),
+            ...s.loads.map(
+              (n) => 5 * gap(n, target) + 2 * Math.min(...movers.map((i) => gap(n, s.actors[i]!))),
             ),
-          ) -
-        (span(s) ? 30 : 0),
-    }))
-  )
-    return;
-  const movers = m.candidates.flatMap((r, i) =>
-    r.some((c) => ['field', 'collective', 'near', 'push', 'pull'].includes(c)) ? [i] : [],
-  );
-  if (!movers.length) return;
-  if (
-    !state.loads.includes(target) &&
-    !(await extend({
-      accept: (s) => s.loads.includes(target),
-      admit: safe,
-      rank: (s) =>
-        Math.min(
-          ...s.loads.map(
-            (n) => 5 * gap(n, target) + 2 * Math.min(...movers.map((i) => gap(n, s.actors[i]!))),
           ),
-        ),
-    }))
-  )
-    return;
-  if (!(await extend())) return;
-  return { target, held, refs, route, costs, mandatory };
+      }))
+    )
+      return;
+    if (!(await extend())) return;
+    return { target, held, refs, route, costs, mandatory };
+  };
+  return build(false);
 }
