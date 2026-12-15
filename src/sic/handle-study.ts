@@ -37,7 +37,9 @@ import {
   recordAccess,
   type AccessStudy,
 } from './handle-access.ts';
+import { readCircuit, type Transfer } from './handle-circuit.ts';
 export type HandleStudy = {
+  transfer?: Transfer;
   access?: AccessStudy;
   linked?: Linked;
   exceptions?: Record<string, { source: string; outcome: string }>;
@@ -70,6 +72,7 @@ export type HandleStudy = {
   suspended?: true;
 };
 export type HandleStep = {
+  predictions?: import('./inner-voice-rivals.ts').Forecast[];
   activation?: boolean;
   groupTrial?: GroupTrial;
   clearance?: Clearance;
@@ -99,12 +102,14 @@ export function startHandles(
   rows: NativeRows,
   o: NativeObservation,
   policy: HandlePolicy,
-  prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact' | 'teams'>,
+  prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact' | 'teams' | 'transfer'>,
 ) {
   const origin = o.observation_ref;
   const scanned = readHandleScene(rows, origin, policy);
-  const extra = scanned ? undefined : accessScene(rows, origin, policy);
-  const s = scanned ?? extra?.scene;
+  const extra = scanned
+    ? readCircuit(scanned, rows, origin, prior?.transfer, o.available_action_refs)
+    : accessScene(rows, origin, policy);
+  const s = extra?.scene ?? scanned;
   const recovered =
     s && prior && prior.interact && o.available_action_refs.includes(prior.interact)
       ? layers(s, rows, prior)
@@ -168,6 +173,7 @@ export function startHandles(
   if (prior && commands.every((v, i) => v === prior.commands[i])) {
     m.known = structuredClone(prior.known);
     m.teams = structuredClone(prior.teams);
+    if (prior.transfer && prior.interact === m.interact) m.transfer = structuredClone(prior.transfer);
     if (m.interact && prior.interact === m.interact) m.changes = structuredClone(prior.changes);
   }
   if (recovered && m.interact && m.commands.every((v, i) => prior?.commands[i] === v)) {

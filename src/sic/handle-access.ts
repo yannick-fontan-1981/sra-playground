@@ -2,12 +2,21 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { HandlePolicy } from '../logos-engine/v6-handle.ts';
 import { axes, lattices, readHandleScene, type HandleScene } from './handle-observations.ts';
 import { patternPixels, tile } from './handle-layers.ts';
+import { jointAssignments } from './inner-voice-joint-assignments.ts';
 import { relation } from './handle-transform.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { dependency, interpretPassage, checkPassage, type Access } from './inner-voice-terrain.ts';
 import type { HandleStudy, HandleStep, Pose, Contact } from './handle-study.ts';
 
+import {
+  forecastContacts,
+  updateContacts,
+  contactChange,
+  accessRequirements,
+  type Circuit,
+} from './handle-circuit.ts';
 export type AccessStudy = {
+  circuit?: Circuit;
   link: Access;
   marker: number;
   proof?: ReturnType<typeof interpretPassage>;
@@ -170,16 +179,17 @@ export function accessPose(m: HandleStudy, p: Pose, rows: NativeRows) {
         ),
       );
       const station = m.surfaces.find((t) => t.at === n);
+      const onButton = m.access!.circuit?.group.sites.includes(n) ?? n === link.control;
       const exposed = m.access!.silhouette.filter(
         (j) =>
           !covered.has(j) &&
-          !(n === link.control && !border(j, d)) &&
+          !(onButton && !border(j, d)) &&
           !(n === link.site && border(j, d)) &&
           station?.pattern[j] !== '1',
       );
       if (exposed.length < 2 || !exposed.every((j) => v[j] === m.ink)) return false;
       if (
-        n === link.control &&
+        onButton &&
         !m.access!.button.every((x, j) => j === mid || border(j, d) || covered.has(j) || v[j] === x)
       )
         return false;
@@ -187,13 +197,23 @@ export function accessPose(m: HandleStudy, p: Pose, rows: NativeRows) {
     }) &&
     p.bodies.every((n, i) => {
       const v = tile(rows, m.grid, n);
-      return v.filter((x) => x === m.colors[i]).length >= d && (n !== link.control || v[mid] === marker);
+      return (
+        v.filter((x) => x === m.colors[i]).length >= d &&
+        (n !== link.control || !!m.access!.circuit || v[mid] === marker)
+      );
     })
   );
 }
 export function accessAfter(m: HandleStudy, s: HandleStep, rows: NativeRows) {
   if (!accessPose(m, s.after, rows)) return false;
   const { control, site } = m.access!.link;
+  const circuit = m.access!.circuit;
+  if (circuit) {
+    if (!contactChange(circuit.group, s).length)
+      return occupied(s.after, site) || pad(m, rows) === circuit.group.open;
+    const open = pad(m, rows);
+    return open !== null && !!s.predictions?.some((t) => t.outcome === (open ? 'open' : 'closed'));
+  }
   return occupied(s.after, site) || pad(m, rows) === occupied(s.after, control);
 }
 
@@ -201,7 +221,7 @@ const fingerprint = (p: Pose) => [p.active, ...p.actors, -1, ...p.bodies].join()
 function occupiedContact(m: HandleStudy, p: Pose, at: number) {
   return m.marks.find((t) => p.bodies[t.index]! + t.direction === at);
 }
-function transitions(m: HandleStudy, p: Pose, ground: Set<number>) {
+function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: number[] = []) {
   const out: HandleStep[] = [];
   const actor = p.active,
     here = p.actors[actor]!;
@@ -231,8 +251,16 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>) {
       after.bodies[mark.index] = n;
       if (m.marks.some((t) => after.bodies.includes(after.bodies[t.index]! + t.direction))) continue;
     }
-    if (after.bodies.includes(to) || (occupied(after, site) && !occupied(after, control))) continue;
-    if (occupied(p, control) && !occupied(after, control)) continue;
+    if (after.bodies.includes(to)) continue;
+    const circuit = m.access!.circuit;
+    if (circuit) {
+      if (preserve.some((n) => !occupied(after, n))) continue;
+      if (occupied(after, site) && !circuit.group.sites.every((n) => occupied(after, n))) continue;
+      if (circuit.group.sites.filter((n) => occupied(p, n) !== occupied(after, n)).length > 1) continue;
+    } else {
+      if (occupied(after, site) && !occupied(after, control)) continue;
+      if (occupied(p, control) && !occupied(after, control)) continue;
+    }
     out.push({
       before: p,
       after,
@@ -256,12 +284,12 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>) {
   });
   return out;
 }
-function walk(m: HandleStudy, ground: Set<number>, goal: (p: Pose) => boolean) {
+function walk(m: HandleStudy, ground: Set<number>, goal: (p: Pose) => boolean, preserve: number[] = []) {
   const seen = new Set([fingerprint(m.pose)]);
   const queue = [{ p: m.pose, path: [] as HandleStep[] }];
   for (let i = 0; i < queue.length && i < 12000; i++) {
     const { p, path } = queue[i]!;
-    for (const step of transitions(m, p, ground)) {
+    for (const step of transitions(m, p, ground, preserve)) {
       const k = fingerprint(step.after);
       if (seen.has(k)) continue;
       const next = [...path, step];
@@ -276,31 +304,70 @@ function component(ground: Set<number>, at: number) {
   for (const n of found) for (const d of axes) if (ground.has(n + d)) found.add(n + d);
   return found;
 }
-function transport(m: HandleStudy, ground: Set<number>) {
+// Allocate each remaining body at most once. Prefer assignments with the
+// fewest transfers. A delivered body is not a free second resource.
+function transport(m: HandleStudy, ground: Set<number>, preserve: number[] = []) {
   const a = m.access!,
-    pair = a.pair;
-  if (!pair || !m.interact) return;
-  const unsolved = m.goals.filter((g) => !m.pose.bodies.includes(g.at));
-  if (unsolved.length !== 1) return;
-  const goal = unsolved[0]!;
-  const area = component(ground, goal.at);
-  const index = m.pose.bodies.findIndex(
-    (n, i) => m.colors[i] === goal.ink && !m.goals.some((g) => g.at === n),
+    pair = a.pair,
+    ref = m.latest,
+    p = m.pose;
+  const settled = (n: number, i: number) => m.goals.some((t) => t.at === n && m.colors[i] === t.ink);
+  const pending = m.goals.filter((t) => !p.bodies.some((n, i) => n === t.at && settled(n, i)));
+  const spare = p.bodies.flatMap((n, i) => (settled(n, i) ? [] : [i]));
+  if (!pending.length || spare.length !== pending.length) return;
+  const regions = pending.map((t) => component(ground, t.at));
+  const assignments = jointAssignments(
+    pending.map((t) => spare.filter((i) => m.colors[i] === t.ink)),
+    [],
+    [{ id: 'distinct', holds: (choice) => new Set(choice).size === pending.length }],
+    2048,
   );
-  if (index < 0) return;
-  const n = m.pose.bodies[index]!;
-  if (area.has(n)) return walk(m, ground, (p) => p.bodies[index] === goal.at);
-  const src = pair.find((n) => !area.has(n)),
-    dst = pair.find((n) => area.has(n));
-  if (src === undefined || dst === undefined || !component(ground, src).has(n)) return;
-  const ref = m.latest;
-  if (!expectationFor('C01', ref, ...pair.map((n) => ['marque', String(n), 'paired-surface']))) return;
-  // Compare a distant effect with no transport. First expose a mobile subject.
-  const p = m.pose;
-  if (!a.transit && !p.actors.includes(src))
-    return walk(m, ground, (q) => q.actors.includes(src) && q.bodies[index] === n);
+  if (assignments.status !== 'supported') return;
+  const options = assignments.possible
+    .map(({ values }) => {
+      const absent = values.flatMap((index, j) =>
+        regions[j]!.has(p.bodies[index]!) ? [] : [{ index, area: regions[j]! }],
+      );
+      return { absent, values };
+    })
+    .sort((x, y) => x.absent.length - y.absent.length);
+  if (!options[0]?.absent.length) {
+    const local = options.filter((t) => !t.absent.length);
+    return walk(m, ground, (q) => local.some((t) => t.values.some((i, j) => q.bodies[i] === pending[j]!.at)));
+  }
+  if (!pair || !m.interact) return;
+  const away = options[0].absent[0]!.area;
+  const src = pair.find((n) => !away.has(n)),
+    dst = pair.find((n) => away.has(n));
+  if (src === undefined || dst === undefined) return;
+  const accessible = component(ground, src);
+  const candidates = options
+    .filter((t) => t.absent.length === options[0]!.absent.length)
+    .flatMap((t) => t.absent)
+    .filter(
+      (t) => t.area.has(dst) && accessible.has(p.bodies[t.index]!) && !preserve.includes(p.bodies[t.index]!),
+    );
   if (
-    a.transit &&
+    !candidates.length ||
+    !expectationFor('C01', ref, ...pair.map((n) => ['marque', String(n), 'paired-surface']))
+  )
+    return;
+  const prior = a.circuit?.transfer;
+  if (
+    prior &&
+    !expectationFor(
+      'C24',
+      ref,
+      ['origine', 'carry/' + prior.pattern, prior.cargo],
+      ['utilisation', m.interact, 'carry/' + prior.pattern],
+    )
+  )
+    return;
+  const demonstrated = prior || a.transit;
+  if (!demonstrated && !p.actors.includes(src))
+    return walk(m, ground, (q) => q.actors.includes(src) && same(q.bodies, p.bodies), preserve);
+  if (
+    demonstrated &&
     !expectationFor(
       'C20',
       ref,
@@ -311,12 +378,21 @@ function transport(m: HandleStudy, ground: Set<number>) {
     )
   )
     return;
-  if (a.transit && (n !== src || occupied(p, dst)))
-    return walk(m, ground, (q) => q.bodies[index] === src && !occupied(q, dst));
+  const index = p.bodies.indexOf(src);
+  if (demonstrated && (occupied(p, dst) || !candidates.some((c) => c.index === index))) {
+    const path = walk(
+      m,
+      ground,
+      (q) => candidates.some((c) => q.bodies[c.index] === src) && !occupied(q, dst),
+      preserve,
+    );
+    if (prior) path?.forEach((s) => s.proofs.push(prior.cargo, prior.subject));
+    return path;
+  }
   const after = structuredClone(p);
   const actor = p.actors.indexOf(src);
   if (actor !== -1) after.actors[actor] = dst;
-  else if (n === src && a.transit) {
+  else if (index >= 0 && demonstrated) {
     after.bodies[index] = dst;
     for (const [i, h] of p.actors.entries())
       if (occupiedContact(m, p, h)?.index === index) after.actors[i] = h + dst - src;
@@ -344,10 +420,47 @@ function transport(m: HandleStudy, ground: Set<number>) {
       selection: false,
       input: m.interact,
       activation: true,
-      proofs: a.transit ? [a.transit] : [],
+      proofs: prior ? [prior.subject, prior.cargo] : a.transit ? [a.transit] : [],
     },
   ];
 }
+
+// Test each missing condition against the same holders. Never promote a
+// successful combination alone to a verified conjunction.
+function circuitPath(m: HandleStudy, ground: Set<number>) {
+  const a = m.access!,
+    c = a.circuit!,
+    { site } = a.link;
+  const g = c.group,
+    ref = m.latest;
+  const missing = g.sites.filter(
+    (n) =>
+      !g.samples.some(
+        (row) => row.gate === 'closed' && row.active.length === g.sites.length - 1 && !row.active.includes(n),
+      ),
+  );
+  const movable = (p: Pose) => p.actors.some((h) => !g.sites.includes(h));
+  const observed = accessRequirements(c, site, m.pose, ref);
+  if (!observed) {
+    ground.delete(site);
+    if (!g.live.length || g.open) return;
+    if (missing.length) {
+      return walk(
+        m,
+        ground,
+        (p) => missing.some((n) => g.sites.every((t) => occupied(p, t) === (t !== n))) && movable(p),
+      );
+    }
+    return walk(m, ground, (p) => g.sites.every((t) => occupied(p, t)) && movable(p));
+  }
+  if (!a.proof || a.proof.event !== 'opening') return;
+  if (g.open && !a.entered) {
+    const support = g.samples.find((t) => t.ref === a.proof!.after);
+    if (!support || support.gate !== 'open' || !observed.every((n) => support.active.includes(n))) return;
+  }
+  return transport(m, ground, observed);
+}
+
 export function accessPlan(m: HandleStudy, rows: NativeRows, remaining: number) {
   const a = m.access!,
     { control, site } = a.link;
@@ -355,7 +468,10 @@ export function accessPlan(m: HandleStudy, rows: NativeRows, remaining: number) 
   const ground = new Set(m.floor);
   ground.add(site);
   let path: HandleStep[] | undefined;
-  if (!a.proof) {
+  if (a.circuit) {
+    if (!occupied(m.pose, site) && pad(m, rows) !== a.circuit.group.open) return;
+    path = circuitPath(m, ground);
+  } else if (!a.proof) {
     ground.delete(site);
     if (!dependency(a.link) || pad(m, rows) !== false) return;
     path = walk(m, ground, (p) => p.actors.includes(control));
@@ -415,8 +531,20 @@ export function accessPlan(m: HandleStudy, rows: NativeRows, remaining: number) 
     t.proofs.push(
       ...[a.proof?.after, a.entered, a.replaced, a.transit, a.carried].filter((s): s is string => !!s),
     );
+    if (a.circuit) {
+      t.proofs.push(...a.circuit.group.proofs);
+      if (contactChange(a.circuit.group, t).length) {
+        // An experiment consumes a fresh snapshot. Commit its preparation
+        // first if the command depends on a previous motion.
+        if (steps.length) break;
+        const trial = forecastContacts(a.circuit.group, site, t, m.latest);
+        if (!trial) return;
+        t.predictions = trial.forecasts;
+      }
+    }
     steps.push(t);
     if (
+      (a.circuit && contactChange(a.circuit.group, t).length) ||
       t.selection ||
       !m.verified.includes(t.input) ||
       (t.test && !m.known[t.test]) ||
@@ -442,7 +570,38 @@ export function recordAccess(
     attempted = !occupied(s.before, site) && s.after.actors.includes(site);
   const match = accessPose(m, s.after, right);
   const actual = accessPose(m, s.before, right);
-  if (!occupied(s.before, control) && held && match) {
+  if (a.circuit) {
+    const wasOpen = a.circuit.group.open;
+    if (!match || !updateContacts(a.circuit, site, s, before, after, pad(m, right))) return false;
+    if (!wasOpen && a.circuit.group.open) {
+      const changed = contactChange(a.circuit.group, s);
+      if (changed.length !== 1) return false;
+      a.proof = interpretPassage(
+        { ...a.link, control: changed[0]! },
+        before,
+        after,
+        tile(left, m.grid, site),
+        tile(right, m.grid, site),
+        true,
+      );
+      if (a.proof?.event !== 'opening') return false;
+    }
+    if (wasOpen && !a.circuit.group.open) {
+      const change = contactChange(a.circuit.group, s);
+      if (change.length !== 1) return false;
+      const effect = interpretPassage(
+        { ...a.link, control: change[0]! },
+        before,
+        after,
+        tile(left, m.grid, site),
+        tile(right, m.grid, site),
+        true,
+      );
+      if (effect?.event !== 'closing') return false;
+      a.circuit.released = after;
+    }
+    if (!occupied(s.before, site) && occupied(s.after, site)) a.entered ??= after;
+  } else if (!occupied(s.before, control) && held && match) {
     a.proof = interpretPassage(
       a.link,
       before,
@@ -453,7 +612,7 @@ export function recordAccess(
     );
     if (a.proof?.event !== 'opening') return false;
   }
-  if ((held && !occupied(s.after, site)) || attempted) {
+  if (!a.circuit && ((held && !occupied(s.after, site)) || attempted)) {
     const evidence = checkPassage(
       held && !!a.proof,
       pad(m, right),
@@ -481,11 +640,21 @@ export function recordAccess(
     const moves = s.before.bodies[s.contact] !== s.after.bodies[s.contact];
     m.known[s.test] = { moves, source: after };
   }
-  if (s.after.bodies.includes(control) && !s.before.bodies.includes(control) && pad(m, right) === true)
+  if (
+    !a.circuit &&
+    s.after.bodies.includes(control) &&
+    !s.before.bodies.includes(control) &&
+    pad(m, right) === true
+  )
     a.replaced = after;
   if (s.activation) {
     if (same(s.before.bodies, s.after.bodies)) a.transit = after;
-    else a.carried = after;
+    else {
+      a.carried = after;
+      const paired = m.surfaces.filter((t) => a.pair?.includes(t.at));
+      if (a.transit && paired.length === 2 && paired[0]!.pattern === paired[1]!.pattern)
+        m.transfer = { pattern: paired[0]!.pattern, input: s.input, subject: a.transit, cargo: after };
+    }
   }
   if (!m.verified.includes(s.input)) m.verified.push(s.input);
   m.latest = after;
