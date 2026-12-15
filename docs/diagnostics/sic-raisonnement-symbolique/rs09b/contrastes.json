@@ -1,0 +1,33 @@
+{
+  "commands": 129,
+  "decisions": 70,
+  "first": {
+    "before": 6,
+    "withoutRole": "ACTION3",
+    "with": 1
+  },
+  "removed": [
+    {
+      "role": "joint",
+      "transfer": false
+    },
+    {
+      "role": "exchange",
+      "transfer": false
+    },
+    {
+      "role": "disappearance",
+      "transfer": false
+    },
+    {
+      "id": "C19",
+      "without": null,
+      "with": "ACTION1"
+    },
+    {
+      "id": "C28",
+      "without": null,
+      "with": "ACTION1"
+    }
+  ]
+}

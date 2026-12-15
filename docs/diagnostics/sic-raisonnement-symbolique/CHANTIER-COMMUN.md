@@ -2,9 +2,9 @@
 
 **Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
-## Cap de recherche après RS-08Y
+## Cap de recherche après RS-09B
 
-Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) montre comment conserver deux appuis tout en activant un troisième. [RS-08V](rs08v/README.md) transmet les directions mesurées et conserve l’ouverture pendant le franchissement de deux acteurs. [RS-08W](rs08w/README.md) confronte trois effets à leurs alternatives avant le crédit L4 et révèle une hypothèse d’exclusivité au L5. [RS-08X](rs08x/README.md) réemploie ces effets et prévoit deux ouvertures simultanées sur une combinaison inédite. [RS-08Y](rs08y/README.md) partage le calcul du sens de la dépendance et contrôle la transmission d’un déplacement au miroir. Le transfert reste à vérifier dans une autre famille de jeux. Pour chaque expérience, documenter ce qui change dans la décision et dans son résultat.
+Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) montre comment conserver deux appuis tout en activant un troisième. [RS-08V](rs08v/README.md) transmet les directions mesurées et conserve l’ouverture pendant le franchissement de deux acteurs. [RS-08W](rs08w/README.md) confronte trois effets à leurs alternatives avant le crédit L4 et révèle une hypothèse d’exclusivité au L5. [RS-08X](rs08x/README.md) réemploie ces effets et prévoit deux ouvertures simultanées sur une combinaison inédite. [RS-08Y](rs08y/README.md) partage le calcul du sens de la dépendance et contrôle la transmission d’un déplacement au miroir. [RS-09A](rs09a/README.md) évalue le coût futur des affectations. [RS-09B](rs09b/README.md) dégage un appui commun à quatre hypothèses et termine SS15. Le [point scientifique](rs09b/POINT-SCIENTIFIQUE.md) distingue ce résultat du transfert qui reste à vérifier dans une autre famille de jeux. Pour chaque expérience, documenter ce qui change dans la décision et dans son résultat.
 
 | Axe | Ce que l’expérience doit permettre de vérifier |
 | --- | --- |
@@ -200,7 +200,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09A · Garder les acteurs disponibles pour les buts](rs09a/README.md)** · SS15 L7 crédité en 122 gestes, sept crédits en 532 gestes. La caisse est choisie au 17, la commande change au 21, la double projection est contrôlée au 39 et le relâchement au 48. L8 atteint le plafond avec un reset. Le retrait séparé de cinq cohérences modifie le geste 21 et deux autres conditionnent le 39.
 
-**Priorité · RS-09B** · Viser SS15 L8 en continu en conservant les 532 gestes acquis. Retrouver un appui sous une charge même si la sortie est ouverte, comparer les conditions directes et inverses, et remplacer l’exclusion globale de l’eau par des contrôles locaux de réutilisation des rôles du L4. Tester l’arbitrage après 19 gestes et comparer à connaissances égales.
+**[RS-09B · La condition commune aux hypothèses](rs09b/README.md)** · SS15 L8 crédité en 129 gestes, soit 661 en continu. Le rôle du L4 est repris en présence d’eau et les quatre hypothèses restantes partagent un appui sur l’autre rive. [Point scientifique sur les cinq axes](rs09b/POINT-SCIENTIFIQUE.md).
+
+**Priorité · RS-09C** · P18, contraintes conjointes. Figer le mécanisme de RS-09B. Sur une famille indépendante de Sinking Star, choisir les scènes à partir des relations visibles avant de consulter les résultats. Comparer au témoin direct informé, au retrait de la prémisse commune et au mécanisme inchangé. Séparer transfert sans adaptation et intégration ultérieure. Rechercher deux usages et retirer un calcul privé à parité vérifiée.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

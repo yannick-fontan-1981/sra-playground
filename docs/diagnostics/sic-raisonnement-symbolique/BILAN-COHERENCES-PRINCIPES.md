@@ -120,6 +120,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09A](rs09a/README.md) · SS15 L7 crédité en 122 gestes, sept crédits en 532 gestes. La caisse est choisie au 17, la commande change au 21, la double projection est contrôlée au 39 et le relâchement au 48. L8 atteint le plafond avec un reset. Le retrait séparé de cinq cohérences modifie le geste 21 et deux autres conditionnent le 39.
 
+[RS-09B](rs09b/README.md) · SS15 L8 crédité en 129 gestes, soit 661 en continu. Le rôle du L4 est repris en présence d’eau et les quatre hypothèses restantes partagent un appui sur l’autre rive. [Point scientifique sur les cinq axes](rs09b/POINT-SCIENTIFIQUE.md).
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
