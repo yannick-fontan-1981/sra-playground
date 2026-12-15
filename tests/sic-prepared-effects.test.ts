@@ -64,10 +64,22 @@ test('predicts both matched arms, then reuses the verified effect to try a new c
   assert.equal(act(2, 'base', 0, control)?.result, 'control_replicated');
   const prepare = pick();
   assert.equal(prepare.phase, 'confirmA');
-  act(1, 'ready', 0, prepare);
+  const prepared = act(1, 'ready', 0, prepare);
+  assert.equal(prepared?.restoration?.status, 'ready');
+  // A pending witness must not be released for a different arrangement,
+  // even when every button and the observation reference are unchanged.
+  for (const alternate of [
+    { ...scene, frame_hash: 'different' },
+    { ...scene, observation_ref: 'stale' },
+    { ...scene, available_action_refs: ['ACTION1', 'ACTION3'] },
+  ]) {
+    assert.notEqual(selectExperiment(structuredClone(mem), alternate, controls, true)?.phase, 'confirmB');
+  }
   const probe = pick();
   assert.equal(probe.phase, 'confirmB');
-  assert.equal(act(2, 'remote', 3, probe)?.result, 'prediction_confirmed');
+  const repeated = act(2, 'remote', 3, probe);
+  assert.equal(repeated?.result, 'prediction_confirmed');
+  assert.equal(repeated?.restoration?.status, 'restored');
   act(3, 'base', 0);
   const use = pick();
   assert.equal(use.phase, 'reuseA');
@@ -154,6 +166,17 @@ test('an inverse suggested by source traces must restore the exact new control s
   };
   const result = selectExperiment(m, moved, controls, true);
   assert.equal(result?.phase, 'inverse');
+  const restored = structuredClone(m);
+  const back = board('origin', 0, 3), inverse = cmd(Number(result!.a.slice(6)));
+  const movedAgain = recordExperiment(restored, moved, back, inverse, rows, rows, result!);
+  assert.equal(movedAgain?.result, 'inverse_compatible');
+  assert.equal(restored.inverseReceipt, undefined);
+  const inactive = structuredClone(restored);
+  recordExperiment(inactive, back, board('origin', 0, 4), cmd(1), rows, rows);
+  assert.equal(inactive.inverseReceipt?.status, 'incompatible');
+  recordExperiment(restored, back, board('outward', 1, 4), cmd(1), rows, rows);
+  assert.equal(restored.inverseReceipt?.status, 'restored');
+  assert.equal(restored.inverseReady, undefined);
   assert.equal(
     recordExperiment(m, moved, board('different', 0, 3), cmd(Number(result!.a.slice(6))), rows, rows, result!)
       ?.result,

@@ -36,6 +36,8 @@ import type {
   NativeObservation,
   NativeRows,
 } from '../logos-engine/v6-native-types.ts';
+import { checkRestoration, checkWitness, mayUseTest, type Restoration, type ReadyTest } from './inner-voice-restoration.ts';
+import { observeRestoration, type ReturnMemory } from './observed-restoration.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
 import returnPrior from './preparation-return-prior.json' with { type: 'json' };
 export const preparationReturns: Readonly<
@@ -108,6 +110,8 @@ type Rule = {
 };
 import {observePlacement} from './paired-landmark-placement.ts';
 export type Experiment = {
+  restoreTest?: Restoration;
+  readyTest?: ReadyTest;
   contactProject?: import('./contact-frontier.ts').FrontierContact;
   phase:
     | 'investigateContactFrontier'
@@ -204,6 +208,7 @@ export type Experiment = {
   access?: { card: AccessCard; step: number; alternatives: Record<string, unknown>[] };
 };
 export type Outcome = {
+  restoration?: ReturnType<typeof checkRestoration>;
   localCapacity?: ReturnType<typeof assessLocal>;
   precondition?: string;
   predictedGap?: boolean;
@@ -251,6 +256,9 @@ export type Outcome = {
   transfer?: ReturnType<typeof recordTransfer>['detail'];
 };
 export type Memory = {
+  returnTest?: ReturnMemory;
+  inverseReady?: ReadyTest;
+  inverseReceipt?: ReturnType<typeof checkWitness>;
   lastWalkInterruption?: string;
   lastMechanismRefutation?: { observationRef: string; actor: string; part: string; observed: string };
   transportRetry?:{epoch:number;edges:string[];repair?:import('./contact-frontier.ts').ContactRepair};
@@ -606,7 +614,9 @@ function selectEstablishedExperiment(
   } else if (pending?.phase === 'carry' && rows) {
     const next = carryStep(m, o, rows, available, pending);
     if (next) return next;
-  } else if (pending && available.has(pending.b)) return pending;
+  } else if (pending && available.has(pending.b) && (!pending.readyTest ||
+    (pending.readyTest.plan.witness === pending.b &&
+      mayUseTest(pending.readyTest, o.observation_ref, { scene: sceneKey(o) }, [...available])))) return pending;
   // Finish committed controls and exercise a verified access while its original
   // preparation and a fresh continuation are both available.
   const localRules = new Set(
@@ -722,6 +732,11 @@ function selectEstablishedExperiment(
         return {
           ...mk('inverse', bare.s, guess.op, bare.cmd, [bare.ref, guess.ref], id),
           expected: m.scenes[bare.s],
+          restoreTest: {
+            source: o.observation_ref, action: guess.op, proof: String(bare.ref),
+            required: { scene: m.scenes[bare.s] ?? null },
+            witness: bare.cmd, effect: { scene: m.scenes[bare.t] ?? null },
+          },
         };
     }
   }
@@ -781,6 +796,13 @@ function selectEstablishedExperiment(
       : mk('route', s, route!.first!.cmd, p.probe, refs, p.id, 'reach_matched_origin');
     x.expected = x.phase === 'confirmControl' ? p.direct.effect.key : p.after.effect.key;
     x.prepEffect = p.first.effect.key;
+    if (x.phase === 'confirmA' || x.phase === 'reuseA') {
+      x.restoreTest = {
+        source: o.observation_ref, action: p.prep, proof: String(p.first.ref),
+        required: { scene: m.scenes[p.prepared] ?? null },
+        witness: p.probe, effect: { scene: m.scenes[p.after.t] ?? null },
+      };
+    }
     x.predictedGap = !!unusual && !unusual.localPath;
     offerings.push({ r: x, rank: priority, latest: rule?.last ?? -1 });
   }
@@ -964,6 +986,15 @@ export function recordExperiment(
     ? recordCursorTrial(m.cursorSelection??=newCursorMemory(),b,a,rows,next,op,x?.cursorTrial,
       x?.cursorTrial ? focus => { cursorFocus = focus; } : undefined) : undefined;
   const sameBoard=b.level_epoch===a.level_epoch && a.levels_completed===b.levels_completed && b.state===a.state;
+  if (m.inverseReady) {
+    const ready = m.inverseReady;
+    delete m.inverseReady;
+    if (sameBoard && mayUseTest(ready, b.observation_ref, { scene: m.scenes[s] ?? null }, [op]))
+      m.inverseReceipt = checkWitness(ready, b.observation_ref, op, a.observation_ref, { scene: m.scenes[t] ?? null });
+  }
+  const restoration = sameBoard ? observeRestoration(m.returnTest, b, op, a) : undefined;
+  if (restoration) m.returnTest = restoration;
+  else if (m.returnTest) delete m.returnTest;
   const placementResult=m.landmarkMemory && sameBoard && (x?.landmark||x?.cursorTrial||m.landmarkMemory.handoff)
     ? observePlacement(m.landmarkMemory,x?.landmark,visualLayout(a,next),cursorResult,x?.cursorTrial,visualLayout(b,rows),m.cursorSelection?.pending,a.observation_ref,next):undefined;
   delete m.comparison;
@@ -1266,7 +1297,13 @@ export function recordExperiment(
   }
   if (x.phase === 'inverse') {
     m.attempts['inverse:' + x.rule + ':' + op] = 1;
-    out.result = m.scenes[t] === x.expected ? 'matched_origin_restored' : 'inverse_refuted';
+    const plan = x.restoreTest;
+    if (m.inverseReceipt) delete m.inverseReceipt;
+    if (plan) out.restoration = checkRestoration(plan, b.observation_ref, op, a.observation_ref,
+      sameBoard ? { scene: m.scenes[t] ?? null } : null, a.available_action_refs.includes(plan.witness.split(':')[0]!));
+    if (plan && out.restoration?.status === 'ready') m.inverseReady = { at: a.observation_ref, plan };
+    out.result = out.restoration?.status === 'ready' ? 'inverse_compatible'
+      : out.restoration?.status === 'incompatible' ? 'inverse_refuted' : 'inverse_unresolved';
     return out;
   }
   if (x.phase === 'confirmControl') {
@@ -1279,9 +1316,15 @@ export function recordExperiment(
   if (['prepare', 'confirmA', 'reuseA'].includes(x.phase)) {
     m.attempts[idOf(s, x.a, x.b)] = 1;
     m.attempts['op:' + x.a] = (m.attempts['op:' + x.a] ?? 0) + 1;
-    if (s !== t && edge.stable && (!x.prepEffect || effect.key === x.prepEffect)) {
+    const plan = x.restoreTest;
+    const check = plan && checkRestoration(plan, b.observation_ref, op, a.observation_ref,
+      sameBoard ? { scene: m.scenes[t] ?? null } : null, a.available_action_refs.includes(plan.witness.split(':')[0]!));
+    if (check) out.restoration = check;
+    if (s !== t && edge.stable && (!x.prepEffect || effect.key === x.prepEffect)
+      && (!plan || (plan.witness === x.b && check?.status === 'ready'))) {
       m.pending = {
         ...x,
+        ...(plan ? { readyTest: { at: a.observation_ref, plan } } : {}),
         phase: x.phase === 'prepare' ? 'probe' : x.phase === 'confirmA' ? 'confirmB' : 'reuseB',
         refs: [...x.refs, a.revision],
       };
@@ -1289,7 +1332,13 @@ export function recordExperiment(
   } else if (x.phase === 'confirmB' || x.phase === 'reuseB') {
     const r = (m.rules[x.rule] ??= { id: x.rule, evaluations: 0, refutations: 0, uses: 0, last: 0 });
     r.last = m.turns;
-    if (edge.stable && effect.key === x.expected) {
+    if (x.readyTest) {
+      if (!sameBoard || !mayUseTest(x.readyTest, b.observation_ref, { scene: m.scenes[s] ?? null }, [op])) return out;
+      out.restoration = checkWitness(x.readyTest, b.observation_ref, op, a.observation_ref,
+        { scene: m.scenes[t] ?? null });
+    }
+    if (out.restoration && (out.restoration.status === 'unknown' || out.restoration.status === 'untested')) return out;
+    if (edge.stable && effect.key === x.expected && (!out.restoration || out.restoration.status === 'restored')) {
       if (x.phase === 'confirmB') {
         r.evaluations++;
         r.verifiedAt = a.revision;
