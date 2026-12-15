@@ -19,7 +19,9 @@ function replay(folder,code,model) {
   assert.equal(rows[0].before.level,1);
   const cost=costs();
   const stats={eligible:0,missing:0,known:0,abstain:0,hits:0,wrong:0,moving:0,beyondCopy:0,extra:0,regressions:0};
-  let source,witness;
+  const reference={hits:0,wrong:0,abstain:0};
+  const errors=[];
+  let source,witness,gain;
   const observer=reader(model,cost,({inputs,output,procedure,baseline})=>{
     stats.eligible++;
     if(!output){stats.missing++;return;}
@@ -30,8 +32,9 @@ function replay(folder,code,model) {
       return;
     }
     if(seen.has(key)){stats.known++;return;}
-    if(!procedure){stats.abstain++;return;}
     const old=baseline && same([baseline.x,baseline.y],output);
+    reference[!baseline?'abstain':old?'hits':'wrong']++;
+    if(!procedure){stats.abstain++;return;}
     if(same(procedure,output)){
       stats.hits++;
       if(!same(output,inputs[2]))stats.moving++;
@@ -39,9 +42,13 @@ function replay(folder,code,model) {
         stats.beyondCopy++;
         witness??={source,inputs,output};
       }
-      if(!old)stats.extra++;
+      if(!old){
+        stats.extra++;
+        gain??={source,inputs,output,baseline:baseline??null};
+      }
     } else {
       stats.wrong++;
+      errors.push({source,procedure,output,baseline:baseline??null});
       if(old)stats.regressions++;
     }
   });
@@ -53,7 +60,8 @@ function replay(folder,code,model) {
     if(folder===fresh || row.permanent)for(const key of ['predicted','status','actual','reason','lookups','jump','link'])
       assert.deepStrictEqual(actual[key],row[key],source+' '+key);
   }
-  console.log(JSON.stringify({code,actions:run.actions,levels:run.levels,...cost,...stats,witness}));
+  console.log(JSON.stringify({code,actions:run.actions,levels:run.levels,...cost,...stats,
+    ...(model && stats.eligible ? {reference,witness,gain,errors} : {})}));
 }
 for(const code of protocol.training) replay(six,code);
 const model=learnPoints(training,protocol.trees);
