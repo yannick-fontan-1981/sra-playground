@@ -1,9 +1,15 @@
+import { opening, preparation } from './access-questions.ts';
+import { phasePlan } from './decision-phases.ts';
+import { coherences, type Coherence } from './coherence-library.ts';
+import { createdAccess, useCreatedAccess, type CreatedAccess } from './inner-voice-created-access.ts';
+import { citePreparation, reconcileUses, type Preparation } from './inner-voice-use-chain.ts';
+import { inventoryUse, reconcileInventoryUse } from './inventory-preparation.ts';
 import { inventoryAccessChoice } from './choice-inventory-access-rationale.ts';
 import { provisional_scenes } from '../logos-engine/v6-inventory-initial.ts';
 import { world_complements, transferred_shape, display_matches } from '../logos-engine/v6-inventory-contrast.ts';
 import { complements, current_goal_witnesses, revalidate } from '../logos-engine/v6-inventory-boundary.ts';
 import { _unique_action_conditioned_control_centered_grid_candidate, box, patch } from '../logos-engine/v6-inventory-measurements.ts';
-import type { NativeBox, NativeFamily, NativeObservation, NativeProgramHandle, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedPatternArrival } from './completion-evidence.ts';
@@ -38,16 +44,16 @@ type Scene = { grid: Cell[]; signature: string; travel: number[]; start: NativeP
 type EmptySlot = { bounds: NativeBox; pixels: NativeRows; evidence: string };
 type Boundary = InventoryEvidence & { epoch: number; receipt: NativeRecord; meter: Meter };
 type Need = 'source' | 'passage' | 'reserve' | 'reuse' | 'goal';
-type State = { epoch: number; scene: Scene; passageObserved: boolean; reserveRestored: boolean; anotherTransferObserved: boolean;
+type State = { active?: Preparation[]; vacancy?: CreatedAccess; epoch: number; scene: Scene; passageObserved: boolean; reserveRestored: boolean; anotherTransferObserved: boolean;
   controls: Record<string, NativePoint>; tested: string[];
   visited: string[]; receipt: NativeRecord | null; meter: Meter | null; transfer: string | null; evidence: string[];
   count: number; stopped: boolean; emptySlot?: EmptySlot; recalled?: Boundary; recharge?: number };
 type Choice = { input: string; target: Cell; expected: NativePoint | null; interaction: boolean; need: Need };
 type InventoryWalk = { input: string; here: NativePoint; destination: Cell; pixels: NativeRows };
-type LegacyProposal = NativeProposal & { local: State; choice: Choice; actor: NativeBox; here: NativePoint; walk?: InventoryWalk[]; needId: string };
-type RouteState = { arrival?: { ref: string; at: number }; epoch: number; scene: InventoryRouteScene; position: InventoryPosition; route: InventoryRouteStep[];
+type LegacyProposal = NativeProposal & { offers?: Preparation[]; local: State; choice: Choice; actor: NativeBox; here: NativePoint; walk?: InventoryWalk[]; needId: string };
+type RouteState = { active?: Preparation[]; arrival?: { ref: string; at: number }; epoch: number; scene: InventoryRouteScene; position: InventoryPosition; route: InventoryRouteStep[];
   evidence: string[]; depositProven: boolean; retentionEvidence?: Record<number, string>; stopped: boolean };
-type RouteProposal = NativeProposal & { routeState: RouteState; next: InventoryRouteStep; needId: string };
+type RouteProposal = NativeProposal & { offers?: Preparation[]; routeState: RouteState; next: InventoryRouteStep; needId: string };
 type Proposal = LegacyProposal | RouteProposal;
 const isRoute = (proposal: Proposal): proposal is RouteProposal => 'routeState' in proposal;
 const directions: Record<string, NativePoint> = { ACTION1: [-1, 0], ACTION2: [1, 0], ACTION3: [0, -1], ACTION4: [0, 1] };
@@ -254,6 +260,35 @@ function slotLooksOccupied(memory: Boundary, observation: NativeObservation, row
     .status === 'revalidated_hypothesis';
 }
 
+// A measured receipt records the transfer. Its role as current possession
+// ends as soon as the previously observed empty pattern returns.
+function slotReading(local: State, observation: NativeObservation, rows: NativeRows) {
+  if (local.receipt && display_matches(local.receipt, rows)) return true;
+  const slot = local.emptySlot ?? local.recalled?.slot;
+  if (slot && same(patch(rows, slot.bounds), slot.pixels)) return false;
+  if (local.recalled && slotLooksOccupied(local.recalled, observation, rows)) return true;
+  return null;
+}
+function slotConfirmed(local: State, observation: NativeObservation, rows: NativeRows) {
+  if (!local.receipt && !local.emptySlot && !local.recalled) return true;
+  const occupied = !!local.receipt || (!!local.recalled && !local.passageObserved);
+  return slotReading(local, observation, rows) === occupied;
+}
+const through = (scene: Scene) => 'enter/' + key(scene.link.gate);
+const carried = (scene: Scene) => 'carried/' + key(scene.link.source);
+const slotRole = 'carrier/free-slot';
+
+function measuredPickup(before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows,
+  actor: NativeBox, moved: NativeBox, local: State, current: Cell, action: NativeCommand, choice: Choice) {
+  const common = { body: actor, level_epoch: before.level_epoch };
+  const transfer = transferred_shape(before, after, first, second, { ...common, observation_ref: before.observation_ref,
+    retained_underlay_value_count: 1, underlay_evidence: { patch: current.original, cell_bbox: current.box, evidence: local.evidence } },
+  { ...common, body: moved, observation_ref: after.observation_ref }, action);
+  const matches = (transfer.matches ?? []).filter((candidate: NativeRecord) =>
+    choice.need !== 'source' || candidate.source_value === local.scene.link.color);
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 function recalledScene(memory: Boundary, observation: NativeObservation, rows: NativeRows): Scene | null {
   if (!slotLooksOccupied(memory, observation, rows)) return null;
   const actor = observation.entities.find(entity => entity.signature === memory.actor);
@@ -314,13 +349,15 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
   let boundary: Boundary | null = null;
   let inventoryRoute: RouteState | null = null;
   let decide: NativeProgramHandle | undefined;
-  function reconcileRoute(local: RouteState, next: InventoryRouteStep, position: InventoryPosition | null, after: NativeObservation) {
+  function reconcileRoute(local: RouteState, next: InventoryRouteStep, position: InventoryPosition | null,
+    before: NativeObservation, after: NativeObservation, offers?: Preparation[]) {
+    const { next: active, settled } = reconcileInventoryUse(local, next, position, before, after, offers);
     const reusable = reusableKeyAt(local.scene, next);
     const retained = !!position && reusable !== null && slotContents(position.held).includes(reusable);
     const consumed = !!position && reusable !== null && !retained;
     const scene = consumed ? { ...local.scene, map: { ...local.scene.map,
       reusable: local.scene.map.reusable?.filter(key => key !== reusable) } } : local.scene;
-    inventoryRoute = !position ? { ...local, stopped: true } : { ...local, scene, position,
+    inventoryRoute = !position ? { ...local, stopped: true, active } : { ...local, scene, position, active,
       route: !consumed && position.energy === next.position.energy ? local.route.slice(1) : [],
       depositProven: local.depositProven || next.kind === 'deposit',
       ...(retained && !local.retentionEvidence?.[reusable] ? {
@@ -329,7 +366,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       evidence: [...local.evidence.slice(-5), after.observation_ref] };
     if (position && position.at !== local.position.at) inventoryRoute.arrival = { ref: after.observation_ref, at: position.at };
     else delete inventoryRoute.arrival;
-    return { retained, consumed };
+    return { retained, consumed, settled };
   }
   async function offerRoute(observation: NativeObservation, rows: NativeRows, remaining: number,
     execution: Parameters<NativeFamily['propose']>[4]): Promise<RouteProposal | null> {
@@ -354,6 +391,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       : next.kind === 'unlock' ? options.gates.get(next.position.at) ?? [] : [];
     if (next.kind === 'pick' && options.required.has(object) && !options.prerequisites.has(object)) return null;
     if (next.kind === 'unlock' && !access.some(q => q.probe[1] === next.input)) return null;
+    const composition = inventoryUse(observation.observation_ref, local, next, options);
     const task = route!.find(step => step.kind !== 'walk') ?? next;
     const target = scene.boxes[task.position.at]!;
     const reusable = reusableKeyAt(scene, next);
@@ -377,7 +415,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
     }[task.kind];
     const ref = observation.observation_ref, parent = 'G_official_completion';
     const priorEvidence = retentionEvidence ? [...local.evidence, retentionEvidence] : local.evidence;
-    const evidence: [string, ...string[]] = [ref, ...new Set(priorEvidence.filter(item => item !== ref))];
+    const evidence: [string, ...string[]] = [ref, ...new Set([...priorEvidence, ...(composition?.cited?.refs ?? [])].filter(item => item !== ref))];
     const objective = { kind: scene.slots ? 'arrange_access_with_multiple_inventory_slots' : 'arrange_access_with_one_inventory_slot', scope: ref.split(':revision:', 1)[0]!,
       subjects: ['carrier', 'temporary_storage', 'complementary_passages', 'reserve'],
       parentObjective: parent, satisfactionContract: 'observe_official_progress_after_bounded_inventory_transfers' };
@@ -387,10 +425,17 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
     const legs = firstInteraction > 0
       ? route!.slice(0, Math.min(remaining, maximumCommittedActions, firstInteraction)) : [next];
     const actions = legs.map(step => ({ action_ref: step.input, data: {} }));
+    const rules = new Set(access.map(q => q.id).filter((id): id is Coherence => Object.hasOwn(coherences, id)));
+    if (composition?.cited) rules.add('C24');
+    const phases = rules.size ? phasePlan(verifyInventoryTransferId, ref, composition?.cited?.use.start ?? ref, evidence, actions,
+      [{ phase: next.kind === 'pick' ? 'preparation' : 'intervention', question: next.kind, rules: [...rules] }]) : undefined;
     const alternatives = compareInventoryInputs(scene, position, next, route!.slice(1), observation.available_action_refs);
     const meter = scene.meter, [l, t, r, b] = scene.slot.bounds;
     const display: NativeBox = [l, t, scene.slots?.at(-1)?.bounds[2] ?? r, b];
-    return { status: 'proposed', kind: verifyInventoryTransferId, actions, ...(access.length ? { access } : {}), routeState: { ...local, route: route! }, next, needId: need.id,
+    return { status: 'proposed', kind: verifyInventoryTransferId, actions, ...(access.length ? { access } : {}),
+      ...(composition?.offers ? { offers: composition.offers } : {}),
+      ...(composition?.cited ? { cited: composition.cited } : {}), ...(phases ? { phasePlan: phases } : {}),
+      routeState: { ...local, route: route! }, next, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       steps: actions.map((action, index) => ({ action, expected_after: scene.map.nodes[legs[index]!.position.at]!.at,
         resolutionExplanation: { ...explainInventoryStep(scene, index ? legs[index - 1]!.position : position, legs[index]!, route!.slice(index + 1)),
@@ -404,6 +449,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
             const crossing = plannedPassage(scene.map, rest, before.objects.indexOf(before.at));
             return inventoryAccessChoice({ kind: step.kind, milestone: milestone?.kind ?? null,
               known: knownInteraction || !interaction, recalled: false, reusable: reusableKeyAt(scene, step) !== null,
+              ...(composition?.cited ? { acquisition: composition.cited.use.observations[0] } : {}),
               retentionProven: !!retentionEvidence, beforeEnergy: before.energy, afterEnergy: step.position.energy,
               remaining: route!.length - index - 1, freeSlots: slotContents(before.held).filter(item => item === null).length,
               crossing: step.kind === 'unlock' ? scene.map.nodes[step.position.at]!.at
@@ -452,7 +498,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       if (!actual) return;
       // Preserve the rest of the route only if the public action fulfilled
       // the pending step. Otherwise replan from the newly verified state.
-      reconcileRoute(same(only.step, local.route[0]) ? local : { ...local, route: [] }, only.step, actual, after);
+      reconcileRoute(same(only.step, local.route[0]) ? local : { ...local, route: [] }, only.step, actual, before, after);
     },
     async attachPrograms(registry) {
       decide = await registry.registerProgram(chooseLanding, {}, await landingModule());
@@ -562,7 +608,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       const id = 'inventory-access:' + need.id, action = { action_ref: input, data: {} };
       const walk: InventoryWalk[] = [];
       let at = here;
-      if (routeSupported && local.meter && !local.recalled) for (const delta of pathToTarget!.slice(0,
+      if (routeSupported && local.meter && slotConfirmed(local, observation, rows)) for (const delta of pathToTarget!.slice(0,
         Math.min(remaining, maximumCommittedActions, 52 - local.count, Math.max(0, local.meter.length - 1)))) {
         const input = available.find(input => same(local.controls[input], delta)), cell = destination(add(at, delta));
         if (!input || !cell || local.tested.includes(key(at) + '>' + key(cell.at))) break;
@@ -570,7 +616,33 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         at = cell.at;
       }
       const actions = walk.length > 1 ? walk.map(step => ({ action_ref: step.input, data: {} })) : [action];
+      const pick = purpose === 'source' && interaction;
+      const test = pick ? preparation(ref, through(scene), carried(scene), slotReading(local, observation, rows),
+        { producer: input + '/' + key(here), produces: carried(scene) }) : undefined;
+      if (pick && !test?.use) return null;
+      const offers = test?.use ? [test.use] : undefined;
+      const last = actions.length - 1;
+      const enters = purpose === 'passage' && same(walk[last]?.destination.at ?? expected, scene.link.gate);
+      const entrance = through(scene);
+      const open = enters ? opening(ref, [entrance], available, [[actions[last]!.action_ref, entrance]]) : [];
+      if (enters && (!open.length || slotReading(local, observation, rows) !== true)) return null;
+      const cited = enters ? citePreparation(local.active ?? [], ref, entrance, carried(scene)) : undefined;
+      const usesSlot = purpose === 'reuse' && interaction && local.evidence.at(-1) === ref
+        && slotReading(local, observation, rows) === false && local.vacancy
+        ? useCreatedAccess(local.vacancy, ref, [slotRole], input, { role: slotRole, learnedAt: local.vacancy.after })
+        : undefined;
+      for (const source of [...(cited?.refs ?? []), ...(usesSlot?.refs ?? [])])
+        if (!evidence.includes(source)) evidence.push(source);
+      const access = [...(test?.questions ?? []), ...open];
+      const rules = new Set(access.map(q => q.id).filter((id): id is Coherence => Object.hasOwn(coherences, id)));
+      if (usesSlot) rules.add('C09');
+      if (usesSlot || cited) rules.add('C24');
+      const phases = rules.size ? phasePlan(family, ref, cited?.use.start ?? usesSlot?.refs[0] ?? ref, evidence, actions,
+        actions.map((_, i) => ({ phase: i < last || pick ? 'preparation' : 'intervention',
+          rules: [...rules], question: pick ? 'acquire_for_access' : enters ? 'test_access' : 'reuse_slot' }))) : undefined;
       return { status: 'proposed', kind: family, actions, local, actor, choice, here, needId: need.id,
+        ...(phases ? { phasePlan: phases } : {}), ...(offers ? { offers } : {}), ...(access.length ? { access } : {}),
+        ...(cited ? { cited } : {}), ...(usesSlot ? { usesSlot } : {}),
         ...(walk.length > 1 ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.destination.at ?? expected,
@@ -578,10 +650,12 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
             pathToTarget ? pathToTarget.length - index : undefined),
             choice: inventoryAccessChoice({ kind: purpose, milestone: null, known: routeSupported || knownInteraction,
               interaction, knownDisplacement: routeSupported,
+              ...(cited && index === last ? { acquisition: cited.use.observations[0] } : {}),
+              ...(usesSlot ? { releasedAt: usesSlot.refs[1] } : {}),
               recalled: !!local.recalled, reusable: false, retentionProven: false,
               beforeEnergy: local.meter ? local.meter.length - index : null, afterEnergy: null,
               remaining: pathToTarget ? pathToTarget.length - index : null,
-              freeSlots: local.emptySlot ? 1 : null, crossing: purpose === 'passage' ? target.at : local.scene.link.gate,
+              freeSlots: local.emptySlot ? Number(!local.receipt) : null, crossing: purpose === 'passage' ? target.at : local.scene.link.gate,
               sourceState: { controls: local.controls, target: target.at, here: walk[index]?.here ?? here,
                 expected: walk[index]?.destination.at ?? expected, passageObserved: local.passageObserved, transfer: local.transfer },
               input: action.action_ref, current: walk[index]?.here ?? here, expected: walk[index]?.destination.at ?? expected,
@@ -613,12 +687,13 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         return { admitted, reason: admitted ? 'inventory_position_and_reserve_confirmed' : 'inventory_context_changed' };
       }
       if (index > 0 && !isRoute(proposal) && proposal.walk) {
-        const { local } = proposal, { meter, scene, receipt } = local, step = proposal.walk[index]!;
-        const carrier = observation.entities.find(entity => entity.signature === scene.signature);
+        const { local } = proposal, { meter, scene } = local, step = proposal.walk[index]!;
+        const carriers = observation.entities.filter(entity => entity.signature === scene.signature);
+        const carrier = carriers.length === 1 ? carriers[0] : undefined;
         const admitted = local.epoch === observation.level_epoch && !!carrier && same(cellAt(scene, carrier.bbox)?.at, step.here)
           && same(patch(packet.frame_rows, step.destination.box), step.pixels)
           && !!meter && readInventoryReserve(packet.frame_rows, meter) === meter.length - index
-          && (!receipt || display_matches(receipt, packet.frame_rows));
+          && slotConfirmed(local, observation, packet.frame_rows);
         return { admitted, reason: admitted ? 'carrier_landing_and_reserve_confirmed' : 'carrier_or_destination_changed' };
       }
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
@@ -639,10 +714,16 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length, reason: matched ? reusable === null ? 'inventory_route_return_observed' : 'inventory_key_retained_after_unlock'
           : observed && reusable !== null ? 'inventory_key_consumed_after_unlock' : 'inventory_route_return_contradicted' };
       }
-      const actor = after.entities.find(entity => entity.signature === proposal.local.scene.signature)?.bbox;
+      const actors = after.entities.filter(entity => entity.signature === proposal.local.scene.signature);
+      const actor = actors.length === 1 ? actors[0]!.bbox : undefined;
       const current = actor && cellAt(proposal.local.scene, actor);
       const expected = proposal.walk?.[index]?.destination.at ?? proposal.choice.expected;
       const matched = expected ? !!current && same(expected, current.at) : null;
+      if (proposal.choice.interaction) {
+        const pickup = actor && current && same(current.at, proposal.choice.target.at) &&
+          measuredPickup(before, after, first, second, proposal.actor, actor, proposal.local, current, proposal.actions[index]!, proposal.choice);
+        return { matched: !!pickup, seal_prefix: true, reason: 'compare_carrier_and_inventory_return' };
+      }
       const recalled = proposal.local.recalled;
       if (recalled && matched && proposal.choice.need === 'passage' && same(current?.at, proposal.choice.target.at)) {
         const consumed = same(patch(second, recalled.slot.bounds), recalled.slot.pixels);
@@ -667,7 +748,8 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const position = verifyInventoryReturn(local.scene, local.position, next, before, after, first, second);
-        const { retained, consumed } = reconcileRoute(local, next, position, after);
+        const { retained, consumed, settled } = reconcileRoute(local, next, position, before, after,
+          index === 0 ? proposal.offers : undefined);
         const reviewEvidence = !position ? 'The return did not match the predicted piece position, inventory or reserve.'
           : retained ? 'The piece crossed the passage and the object stayed in the inventory.'
             : consumed ? 'The object disappeared from the inventory during the crossing. SIC must find a route with the remaining objects.'
@@ -676,7 +758,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
                 unlock: 'The piece crossed the passage and the fitting object left the inventory.',
                 charge: `The reserve increased from ${local.position.energy} to ${position.energy}.`,
                 finish: 'The piece reached the projected destination.' }[next.kind]);
-        return { events: [], reviewEvidence };
+        return { events: settled.map(outcome => ({ kind: 'sic_preparation_return', ...outcome })), reviewEvidence };
       }
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local, scene = local.scene;
       const step = proposal.walk?.[index], here = step?.here ?? proposal.here;
@@ -701,7 +783,8 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         }
         return { events: [] };
       }
-      const moved = after.entities.find(entity => entity.signature === scene.signature)?.bbox;
+      const actors = after.entities.filter(entity => entity.signature === scene.signature);
+      const moved = actors.length === 1 ? actors[0]!.bbox : undefined;
       const current = moved && cellAt(scene, moved);
       const meter = moved ? capturedMeter(first, second, local.meter, actor, moved) : local.meter;
       const next: State = { ...local, meter, count: local.count + 1,
@@ -713,15 +796,10 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       if (!delta.some(Boolean) && choice.expected) next.tested.push(key(here) + '>' + key(choice.expected));
       const arrived = same(current.at, choice.target.at);
       if (choice.interaction && arrived && moved) {
-        const common = { body: actor, level_epoch: before.level_epoch };
-        const transfer = transferred_shape(before, after, first, second, { ...common, observation_ref: before.observation_ref,
-          retained_underlay_value_count: 1, underlay_evidence: { patch: current.original, cell_bbox: current.box, evidence: local.evidence } },
-        { ...common, body: moved, observation_ref: after.observation_ref }, action);
-        let matches = transfer.matches ?? [];
-        if (choice.need === 'source') matches = matches.filter((candidate: NativeRecord) => candidate.source_value === scene.link.color);
-        if (matches.length === 1) {
-          next.receipt = matches[0]; next.transfer = action.action_ref;
-          const bounds = matches[0]!.display_bbox as NativeBox;
+        const receipt = measuredPickup(before, after, first, second, actor, moved, local, current, action, choice);
+        if (receipt) {
+          next.receipt = receipt; next.transfer = action.action_ref;
+          const bounds = receipt.display_bbox as NativeBox;
           if (!next.emptySlot || !same(next.emptySlot.bounds, bounds)) {
             next.emptySlot = { bounds, pixels: patch(first, bounds), evidence: before.observation_ref };
           }
@@ -737,12 +815,26 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       } else if (arrived && choice.need === 'goal') {
         next.stopped = true;
       }
+      const expectedEntry = choice.need === 'passage' && same(choice.expected, scene.link.gate);
+      const present = slotReading(next, after, second);
+      const used = reconcileUses(local.active ?? [], proposal.offers ?? [], {
+        before: before.observation_ref, after: after.observation_ref,
+        action: expectedEntry ? through(scene) : choice.interaction ? action.action_ref + '/' + key(here) : action.action_ref,
+        present: () => present, effect: expectedEntry ? arrived && next.passageObserved : null,
+      });
+      next.active = used.next;
+      if (present !== false || local.evidence.at(-1) !== before.observation_ref) delete next.vacancy;
+      if (expectedEntry && present === false) {
+        if (used.settled.some(x => x.read.status === 'used') && slotReading(local, before, first) === true)
+          next.vacancy = createdAccess(before.observation_ref, after.observation_ref, action.action_ref, [], [slotRole]);
+        next.receipt = null;
+      }
       state = next;
-      const reviewEvidence = next.transfer && next.receipt !== local.receipt ? 'The object’s measured shape appeared in the inventory slot.'
+      const reviewEvidence = next.transfer && next.receipt && next.receipt !== local.receipt ? 'The object’s measured shape appeared in the inventory slot.'
         : next.reserveRestored && !local.reserveRestored ? `The movement reserve increased from ${local.meter!.length} to ${meter!.length}.`
           : arrived && choice.need === 'passage' && next.passageObserved ? 'The piece entered the matching passage.'
             : same(choice.expected, current.at) ? 'The piece reached the predicted tile.' : undefined;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return { events: used.settled.map(outcome => ({ kind: 'sic_preparation_return', ...outcome })), ...(reviewEvidence ? { reviewEvidence } : {}) };
     },
     state: () => ({ state, ...(boundary ? { boundary } : {}), ...(inventoryRoute ? { inventoryRoute } : {}) }),
     restore(value: NativeRecord) {

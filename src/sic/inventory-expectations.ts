@@ -1,4 +1,5 @@
 import { opening, opportunity, preparation, type AccessQuestion } from './access-questions.ts';
+import type { Preparation } from './inner-voice-use-chain.ts';
 import { slotContents, type InventoryPosition, type InventoryRouteMap } from './inventory-route-plan.ts';
 
 type Move = { input: string; delta: readonly [number, number] };
@@ -20,6 +21,7 @@ export function inventoryExpectations(
   const required = new Set<number>(),
     prerequisites = new Map<number, AccessQuestion[]>(),
     gates = new Map<number, AccessQuestion[]>();
+  const promises = new Map<number, Preparation[]>();
   const links: [string, string][] = [],
     closed = new Map<string, number>();
   for (const [index, node] of map.nodes.entries()) {
@@ -36,8 +38,10 @@ export function inventoryExpectations(
         producer: interact + '/' + origin,
         produces: condition,
       });
-      if (read.use?.priorMissing)
+      if (read.use?.priorMissing) {
         prerequisites.set(object, [...(prerequisites.get(object) ?? []), ...read.questions]);
+        promises.set(object, [...(promises.get(object) ?? []), read.use]);
+      }
     }
     if (!held.includes(object)) continue;
     for (const { input, delta } of moves)
@@ -54,5 +58,5 @@ export function inventoryExpectations(
   const canPick =
     held.includes(null) && position.objects.includes(position.at) && available.includes(interact);
   const access = entered && canPick ? opportunity(source, [site], [[interact, site]]) : [];
-  return { required, prerequisites, gates, access };
+  return { required, prerequisites, gates, access, promises };
 }
