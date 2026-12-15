@@ -1,4 +1,5 @@
 import { sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
+import { chooseExperiment, reviewExperiment, type Experiment } from './algebra/experiment.ts';
 import { recoverInference } from './inner-voice-return.ts';
 import type { NativeFamily, NativeProposal, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -6,6 +7,9 @@ import type { ContrastTrial } from './contrast-trial.ts';
 import { sicNeedId } from './need-identity.ts';
 import {
   readChoices,
+  compareChoice,
+  counterGoal,
+  offeredControls,
   rankChoices,
   compareReturns,
   measuredContrast,
@@ -24,6 +28,7 @@ export const conditionalStrategies = {
 } as const;
 type Leg = { scene: Scene; ranking: ReturnType<typeof rankChoices> };
 type Trial = NativeProposal & {
+  experiment?: Experiment;
   budget: number;
   reversible: boolean;
   legs: Leg[];
@@ -53,7 +58,15 @@ function actualProjection(trial: Trial, i: number, before: NativeObservation, ro
   );
 }
 
-export function createConditionalExperiment(): NativeFamily<Trial> {
+// Development pilot, explicitly supplied by a caller. A shadow reading
+// never enters a proposal, the family checkpoint or the native trace.
+export type ExperimentPilot = {
+  mode: 'observe' | 'activate';
+  observe: (source: string, plan: Experiment | undefined) => void;
+  review: (result: ReturnType<typeof reviewExperiment>) => void;
+};
+
+export function createConditionalExperiment(pilot?: ExperimentPilot): NativeFamily<Trial> {
   const scope = (frame: NativeObservation) =>
     frame.frame_hash &&
     JSON.stringify([frame.level_epoch, frame.levels_completed, frame.state, frame.frame_hash]);
@@ -131,7 +144,23 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           n,
           s===scene?ref:undefined,
         );
-      const ranking = rank(scene, remaining);
+      let ranking = rank(scene, remaining);
+      let experiment: Experiment | undefined;
+      if (pilot && belief.models.length > 1) {
+        const { options, chosen, information } = ranking;
+        // Keep the native cost and coverage guarantees. No speculative Undo.
+        const plan = information ? chooseExperiment({
+          source: ref, goal: counterGoal(scene),
+          models: belief.models, available: offeredControls(scene), remaining,
+          common: information.common,
+        }, options.filter(o => !o.undos && o.wins >= chosen.wins && o.cost <= chosen.cost)) : undefined;
+        pilot.observe(ref, plan);
+        if (pilot.mode === 'activate' && plan) {
+          const selected = options.find(o => o.projection?.action === plan.input)!;
+          ranking = { ...ranking, chosen: selected, comparisons: compareChoice(selected, options) };
+          experiment = plan;
+        }
+      }
       const { chosen } = ranking;
       const strategy = chosen.informative ? 'distinguish_effects' : 'use_effects';
       const purpose = conditionalStrategies[strategy];
@@ -202,6 +231,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
       return {
         status: 'proposed',
         kind: conditionalId,
+        ...(experiment ? { experiment } : {}),
         ...(contrasts.some(Boolean) ? { contrasts } : {}),
         ...(ranking.viability ? {viability:ranking.viability} : {}),
         budget: remaining,
@@ -316,7 +346,18 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           : undefined,
       );
       const model = measuredContrast(p.belief, projection, checked);
-      const contrast = model !== undefined
+      if (trial.experiment && index === 0) {
+        const result = reviewExperiment(trial.experiment, {
+          source: before.observation_ref, after: after.observation_ref,
+          subject: counterGoal(p.scene),
+          input: command.action_ref + ':' + command.data.x + ',' + command.data.y,
+          reading: checked.trial?.reading && next ? next.values : null,
+        });
+        pilot?.review(result);
+        // Both the structural check and the frozen forecast must agree.
+        if (model === undefined || result?.unique !== String(model)) checked.belief = undefined;
+      }
+      const contrast = checked.belief && model !== undefined
         ? { source: before.observation_ref, scope: scope(before), model, after: after.observation_ref }
         : undefined;
       memory = boundary

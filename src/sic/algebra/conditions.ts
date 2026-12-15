@@ -73,11 +73,14 @@ export function induce(recall: ReturnType<typeof episodes>, question: Question, 
 // Encode typed values for P24, including the empty string.
 export function predict(models: readonly Condition[], before: Fields) {
   const values = fields(before);
-  const answers = models.map(({keys, entries}) => {
+  type Answer = { keys: readonly string[]; outcome?: Scalar; sources?: readonly string[] };
+  const answers = models.map<Answer>(({keys, entries}) => {
     const entry = entries.find(e => keys.every(k => Object.hasOwn(values,k) && values[k] === e.when[k]));
     return entry ? { keys, outcome:entry.outcome, sources:entry.sources } : {keys};
   });
   const vote = compareHistories(answers, a => a.outcome === undefined ? null : canonical(a.outcome));
   const status = models.length ? vote.status : 'no-model';
-  return immutableJson(status === 'common' ? {status, answers, outcome:answers[0]!.outcome!} : {status, answers});
+  return status === 'common'
+    ? immutableJson({status, answers, outcome:answers[0]!.outcome!})
+    : immutableJson({status, answers});
 }

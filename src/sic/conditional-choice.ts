@@ -129,7 +129,7 @@ export function compareReturns(
     !experiment ||
     (!!trial?.effect &&
       same(experiment.projection.models, prior.models) &&
-      experiment.projection.goal === JSON.stringify(['counters', scene.ink, scene.capacity]));
+      experiment.projection.goal === counterGoal(scene));
   const checked = review({
     premises: { readable: readable && bound, linked: !!ref && !!after && ref !== after },
     goal: String(prior.models[0]),
@@ -192,9 +192,7 @@ export function rankChoices(
     return { ...report, viability: null };
   // Compare moves under each law in isolation, then under the policy that
   // has to use real feedback. Needing a successful Undo is a different plan.
-  const available = scene.offers.map(
-    ({ box: [x, y, r, b] }) => 'ACTION6:' + Math.floor((x + r) / 2) + ',' + Math.floor((y + b) / 2),
-  );
+  const available = offeredControls(scene);
   const context = history ?? JSON.stringify([scene.values, scene.energy, scene.offers]);
   const views = belief.models.map((model, j) => {
     // Relabelled sides predicting the same transitions over the full set
@@ -221,15 +219,19 @@ export function rankChoices(
     !ordinary.undos
       ? ordinary
       : report.chosen;
-  const comparisons = chosen.projection
+  return { ...report, chosen, viability, comparisons: compareChoice(chosen, options) };
+}
+type Options = ReturnType<typeof calculateOptions>;
+export function compareChoice(chosen: Options[number], options: Options) {
+  return chosen.projection
     ? options.flatMap((o) => {
         const comparison = o.projection && compareExperiments(chosen.projection!, o.projection);
         return comparison ? [comparison] : [];
       })
     : [];
-  return { ...report, chosen, viability, comparisons };
 }
-const offeredControls = (scene: Scene) =>
+export const counterGoal = (scene: Scene) => JSON.stringify(['counters', scene.ink, scene.capacity]);
+export const offeredControls = (scene: Scene) =>
   scene.offers.map(
     ({ box: [x, y, r, b] }) => 'ACTION6:' + Math.floor((x + r) / 2) + ',' + Math.floor((y + b) / 2),
   );
@@ -252,7 +254,7 @@ export function bindPreparedContrast(
   const measured = predictExperiment(
     {
       source,
-      goal: JSON.stringify(['counters', scene.ink, scene.capacity]),
+      goal: counterGoal(scene),
       horizon: 1,
       models: prior.models,
       available,
@@ -270,7 +272,7 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
   // different button is still handled by the full continuation search.
   const available = offeredControls(scene);
   const source = history ?? projectedScope(scene);
-  const objective = JSON.stringify(['counters', scene.ink, scene.capacity]);
+  const objective = counterGoal(scene);
   function distinguish(
     index: number,
     worlds: World[],

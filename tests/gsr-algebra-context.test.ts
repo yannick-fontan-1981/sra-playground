@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { episodes } from '../src/sic/algebra/episodes.ts';
 import { linkContext, temporalFields } from '../src/sic/algebra/context.ts';
 import { induce, predict } from '../src/sic/algebra/conditions.ts';
+import { chooseExperiment, projectConditions, reviewExperiment } from '../src/sic/algebra/experiment.ts';
 import type { Trial } from '../src/sic/algebra/contrasts.ts';
 
 const links = [{control:'A',source:'x'},{control:'B',source:'x'}];
@@ -59,6 +60,20 @@ test('a changed link and an already used control can be separated by a new obser
   };
   const probe = {linkChanged:true,seenControl:false};
   assert.equal(predict(fit(2),probe).status,'different');
+  const models = fit(2);
+  const q = {source:'before', goal:'read', available:['A','B'], remaining:1,
+    models:models.map((_,i)=>i), common:{wins:1,cost:0}};
+  const offer = (action:string,before:Trial['before']) => ({
+    projection:projectConditions(q,models,action,before,Number),wins:2,cost:2,
+  });
+  const same = offer('A',{linkChanged:true,seenControl:true});
+  assert.equal(chooseExperiment(q,[same,offer('B',{seenControl:false})]),undefined);
+  const plan = chooseExperiment(q,[same,offer('B',probe)])!;
+  assert.equal(plan.input,'B');
+  const result = reviewExperiment(plan,{source:q.source,subject:q.goal,input:'B',
+    after:samples[2]!.source,reading:[Number(samples[2]!.outcome)]});
+  assert.ok(result?.unique);
+  assert.deepEqual(models[Number(result.unique)]!.keys,['linkChanged']);
   assert.deepEqual(fit(3).map(m=>m.keys),[['linkChanged']]);
   assert.equal(predict(fit(3),probe).outcome,true);
 });
