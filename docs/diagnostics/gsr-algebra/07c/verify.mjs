@@ -12,6 +12,7 @@ const digest=s=>createHash('sha256').update(s).digest('hex');
 const raw=readFileSync(join(previous,'model.json'),'utf8');
 assert.equal(digest(raw),protocol.modelSHA256);
 const model=JSON.parse(raw),lessons=[];
+let select;
 function replay(code,training) {
   const file=join(folders[code],code),cutoff=split.trainingThrough[code]??0;
   const run=JSON.parse(readFileSync(file));
@@ -26,7 +27,7 @@ function replay(code,training) {
     const question={...contest,source};
     if(!training)review(question,decision,outcome);
     else if(outcome!==undefined)lessons.push({...question,outcome});
-  });
+  },select);
   stats.actions=0;
   for(const [i,line] of lines.entries()) {
     const row=JSON.parse(line),level=row.before.level;
@@ -51,6 +52,10 @@ const encoded=JSON.stringify(model), path=join(out,'model.json');
 console.log(JSON.stringify({...result,sha256:digest(encoded)}));
 if(mode==='--train')writeFileSync(path,encoded,{flag:'wx'});
 else {
-  assert.equal(readFileSync(path,'utf8'),encoded);
+  assert.equal(digest(readFileSync(path,'utf8')),digest(encoded));
+  if(mode==='--stability'){
+    const {stable}=await import('./stability.mjs');
+    select=stable(lessons,Object.keys(split.trainingThrough),protocol.limits);
+  }
   for(const code of [...split.evaluation,'SS06'])replay(code,false);
 }

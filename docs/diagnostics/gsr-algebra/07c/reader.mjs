@@ -28,8 +28,8 @@ function offer(options,box,before,prior) {
   return {facts,values};
 }
 
-export function reader(model,review) {
-  let contest,decision,extent;
+export function reader(model,review,select) {
+  let contest,decision,extent,reference;
   const base=original(model,({outcome})=>{
     if(contest)review?.(contest,decision,outcome);
   },(options,box,before,prior)=>{
@@ -41,6 +41,7 @@ export function reader(model,review) {
     prepare(ticket,board) {
       contest=undefined;
       decision=undefined;
+      reference=undefined;
       const step=base.prepare(ticket,board);
       if(contest) {
         const {selection,predicted,procedure}=step.issued;
@@ -59,9 +60,12 @@ export function reader(model,review) {
         if(predicted)contest.values.induced=JSON.stringify([predicted.x,predicted.y]);
         if(procedure)contest.values.exact=JSON.stringify(procedure);
         contest.source=ticket.id;
-        if(model.exceptions)decision=selectProcedure(model.exceptions,contest);
+        if(model.exceptions){
+          reference=selectProcedure(model.exceptions,contest);
+          decision=select ? select(model.exceptions,contest) : reference;
+        }
       }
-      return {...step,issued:{...step.issued,decision:decision??null}};
+      return {...step,issued:{...step.issued,decision:reference??null}};
     },
   };
 }

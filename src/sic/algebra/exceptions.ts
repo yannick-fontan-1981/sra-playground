@@ -26,8 +26,8 @@ function decide(layer:Layer,c:Contest) {
   return {kind:layer.phase,value:c.values[procedures[0]!]!,procedures,support} as const;
 }
 
-// Learn only the incremental effect of a switch. Equivalent predictions
-// supply no evidence, and a single regression outweighs all possible gains.
+// Identical answers supply no evidence. Switching from one wrong answer
+// to another also disqualifies the alternative in this context.
 export function learnExceptions(feedback:readonly Feedback[],limit:Limit) {
   for(const n of [limit.tests,limit.candidates,limit.rounds])checkBudget(n);
   const known=new Map<string,Feedback>();
@@ -47,8 +47,7 @@ export function learnExceptions(feedback:readonly Feedback[],limit:Limit) {
         if (phase==='veto') gains.abstain=primary!==outcome;
         else for(const [key,v] of Object.entries(values)) {
           if(v===primary)continue;
-          if(v===outcome)gains[key]=true;
-          else if(primary===undefined || primary===outcome)gains[key]=false;
+          gains[key]=v===outcome;
         }
         return {source,options:[{source,facts,values:gains}],outcome:true};
       });
