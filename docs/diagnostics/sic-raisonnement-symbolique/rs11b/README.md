@@ -37,3 +37,9 @@ La lecture des prises, des stations et des circuits reste spécialisée. L’exp
 Sur l’image initiale du L4, le lecteur retrouve trois caisses et deux cibles. Sur une copie où seuls deux pixels de prise à l’intérieur du cadre reprennent la couleur du sol, la troisième cible réapparaît. Les deux boutons sont eux aussi partiellement couverts. Le lecteur ne construit encore aucun circuit et propose alors une interaction à vide. Aucune action du L4 n’a été exécutée pour ce diagnostic.
 
 Avec Node 24, `node verify.mjs` et `node impact.mjs` relisent les observations sans piloter le jeu. `node transfer.mjs` exécute uniquement les variantes. Les retraits portent sur le planificateur de prises isolé, sans recours aux autres stratégies du moteur.
+
+## Contrôles de développement
+
+La [campagne GitHub](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49598681365) sur `b530d8139` garde les 35 empreintes des parties de référence, 244 niveaux et 11 162 gestes. SS10 et SS11 conservent huit crédits en 562 et 325 gestes, PRSM six en 26. Les 34 jeux protégés et PRSM constituent le périmètre de cette comparaison. Le contrôle de continuité a réutilisé 31 parties et n’en a lancé aucune.
+
+Les 20 lots ont duré 8 min 19 s du premier départ à la dernière fin, avec un pic de 20 lots simultanés et 82 min 44 s cumulées, installation comprise. Le contrôle final porte le temps du workflow à 11 min 05 s.
