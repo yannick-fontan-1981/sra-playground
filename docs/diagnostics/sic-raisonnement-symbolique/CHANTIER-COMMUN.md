@@ -276,7 +276,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10L · Réviser chaque effet et transférer le rôle](rs10l/README.md)** · PRSM conserve les six crédits en 26 gestes contre 28. Sans départage des lecteurs par réfutation, 28 gestes. Sans rappel du rôle, 29. Sans les deux, 33. Miroir en 27 contre 30 et axes échangés en 26 contre 28. Vérification des deux observations pour 40 usages.
 
-**Priorité · RS-10M** · SMLP. Distinguer la contribution de C07, C14 et C23 dans les 31 décisions où ces trois questions s’ouvrent. Vérifier avec P11 et P22 ce qui rend un lancement justifié, ce qui oblige à mesurer et ce qui reste indéterminé. Tester le calcul commun sur une autre géométrie.
+**[RS-10M · Raisonner sur toutes les arrivées et réutiliser un passage](rs10m/README.md)** · SMLP passe de 59 à 34 gestes dans la vue ordinaire, L2 de 28 à 3. Le miroir et les axes échangés terminent aussi en 34 gestes. P08 réutilise le changement du L1. P11 et P22 comparent les contributions, P24 réutilise une réponse pour les mêmes histoires. Le premier essai sur les axes échangés avait dépassé le temps du L6. Le nouveau calcul respecte le même plafond.
+
+**Priorité · RS-10N** · HANO. Distinguer la concurrence pour un appui C06, la substitution C19 et la condition préalable C28. Vérifier quand les propositions d’Inner Voice modifient effectivement le choix. Comparer le calcul commun à la recherche directe et distinguer une fonction maintenue d’une fonction rétablie.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

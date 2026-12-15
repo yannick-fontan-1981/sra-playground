@@ -16,6 +16,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10L · P26 et P08](../rs10l/README.md) · PRSM conserve une séparation malgré une lecture démentie au geste 17. Le démenti départage au 18 et au 19, le rôle se transfère au 22. Miroir en 27 gestes contre 30 avec le premier cas inversé.
 
+[RS-10M · P08, P11, P22 et P24](../rs10m/README.md) · Une fermeture au L1 de SMLP motive un essai d’ouverture au L2. Prévision collective sur trois mobiles, retour et lancement lié. Les trois vues donnent six crédits en 34 gestes. Au L6 ordinaire, 20 680 groupes de dates sont comparés au premier réglage. Sept consultations des histoires suffisent.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

@@ -113,5 +113,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10J · C04, C26, C17, P13, P27 et P07](../rs10j/README.md) · Préserver les possibilités après une transformation. Coût mesuré de la direction réemployée à undo égal sur trois variantes de SS05.
 - [10K · C01, C10, C13, C24, C27 et P05, P16, P20](../rs10k/README.md) · PRSM, six crédits en 28 gestes. L’absence de comparaison informative en coûte deux. Le retrait d’une preuve dans les réponses du L1 en coûte six.
 - [10L · C01, C11, C24 et P08, P26](../rs10l/README.md) · PRSM garde un accès sans lecture et une lecture sans accès. Les deux preuves modifient les commandes. 26 gestes contre 28.
+- [10M · C07, C14, C23 et C26](../rs10m/README.md) · SMLP L2 de 28 à 3 gestes. Deux décisions changent si une contribution, la synchronisation ou le lien du passage perd sa preuve.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.
