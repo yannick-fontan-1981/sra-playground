@@ -12,6 +12,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10J · P13, P27 et P07](../rs10j/README.md) · Une charge devient un support. Deux fonctions restent à couvrir. Après retour vérifié, le retrait de la direction seule modifie le premier choix qui en dépend. Les trois écarts de coût sont de +1, −7 et −3 gestes avec la mémoire complète.
 
+[RS-10K · P05, P16 et P20](../rs10k/README.md) · PRSM utilise la comparaison commune. Distinguer la disponibilité des sources et l’acquisition d’une valeur. Enlever une racine de la preuve suspend la lecture. Au geste 20, la mesure attendue manque et la précédente est gardée.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |
