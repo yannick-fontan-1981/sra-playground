@@ -7,7 +7,7 @@ import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { compareSearchAccess, updateSearchEvidence, type SearchEvidence } from './inner-voice-information.ts';
 import { assessHypothesisPartition } from './discriminating-experiment.ts';
-import { predictionContrast, type PredictionContrast } from './coherence-probe.ts';
+import { predictExperiment, compareExperiments, judgeExperiment, type ExperimentProjection } from './inner-voice-experiment-comparison.ts';
 import { scopeAttempt, scopeQuestion } from './functional-memory.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 import { describeUnresolvedScopeReturn } from './observed-group-effects.ts';
@@ -35,7 +35,7 @@ type Choice = { point: NativePoint; shape?: string; group: number[]; markPixels?
 type State = { epoch: number; universe: string; possible: number[]; tried: string[]; press: Record<string, string>; navigation: Record<string, string>;
   individual?: SearchEvidence; posteriorRef?: string | null; lastAttemptRef?: string | null;
   narrowing?: { previousCount: number; response: 'LOCAL' | 'GLOBAL' } | null };
-type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: string;
+type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: string; projection?: ExperimentProjection;
   sicLocalDecision: { strategy: Strategy } & NativeRecord };
 const empty: State = { epoch: 0, universe: '', possible: [], tried: [], press: {}, navigation: {} };
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
@@ -81,20 +81,31 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       });
       const commandId = (c: Choice) => 'ACTION6:' + c.point.join(',');
       const available = candidates.map(commandId);
-      const contrasts = new Map<Choice, PredictionContrast>();
+      const trials = new Map<Choice, ExperimentProjection>();
       const distinct = candidates.filter(offer => {
         const members = new Set(offer.group);
-        // Under the single-trigger hypothesis, membership predicts a
-        // board-wide response (1), absence predicts a local response (0).
-        const test = predictionContrast(available, commandId(offer), current.possible,
-          current.possible.map(member => [Number(members.has(member))]));
-        if (test) contrasts.set(offer, test);
-        return !!test;
+        const press = current.press[offer.shape], navigation = current.navigation[offer.shape];
+        // The effect here is preservation of the set of sites in focus.
+        // Only the transient propagation can separate the member hypotheses.
+        const trial = predictExperiment({
+          source: ref, goal: JSON.stringify(['focus', scene.universe_ref, scene.focus]),
+          horizon: 1, models: current.possible, available,
+        }, {
+          action: commandId(offer),
+          response: { role: 'propagation', measured: [
+            ...(press ? [{role:'propagation', source:press}] : []),
+            ...(navigation ? [{role:'navigation', source:navigation}] : []),
+          ] },
+          effects: current.possible.map(() => [1]),
+          readings: current.possible.map(member => [Number(members.has(member))]),
+        });
+        if (trial) trials.set(offer,trial);
+        return !!trial?.contrast;
       });
       const worstRemaining = (overlap: number) =>
         assessHypothesisPartition([overlap, current.possible.length - overlap])!.remaining;
-      const rankedSplits = distinct.filter(offer => Object.hasOwn(current.press, offer.shape))
-        .sort((a, b) => worstRemaining(a.overlap) - worstRemaining(b.overlap));
+      const rankedSplits = distinct.filter(offer => trials.get(offer)?.access === 'measured')
+        .sort((a, b) => trials.get(a)!.remaining! - trials.get(b)!.remaining!);
       const [split, otherSplit] = rankedSplits;
       const rankedTrials = !Object.keys(current.press).length ? distinct.filter(offer => !Object.hasOwn(current.navigation, offer.shape))
         .sort((a, b) => b.density - a.density) : [];
@@ -192,7 +203,12 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
           : current.possible.length === 1 ? 'single_candidate' : 'first_candidate';
       const compared = ranked.map(describe);
       const sourceEvidence = [...new Set([...proof, ...compared.flatMap(offer => offer.effectRef ? [offer.effectRef] : [])])];
-      const contrast = strategy === 'separate_candidates' || strategy === 'learn_group_control' ? contrasts.get(choice) : undefined;
+      const projection = strategy === 'separate_candidates' || strategy === 'learn_group_control' ? trials.get(choice) : undefined;
+      const contrast = projection?.contrast;
+      const comparisons = projection ? distinct.flatMap(offer => {
+        const comparison = compareExperiments(projection, trials.get(offer)!);
+        return comparison ? [comparison] : [];
+      }) : [];
       const alternate = contrast && execution?.relations ? decide(undefined,undefined).selected?.plan : undefined;
       const sourceChoice = scopeChoiceRationale({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared,
         possible: current.possible, focus: scene.focus, totalSites: scene.boxes.length, knownSplits: rankedSplits.length,
@@ -200,7 +216,8 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         ...(search && access ? { search: { ...search, via: describe(access) } } : {}),
         ...(narrowing && narrowingRef ? { posterior: { ...narrowing, ref: narrowingRef } } : {}) }, sourceEvidence);
       return { status: 'proposed', kind: subsetExperimentId, choice, scopeQuestion:scopeQuestion(scene,choice,rows), domain: current, key: scopeAttempt(scene.focus, choice.point, choice.shape ? choice.group : undefined),
-        ...(execution?.relations && contrasts.size ? { contrasts: [{ action:commandId(choice), available:contrasts.size,
+        ...(projection ? {projection, comparisons} : {}),
+        ...(execution?.relations && distinct.length ? { contrasts: [{ action:commandId(choice), available:distinct.length,
           ...(contrast ? {selected:contrast, comparison: {policy:'without_contrast' as const,
             action: alternate ? commandId(alternate) : null}} : {}) }] } : {}),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
@@ -222,7 +239,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
     after(_proposal, _index, before, after) {
       return { matched: null, seal_prefix: true, reason: after.level_epoch !== before.level_epoch ? 'official_boundary' : 'acquire_transient_scope_feedback' };
     },
-    record(before, after, _command, rows, returned, proposal, _index, frames) {
+    record(before, after, command, rows, returned, proposal, _index, frames) {
       memory = structuredClone(proposal.domain);
       memory.tried.push(proposal.key);
       memory.lastAttemptRef = after.observation_ref;
@@ -237,11 +254,23 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const { shape } = proposal.choice;
       const { strategy } = proposal.sicLocalDecision;
       if (feedback?.status === 'sealed_scope_feedback') {
-        if (shape) memory.press[shape] = after.observation_ref;
         const observed = new Set<number>(feedback.tested);
         const matchesGroup = proposal.choice.group.length === observed.size && proposal.choice.group.every(member => observed.has(member));
+        const next = measureSubsetScene(returned);
+        const bound = next && next.universe_ref === scene.universe_ref && before.level_epoch === after.level_epoch;
+        const preserved = bound ? JSON.stringify(next.focus) === JSON.stringify(scene.focus) : null;
+        const review = proposal.projection && judgeExperiment(proposal.projection, {
+          source:before.observation_ref, after:after.observation_ref, horizon:1,
+          action:command.action_ref+':'+command.data.x+','+command.data.y,
+          effect:preserved === null ? null : [Number(preserved)],
+          reading:matchesGroup ? [Number(feedback.label==='GLOBAL')] : null,
+        });
+        if (shape && matchesGroup && preserved) memory.press[shape] = after.observation_ref;
+        else if (shape && (!matchesGroup || preserved === false)) delete memory.press[shape];
         const previousCount = memory.possible.length;
-        const remaining = memory.possible.filter(member => observed.has(member) === (feedback.label === 'GLOBAL'));
+        // A different group can still provide evidence, but only about its
+        // observed members. Never apply the forecast to the intended group.
+        const remaining = review?.reading ?? memory.possible.filter(member => observed.has(member) === (feedback.label === 'GLOBAL'));
         if (remaining.length) {
           memory.possible = remaining;
           memory.posteriorRef = after.observation_ref;
@@ -310,6 +339,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       if (strategy === 'confirm_candidate') delete memory.individual;
       const next = measureSubsetScene(returned);
       if (shape && next && next.universe_ref === scene.universe_ref && JSON.stringify(next.focus) !== JSON.stringify(scene.focus)) {
+        delete memory.press[shape];
         memory.navigation[shape] = after.observation_ref;
         const visible = new Set(scene.focus);
         const newCells = next.focus.filter((cell: number) => !visible.has(cell)).length;

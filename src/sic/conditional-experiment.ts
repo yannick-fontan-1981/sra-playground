@@ -236,13 +236,16 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         reason: matched ? 'confirmed_conditional_path' : 'reassess_observed_effects',
       };
     },
-    record(before, after, _command, _rows, returned, trial, index) {
+    record(before, after, command, _rows, returned, trial, index) {
       const p = { ...trial.legs[index]!, belief: trial.belief };
       const boundary =
         before.level_epoch !== after.level_epoch ||
         before.levels_completed !== after.levels_completed ||
         before.state !== after.state;
       const next = boundary ? undefined : readChoices(returned);
+      // Only the initial projection is anchored to this decision's public frame.
+      // Later legs are checked against their newly measured preconditions.
+      const projection = index === 0 ? p.ranking.chosen.projection : undefined;
       const checked = compareReturns(
         p.scene,
         p.ranking.chosen.index,
@@ -250,6 +253,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         next,
         before.observation_ref,
         after.observation_ref,
+        projection ? {projection, action:command.action_ref+':'+command.data.x+','+command.data.y} : undefined,
       );
       memory = boundary
         ? undefined
@@ -266,7 +270,8 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         capacity: p.scene.capacity,
         models: p.belief.models,
         evidence: p.belief.proof,
-        candidates: p.ranking.options,
+        candidates: p.ranking.options.map(({projection,...o})=>o),
+        ...(checked.trial?{comparison:checked.trial}:{}),
         ...(p.ranking.information ? { information: p.ranking.information } : {}),
         returned: next?.values ?? null,
         verdicts: checked.verdicts,
