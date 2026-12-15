@@ -8559,6 +8559,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         recordEffectUsefulness(h.transportUsefulness ??= {}, {
           before: transportUtilityContext(before, b, actor.ink), after: transportUtilityContext(after, a, actor.ink),
           outcome: observed.cell, reference: a.observation_ref, confirmed: true,
+          transport: { source: b.observation_ref, expected: step.to, from: actor.cell, command: action.action_ref,
+            goals: before.goals, ...(h.transfer?.trigger && h.transfer.triggerEvidence
+              ? { learned: { command: h.transfer.trigger, source: h.transfer.triggerEvidence } } : {}) },
           satisfiesObligation: after.goals.includes(observed.cell) || a.levels_completed !== b.levels_completed,
         });
       }

@@ -3,6 +3,7 @@ import { maximumInjectiveMatching } from '../logos-engine/v5-reference-populatio
 import { dueRepairs, resumeRepairs, observeRepairs, type PendingRepairs, type RepairEvidence } from './inner-voice-obligations.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
 import { comparePreservation, intermediateAccess, type Intermediate } from './inner-voice-intermediate.ts';
+import { populationForecasts, populationProgress, type ResponseForecast } from './population-progress.ts';
 import { placementCorrection } from './correction-readers.ts';
 import { forecastCorrection, reviewCorrection, type Correction } from './inner-voice-correction.ts';
 import { composeVacancyMoves } from './vacancy-composition.ts';
@@ -47,7 +48,7 @@ type PlacementWitness = { epoch: number; score: number; pitch: number; controls:
 type Choice = { command: NativeCommand; cell: Cell; expected: Cell | null; slot: Cell | null; retainsSlot?: boolean; ordered?: boolean;
   placementOrder?: 'keep_access' | 'move_vacancy';
   inquiry?: { stationary: Cell; mask: number } };
-type Proposal = NativeProposal & { intermediate?: Intermediate; correction?: Correction; local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
+type Proposal = NativeProposal & { responses?: (ResponseForecast | null)[]; intermediate?: Intermediate; correction?: Correction; local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
 const key = referencePopulationCellKey;
 const supportKey = (cells: readonly Cell[]) => cells.length === 1 ? key(cells[0]!)
   : JSON.stringify([...cells].sort(([row, col], [otherRow, otherCol]) => row - otherRow || col - otherCol));
@@ -679,10 +680,16 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const intermediate = problem ? intermediateAccess(problem, correction,
         new Map(problem.required.map(target => [target, [target]])), pending, actions.length) : undefined;
       if (intermediate === null) return null;
+      const responses = correction && local.neighborhood && local.neighborEffectRef && planned.length > 1
+        ? populationForecasts(ref, scene, targets.map(key), local.neighborhood, planned) : undefined;
+      for (const forecast of responses ?? []) for (const effect of forecast?.effects ?? []) {
+        const source = effect.known?.ref;
+        if (source && !evidence.includes(source)) evidence.push(source);
+      }
       const point = [choice.command.data.x, choice.command.data.y] as NativePoint;
       const binding = phase === 'select_unplaced_piece'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : undefined;
-      return { status: 'proposed', kind: family, actions, local, choice,
+      return { status: 'proposed', kind: family, actions, local, choice, ...(responses?.some(Boolean) ? { responses } : {}),
         ...(intermediate && (intermediate.offers.length || intermediate.trials.length) ? { intermediate } : {}),
         ...(preservation ? { preservation } : {}), ...(correction ? { correction } : {}), ...(resumed ? { repairs: resumed.uses } : {}), strategy: phase, needId: need.id,
         ...(choice.inquiry?{roleArrangementForecast:{stationary:choice.inquiry.stationary,actor:choice.cell,
@@ -812,8 +819,16 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         return { matched: false, seal_prefix: true, reason: 'neighbor_placement_did_not_complete_reference' };
       }
       const neighborChange = scene && measured?.destination && changedNeighbors(scene, measured.next, choice.cell, measured.destination).length > 0;
-      return { ...(matched && scene && !neighborChange && index + 1 < proposal.actions.length ? continuingReturn(scene) : {}),
-        matched, seal_prefix: !matched || !!neighborChange || index + 1 >= proposal.actions.length,
+      const source = proposal.binding?.observation_ref;
+      const review = matched && scene && measured && proposal.responses?.[index] && typeof source === 'string'
+        ? populationProgress(proposal.responses[index], source,
+          before.observation_ref, after.observation_ref, scene, measured.next) : null;
+      const refs = proposal.route_refs;
+      const known = !!review?.continueKnown && Array.isArray(refs) && review.evidence.every(ref => refs.includes(ref));
+      const recheck = review?.information === 'conflict' || (neighborChange && !known);
+      const next = matched && scene && !recheck && index + 1 < proposal.actions.length ? continuingReturn(scene) : {};
+      return { ...next, matched,
+        seal_prefix: !matched || !!recheck || (!!neighborChange && !('resolutionObservation' in next)) || index + 1 >= proposal.actions.length,
         reason: matched ? 'population_return_measured' : 'population_effect_contradicted' };
     },
     record(before, after, _command, first, second, proposal, index, animation) {

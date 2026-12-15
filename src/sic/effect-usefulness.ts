@@ -1,3 +1,5 @@
+import { assessProgress } from './inner-voice-progress.ts';
+
 export type EffectUsefulnessMemory = Record<string, string[]>;
 
 export type EffectUsefulnessObservation = {
@@ -7,12 +9,24 @@ export type EffectUsefulnessObservation = {
   reference: string;
   confirmed: boolean;
   satisfiesObligation: boolean;
+  transport?: { source: string; expected: string; from: string; command: string; goals: readonly string[];
+    learned?: { command: string; source: string } };
 };
 
 const key = (context: string, outcome: string) => JSON.stringify([context, outcome]);
 
 export function recordEffectUsefulness(memory: EffectUsefulnessMemory, observation: EffectUsefulnessObservation): void {
   const { before, after, outcome, reference, confirmed, satisfiesObligation } = observation;
+  const { transport } = observation;
+  if (transport) {
+    const { source, expected, from, command, goals, learned } = transport;
+    const review = assessProgress({ before: source, after: reference, goal: before, expected,
+      observed: confirmed ? outcome : null,
+      obligations: goals.map(role => ({ role, before: from === role, after: outcome === role })),
+      readings: [{ name: 'transfer', value: command,
+        ...(learned ? { prior: { value: learned.command, source: learned.source } } : {}) }] });
+    if (!review?.redundant) return;
+  }
   if (!confirmed || before !== after || satisfiesObligation) return;
   const id = key(before, outcome);
   const previous = memory[id] ?? [];

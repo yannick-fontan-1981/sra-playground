@@ -32,6 +32,8 @@ export function capturePopulationControl(proposal, ticket, rows, readScene) {
     return { actionRef: ticket.actionRef, point: ticket.actionRef === 'ACTION6' ? copy(ticket.data) : null,
       levelEpoch: proposal.binding?.level_epoch ?? null, scoreBefore: ticket.levelsCompleted,
       beforeRef: ticket.observationRef, learnedEvidence: refs(local?.evidence),
+      ...(proposal.responses?.[ticket.actionIndex] ? { response: copy(proposal.responses[ticket.actionIndex]),
+        responseEvidence: refs(proposal.route_refs) } : {}),
       knownDelta: Array.isArray(delta) && delta.length === 2 ? [...delta] : null,
       neighborEffectRef: local?.neighborEffectRef ?? null,
       support: local?.support ? { cells: copy(local.support.cells), evidence: refs(local.support.evidence),
@@ -83,6 +85,41 @@ function actualMovement(ticket) {
     && p.movement.to.every((value, axis) => value - p.movement.from[axis] === p.knownDelta[axis]);
 }
 
+// Recompute the directional mask from the public positions. Neither the
+// stored rule nor the solver's own verdict supplies this physical witness.
+function maskAt(bodies, [y,x]) {
+  const present = new Set(bodies.map(body => key(body.cell)));
+  return [[-1,0],[1,0],[0,-1],[0,1]].reduce((mask,[dy,dx],bit) =>
+    present.has(key([y+dy,x+dx])) ? mask | (1<<bit) : mask, 0);
+}
+
+export function verifyKnownResponse(run, ticket) {
+  const p=ticket.population, forecast=p?.response;
+  const i=run.executedTickets.indexOf(ticket);
+  const start=run.executedTickets[i-ticket.actionIndex];
+  assert.ok(i>=0 && forecast && start?.population?.beforeRef===forecast.source
+    && start.decisionRevision===ticket.decisionRevision && actualMovement(ticket)
+    && forecast.goal===p.before.reference && forecast.goal===p.after.reference
+    && forecast.from===key(p.movement.from) && forecast.to===key(p.movement.to)
+    && ticket.outcome.matched===true && !ticket.outcome.seal_prefix && ticket.sealCount===0,
+    'VOIS continued without a forecast for this exact selection and movement');
+  const earlier=run.executedTickets.slice(0,i-ticket.actionIndex);
+  const affected=p.after.bodies.filter(b=>key(b.cell)===forecast.to ||
+    maskAt(p.before.bodies,b.cell)!==maskAt(p.after.bodies,b.cell));
+  assert.ok(affected.length>1&&affected.length===forecast.effects.length,'VOIS missing a changed neighborhood');
+  for(const body of affected){
+    const row=forecast.effects.find(e=>e.cell===key(body.cell));
+    assert.ok(row?.known?.ref && row.known.appearance===body.appearance
+      && maskAt(p.after.bodies,body.cell)===row.mask && p.responseEvidence?.includes(row.known.ref),
+      'VOIS continued through an unpredicted or contradictory color');
+    const observation=earlier.find(t=>t.population?.afterRef===row.known.ref)?.population?.after;
+    assert.ok(observation?.bodies.some(b=>maskAt(observation.bodies,b.cell)===row.mask && b.appearance===body.appearance),
+      'VOIS color was not measured on this arrangement before the decision');
+  }
+  assert.ok(p.changedNeighbors.every(t=>affected.some(b=>key(b.cell)===key(t.cell))),
+    'VOIS missed another changing neighbor');
+}
+
 export function measuredPopulationPreparation(run, issued, groups) {
   const prepared = [];
   for (const ticket of issued) {
@@ -111,6 +148,10 @@ export function measuredPopulationPreparation(run, issued, groups) {
   const neighborEffects = issued.filter(ticket => ticket.population?.changedNeighbors?.length);
   for (const ticket of neighborEffects) {
     const p = ticket.population;
+    if (ticket.sealCount === 0) {
+      verifyKnownResponse(run, ticket);
+      continue;
+    }
     assert.ok(ticket.sealCount === 1 && ticket.outcome?.seal_prefix === true,
       'VOIS continued through a newly observed neighbor response');
     assert.equal(p.acquisition?.neighborEffectRef, p.afterRef,
@@ -153,7 +194,8 @@ export function measuredPopulationPreparation(run, issued, groups) {
       admittedSupports.add(supportKey);
     }
     const acquired = run.executedTickets.find(prior => prior.population?.afterRef === p.neighborEffectRef
-      && prior.population.changedNeighbors.length > 0 && prior.sealCount === 1);
+      && prior.population.changedNeighbors.length > 0);
+    if (acquired?.sealCount === 0) verifyKnownResponse(run, acquired);
     assert.ok(acquired && run.executedTickets.indexOf(acquired) < run.executedTickets.indexOf(ticket),
       'VOIS reused neighbor dependence without a preceding actual stationary response');
   }
