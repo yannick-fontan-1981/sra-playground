@@ -1,3 +1,5 @@
+import { rankQueueReserves } from './queue-reserves.ts';
+import type { Reserve } from './inner-voice-reserves.ts';
 import { queueQuestions, queueBalance, projectCompensation, assessCompensation } from './resource-questions.ts';
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { measureOrderedRecruitment } from '../logos-engine/v6-ordered-recruitment-geometry.ts';
@@ -47,7 +49,7 @@ type Plan = { steps: Step[]; cost: number; survivors: number; trace: Duel[] };
 type Button = { point: NativePoint; type: number; value: number };
 type Lineup = { controlled: ReadonlyMap<number, string>; opposing: ReadonlyMap<number, string> };
 type State = { epoch: number; order: NativeBox[] | null; count: number; stopped: boolean; evidence: string[]; interactionRef?: string };
-type Proposal = NativeProposal & { balance?: ReturnType<typeof projectCompensation>; balanceRoom?: number; order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean;
+type Proposal = NativeProposal & { reserve:Reserve; balance?: ReturnType<typeof projectCompensation>; balanceRoom?: number; order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean;
   finalEncounter?: { room: number; survivors: number; types?: number[]; order?: string } };
 const empty = (epoch = 0): State => ({ epoch, order: null, count: 0, stopped: false, evidence: [] });
 const matches = (a: Encounter, b: Encounter | null) => b !== null && a.room === b.room && a.phase === b.phase
@@ -113,11 +115,12 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const [candidates, result] = await orderedRecruitmentAlternativesCooperative(scene, hypotheses, observation,
         Math.min(remaining, 32 - local.count), execution);
       if (result.truncated || !candidates.length) return null;
-      const plans = (candidates as Plan[]).filter(plan => plan.steps.length)
-        .sort((a, b) => a.cost - b.cost || b.survivors - a.survivors);
-      const best = plans[0];
-      if (!best) return null;
-      const offers = plans.filter(plan => plan.cost === best.cost && plan.survivors === best.survivors);
+      const ranked = rankQueueReserves(observation.observation_ref, current, Math.min(remaining, 32 - local.count),
+        (candidates as Plan[]).filter(plan => plan.steps.length), balance);
+      if (!ranked) return null;
+      const plans = ranked.supported.map(p => p.route);
+      const best = plans[0]!;
+      const offers = ranked.ties.map(p => p.route);
       const move = best.steps[0]!;
       if (offers.some(plan => JSON.stringify(plan.steps[0]) !== JSON.stringify(move))) return null;
       const command: NativeCommand = { action_ref: move.action.action_ref, data: move.action.data ?? {} };
@@ -200,7 +203,7 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const choice = family === orderedReplenishmentId
         ? replenishmentClarityRationale({ ...choiceFacts, clarity: replenishmentClarityContext(scene as Parameters<typeof replenishmentClarityContext>[0], best, finalEncounter?.types) }, evidence)
         : replenishmentChoiceRationale(choiceFacts, evidence);
-      return { status: 'proposed', kind: family, actions, resources,
+      return { status: 'proposed', kind: family, actions, resources, reserve: ranked.best.reserve,
         ...(balance && !engage ? { balance, balanceRoom: current.room } : {}), order: scene.order, prediction: move.projected_context, needId: need.id, local,
         ...(finalEncounter ? { finalEncounter } : {}),
         ...(decision ? { engage, sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
