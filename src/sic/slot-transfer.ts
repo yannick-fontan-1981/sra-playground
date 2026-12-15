@@ -1,3 +1,5 @@
+import { slotEffect,slotResult } from './slot-transaction.ts';
+import { reuseTransaction,type Transaction,type TransactionReturn } from './inner-voice-transactions.ts';
 import { slotReserve, slotTotals as totals } from './slot-reserves.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { phasePlan } from './decision-phases.ts';
@@ -26,9 +28,9 @@ type Layout = VisibleSlotLayout;
 type Stage = 'select_matching_token' | 'place_selected_token' | 'submit_completed_sequence';
 type Move = { stage: Stage; command: NativeCommand; expected: SlotState<SlotValue> | null; source: NativeBox | null; destination: NativeBox | null; call?: true; choiceFacts: SlotTransferFacts };
 type Witness = Stage | `call:${Stage}`;
-type State = { epoch: number; layout: Layout; evidence: string[]; stopped: boolean; confirmed?: readonly Witness[];
+type State = { epoch: number; layout: Layout; evidence: string[]; stopped: boolean; results?:Partial<Record<Witness,TransactionReturn>>;
   receipts?: Partial<Record<Witness, string>>; reference?: readonly NativeBox[] };
-type Proposal = NativeProposal & { schedule:Allocation[]; stock?:ReturnType<typeof slotReserve>; local: State; move: Move; needId: string; balance?: ReturnType<typeof projectCompensation>; resources: ReturnType<typeof tokenQuestions> };
+type Proposal = NativeProposal & { operations:Transaction[]; schedule:Allocation[]; stock?:ReturnType<typeof slotReserve>; local: State; move: Move; needId: string; balance?: ReturnType<typeof projectCompensation>; resources: ReturnType<typeof tokenQuestions> };
 const sameState = (a: SlotState<SlotValue>, b: SlotState<SlotValue> | null) => b !== null && JSON.stringify(a) === JSON.stringify(b);
 const readState = (rows: NativeRows, layout: Layout) => 'portable' in layout ? readPortableSlotState(rows, layout) : readSlotState(rows, layout);
 export const measureVisibleSlotLayout = (observation: NativeObservation, rows: NativeRows,
@@ -138,7 +140,12 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       const layout = prior?.layout ?? measureVisibleSlotLayout(observation, rows, boxes => { reference = boxes; });
       if (!layout) return null;
       const ref = observation.observation_ref;
-      const local: State = prior ?? { epoch: observation.level_epoch, layout, evidence: [ref], stopped: false,
+      const receipts:State['receipts']={};
+      for(const key of Object.keys(prior?.results??{}) as Witness[]){
+        const use=reuseTransaction(prior!.results![key]!,observation,key);
+        if(use)receipts[key]=use;
+      }
+      const local: State = prior ? {...prior,receipts} : { epoch: observation.level_epoch, layout, evidence: [ref], stopped: false,
         ...(reference ? { reference } : {}) };
       const current = readState(rows, layout);
       if (!current) return null;
@@ -150,7 +157,7 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       const proofRefs = schedule.flatMap(s => local.receipts?.[witness(s.move)] ?? []);
       const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...proofRefs].filter(item => item !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
-      const repeated = local.confirmed?.includes(witness(move)) ?? false;
+      const repeated = !!local.receipts?.[witness(move)];
       const facts = { repeatSupportedInteraction: repeated, probeNeededInteraction: !repeated, mode };
       const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
       const strategy = repeated ? 'P02' : 'P05';
@@ -169,7 +176,7 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
         const pointBinding = address ? await ObservedInputDomain.makeLocusWitness(observation, rows, point(address), { reason: describe(move), evidence }) : null;
         if (address && !pointBinding) return null;
         const resolutionExplanation = { ...explainSlotMove(move, layout, observation.palette ?? []),
-          choice: slotTransferRationale({ ...move.choiceFacts, repeated: local.confirmed?.includes(witness(move)) ?? false,
+          choice: slotTransferRationale({ ...move.choiceFacts, repeated: !!local.receipts?.[witness(move)],
             ...(stock?.reserve.status === 'covered' && move.expected ? { reserved: {
               missing: move.choiceFacts.contents.filter(v => v === null).length,
               stock: move.choiceFacts.available!.filter(Boolean).length,
@@ -190,7 +197,8 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
           return { rules: ['C04','C18'], phase: selected ? 'selection' : 'intervention',
             question: JSON.stringify({ source, slot, expected: deposit.balance.expected }) };
         })) : undefined;
-      return { status: 'proposed', kind: slotTransferId, actions, local, move, resources, schedule, ...(stock ? { stock } : {}),
+      const operations=schedule.map(({move,before},i)=>slotEffect(observation,i,witness(move),move,before));
+      return { status: 'proposed', kind: slotTransferId, actions, local, move, resources, schedule, operations, ...(stock ? { stock } : {}),
         ...(phases ? { phasePlan: phases } : {}),
         ...(balance && move.stage === 'place_selected_token' ? { balance } : {}), needId: need.id, steps,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -211,15 +219,19 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
           && sameState(step.before, readState(packet.frame_rows, proposal.local.layout)));
       return { admitted, reason: admitted ? 'slot_transfer_bound' : 'slot_transfer_changed' };
     },
-    after(proposal, index, before, after, _first, second) {
+    after(proposal, index, before, after, first, second) {
       const {move,balance} = proposal.schedule[index]!;
-      if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
+      const contract=proposal.operations?.[index];
+      const boundary=after.levels_completed > before.levels_completed;
+      const observed = move.expected && !boundary ? readState(second, proposal.local.layout) : null;
+      const transaction=contract?slotResult(contract,before,after,index,move.command,readState(first,proposal.local.layout),observed):undefined;
+      const evidence=transaction?{resolutionObservation:{transaction}}:{};
+      if (boundary) return { ...evidence,matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const observed = move.expected ? readState(second, proposal.local.layout) : null;
-      const matched = move.expected ? sameState(move.expected, observed) : null;
+      const matched = move.expected ? sameState(move.expected, observed) && (!contract||!!transaction?.complete) : null;
       if (balance && observed && assessCompensation(balance, totals(observed)) === 'contradicted')
-        return { matched: false, seal_prefix: true, reason: 'slot_balance_contradicted' };
-      return { matched, seal_prefix: !matched || index + 1 === proposal.schedule.length, reason: matched === null ? 'submission_did_not_score'
+        return { ...evidence,matched: false, seal_prefix: true, reason: 'slot_balance_contradicted' };
+      return { ...evidence,matched, seal_prefix: !matched || index + 1 === proposal.schedule.length, reason: matched === null ? 'submission_did_not_score'
         : matched ? 'slot_transfer_confirmed' : 'slot_transfer_contradicted' };
     },
     record(before, after, _command, first, second, proposal, index) {
@@ -236,11 +248,14 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
         }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return result;
-      const matched = !!move.expected && sameState(move.expected, readState(second, local.layout));
-      const confirmed = matched ? [...new Set([...(local.confirmed ?? []), witness(move)])] : local.confirmed;
-      state = { ...local, ...(matched ? { receipts: { ...local.receipts, [witness(move)]: after.observation_ref } } : {}),
+      const returned=readState(second,local.layout);
+      const contract=proposal.operations?.[index];
+      const verified=contract&&slotResult(contract,before,after,index,_command,readState(first,local.layout),returned);
+      const matched = !!move.expected && sameState(move.expected,returned)&&!!verified?.complete;
+      const {receipts:_,...prior}=local;
+      state = { ...prior, ...(matched ? { results: { ...local.results, [witness(move)]:verified } } : {}),
         evidence: [local.evidence[0]!, ...local.evidence.slice(-2).filter(ref => ref !== local.evidence[0]), after.observation_ref],
-        stopped: !matched, ...(confirmed ? { confirmed } : {}) };
+        stopped: !matched };
       const target = matched ? targetSlot(local.layout, move) : undefined;
       if (target) return { events: [], reviewEvidence: move.stage === 'select_matching_token'
         ? 'The matching token became selected. The slots kept their contents.'
