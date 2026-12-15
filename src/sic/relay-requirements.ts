@@ -31,8 +31,87 @@ export type AccessEvidence = {
 };
 export type Requirements = { source: string; visited: number; branches: Branch[] };
 
-const distance = (x: number, y: number) => Math.abs((x % 64) - (y % 64)) + Math.abs((x >> 6) - (y >> 6));
+export const distance = (x: number, y: number) =>
+  Math.abs((x % 64) - (y % 64)) + Math.abs((x >> 6) - (y >> 6));
 const axes = [-1, 1, -64, 64];
+
+export function positiveControl(source: string, site: number, cell: number, mark: Mark) {
+  const control = 'contact/' + site,
+    output = 'door/' + cell;
+  const link = expectationFor(
+    'C08',
+    source,
+    ['commande', control],
+    ['variable', output],
+    ['marque', control, String(mark.input)],
+    ['marque', output, String(mark.output)],
+  );
+  const opens =
+    link &&
+    expectationFor('C26', source, ['bloqué', output], ['commande', control], ['indiceLien', control, output]);
+  if (!link || !opens) return;
+
+  return [link, opens] as const;
+}
+
+export function accessibleCells(
+  origin: number,
+  floor: ReadonlySet<number>,
+  gates: ReadonlySet<number>,
+  supports: readonly number[],
+  byCell: ReadonlyMap<number, number> = new Map(),
+  active: ReadonlySet<number> = new Set(),
+) {
+  const reached = new Set([origin]),
+    frontier = new Set<number>();
+  for (const here of reached)
+    for (const axis of axes) {
+      const next = here + axis;
+      if (reached.has(next) || distance(here, next) !== 1) continue;
+      const effect = byCell.get(next);
+      if (effect !== undefined && !active.has(effect)) frontier.add(effect);
+      else if (effect !== undefined || supports.includes(next) || (floor.has(next) && !gates.has(next)))
+        reached.add(next);
+    }
+  return { reached, frontier };
+}
+
+export async function relaySuffix(
+  m: RelayModel,
+  s: RelayState,
+  remaining: number,
+  constraints: {
+    rank: (z: RelayState) => number;
+    goal?: (z: RelayState) => boolean;
+    permits?: (step: RelayStep) => boolean;
+    nodes: number;
+    width: number;
+  },
+  host?: NativeExecution,
+) {
+  if (m.activeActor === undefined || s.actors[m.activeActor] === undefined || remaining < 1) return;
+  const { rank, goal, permits, nodes, width } = constraints;
+  return cooperativeSuffix<{ z: RelayState; i: number }, RelayStep>(
+    { z: s, i: m.activeActor },
+    {
+      key: ({ z, i }) =>
+        JSON.stringify([z.actors, z.reflectors, z.loads, z.supports, z.subjects, z.seated, i]),
+      goal: ({ z }) => (goal ? goal(z) : m.goals.every((g) => z.actors.includes(g))),
+      rank: ({ z }) => rank(z),
+      expand: function* ({ z, i }) {
+        for (const step of relaySingleSteps(m, z))
+          if (!permits || permits(step))
+            yield {
+              after: { z: step.after, i: step.actor },
+              cost: 1 + Number(i !== step.actor),
+              command: step,
+            };
+      },
+    },
+    { gestures: remaining, nodes, width },
+    host,
+  );
+}
 
 // Under the current hypothesis, a positive contact and a support are both
 // ways to make an inaccessible cell traversable. The identity of each load
@@ -68,26 +147,9 @@ export function relayRequirements(
       !relayGateClosed(g, s, m.plate)
     )
       return;
-    const control = 'contact/' + site,
-      output = 'door/' + g.cell;
-    const link = expectationFor(
-      'C08',
-      source,
-      ['commande', control],
-      ['variable', output],
-      ['marque', control, String(mark.input)],
-      ['marque', output, String(mark.output)],
-    );
-    const opens =
-      link &&
-      expectationFor(
-        'C26',
-        source,
-        ['bloqué', output],
-        ['commande', control],
-        ['indiceLien', control, output],
-      );
-    if (!link || !opens || byCell.has(g.cell)) return;
+    const pair = positiveControl(source, site, g.cell, mark);
+    if (!pair || byCell.has(g.cell)) return;
+    const [link, opens] = pair;
     const task = effects.get(site) ?? ({ site, cells: [], kind: 'hold' } as Effect);
     task.cells.push(g.cell);
     effects.set(site, task);
@@ -110,20 +172,8 @@ export function relayRequirements(
       byCell.set(site, site);
       evidence.set(site, [stock]);
     }
-  function explore(active: ReadonlySet<number>) {
-    const reached = new Set([s.actors[0]!]),
-      frontier = new Set<number>();
-    for (const here of reached)
-      for (const axis of axes) {
-        const next = here + axis;
-        if (reached.has(next) || distance(here, next) !== 1) continue;
-        const effect = byCell.get(next);
-        if (effect !== undefined && !active.has(effect)) frontier.add(effect);
-        else if (effect !== undefined || s.supports.includes(next) || (m.floor.has(next) && !gates.has(next)))
-          reached.add(next);
-      }
-    return { reached, frontier };
-  }
+  const explore = (active: ReadonlySet<number>) =>
+    accessibleCells(s.actors[0]!, m.floor, gates, s.supports, byCell, active);
   const origin = explore(new Set()).reached;
   if (!s.actors.every((a) => origin.has(a))) return;
   const cuts = accessConditions(m.goals, explore, { effects: s.loads.length, nodes: 8192 });
@@ -186,7 +236,7 @@ export function relayRequirements(
 // Reflection offers a possible shortcut to a contact. Its geometry is only
 // used for ordering. Occlusion and the motion itself are checked by the
 // ordinary transition model on each projected position.
-function costs(m: RelayModel, s: RelayState, site: number, reflected = false) {
+export function costs(m: RelayModel, s: RelayState, site: number, reflected = false) {
   const entries: number[] = [];
   if (reflected)
     for (const [i, pivot] of s.reflectors.entries()) {
@@ -270,25 +320,7 @@ export async function solveRequirements(
   const requirements = relayRequirements(m, s, obs);
   if (!requirements) return;
   const rank = ordering(m, s, requirements);
-  const result = await cooperativeSuffix<{ z: RelayState; i: number }, RelayStep>(
-    { z: s, i: m.activeActor },
-    {
-      key: ({ z, i }) =>
-        JSON.stringify([z.actors, z.reflectors, z.loads, z.supports, z.subjects, z.seated, i]),
-      goal: ({ z }) => m.goals.every((g) => z.actors.includes(g)),
-      rank: ({ z }) => rank(z),
-      expand: function* ({ z, i }) {
-        for (const step of relaySingleSteps(m, z))
-          yield {
-            after: { z: step.after, i: step.actor },
-            cost: 1 + Number(i !== step.actor),
-            command: step,
-          };
-      },
-    },
-    { gestures: remaining, nodes: 50000, width: 192 },
-    host,
-  );
+  const result = await relaySuffix(m, s, remaining, { rank, nodes: 50000, width: 192 }, host);
   if (result?.status !== 'witness' || !result.path.length) return;
   const route = result.path.map((t) => t.command);
   // Only a joint witness in the model can support a prediction. None of

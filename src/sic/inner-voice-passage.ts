@@ -104,3 +104,12 @@ export function explainHandover(source: string, sites: number[], step: RelayStep
   }
   return changes;
 }
+
+// The projected exchange has two endpoints. Neither the disappearance of
+// the actor nor the arrival of a load alone establishes a handover.
+export function handoverObserved(changes: NonNullable<ReturnType<typeof explainHandover>>, pose: RelayState) {
+  return changes.every(
+    ({ actor, site, from }) =>
+      pose.actors[actor] === from && pose.loads.includes(site) && !pose.loads.includes(from),
+  );
+}

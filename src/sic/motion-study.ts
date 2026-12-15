@@ -34,7 +34,7 @@ import {
 import { prepareCrossing, type Crossing, type readOverlays } from './motion-bank.ts';
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
-import { explainHandover, type MeasuredDirection } from './inner-voice-passage.ts';
+import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import {
@@ -913,7 +913,7 @@ function readReturn(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
         s.passage.supports.join() !== p.state.supports.join() ||
         (s.passage.afterSubjects && s.passage.afterSubjects.join() !== p.state.subjects?.join()) ||
         (s.passage.probe && s.passage.probe.prediction.join() !== p.state.subjects?.join()) ||
-        !s.passage.handover.every((change) => p.state.loads.includes(change.site)))
+        !handoverObserved(s.passage.handover, p.state))
     )
       return {};
     return { p };

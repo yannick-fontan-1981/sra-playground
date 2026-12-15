@@ -1,6 +1,7 @@
 import { createdAccess, useCreatedAccess, type CreatedAccess } from './inner-voice-created-access.ts';
 import { diagonalAperture, outlinedAperture } from './visible-reflection.ts';
 import { solveRequirements } from './relay-requirements.ts';
+import { prepareMaintenance, continueMaintenance, contactResult, testingContact, recordMaintenance, type Maintenance } from './relay-maintenance.ts';
 import {composeAccess,carries,type Access} from './coherence-access.ts';
 import {explainSuccess,otherSituations,type Explanation,type Application} from './coherence-transfer.ts';
 import {disputeFor,type Dispute,type CoherenceClaim} from './coherence-library.ts';
@@ -2430,7 +2431,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
 
 
 type RelayField = {
-  requirements?:NonNullable<Awaited<ReturnType<typeof solveRequirements>>>['reason'];
+  requirements?:Maintenance|NonNullable<Awaited<ReturnType<typeof solveRequirements>>>['reason'];
   access?:Access;
   relationEvidence?:string[];
   cargoGlyph?:string;
@@ -2475,6 +2476,35 @@ const encode=(cell:Cell)=>{const [x,y]=point(cell);return x+y*64;};
 const decodeCell=(cell:number)=>key([cell%64,Math.floor(cell/64)]);
 const toAxis=([x,y]:Point)=>x+y*64;
 const sorted=(cells:number[])=>cells.sort((a,b)=>a-b);
+
+function maintenanceOf(field?:RelayField){
+  const reason=field?.requirements;
+  return reason&&'use' in reason?reason:undefined;
+}
+
+async function resumeControlledExchange(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution){
+  const field=h.relayField, proof=maintenanceOf(field);
+  if(!field||!proof||h.relay?.length||proof.decision)return;
+  const actual=relayPose(scene,h), use=proof.use;
+  const gate=scene.tiles.get(decodeCell(use.boundary))?.gate;
+  if(!actual||proof.contact?.result!=='support'||proof.contact.ref!==o.observation_ref||
+    !gate||gate.open||gate.accent!==use.trial.mark){
+    delete h.relayField;
+    return;
+  }
+  // The pressure effect on the newly exposed output remains provisional.
+  // Its opposite phase must agree as soon as the actor leaves the contact.
+  const gates=[...field.gates,{cell:use.boundary,control:use.trial.site,closedWhenPressed:true}];
+  const model:RelayModel={...proof.motion,floor:new Set(field.floor),water:new Set(field.water),
+    goals:field.goals,arms:field.arms,gates,plate:field.plate,activeActor:h.shape!.inks.indexOf(scene.active.ink)};
+  const next=await continueMaintenance(model,actual,proof,o.observation_ref,remaining,execution);
+  if(!next){delete h.relayField;return;}
+  field.gates=gates;
+  field.relationEvidence=[...new Set([...(field.relationEvidence??[]),o.observation_ref,
+    ...(proof.opening?[proof.opening]:[]),...(proof.handover?[proof.handover.ref]:[])])];
+  h.relay=next.route;
+  execution?.recordRelationRead?.(next.rules,next.route[0]?.action);
+}
 
 // Reuse established roles, leaving a multi-body push as a checked hypothesis.
 // Several controls with the same marking do not identify an individual link.
@@ -2522,8 +2552,12 @@ async function prepareControlledExchange(scene:Scene,h:History,o:NativeObservati
       visible.push(i);
     }
   }
-  if(!visible.length||!field.water.length||scene.plates.some(p=>!field.gates.some(g=>g.control===encode(p))))return;
-  if(scene.plates.length===1)field.plate=encode(scene.plates[0]!);
+  if(!field.gates.length||!field.water.length)return;
+  const known=new Set(field.gates.map(g=>g.control!));
+  const unknown=scene.plates.filter(p=>!known.has(encode(p)));
+  if(unknown.some(p=>scene.tiles.get(p)?.plateAccent==null))return;
+  if(!unknown.length&&!visible.length)return;
+  if(known.size===1)field.plate=field.gates[0]!.control!;
   const pose=relayPose(scene,{...h,relayField:field});
   if(!pose?.loads.length)return;
   const model:RelayModel={floor:new Set(field.floor),water:new Set(field.water),goals:field.goals,
@@ -2534,9 +2568,11 @@ async function prepareControlledExchange(scene:Scene,h:History,o:NativeObservati
     exchanges:shape.inks.map(i=>i===ink?{actor:proof.reference,cargo:proof.reference,bent:memory.triggerEvidence}:undefined)};
   if(sorted(visible).join()!==sorted(relayReflectionTargets(model,pose)).join())return;
   h.reflectionTried=true;
-  const plan=await solveRequirements(model,pose,{source:o.observation_ref,deposit:support.evidence,
-    gate:memory.gateReaction,marks},remaining,execution);
-  if(!plan||!plan.route.some(t=>t.projected.length))return;
+  const evidence={source:o.observation_ref,deposit:support.evidence,gate:memory.gateReaction,marks};
+  const plan=unknown.length?await prepareMaintenance(model,pose,evidence,
+    unknown.map(p=>({site:encode(p),mark:scene.tiles.get(p)!.plateAccent!})),remaining,execution)
+    :await solveRequirements(model,pose,evidence,remaining,execution);
+  if(!plan||!unknown.length&&!plan.route.some(t=>t.projected.length))return;
   field.requirements=plan.reason;
   h.relayField=field;
   h.relay=plan.route;
@@ -4637,7 +4673,10 @@ function learnRemoteBarrier(h:History,before:Scene,after:Scene,step:RelayStep,b:
 function relayAgreement(scene:Scene,h:History,expected:RelayState,policy:Readonly<PhaseResumePolicy>,stage:'before'|'after',step?:RelayStep,
   onPoseMismatch?: (actual: RelayState) => void){
   const actual = relayPose(scene,h);
-  if(!sameRelayPose(actual,expected)){
+  const test=maintenanceOf(h.relayField)?.use;
+  const explained=stage==='after'&&test&&step&&actual&&testingContact(test,step)&&
+    contactResult(test,step,actual,scene.tiles.get(decodeCell(test.boundary))?.gate)==='support';
+  if(!sameRelayPose(actual,expected)&&!explained){
     if (actual) onPoseMismatch?.(actual);
     return false;
   }
@@ -4965,6 +5004,9 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
     // A freshly formed support must be recorded while still visible, before an
     // actor can cover it on the next ticket of this prefix.
     if((field.access||field.requirements)&&predicted.after.supports.length>predicted.before.supports.length)break;
+    const use=maintenanceOf(field)?.use;
+    if(use&&((!relayControlOccupied(predicted.before,use.control)&&relayControlOccupied(predicted.after,use.control))
+      ||predicted.before.actors[use.holder]===use.control&&predicted.after.loads.includes(use.control)))break;
     if(predicted.projected.length||pressure||circuitTrial!==undefined||created!==undefined||subjectsMeet)break;
   }
   const phaseEvidence=h.hydraulic?.evidence;
@@ -7456,6 +7498,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       h.plates=scene.plates;
       bindTransferableControlExperiment(scene, h, o);
+      await resumeControlledExchange(scene,h,o,remaining,execution);
       const risk = h.relayField?.access||h.relayField?.requirements&&h.relay?.length?undefined:await riskExperimentOffer(scene, h, o, remaining, execution);
       if (risk) {
         if (risk.experiment?.goal.kind === 'gain_access' && risk.experiment.goal.holder === 'reflector') {
@@ -8397,13 +8440,21 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           h.transfer.gateReaction=a.observation_ref;
       }else if(step.relay){
         if(handoff)learnRemoteBarrier(h,before,after,step.relay,b,a);
-        if(relayAgreement(after,h,step.relay.after,policy,'after',step.relay)){
+        const maintenance=maintenanceOf(h.relayField);
+        const actual=maintenance?relayPose(after,h):undefined;
+        if(maintenance){
+          const outputs=h.relayField!.gates.filter(g=>g.control===maintenance.use.control)
+            .map(g=>after.tiles.get(decodeCell(g.cell))?.gate);
+          recordMaintenance(maintenance,step.relay,actual,b.observation_ref,a.observation_ref,outputs,
+            after.tiles.get(decodeCell(maintenance.use.boundary))?.gate);
+        }
+        if(relayAgreement(after,h,step.relay.after,policy,'after',step.relay)&&!maintenance?.release?.reopen){
           if(h.relayField?.mobileSupportImprint){
             for(const site of step.relay.before.supports){
               if(!step.relay.after.supports.includes(site))delete h.supports[decodeCell(site)];
             }
           }
-          for(const support of step.relay.after.supports.filter(cell=>!step.relay!.before.supports.includes(cell))){
+          for(const support of (actual??step.relay.after).supports.filter(cell=>!step.relay!.before.supports.includes(cell))){
             const cell=decodeCell(support);
             h.supports[cell]=tileKey(after.tiles.get(cell));
             const substrate=before.tiles.get(cell),surface=after.tiles.get(cell);

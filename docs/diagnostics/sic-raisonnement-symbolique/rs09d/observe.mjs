@@ -40,6 +40,10 @@ registerHooks({
         "if(linked)globalThis.field9d('reason',{ref:o.observation_ref,reason:h.relayField.requirements,pose:relayPose(scene,h),linked});",
       );
       before(
+        "if(relayAgreement(after,h,step.relay.after,policy,'after',step.relay)&&!maintenance?.release?.reopen){",
+        "if(maintenance)globalThis.field9d('maintenance',{ref:a.observation_ref,reason:maintenance,actual,step:step.relay,outputs:h.relayField.gates.map(g=>after.tiles.get(decodeCell(g.cell))?.gate),revealed:after.tiles.get(decodeCell(maintenance.use.boundary))});",
+      );
+      before(
         'if(h.relayField?.requirements)delete h.relayField;',
         "if(h.relayField?.requirements)globalThis.field9d('mismatch',{ref:a.observation_ref,expected:step.relay.after,observed:relayPose(after,h),gates:h.relayField.gates.map(g=>after.tiles.get(decodeCell(g.cell))),tiles:[...after.tiles].filter(([id,t])=>!t.uniform)});",
       );
