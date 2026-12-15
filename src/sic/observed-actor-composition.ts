@@ -2495,7 +2495,8 @@ async function resumeControlledExchange(scene:Scene,h:History,o:NativeObservatio
   // The pressure effect on the newly exposed output remains provisional.
   // Its opposite phase must agree as soon as the actor leaves the contact.
   const gates=[...field.gates,{cell:use.boundary,control:use.trial.site,closedWhenPressed:true}];
-  const model:RelayModel={...proof.motion,floor:new Set(field.floor),water:new Set(field.water),
+  const model:RelayModel={...proof.motion,exchanges:proof.motion.exchanges.map(e=>e??undefined),
+    floor:new Set(field.floor),water:new Set(field.water),
     goals:field.goals,arms:field.arms,gates,plate:field.plate,activeActor:h.shape!.inks.indexOf(scene.active.ink)};
   const next=await continueMaintenance(model,actual,proof,o.observation_ref,remaining,execution);
   if(!next){delete h.relayField;return;}

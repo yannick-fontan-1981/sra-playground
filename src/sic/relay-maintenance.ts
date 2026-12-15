@@ -55,8 +55,8 @@ export type Maintenance = {
   alternatives: number;
   motion: Pick<
     RelayModel,
-    'controls' | 'trigger' | 'capacity' | 'exchanges' | 'nearestReflection' | 'allowIntermediatePeerPush'
-  >;
+    'controls' | 'trigger' | 'capacity' | 'nearestReflection' | 'allowIntermediatePeerPush'
+  > & { exchanges: (NonNullable<NonNullable<RelayModel['exchanges']>[number]> | null)[] };
   opening?: string;
   handover?: Reading;
   contact?: Contact;
@@ -290,7 +290,14 @@ export async function prepareMaintenance(
     use,
     expanded: projection.expanded,
     alternatives: candidates.length,
-    motion: { controls, trigger, capacity, exchanges, nearestReflection, allowIntermediatePeerPush },
+    motion: {
+      controls,
+      trigger,
+      capacity,
+      exchanges: (exchanges ?? []).map((role) => role ?? null),
+      nearestReflection: !!nearestReflection,
+      allowIntermediatePeerPush: !!allowIntermediatePeerPush,
+    },
     rules: ['C08', 'C26', 'C04', 'C19', 'C13'],
   };
   return { reason, route };
@@ -532,7 +539,12 @@ export async function continueMaintenance(
       host,
     );
     if (!run) return;
-    comparisons.push({ keep, status: run.status, cost: run.cost, expanded: run.expanded });
+    comparisons.push({
+      keep,
+      status: run.status,
+      ...(run.cost !== undefined ? { cost: run.cost } : {}),
+      expanded: run.expanded,
+    });
     if (run.status !== 'witness' || !run.path.length) continue;
     const plan = run.path.map((t) => t.command);
     const operation = plan.some((t) => !t.after.loads.includes(control)) ? 'release' : 'keep';
@@ -543,6 +555,6 @@ export async function continueMaintenance(
   proof.reading = assessment;
   proof.decision = verdict;
   proof.comparisons = comparisons;
-  proof.selected = selected?.operation;
+  if (selected) proof.selected = selected.operation;
   return selected ? { route: selected.plan, rules, alternatives } : undefined;
 }
