@@ -79,8 +79,17 @@ export function pressureRequirements(group: PressureGroup) {
   return { mandatory: joint.fixed.filter((t) => t.value === 1).map((t) => group.sites[t.index]!), filled };
 }
 
+export function pressureOccupant(state: RelayState, n: number) {
+  if (!weighted(state, n)) return 'empty';
+  if (state.actors.includes(n)) return 'actor';
+  if (state.loads.includes(n)) return 'weight';
+  if (state.subjects?.includes(n)) return 'subject';
+  return 'reflector';
+}
 function sample(sites: number[], state: RelayState, open: boolean, ref: string): JointSample {
-  return { active: sites.filter((n) => weighted(state, n)), gate: open ? 'open' : 'closed', ref };
+  const active = sites.filter((n) => weighted(state, n));
+  const occupants = Object.fromEntries(active.map((n) => [n, pressureOccupant(state, n)]));
+  return { active, occupants, gate: open ? 'open' : 'closed', ref };
 }
 
 // This ranker only applies to the task of sustaining a proven conjunction.

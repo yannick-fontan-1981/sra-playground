@@ -157,10 +157,12 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
     // of actor or a reset does not constitute a release.
     const trial = follow.choice.pressure.releases?.find(t=>'pressure:'+t.operation===follow.id);
     const site=(i:number)=>circuit.plates[i]!.join(',');
+    const occupant=(i:number,c:typeof prior)=>c.held.includes(i)?'weight':c.active.includes(i)?'actor':'empty';
     const forecast=typeof source==='string' && trial && follow.choice.pressure.kind==='contrast' && prior.gate==='open'
       && index===follow.choice.steps.length-1 && prior.active.length===circuit.plates.length
       ? measureRelease(trial,{
         before:source,after:observed.ref,
+        sites:circuit.plates.map((_,i)=>({site:site(i),before:occupant(i,prior),after:occupant(i,observed)})),
         released:prior.active.filter(i=>!observed.active.includes(i)).map(site),
         activated:observed.active.filter(i=>!prior.active.includes(i)).map(site),
         effect:circuit.gate.join(','),active:observed.gate==='unresolved'?undefined:observed.gate==='open',

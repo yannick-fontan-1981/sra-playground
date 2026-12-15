@@ -7,6 +7,7 @@ import type { SubjectMemory } from './motion-subjects.ts';
 import {
   groupFor,
   weighted,
+  pressureOccupant,
   agreedOpen,
   revisePressure,
   type PressureGroup,
@@ -431,6 +432,11 @@ export function observeRelease(
   const measured = measureRelease(trial, {
     before: m.latest,
     after,
+    sites: m.plates.map((n) => ({
+      site: String(n),
+      before: pressureOccupant(m.position.state, n),
+      after: pressureOccupant(p, n),
+    })),
     released: changed.filter((n) => !weighted(p, n)).map(String),
     activated: changed.filter((n) => weighted(p, n)).map(String),
     effect: String(gate.cell),

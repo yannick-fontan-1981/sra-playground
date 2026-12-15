@@ -1,5 +1,5 @@
 import type { NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { dependencyQuestion, measureRelease, releaseQuestion, type ControlQuestion } from './control-questions.ts';
+import { dependencyQuestion, isolatedControl, measureRelease, releaseQuestion, type ControlQuestion } from './control-questions.ts';
 import { readTravelGrid, type ObservedTravel } from './observed-travel-frontier.ts';
 
 type Cells = ReturnType<typeof readTravelGrid>['cells'];
@@ -152,6 +152,11 @@ function gateState(travel:ObservedTravel,cells:Cells,gate:Pick<Gate,'cell'|'mark
   if(accent!==undefined && pixels.includes(accent))return false;
 }
 
+function compareOccupants(marks:string[],a:Pose,b:Pose) {
+  const holder=(p:Pose,s:string)=>p.actor===s?'actor':p.pieces.includes(s)?'weight':'empty';
+  return marks.map(site=>({site,before:holder(a,site),after:holder(b,site)}));
+}
+
 function settlePress(local:PressureReserve,travel:ObservedTravel,first:Cells,second:Cells,
   a:Pose,b:Pose,before:string|undefined,after:string) {
   if(!before || !after || before===after || local.questions?.source!==before)return;
@@ -161,7 +166,8 @@ function settlePress(local:PressureReserve,travel:ObservedTravel,first:Cells,sec
   const matches=local.questions.dependencies.filter(q=>q.probe[1]===mark);
   if(matches.length!==1)return;
   const question=matches[0]!,cell=question.forecasts[0]![1]!;
-  if(covered(a,cell) || covered(b,cell))return;
+  if(covered(a,cell) || covered(b,cell) ||
+    !isolatedControl(mark,cell,compareOccupants(Object.keys(travel.grid.annotatedMarks??{}),a,b),true))return;
   const prior=gateState(travel,first,{mark,cell}),active=gateState(travel,second,{mark,cell});
   if(prior===undefined || active===undefined)return;
   const outcome=prior===active?'inchangé':active?'actifSousAppui':'inactifSousAppui';
@@ -176,6 +182,7 @@ function settleReserve(local:PressureReserve, travel:ObservedTravel, first:Cells
     covered(a,gate.cell) || covered(b,gate.cell))return;
   const marks=Object.keys(travel.grid.annotatedMarks??{});
   const forecast=measureRelease(trial,{before,after,effect:gate.cell,active:gateState(travel,second,gate),
+    sites:compareOccupants(marks,a,b),
     released:marks.filter(m=>covered(a,m)&&!covered(b,m)),activated:marks.filter(m=>!covered(a,m)&&covered(b,m))});
   return forecast && {before,after,operation,forecast};
 }

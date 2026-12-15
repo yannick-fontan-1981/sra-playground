@@ -1,3 +1,4 @@
+import {pairPreparations, type Pair} from './inner-voice-paired-test.ts';
 import {
   equalPose,
   poseKey,
@@ -9,6 +10,7 @@ import {
 export type ContactTest = {
   capacity: "cross_a_site_while_displacing_a_line";
   commonCommand: string;
+  comparison?: Pair;
   preparedAt: number;
   comparisonAt: number;
   comparisonPreparation: string[];
@@ -162,7 +164,13 @@ export function projectContactPreparation(
           (p) => p !== at && reach.has(p + d),
         );
         if (alternate === undefined) continue;
+        const setup=(actor:number)=>({witness:op,settings:{
+          stance: String(actor), pieces: n.pose.pieces.join(','), motor: String(d),
+        }});
+        const comparison=pairPreparations('act','stance',setup(at),setup(alternate));
+        if(!comparison)continue;
         const test: ContactTest = {
+          comparison,
           capacity: "cross_a_site_while_displacing_a_line",
           commonCommand: op,
           preparedAt: at,

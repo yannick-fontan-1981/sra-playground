@@ -1,3 +1,4 @@
+import { pairPreparations } from './inner-voice-paired-test.ts';
 import { expectationFor } from './expected-coherences.ts';
 
 type Marked = { site: string; mark?: string };
@@ -47,6 +48,35 @@ export function releaseQuestion(
     return { question: q, operation: release.operation };
 }
 
+type OccupancyChange = { site: string; before: string | null; after: string | null };
+export function isolatedControl(
+  control: string,
+  effect: string,
+  sites: readonly OccupancyChange[],
+  press: boolean,
+) {
+  const target = sites.find((s) => s.site === control);
+  if (
+    !control ||
+    !effect ||
+    effect === control ||
+    !target ||
+    sites.some((s) => !s.site) ||
+    new Set(sites.map((s) => s.site)).size !== sites.length ||
+    (target.before === 'empty') !== press ||
+    (target.after === 'empty') === press
+  )
+    return false;
+  const reading = (side: 'before' | 'after') => ({
+    witness: effect,
+    settings: {
+      effect,
+      ...Object.fromEntries(sites.map((s) => ['site/' + s.site, s[side]])),
+    },
+  });
+  return !!pairPreparations('read', 'site/' + control, reading('before'), reading('after'));
+}
+
 // Settle only an observed, isolated release. The second outcome stays
 // possible even if every previous operation was compatible with the first.
 export function measureRelease(
@@ -54,6 +84,7 @@ export function measureRelease(
   observation: {
     before: string;
     after: string;
+    sites?: readonly OccupancyChange[];
     released: readonly string[];
     activated: readonly string[];
     effect: string;
@@ -69,6 +100,8 @@ export function measureRelease(
     observation.released[0] !== q.probe[1] ||
     observation.activated.length ||
     observation.effect !== q.forecasts[0]?.[1] ||
+    (observation.sites &&
+      !isolatedControl(observation.released[0]!, observation.effect, observation.sites, false)) ||
     observation.active === undefined
   )
     return;
