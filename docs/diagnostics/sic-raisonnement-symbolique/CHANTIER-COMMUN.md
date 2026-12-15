@@ -304,7 +304,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10Z · Passage et relève](rs10z/README.md)** · Priorité révisée avec Yannick. Décomposer les motifs superposés, interpréter le changement mur-sol, maintenir l'ouverture, substituer une charge et tester le transfert. HDL2 L1 crédité en 48 gestes. Deux variantes de la même famille aboutissent en 45 et 44 gestes.
 
-**Priorité · RS-11A** · HDL2 L2 depuis le L1. Étendre la lecture des passages aux contacts multiples même quand les cibles sont déjà reconnues. C08, C13, C23 et C25 doivent distinguer appui isolé, maintien et conjonction. Réemployer les preuves de prise et de transfert, identifier l'effet de leur retrait et vérifier les décisions sur une autre famille. Mesurer spécifiquement les principes de composition et d'attribution des ressources. Conserver le crédit du L1 et contrôler HDLE sur ses observations existantes.
+**[RS-11A · Appuis nécessaires et affectation](rs11a/README.md)** · HDL2 L1 et L2 en 48 puis 41 gestes. C08, C13, C23 et C25 relient les contacts au passage. P26 et P29 départagent quatre explications. P18 affecte les deux caisses. Les retraits changent les plans de franchissement et de transfert. Le schéma de nécessité s’applique aux observations des deux portes de SS15 L5.
+
+**Priorité · RS-11B** · HDL2 L3 en continu depuis le L1. Reconnaître les stations masquées par des charges et distinguer déplacement simple, échange simultané et blocage. Relier plusieurs sorties au même appui. Exiger des indices visibles, comparer les prédictions avant d’agir, réaffecter chaque rôle avec P18 et réviser avec P26. Vérifier les décisions sur une autre famille et les 89 gestes du début.
 
 **Suite maintenue · HDLE L6** · Expliquer la contradiction du premier geste du L6, vérifier la possible superposition d'un corps et d'une station. Distinguer choix de la prise, rôle des partenaires et information manquante. Étendre le transfert actif des contraintes d'occupation à une autre famille et retirer les calculs spécialisés à parité démontrée. Vérifier le parcours depuis le L1 et les cinq crédits déjà acquis.
 

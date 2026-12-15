@@ -1,0 +1,456 @@
+[
+  {
+    "name": "quarter",
+    "terrain": {
+      "floor": 6,
+      "wall": 9,
+      "rim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        14,
+        15,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "visible": [
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18
+      ]
+    },
+    "events": {
+      "proof": 10,
+      "entered": 15,
+      "carried": 19
+    },
+    "commands": [
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 14,
+          "y": 23
+        }
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 29,
+          "y": 8
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 19,
+          "y": 18
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 44,
+          "y": 13
+        }
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION5"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 19,
+          "y": 23
+        }
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      }
+    ],
+    "verified": true,
+    "transferred": true,
+    "tests": [
+      {
+        "gate": "closed",
+        "occupants": {}
+      },
+      {
+        "gate": "closed",
+        "occupants": {
+          "259": "actor"
+        }
+      },
+      {
+        "gate": "closed",
+        "occupants": {}
+      },
+      {
+        "gate": "closed",
+        "occupants": {
+          "137": "weight"
+        }
+      },
+      {
+        "gate": "open",
+        "occupants": {
+          "137": "weight",
+          "259": "actor"
+        }
+      },
+      {
+        "gate": "closed",
+        "occupants": {
+          "137": "weight"
+        }
+      },
+      {
+        "gate": "closed",
+        "occupants": {}
+      }
+    ]
+  },
+  {
+    "name": "half",
+    "terrain": {
+      "floor": 10,
+      "wall": 13,
+      "rim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        14,
+        15,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "visible": [
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18
+      ]
+    },
+    "events": {
+      "proof": 10,
+      "entered": 15,
+      "carried": 19
+    },
+    "commands": [
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 39,
+          "y": 13
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 54,
+          "y": 28
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 39,
+          "y": 13
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 43
+        }
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION5"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 39,
+          "y": 18
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      }
+    ],
+    "verified": true,
+    "transferred": true,
+    "tests": [
+      {
+        "gate": "closed",
+        "occupants": {}
+      },
+      {
+        "gate": "closed",
+        "occupants": {
+          "199": "actor"
+        }
+      },
+      {
+        "gate": "closed",
+        "occupants": {}
+      },
+      {
+        "gate": "closed",
+        "occupants": {
+          "585": "weight"
+        }
+      },
+      {
+        "gate": "open",
+        "occupants": {
+          "199": "actor",
+          "585": "weight"
+        }
+      },
+      {
+        "gate": "closed",
+        "occupants": {
+          "585": "weight"
+        }
+      },
+      {
+        "gate": "closed",
+        "occupants": {}
+      }
+    ]
+  }
+]
