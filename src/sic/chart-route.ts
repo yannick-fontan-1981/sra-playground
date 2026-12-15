@@ -1,6 +1,8 @@
-import { chartEdgeKey, chartInventory, chartPointKey, chartScene, measureChart, routeChart,
+import { chartEdgeKey, chartInventory, chartPointKey, chartScene, measureChart,
   type ChartEdge, type ChartPoint, type MeasuredChart } from '../logos-engine/v6-chart-navigation-geometry.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { chartContinuations } from './chart-continuations.ts';
+import type { Viability } from './inner-voice-continuations.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -31,7 +33,7 @@ const directions = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION
 type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; visited: string[]; attempts: string[];
   evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[]; chartBoardRef?: string;
   unlocatedView?: boolean; witnessedMarks?: readonly [ink: number, observation: string][] };
-type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
+type Proposal = NativeProposal & { viability?: Viability; local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
   goalTarget?: ChartPoint; prerequisiteInk?: number; chartBoard?: true;
   explanationTarget: { point: ChartPoint; ink: number } };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
@@ -203,29 +205,25 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
           && !same(node.center, chart.origin) && !positions.some(point => same(node.center, point))
           && !chartRooms.has(chartPointKey(node.center))
           && !visited.includes(chartPointKey(node.center))).map(node => chartPointKey(node.center)));
-        const routes = positions.map(point => routeChart(chart, point, target.center, excluded, blocked));
-        if (routes.some(path => !path?.length)) {
-          excludedTargets.push({ target, criterion: 'missing_route_from_possible_position', reason: positions.length === 1
-            ? 'The usable chart links leave this room without a route to the marker.'
-            : 'The usable chart links leave at least one possible room without a route to the marker.' });
+        const choice = chartContinuations(chart, positions, target.center, excluded, blocked, directions,
+          observation.available_action_refs, observation.observation_ref, remaining);
+        if (!choice.routes) {
+          const reason = choice.reason === 'first_directions_disagree' ? 'The possible starting rooms require different first moves.'
+            : choice.reason === 'directional_command_unavailable' ? 'The next direction on the chart has no available command.'
+            : choice.reason === 'route_exceeds_budget' ? 'The route exceeds the remaining number of actions.'
+            : positions.length === 1 ? 'The usable chart links leave this room without a route to the marker.'
+            : 'The usable chart links leave at least one possible room without a route to the marker.';
+          excludedTargets.push({ target, criterion: choice.reason, reason });
           return [];
         }
-        const edges = routes.map(path => path![0]!);
-        if (!edges.every(edge => same(edge.delta, edges[0]!.delta))) {
-          excludedTargets.push({ target, criterion: 'first_directions_disagree', reason: 'The possible starting rooms require different first moves.' });
-          return [];
-        }
-        const match = Object.entries(directions).find(([action, delta]) => same(delta, edges[0]!.delta) && observation.available_action_refs.includes(action));
-        if (!match) {
-          excludedTargets.push({ target, criterion: 'directional_command_unavailable', reason: 'The next direction on the chart has no available command.' });
-          return [];
-        }
-        const attempt = JSON.stringify([observation.frame_hash, positions, match[0], local.open, held]);
+        const { command, routes, viability } = choice;
+        const edges = routes.map(path => path[0]!);
+        const attempt = JSON.stringify([observation.frame_hash, positions, command, local.open, held]);
         if (local.attempts.includes(attempt)) {
           excludedTargets.push({ target, criterion: 'same_position_and_inventory_already_tried', reason: 'SIC already tried this first move from the same chart positions and inventory.' });
           return [];
         }
-        return [{ target, edges, routes, action: { action_ref: match[0], data: {} } satisfies NativeCommand, attempt,
+        return [{ target, edges, routes, viability, action: { action_ref: command, data: {} } satisfies NativeCommand, attempt,
           distance: Math.max(...routes.map(path => path!.length)) }];
       }).sort((a, b) => a.distance - b.distance);
       const prerequisite = offers.find(offer => offer.target !== goals[0]);
@@ -306,7 +304,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         { label: 'Matching marker considered as the destination', box: goals[0]!.bbox },
         ...(isPrerequisite ? [{ label: 'Marker to test before heading to the destination', box: offer.target.bbox }] : []),
       ] : null;
-      return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
+      return { status: 'proposed', kind: family, actions, local, ...(positions.length > 1 ? { viability: offer.viability } : {}), edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
         explanationTarget: { point: offer.target.center, ink: offer.target.inside! },
         ...(goalTarget ? { goalTarget } : {}), ...(isPrerequisite && offer.distance === 1 ? { prerequisiteInk: offer.target.inside! } : {}),
         ...(boardFocus ? { chartBoard: true as const } : {}),

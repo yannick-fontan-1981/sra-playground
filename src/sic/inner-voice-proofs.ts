@@ -5,6 +5,7 @@ import { supportGraph, type ProofRoot, type Justification } from './inner-voice-
 import type { Coherence as Rule } from './coherence-library.ts';
 import { validContrast, type ContrastAnswer, type ContrastTrial } from './contrast-trial.ts';
 import type { PremiseProof } from './inner-voice-premises.ts';
+import type { Viability } from './inner-voice-continuations.ts';
 import type { InputTrial } from './input-trial-evidence.ts';
 
 export type Origin = { before: string; after: string };
@@ -43,6 +44,7 @@ export type Dependency = Finding & { from: number; producer: string };
 export type ProofDraft = Ticket & {
   dependencies: Dependency[];
   inputTrial?: InputTrial;
+  viability?: Viability;
   contrast?: ContrastTrial;
   experiments: { domain: string; action: string; attributed: boolean }[];
 };
@@ -198,7 +200,7 @@ export class VoiceProofs {
     return result;
   }
 
-  release(ticket: Ticket, experiments: ProofDraft['experiments'], trial?: InputTrial, contrast?: ContrastTrial|null) {
+  release(ticket: Ticket, experiments: ProofDraft['experiments'], trial?: InputTrial, contrast?: ContrastTrial|null, viability?: Viability) {
     this.begin(ticket.at);
     const dependencies: Dependency[] = [];
     for (const f of this.reads.values()) {
@@ -209,7 +211,9 @@ export class VoiceProofs {
     const bound = trial && this.bindTrial(ticket, trial);
     if (bound) dependencies.push(...bound);
     this.pending = { ...ticket, dependencies, experiments, ...(bound ? { inputTrial:trial } : {}),
-      ...(contrast && validContrast(contrast,ticket.command) ? {contrast} : {}) };
+      ...(contrast && validContrast(contrast,ticket.command) ? {contrast} : {}),
+      ...(!ticket.index && viability?.history===ticket.at && viability.rows.some(t=>t.command===ticket.command)
+        ? {viability:structuredClone(viability)} : {}) };
   }
 
   get draft() {
@@ -238,7 +242,7 @@ export class VoiceProofs {
     }
     const credit = a.levels_completed > b.levels_completed;
     const after = a.observation_ref;
-    if (ticket.dependencies.length || ticket.experiments.length || ticket.contrast)
+    if (ticket.dependencies.length || ticket.experiments.length || ticket.contrast || ticket.viability)
       this.rows.push({ ...ticket, after, credit, effects: [] });
     if (credit || a.level_epoch !== b.level_epoch) {
       if (a.levels_completed === b.levels_completed + 1 && a.level_epoch === b.level_epoch + 1) {

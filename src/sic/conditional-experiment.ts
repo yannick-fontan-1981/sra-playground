@@ -76,6 +76,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           belief,
           reversible ? 'reversible' : 'adaptive',
           n,
+          s===scene?ref:undefined,
         );
       const ranking = rank(scene, remaining);
       const { chosen } = ranking;
@@ -149,6 +150,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         status: 'proposed',
         kind: conditionalId,
         ...(contrasts.some(Boolean) ? { contrasts } : {}),
+        ...(ranking.viability ? {viability:ranking.viability} : {}),
         budget: remaining,
         reversible,
         legs,

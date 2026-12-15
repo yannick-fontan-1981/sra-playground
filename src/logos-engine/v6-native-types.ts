@@ -77,6 +77,7 @@ export interface NativeCommand {
 
 /** Family-specific witnesses remain in their original JSON fields. */
 export interface NativeProposal extends NativeRecord {
+  readonly viability?: import('../sic/inner-voice-continuations.ts').Viability;
   readonly phasePlan?: import('../sic/decision-phases.ts').PhasePlan;
   readonly contrasts?: readonly (import('../sic/contrast-trial.ts').ContrastTrial | null)[];
   readonly inputTrial?: import('../sic/input-trial-evidence.ts').InputTrial;

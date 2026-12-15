@@ -233,7 +233,10 @@ export class RelationEngine {
     this.proofs.release({at,command,family,index,order,level:o.level_epoch,revision:o.revision},experiments,
       p.kind === family ? p.inputTrial : undefined,
       p.kind === family && p.binding?.level_epoch === o.level_epoch && (index || p.binding?.observation_ref === at)
-        ? p.contrasts?.[index] : undefined);
+        ? p.contrasts?.[index] : undefined,
+      !index && p.kind===family && p.status==='proposed' && p.binding?.level_epoch===o.level_epoch &&
+        p.binding?.observation_ref===at && Array.isArray(p.route_refs) && p.route_refs.includes(at)
+        ? p.viability : undefined);
   }
   readonly mode: RelationMode;
   private priorPeers?: ReturnType<typeof peerChange>;

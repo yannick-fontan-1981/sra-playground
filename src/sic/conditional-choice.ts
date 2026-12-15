@@ -1,5 +1,6 @@
 import type { NativeRows, NativeBox } from '../logos-engine/v6-native-types.ts';
 import { rasterComponents } from '../logos-engine/v6-native-observer.ts';
+import { compareContinuations } from './inner-voice-continuations.ts';
 import { valueInformation } from './inner-voice-information.ts';
 import { weighUndo, reviewUndo } from './inner-voice-undo.ts';
 import { review } from './inner-voice-common.ts';
@@ -133,9 +134,48 @@ const better = (a: Value, b: Value) => a.wins > b.wins || (a.wins === b.wins && 
 // At a fixed horizon, a node contains the worlds that share its action.
 // The fixed control plans a common suffix. The adaptive control separates
 // the suffixes only after a visible result would distinguish them.
-export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adaptive', budget = Infinity) {
+export function rankChoices(
+  scene: Scene,
+  belief: Belief,
+  policy: Policy = 'adaptive',
+  budget = Infinity,
+  history?: string,
+) {
   const options = calculateOptions(scene, belief, policy, budget);
-  return selectProjection(scene, belief, policy, budget, options);
+  const report = selectProjection(scene, belief, policy, budget, options);
+  if (belief.models.length < 2 || (policy !== 'adaptive' && policy !== 'reversible'))
+    return { ...report, viability: null };
+  // Compare moves under each law in isolation, then under the policy that
+  // has to use real feedback. Needing a successful Undo is a different plan.
+  const available = scene.offers.map(
+    ({ box: [x, y, r, b] }) => 'ACTION6:' + Math.floor((x + r) / 2) + ',' + Math.floor((y + b) / 2),
+  );
+  const context = history ?? JSON.stringify([scene.values, scene.energy, scene.offers]);
+  const views = belief.models.map((model, j) => {
+    // Relabelled sides predicting the same transitions over the full set
+    // of controls are one functional basis in this observation.
+    const basis = JSON.stringify(scene.offers.map((_, i) => advance(scene, scene.values, i, model)));
+    const allowed = options.filter((o) => o.viable?.individual[j]).map((o) => available[o.index]!);
+    return {
+      history: context,
+      model: String(model),
+      allowed,
+      grounds: new Map(allowed.map((id) => [id, [basis]])),
+    };
+  });
+  const joint = options.filter((o) => o.viable?.joint).map((o) => available[o.index]!);
+  const viability = compareContinuations(context, belief.models.map(String), available, views, joint) ?? null;
+  const ordinary = options.find((o) => viability?.common.includes(available[o.index]!));
+  // Preserve a cheaper adaptive choice, including an informative Undo.
+  // At equal coverage and cost prefer a plan that does not depend on Undo.
+  const chosen =
+    ordinary &&
+    !viability?.common.includes(available[report.chosen.index]!) &&
+    !better(report.chosen, ordinary) &&
+    !ordinary.undos
+      ? ordinary
+      : report.chosen;
+  return { ...report, chosen, viability };
 }
 function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: number) {
   const { models } = belief;
@@ -186,6 +226,13 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
     const progress = sum(predictions.map(sum)) - sum(scene.values) * models.length;
     const all = (1 << scene.offers.length) - 1;
     const value = tryChoice(root, index, all, scene.energy);
+    const viable =
+      models.length > 1 && (policy === 'adaptive' || policy === 'reversible')
+        ? {
+            individual: root.map((world) => tryChoice([world], index, all, scene.energy).wins === 1),
+            joint: value.wins === root.length,
+          }
+        : undefined;
     // Only the first discriminating click can buy new information. Once
     // separated the worlds never need another diagnostic undo.
     let undos = 0;
@@ -212,6 +259,7 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
       rule,
       informative: !!rule,
       ...(contrast ? { contrast } : {}),
+      ...(viable ? { viable } : {}),
       ...value,
       ...(undos ? { undos } : {}),
     };

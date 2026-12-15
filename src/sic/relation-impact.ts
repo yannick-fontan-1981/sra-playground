@@ -1,4 +1,5 @@
 import { coherences, type Coherence } from './coherence-library.ts';
+import { issuedConsensus } from './inner-voice-continuations.ts';
 import type { VoiceProofs } from './inner-voice-proofs.ts';
 
 export type PositiveReading = { at: string; rules: readonly Coherence[]; proposed?: string };
@@ -96,6 +97,22 @@ export function relationImpact(
           compared: masked ? ['C13'] : [],
           decisive: masked && comparison.action !== p.command ? ['C13'] : [],
           result: p.credit ? 'credit' : readable ? 'distinguished' : 'suspended',
+        });
+      }
+    }
+    if (p.viability && !p.index && p.viability.history === p.at) {
+      const at = JSON.stringify([p.level, p.revision]);
+      if (p.viability.rows.some((r) => r.question?.id === 'C15')) remember(positive, at, ['C15']);
+      if (issuedConsensus(p.viability, p.at, p.command)) {
+        remember(proposed, at, ['C15']);
+        merge({
+          level: p.level,
+          revision: p.revision,
+          command: p.command,
+          rules: ['C15'],
+          compared: [],
+          decisive: [],
+          result: p.credit ? 'credit' : 'observed',
         });
       }
     }
