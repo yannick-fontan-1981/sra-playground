@@ -13,6 +13,13 @@ const signal=(code:string,name:string,description:string):PlaygroundEntry=>({
 });
 export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [
   {
+    code: 'HDL2', id: 'hdl2-v1', name: 'Handle Labyrinth', group: 'experimental',
+    family: 'handles', levels: 8, availability: 'playable',
+    description: 'Cooperative crate labyrinths with linked gates and exchange stations.',
+    sourcePath: 'src/games/hdl2/backend.ts',
+    sourceUrl: SOURCE_REPOSITORY + '/blob/main/src/games/hdl2/backend.ts',
+  },
+  {
     code: 'HDLE', id: 'hdle-v4', name: 'Handle', group: 'experimental',
     family: 'handles', levels: 8, availability: 'playable',
     description: 'A cooperative crate puzzle in eight rooms.',
