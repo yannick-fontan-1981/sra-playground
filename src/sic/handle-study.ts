@@ -2,6 +2,7 @@ import type { NativeRows, NativeObservation } from '../logos-engine/v6-native-ty
 import type { HandleFact, HandlePolicy } from '../logos-engine/v6-handle.ts';
 import {
   axes,
+  handlePoint,
   readHandleScene,
   onGrid,
   measureHandle,
@@ -48,7 +49,11 @@ import {
   type Occlusions,
 } from './handle-exposure.ts';
 import { compose, composedGuard, composedCheck, recordComposition } from './handle-composition.ts';
+import { readContours } from './contour-geometry.ts';
+import { contourPlan, contourGuard, contourCheck, recordContour, type Contours } from './contour-motion.ts';
 export type HandleStudy = {
+  contours?: Contours;
+  fitLaw?: import('./inner-voice-fit.ts').FitLaw;
   occlusions?: Occlusions;
   joint?: import('./inner-voice-proof-transfer.ts').Schema;
   transfer?: Transfer;
@@ -84,6 +89,7 @@ export type HandleStudy = {
   suspended?: true;
 };
 export type HandleStep = {
+  fit?: import('./inner-voice-fit.ts').FitTest;
   assignment?: import('./inner-voice-support-trials.ts').Allocation & {
     team: number;
     carriers: number[];
@@ -121,7 +127,10 @@ export function startHandles(
   rows: NativeRows,
   o: NativeObservation,
   policy: HandlePolicy,
-  prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact' | 'teams' | 'transfer' | 'joint'>,
+  prior?: Pick<
+    HandleStudy,
+    'known' | 'commands' | 'changes' | 'interact' | 'teams' | 'transfer' | 'joint' | 'fitLaw'
+  >,
 ) {
   const origin = o.observation_ref;
   const scanned = readHandleScene(rows, origin, policy);
@@ -129,7 +138,8 @@ export function startHandles(
     ? (readCircuit(scanned, rows, origin, prior?.transfer, o.available_action_refs) ??
       readNetwork(scanned, rows, origin, prior?.transfer, o.available_action_refs))
     : accessScene(rows, origin, policy);
-  const s = extra?.scene ?? scanned;
+  const contours = !extra && !scanned ? readContours(rows) : undefined;
+  const s = extra?.scene ?? scanned ?? contours;
   const recovered =
     !extra?.access.network && s && prior && prior.interact && o.available_action_refs.includes(prior.interact)
       ? layers(s, rows, prior)
@@ -145,7 +155,8 @@ export function startHandles(
   if (
     !s ||
     s.goals.length < 2 ||
-    (!probe &&
+    (!contours &&
+      !probe &&
       !recovered &&
       (s.goals.length !== s.bodies.length ||
         sorted(s.goals.map((g) => String(g.ink))) !== sorted(s.bodies.map((b) => String(b.ink))) ||
@@ -191,6 +202,21 @@ export function startHandles(
     rejected: [],
     verified: [],
   };
+  if (contours) {
+    const [x, y] = handlePoint(contours.grid, contours.active);
+    const law = prior?.commands.every((v, i) => commands[i] === v) ? prior.fitLaw : undefined;
+    m.contours = {
+      actor: contours.actor,
+      base: contours.actor,
+      loads: contours.loads,
+      marker: rows[y]![x]!,
+      verified: {},
+      rejected: [],
+      tried: [],
+      ...(law ? { law } : {}),
+    };
+    return m;
+  }
   if (probe) m.occlusions = probe;
   if (extra) {
     m.access = extra.access;
@@ -306,6 +332,11 @@ export function nextHandles(
 ) {
   const ref = o.observation_ref;
   if (m.suspended || ref !== m.latest || remaining <= 0) return;
+  if (m.contours) {
+    const path = contourPlan(m, rows, remaining);
+    if (path?.every((t) => o.available_action_refs.includes(t.input))) return path;
+    return;
+  }
   if (m.occlusions) {
     const step = m.occlusions.pending.length ? revealPlan(m, rows) : compose(m, rows);
     return step && o.available_action_refs.includes(step.input) ? [step] : undefined;
@@ -435,6 +466,7 @@ export function handleGuard(
   ref: string,
   policy: HandlePolicy,
 ) {
+  if (m.contours) return contourGuard(m, s, rows);
   if (m.occlusions)
     return m.occlusions.pending.length === 0 ? composedGuard(m, s, rows, ref) : revealGuard(m, s, rows, ref);
   if (m.access) return accessGuard(m, s, rows);
@@ -473,6 +505,7 @@ export function handleCheck(
   ref: string,
   policy: HandlePolicy,
 ) {
+  if (m.contours) return contourCheck(m, s, rows);
   if (m.occlusions)
     return m.occlusions.pending.length === 0
       ? composedCheck(m, s, rows, ref, policy)
@@ -493,6 +526,12 @@ export function recordHandle(
 ) {
   const old = b.observation_ref,
     ref = a.observation_ref;
+  if (m.contours) {
+    if (a.level_epoch !== b.level_epoch || !recordContour(m, s, first, last, old, ref)) m.suspended = true;
+    if (m.contours.law) m.fitLaw = m.contours.law;
+    else delete m.fitLaw;
+    return;
+  }
   if (m.occlusions) {
     if (
       a.level_epoch !== b.level_epoch ||

@@ -265,7 +265,7 @@ import {handlePoint} from './handle-observations.ts';
 type History = {
   handleChecked?:boolean;
   handles?:HandleStudy;
-  gripMemory?:Pick<HandleStudy,'known'|'commands'|'changes'|'interact'|'teams'|'transfer'|'joint'>;
+  gripMemory?:Pick<HandleStudy,'known'|'commands'|'changes'|'interact'|'teams'|'transfer'|'joint'|'fitLaw'>;
   study?: MotionStudy;
   disputes?:Dispute[];
   accessChange?:{actor:number;control:Cell;site:Cell;opened:string;closed?:string;blocked?:string};
@@ -8118,8 +8118,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(a.level_epoch===b.level_epoch&&a.levels_completed===b.levels_completed)
           recordHandle(h.handles,contact,first,second,b,a,handlePolicy);
         if(a.levels_completed>b.levels_completed){
-          const {known,commands,changes,interact,teams,transfer,joint}=h.handles;
-          h.gripMemory=structuredClone({known,commands,changes,interact,teams,...(transfer?{transfer}:{}),...(joint?{joint}:{})});
+          const {known,commands,changes,interact,teams,transfer,joint,fitLaw}=h.handles;
+          h.gripMemory=structuredClone({known,commands,changes,interact,teams,...(fitLaw?{fitLaw}:{}),...(transfer?{transfer}:{}),...(joint?{joint}:{})});
         }
         return {events:[]};
       }
