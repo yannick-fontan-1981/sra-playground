@@ -1,3 +1,4 @@
+import {reviewRoute,revisedPursuit,type RouteReview} from './pursuit-revision.ts';
 import { chooseRetreat, forecastRetreat, reviewRetreat, type RetreatTrial } from './tracked-reactions.ts';
 import { phasePlan } from './decision-phases.ts';
 import { reactiveApproachChoice } from './choice-motion-rationales.ts';
@@ -33,7 +34,7 @@ type Layout = { actor: number; peer: number; goals: NativePoint[]; cells: Record
 type Pair = { actor: NativePoint; peer: NativePoint };
 type Return = Pair & { evidence: string };
 type Hypothesis = { order: Direction[]; matches: number };
-type ReactionRevision = { observationRef: string; explanation: string; facts?: { predicted: Pair; observed: Pair; actorMatched: boolean; competingOrders: number } };
+type ReactionRevision = { observationRef: string; objection?:RouteReview; explanation: string; facts?: { predicted: Pair; observed: Pair; actorMatched: boolean; competingOrders: number } };
 type Memory = { epoch: number; layout: Layout; edges: Record<string, Return>; visits: Record<string, number>;
   lastTest?: { at: string; after: string; input: string; verdict: ReturnType<typeof reviewRetreat> };
   hypotheses: Hypothesis[]; refs: string[]; count: number; reactionRevision?: ReactionRevision | null };
@@ -377,6 +378,22 @@ function choose(at: Pair, local: Memory, start?: Input, limit = Infinity): { fir
 }
 
 
+// A local repair has to preserve any already witnessed reply on its path.
+function repairedContact(parts:ReturnType<typeof revisedPursuit>,local:Memory):ReturnType<typeof choose> {
+  if (!parts?.length) return null;
+  let tail:Leg|null=null,first:Plan|null=null;
+  for(const {from,input,target,contact} of parts){
+    const witnessed=local.edges[edgeKey(from,input)];
+    if(witnessed&&(contact||pairKey(witnessed)!==pairKey(target)))return null;
+    const plan:Plan={input,target,condition:contact?'contact':witnessed?'route':'probe'};
+    first??=plan;
+    tail={from,plan,previous:tail};
+  }
+  if(!first||!tail)return null;
+  return {first,tail,selection:{criterion:'contact_breadth_first',score:null,depth:parts.length-1,
+    visits:local.visits[pairKey(tail.plan.target)]??0,compared:[]}};
+}
+
 function legsOf(tail: Leg) {
   const route: Leg[] = [];
   for (let leg: Leg | null = tail; leg; leg = leg.previous) route.push(leg);
@@ -707,9 +724,21 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         count: motion ? 1 : 0, hypotheses: permutations(inputs).map(order => ({ order,
           matches: Number(!!motion && same(prediction(layout, at.actor, motion.scene.at.peer, order), at.peer)) }))
           .sort((a, b) => b.matches - a.matches) };
-      const selected = choose(at, local);
+      const training = calibration?.epoch === local.epoch ? calibration : null;
+      const orders = training?.orders ?? [];
+      const [goalX, goalY] = layout.goals[0]!;
+      const obstacle = training?.roles.obstacle ?? rows[goalY]?.[goalX];
+      let projected = obstacle !== undefined && obstacle !== layout.actor && obstacle !== layout.peer
+        ? readPursuitState(rows, layout, obstacle) : null;
+      const ordinary = choose(at, local);
+      const objection = local.reactionRevision?.objection;
+      const repair = repairedContact(revisedPursuit(objection,
+        {source:observation.observation_ref,epoch:observation.level_epoch},projected,layout,orders,
+        Math.min(remaining,100-local.count,ordinary?.selection.criterion==='contact_breadth_first'
+          ? ordinary.selection.depth+1 : remaining)),local);
+      const selected = repair ?? ordinary;
       let plan = selected?.first;
-      if (!plan || (local.visits[pairKey(at)] ?? 0) > 1) {
+      if (!plan || (!repair && (local.visits[pairKey(at)] ?? 0) > 1)) {
         const untested = inputs.find(d => layout.cells[key(shift(at.actor, d, layout.pitch))] && !local.edges[edgeKey(at, d[0])]);
         if (untested) {
           const actor = shift(at.actor, untested, layout.pitch);
@@ -719,7 +748,7 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
       }
       if (!plan) return null;
       const ref = observation.observation_ref, exact = local.edges[edgeKey(at, plan.input)]?.evidence;
-      const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(exact ? [exact] : [])].filter(r => r !== ref))];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(exact ? [exact] : []), ...(repair && objection ? [objection.review.source,objection.review.after] : [])].filter(r => r !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const routeSupported = plan.condition === 'route';
       const facts = { routeSupported, eligibleProbe: !routeSupported, knownInteraction: false, mode };
@@ -736,21 +765,15 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
           : 'Test how the second sprite reacts to this move and update the route';
       const searched = selected?.first === plan ? selected : null;
       const legs = searched ? legsOf(searched.tail) : [];
-      const training = calibration?.epoch === local.epoch ? calibration : null;
-      const orders = training?.orders ?? [];
-      const [goalX, goalY] = layout.goals[0]!;
-      const obstacle = training?.roles.obstacle ?? rows[goalY]?.[goalX];
       const series: NonNullable<Extract<Proposal, { plan: Plan }>['walk']> = [];
       const best = local.hypotheses[0]?.matches ?? 0;
       const forecasts = orders.length ? orders
         : local.hypotheses.filter(hypothesis => hypothesis.matches === best).map(hypothesis => hypothesis.order);
-      let projected = obstacle !== undefined && obstacle !== layout.actor && obstacle !== layout.peer
-        ? readPursuitState(rows, layout, obstacle) : null;
       const comparisons: (RetreatTrial | undefined)[] = [];
       const bound = Math.min(legs.length, remaining, maximumCommittedActions, 100 - local.count);
       for (let index = 0; index < bound; index++) {
         if (!projected || legs[index]!.plan.condition === 'contact') break;
-        comparisons[index] = compareTrackedStarts(ref, local, projected, forecasts, legs, index, best >= 2);
+        comparisons[index] = compareTrackedStarts(ref, local, projected, forecasts, legs, index, !repair && best >= 2);
         const leg = legs[index]!;
         const input = inputs.find(direction => direction[0] === leg.plan.input)!;
         const known = local.edges[edgeKey(leg.from, leg.plan.input)] || best >= 2;
@@ -798,7 +821,8 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
                 rank: searched ? searched.selection : { criterion: 'first_untested', visitsHere: local.visits[pairKey(at)] ?? 0 },
                 before: walk?.[index]?.from ?? at, projected: attempted.target,
                 forecast: { hypotheses: local.hypotheses, calibratedOrders: orders, revision: revision?.facts ?? null },
-                ...(comparisons[index] ? { retreat: comparisons[index] } : {}), milestone: null,
+                ...(comparisons[index] ? { retreat: comparisons[index] } : {}),
+                ...(index===0 && repair && objection ? {objection} : {}), milestone: null,
                 selectionScore: searched ? searched.selection.score : null,
                 alternateScore: searched ? searched.selection.compared.filter(candidate => !same(candidate.target.actor, legs.at(-1)?.plan.target.actor ?? at.actor)
                   || !same(candidate.target.peer, legs.at(-1)?.plan.target.peer ?? at.peer))
@@ -967,6 +991,11 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         ? reviewRetreat(comparison, source, _action.action_ref,
           readPursuitState(first, local.layout, proposal.testedObstacle),
           readPursuitState(second, local.layout, proposal.testedObstacle)) : undefined;
+      const objection = comparison && !index && source===before.observation_ref && proposal.testedObstacle!==undefined
+        && plan.condition!=='contact' && trained?.orders.length===1 && calibration?.orders.length===1
+        ? reviewRoute(comparison,{source,after:after.observation_ref,input:_action.action_ref,epoch:before.level_epoch},
+          plan.target,readPursuitState(first,local.layout,proposal.testedObstacle),readPursuitState(second,local.layout,proposal.testedObstacle),trained.orders[0]!)
+        : undefined;
       const trial = actual && !local.edges[k] && !same(at.actor, actual.actor) ? actual : null;
       const hypotheses = trial ? local.hypotheses.map(h => ({ ...h, matches: h.matches
         + Number(same(prediction(local.layout, trial.actor, at.peer, h.order), trial.peer)) })).sort((a, b) => b.matches - a.matches) : local.hypotheses;
@@ -985,7 +1014,7 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         ...(verdict ? { lastTest: { at: before.observation_ref, after: after.observation_ref, input: plan.input, verdict } } : {}),
         count: local.count + 1, visits: { ...local.visits, [stateKey]: (local.visits[stateKey] ?? 0) + 1 },
         refs: [...local.refs.slice(-4), after.observation_ref], hypotheses,
-        reactionRevision: reason ? { observationRef: after.observation_ref,
+        reactionRevision: reason ? { observationRef: after.observation_ref, ...(objection ? {objection}:{}),
           explanation: `${reason} SIC searched again using the observed positions.`,
           facts: { predicted: plan.target, observed: actual!, actorMatched, competingOrders: alternative?.orders ?? 0 } } : null,
         edges: actual ? { ...local.edges, [k]: { ...actual, evidence: after.observation_ref } } : local.edges };

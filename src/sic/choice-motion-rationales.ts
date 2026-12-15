@@ -1,4 +1,5 @@
 import { trackedPixel, trackedPrediction } from './tracked-choice.ts';
+import type { RouteReview } from './pursuit-revision.ts';
 import type { RetreatTrial } from './tracked-reactions.ts';
 import { branchStepExplanation, type BranchAlignmentFacts } from './choice-branch-alignment-rationale.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
@@ -346,6 +347,7 @@ export function cuePreparationChoice(facts: {
 
 export function reactiveApproachChoice(facts: {
   retreat?: RetreatTrial;
+  objection?: RouteReview;
   kind: 'sampled' | 'chase' | 'grip' | 'tracked'; mechanism: string; verified: boolean; contact: boolean;
   beforePeers: number; afterPeers: number; routeLength: number | null; alternatives: number; rejected: number;
   held: boolean; projectedHeld: boolean; blocksRetreat: boolean; freeExits: number | null; occupiedExits: number | null;
@@ -391,12 +393,21 @@ export function reactiveApproachChoice(facts: {
       action('predict', { subject: n('model', 'autonomous'), object: trackedPixel(t.forecast.independent[0]!) }),
       check(action('reach', { subject: n('target', 'moving'), object: trackedPixel(t.forecast.conditional[0]!) })));
   }
+  if (facts.objection) {
+    const { predicted, observed } = facts.objection;
+    cause = list(
+      action('predict', { subject: n('route', 'earlier'), object: trackedPixel(predicted), tense: 'past' }),
+      action('predict', { subject: n('model', 'autonomous'), object: trackedPixel(facts.objection.independent[0]!), tense: 'past' }),
+      action('predict', { subject: n('model', 'conditional'), object: trackedPixel(observed), tense: 'past' }),
+      relate('so', action('reach', {subject: n('target','moving'), object: trackedPixel(observed), tense:'past'}),
+        action('support', {subject: n('return','measured'),object: n('model','conditional')})));
+  }
   return choiceRationale('reactive-target.response-hypotheses-and-contact-prerequisites.v1', projection?.why ?? list(cause,
     facts.kind !== 'sampled' && facts.routeLength !== null && action('reach', { subject: n('route', 'modeled'), object: facts.kind === 'grip' ? c('sprite', facts.beforePeers, 'remaining') : n(facts.routeGoal === 'probe' ? 'test' : 'contact'),
       extent: c('command', facts.routeLength), tense: 'may' }),
     facts.beforeDistance !== null && facts.afterDistance !== null && facts.beforeDistance !== facts.afterDistance
       && numericChange('cell', facts.beforeDistance, facts.afterDistance),
-    !!facts.revision && relate('so', action('contradict', { subject: n('return', 'earlier'), object: n('response', 'predicted'), tense: 'past' }),
+    !!facts.revision && !facts.objection && relate('so', action('contradict', { subject: n('return', 'earlier'), object: n('response', 'predicted'), tense: 'past' }),
       action('revise', { subject: n('observation', 'current'), object: n('route', 'projected') })),
     facts.selectionScore !== null && facts.alternateScore !== null && compareTerms(c('score', facts.selectionScore, 'selected'),
       facts.selectionScore === facts.alternateScore ? 'equals' : 'is less than', c('score', facts.alternateScore, 'other')),

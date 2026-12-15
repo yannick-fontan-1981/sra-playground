@@ -1,3 +1,4 @@
+import { adjudicate, type Trial } from './inner-voice-refutations.ts';
 import { expectationFor } from './expected-coherences.ts';
 
 // P23. Predictions have meaning only for the same subject and instant.
@@ -41,6 +42,28 @@ export function chooseReaction(source: string, eligible: readonly string[], cand
   let selected = options[0]!;
   for (const option of options.slice(1)) if (option.distinguishes > selected.distinguishes) selected = option;
   return { source, default: eligible[0]!, selected, options };
+}
+
+export function reviewReaction(
+  r: Reaction,
+  actual: Trial & { after: string; value: string | null },
+  proposed: readonly string[] = [],
+) {
+  const predictions = [{ model: 'conditional', values: [r.conditional] }];
+  if (r.independent) predictions.push({ model: 'independent', values: [r.independent] });
+  if (proposed.length) predictions.push({ model: 'route', values: [...proposed] });
+  return adjudicate({ ...r, predictions }, actual);
+}
+
+export function responseVerdict(review: NonNullable<ReturnType<typeof reviewReaction>>) {
+  if (!review.observed) return 'unknown';
+  const compatible = (model: string) =>
+    review.answers.some((a) => a.model === model && a.status === 'compatible');
+  const active = compatible('conditional'),
+    passive = compatible('independent');
+  if (!review.answers.some((a) => a.model === 'independent')) return active ? 'compatible' : 'contradicted';
+  if (active && passive) return 'indistinguishable';
+  return active ? 'conditional-only' : passive ? 'independent-only' : 'neither';
 }
 
 export function answerReaction(

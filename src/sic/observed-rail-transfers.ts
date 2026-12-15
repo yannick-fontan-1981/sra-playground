@@ -438,7 +438,7 @@ function railReturnFacts(proposal: Proposal, before: NativeObservation, after: N
       a.row === b.row && a.col === b.col && a.dy === b.dy));
   const responses = tests?.length ? reviewResponses(before.observation_ref, tests, key(proposal.move.rail),
     comparable ? observedExchanges(origin, settled) : null) : [];
-  const reactions = reviewReactionTrials(proposal.responseChoice, before.observation_ref, key(proposal.move.rail), responses);
+  const reactions = reviewReactionTrials(proposal.responseChoice, before.observation_ref, key(proposal.move.rail), responses,after.observation_ref);
   const confirmed = !!observed && matches(observed, proposal.projection);
   return {
     schema: 'sic.rail-transfer-return.v1', kind: 'rail_transfer_return',

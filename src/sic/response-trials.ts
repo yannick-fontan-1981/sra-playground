@@ -1,4 +1,4 @@
-import { chooseReaction, answerReaction } from './inner-voice-reactions.ts';
+import { chooseReaction, answerReaction, reviewReaction, responseVerdict } from './inner-voice-reactions.ts';
 import type { Influence, InteractionQuestion } from './interaction-questions.ts';
 
 type Option = { input: string; actor: string; projected: readonly Influence[] };
@@ -77,24 +77,23 @@ export function reviewReactionTrials(
   source: string,
   input: string,
   returns: ReturnType<typeof reviewResponses>,
+  after?: string,
 ) {
   if (!selection || selection.source !== source || selection.selected.input !== input) return [];
   return selection.selected.tests.map((test) => {
     const observed = returns.find((t) => JSON.stringify([t.from, t.to]) === test.subject);
-    const result =
-      !observed || observed.status === 'untested'
-        ? 'untested'
-        : answerReaction(
-            test,
-            source,
-            input,
-            test.subject,
-            observed.status === 'observed'
-              ? 'transfer'
-              : observed.status === 'contradicted'
-                ? 'absent'
-                : null,
-          );
-    return { subject: test.subject, result };
+    if (!observed || observed.status === 'untested')
+      return { subject: test.subject, result: 'untested' as const };
+    const value =
+      observed.status === 'observed' ? 'transfer' : observed.status === 'contradicted' ? 'absent' : null;
+    const review = after
+      ? reviewReaction(test, { source, input, subject: test.subject, after, value })
+      : undefined;
+    const result = after
+      ? review
+        ? responseVerdict(review)
+        : ('untested' as const)
+      : answerReaction(test, source, input, test.subject, value);
+    return { subject: test.subject, result, ...(review ? { review } : {}) };
   });
 }
