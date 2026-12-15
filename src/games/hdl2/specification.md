@@ -29,7 +29,7 @@ Une caisse posée sur une cible de sa couleur montre un **carré blanc central d
 
 `K` représente le rose, indice 7. `X` est la couleur d'association d'un circuit : cette couleur est identique sur chaque plaque et sur chaque porte du circuit. Plusieurs circuits peuvent coexister. La couleur d'association n'est ni la couleur rose de la structure ni une indication de poids de caisse.
 
-La porte a une bordure alternant `X` et `K`. Son intérieur de 3 × 3 pixels est gris clair lorsqu'elle est ouverte et gris foncé lorsqu'elle est fermée. La plaque a une bordure de sol et un centre de 3 × 3 pixels : quatre coins `X`, le reste rose. Les marques de circuit restent observables lorsqu'une plaque est occupée. Si une caisse atteint une cible superposée à une plaque, le carré blanc central reste intégral ; les quatre coins de la bordure conservent la couleur du circuit et les milieux de ses côtés restent roses.
+La porte a une bordure alternant `X` et `K`. Son intérieur de 3 × 3 pixels est gris clair lorsqu'elle est ouverte et gris foncé lorsqu'elle est fermée. La plaque a une bordure de sol et un centre de 3 × 3 pixels : quatre coins `X`, le reste rose. Lorsqu'un acteur occupe la plaque, une poignée tenue est dessinée au premier plan, par-dessus le motif de pression ou de station. Les pixels non recouverts du circuit restent visibles, ainsi que le point central de sélection. Une poignée libre conserve la priorité normale du motif de pression. Si une caisse atteint une cible superposée à une plaque, le carré blanc central reste intégral ; les quatre coins de la bordure conservent la couleur du circuit et les milieux de ses côtés restent roses.
 
 Une plaque est pressée par **le corps d'une caisse ou un acteur**, quelle que soit sa couleur. Une poignée seule ne presse rien. Une porte est ouverte si, et seulement si, **toutes les plaques de son circuit sont occupées simultanément**. Toutes les portes d'un même circuit utilisent cette condition. Les plaques sont évaluées après chaque transaction ; Espace n'est pas nécessaire pour ouvrir une porte.
 
@@ -37,7 +37,7 @@ Les portes fermées bloquent les corps comme le vide. Une action ne peut pas lai
 
 ## Téléporteurs échangeurs
 
-Chaque salle possède **exactement deux** dalles d'échange, reliées entre elles, de type `exchange`. Leur tuile est violette ; la marque blanche est un anneau de 3 × 3 pixels entourant un pixel violet. La marque reste visible sous une caisse. Aucun clic sur la dalle n'est une commande : **Espace** l'active avec les autres mécanismes.
+Chaque salle possède **exactement deux** dalles d'échange, reliées entre elles, de type `exchange`. Leur tuile est violette ; la marque blanche est un anneau de 3 × 3 pixels entourant un pixel violet. La marque reste visible sous une caisse et peut être partiellement recouverte par une poignée tenue. Aucun clic sur la dalle n'est une commande : **Espace** l'active avec les autres mécanismes.
 
 Les occupants des deux centres sont échangés simultanément. Un centre vide est un emplacement d'arrivée possible ; deux centres vides produisent seulement le clignotement des mécanismes. Un acteur placé au centre d'un échangeur est transporté seul, même lorsqu'il tient une ou plusieurs poignées : ses prises sont automatiquement libérées à l'arrivée. La caisse tenue reste en place si elle est extérieure aux deux échangeurs.
 
