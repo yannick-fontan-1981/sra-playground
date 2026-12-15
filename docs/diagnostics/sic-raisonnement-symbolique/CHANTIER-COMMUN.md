@@ -2,6 +2,10 @@
 
 **Feuille de route commune mise à jour le 15 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
+## Pause du 15 décembre 2026
+
+RS-11H reste la dernière livraison vérifiée. RS-11I est sauvegardé sur sa branche avec les observations de HDL3 L1 à L4. La priorité RS-11I ci-dessous est conservée pour la reprise. [État exact, preuves et vérifications restantes](rs11i/README.md) · [Passage à une conversation distincte sur l’algèbre symbolique](rs11i/ALGEBRE-SYMBOLIQUE.md).
+
 ## Engagement de recherche pour chaque étape
 
 Avant de modifier le moteur, nommer la capacité visée et la première décision qui permet de l’éprouver. Partir des 28 cohérences présupposées et des 32 principes. Relier chaque modification à au moins un axe du tableau ci-dessous, y compris quand le point de départ est une difficulté de perception ou de déplacement.

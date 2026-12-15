@@ -1,0 +1,499 @@
+{
+  "HDL3": [
+    {
+      "level": 1,
+      "plans": 14,
+      "activations": [
+        10,
+        23
+      ],
+      "joins": [
+        2,
+        13,
+        26
+      ],
+      "carries": [
+        3,
+        4,
+        14,
+        15,
+        16,
+        17,
+        18,
+        27,
+        28,
+        29
+      ],
+      "reuse": [
+        4,
+        14,
+        15,
+        16,
+        17,
+        18,
+        27,
+        28,
+        29
+      ],
+      "coupled": [],
+      "controls": [],
+      "changes": []
+    },
+    {
+      "level": 2,
+      "plans": 18,
+      "activations": [
+        11,
+        24,
+        25,
+        26,
+        37
+      ],
+      "joins": [
+        2,
+        14,
+        31,
+        40
+      ],
+      "carries": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        15,
+        16,
+        17,
+        18,
+        19,
+        32,
+        33,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "reuse": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        15,
+        16,
+        17,
+        18,
+        19,
+        32,
+        33,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "coupled": [],
+      "controls": [
+        {
+          "n": 11,
+          "chosen": "continue",
+          "options": [
+            [
+              "continue",
+              true,
+              8
+            ],
+            [
+              "route",
+              false,
+              12
+            ],
+            [
+              "undo",
+              false,
+              10
+            ],
+            [
+              "reset",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "n": 24,
+          "chosen": "continue",
+          "options": [
+            [
+              "continue",
+              true,
+              25
+            ],
+            [
+              "route",
+              false,
+              29
+            ],
+            [
+              "undo",
+              false,
+              27
+            ],
+            [
+              "reset",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "n": 25,
+          "chosen": "continue",
+          "options": [
+            [
+              "continue",
+              true,
+              24
+            ],
+            [
+              "route",
+              false,
+              28
+            ],
+            [
+              "undo",
+              false,
+              26
+            ],
+            [
+              "reset",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "n": 26,
+          "chosen": "continue",
+          "options": [
+            [
+              "continue",
+              true,
+              23
+            ],
+            [
+              "route",
+              false,
+              27
+            ],
+            [
+              "undo",
+              false,
+              25
+            ],
+            [
+              "reset",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "n": 37,
+          "chosen": "continue",
+          "options": [
+            [
+              "continue",
+              true,
+              12
+            ],
+            [
+              "route",
+              false,
+              16
+            ],
+            [
+              "undo",
+              false,
+              14
+            ],
+            [
+              "reset",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "n": 11,
+          "objects": 2,
+          "observed": 1,
+          "unchanged": 0,
+          "missing": "unknown"
+        },
+        {
+          "n": 24,
+          "objects": 1,
+          "observed": 1,
+          "unchanged": 0,
+          "missing": "unknown"
+        },
+        {
+          "n": 25,
+          "objects": 1,
+          "observed": 1,
+          "unchanged": 0,
+          "missing": "unknown"
+        },
+        {
+          "n": 26,
+          "objects": 1,
+          "observed": 1,
+          "unchanged": 0,
+          "missing": "unknown"
+        },
+        {
+          "n": 37,
+          "objects": 2,
+          "observed": 1,
+          "unchanged": 0,
+          "missing": "unknown"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "plans": 23,
+      "activations": [
+        12,
+        37,
+        38
+      ],
+      "joins": [
+        4,
+        14,
+        23,
+        39,
+        47
+      ],
+      "carries": [
+        5,
+        6,
+        7,
+        8,
+        24,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "reuse": [
+        5,
+        6,
+        7,
+        8,
+        24,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "coupled": [
+        24,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "controls": [
+        {
+          "n": 37,
+          "chosen": "continue",
+          "options": [
+            [
+              "continue",
+              true,
+              15
+            ],
+            [
+              "route",
+              false,
+              19
+            ],
+            [
+              "undo",
+              false,
+              17
+            ],
+            [
+              "reset",
+              false,
+              null
+            ]
+          ]
+        },
+        {
+          "n": 38,
+          "chosen": "continue",
+          "options": [
+            [
+              "continue",
+              true,
+              14
+            ],
+            [
+              "route",
+              false,
+              18
+            ],
+            [
+              "undo",
+              false,
+              16
+            ],
+            [
+              "reset",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "n": 37,
+          "objects": 3,
+          "observed": 1,
+          "unchanged": 0,
+          "missing": "unknown"
+        },
+        {
+          "n": 38,
+          "objects": 3,
+          "observed": 1,
+          "unchanged": 0,
+          "missing": "unknown"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "plans": 15,
+      "activations": [
+        15,
+        43
+      ],
+      "joins": [
+        5,
+        23,
+        39,
+        48
+      ],
+      "carries": [
+        6,
+        7,
+        8,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        40,
+        41,
+        49,
+        50,
+        51
+      ],
+      "reuse": [
+        6,
+        7,
+        8,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        40,
+        41,
+        49,
+        50,
+        51
+      ],
+      "coupled": [],
+      "controls": [
+        {
+          "n": 43,
+          "chosen": "continue",
+          "options": [
+            [
+              "continue",
+              true,
+              8
+            ],
+            [
+              "route",
+              false,
+              12
+            ],
+            [
+              "undo",
+              false,
+              10
+            ],
+            [
+              "reset",
+              false,
+              null
+            ]
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "n": 43,
+          "objects": 2,
+          "observed": 1,
+          "unchanged": 0,
+          "missing": "unknown"
+        }
+      ]
+    }
+  ],
+  "matching": {
+    "conflict": [],
+    "ambiguous": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "resolved": [
+      [
+        0,
+        1
+      ]
+    ]
+  }
+}
