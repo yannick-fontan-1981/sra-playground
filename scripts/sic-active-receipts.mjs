@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { historicalReplayReferences, replayCampaignBudgets } from './sic-replay-budgets.mjs';
 
@@ -117,7 +117,16 @@ export function inputSnapshot(revision) {
   // the supervising process may evolve without invalidating completed games.
   const end = runner.indexOf('const { appendFile }');
   assert.ok(end > 0 && runner.slice(0, end).includes('async function run('));
-  map.set(chronological, sha256(runner.slice(0, end).replace(/^\/\/.*\n/gm, '')));
+  // Three passive taps were added after RS-10T. Keep changes to the actual
+  // runner significant, down to the calls, arguments and order of its commands.
+  let execution = runner.slice(0, end).replace(/^\/\/.*\n/gm, '');
+  for (const tap of [
+    '      const observeReturn = recorder ? await recorder.before(board,agent.snapshot,action) : undefined;',
+    '      if (observeReturn) await observeReturn(board);',
+    '  if (recorder) transport.request = observeTransport(transport.request,recorder,()=>solver,recoveries);',
+  ])
+    execution = execution.replace(tap + '\n', '');
+  map.set(chronological, sha256(execution));
   map.set(pack, sha256(activePack(source(pack))));
   const router = source(dispatcher);
   const files = [...map].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
@@ -285,8 +294,65 @@ export function reconcile(active, records, physical, end, cap) {
     },
   };
 }
-export function openReceipt(code, expected = signature(code), directory = registry) {
+// Separate files keep independent worktrees and game contributions independent.
+// The immutable RS-10T registry remains the historical reference.
+export const developmentDirectory = 'docs/diagnostics/gsr/receipts';
+export const controlReferences = 'docs/diagnostics/gsr/controls.json';
+export const deliveryReferences = (code) =>
+  Object.hasOwn(read(controlReferences), code) ? controlReferences : officialReferences;
+export const deliveryBudgets = (code, target) => budgetList(code, target, deliveryReferences(code));
+let localRoot;
+export const localDirectory = () =>
+  (localRoot ??= join(
+    git('rev-parse', '--path-format=absolute', '--git-common-dir').trim(),
+    'gsr-receipts-v1',
+  ));
+export function saveDevelopment(packet, path) {
+  const data = JSON.stringify(packet);
+  const bytes = gzipSync(JSON.stringify({ schema: 'gsr.development.v1', digest: sha256(data), packet }), {
+    level: 9,
+  });
+  mkdirSync(dirname(path), { recursive: true });
+  const temporary = path + '.' + process.pid + '.tmp';
+  writeFileSync(temporary, bytes);
+  renameSync(temporary, path);
+}
+export function readDevelopment(code, input, path) {
+  if (!existsSync(path)) return;
+  const { schema, digest, packet } = JSON.parse(gunzipSync(readFileSync(path)));
+  assert.equal(schema, 'gsr.development.v1');
+  assert.equal(digest, sha256(JSON.stringify(packet)), code + ' incomplete measurement');
+  if (packet.input !== input) return;
+  const { origin, run, physical, physicalOrigin } = packet;
+  assert.match(origin.sha, /^[0-9a-f]{40}$/);
+  assert.ok(['commit', 'working-tree'].includes(origin.source));
+  assert.equal(origin.sha256, sha256(JSON.stringify(run)));
+  validateActive(run, code, { budgets: deliveryBudgets(code, run.target), allowDefeat: true });
+  if (physical) {
+    assert.equal(physicalOrigin.sha, origin.sha);
+    assert.equal(physicalOrigin.sha256, sha256(JSON.stringify(physical)));
+  }
+  return packet;
+}
+export function developmentReceipt(code, input = signature(code), local = false) {
   assert.match(code, /^[A-Z0-9]{4}$/);
+  assert.match(input, /^[a-f0-9]{64}$/);
+  if (local && process.env.GITHUB_ACTIONS) return;
+  return readDevelopment(
+    code,
+    input,
+    local
+      ? join(localDirectory(), code + '-' + input + '.gsr.json.gz')
+      : join(developmentDirectory, code + '.json.gz'),
+  );
+}
+export function openReceipt(code, expected = signature(code), directory = registry, { local = true } = {}) {
+  assert.match(code, /^[A-Z0-9]{4}$/);
+  if (directory === registry) {
+    const restored =
+      developmentReceipt(code, expected) ?? (local ? developmentReceipt(code, expected, true) : undefined);
+    if (restored) return restored;
+  }
   if (!existsSync(join(directory, 'index.json'))) return;
   const index = read(join(directory, 'index.json'));
   assert.equal(index.schema, 'sic.active-receipts.v1');
@@ -314,7 +380,7 @@ export function readCohort(code, end, cap, receipt = openReceipt(code)) {
 // The shared Git directory is local to this clone, including its worktrees.
 // Only plain active campaigns are memoized here. An instrumented run needs its
 // own side files, so must explicitly provide a compatible evidence package.
-function ordinary(mode, relationMode, parallelWorkers) {
+export function ordinary(mode, relationMode, parallelWorkers) {
   return (
     mode === 'sic' &&
     relationMode === 'active' &&
@@ -337,22 +403,33 @@ export function campaignCache(code, target, mode, relationMode, workers) {
     validateActive(row, code, { target: end, budgets, allowDefeat: true });
     return true;
   };
-  if (frozen && eligible(frozen.run)) return { row: frozen.run, origin: frozen.origin };
-  if (process.env.GITHUB_ACTIONS) return {};
-  const dir = join(git('rev-parse', '--path-format=absolute', '--git-common-dir').trim(), 'gsr-receipts-v1');
+  if (frozen && (target !== undefined || frozen.completeTarget !== false) && eligible(frozen.run))
+    return { row: frozen.run, origin: frozen.origin };
+  if (process.env.GITHUB_ACTIONS && !process.env.GSR_EXPORT_RECEIPTS) return {};
+  const dir = localDirectory();
   const profile = sha256(JSON.stringify([input, target ?? 'auto', budgetList(code, target ?? 10, refs)]));
   const filename = join(dir, code + '-' + profile + '.json.gz');
-  if (existsSync(filename)) {
+  if (!process.env.GITHUB_ACTIONS && existsSync(filename)) {
     const saved = JSON.parse(gunzipSync(readFileSync(filename)));
     assert.equal(saved.profile, profile);
     assert.equal(saved.sha256, sha256(JSON.stringify(saved.row)));
     if (eligible(saved.row)) return { row: saved.row, origin: { name: 'local', sha: saved.sha, input } };
   }
   return {
-    remember: (row) => {
+    remember: async (row, measured, file) => {
       if (!['target_levels_completed', 'level_action_budget'].includes(row.reason)) return;
       if (!eligible(row) || inputSnapshot()(code) !== input) return;
       const sha = git('rev-parse', 'HEAD').trim();
+      const { retainMeasurement } = await import('./gsr-development.mjs');
+      retainMeasurement(
+        row,
+        measured,
+        input,
+        sha,
+        process.env.GSR_EXPORT_RECEIPTS === '1' ? file : undefined,
+        target === undefined,
+      );
+      if (process.env.GITHUB_ACTIONS) return;
       mkdirSync(dir, { recursive: true });
       const temporary = filename + '.' + process.pid + '.tmp';
       writeFileSync(

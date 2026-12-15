@@ -3,20 +3,7 @@ import {publicLesson} from './sic-study-public-lesson.mjs';
 import { sourceBackend } from './sic-study-source-games.mjs';
 import { sourceInterface } from './sic-study-source-interface.mjs';
 import { fromSourceFork } from './sic-study-source-fork.mjs';
-import { bindContinuityPlan, collectContinuityReturn, observeOrientedContinuity, orientedContinuityEvidence,
-  captureQueuedControl, completeQueuedControl } from './sic-continuity-evidence.mjs';
-import { captureOpeningControl, measureOpeningReturn, completeOpeningControl, openingOwner } from './sic-route-opening-continuity.mjs';
-import { capturePopulationControl, measurePopulationReturn, completePopulationControl } from './sic-population-continuity.mjs';
-import { passageOwners, capturePassageContinuity, observePassageReturn, completePassageContinuity } from './sic-passage-continuity.mjs';
-import { workshopPhaseOwners, captureWorkshopPhase, observeWorkshopPhaseReturn, completeWorkshopPhase } from './sic-workshop-phase-continuity.mjs';
-import { matchingEdgeOwner, captureMatchingEdge, observeMatchingEdgeReturn, completeMatchingEdge } from './sic-matching-edge-continuity.mjs';
-import { publicPanelOwner, capturePublicPanel, observePublicPanelReturn, completePublicPanel } from './sic-public-panel-continuity.mjs';
-import { passengerOwners, capturePassengerContinuity, observePassengerReturn, completePassengerContinuity } from './sic-passenger-continuity.mjs';
-import { crossingOwners, captureCrossingContinuity, observeCrossingContinuityReturn, completeCrossingContinuity } from './sic-crossing-continuity.mjs';
-import { supportSelectionOwner, captureSupportSelection, observeSupportSelectionReturn, completeSupportSelection } from './sic-support-selection-continuity.mjs';
-import { carrierPreparationOwner, captureCarrierPreparation, observeCarrierPreparationReturn, completeCarrierPreparation } from './sic-carrier-preparation-continuity.mjs';
-import { surfaceOwners, captureSurfaceContinuity, observeSurfaceReturn, completeSurfaceContinuity } from './sic-surface-continuity.mjs';
-import { gridOwner, captureGridContinuity, observeGridReturn, completeGridContinuity } from './sic-grid-continuity.mjs';
+import { continuityRecorder, measurePublicStep } from './sic-continuity-recorder.mjs';
 import { appendFile, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -55,38 +42,10 @@ const orientedScene = process.env.SIC_STUDY_CONTINUITY === '1'
   ? (await load(solverRoot, 'src/logos-engine/v6-oriented-coupling.ts')).orientedCouplingScene : null;
 const populationScene = process.env.SIC_STUDY_CONTINUITY === '1'
   ? (await load(solverRoot, 'src/logos-engine/v6-reference-population-observation.ts')).measureReferencePopulation : null;
-const queuedOwners = new Set(['sic_queued_placement', 'sic_place_after_observed_queue_controls']);
-const populationOwners = new Set(['sic_verify_reference_placement', 'sic_learn_reference_placement']);
+
 
 const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-function clickPatch(frame, data) {
-  if (!data || !Number.isInteger(data.x)) return null;
-  const patch = [];
-  for (let dy = -2; dy <= 2; dy++)
-    for (let dx = -2; dx <= 2; dx++) {
-      patch.push(frame[data.y + dy]?.[data.x + dx] ?? -1);
-    }
-  return hash(patch).slice(0, 12);
-}
-function changeSummary(before, after, click) {
-  let pixels = 0,
-    near = 0,
-    left = Infinity,
-    right = -1,
-    top = Infinity,
-    bottom = -1;
-  for (let y = 0; y < before.length; y++)
-    for (let x = 0; x < before[y].length; x++) {
-      if (before[y][x] === after[y]?.[x]) continue;
-      pixels++;
-      left = Math.min(left, x);
-      right = Math.max(right, x);
-      top = Math.min(top, y);
-      bottom = Math.max(bottom, y);
-      if (click && Math.max(Math.abs(x - click.x), Math.abs(y - click.y)) <= 4) near++;
-    }
-  return { pixels, near, width: pixels ? right - left + 1 : 0, height: pixels ? bottom - top + 1 : 0 };
-}
+
 async function run(code, games) {
   const prefixFile = process.env.SIC_STUDY_PUBLIC_PREFIX;
   if (prefixFile && !source) throw Error('Archived entry programs are only admitted for source studies');
@@ -132,16 +91,10 @@ async function run(code, games) {
         };
   const cursorAudit = process.env.SIC_STUDY_CURSOR_OFFERS ? [] : null;
   const boundaryAudit = process.env.SIC_STUDY_BOUNDARY_LAWS ? [] : null;
-  let continuityOwners;
+  let continuityBackend;
   const service = new V6AgentService(async(recovery) => {
     const backend=await createNativeV6Runtime(declarations,{recovery});
-    if (process.env.SIC_STUDY_CONTINUITY === '1') continuityOwners = new Map(backend.families
-      .filter(family => queuedOwners.has(family.id) || populationOwners.has(family.id)
-        || passageOwners.has(family.id) || workshopPhaseOwners.has(family.id) || family.id === openingOwner
-        || family.id === matchingEdgeOwner || family.id === publicPanelOwner || passengerOwners.has(family.id) || crossingOwners.has(family.id)
-        || family.id === supportSelectionOwner || family.id === carrierPreparationOwner || surfaceOwners.has(family.id)
-        || family.id === gridOwner)
-      .map(family => [family.id, family]));
+    if (process.env.SIC_STUDY_CONTINUITY === '1') continuityBackend = backend;
     if (cursorAudit || boundaryAudit) {
       const family = backend.families.find(f => f.id === 'sic_test_prepared_effects');
       const original = family.proposeInGroup.bind(family);
@@ -166,72 +119,12 @@ async function run(code, games) {
     return lesson?lesson.wrap(backend):backend;
   });
   // Count only commands acknowledged by the native service after dispatch.
-  const executedTickets = process.env.SIC_STUDY_CONTINUITY === '1' ? [] : null;
-  let pendingTicket, pendingPlan, dispatchedActorPlan, dispatchedOriented, dispatchedQueued, dispatchedOpening, dispatchedPopulation, dispatchedPassage, dispatchedWorkshop, dispatchedEdge, dispatchedPanel, dispatchedPassenger, dispatchedCrossing, dispatchedSupportSelection, dispatchedCarrier, dispatchedSurface;
-  let dispatchedGrid;
-  let dispatchedPressure;
+  const monitor = process.env.SIC_STUDY_CONTINUITY === '1'
+    ? continuityRecorder({orientedScene, populationScene}) : null;
+  const executedTickets = monitor?.executedTickets;
   const transport = { async request(operation) {
     const result = await service.handle(operation);
-    if (executedTickets) {
-      if (operation.type === 'advance') {
-        if (!pendingTicket || operation.ticketId !== pendingTicket.id) throw Error('Continuity ticket mismatch');
-        const {level,decisionRevision,actionIndex,actionRef} = pendingTicket;
-        const returned = collectContinuityReturn(pendingTicket, pendingPlan, result.snapshot.trace);
-        const queued = dispatchedQueued !== undefined ? completeQueuedControl(dispatchedQueued,
-          () => continuityOwners?.get(pendingPlan?.family)?.state()?.state ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const opening = dispatchedOpening !== undefined ? completeOpeningControl(dispatchedOpening,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned) : undefined;
-        const population = dispatchedPopulation !== undefined ? completePopulationControl(dispatchedPopulation,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned) : undefined;
-        const passage = dispatchedPassage !== undefined ? completePassageContinuity(dispatchedPassage,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const workshop = dispatchedWorkshop !== undefined ? completeWorkshopPhase(dispatchedWorkshop,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const edge = dispatchedEdge !== undefined ? completeMatchingEdge(dispatchedEdge,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const panel = dispatchedPanel !== undefined ? completePublicPanel(dispatchedPanel,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const passenger = dispatchedPassenger !== undefined ? completePassengerContinuity(dispatchedPassenger,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned) : undefined;
-        const crossing = dispatchedCrossing !== undefined ? completeCrossingContinuity(dispatchedCrossing,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const supportSelection = dispatchedSupportSelection !== undefined ? completeSupportSelection(dispatchedSupportSelection,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const carrierPreparation = dispatchedCarrier !== undefined ? completeCarrierPreparation(dispatchedCarrier,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const surface = dispatchedSurface !== undefined ? completeSurfaceContinuity(dispatchedSurface,
-          () => continuityOwners?.get(pendingPlan?.family)?.state() ?? null, returned, result.snapshot.levelsCompleted) : undefined;
-        const grid = dispatchedGrid !== undefined ? completeGridContinuity(dispatchedGrid,
-          () => continuityOwners?.get(gridOwner)?.state() ?? null, returned) : undefined;
-        executedTickets.push({level,decisionRevision,actionIndex,action:actionRef,...(actionRef==='ACTION6'?{data:pendingTicket.data}:{}),resets,
-          ...returned,
-          ...(dispatchedActorPlan?{actorPlan:dispatchedActorPlan}:{}), ...(dispatchedOriented!==undefined?{oriented:dispatchedOriented}:{}),
-          ...(queued !== undefined ? {queued} : {}), ...(opening !== undefined ? {opening} : {}),
-          ...(population !== undefined ? {population} : {}), ...(passage !== undefined ? {passage} : {}),
-          ...(workshop !== undefined ? {workshop} : {}), ...(edge !== undefined ? {edge} : {}), ...(panel !== undefined ? {panel} : {}), ...(passenger !== undefined ? {passenger} : {}), ...(crossing !== undefined ? {crossing} : {}),
-          ...(supportSelection !== undefined ? {supportSelection} : {}), ...(carrierPreparation !== undefined ? {carrierPreparation} : {}),
-          ...(surface !== undefined ? {surface} : {}), ...(grid !== undefined ? {grid} : {}),
-          ...(dispatchedPressure ? { pressure: dispatchedPressure } : {})});
-        dispatchedActorPlan = undefined;
-        dispatchedOriented = undefined;
-        dispatchedQueued = undefined;
-        dispatchedOpening = undefined;
-        dispatchedPopulation = undefined;
-        dispatchedPassage = undefined;
-        dispatchedWorkshop = undefined;
-        dispatchedEdge = undefined;
-        dispatchedPanel = undefined;
-        dispatchedPassenger = undefined;
-        dispatchedCrossing = undefined;
-        dispatchedSupportSelection = undefined;
-        dispatchedCarrier = undefined;
-        dispatchedSurface = undefined;
-        dispatchedGrid = undefined;
-        dispatchedPressure = undefined;
-      }
-      pendingTicket = result.ticket;
-      pendingPlan = bindContinuityPlan(pendingTicket, result.snapshot.trace, pendingPlan);
-    }
+    monitor?.observe(operation, result, continuityBackend, resets);
     return result;
   }, reset() {}, dispose() {} };
   const trajectory = createHash('sha256'),
@@ -319,66 +212,7 @@ async function run(code, games) {
         throw Error('Action after target level');
       const previous = board;
       const plan = agent.snapshot.trace.findLast((event) => event.kind === 'sic_native_plan');
-      const orientedProposal = executedTickets && ['sic_oriented_delivery','sic_verify_oriented_delivery','sic_learn_oriented_delivery'].includes(pendingPlan?.family)
-        ? agent.snapshot.proposal : null;
-      const ownBefore = orientedProposal ? observeOrientedContinuity(previous.frame, orientedProposal, orientedScene) : null;
-      if (executedTickets && queuedOwners.has(pendingPlan?.family))
-        dispatchedQueued = captureQueuedControl(agent.snapshot.proposal, pendingTicket);
-      if (executedTickets && pendingPlan?.family === openingOwner)
-        dispatchedOpening = captureOpeningControl(agent.snapshot.proposal, pendingTicket, previous.frame,
-          () => continuityOwners?.get(pendingPlan.family)?.state() ?? null);
-      const populationProposal = executedTickets && populationOwners.has(pendingPlan?.family) ? agent.snapshot.proposal : null;
-      if (populationProposal)
-        dispatchedPopulation = capturePopulationControl(populationProposal, pendingTicket, previous.frame, populationScene);
-      if (executedTickets && passageOwners.has(pendingPlan?.family))
-        dispatchedPassage = capturePassageContinuity(agent.snapshot.proposal, pendingTicket, previous.frame);
-      if (executedTickets && passengerOwners.has(pendingPlan?.family))
-        dispatchedPassenger = await capturePassengerContinuity(agent.snapshot.proposal, pendingTicket, previous.frame);
-      if (executedTickets && crossingOwners.has(pendingPlan?.family))
-        dispatchedCrossing = captureCrossingContinuity(agent.snapshot.proposal, pendingTicket, previous.frame);
-      if (executedTickets && pendingPlan?.family === supportSelectionOwner)
-        dispatchedSupportSelection = captureSupportSelection(agent.snapshot.proposal, pendingTicket, previous.frame,
-          () => continuityOwners?.get(pendingPlan.family)?.state() ?? null);
-      if (executedTickets && pendingPlan?.family === carrierPreparationOwner)
-        dispatchedCarrier = captureCarrierPreparation(agent.snapshot.proposal, pendingTicket, previous.frame);
-      if (executedTickets && workshopPhaseOwners.has(pendingPlan?.family))
-        dispatchedWorkshop = captureWorkshopPhase(agent.snapshot.proposal, pendingTicket, previous.frame);
-      if (executedTickets && pendingPlan?.family === matchingEdgeOwner)
-        dispatchedEdge = captureMatchingEdge(agent.snapshot.proposal, pendingTicket, previous.frame,
-          () => continuityOwners?.get(pendingPlan.family)?.state() ?? null);
-      if (executedTickets && pendingPlan?.family === publicPanelOwner)
-        dispatchedPanel = capturePublicPanel(agent.snapshot.proposal, pendingTicket, previous.frame,
-          () => continuityOwners?.get(pendingPlan.family)?.state() ?? null);
-      if (executedTickets && surfaceOwners.has(pendingPlan?.family))
-        dispatchedSurface = captureSurfaceContinuity(agent.snapshot.proposal, pendingTicket, previous.frame,
-          () => continuityOwners?.get(pendingPlan.family)?.state() ?? null);
-      if (executedTickets && pendingPlan?.family === gridOwner)
-        dispatchedGrid = captureGridContinuity(agent.snapshot.proposal, pendingTicket, previous.frame);
-      if (executedTickets && pendingPlan?.family === 'sic_test_opening_sprite_contact') {
-        const pressure = agent.snapshot.proposal?.discoveryFollowUp?.choice?.pressure;
-        if (pressure) dispatchedPressure = { kind: pressure.kind, role: pressure.role, roleRefs: pressure.roleRefs, plates: pressure.plates.length, ...(pressure.information ? {information: pressure.information} : {}) };
-      }
-      if (executedTickets && plan?.family==='sic_observed_actor_composition') {
-        const proposal = agent.snapshot.proposal;
-        const access = proposal?.offer?.access, experiment = proposal?.offer?.experiment;
-        const transition = proposal?.steps?.[pendingTicket?.actionIndex]?.experimentStep;
-        dispatchedActorPlan={strategy:plan.strategy,
-          ...(proposal?.steps?.[pendingTicket?.actionIndex]?.coherences ? {coherences:proposal.steps[pendingTicket.actionIndex].coherences,
-            applications:proposal.steps[pendingTicket.actionIndex].applications} : {}),
-          subjects:plan.need?.subjects??[],evidence:plan.need?.evidence??[],
-          ...(experiment ? { experiment: { id: experiment.id, goal: experiment.goal.kind, holder: experiment.goal.holder,
-            projected: transition?.projected?.length ?? 0,
-            subjectsBefore: transition?.before.subjects?.length, subjectsAfter: transition?.after.subjects?.length,
-            controlHeld: experiment.goal.kind === 'gain_access' && !!transition
-              && (transition.after.loads.includes(experiment.goal.expected) || transition.after.reflectors.includes(experiment.goal.expected)),
-            ...(experiment.goal.kind === 'gain_access' && transition ? {
-              reflectorHoldsAlone: transition.after.reflectors.includes(experiment.goal.expected)
-                && !transition.after.actors.includes(experiment.goal.expected),
-            } : {}),
-            transferred: experiment.transferred,
-          } } : {}),
-          ...(access ? { access: { region: access.region, evidence: access.evidence, footing: access.footing, landing: access.landing } } : {})};
-      }
+      const observeReturn = monitor ? await monitor.before(previous, agent.snapshot, action) : null;
       const frameSeal=plan?.frameForecast?hash(plan.frameForecast):null;
       const terminalContactSeal=plan?.terminalContactForecast?hash(plan.terminalContactForecast):null;
       const localCapacity=plan?.localCapacityForecast?structuredClone(plan.localCapacityForecast):null;
@@ -403,42 +237,7 @@ async function run(code, games) {
         ...(action.id === 6 ? { data: action.data } : {}),
       });
       const executionMs = performance.now() - began;
-      if (orientedProposal) dispatchedOriented = orientedContinuityEvidence(ownBefore,
-        board.level === previous.level && board.levelsCompleted === previous.levelsCompleted
-          ? observeOrientedContinuity(board.frame, orientedProposal, orientedScene) : null);
-      if (dispatchedOpening !== undefined)
-        dispatchedOpening = measureOpeningReturn(dispatchedOpening, board.frame, board.levelsCompleted);
-      if (populationProposal)
-        dispatchedPopulation = measurePopulationReturn(dispatchedPopulation, board.frame, populationProposal,
-          populationScene, board.levelsCompleted);
-      if (dispatchedPassage !== undefined)
-        dispatchedPassage = observePassageReturn(dispatchedPassage,
-          board.level === previous.level && board.levelsCompleted === previous.levelsCompleted ? board.frame : null);
-      if (dispatchedPassenger !== undefined)
-        dispatchedPassenger = await observePassengerReturn(dispatchedPassenger, board.frame, board.levelsCompleted);
-      if (dispatchedCrossing !== undefined)
-        dispatchedCrossing = observeCrossingContinuityReturn(dispatchedCrossing,
-          board.level === previous.level && board.levelsCompleted === previous.levelsCompleted ? board.frame : null);
-      if (dispatchedSupportSelection !== undefined)
-        dispatchedSupportSelection = observeSupportSelectionReturn(dispatchedSupportSelection,
-          board.level === previous.level && board.levelsCompleted === previous.levelsCompleted ? board.frame : null);
-      if (dispatchedCarrier !== undefined)
-        dispatchedCarrier = observeCarrierPreparationReturn(dispatchedCarrier,
-          board.level === previous.level && board.levelsCompleted === previous.levelsCompleted ? board.frame : null);
-      if (dispatchedWorkshop !== undefined)
-        dispatchedWorkshop = observeWorkshopPhaseReturn(dispatchedWorkshop,
-          board.level === previous.level && board.levelsCompleted === previous.levelsCompleted ? board.frame : null);
-      if (dispatchedEdge !== undefined)
-        dispatchedEdge = observeMatchingEdgeReturn(dispatchedEdge,
-          board.level === previous.level && board.levelsCompleted === previous.levelsCompleted ? board.frame : null);
-      if (dispatchedPanel !== undefined)
-        dispatchedPanel = observePublicPanelReturn(dispatchedPanel,
-          board.level === previous.level && board.levelsCompleted === previous.levelsCompleted ? board.frame : null);
-      if (dispatchedSurface !== undefined)
-        dispatchedSurface = observeSurfaceReturn(dispatchedSurface,
-          board.level === previous.level && board.levelsCompleted === previous.levelsCompleted ? board.frame : null);
-      if (dispatchedGrid !== undefined)
-        dispatchedGrid = observeGridReturn(dispatchedGrid, board.frame, board.levelsCompleted);
+      if (observeReturn) await observeReturn(board);
       issued++;
       if (process.env.SIC_STUDY_PROGRESS === '1' && issued % 100 === 0)
         console.log(JSON.stringify({ code, level:board.level, issued, seconds:Math.round(process.uptime()) }));
@@ -483,16 +282,7 @@ async function run(code, games) {
         if(cursor.projectedMove) Object.assign(replayCommands.at(-1),{cursorMotor:cursor.projectedMove.command,
           cursorDelta:cursor.projectedMove.delta});
       }
-      if (source)
-        steps.push({
-          a: action.id,
-          data: action.data,
-          family: plan?.family,
-          from: hash(previous.frame).slice(0, 16),
-          to: hash(board.frame).slice(0, 16),
-          patch: clickPatch(previous.frame, action.data),
-          ...changeSummary(previous.frame, board.frame, action.data),
-        });
+      if (source) steps.push(measurePublicStep(previous,board,action,plan));
       return { observation: observation(), executionMs };
     },
   });

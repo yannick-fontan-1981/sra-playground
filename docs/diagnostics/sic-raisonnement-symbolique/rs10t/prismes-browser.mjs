@@ -9,12 +9,25 @@ import { join } from 'node:path';
 
 const [task, directory = 'artifacts/prismes', revision = 'HEAD'] = process.argv.slice(2);
 const git = (...args) => execFileSync('git', args, { maxBuffer: 64 * 1024 * 1024 });
+// Include the entire application and the scripts used to build, serve and
+// inspect it. Changing an offline analysis or a CI uploader does not change it.
+const drivers = [
+  'scripts/prepare-python.mjs',
+  'scripts/python-runtime-assets.json',
+  'scripts/prismes-local.py',
+  'scripts/check-prismes-ui.mjs',
+  'scripts/check-bca-summary.mjs',
+];
 const inputs = git('ls-tree', '-z', revision)
   .toString('utf8')
   .split('\0')
-  .filter((line) => !/\t(docs|tests|\.github)$/.test(line))
+  .filter((line) => !/\t(docs|tests|scripts|\.github)$/.test(line))
   .join('\0');
-const key = createHash('sha256').update('prsm.chromium.v1\0').update(inputs).digest('hex');
+const key = createHash('sha256')
+  .update('prsm.chromium.v2\0')
+  .update(inputs)
+  .update(git('ls-tree', '-z', revision, '--', ...drivers))
+  .digest('hex');
 const output = (name, value) => {
   console.log(name, value);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, name + '=' + value + '\n');
@@ -72,7 +85,11 @@ if (task === 'capture') {
   writeFileSync(join(directory, file), gzipSync(JSON.stringify(r), { level: 9 }));
 } else if (task === 'find') {
   output('fingerprint', key);
-  const saved = [join(directory, file), new URL('./receipts/' + file, import.meta.url)]
+  const saved = [
+    join(directory, file),
+    join('docs/diagnostics/gsr/receipts', file),
+    new URL('./receipts/' + file, import.meta.url),
+  ]
     .filter((p) => existsSync(p))
     .map((p) => JSON.parse(gunzipSync(readFileSync(p))))
     .find((r) => r.key === key);
