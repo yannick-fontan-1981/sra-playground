@@ -427,8 +427,12 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
     const actions = legs.map(step => ({ action_ref: step.input, data: {} }));
     const rules = new Set(access.map(q => q.id).filter((id): id is Coherence => Object.hasOwn(coherences, id)));
     if (composition?.cited) rules.add('C24');
-    const phases = rules.size ? phasePlan(verifyInventoryTransferId, ref, composition?.cited?.use.start ?? ref, evidence, actions,
-      [{ phase: next.kind === 'pick' ? 'preparation' : 'intervention', question: next.kind, rules: [...rules] }]) : undefined;
+    const enclosure = !previous ? scene.enclosure : undefined;
+    if (enclosure) { rules.add('C01'); rules.add('C03'); }
+    const phases = rules.size ? phasePlan(verifyInventoryTransferId, ref,
+      composition?.cited?.use.start ?? enclosure?.before ?? ref, evidence, actions,
+      legs.map(step => ({ phase: step.kind === 'pick' || step.kind === 'walk' ? 'preparation' : 'intervention',
+        question: enclosure && step.kind === 'walk' ? 'inventory_enclosure' : step.kind, rules: [...rules] }))) : undefined;
     const alternatives = compareInventoryInputs(scene, position, next, route!.slice(1), observation.available_action_refs);
     const meter = scene.meter, [l, t, r, b] = scene.slot.bounds;
     const display: NativeBox = [l, t, scene.slots?.at(-1)?.bounds[2] ?? r, b];
