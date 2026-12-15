@@ -1,3 +1,4 @@
+import { readOverlays } from './motion-bank.ts';
 import { rememberMirror, type MirrorProof } from './motion-allocation.ts';
 import { closesOnPress } from './remote-phase-barrier.ts';
 import { expectationFor } from './expected-coherences.ts';
@@ -118,14 +119,40 @@ export function transferMotion(
     return;
   const tiles = [...scene.tiles];
   const gates = tiles.filter(([, t]) => t.gate);
-  const plates = tiles.filter(([, t]) => !t.gate && t.plateAccent !== null);
-  if (!gates.length || gates.length > plates.length) return;
+  if (!gates.length) return;
   const source = o.observation_ref;
   const relations: MotionGate[] = [];
   const p = shape.pitch;
   const corners = [0, p - 1, p * (p - 1), p * p - 1];
   const cargo = tiles.find(([, t]) => t.object && pattern(o, t.pixels) === memory.pattern)?.[1];
   if (!cargo) return;
+  // A load may already be holding an open passage. Require the learned
+  // interior as well as the full pressure mark, independently of polarity.
+  const plates = tiles.flatMap(([key, t]) => {
+    if (t.gate) return [];
+    if (t.plateAccent !== null) return [[key, t] as const];
+    if (
+      t.mirror ||
+      t.uniform ||
+      t.object ||
+      scene.actors.some((a) => a.cell === key) ||
+      !cargo.pixels.every((c, i) => corners.includes(i) || t.pixels[i] === c)
+    )
+      return [];
+    const colors = corners.map((i) => t.pixels[i]);
+    const marks = new Set(
+      gates.flatMap(([, g]) =>
+        g.pixels[0] !== g.gate!.accent &&
+        colors.filter((v) => v === g.pixels[0]).length === 3 &&
+        colors.includes(g.gate!.accent)
+          ? [g.gate!.accent]
+          : [],
+      ),
+    );
+    if (marks.size !== 1) return [];
+    return [[key, { ...t, plateAccent: [...marks][0]! }] as const];
+  });
+  if (gates.length > plates.length) return;
   const normalized = new Map(tiles);
   const reserved = new Set<number>();
   const candidates = [];
@@ -232,11 +259,17 @@ export function transferMotion(
   const motif = [...cargo.pixels];
   let rebound: MotionStudy['rebound'];
   const memoryOfBodies = memory.subjects;
-  if (memoryOfBodies && !base.water.size) {
+  if (memoryOfBodies) {
     const bodies = tiles.filter(([, t]) => pattern(o, t.pixels) === memoryOfBodies.appearance);
     if (bodies.length) {
       const cells = bodies.map(([key]) => site(key));
-      if (cells.some((n) => base.floor.has(n))) return;
+      if (
+        cells.some(
+          (n) =>
+            base.floor.has(n) || base.water.has(n) || ![-1, 1, 64, -64].some((d) => base.floor.has(n + d)),
+        )
+      )
+        return;
       const proofs = memoryOfBodies.proofs.filter(
         (t) =>
           t.before &&
@@ -268,7 +301,12 @@ export function transferMotion(
     }
   }
   const surfaceReading = memory.surfaceProof && recoverSurfaces(memory.surfaceProof, scene, base, state, o);
+  const overlays =
+    memory.mirrorProof && memory.surfaceProof
+      ? readOverlays(tiles, base, shape, o, memory.mirrorProof, memory.surfaceProof, relations)
+      : undefined;
   return {
+    ...(overlays ? { overlays } : {}),
     ...(memory.mirrorProof ? { mirrorProof: memory.mirrorProof } : {}),
     ...(memory.surfaceProof ? { surfaceProof: memory.surfaceProof } : {}),
     ...(surfaceReading ? { surfaceReading } : {}),

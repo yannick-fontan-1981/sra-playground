@@ -1,0 +1,9 @@
+# RS-09B · Réutilisation sur terrain mixte
+
+Point de départ 6336afc5b. SS15, 532 gestes pour arriver au L8, première commande de sélection, défaite au 108, reset, plafond de 240 actions. La lecture de mouvement échoue avant le premier ticket. Les deux essais de RS-09A montrent une marque sous une charge liée à une porte ouverte, un groupe de commandes libres face à une autre porte ouverte, et un échange non prévu à la commande 6 du premier essai. Réintroduire le rôle de corps mobile appris au L4 change le premier choix et permet de confirmer 19 gestes. Le lecteur s’arrête alors que toutes les conditions restantes exigent un appui sur l’autre rive.
+
+## Prédictions et réfutation
+
+Retrouver la charge à partir des pixels non masqués et de la marque de pression, sans condition sur le sens de la sortie. Pour un groupe libre, comparer l’état observé aux prédictions d’activation et de désactivation. Vérifier sur les essais isolés, le cumul et le relâchement, sans assimiler une règle inverse à l’obligation d’occuper ses commandes pour traverser. Réutiliser les preuves de mobilité et de disparition en milieu mixte quand les instances sont retrouvées localement et leurs commandes compatibles. En cas de démenti, retirer l’association contredite et préserver les autres faits.
+
+Examiner quelle intervention atteignable départage les possibilités d’accès à la rive manquante. Réutiliser les transitions communes, tester les preuves indépendamment et préférer la solution commune à parité de coût. Aucun identifiant de jeu, niveau, couleur ou emplacement imposé en production. Contrôler deux dispositions transformées, les cas ambigus et les contradictions. Vérifier le parcours natif depuis L1 avec un travailleur, 240 actions par niveau, préfixes de 16 au plus, les tickets et les effets physiques. Viser le huitième crédit en conservant les sept premiers en 532 gestes.

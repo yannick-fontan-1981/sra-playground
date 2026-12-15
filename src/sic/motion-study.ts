@@ -31,6 +31,7 @@ import {
   type Assignment,
   type MirrorProof,
 } from './motion-allocation.ts';
+import { prepareCrossing, type Crossing, type readOverlays } from './motion-bank.ts';
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { explainHandover, type MeasuredDirection } from './inner-voice-passage.ts';
@@ -125,6 +126,8 @@ export type MotionInstruction = {
 export type MotionStudy = {
   gates?: MotionGate[];
   surfaceProof?: SurfaceProof;
+  overlays?: ReturnType<typeof readOverlays>;
+  crossing?: Crossing;
   mirrorProof?: MirrorProof;
   assignment?: Assignment;
   surfaceReading?: SurfaceReading;
@@ -468,7 +471,7 @@ function frontier(m: RelayModel, s: RelayState, groups: MotionGate[], source: st
     };
   }
   for (const g of groups) {
-    if (!g.group || g.group.live.length <= 1) continue;
+    if (!g.group || g.group.live.length <= 1 || g.group.live.some((r) => r.inverse)) continue;
     const options = g.group.sites.filter(
       (c) =>
         !coveredMotionSite(s, c) &&
@@ -538,6 +541,13 @@ export async function nextMotion(
         return combined ? [combined] : undefined;
       }
     }
+  }
+  if (!m.pending && !m.assignment && m.rebound && m.water.length) {
+    if (!m.crossing) {
+      const crossing = await prepareCrossing(m, model, remaining, execution);
+      if (crossing) m.crossing = crossing;
+    }
+    if (m.crossing?.route.length) return issueMotion(m, o, rows, remaining, model, m.crossing.route);
   }
   if (!m.phase && model.gates.length > 1) model.guidingControls = model.gates.map((g) => g.control!);
   const turn = !m.pending && challengeExchange(m, o, rows, model);
@@ -1308,6 +1318,21 @@ export function recordMotion(
           pair.refs.push(before, after);
         }
       }
+    }
+  }
+  if (!m.suspended && m.crossing?.route.length && !s.selection) {
+    const expected = m.crossing.route[0]!;
+    if (
+      expected.action !== s.input ||
+      expected.actor !== s.actor ||
+      observed !== s.expected ||
+      expected.after.supports.join() !== p.state.supports.join() ||
+      expected.after.subjects?.join() !== p.state.subjects?.join()
+    ) {
+      delete m.crossing;
+    } else {
+      m.crossing.route.shift();
+      if (s.pressure || s.tracked?.kind || s.surfaceProbe) m.crossing.refs.push(after);
     }
   }
   m.position = { state: p.state, active: p.active };

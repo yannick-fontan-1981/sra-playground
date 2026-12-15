@@ -4,9 +4,9 @@ import { expectationFor } from './expected-coherences.ts';
 import { compareExperiments, type Forecast, type Context } from './inner-voice-rivals.ts';
 import { relaySingleSteps, type RelayState, type RelayModel, type RelayStep } from './observed-relay-plan.ts';
 
-// Positive conditions over the sites that carry a common mark. Each
+// Conditions over the sites that carry a common mark. Each
 // hypothesis has its own minimal sufficient sets. IDs are local to a group.
-type Rule = { id: string; sites: number[]; count: number };
+type Rule = { id: string; sites: number[]; count: number; inverse?: true };
 export type PressureGroup = {
   sites: number[];
   live: Rule[];
@@ -20,7 +20,7 @@ export const weighted = (s: RelayState, c: number) =>
   !!s.subjects?.includes(c) ||
   (s.seated === c && s.reflectors.includes(c));
 const holds = (rule: Rule, state: RelayState) =>
-  rule.sites.filter((n) => weighted(state, n)).length >= rule.count;
+  rule.sites.filter((n) => weighted(state, n)).length >= rule.count !== !!rule.inverse;
 function sample(sites: number[], state: RelayState, open: boolean, ref: string): JointSample {
   return { active: sites.filter((n) => weighted(state, n)), gate: open ? 'open' : 'closed', ref };
 }
@@ -30,7 +30,7 @@ function sample(sites: number[], state: RelayState, open: boolean, ref: string):
 // search available. Never assert that an untried combination succeeded.
 export function crossingRoles(group: PressureGroup, cell: number, state: RelayState, source: string) {
   const rule = group.live.length === 1 ? group.live[0] : undefined;
-  if (!rule) return;
+  if (!rule || rule.inverse) return;
   if (rule.count !== group.sites.length) return rule.sites;
   const evidence = explainJointCondition(String(cell), group.sites, group.samples);
   if (evidence.status !== 'verified') return;
@@ -80,6 +80,14 @@ export function groupFor(
   }
   for (let count = 1; count < sites.length; count++)
     rules.push({ id: 'atLeast/' + count, sites: [...sites], count });
+  // A free input set supplies the zero point of every non-empty threshold.
+  // The output can be active at rest. Its threshold is still unknown.
+  if (open && sites.every((n) => !weighted(state, n))) {
+    for (const rule of rules) {
+      rule.inverse = true;
+      rule.id = 'not/' + rule.id;
+    }
+  }
   const live = rules.filter((r) => holds(r, state) === open);
   if (live.length)
     return { sites, live, open, proofs: [source], samples: [sample(sites, state, open, source)] };
