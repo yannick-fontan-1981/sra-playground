@@ -5,21 +5,21 @@ import { join } from 'node:path';
 export const read = (name) => JSON.parse(readFileSync(new URL(name + '.json', import.meta.url), 'utf8'));
 export const save = (name, data) =>
   writeFileSync(new URL(name + '.json', import.meta.url), JSON.stringify(data, null, 2) + '\n');
-export function loadRun(folder) {
-  const file = join(folder, 'SS11.actions');
+export function loadRun(folder, game = 'SS11', cap = 240) {
+  const file = join(folder, game + '.actions');
   const lines = (ext) =>
     readFileSync(file + ext, 'utf8')
       .trim()
       .split(/\r?\n/)
       .map(JSON.parse);
-  const run = JSON.parse(readFileSync(join(folder, 'SS11-active.json')));
+  const run = JSON.parse(readFileSync(join(folder, game + '-active.json')));
   const tickets = lines(''),
     records = lines('.field');
   const executed = records.filter((t) => t.kind === 'executed'),
     actions = records.filter((t) => t.kind === 'action');
   const starts = records.filter((t) => t.kind === 'start');
-  assert.equal(run.code, 'SS11');
-  assert.deepEqual([run.mode, run.workers, run.cap], ['active', 1, 240]);
+  assert.equal(run.code, game);
+  assert.deepEqual([run.mode, run.workers, run.cap], ['active', 1, cap]);
   assert.deepEqual(tickets, run.audit.events);
   assert.deepEqual(
     tickets.map((t) => t.ref),

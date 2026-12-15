@@ -132,6 +132,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09G](rs09g/README.md) · SIC actif retrouve 29 des 31 crédits des pilotes (93,5 %) sur une même révision et 5 autres sur SS15. À niveaux communs, 1375 gestes contre 1358. Les écarts restants sont SS10 L8 et SS13 L5. Le générateur ouvre 23/28 cohérences sur ces sept parcours. Les calculs partagés restent à 10/32. Le calcul de relève distingue six interruptions sur les archives de HANO.
 
+[RS-09H](rs09h/README.md) · SS10 retrouve huit crédits depuis L1 en 563 gestes. Les 410 premiers sont conservés. Au L8, 153 gestes dont 25 sélections et cinq dépôts contrôlés. Les deux premiers rendent chacun le suivant réalisable sans réduire la distance aux buts. La parité avec le pilote est obtenue sous 160, le plafond de 150 reste ouvert. Les versions successives couvrent 30 des 31 crédits historiques, le bilan figé de G en couvre 29.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

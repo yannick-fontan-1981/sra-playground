@@ -10,7 +10,7 @@ const hook = registerHooks({
         ...mod,
         source:
           String(mod.source) +
-          '\nexport {fresh,restoreRoles,decode,learnDirectionalExchange,prepareReflectedExchange,relayPose,relayAgreement,encode,decodeCell,relayReflectors,resumeControlledExchange,unplannedMaterialLoss};',
+          '\nexport {fresh,restoreRoles,decode,learnDirectionalExchange,prepareSeparatedAccess,prepareReflectedExchange,relayPose,relayAgreement,encode,decodeCell,relayReflectors,resumeControlledExchange,unplannedMaterialLoss};',
       };
     if (url.endsWith('/sic/inner-voice-joint-assignments.ts')) {
       const s = String(mod.source),
@@ -37,7 +37,7 @@ export const x = await import('../../../../src/sic/observed-actor-composition.ts
 export const review = await import('../../../../src/sic/relay-maintenance.ts');
 hook.deregister();
 
-export function sceneFrom(frame, variant = 0) {
+export function sceneFrom(frame, variant = 0, adapt) {
   const { o, shape, transfer: memory, compact, remaining } = structuredClone(frame);
   let rows = compact.map((s) => [...s].map((c) => parseInt(c, 16)));
   const {
@@ -75,6 +75,7 @@ export function sceneFrom(frame, variant = 0) {
     shape.floor = ink(shape.floor);
     shape.backing = ink(shape.backing);
     const stamp = (s) => s && s.replace(/sra-v6-[^:]+/, 'variant-' + variant);
+    adapt?.({ memory, stamp, glyph, color, transform, action });
     memory.directions = memory.directions.map((d) => ({
       ...d,
       action: action(d.action),
@@ -129,11 +130,11 @@ export function sceneFrom(frame, variant = 0) {
   return { o, shape, h, memory: h.transfer, scene, remaining, rows, cell, action, ink };
 }
 
-export async function decide(f, omit) {
+export async function decide(f, omit, reader = x.prepareReflectedExchange) {
   const { scene, h, o, remaining } = f;
   globalThis.withdrawRule = omit;
   try {
-    await x.prepareReflectedExchange(scene, h, o, remaining);
+    await reader(scene, h, o, remaining);
   } finally {
     delete globalThis.withdrawRule;
   }
