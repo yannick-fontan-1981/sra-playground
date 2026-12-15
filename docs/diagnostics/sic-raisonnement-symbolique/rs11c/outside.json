@@ -1,0 +1,96 @@
+[
+  {
+    "cell": 516,
+    "turn": 2,
+    "action": "ACTION3",
+    "observed": "closed",
+    "kept": [
+      "all/330",
+      "all/328/330"
+    ],
+    "ifReversed": [
+      "all/328",
+      "atLeast/1"
+    ]
+  },
+  {
+    "cell": 516,
+    "turn": 3,
+    "action": "ACTION4",
+    "observed": "closed",
+    "kept": [
+      "all/330",
+      "all/328/330"
+    ],
+    "ifReversed": []
+  },
+  {
+    "cell": 516,
+    "turn": 4,
+    "action": "ACTION4",
+    "observed": "closed",
+    "kept": [
+      "all/328/330"
+    ],
+    "ifReversed": [
+      "all/330"
+    ]
+  },
+  {
+    "cell": 516,
+    "turn": 6,
+    "action": "ACTION4",
+    "observed": "open",
+    "kept": [
+      "all/328/330"
+    ],
+    "ifReversed": []
+  },
+  {
+    "cell": 653,
+    "turn": 2,
+    "action": "ACTION3",
+    "observed": "closed",
+    "kept": [
+      "all/330",
+      "all/328/330"
+    ],
+    "ifReversed": [
+      "all/328",
+      "atLeast/1"
+    ]
+  },
+  {
+    "cell": 653,
+    "turn": 3,
+    "action": "ACTION4",
+    "observed": "closed",
+    "kept": [
+      "all/330",
+      "all/328/330"
+    ],
+    "ifReversed": []
+  },
+  {
+    "cell": 653,
+    "turn": 4,
+    "action": "ACTION4",
+    "observed": "closed",
+    "kept": [
+      "all/328/330"
+    ],
+    "ifReversed": [
+      "all/330"
+    ]
+  },
+  {
+    "cell": 653,
+    "turn": 6,
+    "action": "ACTION4",
+    "observed": "open",
+    "kept": [
+      "all/328/330"
+    ],
+    "ifReversed": []
+  }
+]
