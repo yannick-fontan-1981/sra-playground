@@ -1,4 +1,5 @@
 import { periodicHistories, compatiblePhases, compareHistories } from './inner-voice-histories.ts';
+import { orderedRoles } from './inner-voice-cadence.ts';
 import { expectationFor } from './expected-coherences.ts';
 
 export type TimeWindow = { start: number; end: number; phases?: readonly (boolean | null)[] };
@@ -65,6 +66,7 @@ export function observedTrack(history: readonly string[], source: string, maxPer
     if (!question || !retained.some((candidate) => candidate.length === period)) continue;
     const phases = compatiblePhases(values, history);
     const prediction = compareHistories(phases, (phase) => values[(phase + 1) % period]);
-    if (prediction.status === 'common' && prediction.value === values[0]) return { period, question };
+    if (prediction.status === 'common' && prediction.value === values[0])
+      return { period, question, roles: orderedRoles(values) };
   }
 }

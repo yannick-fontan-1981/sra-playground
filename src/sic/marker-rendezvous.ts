@@ -1,6 +1,6 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { markerArrival, type MarkerCycle } from './marker-arrival.ts';
+import { markerArrival, recallTrack, type MarkerCycle } from './marker-arrival.ts';
 import type { Delay } from './inner-voice-scheduled-route.ts';
 import { updateMarkerTrack, markerDirections, readCounter, readPreparationBlocks } from './observed-marker-field.ts';
 
@@ -12,6 +12,7 @@ export type RendezvousField = { epoch: number; scene: Scene; at: NativePoint; hi
   prepared: { at: NativePoint; kind: 'fixed' | 'mobile' } | null; mobileAcquired?: true };
 export type RendezvousStep = { command: NativeCommand; landing: NativePoint | null; at: NativePoint;
   target: NativePoint; kind: 'fixed' | 'mobile' | 'observe'; finish?: true; window?: true;
+  cadenceUse?: ReturnType<typeof recallTrack>;
   timing?: { turns: number; markerNext: NativePoint; delay?: Delay; fixedTurns?: number } };
 type Readout = { inferred?: true; at: NativePoint; moving: NativePoint | null; counter: string[]; prepared: number };
 type Return = { kind: 'moved' | 'waited' | 'tested' | 'prepared' | 'acquired' | 'contradicted'; observed: Readout | null };
@@ -104,7 +105,7 @@ function read(field: RendezvousField, rows: NativeRows): Readout | null {
     prepared: different(field.initialPreparation, measureBlocks(scene.preparation, rows)) };
 }
 
-export function nextRendezvousStep(field: RendezvousField, rows: NativeRows, inputs: readonly NativeCommand[], remaining: number): RendezvousStep | null {
+export function nextRendezvousStep(field: RendezvousField, rows: NativeRows, inputs: readonly NativeCommand[], remaining: number, source?: string): RendezvousStep | null {
   const current = read(field, rows);
   const press = inputs.find(input => input.action_ref === 'ACTION5');
   if (!press || !current || field.stopped || field.count >= 96 || !same(current.at, field.at) || different(current.counter, field.counter)) return null;
@@ -120,14 +121,18 @@ export function nextRendezvousStep(field: RendezvousField, rows: NativeRows, inp
   });
   const planning = { at: field.at, sites, remaining: Math.min(remaining, 96 - field.count) };
   const staticRoute = fixed.size ? markerArrival({ ...planning, moves, fixed }) : null;
-  const cycle = field.cycle;
-  const mobileRoute = cycle && !field.mobileAcquired && current.moving && same(current.moving, cycle.positions[cycle.phase]!)
+  const original=field.cycle;
+  const aligned=!!(original && current.moving && original.positions[original.phase] && same(current.moving, original.positions[original.phase]!));
+  const cadenceUse=original && source!==undefined && !field.mobileAcquired ? recallTrack(original,source,aligned) : undefined;
+  const cycle=source===undefined || cadenceUse ? original : null;
+  const mobileRoute = cycle && !field.mobileAcquired && aligned
     ? markerArrival({ ...planning, cycle, moves: [...moves, { command: press, x: 0, y: 0 }] }) : null;
   const mobile = mobileRoute && (!staticRoute || mobileRoute.depth < staticRoute.depth);
   const selected = mobile ? mobileRoute : staticRoute;
   if (selected && selected.depth + 2 <= remaining) return { ...(selected.first ?? { command: press, landing: null }),
     at: field.at, target: selected.at, kind: mobile ? 'mobile' : 'fixed',
     ...(mobile && selected.depth === 0 ? { window: true } : {}),
+    ...(mobile && cadenceUse ? {cadenceUse} : {}),
     ...(mobile && cycle ? { timing: { turns: selected.depth, markerNext: cycle.positions[(cycle.phase + 1) % cycle.positions.length]!,
       ...(selected.delay ? { delay: selected.delay } : {}), ...(staticRoute ? { fixedTurns: staticRoute.depth } : {}) } } : {}) };
   return !cycle && current.moving && remaining > 1 ? { command: press, landing: null, at: field.at, target: current.moving, kind: 'observe' } : null;
