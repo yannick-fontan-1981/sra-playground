@@ -10,6 +10,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10I · P15 et le maintien d’un accès](../rs10i/README.md) · Sur SS05, le moteur projette la libération d’un appui puis compare deux états d’une ouverture en gardant les autres chemins disponibles. Le test de C25 reste une possibilité quand le risque suffit à renoncer à l’expérience.
 
+[RS-10J · P13, P27 et P07](../rs10j/README.md) · Une charge devient un support. Deux fonctions restent à couvrir. Après retour vérifié, le retrait de la direction seule modifie le premier choix qui en dépend. Les trois écarts de coût sont de +1, −7 et −3 gestes avec la mémoire complète.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

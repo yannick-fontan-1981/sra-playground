@@ -1,6 +1,6 @@
 import { registerHooks } from 'node:module';
 import assert from 'node:assert/strict';
-import './observer.mjs';
+if (process.env.RS_GEOMETRY) await import('./observer.mjs');
 export function transform(view) {
   assert.ok(['rotation', 'recode'].includes(view));
   const rotate = view === 'rotation';

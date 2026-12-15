@@ -110,5 +110,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10G · Table des 28 cohérences et des 32 principes](../rs10g/BILAN.md) · 111 jeux et 720 crédits en 19 558 gestes. 25 ouvertures avant décision, 10 cohérences liées, 5 sensibles aux retraits. 30 calculs observés. Les colonnes historiques de 06M sont conservées.
 - [10H · C08, C25, C13 et P32](../rs10h/README.md) · SS10 L2 coûte 61 gestes avec les appuis vérifiés et 85 en retirant le lien de C25 pendant la comparaison. P07 conserve la fermeture après une annulation. Deux changements de vue conservent le coût de 61.
 - [10I · C08, C25, C13 et P15](../rs10i/README.md) · Une ouverture reste-t-elle nécessaire après la libération de son appui ? SS05 conserve huit crédits. Le retrait du lien en miroir coûte le premier crédit.
+- [10J · C04, C26, C17, P13, P27 et P07](../rs10j/README.md) · Préserver les possibilités après une transformation. Coût mesuré de la direction réemployée à undo égal sur trois variantes de SS05.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

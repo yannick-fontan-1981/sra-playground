@@ -270,7 +270,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10I · Conserver une ouverture nécessaire](rs10i/README.md)** · SS05 garde 8 crédits en 393 gestes. C08, C25 et C13 passent par le même calcul de libération que sur SS10. P15 vérifie si un autre accès subsiste. Retirer le lien en miroir coûte le crédit L1. La vue transposée reste bloquée à la première transformation.
 
-**Priorité · RS-10J** · C04, C17, P13, P27 et P07. Quand la première expérience transforme une charge en support, suivre l’autre charge, comparer son utilité aux besoins visibles et déterminer si un retour préserverait une connaissance. Vérifier la vue transposée de SS05 depuis L1, des témoins sans déficit et le premier geste après le retour.
+**[RS-10J · Éprouver le réemploi après annulation](rs10j/README.md)** · SS05 transposé obtient le crédit L1 en 38 gestes contre un arrêt à 44. C04, C08, C26, C17 et C24 déterminent ensemble ce retour. P13, P27 et P07 arbitrent et conservent la preuve. À undo constant, la mémoire change le coût de +1, −7 et −3 sur les trois variantes. Huit niveaux ordinaires inchangés.
+
+**Priorité · RS-10K** · Reprendre PRSM et la première bibliothèque de cohérences. Faire dépendre le choix de la source à interroger et de la réponse des relations visibles, de la progression et des preuves encore valides. Éprouver C01, C10, C24 et C27, P05 et P20, isoler les cas où une autre information change l’action et rechercher un second lecteur.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
