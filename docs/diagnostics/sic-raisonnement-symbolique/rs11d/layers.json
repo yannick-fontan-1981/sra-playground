@@ -1,0 +1,185 @@
+[
+  {
+    "name": "base",
+    "ref": "ee5a5514b646eb87",
+    "grid": {
+      "pitch": 5,
+      "x": 2,
+      "y": 1,
+      "floor": 1,
+      "cols": 12,
+      "rows": 12
+    },
+    "tiles": [
+      [
+        "ebcbe",
+        "cbcbc",
+        "cc0cc",
+        "ccccc",
+        "eccce"
+      ],
+      [
+        "1ccc1",
+        "c575c",
+        "c777c",
+        "cb7bc",
+        "1bcb1"
+      ]
+    ],
+    "actors": [
+      257,
+      323
+    ],
+    "targets": [
+      201,
+      579
+    ]
+  },
+  {
+    "name": "move-switch",
+    "ref": "e5d825ad1051f6f3",
+    "grid": {
+      "pitch": 5,
+      "x": 2,
+      "y": 1,
+      "floor": 1,
+      "cols": 12,
+      "rows": 12
+    },
+    "tiles": [
+      [
+        "ebcbe",
+        "cbcbc",
+        "cc0cc",
+        "ccccc",
+        "eccce"
+      ],
+      [
+        "1ccc1",
+        "ccccc",
+        "ccccc",
+        "cbcbc",
+        "1bcb1"
+      ]
+    ],
+    "actors": [
+      257,
+      323,
+      450
+    ],
+    "targets": [
+      201,
+      579
+    ]
+  },
+  {
+    "name": "move-actor",
+    "ref": "e5d904a7a9e665cb",
+    "grid": {
+      "pitch": 5,
+      "x": 2,
+      "y": 1,
+      "floor": 1,
+      "cols": 12,
+      "rows": 12
+    },
+    "tiles": [
+      [
+        "ebcbe",
+        "cbcbc",
+        "cc0cc",
+        "ccccc",
+        "eccce"
+      ],
+      [
+        "11111",
+        "15751",
+        "17771",
+        "1e7e1",
+        "1e1e1"
+      ]
+    ],
+    "actors": [
+      257,
+      323,
+      386
+    ],
+    "targets": [
+      201,
+      579
+    ]
+  },
+  {
+    "name": "visible-target",
+    "ref": "1c6b47070ca4482f",
+    "grid": {
+      "pitch": 5,
+      "x": 2,
+      "y": 1,
+      "floor": 1,
+      "cols": 12,
+      "rows": 12
+    },
+    "tiles": [
+      [
+        "1bcb1",
+        "cbcbc",
+        "cc0cc",
+        "ccccc",
+        "1ccc1"
+      ],
+      [
+        "1ccc1",
+        "c575c",
+        "c777c",
+        "cb7bc",
+        "1bcb1"
+      ]
+    ],
+    "actors": [
+      257,
+      323
+    ],
+    "targets": [
+      201,
+      385,
+      579
+    ]
+  },
+  {
+    "name": "no-grip",
+    "ref": "3fb72ded03c68f9e",
+    "grid": {
+      "pitch": 5,
+      "x": 2,
+      "y": 1,
+      "floor": 1,
+      "cols": 12,
+      "rows": 12
+    },
+    "tiles": [
+      [
+        "ebcbe",
+        "cbcbc",
+        "cc0cc",
+        "ccccc",
+        "eccce"
+      ],
+      [
+        "1ccc1",
+        "c575c",
+        "c777c",
+        "c575c",
+        "1ccc1"
+      ]
+    ],
+    "actors": [
+      257,
+      323
+    ],
+    "targets": [
+      201,
+      579
+    ]
+  }
+]

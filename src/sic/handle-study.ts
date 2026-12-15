@@ -40,6 +40,7 @@ import {
 import { readNetwork } from './handle-network.ts';
 import { readCircuit, type Transfer } from './handle-circuit.ts';
 export type HandleStudy = {
+  joint?: import('./inner-voice-proof-transfer.ts').Schema;
   transfer?: Transfer;
   access?: AccessStudy;
   linked?: Linked;
@@ -73,6 +74,12 @@ export type HandleStudy = {
   suspended?: true;
 };
 export type HandleStep = {
+  assignment?: import('./inner-voice-support-trials.ts').Allocation & {
+    team: number;
+    carriers: number[];
+    law: string;
+  };
+  pressures?: import('./pressure-hypotheses.ts').PressureTest[];
   trial?: Parameters<typeof import('./inner-voice-refutations.ts').adjudicate>[0];
   predictions?: import('./inner-voice-rivals.ts').Forecast[];
   activation?: boolean;
@@ -104,7 +111,7 @@ export function startHandles(
   rows: NativeRows,
   o: NativeObservation,
   policy: HandlePolicy,
-  prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact' | 'teams' | 'transfer'>,
+  prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact' | 'teams' | 'transfer' | 'joint'>,
 ) {
   const origin = o.observation_ref;
   const scanned = readHandleScene(rows, origin, policy);
@@ -176,6 +183,7 @@ export function startHandles(
   if (prior && commands.every((v, i) => v === prior.commands[i])) {
     m.known = structuredClone(prior.known);
     m.teams = structuredClone(prior.teams);
+    if (prior.joint) m.joint = structuredClone(prior.joint);
     if (prior.transfer && prior.interact === m.interact) m.transfer = structuredClone(prior.transfer);
     if (m.interact && prior.interact === m.interact) m.changes = structuredClone(prior.changes);
   }

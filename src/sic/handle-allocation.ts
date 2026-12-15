@@ -62,11 +62,17 @@ function estimate(m: HandleStudy, ground: Set<number>, pair: number[]) {
     return best;
   };
 }
-function carry(m: HandleStudy, p: Pose, ground: Set<number>, pair: number[]) {
+export function carry(
+  m: HandleStudy,
+  p: Pose,
+  ground: Set<number>,
+  pair: number[],
+  transfer = m.access!.network?.transfer,
+) {
   const src = pair.find((n) => occupied(p, n)),
     dst = pair.find((n) => !occupied(p, n));
   if (src === undefined || dst === undefined) return;
-  const transfer = m.access!.network!.transfer;
+  if (!transfer) return;
   if (m.rejected.includes([p.active, ...p.actors, -1, ...p.bodies].join() + '/' + transfer.input)) return;
   const attached = p.actors.includes(src)
     ? []
@@ -79,7 +85,7 @@ function carry(m: HandleStudy, p: Pose, ground: Set<number>, pair: number[]) {
   if (
     !all.every((n) => ground.has(n)) ||
     new Set(all).size !== all.length ||
-    !feasible(m, p, after) ||
+    (!!m.access!.network && !feasible(m, p, after)) ||
     m.marks.some((t) => after.bodies.includes(after.bodies[t.index]! + t.direction))
   )
     return;

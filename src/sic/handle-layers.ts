@@ -4,6 +4,54 @@ import type { HandleStudy, Pose, Contact } from './handle-study.ts';
 type Prior = Pick<HandleStudy, 'known' | 'changes' | 'interact'>;
 type Grid = HandleScene['grid'];
 
+// A held tip may be in front of a station. Learn its foreground from
+// contact away from the station before interpreting a missing segment.
+type Pigment = { ink: number; source: string };
+type Tints = Record<string, Pigment | null>;
+const shapeKey = (t: Contact) => t.index + ':' + t.pattern;
+export function observeGrip(m: HandleStudy, p: Pose, rows: NativeRows, source: string) {
+  const table: Tints = (m.access!.tints ??= {});
+  for (const t of m.marks) {
+    const at = p.bodies[t.index]! + t.direction;
+    if (!p.actors.includes(at) || m.surfaces.some((s) => s.at === at)) continue;
+    const v = tile(rows, m.grid, at),
+      tip = patternPixels(t.pattern, m.grid.pitch, t.direction);
+    const ink = v[tip[0]!]!;
+    if (
+      tip.length < 2 ||
+      ink < 0 ||
+      ink === m.ink ||
+      ink === m.grid.floor ||
+      ink === m.colors[t.index] ||
+      !tip.every((j) => v[j] === ink)
+    )
+      continue;
+    const key = shapeKey(t),
+      seen = table[key];
+    if (seen === undefined) table[key] = { ink, source };
+    else if (seen && seen.ink !== ink) table[key] = null;
+  }
+}
+export function readStation(m: HandleStudy, p: Pose, rows: NativeRows, surface: Surface) {
+  const seen = tile(rows, m.grid, surface.at);
+  const { mask, pattern } = surface;
+  const marks = m.marks.filter(
+    (t) => p.actors.includes(surface.at) && p.bodies[t.index]! + t.direction === surface.at,
+  );
+  if (mask.every((v, j) => pattern[j] !== '1' || seen[j] === v)) return { evidence: [] as string[] };
+  if (marks.length !== 1) return;
+  const grip = marks[0]!,
+    prior = m.access!.tints?.[shapeKey(grip)];
+  if (!prior) return;
+  const tip = patternPixels(grip.pattern, m.grid.pitch, grip.direction);
+  if (!tip.every((j) => seen[j] === prior.ink) || !tip.some((j) => pattern[j] === '0')) return;
+  const stencil = mask.flatMap((_, j) => (pattern[j] === '1' ? [j] : []));
+  const altered = stencil.filter((j) => mask[j] !== seen[j]);
+  if (altered.length * 2 > stencil.length || altered.some((j) => !tip.includes(j))) return;
+  if (tip.some((j) => pattern[j] === '1' && !altered.includes(j))) return;
+  return { evidence: [prior.source] };
+}
+
 export function tile(rows: NativeRows, g: Grid, n: number) {
   const [x, y] = handlePoint(g, n),
     r = g.pitch >> 1;

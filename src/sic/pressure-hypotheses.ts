@@ -95,11 +95,17 @@ function sample(sites: number[], state: RelayState, open: boolean, ref: string):
 // This ranker only applies to the task of sustaining a proven conjunction.
 // Other rules keep their own forecast. Lack of evidence leaves ordinary
 // search available. Never assert that an untried combination succeeded.
-export function crossingRoles(group: PressureGroup, cell: number, state: RelayState, source: string) {
+export function crossingRoles(
+  group: PressureGroup,
+  cell: number,
+  state: RelayState,
+  source: string,
+  learned?: import('./inner-voice-proof-transfer.ts').Schema,
+) {
   const rule = group.live.length === 1 ? group.live[0] : undefined;
   if (!rule || rule.inverse) return;
   if (rule.count !== group.sites.length) return rule.sites;
-  const evidence = explainJointCondition(String(cell), group.sites, group.samples);
+  const evidence = explainJointCondition(String(cell), group.sites, group.samples, learned);
   if (evidence.status !== 'verified') return;
   const roles = evidence.required.map((t) => t.role);
   const missing = roles.filter((c) => !weighted(state, c));

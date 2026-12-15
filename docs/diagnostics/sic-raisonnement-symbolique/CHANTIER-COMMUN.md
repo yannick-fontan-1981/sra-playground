@@ -2,6 +2,12 @@
 
 **Feuille de route commune mise à jour le 15 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
+## Engagement de recherche pour chaque étape
+
+Avant de modifier le moteur, nommer la capacité visée et la première décision qui permet de l’éprouver. Partir des 28 cohérences présupposées et des 32 principes. Relier chaque modification à au moins un axe du tableau ci-dessous, y compris quand le point de départ est une difficulté de perception ou de déplacement.
+
+Dans le bilan, distinguer ce que la BCA propose, ce qu’Inner Voice compare, le principe qui modifie l’action, ce qui se transfère par l’explication et ce que le Resolution Summary compose réellement. Indiquer les axes inchangés. Retirer une preuve et chercher ce qui change dans le choix, le contrôle ou le résultat. Conserver les échecs et les cas où une règle directe fait aussi bien. Un crédit seul ne suffit pas à attribuer un progrès. Les vérifications de livraison restent séparées du bilan scientifique.
+
 ## Cap de recherche après RS-09G
 
 [État scientifique](rs09g/POINT-SCIENTIFIQUE.md) · [Comparaison sur sept parcours](rs09g/README.md) · [Prochain test sur le rôle des appuis intermédiaires](rs09h/PROTOCOLE.md)
@@ -310,7 +316,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-11C · Deux circuits sous des prises](rs11c/README.md)** · HDL2 L4 en 50 gestes après les 97 précédents. La superposition laisse voir la prise jaune et permet d’attribuer les trois cibles. C19 et C25 règlent la relève. P26 intervient sur 21 retours du L2 au L4. Les huit décisions de pression de SS15 L5 sont retrouvées. Deux variantes aboutissent et une troisième expose un refus au retour du porteur.
 
-**Priorité · RS-11D** · Composer plusieurs conditions sur un passage large et viser HDL2 L5 depuis L1. [Première décision perdue](rs11c/next.json) · Le lecteur traite deux appuis ou trois cellules de porte, mais leur combinaison ne produit aucune proposition. C23 propose la condition commune. C13 départage les appuis à partir du changement observé sur chaque cellule. P26 révise seulement la prévision contredite. C07 et P18 répartissent porteurs et appuis dans le temps. Réutiliser l’explication de nécessité vérifiée sur SS15, contrôler les 147 premiers gestes et la troisième variante du L4. Pour cette variante, exiger une empreinte de poignée apprise qui explique exactement les deux pixels de station masqués. Refuser aussi un changement inexpliqué du contour.
+**[RS-11D · Une condition commune, trois sorties vérifiées](rs11d/README.md)** · HDL2 L5 en 55 gestes après les 147 précédents. C23 suggère une synchronisation. C07 et P18 gardent deux porteurs disponibles pendant les essais. P29 et l’EBG vérifient le rôle de chaque appui. P26 conserve les prévisions valides si une seule sortie contredit le groupe. Les explications de SS15 et HDL2 se transfèrent sur observations. Sans la mémoire du L2, les contrastes locaux suffisent. [Tableau par niveau](rs11d/TABLEAU.md).
+
+**Priorité · RS-11E** · Quand deux motifs se superposent, quelles relations visibles justifient de supposer un objet masqué et quelle action pourrait le vérifier ? [Première image du L6](rs11d/next.json) · Le lecteur ne distingue que deux acteurs et deux cibles pour trois charges. Aucune action proposée. Partir des fragments discriminants communs (C01) et de leur provenance (C24) pour former plusieurs lectures, de C13 pour choisir une observation qui les distingue, de P24 pour maintenir les histoires compatibles et de P26 pour retirer seulement celle qui échoue. Chercher un contre-exemple sans objet caché et un transfert hors de la salle. Viser HDL2 L6 en continu avec contrôle des 202 gestes. Mesurer séparément la composition d’une explication à partir des faits.
 
 **Suite maintenue · HDLE L6** · Expliquer la contradiction du premier geste du L6, vérifier la possible superposition d'un corps et d'une station. Distinguer choix de la prise, rôle des partenaires et information manquante. Étendre le transfert actif des contraintes d'occupation à une autre famille et retirer les calculs spécialisés à parité démontrée. Vérifier le parcours depuis le L1 et les cinq crédits déjà acquis.
 

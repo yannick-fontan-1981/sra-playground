@@ -1,0 +1,242 @@
+[
+  {
+    "name": "adjacent",
+    "terrain": {
+      "wall": 13,
+      "floor": 10,
+      "visible": [
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18
+      ],
+      "rim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        14,
+        15,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "events": {
+      "firstPush": [
+        2,
+        "ACTION3"
+      ],
+      "transport": 35,
+      "carried": 35,
+      "transit": 41
+    },
+    "commands": [
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 9,
+          "y": 48
+        }
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 43
+        }
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 39,
+          "y": 43
+        }
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 44,
+          "y": 38
+        }
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION5"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION5"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      }
+    ],
+    "verified": true,
+    "concealed": [
+      {
+        "site": 136,
+        "i": 16,
+        "from": 9,
+        "to": 4
+      },
+      {
+        "site": 136,
+        "i": 18,
+        "from": 9,
+        "to": 4
+      }
+    ],
+    "resumed": 41,
+    "witness": "adjacent/9/b4a9beee25f96e82",
+    "transferred": true,
+    "returns": [
+      "change/454",
+      "change/454",
+      "change/454",
+      "change/259",
+      "change/stable",
+      "change/259",
+      "change/454",
+      "change/454",
+      "change/259",
+      "change/stable"
+    ]
+  }
+]
