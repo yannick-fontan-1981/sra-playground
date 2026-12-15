@@ -1,0 +1,72 @@
+{
+  "hash": "boundary/954bbad9ff37f403",
+  "prior": {
+    "pattern": "0000001110010100111000000",
+    "input": "ACTION5",
+    "subject": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:3c11d8fbcd20cf4d",
+    "cargo": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:42:frame:68c8b1d42f47c561"
+  },
+  "initialPlan": null,
+  "test": "ACTION5",
+  "source": {
+    "active": 0,
+    "actors": [
+      259,
+      327,
+      329
+    ],
+    "bodies": [
+      323,
+      328
+    ]
+  },
+  "predictions": [
+    {
+      "bodies": [
+        323,
+        328
+      ],
+      "actors": [
+        259,
+        327,
+        329
+      ]
+    },
+    {
+      "bodies": [
+        328,
+        323
+      ],
+      "actors": [
+        264,
+        322,
+        324
+      ]
+    }
+  ],
+  "observed": {
+    "bodies": [
+      328,
+      323
+    ],
+    "actors": [
+      264,
+      322,
+      324
+    ]
+  },
+  "ref": "experiment/a41cae15d6370343",
+  "verified": [
+    {
+      "bodies": [
+        328,
+        323
+      ],
+      "actors": [
+        264,
+        322,
+        324
+      ]
+    }
+  ]
+}

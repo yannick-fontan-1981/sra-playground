@@ -1,0 +1,245 @@
+{
+  "actions": [
+    48,
+    41
+  ],
+  "plans": [
+    22,
+    18
+  ],
+  "changes": [
+    {
+      "proof": 1,
+      "entered": 6,
+      "replaced": 13,
+      "transit": 23,
+      "carried": 41
+    },
+    {
+      "proof": 10,
+      "entered": 15,
+      "carried": 19
+    }
+  ],
+  "mismatches": [
+    34
+  ],
+  "contacts": [
+    {
+      "n": 2,
+      "occupants": {
+        "516": "actor"
+      },
+      "open": false,
+      "live": 2
+    },
+    {
+      "n": 3,
+      "occupants": {},
+      "open": false,
+      "live": 2
+    },
+    {
+      "n": 8,
+      "occupants": {
+        "130": "weight"
+      },
+      "open": false,
+      "live": 1
+    },
+    {
+      "n": 10,
+      "occupants": {
+        "130": "weight",
+        "516": "actor"
+      },
+      "open": true,
+      "live": 1
+    },
+    {
+      "n": 27,
+      "occupants": {
+        "130": "weight"
+      },
+      "open": false,
+      "live": 1
+    },
+    {
+      "n": 37,
+      "occupants": {},
+      "open": false,
+      "live": 1
+    }
+  ],
+  "removals": [
+    {
+      "turn": 11,
+      "drop": 2,
+      "actual": 1,
+      "alternative": 0
+    },
+    {
+      "turn": 11,
+      "drop": 8,
+      "actual": 1,
+      "alternative": 0
+    },
+    {
+      "turn": 11,
+      "drop": "proof",
+      "actual": 1,
+      "alternative": 0
+    },
+    {
+      "turn": 11,
+      "drop": "transfer",
+      "actual": 1,
+      "alternative": 1
+    },
+    {
+      "turn": 12,
+      "drop": "grip@34",
+      "actual": 5,
+      "alternative": 1
+    },
+    {
+      "turn": 12,
+      "drop": "grip@56",
+      "actual": 5,
+      "alternative": 3
+    },
+    {
+      "turn": 17,
+      "drop": 2,
+      "actual": 2,
+      "alternative": 0
+    },
+    {
+      "turn": 17,
+      "drop": 8,
+      "actual": 2,
+      "alternative": 0
+    },
+    {
+      "turn": 17,
+      "drop": "proof",
+      "actual": 2,
+      "alternative": 0
+    },
+    {
+      "turn": 17,
+      "drop": "transfer",
+      "actual": 2,
+      "alternative": 6
+    },
+    {
+      "turn": 19,
+      "drop": 2,
+      "actual": 1,
+      "alternative": 0
+    },
+    {
+      "turn": 19,
+      "drop": 8,
+      "actual": 1,
+      "alternative": 0
+    },
+    {
+      "turn": 19,
+      "drop": "proof",
+      "actual": 1,
+      "alternative": 0
+    },
+    {
+      "turn": 19,
+      "drop": "transfer",
+      "actual": 1,
+      "alternative": 0
+    }
+  ],
+  "transfer": [
+    {
+      "cell": 516,
+      "sites": [
+        328,
+        330
+      ],
+      "necessary": 2,
+      "cuts": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "retained": [
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "cell": 653,
+      "sites": [
+        328,
+        330
+      ],
+      "necessary": 2,
+      "cuts": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "retained": [
+        2,
+        2,
+        1,
+        1
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "after": 11,
+      "held": [
+        8,
+        13,
+        14,
+        18
+      ],
+      "selected": false
+    },
+    {
+      "after": 12,
+      "held": [
+        8,
+        13,
+        14,
+        18
+      ],
+      "selected": true
+    }
+  ],
+  "cuts": [
+    1,
+    1,
+    0
+  ],
+  "resources": {
+    "allowed": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "holding": 130,
+    "transported": 323
+  }
+}
