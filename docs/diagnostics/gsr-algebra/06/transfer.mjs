@@ -23,7 +23,7 @@ function context([x,y,r,b],frame,input) {
 }
 const displacement=(a,b)=>JSON.stringify([b[0]-a[0],b[1]-a[1]]);
 
-export function tracker(tracking, inspect) {
+export function tracker(tracking, inspect, {evaluate = (h,q,b) => forecast(h,q,b), measured} = {}) {
   const locate=tracking?.locate ?? unique;
   let subject, history=[],scope,revision=0;
   const reset=()=>{subject=undefined;history=[];tracking?.reset();};
@@ -41,7 +41,7 @@ export function tracker(tracking, inspect) {
       inspect?.(box,role);
       const before=directional && box ? context(box,board.frame,input) : undefined;
       const query={command:'direction',role,scope,asOf:revision};
-      const fit=before && forecast(tracking?.examples?.(history,box.join(),input)??history,query,before);
+      const fit=before && evaluate(tracking?.examples?.(history,box.join(),input)??history,query,before,box);
       const answers=fit?.value.answers??[];
       const plan=before && compose(source,{x:box[0],y:box[1]},[{
         input,when:{},preserve:[],evidence:answers.flatMap(a=>a.sources??[]),
@@ -89,6 +89,7 @@ export function tracker(tracking, inspect) {
             ...(tracking?.examples?{origin:start.join()}:{}),
             before:context(start,board.frame,input),outcome:displacement(start,right.get(subject))};
           jump=tracking?.discontinuous?.(history,sample);
+          measured?.(id,start,right.get(subject));
           history.push(sample);
           history=history.slice(-limits.history);
         }

@@ -1,11 +1,14 @@
 // Preload in the chronological runner's child only. The journal contains public
 // frames and ticket links. No policy, game or solver state is changed.
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { V6AgentService } from '../../../../src/runtime/v6-agent-service.ts';
 import { tracker } from './transfer.mjs';
 
 if (process.env.SIC_REPLAY_CHILD === '1') {
   const permanent = process.env.GSR_GRID_TRACKING === 'permanence';
+  const path = permanent && process.env.GSR_PROCEDURE_MODEL;
+  const procedure = path && (await import('../07/reader.mjs')).reader;
+  const model = path && JSON.parse(readFileSync(path,'utf8'));
   const tracking = permanent ? (await import('../../../../src/sic/algebra/grid-permanence.ts')).gridPermanence
     : process.env.GSR_GRID_TRACKING === '1'
     ? (await import('../../../../src/sic/algebra/grid-tracking.ts')).gridTracking : undefined;
@@ -16,7 +19,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
     const response = await handle.call(this,op,signal);
     const board = op.observation ?? prior?.board;
     const ticket = response.ticket;
-    const reader = prior?.reader ?? tracker(tracking?.());
+    const reader = prior?.reader ?? (procedure ? procedure(model) : tracker(tracking?.()));
     if(op.type==='init' || (op.observation && op.type!=='advance'))reader.reset();
     if (op.type === 'advance') {
       if (!prior?.ticket || prior.ticket.id !== op.ticketId || !op.observation) throw Error('Unlinked return');

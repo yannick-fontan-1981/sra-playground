@@ -6,8 +6,13 @@ const read = path => readFileSync(new URL(path,import.meta.url));
 const {limits} = JSON.parse(read('../../../../tests/fixtures/gsr-algebra/protocol.json'));
 export const budget = {...limits,nodes:limits.assignmentNodes,pairs:28};
 
-export function forecast(history, query, before) {
-  const memory = episodes(history);
+export function forecast(history, query, before, observe) {
+  const recall = episodes(history);
+  const memory = q => {
+    const result = recall(q);
+    observe?.(q,result);
+    return result;
+  };
   const past = memory(query).trials.filter(t=>t.outcome !== undefined);
   const fit = induce(memory,query,budget);
   // Same warm-up and observations. The direct lookup memorizes the whole context.

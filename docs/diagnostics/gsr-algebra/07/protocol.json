@@ -1,0 +1,11 @@
+{
+  "reference":"297d46e0f87268467c6c3112c8c0c6998d4c9a60",
+  "training":["HDL2","HDL3","SS01"],
+  "transfer":["SS02","SS03","PORT","SS04"],
+  "controls":["RLAI","RSRV","PRSM"],
+  "trees":237,
+  "objective":"Minimize wrong endpoints, then operations. Abstain on disagreement. Never refit on transfer.",
+  "inputs":"Observed start and end of the last same-context movement retained by 06C, and current position. No target, displacement or level identifier.",
+  "novel":"The three input points together were absent in training. Count nonzero hits, errors, abstentions and improvement over copying separately.",
+  "decision":"Require identical forecasts, evidence, exceptions and limits for sharing. Count memory calls and rows separately. Point learning is diagnostic only. No policy changes."
+}

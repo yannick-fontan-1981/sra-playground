@@ -107,6 +107,9 @@ for (let r=0;r<4;r++) {
 const runs = JSON.parse(gunzipSync(read('../../sic-raisonnement-symbolique/rs10l/temoins.json.gz')));
 const score = (prediction,truth) => prediction===undefined?'abstain':prediction===truth?'right':'wrong';
 const totals = {additional:0, afterConflict:0, answeredAfterConflict:0, unrepresentable:0, identicalInputs:0};
+const audit = process.argv.includes('--compare-recalls') && await import('../07/reader.mjs');
+const counts = audit && audit.costs();
+const ask = audit ? (...args)=>audit.compare(counts,...args) : forecast;
 let example;
 for (const run of runs) {
   const prior = [];
@@ -115,7 +118,7 @@ for (const run of runs) {
     assert.ok(t.ref.endsWith(':frame:' + await publicFrameHash(frame)));
     const query = {scope:t.ref.split(':revision:')[0],asOf:before.revision,command:t.action,role:'acquired'};
     const features = contactFields(frame,[x,y]);
-    const {fit,value,direct,lookups} = forecast(prior,query,features);
+    const {fit,value,direct,lookups} = ask(prior,query,features);
     const feedback = run.returns[i];
     assert.equal(feedback.at,t.ref);
     const truth = feedback.review?.acquired;
@@ -153,4 +156,5 @@ for (const run of runs) {
 }
 assert.equal(totals.induced_right + totals.induced_wrong + totals.induced_abstain,132);
 assert.equal(totals.direct_right + totals.direct_wrong + totals.direct_abstain,132);
-console.log(JSON.stringify({table,scenes,PRSM:totals,example},null,2));
+if(audit) console.log(JSON.stringify({code:'PRSM',...counts}));
+else console.log(JSON.stringify({table,scenes,PRSM:totals,example},null,2));
