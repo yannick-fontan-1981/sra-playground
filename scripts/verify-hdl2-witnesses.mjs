@@ -62,12 +62,13 @@ function checkFrames(native, delivered, game, label) {
   if (native.frame.length > 1) report.frameContract.animatedObservations += 1;
 }
 
-function checkMilestone(milestone, game, beforeState, action) {
+function checkMilestone(milestone, game, beforeState, beforeGrips, action) {
   const state = game.engine.state;
   const level = game.engine.level;
   const plate = level.plates.find(item => item.x === 2 && item.y === 2);
   assert(plate, 'L1 replacement plate remains present');
   const weight = state.crates.find(crate => sameCell(crate, plate));
+  let exchangeEvidence;
   if (milestone.key === 'plate-replacement') {
     assert(weight && weight.id === 'g2', 'Extra pulling crate replaces the plate actor');
     assert(weight.handles.every(handle => handle.type === 'pull'), 'Extra crate keeps its pulling handles');
@@ -88,9 +89,27 @@ function checkMilestone(milestone, game, beforeState, action) {
     const previous = beforeState.actors.find(item => item.id === actor.id);
     assert(level.mechanisms.some(item => item.kind === 'exchange' && sameCell(item, previous)), 'Actor starts on an exchange station');
     assert(level.mechanisms.some(item => item.kind === 'exchange' && sameCell(item, actor)), 'Actor arrives on the other exchange station');
+    const departureGrips = beforeGrips.filter(grip => grip.actorId === actor.id);
+    assert.equal(Boolean(previous.released), false, 'Actor has not released its handle before Space');
+    assert(departureGrips.length > 0, 'Actor still grips a crate handle when solo exchange starts');
+    for (const grip of departureGrips) {
+      const crate = beforeState.crates.find(item => item.id === grip.crateId);
+      assert(!level.mechanisms.some(item => item.kind === 'exchange' && sameCell(item, crate)), 'Held crate remains outside the exchange stations');
+    }
+    assert.equal(actor.released, true, 'Successful solo exchange automatically releases the actor');
+    assert(!state.crates.some(crate => game.engine.getGrips(crate).some(grip => grip.actorId === actor.id)), 'Actor arrives without holding a crate handle');
     assert.deepEqual(state.crates, beforeState.crates, 'No crate is exchanged in the solo transfer');
+    assert.deepEqual(state.actors.filter(item => item.id !== actor.id), beforeState.actors.filter(item => item.id !== actor.id), 'Other actors remain unchanged during the solo transfer');
+    exchangeEvidence = {
+      actorId: actor.id,
+      departure: { x: previous.x, y: previous.y, released: Boolean(previous.released), grips: departureGrips },
+      arrival: { x: actor.x, y: actor.y, released: actor.released },
+      automaticRelease: true,
+      stationaryCratesUnchanged: true,
+      stationaryCrates: copy(state.crates),
+    };
   } else throw new Error('Unknown milestone: ' + milestone.key);
-  report.milestones.push({ level: 1, key: milestone.key, afterAction: milestone.afterAction, verified: true, actors: copy(state.actors), pressureCrate: weight?.id ?? null });
+  report.milestones.push({ level: 1, key: milestone.key, afterAction: milestone.afterAction, verified: true, actors: copy(state.actors), pressureCrate: weight?.id ?? null, ...(exchangeEvidence && { exchangeEvidence }) });
 }
 
 try {
@@ -138,6 +157,9 @@ try {
       else if (action === 5) counts.space += 1;
       else counts.clicks += 1;
       const beforeState = copy(game.engine.state);
+      const beforeGrips = beforeState.crates.flatMap(crate => game.engine.getGrips(crate).map(grip => ({
+        actorId: grip.actorId, crateId: crate.id, side: grip.side, type: grip.type, x: grip.x, y: grip.y,
+      })));
       const native = game.step(action, data);
       const delivered = backend.dispatch({ type: 'action', actionId: action, data });
       totalActions += 1;
@@ -160,7 +182,7 @@ try {
       assert.deepEqual(native.action_input.data, data, 'Observed action data matches');
       assert.equal(native.full_reset, false, 'No reset occurs during the witness');
       checkFrames(native, delivered, game, `L${index + 1} action ${offset + 1}`);
-      for (const milestone of entry.milestones || []) if (milestone.afterAction === offset + 1) checkMilestone(milestone, game, beforeState, action);
+      for (const milestone of entry.milestones || []) if (milestone.afterAction === offset + 1) checkMilestone(milestone, game, beforeState, beforeGrips, action);
       if (offset < entry.actions.length - 1) assert.equal(native.levels_completed, index, 'A level is credited on its final recorded command');
       else {
         assert.equal(native.levels_completed, index + 1, 'Final command credits this level');

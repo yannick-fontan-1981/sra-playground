@@ -50,11 +50,6 @@
         2,
         2,
         2,
-        {
-          "action": 6,
-          "x": 19,
-          "y": 48
-        },
         5,
         2,
         4,
@@ -79,7 +74,7 @@
         1,
         1
       ],
-      "actionCount": 52,
+      "actionCount": 51,
       "milestones": [
         {
           "key": "plate-replacement",
@@ -93,8 +88,8 @@
         },
         {
           "key": "single-actor-exchange",
-          "name": "One actor teleports alone",
-          "afterAction": 34
+          "name": "One actor teleports alone while holding a stationary crate handle; release is automatic",
+          "afterAction": 33
         }
       ]
     },
