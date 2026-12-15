@@ -101,6 +101,7 @@ jobs:
           - { name: pressure-transfer, cohort: SS10, end: 7, cap: 150 }
           - { name: exchange-access, cohort: SS11, end: 5, cap: 240 }
           - { name: marked-field, cohort: 'source:SIGN', end: 6, cap: 98 }
+          - { name: timed-crossing, cohort: 'source:EVAS', end: 6, cap: 80 }
           - { name: cargo-transport, cohort: 'source:GABA', end: 6, cap: 128 }
           - { name: profile-preparation, cohort: 'source:LKEY', end: 6, cap: 36 }
           - { name: queue-receipts, cohort: 'source:COLM', end: 6, cap: 69 }
@@ -282,6 +283,7 @@ jobs:
             ['actor-composition', 'SS06', 8, 125], ['destination-set', 'SS07', 8, 180],
             ['pressure-transfer', 'SS10', 7, 150],
             ['exchange-access', 'SS11', 5, 240],
+            ['timed-crossing', 'source:EVAS', 6, 80],
             ['marked-field', 'source:SIGN', 6, 98], ['cargo-transport', 'source:GABA', 6, 128],
             ['profile-preparation', 'source:LKEY', 6, 36],
             ['queue-receipts', 'source:COLM', 6, 69],

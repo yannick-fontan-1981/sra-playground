@@ -1,0 +1,1361 @@
+[
+  {
+    "code": "EVAS",
+    "revision": "cb8d717544a91990dc9594c1865f1d893526460d",
+    "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+    "prior": {
+      "trace": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "af6c7c4e88a7628f637a7aa7e2159823b27d8659c74864042c2ad51c92cda947"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 4,
+          "limit": 80,
+          "hash": "04de4bc721bf29414d0c742303b61a9c3315d0c5ccf58875a7b6ac25b640a3c0"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 13,
+          "limit": 80,
+          "hash": "e4cf3bcec20f0fcd35df61e6ca75a850139e63cfb8509a8a7b47eef9355600e5"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 16,
+          "limit": 80,
+          "hash": "944600091e305fdf490f94ff67bb4dc4cc70447859cb7b08c1e2e23037e7f1d3"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 27,
+          "limit": 80,
+          "hash": "b878a0c414a09a7bb60738655196dd842269fd03f465f87a84c644e8e7b01bf7"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 23,
+          "limit": 80,
+          "hash": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc"
+        }
+      ]
+    },
+    "current": {
+      "trace": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "levels": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 3,
+          "limit": 80,
+          "hash": "af6c7c4e88a7628f637a7aa7e2159823b27d8659c74864042c2ad51c92cda947"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 4,
+          "limit": 80,
+          "hash": "04de4bc721bf29414d0c742303b61a9c3315d0c5ccf58875a7b6ac25b640a3c0"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 13,
+          "limit": 80,
+          "hash": "e4cf3bcec20f0fcd35df61e6ca75a850139e63cfb8509a8a7b47eef9355600e5"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 16,
+          "limit": 80,
+          "hash": "944600091e305fdf490f94ff67bb4dc4cc70447859cb7b08c1e2e23037e7f1d3"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 27,
+          "limit": 80,
+          "hash": "b878a0c414a09a7bb60738655196dd842269fd03f465f87a84c644e8e7b01bf7"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 23,
+          "limit": 80,
+          "hash": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc"
+        }
+      ]
+    },
+    "target": 6,
+    "mode": "sic",
+    "parallelWorkers": 1,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "reason": "target_levels_completed",
+    "actions": 86,
+    "durations": [
+      2279,
+      4209,
+      6879,
+      9587,
+      16096,
+      13873
+    ],
+    "commands": [
+      "ACTION6:35,23",
+      "ACTION6:39,15",
+      "ACTION6:51,15",
+      "ACTION6:51,11",
+      "ACTION6:51,15",
+      "ACTION6:47,11",
+      "ACTION6:51,11",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:27,47",
+      "ACTION6:7,51",
+      "ACTION6:51,11",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:7,39",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:55,19",
+      "ACTION6:19,23",
+      "ACTION6:55,11",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:15,51",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:23,39",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:19,19",
+      "ACTION6:35,31",
+      "ACTION6:15,27",
+      "ACTION6:51,11",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:23,43",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:27,43",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION5",
+      "ACTION6:51,19",
+      "ACTION6:35,27",
+      "ACTION6:39,7",
+      "ACTION6:55,7"
+    ],
+    "series": [
+      2,
+      3,
+      2,
+      3,
+      4
+    ],
+    "priorSeries": [
+      2
+    ],
+    "C12": {
+      "read": 0,
+      "proposed": 0,
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "decisions": [
+      {
+        "order": 18,
+        "level": 3,
+        "index": 0,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:07a0d4465784af2f",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:07a0d4465784af2f",
+        "command": "ACTION6:27,47",
+        "leg": {
+          "origin": [
+            10,
+            46
+          ],
+          "at": 200,
+          "through": 216,
+          "point": [
+            26,
+            46
+          ],
+          "route": [
+            [
+              14,
+              46
+            ],
+            [
+              18,
+              46
+            ],
+            [
+              22,
+              46
+            ],
+            [
+              26,
+              46
+            ]
+          ]
+        },
+        "plan": 3,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:07a0d4465784af2f",
+        "cited": true,
+        "fact": {
+          "start": 200,
+          "through": 216,
+          "projected": false
+        },
+        "period": 192,
+        "origin": [
+          10,
+          46
+        ],
+        "target": [
+          26,
+          46
+        ]
+      },
+      {
+        "order": 19,
+        "level": 3,
+        "index": 1,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:19:frame:5bfd4086a0d20309",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:07a0d4465784af2f",
+        "command": "ACTION6:7,51",
+        "leg": {
+          "origin": [
+            26,
+            46
+          ],
+          "at": 216,
+          "through": 240,
+          "point": [
+            6,
+            50
+          ],
+          "route": [
+            [
+              26,
+              50
+            ],
+            [
+              22,
+              50
+            ],
+            [
+              18,
+              50
+            ],
+            [
+              14,
+              50
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              6,
+              50
+            ]
+          ]
+        },
+        "plan": 3,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:07a0d4465784af2f",
+        "cited": true,
+        "fact": {
+          "start": 216,
+          "through": 240,
+          "projected": true
+        },
+        "period": 192,
+        "origin": [
+          26,
+          46
+        ],
+        "target": [
+          6,
+          50
+        ]
+      },
+      {
+        "order": 20,
+        "level": 3,
+        "index": 2,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:20:frame:84da0d58714721b4",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:07a0d4465784af2f",
+        "command": "ACTION6:51,11",
+        "leg": {
+          "origin": [
+            6,
+            50
+          ],
+          "at": 240,
+          "through": 324,
+          "point": [
+            50,
+            10
+          ],
+          "route": [
+            [
+              10,
+              50
+            ],
+            [
+              14,
+              50
+            ],
+            [
+              18,
+              50
+            ],
+            [
+              22,
+              50
+            ],
+            [
+              26,
+              50
+            ],
+            [
+              30,
+              50
+            ],
+            [
+              30,
+              46
+            ],
+            [
+              30,
+              42
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              30,
+              34
+            ],
+            [
+              34,
+              34
+            ],
+            [
+              38,
+              34
+            ],
+            [
+              42,
+              34
+            ],
+            [
+              46,
+              34
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              50,
+              30
+            ],
+            [
+              50,
+              26
+            ],
+            [
+              50,
+              22
+            ],
+            [
+              50,
+              18
+            ],
+            [
+              50,
+              14
+            ],
+            [
+              50,
+              10
+            ]
+          ]
+        },
+        "plan": 3,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:07a0d4465784af2f",
+        "cited": true,
+        "fact": {
+          "start": 240,
+          "through": 324,
+          "projected": true
+        },
+        "period": 192,
+        "origin": [
+          6,
+          50
+        ],
+        "target": [
+          50,
+          10
+        ]
+      },
+      {
+        "order": 34,
+        "level": 4,
+        "index": 0,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:3855ce63309bc87c",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:3855ce63309bc87c",
+        "command": "ACTION6:55,19",
+        "leg": {
+          "origin": [
+            6,
+            38
+          ],
+          "at": 180,
+          "through": 248,
+          "point": [
+            54,
+            18
+          ],
+          "route": [
+            [
+              10,
+              38
+            ],
+            [
+              14,
+              38
+            ],
+            [
+              18,
+              38
+            ],
+            [
+              22,
+              38
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              42,
+              38
+            ],
+            [
+              46,
+              38
+            ],
+            [
+              50,
+              38
+            ],
+            [
+              54,
+              38
+            ],
+            [
+              54,
+              34
+            ],
+            [
+              54,
+              30
+            ],
+            [
+              54,
+              26
+            ],
+            [
+              54,
+              22
+            ],
+            [
+              54,
+              18
+            ]
+          ]
+        },
+        "plan": 3,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:3855ce63309bc87c",
+        "cited": true,
+        "fact": {
+          "start": 180,
+          "through": 248,
+          "projected": false
+        },
+        "period": 160,
+        "origin": [
+          6,
+          38
+        ],
+        "target": [
+          54,
+          18
+        ]
+      },
+      {
+        "order": 35,
+        "level": 4,
+        "index": 1,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:b319c436ef5bfc72",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:3855ce63309bc87c",
+        "command": "ACTION6:19,23",
+        "leg": {
+          "origin": [
+            54,
+            18
+          ],
+          "at": 248,
+          "through": 288,
+          "point": [
+            18,
+            22
+          ],
+          "route": [
+            [
+              54,
+              22
+            ],
+            [
+              50,
+              22
+            ],
+            [
+              46,
+              22
+            ],
+            [
+              42,
+              22
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              26,
+              22
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              18,
+              22
+            ]
+          ],
+          "comparison": {
+            "elapsed": 80,
+            "before": 88,
+            "after": 8,
+            "crossing": 2,
+            "inside": true,
+            "arrival": 336,
+            "commands": 2,
+            "waits": 4,
+            "alternative": "interrupted",
+            "blocked": 290
+          }
+        },
+        "plan": 3,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:3855ce63309bc87c",
+        "cited": true,
+        "fact": {
+          "start": 248,
+          "through": 288,
+          "projected": true,
+          "substitution": {
+            "elapsed": 80,
+            "before": 88,
+            "after": 8,
+            "crossing": 2,
+            "inside": true,
+            "arrival": 336,
+            "commands": 2,
+            "waits": 4,
+            "alternative": "interrupted",
+            "blocked": 290
+          }
+        },
+        "period": 160,
+        "origin": [
+          54,
+          18
+        ],
+        "target": [
+          18,
+          22
+        ]
+      },
+      {
+        "order": 36,
+        "level": 4,
+        "index": 0,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:36:frame:4ca0e88045491546",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:36:frame:4ca0e88045491546",
+        "command": "ACTION6:55,11",
+        "leg": {
+          "origin": [
+            18,
+            22
+          ],
+          "at": 288,
+          "through": 336,
+          "point": [
+            54,
+            10
+          ],
+          "route": [
+            [
+              22,
+              22
+            ],
+            [
+              26,
+              22
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              42,
+              22
+            ],
+            [
+              46,
+              22
+            ],
+            [
+              50,
+              22
+            ],
+            [
+              54,
+              22
+            ],
+            [
+              54,
+              18
+            ],
+            [
+              54,
+              14
+            ],
+            [
+              54,
+              10
+            ]
+          ]
+        },
+        "plan": 1,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:3855ce63309bc87c",
+        "cited": true,
+        "fact": {
+          "start": 288,
+          "through": 336,
+          "projected": false
+        },
+        "period": 160,
+        "origin": [
+          18,
+          22
+        ],
+        "target": [
+          54,
+          10
+        ]
+      },
+      {
+        "order": 60,
+        "level": 5,
+        "index": 0,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:f00adaea4c64a3be",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:f00adaea4c64a3be",
+        "command": "ACTION6:19,19",
+        "leg": {
+          "origin": [
+            22,
+            38
+          ],
+          "at": 180,
+          "through": 204,
+          "point": [
+            18,
+            18
+          ],
+          "route": [
+            [
+              22,
+              34
+            ],
+            [
+              22,
+              30
+            ],
+            [
+              22,
+              26
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              18,
+              18
+            ]
+          ]
+        },
+        "plan": 4,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:f00adaea4c64a3be",
+        "cited": true,
+        "fact": {
+          "start": 180,
+          "through": 204,
+          "projected": false
+        },
+        "period": 160,
+        "origin": [
+          22,
+          38
+        ],
+        "target": [
+          18,
+          18
+        ]
+      },
+      {
+        "order": 61,
+        "level": 5,
+        "index": 0,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:5cbc69336cb51096",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:5cbc69336cb51096",
+        "command": "ACTION6:35,31",
+        "leg": {
+          "origin": [
+            18,
+            18
+          ],
+          "at": 204,
+          "through": 232,
+          "point": [
+            34,
+            30
+          ],
+          "route": [
+            [
+              22,
+              18
+            ],
+            [
+              26,
+              18
+            ],
+            [
+              30,
+              18
+            ],
+            [
+              34,
+              18
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              34,
+              26
+            ],
+            [
+              34,
+              30
+            ]
+          ],
+          "comparison": {
+            "elapsed": 80,
+            "before": 44,
+            "after": 124,
+            "crossing": 3,
+            "inside": true,
+            "arrival": 332,
+            "commands": 3,
+            "waits": 4,
+            "alternative": "possible"
+          }
+        },
+        "plan": 3,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:f00adaea4c64a3be",
+        "cited": true,
+        "fact": {
+          "start": 204,
+          "through": 232,
+          "projected": false,
+          "substitution": {
+            "elapsed": 80,
+            "before": 44,
+            "after": 124,
+            "crossing": 3,
+            "inside": true,
+            "arrival": 332,
+            "commands": 3,
+            "waits": 4,
+            "alternative": "possible"
+          }
+        },
+        "period": 160,
+        "origin": [
+          18,
+          18
+        ],
+        "target": [
+          34,
+          30
+        ]
+      },
+      {
+        "order": 62,
+        "level": 5,
+        "index": 1,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:2d7c411fb383d9bc",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:5cbc69336cb51096",
+        "command": "ACTION6:15,27",
+        "leg": {
+          "origin": [
+            34,
+            30
+          ],
+          "at": 232,
+          "through": 272,
+          "point": [
+            14,
+            26
+          ],
+          "route": [
+            [
+              30,
+              30
+            ],
+            [
+              26,
+              30
+            ],
+            [
+              22,
+              30
+            ],
+            [
+              22,
+              26
+            ],
+            [
+              22,
+              22
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              14,
+              22
+            ],
+            [
+              14,
+              26
+            ]
+          ]
+        },
+        "plan": 3,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:f00adaea4c64a3be",
+        "cited": true,
+        "fact": {
+          "start": 232,
+          "through": 272,
+          "projected": true
+        },
+        "period": 160,
+        "origin": [
+          34,
+          30
+        ],
+        "target": [
+          14,
+          26
+        ]
+      },
+      {
+        "order": 63,
+        "level": 5,
+        "index": 2,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:92c3373807fde970",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:5cbc69336cb51096",
+        "command": "ACTION6:51,11",
+        "leg": {
+          "origin": [
+            14,
+            26
+          ],
+          "at": 272,
+          "through": 332,
+          "point": [
+            50,
+            10
+          ],
+          "route": [
+            [
+              14,
+              22
+            ],
+            [
+              14,
+              18
+            ],
+            [
+              18,
+              18
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              26,
+              18
+            ],
+            [
+              30,
+              18
+            ],
+            [
+              34,
+              18
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              42,
+              22
+            ],
+            [
+              46,
+              22
+            ],
+            [
+              50,
+              22
+            ],
+            [
+              50,
+              18
+            ],
+            [
+              50,
+              14
+            ],
+            [
+              50,
+              10
+            ]
+          ]
+        },
+        "plan": 3,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:f00adaea4c64a3be",
+        "cited": true,
+        "fact": {
+          "start": 272,
+          "through": 332,
+          "projected": true
+        },
+        "period": 160,
+        "origin": [
+          14,
+          26
+        ],
+        "target": [
+          50,
+          10
+        ]
+      },
+      {
+        "order": 83,
+        "level": 6,
+        "index": 0,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "command": "ACTION6:51,19",
+        "leg": {
+          "origin": [
+            26,
+            42
+          ],
+          "at": 180,
+          "through": 228,
+          "point": [
+            50,
+            18
+          ],
+          "route": [
+            [
+              30,
+              42
+            ],
+            [
+              34,
+              42
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              34,
+              34
+            ],
+            [
+              38,
+              34
+            ],
+            [
+              38,
+              30
+            ],
+            [
+              38,
+              26
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              38,
+              18
+            ],
+            [
+              42,
+              18
+            ],
+            [
+              46,
+              18
+            ],
+            [
+              50,
+              18
+            ]
+          ]
+        },
+        "plan": 4,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "cited": true,
+        "fact": {
+          "start": 180,
+          "through": 228,
+          "projected": false
+        },
+        "period": 160,
+        "origin": [
+          26,
+          42
+        ],
+        "target": [
+          50,
+          18
+        ]
+      },
+      {
+        "order": 84,
+        "level": 6,
+        "index": 1,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:dc30b76e148539c1",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "command": "ACTION6:35,27",
+        "leg": {
+          "origin": [
+            50,
+            18
+          ],
+          "at": 228,
+          "through": 252,
+          "point": [
+            34,
+            26
+          ],
+          "route": [
+            [
+              46,
+              18
+            ],
+            [
+              42,
+              18
+            ],
+            [
+              38,
+              18
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              38,
+              26
+            ],
+            [
+              34,
+              26
+            ]
+          ]
+        },
+        "plan": 4,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "cited": true,
+        "fact": {
+          "start": 228,
+          "through": 252,
+          "projected": true
+        },
+        "period": 160,
+        "origin": [
+          50,
+          18
+        ],
+        "target": [
+          34,
+          26
+        ]
+      },
+      {
+        "order": 85,
+        "level": 6,
+        "index": 2,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:7c66c5c614122984",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "command": "ACTION6:39,7",
+        "leg": {
+          "origin": [
+            34,
+            26
+          ],
+          "at": 252,
+          "through": 276,
+          "point": [
+            38,
+            6
+          ],
+          "route": [
+            [
+              38,
+              26
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              38,
+              18
+            ],
+            [
+              38,
+              14
+            ],
+            [
+              38,
+              10
+            ],
+            [
+              38,
+              6
+            ]
+          ]
+        },
+        "plan": 4,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "cited": true,
+        "fact": {
+          "start": 252,
+          "through": 276,
+          "projected": true
+        },
+        "period": 160,
+        "origin": [
+          34,
+          26
+        ],
+        "target": [
+          38,
+          6
+        ]
+      },
+      {
+        "order": 86,
+        "level": 6,
+        "index": 3,
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:72108a6fbe61c9cd",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "command": "ACTION6:55,7",
+        "leg": {
+          "origin": [
+            38,
+            6
+          ],
+          "at": 276,
+          "through": 292,
+          "point": [
+            54,
+            6
+          ],
+          "route": [
+            [
+              42,
+              6
+            ],
+            [
+              46,
+              6
+            ],
+            [
+              50,
+              6
+            ],
+            [
+              54,
+              6
+            ]
+          ]
+        },
+        "plan": 4,
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:280227b9759afd9d",
+        "cited": true,
+        "fact": {
+          "start": 276,
+          "through": 292,
+          "projected": true
+        },
+        "period": 160,
+        "origin": [
+          38,
+          6
+        ],
+        "target": [
+          54,
+          6
+        ]
+      }
+    ]
+  }
+]

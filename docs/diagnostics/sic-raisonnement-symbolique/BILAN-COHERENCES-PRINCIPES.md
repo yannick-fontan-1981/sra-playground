@@ -142,12 +142,14 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09L](rs09l/README.md) · P22 devient le douzième calcul partagé. SMLP et SIGN gardent leurs douze crédits et les 330 gestes de référence. Parmi les 55 gestes liés à C12, huit sont des interventions. Retirer la seconde occurrence sur SIGN modifie le geste 132 et fait perdre le L4. La boucle de huit gestes du L6 est identifiée, le transfert de P21 reste ouvert.
 
+[RS-09M](rs09m/README.md) · P21 rejoint les calculs partagés, soit 13/32. Sur EVAS, une attente de même durée est interrompue au L4 et coûte deux commandes supplémentaires au L5. Les 86 gestes sont conservés. Les 14 clics chronométrés passent sous six décisions. La continuité des séries entre dans le contrat, aucune activation de C12 attribuée.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
 - Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - [RS-06K](rs06k/README.md) réunit huit identifiants dans le suivi de sept jeux, dont C20. Les 19 commandes modifiées au retrait sont distinctes des 84 commandes partagées sans retrait mesuré. La matrice couvre les 28 identifiants, les lecteurs restent partiels.
-- **12 calculs partagés sur 32 principes** depuis [09L](rs09l/README.md). Les 20 autres disposent d’une fiche avec preuve disponible et question à trancher. P22 partage le calcul des dates compatibles et la durée de tenue. P21 reste à transférer aux déplacements de durée variable.
+- **13 calculs partagés sur 32 principes** depuis [09M](rs09m/README.md). Les 19 autres disposent d’une fiche avec preuve disponible et question à trancher. P21 partage le choix entre attente et détour de durée variable. La réciprocité et la réversibilité sont les prochaines questions.
 - Le [contrôle du bilan](bilan.mjs) rapproche noms, conditions, mesures historiques et identifiants sans relancer un jeu. La portée causale des expériences reste à examiner séparément.
 
 ## Où intervient la BCA ?

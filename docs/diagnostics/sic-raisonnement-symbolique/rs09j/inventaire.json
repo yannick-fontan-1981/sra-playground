@@ -1615,7 +1615,7 @@
     {
       "id": "P21",
       "name": "Détour et attente",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C12",
         "C28"
