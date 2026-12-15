@@ -7,10 +7,13 @@ import { command, inspect, sourceRevision } from './controle.mjs';
 import { expectedCoherences } from '../../../../src/sic/expected-coherences.ts';
 const root = process.argv[2],
   output = process.argv.includes('--save');
-const target = 'c921bd5569a656f7bb50f49e50c317a602824f98',
-  runId = 49504245457;
-const baseline = '06eee9b9aede30df9666006a39d6e04581a64dba';
-const path = (name) => new URL(name, import.meta.url);
+export async function analyse({
+  target='c921bd5569a656f7bb50f49e50c317a602824f98',
+  runId=49504245457,
+  baseline='06eee9b9aede30df9666006a39d6e04581a64dba',
+  currentDir='10G',priorDir='06M',extraFiles=['witness'],directory=import.meta.url,
+}={}){
+const path = (name) => new URL(name, directory);
 const read = (file) => readFileSync(file, 'utf8').trim().replaceAll('\r', '');
 const digest = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const readData = (file) => JSON.parse(read(file));
@@ -21,8 +24,8 @@ const points = localData('points');
 const methods = new Map(Object.values(points).flatMap((o) => o.items.map((i) => [i.label, i.p])));
 const rules = Array.from({ length: 28 }, (_, i) => 'C' + String(i + 1).padStart(2, '0'));
 const principles = Array.from({ length: 32 }, (_, i) => 'P' + String(i + 1).padStart(2, '0'));
-const current = join(root, '10G/catalogue'),
-  prior = join(root, '06M/catalogue');
+const current = join(root, currentDir,'catalogue'),
+  prior = join(root, priorDir,'catalogue');
 const run = readData(join(current, 'run.json')),
   jobs = readData(join(current, 'jobs.json')).jobs;
 assert.equal(run.id, runId);
@@ -418,8 +421,10 @@ for (const lot of lots) {
 }
 if (process.argv.includes('--check')) {
   assert.ok(!output, 'compléments hors catalogue');
-  const file = join(root, '10G/witness.jsonl');
-  for (const r of read(file).split('\n').map(JSON.parse)) console.log(r.code, await extract(file, r));
+  for (const label of extraFiles) {
+    const file=join(root,currentDir,label+'.jsonl');
+    for (const r of read(file).split('\n').map(JSON.parse)) console.log(r.code,await extract(file,r));
+  }
 }
 console.log({
   games: games.length,
@@ -540,3 +545,6 @@ if (output) {
   writeFileSync(path('interventions.json.gz'), gzipSync(JSON.stringify(provenance), { level: 9 }));
   console.log(time);
 }
+return {results,totals,shared,differences};
+}
+if(import.meta.main)await analyse();

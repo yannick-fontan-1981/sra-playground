@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { expectedCoherences } from '../../../../src/sic/expected-coherences.ts';
-const data = (p) => readFileSync(new URL(p, import.meta.url));
+export function verifier({target='c921bd5569a656f7bb50f49e50c317a602824f98',runId=49504245457,baseline='06eee9b9aede30df9666006a39d6e04581a64dba',directory=import.meta.url,cuts=[54,53]}={}){
+const data = (p) => readFileSync(new URL(p, directory));
 const json = (n) => JSON.parse(data(n + '.json'));
 const gun = (n) => JSON.parse(gunzipSync(data(n + '.json.gz')));
 const csv = (n) => {
@@ -32,9 +33,9 @@ const comparisons = json('comparaisons'),
   diffs = json('ecarts');
 const witnesses = gun('temoins');
 const inventory = json('../rs09j/inventaire');
-assert.equal(report.target, 'c921bd5569a656f7bb50f49e50c317a602824f98');
-assert.equal(report.runId, 49504245457);
-assert.equal(report.baseline, '06eee9b9aede30df9666006a39d6e04581a64dba');
+assert.equal(report.target, target);
+assert.equal(report.runId,runId);
+assert.equal(report.baseline,baseline);
 assert.equal(report.conclusion, 'success');
 assert.equal(report.completed, 27);
 assert.deepEqual(report.incomplete, []);
@@ -77,11 +78,11 @@ for (const [k, f] of [
   assert.equal(r[k], sessions.filter((t) => +t[f] > 0).length);
 assert.equal(
   comparisons.reduce((n, x) => n + Object.keys(x.cut).length, 0),
-  54,
+  cuts[0],
 );
 assert.equal(
   comparisons.reduce((n, x) => n + x.changed.length, 0),
-  53,
+  cuts[1],
 );
 assert.equal(lots.length, 27);
 assert.equal(sum(lots, 'games'), 111);
@@ -248,3 +249,5 @@ console.log({
   changed: r.decisive,
   extras: sum(extras, 'actions'),
 });
+}
+if(import.meta.main)verifier();
