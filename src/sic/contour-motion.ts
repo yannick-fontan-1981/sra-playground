@@ -2,7 +2,8 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { HandleStudy, HandleStep, Pose } from './handle-study.ts';
 import { axes, type Surface } from './handle-observations.ts';
 import { tile } from './handle-layers.ts';
-import { complementary, reconfigured, sweep, type Contour } from './contour-geometry.ts';
+import { assemble } from './contour-assembly.ts';
+import { invertedGrip, complementary, reconfigured, sweep, type Contour } from './contour-geometry.ts';
 import { fitTest, observeFit, type FitTest, type FitLaw } from './inner-voice-fit.ts';
 import { expectationFor } from './expected-coherences.ts';
 
@@ -10,7 +11,9 @@ import { changedPath, prepareTurn, turnGuard, turnReturn, recordTurn, type Turn 
 import { freshContact } from './inner-voice-reorientation.ts';
 export type Contours = {
   turns?: Turn[];
+  entryFrame?: string;
   base: Contour;
+  carriers: Contour[];
   actor: Contour;
   loads: Contour[];
   marker: number;
@@ -22,6 +25,8 @@ export type Contours = {
   rejected: string[];
 };
 export type Move = {
+  team?: number[];
+  select?: number;
   turn?: string;
   dir: number;
   after: Pose;
@@ -30,15 +35,18 @@ export type Move = {
   feature?: string;
   surface?: Surface;
 };
-const active = (p: Pose) => p.actors[0]!;
+const active = (p: Pose) => p.actors[p.active]!;
 const solved = (m: HandleStudy, p: Pose, i: number) =>
   m.goals.some((g) => g.at === p.bodies[i] && g.ink === m.colors[i]);
-const configuration = (p: Pose) => [active(p), ...p.bodies].join('/');
+const configuration = (p: Pose) =>
+  [active(p), ...p.actors.filter((_, i) => i !== p.active), ...p.bodies].join('/');
 const experiment = (p: Pose, input: string) => configuration(p) + '/' + input;
 
 export function geometry(m: HandleStudy, c: Contours) {
   const d = m.grid.pitch,
     ground = new Set(m.floor);
+  const peers = c.carriers.map((other) => sweep(c.actor, other, d));
+  const loadsToPeer = c.loads.map((b) => c.carriers.map((other) => sweep(b, other, d)));
   const swept = c.loads.map((b) => sweep(c.actor, b, d));
   const others = c.loads.map((b) => c.loads.map((other) => sweep(b, other, d)));
   const pairs = c.loads.map((b, i) =>
@@ -57,16 +65,19 @@ export function geometry(m: HandleStudy, c: Contours) {
   const move = (p: Pose, dir: number): Move | undefined => {
     const at = active(p),
       to = at + dir;
-    if (!ground.has(to)) return;
+    if (!ground.has(to) || p.actors.some((n, j) => j !== p.active && (n === to || peers[j]!(n - at, dir))))
+      return;
     const collisions = p.bodies.flatMap((n, i) => (swept[i]!(n - at, dir) ? [i] : []));
     if (collisions.length > 1) return;
     const i = collisions[0],
-      after = { actors: [to], active: 0, bodies: p.bodies.slice() };
+      after = { actors: p.actors.slice(), active: p.active, bodies: p.bodies.slice() };
+    after.actors[p.active] = to;
     if (i !== undefined) {
       if (!fit(p, i) || solved(m, p, i)) return;
       const from = p.bodies[i]!;
       if (
         !ground.has(from + dir) ||
+        p.actors.some((n, j) => j !== p.active && loadsToPeer[i]![j]!(n - from, dir)) ||
         p.bodies.some((other, j) => i !== j && others[i]![j]!(other - from, dir))
       )
         return;
@@ -90,7 +101,7 @@ export function geometry(m: HandleStudy, c: Contours) {
   };
   return { move, fit, pairs };
 }
-function planner(m: HandleStudy) {
+function planner(m: HandleStudy, only?: number) {
   const c = m.contours!;
   const { move, fit, pairs } = geometry(m, c);
   // Compare complete achievable placements before moving an already
@@ -110,7 +121,7 @@ function planner(m: HandleStudy) {
     for (const dir of axes) {
       if (c.rejected.includes(experiment(p, m.commands[axes.indexOf(dir)]!))) continue;
       const step = move(p, dir);
-      if (!step) continue;
+      if (!step || (only !== undefined && step.index !== undefined && step.index !== only)) continue;
       if (moving !== undefined && step.index !== moving) continue;
       const key = configuration(step.after);
       if (seen.has(key)) continue;
@@ -124,7 +135,7 @@ function planner(m: HandleStudy) {
       queue.push({ p: step.after, path: next, moving: step.role === 'transmit' ? step.index : undefined });
     }
   }
-  return changedPath(m, geometry) ?? contact ?? station;
+  if (only === undefined) return changedPath(m, geometry) ?? contact ?? station;
 }
 
 function visible(m: HandleStudy, p: Pose, rows: NativeRows) {
@@ -132,6 +143,7 @@ function visible(m: HandleStudy, p: Pose, rows: NativeRows) {
     mid = (d * d) >> 1,
     actor = tile(rows, m.grid, active(p));
   if (actor[mid] !== m.contours!.marker || actor.filter((x) => x === m.ink).length < d) return false;
+  if (!p.actors.every((at) => tile(rows, m.grid, at).filter((x) => x === m.ink).length >= d)) return false;
   return p.bodies.every((at, i) => {
     const pixels = tile(rows, m.grid, at);
     return (
@@ -141,11 +153,14 @@ function visible(m: HandleStudy, p: Pose, rows: NativeRows) {
   });
 }
 
+export function contourRoute(m: HandleStudy) {
+  return m.pose.actors.length > 1 ? assemble(m, planner) : planner(m);
+}
 export function contourPlan(m: HandleStudy, rows: NativeRows, remaining: number) {
   const c = m.contours!,
     ref = m.latest;
   if (!visible(m, m.pose, rows)) return;
-  const route = planner(m);
+  const route = contourRoute(m);
   if (!route?.length) return;
   const steps: HandleStep[] = [];
   let p = m.pose;
@@ -163,6 +178,18 @@ export function contourPlan(m: HandleStudy, rows: NativeRows, remaining: number)
   )
     return;
   for (const t of route.slice(0, Math.min(16, remaining))) {
+    if (t.select !== undefined) {
+      if (!steps.length)
+        steps.push({
+          before: p,
+          after: t.after,
+          actor: t.select,
+          input: 'ACTION6',
+          selection: true,
+          proofs: [m.origin, m.latest],
+        });
+      break;
+    }
     if (t.turn) {
       if (steps.length) break;
       const change = prepareTurn(m, t.turn);
@@ -190,16 +217,17 @@ export function contourPlan(m: HandleStudy, rows: NativeRows, remaining: number)
         after: t.after,
         input,
         selection: false,
-        actor: 0,
+        actor: p.active,
         proofs,
         fit,
+        ...(t.team ? { coupled: t.team } : {}),
         test: key,
         ...(t.index !== undefined ? { contact: t.index } : {}),
         activation: !!t.surface,
       };
       steps.push(step);
       if (!learned || role !== 'transmit') break;
-    } else steps.push({ before: p, after: t.after, input, selection: false, actor: 0, proofs });
+    } else steps.push({ before: p, after: t.after, input, selection: false, actor: p.active, proofs });
     p = t.after;
   }
   return steps.length ? steps : undefined;
@@ -207,12 +235,12 @@ export function contourPlan(m: HandleStudy, rows: NativeRows, remaining: number)
 
 // A change in pigmentation at the actual seam distinguishes a coupling
 // from two objects which merely happen to be adjacent.
-function joint(m: HandleStudy, p: Pose, index: number, rows: NativeRows) {
+function joint(m: HandleStudy, p: Pose, index: number, rows: NativeRows, id = p.active) {
   const c = m.contours!,
-    a = active(p),
+    a = p.actors[id]!,
     b = p.bodies[index]!,
     load = c.loads[index]!;
-  const edge = complementary(c.actor, load).find((e) => e.side === b - a);
+  const edge = complementary(c.carriers[id]!, load).find((e) => e.side === b - a);
   if (!edge) return false;
   const relief = edge.relief ? edge : load.edges.find((f) => f.relief && f.side === -edge.side)!;
   const face = tile(rows, m.grid, edge.relief ? b : a);
@@ -229,7 +257,7 @@ export function contourGuard(m: HandleStudy, s: HandleStep, rows: NativeRows) {
   if (
     s.fit?.exposure.reason === 'transmit' &&
     s.contact !== undefined &&
-    !joint(m, s.before, s.contact, rows)
+    !(s.coupled ?? [s.before.active]).every((id) => joint(m, s.before, s.contact!, rows, id))
   )
     return false;
   if (s.activation) {
@@ -248,12 +276,21 @@ function imprint(m: HandleStudy, s: HandleStep, rows: NativeRows) {
   const face = tile(rows, m.grid, at).map((v, i) =>
     site.pattern[i] === '1' && v === site.mask[i] ? m.ink : v,
   );
+  if (c.actor.edges.length === 1 && !c.actor.edges[0]!.relief) {
+    if (!c.actor.edges[0]!.pixels.every((j) => face[j] === m.ink)) return;
+    return invertedGrip(rows, m.grid, at, c.actor, m.ink);
+  }
   return reconfigured(c.base, face, m.ink, m.grid.pitch);
 }
 export function contourCheck(m: HandleStudy, s: HandleStep, rows: NativeRows, ref: string) {
   if (!visible(m, s.after, rows)) return false;
+  if (s.selection) return tile(rows, m.grid, active(s.before))[(m.grid.pitch ** 2) >> 1] === m.ink;
   if (s.orientation) return !!turnReturn(m, s.orientation, rows, ref);
-  if (s.contact !== undefined && !joint(m, s.after, s.contact, rows)) return false;
+  if (
+    s.contact !== undefined &&
+    !(s.coupled ?? [s.after.active]).every((id) => joint(m, s.after, s.contact!, rows, id))
+  )
+    return false;
   if (s.activation) {
     const shape = imprint(m, s, rows);
     return !!shape && JSON.stringify(shape) !== JSON.stringify(m.contours!.actor);
@@ -292,6 +329,7 @@ export function recordContour(
       c.verified[s.test!] = after;
       if (s.activation) {
         c.actor = imprint(m, s, right)!;
+        c.carriers[s.actor] = c.actor;
         c.changed = after;
       } else if (s.fit.exposure.reason === 'connect') c.engaged = after;
       else if (review.law && !c.law) c.law = review.law;
@@ -303,6 +341,7 @@ export function recordContour(
   if (!match) c.rejected.push(experiment(s.before, s.input));
   if (s.contact === undefined) delete c.engaged;
   m.pose = match ? s.after : s.before;
+  if (match && s.selection) c.actor = c.carriers[m.pose.active]!;
   m.latest = after;
   return true;
 }

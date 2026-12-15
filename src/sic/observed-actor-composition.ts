@@ -55,6 +55,7 @@ import {
   sicObservedMotionCycle,
   sicObservedRecoverableSupportRoute,
   sicObservedUnplannedMaterialLoss,
+  sicReversibleProbe,sicProbeReset,
 } from '../logos-engine/v6-native-types.ts';
 import {
   sitePoint,
@@ -260,6 +261,7 @@ import { startMotionStudy, motionCell, nextMotion, passageMotion, relayProjectio
 
 import {loadHandlePolicy,type HandlePolicy} from '../logos-engine/v6-handle.ts';
 import { clearancePhases } from './handle-joint.ts';
+import {compareTurnRoutes,recoverTurn} from './contour-recovery.ts';
 import {startHandles,nextHandles,recordHandle,handleGuard,handleCheck,type HandleStep,type HandleStudy} from './handle-study.ts';
 import {handlePoint} from './handle-observations.ts';
 type History = {
@@ -7950,11 +7952,15 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const valid=admitted&&setupBound&&coverageBound&&controlBound&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound&&measurementBound;
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
-    after(p,index,b,a,first,second,frames=[]) {
+    after(p,index,b,a,first,second,frames=[],undoAvailable,controls) {
       const contact=p.steps[index]?.handle;
       if(contact&&h.handles&&handlePolicy){
         const boundary=a.levels_completed>b.levels_completed;
         const matched=boundary||handleCheck(h.handles,contact,second,a.observation_ref,handlePolicy);
+        if(!boundary&&matched&&contact.orientation&&controls){
+          const returnReview=compareTurnRoutes(h.handles,contact,b,a,first,second,undoAvailable===true,controls.reset,controls.budget);
+          if(returnReview)return {matched,seal_prefix:true,reason:'observed_contact_pose',returnReview};
+        }
         return {matched,seal_prefix:boundary||!matched||contact.selection&&!h.handles?.linked,reason:boundary?'official_boundary':matched?'observed_contact_pose':'contact_prediction_revised'};
       }
       const instruction=p.steps[index]?.motion;
@@ -8117,6 +8123,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(contact&&h.handles&&handlePolicy){
         if(a.level_epoch===b.level_epoch&&a.levels_completed===b.levels_completed)
           recordHandle(h.handles,contact,first,second,b,a,handlePolicy);
+        if(contact.orientation&&b.frame_hash){
+          const turn=h.handles.contours?.turns?.find(t=>t.source===a.observation_ref);
+          if(turn)turn.priorFrame=b.frame_hash;
+        }
         if(a.levels_completed>b.levels_completed){
           const {known,commands,changes,interact,teams,transfer,joint,fitLaw}=h.handles;
           h.gripMemory=structuredClone({known,commands,changes,interact,teams,...(fitLaw?{fitLaw}:{}),...(transfer?{transfer}:{}),...(joint?{joint}:{})});
@@ -8908,6 +8918,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         return actorStopRationale({reason:'motion_cycle',cycle:h.motion.cycle,visits:h.motion.visits,repetitions:3,recovered:h.recoveredCycles?.length??0},evidence);
     },
     stateAfterLevelReset(o,_rows,_entry,cause) {
+      if(cause===sicProbeReset&&h.handles?.contours&&handlePolicy){
+        const entry=startHandles(_rows,o,handlePolicy,h.gripMemory);
+        if(!entry||!recoverTurn(entry,h.handles,o))return;
+        return {...fresh(o.level_epoch),handleChecked:true,handles:entry,...(h.gripMemory?{gripMemory:h.gripMemory}:{})};
+      }
       // Preserve negative evidence across a retry of this puzzle, never across
       // an unrelated epoch. Do not retain the abandoned route or its claims.
       if(h.disputes?.length&&h.transfer)return {...fresh(o.level_epoch),transfer:h.transfer,disputes:h.disputes};
@@ -8978,7 +8993,12 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ...(h.rejectedLossRoutes?{rejectedLossRoutes:h.rejectedLossRoutes}:{}),
         recoveredCycles:[...(h.recoveredCycles??[]),h.motion.cycle]};
     },
-    stateAfterActionUndo(entry){
+    stateAfterActionUndo(entry,{cause,observed,restored}){
+      if(cause===sicReversibleProbe&&h.handles?.contours){
+        const checkpoint=structuredClone(entry as unknown as History);
+        if(!checkpoint.handles||!recoverTurn(checkpoint.handles,h.handles,restored,observed))return;
+        return checkpoint as unknown as NativeRecord;
+      }
       if(!h.materialLoss)return;
       const recovered=structuredClone(entry as unknown as History);
       if(h.battery)recovered.battery={...structuredClone(h.battery),awaitingUndo:true};

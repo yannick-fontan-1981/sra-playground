@@ -2,6 +2,8 @@
 
 **[GSR · Les 28 cohérences et les 32 principes sur les 111 jeux en RS-10T](rs10t/BILAN.md)** · [Gestes et crédits](rs10t/README.md) · [Conditions de réutilisation des tests](rs10t/LIVRAISON.md)
 
+**[RS-11H · Attribution des rôles](rs11h/README.md)** · Sur [HDL3 L3](rs11h/impact.json), onze cohérences et P18, P24, P26 ont un effet local. Les rôles simultanés obligent à distinguer les porteurs. Le retrait du transfert EBG raccourcit deux prévisions. Sur [le détour de L2](rs11h/recovery.json), le retrait de C17 ou P27 fait préférer le tour à Undo, celui de C24 empêche la décision, celui de P07 empêche de reprendre la relation. Les [six vues de SS05](rs11h/outside.json) vérifient la seule condition de disponibilité de deux ressources sur archive.
+
 **[RS-11G · Deux crédits supplémentaires](rs11g/README.md)** · [HDL3 L2](rs11g/impact.json) et [HDL2 L7](rs11g/team-impact.json) mobilisent chacun neuf cohérences sensibles au retrait local, treize distinctes au total. P24 et P26 ont un effet sur les deux niveaux. P27 préfère un Undo à trois activations dans le [détour provoqué](rs11g/recovery.json). Les deux parties natives gagnent sans annulation. La couverture du catalogue reste celle de la campagne dédiée.
 
 **[RS-11F · HDL3 L1 en 29 gestes](rs11f/README.md)** · C01, C09, C11, C13, C22, C24 et C27 changent au moins une proposition ou sa validation. P24 et P26 sont sensibles au retrait parmi les cinq principes instrumentés. Les [retraits durables](rs11f/impact.json) distinguent la direction, l’activation et la continuité du transfert EBG. P27 constate une égalité sur [deux retours comparés hors ligne](rs11f/return.json). Le niveau 2 reste ouvert.

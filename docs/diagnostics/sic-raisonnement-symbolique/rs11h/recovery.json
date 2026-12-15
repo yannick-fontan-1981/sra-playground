@@ -1,0 +1,49 @@
+{
+  "withoutRule": {
+    "P27": "route",
+    "C17": "route",
+    "C24": null,
+    "P07": false
+  },
+  "afterStep": 11,
+  "expected": "ACTION4",
+  "inserted": "ACTION5",
+  "before": "23eb775d40a9fd47",
+  "after": "ab2109cefb920ffe",
+  "restored": "23eb775d40a9fd47",
+  "decision": "undo",
+  "costs": [
+    [
+      "continue",
+      12
+    ],
+    [
+      "route",
+      11
+    ],
+    [
+      "undo",
+      9
+    ],
+    [
+      "reset",
+      null
+    ]
+  ],
+  "whenUnavailable": "route",
+  "whenOverBudget": null,
+  "refused": [
+    "wrong board",
+    "wrong epoch"
+  ],
+  "retained": [
+    {
+      "pattern": "0000001100000100001000000",
+      "count": 1,
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:23eb775d40a9fd47",
+      "source": "detour/ab2109cefb920ffe",
+      "priorFrame": "23eb775d40a9fd47"
+    }
+  ],
+  "resume": "ACTION4"
+}

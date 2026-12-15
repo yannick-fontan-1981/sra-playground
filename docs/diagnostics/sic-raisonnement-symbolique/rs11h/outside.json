@@ -1,0 +1,50 @@
+[
+  {
+    "mode": "transpose",
+    "initial": 2,
+    "remaining": 1,
+    "keep": 0,
+    "restore": 2,
+    "archived": "undo"
+  },
+  {
+    "mode": "rotation",
+    "initial": 2,
+    "remaining": 1,
+    "keep": 0,
+    "restore": 2,
+    "archived": "undo"
+  },
+  {
+    "mode": "recode",
+    "initial": 2,
+    "remaining": 1,
+    "keep": 0,
+    "restore": 2,
+    "archived": "undo"
+  },
+  {
+    "mode": "sans-direction",
+    "initial": 2,
+    "remaining": 1,
+    "keep": 0,
+    "restore": 2,
+    "archived": "undo"
+  },
+  {
+    "mode": "rotation-sans-direction",
+    "initial": 2,
+    "remaining": 1,
+    "keep": 0,
+    "restore": 2,
+    "archived": "undo"
+  },
+  {
+    "mode": "recode-sans-direction",
+    "initial": 2,
+    "remaining": 1,
+    "keep": 0,
+    "restore": 2,
+    "archived": "undo"
+  }
+]

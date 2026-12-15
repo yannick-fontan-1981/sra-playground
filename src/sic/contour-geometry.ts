@@ -41,7 +41,7 @@ export function complementary(a: Contour, b: Contour) {
 
 // Sweep all intermediate translations. Two disjoint end positions alone
 // cannot prove the absence of a collision. Cache by relative placement.
-export function sweep(a: Contour, b: Contour, d: number) {
+export function sweep(a: Contour, b: Contour, d: number, distanceLimit = d) {
   const mask = new Set(b.solid);
   const memo = new Map<number, boolean>();
   return (distance: number, dir: number) => {
@@ -52,7 +52,7 @@ export function sweep(a: Contour, b: Contour, d: number) {
     const key = distance * 8 + axes.indexOf(dir);
     if (memo.has(key)) return memo.get(key)!;
     const at = (near + stride * dy) * d;
-    for (let i = 1; i <= d; i++) {
+    for (let i = 1; i <= distanceLimit; i++) {
       const shift = delta(dir) * i - at;
       if (a.solid.some((j) => mask.has(j + shift))) {
         memo.set(key, true);
@@ -83,6 +83,33 @@ export function orientations(shape: Contour, d: number) {
   const result = [shape];
   for (let k = 1; k < 4; k++) result.push(quarterTurn(result[k - 1]!, d));
   return result;
+}
+
+// Separate recesses by their openings on the rim. A cut that admits
+// two owners or extends past every opening is left unresolved.
+function recesses(cut: number[], d: number) {
+  if (!cut.length) return [];
+  const side = sideOf(cut, d);
+  if (side) return [{ side, relief: false, pixels: cut }];
+  const result: Edge[] = [];
+  const seen = new Set<number>();
+  for (const a of axes) {
+    const edge = (i: number) =>
+      a === 1 ? i % d === d - 1 : a === -1 ? i % d === 0 : a === 64 ? i >= d * d - d : i < d;
+    const inward = Math.abs(a) === 1 ? -a : -Math.sign(a) * d;
+    const pixels: number[] = [];
+    for (const i of cut.filter(edge)) {
+      for (let k = 0; k < d >> 1; k++) {
+        const j = i + k * inward;
+        if (!cut.includes(j)) break;
+        if (seen.has(j)) return;
+        seen.add(j);
+        pixels.push(j);
+      }
+    }
+    if (pixels.length) result.push({ side: a, relief: false, pixels: pixels.sort((x, y) => x - y) });
+  }
+  if (seen.size === cut.length) return result;
 }
 
 function readGrid(rows: NativeRows, g: HandleGrid) {
@@ -127,9 +154,9 @@ function readGrid(rows: NativeRows, g: HandleGrid) {
       if (body) {
         const cut = p.flatMap((v, i) => (v !== base ? [i] : []));
         if (cut.length) {
-          const side = sideOf(cut, d);
-          if (!side) return;
-          edges.push({ side, relief: false, pixels: cut });
+          const parts = recesses(cut, d);
+          if (!parts) return;
+          edges.push(...parts);
         }
       }
       (selected ? actors : bodies).push({ at, ink: base });
@@ -160,6 +187,25 @@ function readGrid(rows: NativeRows, g: HandleGrid) {
         .join()
   )
     return;
+  // Bind an unselected peer only by agreement with the selected actor's
+  // pigment and silhouette. A missing pocket must be open to the outside.
+  const selected = actors[0]!,
+    base = shapes.get(selected.at)!;
+  for (const [at, p] of cells) {
+    if (shapes.has(at) || p[mid] !== selected.ink) continue;
+    if (
+      !p.every((v, j) =>
+        base.solid.includes(offset(j, d)) ? v === selected.ink || v === g.floor : v === g.floor,
+      )
+    )
+      continue;
+    const cut = p.flatMap((v, j) => (v !== selected.ink && base.solid.includes(offset(j, d)) ? [j] : []));
+    const edges = recesses(cut, d);
+    if (!edges || cut.length >= mid) continue;
+    actors.push({ at, ink: selected.ink });
+    shapes.set(at, { solid: p.flatMap((v, j) => (v === selected.ink ? [offset(j, d)] : [])), edges });
+    floor.push(at);
+  }
   for (const { at, ink } of [...actors, ...bodies]) {
     const shape = shapes.get(at)!;
     for (const side of axes) {
@@ -175,12 +221,43 @@ function readGrid(rows: NativeRows, g: HandleGrid) {
   }
   const actor = shapes.get(actors[0]!.at)!,
     loads = bodies.map((b) => shapes.get(b.at)!);
-  if (!loads.some((b) => complementary(actor, b).length)) return;
-  return { grid: g, goals, bodies, actors, active: actors[0]!.at, marks: [], floor, surfaces, actor, loads };
+  const carriers = actors.map((a) => shapes.get(a.at)!);
+  if (!carriers.some((c) => loads.some((b) => complementary(c, b).length))) return;
+  return {
+    grid: g,
+    goals,
+    bodies,
+    actors,
+    active: actors[0]!.at,
+    marks: [],
+    floor,
+    surfaces,
+    actor,
+    carriers,
+    loads,
+  };
 }
 export function readContours(rows: NativeRows) {
   const options = lattices(rows).flatMap((g) => readGrid(rows, g) ?? []);
   if (options.length === 1) return options[0];
+}
+
+// A newly exposed protrusion belongs to a carrier only if its former
+// recess has filled in and the whole new profile is visible on free floor.
+export function invertedGrip(rows: NativeRows, g: HandleGrid, at: number, actor: Contour, ink: number) {
+  const d = g.pitch;
+  if (actor.edges.length !== 1 || actor.edges[0]!.relief) return;
+  const edge = actor.edges[0]!,
+    side = edge.side;
+  const v = tile(rows, g, at + side);
+  const pixels = v.flatMap((x, j) => (x === ink ? [j] : []));
+  if (!pixels.length || sideOf(pixels, d) !== -side || v.some((x) => x !== ink && x !== g.floor)) return;
+  const solid = [
+    ...actor.solid,
+    ...edge.pixels.map((j) => offset(j, d)),
+    ...pixels.map((j) => offset(j, d) + delta(side) * d),
+  ];
+  return { solid, edges: [{ side, pixels, relief: true }] };
 }
 
 // A mask is a hypothesis. Accept it only if it explains the entire
