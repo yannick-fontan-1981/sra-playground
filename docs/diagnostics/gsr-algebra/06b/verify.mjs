@@ -9,6 +9,8 @@ import { HDL3Game } from '../../../../src/games/hdl3/engine.mjs';
 import { LEVELS } from '../../../../src/games/hdl3/levels.mjs';
 import { SinkingStarSession, compileLevel, initialState, stepWorld, GRID, pixelToCell } from '../../../../src/games/sinking-star/core.ts';
 import { SS01_LEVELS } from '../../../../src/games/sinking-star/levels.ts';
+import * as push from '../../../../experiments/sinking-star-ss02/src/core.ts';
+import { SS02_LEVELS } from '../../../../experiments/sinking-star-ss02/src/levels.ts';
 
 const [folder,...codes]=process.argv.slice(2);
 const read=file=>readFileSync(file,'utf8').trim().split(/\r?\n/).map(s=>JSON.parse(s));
@@ -18,14 +20,24 @@ for(const [k,v] of Object.entries(trackingLimits))assert.equal(protocol.limits[k
 // The labels are used by the evaluator only, after both readers have
 // returned. Refuse a score if even one replayed frame differs.
 function audit(code) {
-  if(!['HDL2','HDL3','SS01'].includes(code))return;
-  const star=code==='SS01' && new SinkingStarSession(SS01_LEVELS);
-  const world=star && compileLevel(SS01_LEVELS[0]);
-  let pose=world && initialState(world);
+  if(!['HDL2','HDL3','SS01','SS02'].includes(code))return;
+  const boxes=code==='SS02';
+  const star=boxes ? new push.PushPuzzleSession(SS02_LEVELS) : code==='SS01' && new SinkingStarSession(SS01_LEVELS);
+  const physics=boxes ? push : {compileLevel,initialState,stepWorld};
+  const scenes=boxes ? SS02_LEVELS : SS01_LEVELS;
+  let world=star && physics.compileLevel(scenes[0]);
+  let pose=world && physics.initialState(world);
   const pitch=star?GRID.cellPx:5;
   const game=star ? {
     render:()=>star.observe().frame,
-    step(id,data){ star.action(id,data); pose=stepWorld(world,pose,id,data); },
+    step(id,data){
+      const prior=star.observe().level;
+      const result=star.action(id,data);
+      if(result.level!==prior){
+        world=physics.compileLevel(scenes[result.level-1]);
+        pose=physics.initialState(world);
+      } else pose=physics.stepWorld(world,pose,id,data);
+    },
   } : code==='HDL2'?new HDL2(levels):new HDL3Game(LEVELS);
   function identity(box) {
     if(star){
