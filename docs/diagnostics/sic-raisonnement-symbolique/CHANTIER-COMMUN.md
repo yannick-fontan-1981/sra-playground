@@ -298,7 +298,11 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10W · Du conflit visible à l’action](rs10w/README.md)** · HDLE atteint le L5 en 272 gestes. Les L1 à L3 restent identiques. Le L4 est crédité en 64 gestes et 11 plans. C06, C13, C23, C21 et C28 sont liées au dégagement, P06 vérifie l’usage réel, P18 examine les contraintes et P26 limite la réfutation. L’essai comparatif sur PRSM montre un effet partiel. Le L5 atteint son plafond.
 
-**Priorité · RS-10X** · À partir du premier retour perdu du L5, comparer les groupes de prises possibles et distinguer une condition nécessaire d’un simple accompagnement. Vérifier P08 et P18 sur des affectations concurrentes et P26 sur un retour contradictoire. Rechercher un véritable second consommateur de la décision commune sur les occupations avant d’écarter le calcul spécialisé à parité.
+**[RS-10X · Réviser le groupe après un effet partiel](rs10x/README.md)** · Sur les images du L5, P18 et P26 isolent le départ de l’acteur au geste 278 parmi six possibilités. P08 réattribue les rôles des partenaires. Le contrôle des places laissées libres évite trois erreurs du L5 mais écarte sept bons déplacements du L2. Diagnostic hors ligne, sans crédit nouveau.
+
+**[RS-10Y · Réviser la participation](rs10y/README.md)** · HDLE L5 en 131 gestes, passage au L6 au geste 404. Le L4 coûte un geste de plus. P08 réattribue les rôles, C13, P18 et P26 départagent les effets. Sans la preuve que deux acteurs ont suffi, le dernier plan disparaît. Sur PRSM, quatorze mesures emploient le même calcul avec six crédits en 26 gestes. Les 35 témoins gardent leurs trajectoires.
+
+**Priorité · RS-10Z** · Expliquer la contradiction du tout premier geste du L6. Distinguer choix de la prise, rôle des partenaires et information manquante. Étendre le transfert actif des contraintes d'occupation à une autre famille et retirer les calculs spécialisés à parité démontrée. Vérifier le parcours depuis le L1 et les cinq crédits déjà acquis.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

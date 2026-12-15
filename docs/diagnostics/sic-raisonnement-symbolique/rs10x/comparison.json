@@ -1,0 +1,468 @@
+{
+  "training": 60,
+  "omitted": [
+    4
+  ],
+  "reports": {
+    "2": {
+      "single": {
+        "supported": 21,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 5
+      },
+      "count": {
+        "supported": 19,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 7
+      },
+      "occupied": {
+        "supported": 19,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 7
+      },
+      "layout": {
+        "supported": 13,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 13
+      },
+      "roles": {
+        "supported": 21,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 5
+      },
+      "rolesAndVacancies": {
+        "supported": 14,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 12
+      }
+    },
+    "3": {
+      "single": {
+        "supported": 20,
+        "opposed": [],
+        "stationary": 1,
+        "abstentions": 6
+      },
+      "count": {
+        "supported": 7,
+        "opposed": [],
+        "stationary": 1,
+        "abstentions": 19
+      },
+      "occupied": {
+        "supported": 7,
+        "opposed": [],
+        "stationary": 1,
+        "abstentions": 19
+      },
+      "layout": {
+        "supported": 7,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 20
+      },
+      "roles": {
+        "supported": 19,
+        "opposed": [],
+        "stationary": 1,
+        "abstentions": 7
+      },
+      "rolesAndVacancies": {
+        "supported": 19,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 8
+      }
+    },
+    "5": {
+      "single": {
+        "supported": 4,
+        "opposed": [
+          278,
+          289,
+          310
+        ],
+        "stationary": 0,
+        "abstentions": 9
+      },
+      "count": {
+        "supported": 4,
+        "opposed": [
+          278,
+          289,
+          310
+        ],
+        "stationary": 0,
+        "abstentions": 9
+      },
+      "occupied": {
+        "supported": 0,
+        "opposed": [
+          310
+        ],
+        "stationary": 0,
+        "abstentions": 15
+      },
+      "layout": {
+        "supported": 0,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 16
+      },
+      "roles": {
+        "supported": 4,
+        "opposed": [
+          310
+        ],
+        "stationary": 0,
+        "abstentions": 11
+      },
+      "rolesAndVacancies": {
+        "supported": 4,
+        "opposed": [],
+        "stationary": 0,
+        "abstentions": 12
+      }
+    }
+  },
+  "contexts": [
+    "single",
+    "count",
+    "occupied",
+    "layout",
+    "roles",
+    "rolesAndVacancies"
+  ],
+  "evaluation": [
+    {
+      "level": 5,
+      "order": 273,
+      "vacant": [],
+      "sources": [
+        165,
+        191
+      ],
+      "observed": "coupled",
+      "offered": [
+        8,
+        2,
+        0,
+        0,
+        8,
+        7
+      ],
+      "vector": "111",
+      "possibilities": 6
+    },
+    {
+      "level": 5,
+      "order": 274,
+      "vacant": [],
+      "sources": [
+        165,
+        191
+      ],
+      "observed": "coupled",
+      "offered": [
+        8,
+        2,
+        0,
+        0,
+        8,
+        7
+      ],
+      "vector": "111",
+      "possibilities": 6
+    },
+    {
+      "level": 5,
+      "order": 275,
+      "vacant": [],
+      "sources": [
+        165,
+        191
+      ],
+      "observed": "coupled",
+      "offered": [
+        8,
+        2,
+        0,
+        0,
+        8,
+        7
+      ],
+      "vector": "111",
+      "possibilities": 6
+    },
+    {
+      "level": 5,
+      "order": 276,
+      "vacant": [],
+      "sources": [
+        165,
+        191
+      ],
+      "observed": "coupled",
+      "offered": [
+        8,
+        2,
+        0,
+        0,
+        8,
+        7
+      ],
+      "vector": "111",
+      "possibilities": 6
+    },
+    {
+      "level": 5,
+      "order": 278,
+      "vacant": [],
+      "sources": [
+        165,
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        16,
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "100",
+      "possibilities": 6
+    },
+    {
+      "level": 5,
+      "order": 289,
+      "vacant": [],
+      "sources": [
+        165,
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        16,
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "100",
+      "possibilities": 2
+    },
+    {
+      "level": 5,
+      "order": 291,
+      "vacant": [],
+      "sources": [
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    },
+    {
+      "level": 5,
+      "order": 294,
+      "vacant": [
+        "0/0:out"
+      ],
+      "sources": [
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    },
+    {
+      "level": 5,
+      "order": 298,
+      "vacant": [
+        "0/0:in"
+      ],
+      "sources": [
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    },
+    {
+      "level": 5,
+      "order": 299,
+      "vacant": [],
+      "sources": [
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    },
+    {
+      "level": 5,
+      "order": 310,
+      "vacant": [
+        "-1,1/-1,1:in"
+      ],
+      "sources": [
+        165
+      ],
+      "observed": "separated",
+      "offered": [
+        16,
+        5,
+        5,
+        0,
+        16,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    },
+    {
+      "level": 5,
+      "order": 431,
+      "vacant": [
+        "0/0:in"
+      ],
+      "sources": [
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    },
+    {
+      "level": 5,
+      "order": 433,
+      "vacant": [
+        "0/0:out"
+      ],
+      "sources": [
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    },
+    {
+      "level": 5,
+      "order": 435,
+      "vacant": [
+        "0/0:side"
+      ],
+      "sources": [
+        null
+      ],
+      "observed": "stationary",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": null,
+      "possibilities": 1
+    },
+    {
+      "level": 5,
+      "order": 436,
+      "vacant": [
+        "0/0:in"
+      ],
+      "sources": [
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    },
+    {
+      "level": 5,
+      "order": 510,
+      "vacant": [],
+      "sources": [
+        null
+      ],
+      "observed": "separated",
+      "offered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "vector": "10",
+      "possibilities": 4
+    }
+  ]
+}

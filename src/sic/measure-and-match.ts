@@ -1,3 +1,4 @@
+import { contrastParticipation, resolveParticipation, type Participation } from './inner-voice-participation.ts';
 import { explainSelection, explainReturn } from './explain-linked-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeFamily, NativeProposal, NativeCommand, NativeObservation, NativeRows, NativeRecord } from '../logos-engine/v6-native-types.ts';
@@ -14,7 +15,7 @@ export const measurementId='sic_measure_and_match';
 type Transfer=AccessRole;
 type Local={ epoch:number; layout:Interface; facts:Fact[]; tried:Record<string,string[]>; reports?:PortResult[]; last?:string; halted?:boolean };
 type State={ local?:Local; changedLink?:Transfer };
-type Offer=NativeProposal & {layout:Interface; trial:Trial; readingProof:ReadingChoice['proof']; context:string; prior?:Transfer|null; study?:Study; preference?:ReturnType<typeof avoidRepeat>};
+type Offer=NativeProposal & {participation?:Participation; layout:Interface; trial:Trial; readingProof:ReadingChoice['proof']; context:string; prior?:Transfer|null; study?:Study; preference?:ReturnType<typeof avoidRepeat>};
 const point=(key:string)=>key.split(',').map(Number) as [number,number];
 const keyOf=(c:NativeCommand)=>[c.data.x,c.data.y].join(',');
 const keyFor=(s:Scene,facts:Fact[])=>JSON.stringify([s.links,s.requests,facts.map(f=>f.source)]);
@@ -36,10 +37,14 @@ function evaluate(p:Offer,b:NativeObservation,a:NativeObservation,first:NativeRo
   }
   if(!prior || !next) return {status:'unreadable',facts:q.known};
   const before=fieldState(first,m), after=fieldState(second,m);
+  const trial={source:b.observation_ref,input:q.control,subject:q.source};
+  const observed=before.includes(-1)||after.includes(-1)?null:before.map((v,j)=>Number(v!==after[j])).join('');
+  const participants=p.participation && resolveParticipation(p.participation,trial,a.observation_ref,observed);
+  if(!participants)return {status:'unreadable',facts:q.known};
+  const affected=prior.sources.filter((_,j)=>participants[j]==='1');
   if(q.kind==='reconfigure') {
-    const touched=prior.sources.filter((_,j)=>before[j]!==after[j]);
-    if(!next.choices.length && touched.length===1 && touched[0]===q.source) {
-      const check=acceptMeasurement(q.known,q.source,touched,reading(second,m),b.observation_ref,a.observation_ref);
+    if(!next.choices.length && affected.length===1 && affected[0]===q.source) {
+      const check=acceptMeasurement(q.known,q.source,affected,reading(second,m),b.observation_ref,a.observation_ref);
       if(check.status==='conflict') return check;
     }
     const reachable=(s:Scene,id:string)=>s.links.some(l=>l.source===id &&
@@ -47,11 +52,9 @@ function evaluate(p:Offer,b:NativeObservation,a:NativeObservation,first:NativeRo
     const unlocked=missingSources(next,q.known).some(id=>!reachable(prior,id) && reachable(next,id));
     return {status:unlocked?'access':'contradicted',facts:q.known};
   }
-  if(after.includes(-1)) return {status:'unreadable',facts:q.known};
-  // A newly opened response bank may highlight a field already read.
-  // Its change of emphasis must not be credited as a second measurement.
-  const touched=prior.sources.filter((id,j)=>before[j]!==after[j] &&
-      (!next.choices.length || !q.known.some(f=>f.source===id)));
+  // A response bank can highlight an already measured field. Only a
+  // source still awaiting a reading can explain the newly acquired value.
+  const touched=next.choices.length?affected.filter(id=>!q.known.some(f=>f.source===id)):affected;
   return acceptMeasurement(q.known,q.source,touched,reading(second,m),b.observation_ref,a.observation_ref);
 }
 
@@ -100,7 +103,9 @@ export function createMeasureAndMatch(mask:EvidenceMask='all', reviseLinkedSourc
     if(prior)readingProof.rules.push('C01');
     if((prior||preference)&&!readingProof.rules.includes('C24'))readingProof.rules.push('C24');
     const study=trial.kind!=='reply' && studyPort(o.observation_ref,ports,trial.control,trial.kind==='measure');
-    return {trial,readingProof,context,layout:m,prior,local,...(study?{study}:{}),...(preference?{preference}:{})};
+    const participation=trial.kind==='reply'?undefined:contrastParticipation(
+      {source:o.observation_ref,input:trial.control,subject:trial.source},scene.sources.length,bits=>bits.join(''));
+    return {trial,readingProof,context,layout:m,prior,local,...(participation?{participation}:{}),...(study?{study}:{}),...(preference?{preference}:{})};
   }
 
   function learn(b:NativeObservation,a:NativeObservation,first:NativeRows,second:NativeRows,p:Offer) {
@@ -174,7 +179,7 @@ export function createMeasureAndMatch(mask:EvidenceMask='all', reviseLinkedSourc
       const phases=readingProof.rules.length?phasePlan(measurementId,ref,ref,evidence,[command],[{
         phase:access?'preparation':'intervention',question:trial.kind+'/'+trial.source,rules:readingProof.rules,
       }]):undefined;
-      return {status:'proposed',facts:{current_interface:true},kind:measurementId,layout:m,trial,readingProof,context,prior,...(study?{study}:{}),...(preference?{preference}:{}),coherenceForecast:choice.facts,actions:[command],
+      return {status:'proposed',facts:{current_interface:true},kind:measurementId,layout:m,trial,readingProof,context,prior,...(offer.participation?{participation:offer.participation}:{}),...(study?{study}:{}),...(preference?{preference}:{}),coherenceForecast:choice.facts,actions:[command],
         ...(phases?{phasePlan:phases}:{}),
         steps:[{action:command,point_binding:witness,expected_after:{test:trial.expected},resolutionExplanation:{choice,...explanation,purpose:label,...(!reply?{mode:'measurement'}:{})}}],
         binding:{observation_ref:ref,level_epoch:o.level_epoch,frame_hash:o.frame_hash},
