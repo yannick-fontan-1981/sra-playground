@@ -40,13 +40,28 @@ export function preparationOrder<T>(
       ...new Set(readings.flatMap((r) => (r.use?.priorMissing ? [r.use.producer] : []))),
     ];
     const questions = readings.flatMap((r) => r.questions);
-    return [{ option, index, conditions, prerequisites, questions }];
+    const use = readings.length === 1 ? readings[0]!.use : undefined;
+    return [{ option, index, conditions, prerequisites, questions, use }];
   });
   viable.sort((a, b) => a.prerequisites.length - b.prerequisites.length || a.index - b.index);
   const chosen = viable[0];
   if (!chosen) return null;
+  // A common producer alone is insufficient when another requirement
+  // remains. Keep the ordered, single-condition beneficiaries distinct.
+  const base = chosen.use;
+  const group = base
+    ? viable.flatMap(({ option, use }) =>
+        use &&
+        use.priorMissing === base.priorMissing &&
+        use.condition === base.condition &&
+        use.producer === base.producer
+          ? [{ option, use }]
+          : [],
+      )
+    : [];
   return {
     ...chosen,
+    group: new Set(group.map((r) => r.use.consumer)).size === group.length ? group : [],
     ties: viable.filter((x) => x.prerequisites.length === chosen.prerequisites.length).length,
   };
 }

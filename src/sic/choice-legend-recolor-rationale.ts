@@ -23,6 +23,10 @@ export interface LegendRecolorChoiceFacts {
   legend: Box;
   click: Point;
   topologyEvidence: unknown;
+  retainedAfter?: string;
+  applications?: number;
+  preparedInPrefix?: boolean;
+  preparedBy?: string;
 }
 
 const at = ([x, y]: readonly number[]) => site(x! + 1, y! + 1, 'pixel');
@@ -62,6 +66,16 @@ export function legendRecolorRegionChoice(facts: LegendRecolorChoiceFacts, evide
 
   if (facts.shellPriority) why.push(action('give', { subject: such('SIC'), object: noun('priority', { article: undefined }),
     destination: { preposition: 'to', term: count('outline', facts.pending, undefined, 'unfinished') } }));
+  if (facts.retainedAfter && evidence.includes(facts.retainedAfter) && facts.applications) {
+    why.push(action('stay', { subject: noun('pigment', { modifier: 'observed', evidenceActionRef: facts.retainedAfter }),
+      state: 'active', tense: 'past' }));
+    if (facts.selecting) why.push(action('prepare', { subject: noun('selection', { of: swatch }),
+      object: count('region', facts.applications, undefined, 'unfinished'), tense: 'may' }));
+  }
+  if (facts.preparedBy && evidence.includes(facts.preparedBy)) {
+    why.push(action('mark', { subject: noun('border', { modifier: 'selection', evidenceActionRef: facts.preparedBy }),
+      object: swatch, tense: 'past' }));
+  }
   if (facts.selecting) {
     if (facts.active === null) why.push(action('remain', { subject: noun('pigment', { modifier: 'active' }), state: 'unconfirmed' }));
     else if (facts.active !== facts.target) why.push(action('differ', {

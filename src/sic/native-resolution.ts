@@ -2077,9 +2077,13 @@ export function readNativeResolution(agent: {
     }
   }
   if (situationCard && (family === legendRecolorId || family === matchExampleId)) {
+    const certificate = resolutionEvidence?.choice;
+    const current = certificate?.criterion === 'legend-recolor.example-correspondence.v1' ? certificate.facts : null;
+    const regions = current ? { region: current.regionBounds, legend: current.legend, example: current.exampleBounds,
+      swatch: current.selecting ? current.swatchBounds : null } : card;
     for (const [field, label] of [['region', 'Region to recolor'], ['legend', 'Visible color legend'],
       ['example', 'Matching example'], ['swatch', 'Color selector']] as const) {
-      const box = bounds(card?.[field]);
+      const box = bounds(regions?.[field]);
       if (box) subjects.push({ label, box });
     }
   }
