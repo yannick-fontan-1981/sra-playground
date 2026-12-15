@@ -201,6 +201,7 @@ const lines = [
   '- [09W · P16, C27, C10 et C18](../rs09w/README.md) · 52 corrections portent sur des acquis identifiés. 22 prévoient un emprunt. En regroupant les réévaluations, six rétablissements sont visibles et quatre restent à vérifier à une frontière.',
   '- [09X · P10, C11 et C28](../rs09x/README.md) · Les dix pertes temporaires de 09W sont observées puis réparées à échéance, dont quatre sur une image finale. Vingt décisions réutilisent les deux sources de création. Trente variantes physiques isolent le rôle local et la réussite globale.',
   '- [09Y · P12, C21, C28 et C09](../rs09y/README.md) · Six libérations et cinq arrivées mesurées, dont une après deux libérations. À 71 gestes VOIS L6 passe de cinq pertes à une, de 14 sélections à dix, mais de 16 décisions à 24.',
+  '- [09Z · P31, C10 et C24](../rs09z/README.md) · VOIS garde ses 196 gestes avec 61 décisions contre 74. SS08 et SS09 séparent les premières mesures des répétitions. SS09 change trois commandes en L1 et reconnaît une arrivée utile au dernier geste de L8.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

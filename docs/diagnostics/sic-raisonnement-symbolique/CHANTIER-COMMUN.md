@@ -250,7 +250,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09Y · L’usage d’un état intermédiaire](rs09y/README.md)** · P12 est le 25e calcul partagé. HANO et VOIS conservent leurs dix niveaux. C21 et C28 relient six préparations à cinq arrivées lues sous C09. La comparaison avec une solution préservant les acquis modifie VOIS au geste 151. Le L6 compte quatre sélections de moins mais huit décisions de plus.
 
-**Priorité · RS-09Z** · P31. Séparer effet confirmé, progrès et apport d’information. Vérifier les douze interruptions du L6 de VOIS et comparer à un autre lecteur dont les effets peuvent être connus sans faire progresser l’objectif.
+**[RS-09Z · Progrès utile, nouveauté et confirmation](rs09z/README.md)** · P31 fait passer VOIS de 74 à 61 décisions pour 196 gestes. Les trois commandes modifiées de SS09 L1 sont isolées par retrait. Les 22 niveaux des trois jeux restent crédités sans gain de gestes.
+
+**Priorité · RS-10A** · P20. Sur La Réserve, Les Relais et DICO, comparer le changement produit par une commande et la façon dont son observation sépare les modèles. Garder les deux mesures distinctes, même quand la décision reste identique.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

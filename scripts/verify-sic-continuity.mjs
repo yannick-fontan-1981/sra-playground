@@ -1494,9 +1494,22 @@ export function checkRun(run) {
     }
     const population = code === 'VOIS' ? measuredPopulationPreparation(run, issued, groups) : null;
     if (population) {
-      const [actions, , selections, movements] = populationContinuity[i];
-      assert.ok(population.preparedSelections >= Math.ceil(selections * issued.length / actions)
-        && population.movementsAfterSelection >= Math.ceil(movements * issued.length / actions),
+      const [actions, minimum, selections, movements] = populationContinuity[i];
+      const priorSelectionCount = Math.ceil(selections * issued.length / actions);
+      const priorMovementCount = Math.ceil(movements * issued.length / actions);
+      const baseline = population.preparedSelections >= priorSelectionCount
+        && population.movementsAfterSelection >= priorMovementCount;
+      // 09Z can keep a placed piece instead of selecting it twice. In this
+      // case require every click after calibration to lead directly to motion,
+      // more continuations, and a separate measured reacquisition for at most
+      // one movement outside the original decision. Never add it to continued.
+      const clicks = issued.filter(t => t.action === 'ACTION6').length;
+      const fewerSelections = row.level === 6 && clicks > 1 && clicks <= priorSelectionCount
+        && issued.length <= actions && continued > Math.ceil(minimum * issued.length / actions)
+        && issued[0].action === 'ACTION6' && issued[0].sealed === 1
+        && population.preparedSelections === clicks - 1
+        && population.movementsAfterSelection + Number(population.resumedAfterLearning > 0) >= priorMovementCount;
+      assert.ok(baseline || fewerSelections,
       'VOIS L' + row.level + ' lost its measured selection followed by learned movements');
       if (row.level === 2) assert.ok(population.neighborEffects > 0, 'VOIS lost the acquired stationary-neighbor response');
       if (row.level === 6) assert.ok(population.unknownSupportTickets > 0,

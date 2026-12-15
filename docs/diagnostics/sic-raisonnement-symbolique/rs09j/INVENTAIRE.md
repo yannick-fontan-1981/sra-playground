@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**25 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 7 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**26 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 6 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P28 · Interruption | oui | C24, C28 | Vérifier que l’interruption suspend le plan sans transformer une absence de témoin en réfutation. |
 | P29 · Comparaison appariée | oui | C08, C25 | Isoler une condition libre dans deux interventions dont tous les autres effets restent comparables. |
 | P30 · Qualification | oui | C11, C24 | Distinguer le retour observé, le retour contradictoire et l’absence de mesure. |
-| P31 · Progrès utile | ouvert | C09, C10 | Comparer deux effets confirmés dont un seul donne accès à la suite. |
+| P31 · Progrès utile | oui | C09, C10 | Comparer deux effets confirmés dont un seul donne accès à la suite. |
 | P32 · Valeur de l’information | oui | C13, C15 | Mesurer combien de décisions ultérieures réutilisent une distinction qui a coûté des gestes. |
 
 ## Résultats après 09J
@@ -100,5 +100,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09W · P16, C27, C10 et C18](../rs09w/README.md) · 52 corrections portent sur des acquis identifiés. 22 prévoient un emprunt. En regroupant les réévaluations, six rétablissements sont visibles et quatre restent à vérifier à une frontière.
 - [09X · P10, C11 et C28](../rs09x/README.md) · Les dix pertes temporaires de 09W sont observées puis réparées à échéance, dont quatre sur une image finale. Vingt décisions réutilisent les deux sources de création. Trente variantes physiques isolent le rôle local et la réussite globale.
 - [09Y · P12, C21, C28 et C09](../rs09y/README.md) · Six libérations et cinq arrivées mesurées, dont une après deux libérations. À 71 gestes VOIS L6 passe de cinq pertes à une, de 14 sélections à dix, mais de 16 décisions à 24.
+- [09Z · P31, C10 et C24](../rs09z/README.md) · VOIS garde ses 196 gestes avec 61 décisions contre 74. SS08 et SS09 séparent les premières mesures des répétitions. SS09 change trois commandes en L1 et reconnaît une arrivée utile au dernier geste de L8.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

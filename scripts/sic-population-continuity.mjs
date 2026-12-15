@@ -43,24 +43,39 @@ export function capturePopulationControl(proposal, ticket, rows, readScene) {
   } catch { return null; }
 }
 
+function physicalDelta(before, after) {
+  const beforeBodies = before?.bodies ?? [],
+    afterBodies = after?.bodies ?? [];
+  const beforeKeys = new Set(beforeBodies.map((body) => key(body.cell)));
+  const afterKeys = new Set(afterBodies.map((body) => key(body.cell)));
+  const gone = beforeBodies.filter((body) => !afterKeys.has(key(body.cell)));
+  const added = afterBodies.filter((body) => !beforeKeys.has(key(body.cell)));
+  const movement =
+    before && after && gone.length === 1 && added.length === 1
+      ? { from: [...gone[0].cell], to: [...added[0].cell] }
+      : null;
+  const changedNeighbors =
+    before && after && movement
+      ? beforeBodies.flatMap((body) => {
+          const current = afterBodies.find((candidate) => key(candidate.cell) === key(body.cell));
+          const adjacent = (cell) =>
+            cell.reduce((distance, value, axis) => distance + Math.abs(value - body.cell[axis]), 0) === 1;
+          return current &&
+            current.appearance !== body.appearance &&
+            (adjacent(movement.from) || adjacent(movement.to))
+            ? [{ cell: [...body.cell], before: body.appearance, after: current.appearance }]
+            : [];
+        })
+      : [];
+  return { movement, changedNeighbors };
+}
+
 export function measurePopulationReturn(capture, rows, proposal, readScene, levelsCompleted) {
   if (!capture) return null;
   try {
     const boundary = levelsCompleted > capture.scoreBefore;
     const after = boundary ? null : observePopulationContinuity(rows, proposal, readScene);
-    const beforeBodies = capture.before?.bodies ?? [], afterBodies = after?.bodies ?? [];
-    const beforeKeys = new Set(beforeBodies.map(body => key(body.cell)));
-    const afterKeys = new Set(afterBodies.map(body => key(body.cell)));
-    const gone = beforeBodies.filter(body => !afterKeys.has(key(body.cell)));
-    const added = afterBodies.filter(body => !beforeKeys.has(key(body.cell)));
-    const movement = capture.before && after && gone.length === 1 && added.length === 1
-      ? { from: [...gone[0].cell], to: [...added[0].cell] } : null;
-    const changedNeighbors = capture.before && after && movement ? beforeBodies.flatMap(body => {
-      const current = afterBodies.find(candidate => key(candidate.cell) === key(body.cell));
-      const adjacent = cell => cell.reduce((distance, value, axis) => distance + Math.abs(value - body.cell[axis]), 0) === 1;
-      return current && current.appearance !== body.appearance && (adjacent(movement.from) || adjacent(movement.to))
-        ? [{ cell: [...body.cell], before: body.appearance, after: current.appearance }] : [];
-    }) : [];
+    const { movement, changedNeighbors } = physicalDelta(capture.before, after);
     return { ...capture, after, movement, changedNeighbors, scoreAfter: levelsCompleted, boundary };
   } catch { return null; }
 }
@@ -87,37 +102,121 @@ function actualMovement(ticket) {
 
 // Recompute the directional mask from the public positions. Neither the
 // stored rule nor the solver's own verdict supplies this physical witness.
-function maskAt(bodies, [y,x]) {
-  const present = new Set(bodies.map(body => key(body.cell)));
-  return [[-1,0],[1,0],[0,-1],[0,1]].reduce((mask,[dy,dx],bit) =>
-    present.has(key([y+dy,x+dx])) ? mask | (1<<bit) : mask, 0);
+function maskAt(bodies, [y, x]) {
+  const present = new Set(bodies.map((body) => key(body.cell)));
+  return [
+    [-1, 0],
+    [1, 0],
+    [0, -1],
+    [0, 1],
+  ].reduce((mask, [dy, dx], bit) => (present.has(key([y + dy, x + dx])) ? mask | (1 << bit) : mask), 0);
 }
 
 export function verifyKnownResponse(run, ticket) {
-  const p=ticket.population, forecast=p?.response;
-  const i=run.executedTickets.indexOf(ticket);
-  const start=run.executedTickets[i-ticket.actionIndex];
-  assert.ok(i>=0 && forecast && start?.population?.beforeRef===forecast.source
-    && start.decisionRevision===ticket.decisionRevision && actualMovement(ticket)
-    && forecast.goal===p.before.reference && forecast.goal===p.after.reference
-    && forecast.from===key(p.movement.from) && forecast.to===key(p.movement.to)
-    && ticket.outcome.matched===true && !ticket.outcome.seal_prefix && ticket.sealCount===0,
-    'VOIS continued without a forecast for this exact selection and movement');
-  const earlier=run.executedTickets.slice(0,i-ticket.actionIndex);
-  const affected=p.after.bodies.filter(b=>key(b.cell)===forecast.to ||
-    maskAt(p.before.bodies,b.cell)!==maskAt(p.after.bodies,b.cell));
-  assert.ok(affected.length>1&&affected.length===forecast.effects.length,'VOIS missing a changed neighborhood');
-  for(const body of affected){
-    const row=forecast.effects.find(e=>e.cell===key(body.cell));
-    assert.ok(row?.known?.ref && row.known.appearance===body.appearance
-      && maskAt(p.after.bodies,body.cell)===row.mask && p.responseEvidence?.includes(row.known.ref),
-      'VOIS continued through an unpredicted or contradictory color');
-    const observation=earlier.find(t=>t.population?.afterRef===row.known.ref)?.population?.after;
-    assert.ok(observation?.bodies.some(b=>maskAt(observation.bodies,b.cell)===row.mask && b.appearance===body.appearance),
-      'VOIS color was not measured on this arrangement before the decision');
+  const p = ticket.population,
+    forecast = p?.response;
+  const i = run.executedTickets.indexOf(ticket);
+  const start = run.executedTickets[i - ticket.actionIndex];
+  assert.ok(
+    i >= 0 &&
+      forecast &&
+      start?.population?.beforeRef === forecast.source &&
+      start.decisionRevision === ticket.decisionRevision &&
+      actualMovement(ticket) &&
+      forecast.goal === p.before.reference &&
+      forecast.goal === p.after.reference &&
+      forecast.from === key(p.movement.from) &&
+      forecast.to === key(p.movement.to) &&
+      ticket.outcome.matched === true &&
+      !ticket.outcome.seal_prefix &&
+      ticket.sealCount === 0,
+    'VOIS continued without a forecast for this exact selection and movement',
+  );
+  const required = new Set(forecast.required);
+  const initial = new Set(p.before.bodies.map((b) => key(b.cell)));
+  const final = new Set(p.after.bodies.map((b) => key(b.cell)));
+  const kept = [...required].filter((pos) => initial.has(pos));
+  assert.ok(
+    required.size === forecast.required.length && kept.length > 0 && kept.length < required.size
+      && [...required].every((pos) => initial.has(pos) === final.has(pos)),
+    'VOIS continued without preserving its measured obligations',
+  );
+  const earlier = run.executedTickets.slice(0, i - ticket.actionIndex);
+  const affected = p.after.bodies.filter(
+    (b) => key(b.cell) === forecast.to || maskAt(p.before.bodies, b.cell) !== maskAt(p.after.bodies, b.cell),
+  );
+  assert.ok(
+    affected.length > 1 && affected.length === forecast.effects.length,
+    'VOIS missing a changed neighborhood',
+  );
+  for (const body of affected) {
+    const row = forecast.effects.find((e) => e.cell === key(body.cell));
+    assert.ok(
+      row?.known?.ref &&
+        row.known.appearance === body.appearance &&
+        maskAt(p.after.bodies, body.cell) === row.mask &&
+        p.responseEvidence?.includes(row.known.ref),
+      'VOIS continued through an unpredicted or contradictory color',
+    );
+    const observation = earlier.find((t) => t.population?.afterRef === row.known.ref)?.population?.after;
+    assert.ok(
+      observation?.bodies.some(
+        (b) => maskAt(observation.bodies, b.cell) === row.mask && b.appearance === body.appearance,
+      ),
+      'VOIS color was not measured on this arrangement before the decision',
+    );
   }
-  assert.ok(p.changedNeighbors.every(t=>affected.some(b=>key(b.cell)===key(t.cell))),
-    'VOIS missed another changing neighbor');
+  assert.ok(
+    p.changedNeighbors.every((t) => affected.some((b) => key(b.cell) === key(t.cell))),
+    'VOIS missed another changing neighbor',
+  );
+}
+
+// An information stop is never counted as a continuation. Keep a separate
+// witness of a fresh decision using the new observation on the same piece.
+function resumedAfterLearning(run, group) {
+  const last = group.at(-1),
+    p = last.population;
+  const index = run.executedTickets.indexOf(last);
+  const next = run.executedTickets[index + 1],
+    q = next?.population;
+  if (
+    !p?.response ||
+    !p.changedNeighbors?.length ||
+    !p.after ||
+    !q?.before ||
+    next.level !== last.level ||
+    !actualMovement(last) ||
+    !actualMovement(next) ||
+    last.sealCount !== 1 ||
+    !last.outcome.seal_prefix ||
+    next.actionIndex !== 0 ||
+    next.decisionRevision === last.decisionRevision ||
+    !next.outcome?.matched ||
+    p.response.source !== group[0].population.beforeRef ||
+    p.response.from !== key(p.movement.from) ||
+    p.response.to !== key(p.movement.to) ||
+    p.response.goal !== p.after.reference ||
+    q.beforeRef !== p.afterRef ||
+    q.neighborEffectRef !== p.afterRef ||
+    !q.learnedEvidence.includes(p.afterRef) ||
+    key(q.before) !== key(p.after) ||
+    key(q.movement.from) !== key(p.movement.to)
+  )
+    return false;
+  const past = run.executedTickets.slice(0, index);
+  return p.changedNeighbors.some((n) => {
+    const mask = maskAt(p.after.bodies, n.cell);
+    const claim = p.response.effects.find((e) => e.cell === key(n.cell));
+    return (
+      claim &&
+      !claim.known &&
+      claim.mask === mask &&
+      !past.some((t) =>
+        t.population?.after?.bodies.some((b) => maskAt(t.population.after.bodies, b.cell) === mask),
+      )
+    );
+  });
 }
 
 export function measuredPopulationPreparation(run, issued, groups) {
@@ -142,6 +241,9 @@ export function measuredPopulationPreparation(run, issued, groups) {
         && learned.revision <= before.revision,
       'VOIS reused a foreign or future learned observation');
     }
+    const delta = physicalDelta(p.before, p.after);
+    assert.deepEqual(p.movement, delta.movement, 'VOIS movement differs from public positions');
+    assert.deepEqual(p.changedNeighbors, delta.changedNeighbors, 'VOIS neighbor response differs from public positions');
     if (p.before && p.after) assert.equal(p.before.reference, p.after.reference,
       'VOIS changed its public reference within a prepared movement');
   }
@@ -199,6 +301,8 @@ export function measuredPopulationPreparation(run, issued, groups) {
     assert.ok(acquired && run.executedTickets.indexOf(acquired) < run.executedTickets.indexOf(ticket),
       'VOIS reused neighbor dependence without a preceding actual stationary response');
   }
-  return { preparedSelections: prepared.length, movementsAfterSelection: prepared.reduce((sum, group) => sum + group.length - 1, 0),
+  const resumed = prepared.filter(group => resumedAfterLearning(run, group)).length;
+  return { ...(resumed ? { resumedAfterLearning: resumed } : {}),
+    preparedSelections: prepared.length, movementsAfterSelection: prepared.reduce((sum, group) => sum + group.length - 1, 0),
     neighborEffects: neighborEffects.length, unknownSupportTickets: supports.length };
 }

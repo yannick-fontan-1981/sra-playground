@@ -1715,7 +1715,7 @@
     {
       "id": "P31",
       "name": "Progrès utile",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C09",
         "C10"
