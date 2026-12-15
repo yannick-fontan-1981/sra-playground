@@ -19,8 +19,10 @@ const perView = fn => Object.fromEntries(views.map(([name,keys])=>[name,fn(name,
 const scores = () => ({right:0,wrong:0,abstain:0});
 const results = [];
 const recoveries = [];
-const selection=process.argv.includes('--applicability') &&
-  (await import('../07b/clicks.mjs')).clicks(protocol.development);
+const exceptions=process.argv.includes('--exceptions');
+const selection=(exceptions || process.argv.includes('--applicability')) &&
+  (await import('../07b/clicks.mjs')).clicks(protocol.development,
+    exceptions && (await import('../07c/clicks.mjs')).competition());
 const order=selection ? [...protocol.development,...protocol.comparison] : [...runs.keys()];
 for (const trace of order) {
   const run=runs[trace];

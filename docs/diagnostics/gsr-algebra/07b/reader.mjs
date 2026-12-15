@@ -30,7 +30,7 @@ export function candidates(model,history,before,box,prior,allowed=bindings) {
   });
 }
 
-export function reader({points,applicability},consume) {
+export function reader({points,applicability},consume,observe) {
   let options,prediction;
   const allowed=applicability && [...new Set(applicability.rules.map(r=>r.binding))].map(k=>k.split('/'));
   const base=original(points,undefined,({procedure,output})=>{
@@ -39,6 +39,7 @@ export function reader({points,applicability},consume) {
   },(all,before,box,prior)=>{
     options=candidates(points,all,before,box,prior,allowed);
     if(applicability)prediction=applyApplicability(applicability,options);
+    observe?.(options,box,before,prior);
   });
   return {
     reset:base.reset,

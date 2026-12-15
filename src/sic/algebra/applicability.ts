@@ -19,7 +19,7 @@ function* guards(keys:string[],left:number,start=0):Generator<Test[]> {
   }
 }
 
-function matches(option:Option,when:Test[]) {
+export function matches(option:Option,when:Test[]) {
   return when.every(([k,v])=>Object.hasOwn(option.facts,k) && option.facts[k]===v);
 }
 

@@ -17,6 +17,8 @@ import * as wizard from '../../../../experiments/sinking-star-ss04/src/core.ts';
 import { SS04_LEVELS } from '../../../../experiments/sinking-star-ss04/src/levels.ts';
 import * as bard from '../../../../experiments/sinking-star-ss05/src/core.ts';
 import { SS05_LEVELS } from '../../../../experiments/sinking-star-ss05/src/levels.ts';
+import * as duo from '../../../../experiments/sinking-star-ss06/src/core.ts';
+import { SS06_LEVELS } from '../../../../experiments/sinking-star-ss06/src/levels.ts';
 import { SS02_LEVELS } from '../../../../experiments/sinking-star-ss02/src/levels.ts';
 
 const [folder,...codes]=process.argv.slice(2);
@@ -35,6 +37,7 @@ function audit(code) {
     SS03:[pull.PullPuzzleSession,SS03_LEVELS,pull],
     SS04:[wizard.WizardPuzzleSession,SS04_LEVELS,wizard],
     SS05:[bard.BardPuzzleSession,SS05_LEVELS,bard],
+    SS06:[duo.DuoPuzzleSession,SS06_LEVELS,duo],
   };
   if(!puzzles[code] && !['HDL2','HDL3'].includes(code))return;
   const [Session,scenes,physics]=puzzles[code]??[];
@@ -55,7 +58,11 @@ function audit(code) {
   } : code==='HDL2'?new HDL2(levels):new HDL3Game(LEVELS);
   function identity(box) {
     if(star){
-      const p=pixelToCell((box[0]+box[2])>>1,(box[1]+box[3])>>1);
+      const p=(physics.pixelToCell??pixelToCell)((box[0]+box[2])>>1,(box[1]+box[3])>>1);
+      if(code==='SS06'){
+        const heroes=pose.heroes.filter(h=>p && !h.dead && h.at.x===p.x && h.at.y===p.y);
+        return heroes.length===1 ? {id:heroes[0].kind,...p} : undefined;
+      }
       if(p && p.x===pose.hero.x && p.y===pose.hero.y)return {id:'selected',...p};
       return;
     }

@@ -1,0 +1,9 @@
+{
+  "reference":"442b6ee2961858587704cbaa5d17250d9d02385b",
+  "modelSHA256":"7ea3b20ec080e33ed74478003b30748e09e82133929e5ec85e9099b07b860787",
+  "split":"07B, plus SS06 from level 1, two levels, first live evaluation",
+  "limits":{"tests":2,"candidates":35000,"rounds":3},
+  "order":["repair","veto","fallback"],
+  "training":"Require at least two distinct incremental gains per rule and no loss. Ignore unchanged answers. Incomplete search keeps 07B. Disagreement abstains.",
+  "evaluation":"Count corrections, suppressions, additional answers and losses separately on every readable return. No actuation. Keep original 07B split for grids and PRSM."
+}

@@ -4,7 +4,7 @@ import { compose, reviewStep } from '../../../../src/sic/algebra/transitions.ts'
 import { forecast } from '../03/forecast.mjs';
 
 const {limits} = JSON.parse(readFileSync(new URL('protocol.json',import.meta.url)));
-const directions = new Map([['ACTION1',[0,-1]],['ACTION2',[0,1]],['ACTION3',[-1,0]],['ACTION4',[1,0]]]);
+export const directions = new Map([['ACTION1',[0,-1]],['ACTION2',[0,1]],['ACTION3',[-1,0]],['ACTION4',[1,0]]]);
 
 // A monochrome silhouette is a public measurement, not an object identity.
 // Discard repeated signatures on either side, even at the previous position.

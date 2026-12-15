@@ -8,7 +8,8 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
   const permanent = process.env.GSR_GRID_TRACKING === 'permanence';
   const path = permanent && process.env.GSR_PROCEDURE_MODEL;
   const model = path && JSON.parse(readFileSync(path,'utf8'));
-  const procedure = path && (model.applicability ? (await import('../07b/reader.mjs')).reader
+  const procedure = path && (model.exceptions ? (await import('../07c/reader.mjs')).reader
+    : model.applicability ? (await import('../07b/reader.mjs')).reader
     : (await import('../07/reader.mjs')).reader);
   const tracking = permanent ? (await import('../../../../src/sic/algebra/grid-permanence.ts')).gridPermanence
     : process.env.GSR_GRID_TRACKING === '1'
