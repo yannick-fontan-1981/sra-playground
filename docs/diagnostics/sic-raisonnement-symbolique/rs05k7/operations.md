@@ -18,7 +18,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | [08Y](../rs08y/README.md) le changement inverse doit rétablir le dessin initial. Un miroir déplacé impose une seconde lecture distincte. Transfert non établi sur CGWL et ESCT. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
-| P23 · Réaction | [K.3c](../rs05k3/RESULTATS.md) · Réponse orientée sur CWSE. | Ne pas en déduire la prévision générale d’une réaction autonome. |
+| P23 · Réaction | [K.3c](../rs05k3/RESULTATS.md) · Réponse orientée sur CWSE. [09N](../rs09n/README.md) confronte le transfert en retour à la projection sans déplacement. | Éprouver le même arbitrage sur un mobile qui pourrait évoluer indépendamment. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
 | P26 · Réfutation locale | [LP85](../rs05k3/withdrawal.json) · Trois gestes deviennent quatre après retrait de la source utile. [06I](../rs06i/README.md) sépare absence de modèle et prédiction démentie. [06J](../rs06j/README.md) suspend puis rétablit une préférence sur ONDE. | Garder les contrôles avec une source étrangère et une source absente. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-09M](../rs09m/README.md) compare le coût et les conditions de substitution entre détour et attente. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. La priorité suivante porte sur C16 et P23.
+[RS-09N](../rs09n/README.md) éprouve la réciprocité avec les deux sens du transfert. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. La priorité suivante porte sur le transfert de P23 à un mobile.
 
 ## Protocole antérieur de la relève
 

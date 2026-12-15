@@ -226,7 +226,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09M · Délai sur place ou en mouvement](rs09m/README.md)** · P21 rejoint les calculs partagés, soit 13/32. Sur EVAS, une attente de même durée est interrompue au L4 et coûte deux commandes supplémentaires au L5. Les 86 gestes sont conservés. Les 14 clics chronométrés passent sous six décisions. La continuité des séries entre dans le contrat, aucune activation de C12 attribuée.
 
-**Priorité · RS-09N** · C16 et P23. Identifier ce qui justifie une réponse en sens inverse, distinguer la réaction à notre choix du mouvement autonome et vérifier ses conséquences sur la décision. Puis éprouver la réversibilité et la compensation.
+**[RS-09N · Réciprocité et réaction](rs09n/README.md)** · C16 ouvre 21 attentes sur GARE. Quatre sont testables, trois sont éprouvées. Les 56 gestes sont identiques. C16 et C13 changent le choix dans trois situations construites à coûts égaux. P23 reste à transférer.
+
+**Priorité · RS-09O** · Transférer P23 à la réaction d’un mobile. Établir si l’action choisie permet vraiment de distinguer un déplacement autonome d’une réponse provoquée. Puis traiter C17 et P04, C18 et les ressources.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
