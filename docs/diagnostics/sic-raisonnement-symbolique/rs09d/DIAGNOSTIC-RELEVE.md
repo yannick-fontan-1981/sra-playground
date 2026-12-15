@@ -1,0 +1,12 @@
+# Reprendre la relève sans charger le pilote
+
+La version `44da85a48` crédite SS11 L6 au geste 214. Le L7 commence avec l’image `2cb8e31b59ec8e4d`. Le premier mouvement teste un retrait. Après 240 commandes et une remise à zéro aucun septième crédit n’est inscrit. La passe précédente s’arrêtait au L6. Les [deux observations de départ](entrees.json) et les [résultats natifs](avant.json) sont conservés séparément des décisions.
+
+Les rôles transmissibles restent ceux du [diagnostic initial](DIAGNOSTIC.md), avec une paire d’acteurs reconduite à l’observation 214. Une commande porte le même signe que deux barrières fermées. Une autre commande, sur un îlot, n’a pas de sortie visible. Il n’y a aucune projection initiale à vérifier. La lecture du L6 exige une projection et un correspondant pour chaque commande. La responsabilité à tester est donc l’identification d’un usage temporaire, puis le réexamen de sa nécessité. Le [pilote de RS-05L](../rs05l/README.md) avait déjà trouvé un trajet de 44 gestes. Cette scène est connue.
+
+## Rôles et tests réservés avant adaptation
+
+- Le contrôleur initial doit porter le même indice que les sorties. Un autre candidat avec le même indice suspend l’attribution. La relève exige la présence d’un acteur sur la commande, une ressource compatible et la vérification de l’effet lors du remplacement. Réutiliser C19 et le calcul de [SS15](../../../../src/sic/inner-voice-passage.ts). Une porte refermée ou indéchiffrable empêche la confirmation.
+- Un contact sans correspondant motive une expérience si une modification locale de la frontière permettrait de rejoindre une destination. La charge isolée peut rester en place ou produire un appui. Tant que le retour public n’a pas dévoilé la nature de la case libérée, ne pas poser de barrière cachée dans le terrain initial. Le nouveau signe devra correspondre au contact. Une disparition sans appui est insuffisante.
+- Un effet peut rester prévisible au moment où il cesse d’être indispensable. Comparer la continuation libre, le maintien et la libération de la ressource en exigeant que l’acquis soit conservé. Contrôler l’effet réel après libération et rouvrir une prévision contredite.
+- Rechercher la parité avec le pilote, suivre tous les gestes, tester le retrait de C19, de la dépendance et du retour de relève. Conserver la comparaison directe à savoir égal, les essais transformés et les échecs. La parité est suffisante pour préférer une opération partagée. Elle ne suffit pas à établir qu’une explication donnée était indispensable à la réussite.
