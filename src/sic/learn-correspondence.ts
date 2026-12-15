@@ -179,7 +179,7 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
       if (offers.length !== 1) return null;
       const { field, local, candidate } = offers[0]!;
       const ref = observation.observation_ref;
-      const support = independentPredictionSupport(candidate.hypotheses, local.samples);
+      const support = independentPredictionSupport(candidate.hypotheses, local.samples, ref);
       const matches = support[0]?.matches ?? [];
       const evidence: [string, ...string[]] = [ref, ...matches.map(sample => sample.ref)];
       const replicated = matches.length >= 2;
@@ -239,7 +239,7 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
         sicSituationCard: { strategy, need: 'Find the relationship that predicts what a marked cell should become',
           situation: label, evidence, agenda: legacy?.entries ?? [], mode: fromRepeatedCells ? mode : replicated ? 'assimilation' : 'exploration',
           target, source, triggerCard: fromRepeatedCells ? chooseInteraction : graph.id,
-          predictionSupport: matches.map(sample => sample.ref),
+          predictionSupport: matches.map(sample => sample.ref), lineage: support[0]?.lineage,
           compatibleRelations: candidate.hypotheses.length, predictionAgreement: candidate.agreement },
         question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
         compositions: [{ id: composition, observed: false, open_question: label, relations: ['contributes_to:' + parent] }],
@@ -269,7 +269,7 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
       const site = proposal.route?.[index] ?? proposal, { candidate } = site;
       const actual = localReturn(proposal.field, site.box, first, second);
       state = { ...local, hypotheses: actual === candidate.expected ? local.hypotheses : local.hypotheses.filter(name => !candidate.hypotheses.includes(name)),
-        samples: [...local.samples, { address: key(candidate.point), expected: candidate.expected, actual, ref: after.observation_ref, hypotheses: candidate.hypotheses }] };
+        samples: [...local.samples, { address: key(candidate.point), expected: candidate.expected, actual, ref: after.observation_ref, source: after.observation_ref, hypotheses: candidate.hypotheses }] };
       return { events: [] };
     },
     state: () => ({ state }),

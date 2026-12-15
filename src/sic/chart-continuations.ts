@@ -52,6 +52,7 @@ export function chartContinuations(
     commands,
     paths.map((p, i) => ({
       history,
+      observation: history,
       model: models[i]!,
       allowed: [...p.keys()],
       grounds: new Map([...p].map(([k, path]) => [k, path.map(root)])),

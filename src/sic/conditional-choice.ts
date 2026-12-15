@@ -158,6 +158,7 @@ export function rankChoices(
     const allowed = options.filter((o) => o.viable?.individual[j]).map((o) => available[o.index]!);
     return {
       history: context,
+      observation: context,
       model: String(model),
       allowed,
       grounds: new Map(allowed.map((id) => [id, [basis]])),

@@ -34,7 +34,7 @@ const graph = compileStrategyGraph({
 type Repair = { point: NativePoint; size: NativePoint; before: number; expected: number; support: number;
   bounds: readonly [number, number, number, number]; sources: { point: NativePoint; value: number }[]; fits: number };
 type Fit = RepairModel & { table: ConstraintTable };
-type ObservedRepair = { point: NativePoint; before: number; expected: number; ref: string };
+type ObservedRepair = { point: NativePoint; before: number; expected: number; ref: string; source?: string };
 
 type FieldProposal = NativeProposal & { repair: Repair; route?: Repair[]; sicLocalDecision: {
   strategy: string; objective: { id: string; label: string; parent: string }; need: SicNeed;
@@ -157,10 +157,11 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
         if (!command) continue;
         const analogous = measured.filter(example => example.before === repair.before);
         const hypothesis = 'observed_local_rewrite';
-        const support = independentPredictionSupport([hypothesis], analogous.map(example => ({
+        const { matches: support, lineage } = independentPredictionSupport([hypothesis], analogous.map(example => ({
           address: example.point.join(','), ref: example.ref, expected: example.expected,
           actual: example.expected, hypotheses: [hypothesis],
-        })))[0]!.matches;
+          ...(Object.hasOwn(example, 'source') ? { source: example.source } : {}),
+        })), ref)[0]!;
         const effectKnown = support.length >= 2 && support.some(example => example.expected === repair.expected);
         const proof: [string, ...string[]] = [ref, ...support.map(example => example.ref)];
         const { selected } = resolveStrategyGraph({ graph, mode: 'active',
@@ -209,7 +210,7 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
               resolutionExplanation: explain(next, action, route.slice(0, -1), nextCandidates.filter(option => !attempted.includes(trialKey(option)) && findCommand(option)), [projected]) });
           }
         }
-        return { status: 'proposed', kind: fieldRepairId, repair, actions,
+        return { status: 'proposed', kind: fieldRepairId, repair, actions, lineage,
           ...(route.length > 1 ? { route } : {}),
           constraint_plan: { cell_size: repair.size, projection_bbox: repair.bounds,
             selected_cells: route.map(cell => ({ p: cell.point, before: cell.before, equal: [cell.expected], expected_value: cell.expected })) },
@@ -249,7 +250,7 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
       attempts.push(trialKey(repair));
       const sameLevel = before.level_epoch === after.level_epoch && before.state === after.state;
       const checked = sameLevel ? checkRewrite(repair, oldRows, newRows) : undefined;
-      if (checked?.fieldMatched) known.push({ point, before: value, expected, ref: after.observation_ref });
+      if (checked?.fieldMatched) known.push({ point, before: value, expected, ref: after.observation_ref, source: after.observation_ref });
       if (checked && after.levels_completed === before.levels_completed && oldRows.length === newRows.length
         && oldRows.every((row, y) => row.length === newRows[y]?.length)) {
         const [x, y] = point, [w, h] = repair.size;

@@ -1,9 +1,11 @@
+import { traceReadings } from './inner-voice-lineage.ts';
 import type { Advice } from './composed-questions.ts';
 import { expectationFor } from './expected-coherences.ts';
 
 // A model can admit a command without having a separate explanation for it.
 // Each ground identifies a premise of the recommendation, never a score.
 export type SupportedAdvice = Advice & {
+  observation?: string;
   grounds?: ReadonlyMap<string, readonly string[]>;
 };
 function corroboration(history: string, command: string, voices: readonly SupportedAdvice[]) {
@@ -58,6 +60,17 @@ export function compareContinuations(
     const support = views.filter((_, i) => permitted[i]!.has(command));
     const veto = views.filter((_, i) => !permitted[i]!.has(command)).map((v) => v.model);
     const paired = corroboration(history, command, support);
+    // A model-specific derivation may read exactly the same frame as its rival.
+    const lineage =
+      support.length > 1
+        ? traceReadings(
+            history,
+            support.map((v) => ({
+              claim: v.model,
+              source: v.observation === history ? history : null,
+            })),
+          )
+        : undefined;
     const policy = joint?.includes(command) ?? null;
     return {
       command,
@@ -66,6 +79,7 @@ export function compareContinuations(
       policy,
       admitted: !veto.length && policy !== false,
       ...(paired ?? {}),
+      ...(lineage ? { lineage } : {}),
     };
   });
   return { history, rows, common: rows.filter((r) => r.admitted).map((r) => r.command) };

@@ -61,7 +61,7 @@ export function fieldRepairStep(f: Facts, evidence: readonly string[], s: Snapsh
       || Number(prior[2]) === Number(current[2]) && ref !== t.ref || !evidence.includes(t.ref)
       || !natural(t.expected) || t.expected === f.before || !Array.isArray(t.hypotheses);
   })) return;
-  const matches = independentPredictionSupport(['observed_local_rewrite'], trials)[0]!.matches;
+  const matches = independentPredictionSupport(['observed_local_rewrite'], trials, ref)[0]!.matches;
   if (matches.length !== trials.length || f.effectKnown !== (matches.length >= 2
     && matches.some(t => t.expected === (root?.expected ?? f.expected)))) return;
   // effectKnown belongs to the route's first decision. It cannot certify another color.
