@@ -29,6 +29,8 @@ Pour chaque nouveau jeu, fixer les règles ci-dessous dans sa fiche avant de con
 
 ## 3. Recette avant livraison
 
+**Ajout d'un nouveau jeu :** conformément à [AGENTS.md](../AGENTS.md), ne pas lancer de campagne de tests pour fusionner et publier. La livraison repose sur les vérifications ciblées de compilation, de catégorie et d'ouverture du jeu. La recette approfondie ci-dessous reste disponible pour le développement ou sur demande explicite ; elle n'est pas un préalable à l'intégration d'un nouveau jeu.
+
 1. Tester le moteur seul avec un départ au niveau 1. Vérifier les dimensions et la palette de chaque image, les délais et l’identité de la dernière image avec la grille stable.
 2. Rejouer une réussite intermédiaire, la victoire finale, une erreur et une reprise. Contrôler le crédit, le budget et l’historique après chaque frontière. Un test de reprise automatique doit réussir sans appel explicite à `reset`.
 3. Comparer les images de deux états cachés avant toute preuve, puis après un geste informatif et une annulation.
@@ -36,5 +38,6 @@ Pour chaque nouveau jeu, fixer les règles ci-dessous dans sa fiche avant de con
 
 ## 4. Fiches de jeu
 
+- [Handle — HDLE](../src/games/hdle/specification.md)
 - [Les Relais et La Réserve](../src/games/signal/specification.md)
 - [Exemple historique de fiche par jeu, SS25](../experiments/sinking-star-ss25/docs/specification.md)

@@ -12,7 +12,35 @@ concurrency:
   group: sic-strict-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  scope:
+    name: Classify delivery scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      route: ${{ steps.scope.outputs.route }}
+      codes: ${{ steps.scope.outputs.codes }}
+      sha: ${{ steps.scope.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: scope
+        run: node scripts/classify-game-integration.mjs --output new-game-scope.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: strict-delivery-scope-${{ github.sha }}
+          path: new-game-scope.json
+          if-no-files-found: error
+          retention-days: 7
   history:
+    needs: scope
+    if: needs.scope.outputs.route == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     outputs:
@@ -30,7 +58,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/sic-replay-reuse.mjs find strict
   replay:
-    needs: history
+    needs: [scope, history]
+    if: needs.scope.outputs.route == 'full'
     name: Strict replay / ${{ matrix.game }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -75,8 +104,8 @@ jobs:
           retention-days: 7
   qualified-replays:
     name: Original budgets on the combined source
-    needs: replay
-    if: always()
+    needs: [scope, replay]
+    if: always() && needs.scope.result == 'success' && needs.scope.outputs.route == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
