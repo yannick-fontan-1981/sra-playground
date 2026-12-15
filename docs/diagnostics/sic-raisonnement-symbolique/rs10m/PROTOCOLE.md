@@ -16,3 +16,9 @@ Avec seulement l’image publique du geste 4, énumérer les changements de prat
 ## Évaluation annoncée
 
 Départ L1 sans saut, moteur natif, budgets 10G. Comparer les crédits et les coûts par niveau aux observations archivées. Isoler le transfert et la preuve collective au premier choix utile puis dans des trajectoires de contrôle. Faire varier la disposition, les marques, la palette et les commandes, tester aussi ambiguïté et contradiction. Mesurer séparément les consultations, les choix réellement modifiés et la suite physique. Vérifier que la temporisation, les préparations légitimes et les contrôles de continuité restent valides. Le résultat attendu est une baisse du coût du L2 sans perte de crédit et sans règle d’effectif spécifique.
+
+## Complément après le premier essai
+
+Le moteur `75e34d563` a obtenu les six crédits en 34 gestes sur la vue ordinaire et le miroir, dont trois gestes au L2. Les axes échangés ont donné les cinq premiers crédits puis atteint le plafond mural du L6 après sept gestes du niveau. Au geste 27 de la vue ordinaire, P22 compare 20 680 groupes d’arrivées. Les mêmes arêtes et les mêmes horaires d’admission sont recalculés dans de nombreux ordres encore possibles.
+
+Conserver les modèles de déplacement distincts, la cadence C12, les histoires d’ouverture P24, les configurations étudiées, l’ordre de départage et le plafond de temps. Partager le graphe de transitions dans chaque décision et les réponses à une même admission à un même instant. Une variation de réglage doit reconstruire les distances, une variation de phase doit invalider le calcul temporel. Ne jamais assimiler deux parcours parce que les seuls totaux coïncident. Contrôler la parité contre le calcul antérieur sur de petites topologies variées et les trajets ordinaires. Refaire la vue interrompue sur le nouveau calcul, avec le même budget.
