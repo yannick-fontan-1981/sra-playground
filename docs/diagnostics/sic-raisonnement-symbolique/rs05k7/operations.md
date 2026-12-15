@@ -1,4 +1,4 @@
-# Revue des 23 opérations ouvertes et des neuf calculs partagés
+# Revue des 22 opérations ouvertes et des dix calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -16,7 +16,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P11 · Viabilité | [K.4](../rs05k4/native.json) · Le retrait de la recherche fait perdre deux crédits. | [08T](../rs08t/README.md) vérifie un prérequis visible et le budget avant une sélection. Le calcul complet de viabilité reste ouvert. |
 | P12 · État intermédiaire | [SS10](../rs05k4/relay.json) · Les étapes de construction guident la recherche. | [08V](../rs08v/README.md) reconnaît une rive intermédiaire en mesurant les cases d’eau restant à traverser. [08W](../rs08w/README.md) calcule un emplacement de support qui relie les régions quand les objets peuvent changer de place. Généralisation à d’autres terrains à tester. |
 | P13 · Réserve | [RSRV](../rs05k4/README.md) · 5 488 états développés contre 6 657 à gestes égaux. | Gain de calcul limité au modèle fourni. |
-| P14 · Relève | [RS-04E](../rs04/revision/README.md) · Une charge remplace un acteur. | [08V](../rs08v/README.md) raccorde la relève à C19 sur SS15 L4. Le moteur vérifie le changement d’occupant et la persistance de l’effet. [09D](../rs09d/README.md) reprend ce calcul sur SS11 L7. Il reste à contrôler la continuité dans les phases intermédiaires. |
 | P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | [08Y](../rs08y/README.md) le changement inverse doit rétablir le dessin initial. Un miroir déplacé impose une seconde lecture distincte. Transfert non établi sur CGWL et ESCT. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
@@ -37,6 +36,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P01 · Départager | CWSE distingue cinq prédictions au geste 3. Deux prédisent la même image immédiate. [06F](../rs06f/README.md) partage C13 entre deux familles. [06H](../rs06h/README.md) compare des essais encore sans modèle sur LP85. [06P](../rs06p/README.md) départage les commandes essayées dans une autre scène. [06R](../rs06r/README.md) distingue l’ordre de la colonne cinq fois sur MIND sans geste supplémentaire. |
 | P06 · Possibilité créée | [SS10](../rs05k4/README.md) et [HANO](../rs06v/README.md) ont préparé le contrôle des appuis. [08S](../rs08s/README.md) relie une condition nouvellement satisfaite à une interaction dans deux familles. Le passage au lecteur de compartiments conserve ses preuves et la mesure directionnelle change sur SS15. Le bénéfice global reste à démontrer. |
 | P08 · Transfert de rôle | [SNAR](../rs05k6/README.md) et [08O](../rs08o/README.md) ont préparé la réapplication hors ligne. [08P](../rs08p/README.md) et [08Q](../rs08q/README.md) transmettent les preuves dans une famille. [08R](../rs08r/README.md) partage la réattribution entre les commandes ponctuelles et les projections, avec deux tests locaux sur UPST et deux sur SS13 et SS15. Parité avec la règle directe informée. [08X](../rs08x/README.md) transporte trois effets de SS15 L4 à L5. Les six observations d’origine sont référencées dans les tickets. Les conditions physiques restent propres aux lecteurs. |
+| P14 · Relève | [08V](../rs08v/README.md) et [09D](../rs09d/README.md) partagent l’identification de la substitution. [09E](../rs09e/README.md) contrôle la couverture de l’effet avec deux lecteurs. SS15 L4 l’atteste jusqu’au passage. Sur SS11 L7 une sortie reste incertaine pendant l’échange. Une interruption insérée invalide la suite dépendante. Généralisation hors de ces deux terrains à mesurer. |
 | P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. [U](../rs06u/README.md) distingue accès nouveau et suite possible sur ETAG. |
 | P17 · Composition | Une même recherche accepte plusieurs modèles. [U](../rs06u/README.md) partage la préparation entre HOLE et TEQU. [08U](../rs08u/README.md) réutilise les transitions et unifie le calcul d’occupation pour éprouver un contact distant. Les transitions dépendent toujours d’adaptateurs. |
 | P18 · Contraintes conjointes | [SS11](../rs05k4/README.md) et [08X](../rs08x/README.md) lient plusieurs appuis à des conditions d’accès. [09C](../rs09c/README.md) partage le calcul des affectations entre SS15 et LOGI. L’action imposée se déplace dans une scène réfléchie et le retrait de C28 inverse le choix. MIND n’est contrôlé qu’en rejeu pour cette opération. |
@@ -45,6 +45,10 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P32 · Valeur de l’information | La mémoire déplace le coût sous inversion de convention. [06E](../rs06e/README.md) économise quatre gestes sur DICO. Égalité avec la règle directe informée. [06Q](../rs06q/README.md) sépare effet de la mémoire et gain propre d’une observation. [08T](../rs08t/README.md) conserve les sélections qui permettent une mesure. Les répétitions globales augmentent sur SS15 L4. |
 
 ## Prochaine expérience proposée
+
+[RS-09F](../rs09f/PROTOCOLE.md) reprend la portée des échanges sur les régions séparées de SS11. Le transfert du maintien à un premier usage hors de cette famille est réservé sur HANO.
+
+## Protocole antérieur de la relève
 
 [RS-09D](../rs09d/README.md) remplit les objectifs de parcours sur SS11. Deux acteurs et une charge échangent leurs rôles avec un premier but à préserver. [RS-09E](../rs09e/PROTOCOLE.md) confronte les phases de relève et les conditions de maintien avant le contrôle des autres terrains.
 

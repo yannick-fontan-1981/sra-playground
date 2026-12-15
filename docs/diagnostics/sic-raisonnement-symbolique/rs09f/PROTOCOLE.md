@@ -1,0 +1,12 @@
+# RS-09F · Transférer la portée d’un échange selon sa cible
+
+[RS-09D](../rs09d/README.md) a atteint le L8 de SS11 avec sept crédits en 258 gestes. Le plafond du L8 a été atteint sans crédit. [RS-09E](../rs09e/README.md) s’arrête volontairement au L7 sur ce jeu. Les pilotes de [RS-05M](../rs05m/README.md) avaient atteint le huitième crédit en 65 gestes pour la recherche directe et 69 pour le jugement sur l’expérience. Le huitième niveau est connu et orientera le développement.
+
+## Premières informations disponibles
+
+Sur le parcours de D, une charge a déjà été échangée à travers une étendue d’eau au geste 143 et un acteur sur sol continu au geste 196. Un nouvel échange d’acteurs au geste 233 passe au-dessus de deux appuis. La possibilité de franchir l’eau libre avec un autre acteur n’en découle pas sans supposer que les deux classes de cibles ont la même portée.
+
+1. Réidentifier l’acteur, la cible et le terrain sur l’image qui précède l’action et sur le retour. Un échange exige la permutation des extrémités. Un déplacement simultané ou un objet poussé ne le prouve pas. Les réflexions et les changements de niveau restent distincts des mesures sur un axe. Vérifier les premières observations disponibles, y compris avant le geste 143.
+2. Conserver séparément les portées compatibles par classe. Envisager la même portée comme une hypothèse. Construire des essais qui départagent des prédictions incompatibles et possèdent une suite vers les objectifs. Comparer le geste informatif, le coût jusqu’au crédit et le coût d’un échec. Une règle directe informée de la même chose est un témoin acceptable à égalité.
+3. Viser huit crédits en conservant les 258 premières commandes depuis L1. Contrôler les références sur la première activation, retirer les preuves séparément et vérifier les effets sur les choix. Compter les sélections et les contrôles. Tester deux transformations de la disposition, des motifs et des commandes, une ambiguïté, un refus et un retour illisible. Les différences sur des scènes reconstruites ne seront pas comptées comme crédits supplémentaires.
+4. Mesurer les effets sur SS10, SS12 à SS15 et PRSM. Réutiliser les reçus compatibles avec les chemins de code inchangés. Réserver HANO comme autre famille pour contrôler le premier usage d’un nouveau support. Un remplacement qui laisse une place vide entre les deux porteurs ne prouve pas un maintien continu. Conserver les faits pour une restitution composée ultérieure.

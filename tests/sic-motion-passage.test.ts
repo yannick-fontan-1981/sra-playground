@@ -152,6 +152,34 @@ for (const turn of [false, true])
     assert.deepEqual(copy.directions, m.directions);
     const after = screen(crate, pad);
     assert.ok(checkMotion(m, t, after, false).matched);
+    // Both endpoints can be correct while the contact was interrupted.
+    // An earlier observation with only the other contact rules out OR.
+    const observe = (frames: (typeof before)[]) => {
+      const trial = structuredClone(m);
+      const g = trial.gates![0]!.group!;
+      g.live = g.live.filter((r) => r.sites.includes(pad) && r.count === r.sites.length);
+      g.samples.unshift({ ref: 'one', active: [other], gate: 'closed' });
+      g.proofs.unshift('one');
+      recordMotion(trial, t, obs('here'), obs('kept'), after, frames, before);
+      assert.deepEqual(trial.proofs, m.proofs);
+      assert.deepEqual(trial.directions, m.directions);
+      assert.equal(trial.handovers?.[0]?.evidence.preserved, 'confirmed');
+      return trial;
+    };
+    const kept = observe([before, after]);
+    assert.equal(kept.handovers![0]!.evidence.continuity, 'confirmed');
+    assert.ok(kept.passage);
+    const broken = observe([before, contrary, after]);
+    assert.equal(broken.handovers![0]!.evidence.continuity, 'contradicted');
+    assert.equal(broken.passage, undefined);
+    assert.ok(!broken.suspended);
+    const masked = structuredClone(contrary);
+    masked[(gate >> 6) * p]![(gate % 64) * p] = backing;
+    for (const frames of [[masked, after], [after], []]) {
+      const uncertain = observe(frames);
+      assert.equal(uncertain.handovers![0]!.evidence.continuity, 'unknown');
+      assert.ok(uncertain.passage);
+    }
     recordMotion(m, t, obs('here'), obs('kept'), after);
     assert.ok(!m.suspended);
     const next = await passageMotion(m, obs('kept'), after, 14);
