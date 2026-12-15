@@ -5,6 +5,8 @@ import { V6AgentService } from '../../../../src/runtime/v6-agent-service.ts';
 import { tracker } from './transfer.mjs';
 
 if (process.env.SIC_REPLAY_CHILD === '1') {
+  const tracking = process.env.GSR_GRID_TRACKING === '1'
+    ? (await import('../../../../src/sic/algebra/grid-tracking.ts')).gridTracking : undefined;
   const handle = V6AgentService.prototype.handle;
   const sessions = new WeakMap();
   V6AgentService.prototype.handle = async function (op, signal) {
@@ -12,7 +14,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
     const response = await handle.call(this,op,signal);
     const board = op.observation ?? prior?.board;
     const ticket = response.ticket;
-    const reader = prior?.reader ?? tracker();
+    const reader = prior?.reader ?? tracker(tracking?.());
     if(op.type==='init' || (op.observation && op.type!=='advance'))reader.reset();
     if (op.type === 'advance') {
       if (!prior?.ticket || prior.ticket.id !== op.ticketId || !op.observation) throw Error('Unlinked return');
@@ -20,6 +22,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       const take = ({frame,level,levelsCompleted,state}) => ({frame,level,levelsCompleted,state});
       appendFileSync(process.argv[4]+'.public', JSON.stringify({
         id, actionRef, data, observationRef, before:take(prior.board), after:take(board),
+        ...(tracking ? {gridTracking:true} : {}),
         ...prior.forecast.issued,...prior.forecast.end(board),
       })+'\n');
     }

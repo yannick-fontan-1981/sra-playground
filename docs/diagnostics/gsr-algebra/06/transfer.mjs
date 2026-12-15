@@ -23,9 +23,10 @@ function context([x,y,r,b],frame,input) {
 }
 const displacement=(a,b)=>JSON.stringify([b[0]-a[0],b[1]-a[1]]);
 
-export function tracker() {
+export function tracker(tracking, inspect) {
+  const locate=tracking?.locate ?? unique;
   let subject, history=[],scope,revision=0;
-  const reset=()=>{subject=undefined;history=[];};
+  const reset=()=>{subject=undefined;history=[];tracking?.reset();};
   return {
     reset,
     prepare(ticket,board) {
@@ -33,7 +34,8 @@ export function tracker() {
       const domain=source.split(':revision:')[0];
       if(scope!==domain) { reset(); scope=domain; }
       if(!directions.has(input)) {reset();return {end:()=>({status:'outside'})};}
-      const left=unique(board.frame), role=subject, box=left.get(role);
+      const left=locate(board.frame), role=subject, box=left.get(role);
+      inspect?.(box);
       const before=box && context(box,board.frame,input);
       const query={command:'direction',role,scope,asOf:revision};
       const fit=before && forecast(history,query,before);
@@ -54,16 +56,22 @@ export function tracker() {
         revision++;
         if(after.level!==board.level || after.levelsCompleted!==board.levelsCompleted ||
            after.state!==board.state) {reset();return {status:'boundary'};}
-        const right=unique(after.frame), returned=right.get(role);
-        const moved=[];
-        for(const [key,prior] of left) {
-          const next=right.get(key);
-          if(prior && next && (prior[0]!==next[0] || prior[1]!==next[1]))moved.push(key);
+        const right=locate(after.frame), returned=right.get(role);
+        inspect?.(returned);
+        if (tracking) {
+          subject=tracking.focus(left,right,role);
+          if(subject!==role)history=[];
+        } else {
+          const moved=[];
+          for(const [key,prior] of left) {
+            const next=right.get(key);
+            if(prior && next && (prior[0]!==next[0] || prior[1]!==next[1]))moved.push(key);
+          }
+          if(moved.length===1) {
+            if(subject!==moved[0])history=[];
+            subject=moved[0];
+          } else if(moved.length || !returned || !box) reset();
         }
-        if(moved.length===1) {
-          if(subject!==moved[0])history=[];
-          subject=moved[0];
-        } else if(moved.length || !returned || !box) reset();
         if(subject){
           const start=left.get(subject);
           history.push({scope,role:subject,command:'direction',source:id,revision,

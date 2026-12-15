@@ -1,0 +1,11 @@
+{
+  "reference":"4daa899399866dbdb6807bef4d697018dd40cdce",
+  "development":["HDL2","HDL3","SS01"],
+  "controls":["RLAI","RSRV"],
+  "untuned":["PORT","SS02"],
+  "limits":{"maxCopies":8,"maxArea":256,"maxComponents":256,"history":8},
+  "role":"One moving visual component. Rebind by geometry and a unique minimum-cost assignment, never by the expected outcome.",
+  "measure":"Compare identical public tickets before and after. Separate linked targets, measurable returns, correct predictions, contradictions and unreadable returns.",
+  "audit":"On HDL2 and HDL3, score the centre of each linked component against independently replayed actor and cargo IDs. Never pass these labels to the tracker.",
+  "decision":"Require more verified object links on both development grids without more wrong IDs. Withhold activation on any additional prediction errors or unresolved identity failures. PORT and SS02 are evaluation only."
+}
