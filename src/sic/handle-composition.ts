@@ -2,6 +2,7 @@ import type { HandleStudy, HandleStep, Pose, Contact } from './handle-study.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { HandlePolicy } from '../logos-engine/v6-handle.ts';
 import { axes, readHandleScene } from './handle-observations.ts';
+import { prerequisite } from './inner-voice-role-coverage.ts';
 import { jointMotion, mixedMotion, tryCoalition } from './handle-coalition.ts';
 import { carry } from './handle-allocation.ts';
 import { walk, transitions } from './handle-access.ts';
@@ -30,13 +31,7 @@ const context = (s: HandleStep, source: string) => ({
   subject: [s.before, s.after].map((p) => [p.active, ...p.actors, -1, ...p.bodies].join()).join('>'),
 });
 const requirement = (m: HandleStudy, goal: string, need: number, provider: string) =>
-  expectationFor(
-    'C28',
-    m.latest,
-    ['requiert', goal, String(need)],
-    ['manque', String(need)],
-    ['produit', provider, String(need)],
-  );
+  prerequisite(m.latest, goal, String(need), provider);
 
 // A closed band is relevant if restoring just that connection joins an
 // outstanding load to its goal. This is a relaxed test, not a motion plan.

@@ -89,6 +89,7 @@ export type HandleStudy = {
   suspended?: true;
 };
 export type HandleStep = {
+  coupled?: number[];
   orientation?: import('./inner-voice-reorientation.ts').OrientationTrial;
   fit?: import('./inner-voice-fit.ts').FitTest;
   assignment?: import('./inner-voice-support-trials.ts').Allocation & {
@@ -209,6 +210,7 @@ export function startHandles(
     m.contours = {
       actor: contours.actor,
       base: contours.actor,
+      carriers: contours.carriers,
       loads: contours.loads,
       marker: rows[y]![x]!,
       verified: {},
