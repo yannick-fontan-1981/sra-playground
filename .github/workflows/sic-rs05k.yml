@@ -54,11 +54,11 @@ jobs:
           git rev-parse HEAD > receipts/source.sha
           extra=()
           if [ "$GITHUB_REF_NAME" = "feat/rs-05k-chantier-commun" ]; then
-            extra=(--import "./$K/../rs10g/observer.mjs")
+            extra=(--import "./$K/../rs10t/observer.mjs")
           fi
           node "${extra[@]}" scripts/check-sic-chronological.mjs "$CODES" auto receipts/strict.jsonl 1 sic active
           if [ "${#extra[@]}" -gt 0 ]; then
-            node "$K/../rs10g/controle.mjs" receipts/strict.jsonl
+            node "$K/../rs10t/controle.mjs" receipts/strict.jsonl
           fi
       - uses: actions/upload-artifact@v4
         if: always()
