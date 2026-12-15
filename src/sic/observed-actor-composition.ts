@@ -8119,7 +8119,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           recordHandle(h.handles,contact,first,second,b,a,handlePolicy);
         if(a.levels_completed>b.levels_completed){
           const {known,commands,changes,interact,teams,transfer,joint}=h.handles;
-          h.gripMemory=structuredClone({known,commands,changes,interact,teams,transfer,joint});
+          h.gripMemory=structuredClone({known,commands,changes,interact,teams,...(transfer?{transfer}:{}),...(joint?{joint}:{})});
         }
         return {events:[]};
       }

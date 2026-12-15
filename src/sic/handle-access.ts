@@ -750,7 +750,14 @@ function supportPath(m: HandleStudy, ground: Set<number>, team: NonNullable<Retu
       );
       if (path?.length) {
         for (const s of path) {
-          s.assignment = { roles, ids, omitted, team: team.index, carriers: team.peers, law: team.law };
+          s.assignment = {
+            roles,
+            ids,
+            ...(omitted === undefined ? {} : { omitted }),
+            team: team.index,
+            carriers: team.peers,
+            law: team.law,
+          };
           s.proofs.push(team.source);
         }
         return path;
