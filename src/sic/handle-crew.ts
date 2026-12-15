@@ -10,10 +10,17 @@ export function crew(m: HandleStudy, p: Pose, index: number) {
   const sites = m.marks.filter((t) => t.index === index).map((t) => p.bodies[index]! + t.direction);
   return sites.flatMap((n) => (p.actors.includes(n) ? [p.actors.indexOf(n)] : []));
 }
-export function shift(m: HandleStudy, before: Pose, after: Pose, index: number, delta: number) {
+export function shift(
+  m: HandleStudy,
+  before: Pose,
+  after: Pose,
+  index: number,
+  delta: number,
+  ground?: ReadonlySet<number>,
+) {
   for (const i of crew(m, before, index)) {
     const dest = before.actors[i]! + delta;
-    if (!m.floor.includes(dest)) return false;
+    if (!(ground?.has(dest) ?? m.floor.includes(dest))) return false;
     after.actors[i] = dest;
   }
   after.bodies[index] = before.bodies[index]! + delta;
@@ -109,7 +116,7 @@ export function describeGroup(
   }
   const layer = m.surfaces.find((t) => t.at === from && t.concealed !== undefined);
   if (!layer) return;
-  const verdict = locateStencil(last, m.grid, layer, from, to,{before:m.latest,after:ref});
+  const verdict = locateStencil(last, m.grid, layer, from, to, { before: m.latest, after: ref });
   const candidates = (['fixed', 'carried'] as const).flatMap(
     (id) =>
       policy(id, bindings, {

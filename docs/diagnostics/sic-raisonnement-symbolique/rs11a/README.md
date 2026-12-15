@@ -12,7 +12,7 @@ Le [lecteur de circuit](../../../../src/sic/handle-circuit.ts) recherche une cou
 
 ## De la présupposition à la décision
 
-C08 suggère un lien, C23 plusieurs conditions. Le [calcul de pression partagé](../../../../src/sic/pressure-hypotheses.ts) forme quatre explications pour les deux contacts A et B. A seul, B seul, au moins un des deux ou les deux ensemble. C13 prépare les prévisions qui diffèrent, P26 révise les explications à partir du retour. Le trajet de sondage privilégie les comparaisons utiles à la conjonction.
+C08 suggère un lien, C23 plusieurs conditions. Le [calcul de pression partagé](../../../../src/sic/pressure-hypotheses.ts) forme quatre explications pour les deux contacts A et B. A seul, B seul, au moins un des deux ou les deux ensemble. C13 prépare les prévisions qui diffèrent, P30 qualifie le retour avec `review`. La [mesure de RS-11B](../rs11b/README.md) corrige l’attribution antérieure de ce calcul à P26. Le trajet de sondage privilégie les comparaisons utiles à la conjonction.
 
 | Geste du L2 | Observation | Conséquence |
 | --- | --- | --- |
