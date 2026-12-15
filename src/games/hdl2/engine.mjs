@@ -173,6 +173,8 @@ class HDL2Engine {
     // permitting a closed gate to act as floor; stepping off remains possible.
     (this.level.gates || []).forEach((gate, index) => {
       if (gateOpen(gate, state, this.level)) return;
+      // Only bodies occupy a gate. Handles may overlap a closed gate just
+      // as they may overhang dark empty space, including during closure.
       const crates = state.crates.filter((crate) => sameCell(crate, gate)).map((crate) => crate.id);
       const actors = state.actors.filter((actor) => sameCell(actor, gate)).map((actor) => actor.id);
       if (!crates.length && !actors.length) return;

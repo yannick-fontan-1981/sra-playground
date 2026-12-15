@@ -90,6 +90,14 @@ function frame(state,level,options={}) {
   // from the current positions so moving off the target removes it.
   for(const c of state.crates) {
     if(level.targets.some(t=>t.x===c.x&&t.y===c.y&&t.color===c.color)) {
+      // When a target is also a pressure plate, keep its circuit visible on
+      // the rim while reserving the complete white 3 x 3 destination mark.
+      const plateIndex=(level.plates||[]).findIndex(p=>p.x===c.x&&p.y===c.y);
+      if(plateIndex>=0) {
+        const plate=level.plates[plateIndex];
+        dots(c.x,c.y,[[0,0],[4,0],[0,4],[4,4]],plate.color);
+        dots(c.x,c.y,[[2,0],[0,2],[4,2],[2,4]],pulsePlates.has(plateIndex)?0:7);
+      }
       fill(3+5*c.x,2+5*c.y,3,3,0);
     }
   }
