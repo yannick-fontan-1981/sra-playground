@@ -1,5 +1,6 @@
 import { createdAccess, useCreatedAccess, type CreatedAccess } from './inner-voice-created-access.ts';
 import { diagonalAperture, outlinedAperture } from './visible-reflection.ts';
+import { solveRequirements } from './relay-requirements.ts';
 import {composeAccess,carries,type Access} from './coherence-access.ts';
 import {explainSuccess,otherSituations,type Explanation,type Application} from './coherence-transfer.ts';
 import {disputeFor,type Dispute,type CoherenceClaim} from './coherence-library.ts';
@@ -2429,6 +2430,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
 
 
 type RelayField = {
+  requirements?:NonNullable<Awaited<ReturnType<typeof solveRequirements>>>['reason'];
   access?:Access;
   relationEvidence?:string[];
   cargoGlyph?:string;
@@ -2474,16 +2476,83 @@ const decodeCell=(cell:number)=>key([cell%64,Math.floor(cell/64)]);
 const toAxis=([x,y]:Point)=>x+y*64;
 const sorted=(cells:number[])=>cells.sort((a,b)=>a-b);
 
+// Reuse established roles, leaving a multi-body push as a checked hypothesis.
+// Several controls with the same marking do not identify an individual link.
+async function prepareControlledExchange(scene:Scene,h:History,o:NativeObservation,remaining:number,ink:number,execution?:NativeExecution){
+  const shape=h.shape, memory=h.transfer, roster=memory?.verifiedRoster;
+  const proof=h.roles[ink]?.transpose,support=memory?.support;
+  if(!shape||!proof?.reference||!memory?.triggerEvidence||!memory.gateReaction||!roster?.observation||
+    !support?.evidence||!h.trigger||h.trigger!==memory.trigger||!h.available?.includes(h.trigger)
+    ||memory.motif!==JSON.stringify([shape.pitch,shape.mask])||!compatibleRoles(o,memory)
+    ||roster.colors.length!==shape.inks.length||!shape.inks.every(i=>roster.colors.includes(color(o,i))&&h.roles[i]?.moved)
+    ||proof.pattern.length!==shape.pitch**2||proof.mask.join()!==shape.mask.join())return;
+  const mirrors=relayReflectors(scene);
+  const directions=shape.inks.map(i=>observedDirections(h,i));
+  if(!mirrors.length||directions.some(ds=>ds.length!==4||new Set(ds.map(d=>toAxis(d.axis))).size!==4
+    ||new Set(ds.map(d=>d.action)).size!==4||ds.some(d=>!d.evidence||d.action===h.trigger)))return;
+  const pigment=(name:string)=>o.palette?o.palette.indexOf(name):Number(name);
+  const pattern=support.pattern.map(pigment),medium=pigment(support.medium);
+  if(pattern.length!==shape.pitch**2||[...pattern,medium].some(c=>!Number.isInteger(c)||c<0))return;
+  const field:RelayField={floor:[],water:[],waterInks:{},plate:null,gates:[],
+    goals:scene.goals.map(encode),arms:mirrors.map(m=>m.arms),learnedMobility:true,
+    cargoGlyph:proof.pattern.join(','),mobileSupportImprint:pattern.join(','),
+    relationEvidence:[...new Set([o.observation_ref,roster.observation,proof.reference,memory.triggerEvidence,
+      memory.gateReaction,support.evidence,...directions.flatMap(ds=>ds.map(d=>d.evidence))])]};
+  const marks:Record<number,{input:number;output:number}>={};
+  const visible:number[]=[];
+  for(const [c,t] of scene.tiles){
+    const i=encode(c);
+    if(t.gate){
+      if(t.gate.open)return;
+      const inputs=scene.plates.filter(p=>scene.tiles.get(p)?.plateAccent===t.gate!.accent);
+      if(inputs.length!==1)return;
+      const control=encode(inputs[0]!);
+      field.gates.push({cell:i,control,closedWhenPressed:false});
+      marks[i]={input:scene.tiles.get(inputs[0]!)!.plateAccent!,output:t.gate.accent};
+      field.floor.push(i);
+    }else if(t.uniform&&!t.passable){
+      if(t.pixels[0]===shape.backing)continue;
+      if(t.pixels[0]!==medium)return;
+      field.water.push(i);field.waterInks[i]=medium;
+    }else if(t.plate||t.passable||t.mirror||scene.goals.includes(c)||scene.actors.some(a=>a.cell===c)
+      ||tileKey(t)===field.cargoGlyph)field.floor.push(i);
+    else return;
+    if(t.preview){
+      if(!observedProjection(scene,h,c))return;
+      visible.push(i);
+    }
+  }
+  if(!visible.length||!field.water.length||scene.plates.some(p=>!field.gates.some(g=>g.control===encode(p))))return;
+  if(scene.plates.length===1)field.plate=encode(scene.plates[0]!);
+  const pose=relayPose(scene,{...h,relayField:field});
+  if(!pose?.loads.length)return;
+  const model:RelayModel={floor:new Set(field.floor),water:new Set(field.water),goals:field.goals,
+    arms:field.arms,gates:field.gates,plate:field.plate,trigger:h.trigger,activeActor:shape.inks.indexOf(scene.active.ink),
+    nearestReflection:true,allowIntermediatePeerPush:true,
+    controls:directions.map(ds=>ds.map(d=>({action:d.action,axis:toAxis(d.axis)}))),
+    capacity:shape.inks.map(i=>i===ink?0:h.roles[i]?.capacity||pose.loads.length),
+    exchanges:shape.inks.map(i=>i===ink?{actor:proof.reference,cargo:proof.reference,bent:memory.triggerEvidence}:undefined)};
+  if(sorted(visible).join()!==sorted(relayReflectionTargets(model,pose)).join())return;
+  h.reflectionTried=true;
+  const plan=await solveRequirements(model,pose,{source:o.observation_ref,deposit:support.evidence,
+    gate:memory.gateReaction,marks},remaining,execution);
+  if(!plan||!plan.route.some(t=>t.projected.length))return;
+  field.requirements=plan.reason;
+  h.relayField=field;
+  h.relay=plan.route;
+}
+
 // A reflector can carry a route between disconnected regions even without
 // pressure controls. A transferred transposition identifies the actor, not
 // the mirror law. The nearest image is a hypothesis checked by relayAgreement.
 async function prepareReflectedExchange(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution) {
   const shape=h.shape;
   if(!shape || h.relayField || h.relay?.length || h.reflectionTried || scene.actors.length!==2 ||
-    scene.goals.length!==2 || scene.plates.length || !h.available?.includes('ACTION6'))return;
+    scene.goals.length!==2 || !h.available?.includes('ACTION6'))return;
   const peers=shape.inks.filter(ink=>h.roles[ink]?.transpose);
   if(peers.length!==1)return;
   const ink=peers[0]!, proof=h.roles[ink]!.transpose!;
+  if(scene.plates.length)return prepareControlledExchange(scene,h,o,remaining,ink,execution);
   const mirrors=relayReflectors(scene);
   if(mirrors.length!==1)return;
   const dirs=shape.inks.map(i=>observedDirections(h,i));
@@ -4423,6 +4492,8 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
     isRelaySubject(scene,field,cell,tile,h.shape!.pitch)?[encode(cell)]:[])):undefined;
   const loads=sorted([...scene.tiles].filter(([cell,tile])=>{
     const id=encode(cell),binding=h.hydraulic?.bindings[id];
+    if(field.requirements&&field.cargoGlyph&&(field.goals.includes(id)||field.gates.some(g=>g.control===id)))
+      return carries(tile.pixels,field.cargoGlyph.split(',').map(Number),h.shape!.mask);
     if(field.cargoGlyph)return tileKey(tile)===field.cargoGlyph;
     return tile.object&&!(h.barrierMarks?.[id]?.closed===tileKey(tile))&&(!field.measuredGround||field.floor.includes(id))&&!subjects?.includes(id)
       &&(!binding||!platformGlyph(tile,h.shape!.pitch,field.waterInks[id]!,binding.accent));
@@ -4596,7 +4667,7 @@ function relayAgreement(scene:Scene,h:History,expected:RelayState,policy:Readonl
       const direction=ink===undefined?undefined:observedDirections(h,ink).find(item=>item.action===step.action);
       if (relayTranslationIndependentOfGate(step,gate,field.plate,direction&&toAxis(direction.axis))) return true;
     }
-    return !field.linkedControls&&!field.subjectPatterns||!relayGateClosed(gate,expected,field.plate)
+    return !field.linkedControls&&!field.subjectPatterns&&!field.requirements||!relayGateClosed(gate,expected,field.plate)
       && (expected.actors.includes(gate.cell)||expected.reflectors.includes(gate.cell)||expected.loads.includes(gate.cell)
         ||scene.tiles.get(decodeCell(gate.cell))?.preview);
   });
@@ -4893,7 +4964,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       ...(circuitTrial!==undefined&&!measured?{circuitTrial}:{}),...(measured?{revisionGate:measured}:{})});
     // A freshly formed support must be recorded while still visible, before an
     // actor can cover it on the next ticket of this prefix.
-    if(field.access&&predicted.after.supports.length>predicted.before.supports.length)break;
+    if((field.access||field.requirements)&&predicted.after.supports.length>predicted.before.supports.length)break;
     if(predicted.projected.length||pressure||circuitTrial!==undefined||created!==undefined||subjectsMeet)break;
   }
   const phaseEvidence=h.hydraulic?.evidence;
@@ -7385,7 +7456,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       h.plates=scene.plates;
       bindTransferableControlExperiment(scene, h, o);
-      const risk = h.relayField?.access?undefined:await riskExperimentOffer(scene, h, o, remaining, execution);
+      const risk = h.relayField?.access||h.relayField?.requirements&&h.relay?.length?undefined:await riskExperimentOffer(scene, h, o, remaining, execution);
       if (risk) {
         if (risk.experiment?.goal.kind === 'gain_access' && risk.experiment.goal.holder === 'reflector') {
           controlHolding ??= await loadControlHoldingPolicy();
@@ -7500,7 +7571,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(h.mobileSupportRestart?.at===o.observation_ref)return null;
       const measuredContact=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
       const preparedAccess = reflectionAccessOffer(scene,h) ?? sharedAccessOffer(scene,h,o,rows);
-      const planned=preparedAccess??measuredContact??early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      const linked=h.relayField?.requirements&&h.relay?.length?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
+      const planned=linked??preparedAccess??measuredContact??early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)??measureIndependentControls(scene,h,o,remaining)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
@@ -7580,6 +7652,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if (decision.choice === calibration && offer === usual && contact?.test && contact.target !== undefined && !h.deferredContact) {
         h.deferredContact = { test: contact.test, ink: contact.ink, target: contact.target, evidence: o.observation_ref };
       }
+      if(offer===linked&&h.relayField?.requirements?.source===o.observation_ref)
+        execution?.recordRelationRead?.(h.relayField.requirements.rules,offer.steps[0]?.action.action_ref);
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const evidence=[...new Set([o.observation_ref,...(offer.evidence??[]),...(h.relayField?.revisionRelay?h.revisionCause?.evidence??[]:[]),...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
         ...(offer.supportRoute?.evidence??[]),...(offer.access?[offer.access.evidence]:[]),
@@ -8370,6 +8444,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         else {
           const {before,actor,action}=step.relay;
           const key=relayTransitionKey(before,actor,action,step.relay.after);
+          if(h.relayField?.requirements)delete h.relayField;
           if(h.relayField?.access){
             const item=disputeFor(h.relayField.access.scope,step.relay,relayPose(after,h),a.observation_ref);
             if(item.observed!=='unreadable'){

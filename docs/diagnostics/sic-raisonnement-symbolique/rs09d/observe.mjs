@@ -36,6 +36,14 @@ registerHooks({
     } else {
       before('if (h.epoch!==o.level_epoch) h=', "globalThis.field9d('start',{o,rows,h,remaining});");
       before(
+        'const planned=linked??preparedAccess',
+        "if(linked)globalThis.field9d('reason',{ref:o.observation_ref,reason:h.relayField.requirements,pose:relayPose(scene,h),linked});",
+      );
+      before(
+        'if(h.relayField?.requirements)delete h.relayField;',
+        "if(h.relayField?.requirements)globalThis.field9d('mismatch',{ref:a.observation_ref,expected:step.relay.after,observed:relayPose(after,h),gates:h.relayField.gates.map(g=>after.tiles.get(decodeCell(g.cell))),tiles:[...after.tiles].filter(([id,t])=>!t.uniform)});",
+      );
+      before(
         'if(scene&&!h.shape&&!h.study){',
         "globalThis.field9d('scene',{o:o.observation_ref,shape,scene:scene&&{actors:scene.actors,active:scene.active,goals:scene.goals},recovered:!!recovered,study:!!h.study,suspended:h.study?.suspended});",
       );

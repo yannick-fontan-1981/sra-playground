@@ -17,7 +17,8 @@ type Entry<S, C> = {
   prior?: Entry<S, C>;
 };
 export type Limits = { gestures: number; nodes: number; width: number };
-export function viableSuffix<S, C>(start: S, view: SearchView<S, C>, limits: Limits) {
+// The synchronous and cooperative callers share the same agenda and tie breaks.
+function* search<S, C>(start: S, view: SearchView<S, C>, limits: Limits) {
   if ([limits.gestures, limits.nodes, limits.width].some((n) => !Number.isSafeInteger(n) || n < 0))
     throw Error('Invalid viability bounds');
   const byCost = new Map<number, Entry<S, C>[]>(),
@@ -62,6 +63,7 @@ export function viableSuffix<S, C>(start: S, view: SearchView<S, C>, limits: Lim
         continue;
       }
       if (expanded >= limits.nodes) return report('truncated');
+      if (expanded % 64 === 0) yield;
       expanded++;
       if (view.goal(step.state)) return report('witness', step);
       for (const edge of view.expand(step.state)) {
@@ -72,4 +74,28 @@ export function viableSuffix<S, C>(start: S, view: SearchView<S, C>, limits: Lim
     }
   }
   return report(trimmed || overBudget ? 'truncated' : 'unknown');
+}
+
+export function viableSuffix<S, C>(start: S, view: SearchView<S, C>, limits: Limits) {
+  const agenda = search(start, view, limits);
+  let item = agenda.next();
+  while (!item.done) item = agenda.next();
+  return item.value;
+}
+
+export async function cooperativeSuffix<S, C>(
+  start: S,
+  view: SearchView<S, C>,
+  limits: Limits,
+  host?: { yieldControl: () => Promise<void>; signal?: AbortSignal },
+) {
+  if (host?.signal?.aborted) return;
+  const agenda = search(start, view, limits);
+  let item = agenda.next();
+  while (!item.done) {
+    if (host) await host.yieldControl();
+    if (host?.signal?.aborted) return;
+    item = agenda.next();
+  }
+  return item.value;
 }
