@@ -62,7 +62,8 @@ import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesP
   type PullCircuitBinding, type PullCircuitPlan, type PullKnowledge } from './observed-pull-circuits.ts';
 import { describeCoveragePullReturn, describePullCircuitReturn, explainCoverageMovementStep, explainPullCircuitStep,
   observePullCircuitCompletion, observePullCircuitInteraction } from './pull-circuit-explanation.ts';
-import { fieldControlPhases, admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
+import { retainConversion, type Conversion } from './inner-voice-conversion.ts';
+import { fieldControlPhases, fieldReserveReview, measureFieldConversion, admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
   fieldResourceRestored, observeFieldCarry, observeFieldCarryAnimation, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
   type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
   type FieldResourceLoss } from './observed-field-carry.ts';
@@ -74,7 +75,7 @@ import { bindContactPullSeries, checkContactPrediction, chooseContactExperiment,
   contactPullReturn, observeContactExperiment, type ContactExperiment, type ContactMemory } from './contact-transfer.ts';
 import { assessPressurePlan, choosePressureReserve, observePressureReserve, retainPressureReserve,
   type PressurePlan, type PressureReserve } from './observed-pressure-reserve.ts';
-import { sicObservedGameOver, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
+import { sicObservedGameOver, sicObservedWeightShortage, sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
 import { chooseObservedClickFocus, type ObservedClickFocus } from './observed-click-focus.ts';
 import { chooseJointInput, observeJointInput, type JointProposal, type ObservedJointInput } from './observed-joint-input.ts';
 import { chooseReferenceSearch, observeReferenceView, type ReferenceView } from './observed-reference-search.ts';
@@ -170,6 +171,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   reflectiveSelection?: { outline: LandingOutline; frame: string; trigger: string; outlineColor: string; evidence: string };
   reflectiveRoster?: ObservedMechanism;
   fieldCarry?: FieldCarryMemory;
+  fieldConversion?: Conversion;
   fieldCarryMarks?: FieldCarryPlan['marks'];
   fieldCarryRefuted?: true;
   fieldCompositionsTested?: string[];
@@ -2075,7 +2077,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'current_public_input_bound' : 'public_input_scope_changed' };
     },
-    async after(proposal, index, before, after, rows, afterRows) {
+    async after(proposal, index, before, after, rows, afterRows, _frames, undoAvailable, controls) {
       const scored = after.levels_completed > before.levels_completed;
       if (proposal.landingPeer && before.level_epoch === after.level_epoch) {
         const matched = selectionReachedPeer(afterRows, proposal.landingPeer);
@@ -2097,6 +2099,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       if (carry) {
         const matched = !carry.observe && checkFieldCarryReturn(carry, index, rows, afterRows);
         const observed = scored ? {} : { observed: describeFieldCarryReturn(carry, index, rows, afterRows, matched) };
+        if (!scored && carry.inventory && controls && index === 0) {
+          const returnReview = fieldReserveReview(carry, rows, afterRows, before, after, undoAvailable === true, controls.budget);
+          if (returnReview) return { matched: null, seal_prefix: true, returnReview, reason: 'local_carry_probe_observed', ...observed };
+        }
         if (carry.bridge?.probeAt === index) return { matched: scored || matched, seal_prefix: true,
           reason: matched || scored ? 'support_crossing_effect_observed' : 'support_crossing_effect_unconfirmed', ...observed };
         if (carry.composition?.at === index) return { matched: scored || matched, seal_prefix: true,
@@ -2327,6 +2333,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     async record(before, after, command, rows, afterRows, proposal, index, frames) {
       acquireFieldCarry(before, after, command, rows, afterRows, proposal.fieldCarryPlan?.marks);
       const carry = proposal.fieldCarryPlan;
+      if (carry?.inventory && index === 0) {
+        const observation = measureFieldConversion(carry, rows, afterRows, before, after);
+        if (observation) state.fieldConversion = observation.fact;
+      }
       let carryAnimation: ReturnType<typeof observeFieldCarryAnimation>;
       if (carry && !carry.observe && before.level_epoch === after.level_epoch) {
         const matched = checkFieldCarryReturn(carry, index, rows, afterRows);
@@ -2977,6 +2987,50 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { pieces: coverage.deadlock.bodies, marks: coverage.layout.marks, rejectedSurfaces: coverage.walls, assignmentPossible: false },
         [ref, ...coverage.refs]);
       return undefined;
+    },
+    stateAfterActionUndo(entry, { cause, observed, restored }) {
+      const fact = state.fieldConversion;
+      const measured = state.fieldCarry;
+      if (
+        cause !== sicReversibleProbe ||
+        !fact ||
+        !measured ||
+        observed.level_epoch !== restored.level_epoch ||
+        observed.level_epoch !== state.epoch ||
+        observed.frame_hash !== fact.change.returnedImage
+      )
+        return;
+      const acquired = retainConversion(
+        fact,
+        observed.observation_ref,
+        restored.observation_ref,
+        restored.frame_hash,
+      );
+      if (!acquired || !restored.available_action_refs.includes(acquired.action)) return;
+      const step = measured.controls[acquired.action];
+      if (
+        !step ||
+        step.ref !== observed.observation_ref ||
+        measured.supportRef !== step.ref ||
+        measured.support !== acquired.product
+      )
+        return;
+      // Only the direction and the observed change of role survive. The
+      // new support no longer exists. Carrying a weight intact still has
+      // to be witnessed separately on the restored board.
+      const earlier = entry as State;
+      const start = earlier.epoch === restored.level_epoch ? earlier : initial(restored.level_epoch);
+      const old = start.fieldCarry;
+      const fieldCarry: FieldCarryMemory = {
+        ...old,
+        profile: measured.profile,
+        controls: { ...old?.controls, [acquired.action]: step },
+        tried: [...new Set([...(old?.tried ?? []), acquired.action])],
+        support: acquired.product,
+        supportRef: step.ref,
+        acquired,
+      };
+      return { ...start, fieldCarry };
     },
     stateAfterLevelReset(observation, rows, entry, cause) {
       const { fieldLoss, fieldCarry, fieldConsumption } = state;
