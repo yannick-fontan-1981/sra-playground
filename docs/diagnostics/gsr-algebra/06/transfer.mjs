@@ -1,0 +1,80 @@
+import { readFileSync } from 'node:fs';
+import { geometricComponents } from '../../../../src/logos-engine/v6-native-observer.ts';
+import { compose, reviewStep } from '../../../../src/sic/algebra/transitions.ts';
+import { forecast } from '../03/forecast.mjs';
+
+const {limits} = JSON.parse(readFileSync(new URL('protocol.json',import.meta.url)));
+const directions = new Map([['ACTION1',[0,-1]],['ACTION2',[0,1]],['ACTION3',[-1,0]],['ACTION4',[1,0]]]);
+
+// A monochrome silhouette is a public measurement, not an object identity.
+// Discard repeated signatures on either side, even at the previous position.
+function unique(frame) {
+  const seen=new Map();
+  for(const c of geometricComponents(frame)) {
+    const key=JSON.stringify([c.color,c.scale,c.normalized]);
+    seen.set(key,seen.has(key)?null:c.bbox);
+  }
+  return seen;
+}
+function context([x,y,r,b],frame,input) {
+  const [dx,dy]=directions.get(input);
+  const col=dx<0?x-1:dx>0?r+1:(x+r)>>1, line=dy<0?y-1:dy>0?b+1:(y+b)>>1;
+  return {input,ahead:frame[line]?.[col]??'edge'};
+}
+const displacement=(a,b)=>JSON.stringify([b[0]-a[0],b[1]-a[1]]);
+
+export function tracker() {
+  let subject, history=[],scope,revision=0;
+  const reset=()=>{subject=undefined;history=[];};
+  return {
+    reset,
+    prepare(ticket,board) {
+      const {actionRef:input,observationRef:source,id}=ticket;
+      const domain=source.split(':revision:')[0];
+      if(scope!==domain) { reset(); scope=domain; }
+      if(!directions.has(input)) {reset();return {end:()=>({status:'outside'})};}
+      const left=unique(board.frame), role=subject, box=left.get(role);
+      const before=box && context(box,board.frame,input);
+      const query={command:'direction',role,scope,asOf:revision};
+      const fit=before && forecast(history,query,before);
+      const answers=fit?.value.answers??[];
+      const plan=before && compose(source,{x:box[0],y:box[1]},[{
+        input,when:{},preserve:[],evidence:answers.flatMap(a=>a.sources??[]),
+        effects:state=>answers.map(a=>{
+          if(a.outcome===undefined)return;
+          const [dx,dy]=JSON.parse(a.outcome);
+          return {x:state.x+dx,y:state.y+dy};
+        }),
+      }],limits.steps);
+      const predicted=plan?.steps[0]?.after;
+      const issued={lookups:fit?.lookups??0,models:answers.length,branches:fit?.fit.visited??0,
+        novel:!!before && !history.some(t=>t.before.input===input && t.before.ahead===before.ahead),
+        predicted,direct:fit?.direct,reason:plan?.status??'no-subject'};
+      return {issued,end(after) {
+        revision++;
+        if(after.level!==board.level || after.levelsCompleted!==board.levelsCompleted ||
+           after.state!==board.state) {reset();return {status:'boundary'};}
+        const right=unique(after.frame), returned=right.get(role);
+        const moved=[];
+        for(const [key,prior] of left) {
+          const next=right.get(key);
+          if(prior && next && (prior[0]!==next[0] || prior[1]!==next[1]))moved.push(key);
+        }
+        if(moved.length===1) {
+          if(subject!==moved[0])history=[];
+          subject=moved[0];
+        } else if(moved.length || !returned || !box) reset();
+        if(subject){
+          const start=left.get(subject);
+          history.push({scope,role:subject,command:'direction',source:id,revision,
+            before:context(start,board.frame,input),outcome:displacement(start,right.get(subject))});
+          history=history.slice(-limits.history);
+        }
+        if(!before || !returned) return {status:predicted?'unreadable':'abstain'};
+        const actual=displacement(box,returned);
+        const status=predicted?reviewStep(plan,0,input,source,id,{x:returned[0],y:returned[1]},false):'abstain';
+        return {status,actual};
+      }};
+    },
+  };
+}

@@ -1,0 +1,10 @@
+{
+  "reference": "7e22181a8818435449669cf86ae04d8840129875",
+  "campaigns": {"HDL2":5,"HDL3":3,"SS01":1,"RLAI":6,"RSRV":6,"PORT":6},
+  "reserved": {"code":"PORT","levels":6,"actions":116,"purpose":"previously known to GSR, no tuning"},
+  "blind": "First independently supplied conditional family after lot 03. Do not count a variant, generated fixture or a prior GSR game.",
+  "prediction": "One displacement of a unique moving component from the current level, public raster only, before the ticket return. Compare induction with exact recall on the same eight preceding examples at most.",
+  "transfer": "Require correct nonzero predictions outside exact recall on at least two levels, no additional contradictions and unchanged trajectories. Otherwise keep the specialist.",
+  "limits": {"history":8,"columns":2,"features":2,"pairs":28,"nodes":16,"steps":1},
+  "benchmark": {"warmups":2,"rounds":5,"maxP95Ratio":1.25,"maxPeakRssRatio":1.25,"maxAdditionalTransitions":0,"requireIdenticalRankings":true}
+}
