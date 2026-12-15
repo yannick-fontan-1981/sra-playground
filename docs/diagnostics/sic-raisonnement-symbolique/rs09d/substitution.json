@@ -1,0 +1,122 @@
+[
+  {
+    "code": "SS15",
+    "revision": "b3c95c4e3e295f9d22f29ba3a7efe4e6e9d65ffc",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:210:frame:b2da9a74c546947d",
+    "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:211:frame:866b60e92356a160",
+    "actor": 0,
+    "input": "ACTION2",
+    "sites": [
+      272
+    ],
+    "prior": {
+      "pose": {
+        "actors": [
+          272,
+          394
+        ],
+        "loads": [
+          130,
+          322,
+          324,
+          456,
+          592
+        ],
+        "reflectors": [
+          334
+        ],
+        "seated": 334,
+        "supports": []
+      },
+      "cell": 1039,
+      "open": true
+    },
+    "actual": {
+      "pose": {
+        "actors": [
+          592,
+          394
+        ],
+        "loads": [
+          130,
+          272,
+          322,
+          324,
+          456
+        ],
+        "supports": [],
+        "reflectors": [
+          334
+        ],
+        "seated": 334
+      },
+      "cell": 1039,
+      "open": true
+    },
+    "expected": [
+      {
+        "actor": 0,
+        "site": 272,
+        "from": 592
+      }
+    ]
+  },
+  {
+    "code": "SS11",
+    "revision": "9da582183535026b0c52c8415883200f624049c3",
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:244:frame:405d45076a90f8ba",
+    "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:245:frame:95ab0003da872495",
+    "actor": 1,
+    "input": "ACTION3",
+    "sites": [
+      528
+    ],
+    "prior": {
+      "pose": {
+        "actors": [
+          74,
+          528
+        ],
+        "loads": [
+          841,
+          970
+        ],
+        "reflectors": [
+          522
+        ],
+        "supports": [
+          526,
+          527
+        ]
+      },
+      "open": true
+    },
+    "actual": {
+      "pose": {
+        "actors": [
+          74,
+          970
+        ],
+        "loads": [
+          528,
+          841
+        ],
+        "reflectors": [
+          522
+        ],
+        "supports": [
+          526,
+          527
+        ]
+      },
+      "open": true
+    },
+    "expected": [
+      {
+        "site": 528,
+        "actor": 1,
+        "from": 970
+      }
+    ]
+  }
+]

@@ -10,8 +10,20 @@ const hook = registerHooks({
         ...mod,
         source:
           String(mod.source) +
-          '\nexport {fresh,restoreRoles,decode,prepareReflectedExchange,relayPose,relayAgreement,encode,decodeCell,relayReflectors,resumeControlledExchange};',
+          '\nexport {fresh,restoreRoles,decode,prepareReflectedExchange,relayPose,relayAgreement,encode,decodeCell,relayReflectors,resumeControlledExchange,unplannedMaterialLoss};',
       };
+    if (url.endsWith('/sic/inner-voice-joint-assignments.ts')) {
+      const s = String(mod.source),
+        key = 'const axes = [...choices, ...effects];';
+      assert.equal(s.split(key).length, 2);
+      return {
+        ...mod,
+        source: s.replace(
+          key,
+          'if(globalThis.unconstrained) goals=goals.map(g=>({...g,holds:()=>true}));' + key,
+        ),
+      };
+    }
     if (url.endsWith('/sic/expected-coherences.ts')) {
       const s = String(mod.source);
       const key = 'const facts = relations.map';
