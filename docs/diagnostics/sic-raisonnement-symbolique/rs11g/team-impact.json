@@ -1,0 +1,980 @@
+{
+  "C01": {
+    "seen": [
+      "L7/start",
+      "L7/1/plan",
+      "L7/1/return",
+      "L7/3/plan",
+      "L7/3/return",
+      "L7/4/plan",
+      "L7/4/return",
+      "L7/35/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/start",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/1/plan",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/1/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/3/plan",
+        "before": "ACTION6/386",
+        "outcome": "ACTION4"
+      },
+      {
+        "at": "L7/3/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/4/plan",
+        "before": "ACTION2",
+        "outcome": "ACTION1"
+      },
+      {
+        "at": "L7/4/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "C02": {
+    "seen": [],
+    "changed": []
+  },
+  "C03": {
+    "seen": [],
+    "changed": []
+  },
+  "C04": {
+    "seen": [],
+    "changed": []
+  },
+  "C05": {
+    "seen": [],
+    "changed": []
+  },
+  "C06": {
+    "seen": [],
+    "changed": []
+  },
+  "C07": {
+    "seen": [
+      "L7/3/plan",
+      "L7/3/return",
+      "L7/4/plan",
+      "L7/4/return",
+      "L7/5/plan",
+      "L7/5/return",
+      "L7/6/plan",
+      "L7/6/return",
+      "L7/7/plan",
+      "L7/7/return",
+      "L7/8/plan",
+      "L7/8/return",
+      "L7/9/plan",
+      "L7/9/return",
+      "L7/10/plan",
+      "L7/10/return",
+      "L7/11/plan",
+      "L7/11/return",
+      "L7/12/plan",
+      "L7/12/return",
+      "L7/13/plan",
+      "L7/13/return",
+      "L7/14/plan",
+      "L7/14/return",
+      "L7/15/plan",
+      "L7/15/return",
+      "L7/16/plan",
+      "L7/16/return",
+      "L7/17/plan",
+      "L7/17/return",
+      "L7/18/plan",
+      "L7/18/return",
+      "L7/19/plan",
+      "L7/19/return",
+      "L7/20/plan",
+      "L7/20/return",
+      "L7/21/plan",
+      "L7/21/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/3/plan",
+        "before": "ACTION6/386",
+        "outcome": ""
+      },
+      {
+        "at": "L7/3/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/4/plan",
+        "before": "ACTION2",
+        "outcome": ""
+      },
+      {
+        "at": "L7/4/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/5/plan",
+        "before": "ACTION1",
+        "outcome": "ACTION3"
+      },
+      {
+        "at": "L7/5/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/6/plan",
+        "before": "ACTION1",
+        "outcome": "ACTION2"
+      },
+      {
+        "at": "L7/6/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/7/plan",
+        "before": "ACTION1",
+        "outcome": "ACTION2"
+      },
+      {
+        "at": "L7/7/return",
+        "before": "ACTION6/194",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/8/plan",
+        "before": "ACTION6/194",
+        "outcome": "ACTION2"
+      },
+      {
+        "at": "L7/8/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/9/plan",
+        "before": "ACTION4",
+        "outcome": "ACTION3"
+      },
+      {
+        "at": "L7/9/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/10/plan",
+        "before": "ACTION4",
+        "outcome": "ACTION6/323"
+      },
+      {
+        "at": "L7/10/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/11/plan",
+        "before": "ACTION4",
+        "outcome": "ACTION3"
+      },
+      {
+        "at": "L7/11/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/12/plan",
+        "before": "ACTION5",
+        "outcome": "ACTION3"
+      },
+      {
+        "at": "L7/12/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/13/plan",
+        "before": "ACTION4",
+        "outcome": ""
+      },
+      {
+        "at": "L7/13/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/14/plan",
+        "before": "ACTION4",
+        "outcome": ""
+      },
+      {
+        "at": "L7/14/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/15/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/15/return",
+        "before": "ACTION6/394",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/16/plan",
+        "before": "ACTION6/394",
+        "outcome": ""
+      },
+      {
+        "at": "L7/16/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/17/plan",
+        "before": "ACTION4",
+        "outcome": ""
+      },
+      {
+        "at": "L7/17/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/18/plan",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/18/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/19/plan",
+        "before": "ACTION2",
+        "outcome": ""
+      },
+      {
+        "at": "L7/19/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/20/plan",
+        "before": "ACTION2",
+        "outcome": ""
+      },
+      {
+        "at": "L7/20/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/21/plan",
+        "before": "ACTION2",
+        "outcome": "ACTION6/394"
+      },
+      {
+        "at": "L7/21/return",
+        "before": "ACTION6/458",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "C08": {
+    "seen": [
+      "L7/3/plan",
+      "L7/3/return",
+      "L7/4/plan",
+      "L7/4/return",
+      "L7/35/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/3/plan",
+        "before": "ACTION6/386",
+        "outcome": "ACTION4"
+      },
+      {
+        "at": "L7/3/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/4/plan",
+        "before": "ACTION2",
+        "outcome": "ACTION1"
+      },
+      {
+        "at": "L7/4/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "C09": {
+    "seen": [
+      "L7/2/plan",
+      "L7/2/return",
+      "L7/15/plan",
+      "L7/15/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/2/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/2/return",
+        "before": "ACTION6/386",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/15/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/15/return",
+        "before": "ACTION6/394",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "C10": {
+    "seen": [],
+    "changed": []
+  },
+  "C11": {
+    "seen": [
+      "L7/4/return",
+      "L7/35/return"
+    ],
+    "changed": []
+  },
+  "C12": {
+    "seen": [],
+    "changed": []
+  },
+  "C13": {
+    "seen": [
+      "L7/1/plan",
+      "L7/1/return",
+      "L7/2/plan",
+      "L7/2/return",
+      "L7/4/return",
+      "L7/15/plan",
+      "L7/15/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/1/plan",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/1/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/2/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/2/return",
+        "before": "ACTION6/386",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/15/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/15/return",
+        "before": "ACTION6/394",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "C14": {
+    "seen": [
+      "L7/10/plan",
+      "L7/10/return",
+      "L7/11/plan",
+      "L7/11/return",
+      "L7/12/plan",
+      "L7/12/return",
+      "L7/13/plan",
+      "L7/13/return",
+      "L7/14/plan",
+      "L7/14/return",
+      "L7/19/plan",
+      "L7/19/return",
+      "L7/20/plan",
+      "L7/20/return",
+      "L7/21/plan",
+      "L7/21/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/10/plan",
+        "before": "ACTION4",
+        "outcome": "ACTION6/323"
+      },
+      {
+        "at": "L7/10/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/11/plan",
+        "before": "ACTION4",
+        "outcome": "ACTION3"
+      },
+      {
+        "at": "L7/11/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/12/plan",
+        "before": "ACTION5",
+        "outcome": "ACTION3"
+      },
+      {
+        "at": "L7/12/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/13/plan",
+        "before": "ACTION4",
+        "outcome": ""
+      },
+      {
+        "at": "L7/13/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/14/plan",
+        "before": "ACTION4",
+        "outcome": ""
+      },
+      {
+        "at": "L7/14/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/19/plan",
+        "before": "ACTION2",
+        "outcome": ""
+      },
+      {
+        "at": "L7/19/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/20/plan",
+        "before": "ACTION2",
+        "outcome": ""
+      },
+      {
+        "at": "L7/20/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/21/plan",
+        "before": "ACTION2",
+        "outcome": "ACTION6/394"
+      },
+      {
+        "at": "L7/21/return",
+        "before": "ACTION6/458",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "C15": {
+    "seen": [],
+    "changed": []
+  },
+  "C16": {
+    "seen": [],
+    "changed": []
+  },
+  "C17": {
+    "seen": [],
+    "changed": []
+  },
+  "C18": {
+    "seen": [],
+    "changed": []
+  },
+  "C19": {
+    "seen": [],
+    "changed": []
+  },
+  "C20": {
+    "seen": [],
+    "changed": []
+  },
+  "C21": {
+    "seen": [
+      "L7/4/return"
+    ],
+    "changed": []
+  },
+  "C22": {
+    "seen": [],
+    "changed": []
+  },
+  "C23": {
+    "seen": [
+      "L7/3/plan",
+      "L7/3/return",
+      "L7/4/plan",
+      "L7/4/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/3/plan",
+        "before": "ACTION6/386",
+        "outcome": "ACTION4"
+      },
+      {
+        "at": "L7/3/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/4/plan",
+        "before": "ACTION2",
+        "outcome": "ACTION1"
+      },
+      {
+        "at": "L7/4/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "C24": {
+    "seen": [
+      "L7/1/plan",
+      "L7/1/return",
+      "L7/2/plan",
+      "L7/2/return",
+      "L7/15/plan",
+      "L7/15/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/1/plan",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/1/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/2/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/2/return",
+        "before": "ACTION6/386",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/15/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/15/return",
+        "before": "ACTION6/394",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "C25": {
+    "seen": [
+      "L7/4/return"
+    ],
+    "changed": []
+  },
+  "C26": {
+    "seen": [],
+    "changed": []
+  },
+  "C27": {
+    "seen": [],
+    "changed": []
+  },
+  "C28": {
+    "seen": [
+      "L7/3/plan",
+      "L7/3/return",
+      "L7/4/plan",
+      "L7/4/return",
+      "L7/5/plan",
+      "L7/5/return",
+      "L7/6/plan",
+      "L7/6/return",
+      "L7/7/plan",
+      "L7/7/return",
+      "L7/8/plan",
+      "L7/8/return",
+      "L7/9/plan",
+      "L7/9/return",
+      "L7/16/plan",
+      "L7/16/return",
+      "L7/17/plan",
+      "L7/17/return",
+      "L7/18/plan",
+      "L7/18/return",
+      "L7/22/plan",
+      "L7/22/return",
+      "L7/23/plan",
+      "L7/23/return",
+      "L7/24/plan",
+      "L7/24/return",
+      "L7/25/plan",
+      "L7/25/return",
+      "L7/26/plan",
+      "L7/26/return",
+      "L7/27/plan",
+      "L7/27/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/3/plan",
+        "before": "ACTION6/386",
+        "outcome": ""
+      },
+      {
+        "at": "L7/3/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/4/plan",
+        "before": "ACTION2",
+        "outcome": ""
+      },
+      {
+        "at": "L7/4/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/5/plan",
+        "before": "ACTION1",
+        "outcome": "ACTION3"
+      },
+      {
+        "at": "L7/5/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/6/plan",
+        "before": "ACTION1",
+        "outcome": "ACTION2"
+      },
+      {
+        "at": "L7/6/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/7/plan",
+        "before": "ACTION1",
+        "outcome": "ACTION2"
+      },
+      {
+        "at": "L7/7/return",
+        "before": "ACTION6/194",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/8/plan",
+        "before": "ACTION6/194",
+        "outcome": "ACTION2"
+      },
+      {
+        "at": "L7/8/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/9/plan",
+        "before": "ACTION4",
+        "outcome": "ACTION3"
+      },
+      {
+        "at": "L7/9/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/16/plan",
+        "before": "ACTION6/394",
+        "outcome": ""
+      },
+      {
+        "at": "L7/16/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/17/plan",
+        "before": "ACTION4",
+        "outcome": ""
+      },
+      {
+        "at": "L7/17/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/18/plan",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/18/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/22/plan",
+        "before": "ACTION6/458",
+        "outcome": ""
+      },
+      {
+        "at": "L7/22/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/23/plan",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/23/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/24/plan",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/24/return",
+        "before": "ACTION3",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/25/plan",
+        "before": "ACTION3",
+        "outcome": ""
+      },
+      {
+        "at": "L7/25/return",
+        "before": "ACTION3",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/26/plan",
+        "before": "ACTION3",
+        "outcome": ""
+      },
+      {
+        "at": "L7/26/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/27/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/27/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "P18": {
+    "seen": [],
+    "changed": []
+  },
+  "P26": {
+    "seen": [
+      "L7/1/return",
+      "L7/2/return",
+      "L7/10/return",
+      "L7/11/return",
+      "L7/12/return",
+      "L7/13/return",
+      "L7/14/return",
+      "L7/15/return",
+      "L7/19/return",
+      "L7/20/return",
+      "L7/21/return",
+      "L7/27/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/1/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/2/return",
+        "before": "ACTION6/386",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/10/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/11/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/12/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/13/return",
+        "before": "ACTION4",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/14/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/15/return",
+        "before": "ACTION6/394",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/19/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/20/return",
+        "before": "ACTION2",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/21/return",
+        "before": "ACTION6/458",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/27/return",
+        "before": "ACTION1",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "P24": {
+    "seen": [
+      "L7/1/plan",
+      "L7/1/return",
+      "L7/2/plan",
+      "L7/2/return",
+      "L7/15/plan",
+      "L7/15/return"
+    ],
+    "changed": [
+      {
+        "at": "L7/1/plan",
+        "before": "ACTION1",
+        "outcome": ""
+      },
+      {
+        "at": "L7/1/return",
+        "before": "ACTION5",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/2/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/2/return",
+        "before": "ACTION6/386",
+        "outcome": "suspended"
+      },
+      {
+        "at": "L7/15/plan",
+        "before": "ACTION5",
+        "outcome": ""
+      },
+      {
+        "at": "L7/15/return",
+        "before": "ACTION6/394",
+        "outcome": "suspended"
+      }
+    ]
+  },
+  "P29": {
+    "seen": [],
+    "changed": []
+  },
+  "P30": {
+    "seen": [],
+    "changed": []
+  },
+  "EBG": {
+    "seen": [],
+    "changed": []
+  }
+}

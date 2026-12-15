@@ -1,0 +1,36 @@
+[
+  {
+    "extraRecess": true,
+    "otherActor": true,
+    "identified": 0,
+    "loads": [],
+    "plan": null
+  },
+  {
+    "extraRecess": true,
+    "otherActor": false,
+    "identified": 0,
+    "loads": [],
+    "plan": null
+  },
+  {
+    "extraRecess": false,
+    "otherActor": true,
+    "identified": 1,
+    "loads": [
+      1,
+      1
+    ],
+    "plan": "ACTION1"
+  },
+  {
+    "extraRecess": false,
+    "otherActor": false,
+    "identified": 1,
+    "loads": [
+      1,
+      1
+    ],
+    "plan": "ACTION1"
+  }
+]
