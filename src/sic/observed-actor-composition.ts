@@ -259,6 +259,7 @@ type LoadHeldGate = {
 import { startMotionStudy, motionCell, nextMotion, passageMotion, relayProjectionTrial, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
 
 import {loadHandlePolicy,type HandlePolicy} from '../logos-engine/v6-handle.ts';
+import { clearancePhases } from './handle-joint.ts';
 import {startHandles,nextHandles,recordHandle,handleGuard,handleCheck,type HandleStep,type HandleStudy} from './handle-study.ts';
 import {handlePoint} from './handle-observations.ts';
 type History = {
@@ -5648,7 +5649,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     return { ...step, expected_after: step.to ? point(step.to) : null,
       resolutionExplanation: explanation || plannedTest || why || choice ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}), ...(choice ? { choice } : {}) } : null };
   });
-  const attribution=link?relayPhases(h.relayField,observedActorCompositionId,o.observation_ref,steps):undefined;
+  const attribution=link?relayPhases(h.relayField,observedActorCompositionId,o.observation_ref,steps):clearancePhases(observedActorCompositionId,o.observation_ref,actions,steps.map(s=>s.handle),h.handles?.linked);
   return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
     ...(attribution?{phasePlan:attribution}:{}),
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch},routeStartFrame:o.frame_hash,
@@ -7524,7 +7525,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(trial){
           const evidence=[...new Set([o.observation_ref,study.origin,...trial.flatMap(t=>t.proofs)])];
           const steps:Step[]=[];
-          const kind=trial.some(t=>t.interaction||t.test&&!study.known[t.test])?'compare_contact_motion':'bring_objects_to_matching_outlines';
+          const kind=trial.some(t=>t.activation||t.interaction||t.test&&!study.known[t.test])?'compare_contact_motion':'bring_objects_to_matching_outlines';
           for(const handle of trial){
             const from=motionCell(handle.before.actors[handle.before.active]!);
             const to=motionCell(handle.after.actors[handle.actor]!);
@@ -7954,7 +7955,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(contact&&h.handles&&handlePolicy){
         const boundary=a.levels_completed>b.levels_completed;
         const matched=boundary||handleCheck(h.handles,contact,second,a.observation_ref,handlePolicy);
-        return {matched,seal_prefix:boundary||!matched||contact.selection,reason:boundary?'official_boundary':matched?'observed_contact_pose':'contact_prediction_revised'};
+        return {matched,seal_prefix:boundary||!matched||contact.selection&&!h.handles?.linked,reason:boundary?'official_boundary':matched?'observed_contact_pose':'contact_prediction_revised'};
       }
       const instruction=p.steps[index]?.motion;
       if(instruction&&h.study)return checkMotion(h.study,instruction,second,a.levels_completed>b.levels_completed);
