@@ -74,10 +74,18 @@ globalThis.railView = async (games, request) => {
         return (rows[j][i] + offset(k)) % n;
       }),
     );
+  // A level transition includes the public start frame of the next level.
+  // Consecutive copies of that frame belong to the NEW reference system.
+  let boundary = raw.frames.length;
+  if (level !== last) {
+    const end = JSON.stringify(raw.frame);
+    while (boundary && JSON.stringify(raw.frames[boundary - 1]) === end) boundary--;
+    assert.ok(boundary < raw.frames.length);
+  }
   return {
     ...raw,
     frame: transform(raw.frame, level),
-    frames: raw.frames.map((f) => transform(f, last)),
+    frames: raw.frames.map((f, i) => transform(f, i < boundary ? last : level)),
     palette: raw.palette.map((_, i) => raw.palette[(i + n - offset(level)) % n]),
     availableActionIds: raw.availableActionIds
       .map((i) => directions(axes(level))[i] ?? i)
