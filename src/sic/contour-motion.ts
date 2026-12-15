@@ -6,7 +6,10 @@ import { complementary, reconfigured, sweep, type Contour } from './contour-geom
 import { fitTest, observeFit, type FitTest, type FitLaw } from './inner-voice-fit.ts';
 import { expectationFor } from './expected-coherences.ts';
 
+import { changedPath, prepareTurn, turnGuard, turnReturn, recordTurn, type Turn } from './contour-change.ts';
+import { freshContact } from './inner-voice-reorientation.ts';
 export type Contours = {
+  turns?: Turn[];
   base: Contour;
   actor: Contour;
   loads: Contour[];
@@ -18,7 +21,8 @@ export type Contours = {
   verified: Record<string, string>;
   rejected: string[];
 };
-type Move = {
+export type Move = {
+  turn?: string;
   dir: number;
   after: Pose;
   index?: number;
@@ -32,9 +36,8 @@ const solved = (m: HandleStudy, p: Pose, i: number) =>
 const configuration = (p: Pose) => [active(p), ...p.bodies].join('/');
 const experiment = (p: Pose, input: string) => configuration(p) + '/' + input;
 
-function planner(m: HandleStudy) {
-  const c = m.contours!,
-    d = m.grid.pitch,
+export function geometry(m: HandleStudy, c: Contours) {
+  const d = m.grid.pitch,
     ground = new Set(m.floor);
   const swept = c.loads.map((b) => sweep(c.actor, b, d));
   const others = c.loads.map((b) => c.loads.map((other) => sweep(b, other, d)));
@@ -85,6 +88,11 @@ function planner(m: HandleStudy) {
       feature: face.pixels.join(','),
     };
   };
+  return { move, fit, pairs };
+}
+function planner(m: HandleStudy) {
+  const c = m.contours!;
+  const { move, fit, pairs } = geometry(m, c);
   // Compare complete achievable placements before moving an already
   // aligned load. A preparatory walk by itself is never a contact result.
   const root = m.pose,
@@ -108,12 +116,15 @@ function planner(m: HandleStudy) {
       if (seen.has(key)) continue;
       seen.add(key);
       const next = [...path, step];
-      if (step.role === 'connect' && !contact) contact = next;
+      if (step.role === 'connect' && !contact) {
+        const key = 'connect/' + step.feature + '/' + m.commands[axes.indexOf(step.dir)];
+        if (freshContact(c.verified[key], key, Object.keys(c.verified))) contact = next;
+      }
       if (step.role === 'transmit' && solved(m, step.after, step.index!)) return next;
       queue.push({ p: step.after, path: next, moving: step.role === 'transmit' ? step.index : undefined });
     }
   }
-  return contact ?? station;
+  return changedPath(m, geometry) ?? contact ?? station;
 }
 
 function visible(m: HandleStudy, p: Pose, rows: NativeRows) {
@@ -152,6 +163,12 @@ export function contourPlan(m: HandleStudy, rows: NativeRows, remaining: number)
   )
     return;
   for (const t of route.slice(0, Math.min(16, remaining))) {
+    if (t.turn) {
+      if (steps.length) break;
+      const change = prepareTurn(m, t.turn);
+      if (change) steps.push(change);
+      break;
+    }
     const input = t.surface ? m.interact! : m.commands[axes.indexOf(t.dir)]!;
     const proofs = [m.origin, ...(c.changed ? [c.changed] : [])];
     const role = t.surface ? 'transform' : t.role;
@@ -208,6 +225,7 @@ function joint(m: HandleStudy, p: Pose, index: number, rows: NativeRows) {
 }
 export function contourGuard(m: HandleStudy, s: HandleStep, rows: NativeRows) {
   if (!visible(m, s.before, rows)) return false;
+  if (s.orientation) return turnGuard(m, s.orientation, rows);
   if (
     s.fit?.exposure.reason === 'transmit' &&
     s.contact !== undefined &&
@@ -232,8 +250,9 @@ function imprint(m: HandleStudy, s: HandleStep, rows: NativeRows) {
   );
   return reconfigured(c.base, face, m.ink, m.grid.pitch);
 }
-export function contourCheck(m: HandleStudy, s: HandleStep, rows: NativeRows) {
+export function contourCheck(m: HandleStudy, s: HandleStep, rows: NativeRows, ref: string) {
   if (!visible(m, s.after, rows)) return false;
+  if (s.orientation) return !!turnReturn(m, s.orientation, rows, ref);
   if (s.contact !== undefined && !joint(m, s.after, s.contact, rows)) return false;
   if (s.activation) {
     const shape = imprint(m, s, rows);
@@ -252,7 +271,8 @@ export function recordContour(
 ) {
   const c = m.contours!;
   if (before !== m.latest || after === before || !contourGuard(m, s, left)) return false;
-  const match = contourCheck(m, s, right);
+  if (s.orientation) return visible(m, s.after, right) && recordTurn(m, s.orientation, right, after);
+  const match = contourCheck(m, s, right, after);
   if (!match && !visible(m, s.before, right)) return false;
   if (s.fit) {
     // In a multi-action ticket the prediction was issued earlier. Bind
