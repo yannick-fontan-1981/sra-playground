@@ -119,5 +119,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10P · C09, C20, C21, C24 et C28](../rs10p/README.md) · HOLE, 6 crédits en 78 clics. Sur les 28 transferts de la vue ordinaire, retirer C20, C24 ou la preuve raccourcit chaque série. C09 vérifie la possibilité créée. Les cinq régions satisfaites en même temps ne reçoivent aucun clic.
 - [10Q · C01, C03, C20 et C24](../rs10q/README.md) · Un même contour active le transfert dans deux familles. Sur GARE les huit retraits du masque changent le point essayé, les deux reflets butent encore au L1.
 - [10R · C13, C15, P20 et P32](../rs10r/README.md) · Dans 17 essais sur GARE, 8 commandes différentes à état égal. Les deux reflets passent de zéro à six niveaux. Une transposition réservée se bloque au troisième.
+- [10S · C05, C01, C24 et C16](../rs10s/README.md) · 160 lectures suspendues sans C05, dont 16 transferts suspendus également sans C01 ou C24. Les dix épreuves de réponse ont une seule commande admissible.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

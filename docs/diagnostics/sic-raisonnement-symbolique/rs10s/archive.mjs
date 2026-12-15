@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { inspect, decode } from '../rs10g/controle.mjs';
+const root = process.argv[2],
+  read = (file) => readFileSync(file, 'utf8').trim(),
+  path = (n) => new URL(n, import.meta.url);
+const evidence = [],
+  summary = [];
+const levels = (r) =>
+  r.levelStats.map((l) => ({
+    level: l.level,
+    won: l.won,
+    actions: l.actions,
+    limit: l.budget.actions,
+    cap: l.budget.activeTimeMs,
+    ms: l.scoredMs ?? l.activeMs ?? null,
+    hash: l.prefixHash ?? null,
+  }));
+for (const view of ['native', 'transpose', 'alternating', 'opposite']) {
+  const name = view,
+    file = join(root, '10S', (['alternating', 'opposite'].includes(view) ? 'fresh-' : '') + view + '.jsonl'),
+    revision = read(file + '.sha');
+  for (const r of read(file).split(/\r?\n/).map(JSON.parse)) {
+    const { code } = r;
+    assert.equal(r.authority, r.actions);
+    const row = {
+      code,
+      name,
+      revision,
+      reason: r.reason,
+      credits: r.levels,
+      actions: r.actions,
+      levels: levels(r),
+    };
+    assert.equal(r.mode, 'sic');
+    assert.notEqual(r.status, 'error');
+    assert.equal(r.parallelWorkers, 1);
+    const { records, frames } = await inspect(file, r);
+    const extra = decode(file + '.' + code + '.rail');
+    assert.equal(code, 'GARE');
+    assert.equal(view, extra.view);
+    const phases = r.relations.phases;
+    const count = (xs) =>
+      Object.fromEntries(Object.entries(Object.groupBy(xs, (x) => x)).map(([k, v]) => [k, v.length]));
+    const details = records.map((t) => ({
+      ref: t.ref,
+      origin: t.origin,
+      order: t.order,
+      index: t.index,
+      decisionRevision: t.decisionRevision,
+      digest: t.digest,
+      level: t.level,
+      length: t.length,
+      actionRef: t.actionRef,
+      data: t.data,
+      family: t.family,
+      actual: t.actual,
+      rules: t.before.questions.map((q) => q.id),
+      checks: t.after.questions.map((q) => q.id),
+      calls: t.before.functions,
+      measured: t.after.functions,
+    }));
+    const at = (ref) => details.find((t) => t.ref === ref).order;
+    const byLevel = row.levels.map((l) => ({
+      starts: details.filter((t) => t.level === l.level && !t.index).length,
+      interrupted: details.filter(
+        (t) => t.level === l.level && t.actual.sealCount === 1 && t.actual.sealed < t.length,
+      ).length,
+    }));
+    const receipts = {
+      ...row,
+      trace: r.trace,
+      counts: count(phases.flatMap((t) => t.rules)),
+      decisions: details.filter((t) => !t.index).length,
+      byLevel,
+      transfers: extra.choices
+        .filter((p) => p.roleProof)
+        .map((p) => ({
+          order: at(p.at),
+          axis: p.grid.columns ? 'vertical' : 'horizontal',
+          saw: at(p.roleProof[0]),
+          confirmed: p.observed.confirmed,
+        })),
+    };
+    summary.push(receipts);
+    evidence.push({ code, name, records: details, frames, phases, ...extra });
+  }
+}
+writeFileSync(path('temoins.json.gz'), gzipSync(JSON.stringify(evidence), { level: 9 }));
+writeFileSync(path('parcours.json'), JSON.stringify(summary, null, 2) + '\n');
+
+console.log(summary.map((s) => [s.name, s.code, s.credits, s.actions, s.levels.at(-1).ms]));

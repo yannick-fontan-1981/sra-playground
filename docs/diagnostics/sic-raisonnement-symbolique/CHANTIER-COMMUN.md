@@ -288,7 +288,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10R · Comment choisir le premier contrôle à tester ?](rs10r/README.md)** · Sur GARE, C13 et C15 interviennent dans 17 expériences de portée et changent 8 choix. Les deux reflets passent de zéro à six crédits. Le parcours ordinaire demande 55 gestes au lieu de 56. Sur la transposition réservée, le L3 reste en échec après deux crédits.
 
-**Priorité · RS-10S** · Expliquer l’absence de transfert sur les rails perpendiculaires de GARE au L3. Comparer les commandes et les effets avant et après permutation des axes. Établir où C16 et C13 peuvent départager des modèles de réponse, avec vérification du premier retour utile.
+**[RS-10S · Réutiliser un contrôle sur un autre axe](rs10s/README.md)** · Sur GARE, C05 relie les segments. P08 vérifie la marque et sa provenance avec C01 et C24. La transposition passe de deux à six crédits. L’alternance de repère entre niveaux conserve les six en 55 gestes. Les dix réponses de C16 confirment les prévisions de P23 sans modifier les commandes.
+
+**Priorité · RS-10T** · Comparer le moteur de 10S à 10G sur les 111 jeux depuis L1 avec une seule campagne. Distinguer les changements des choix, des crédits, des gestes et des calculs communs. Étendre le contrôle de dépendance aux raisons qui ne figurent pas dans le registre restreint.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

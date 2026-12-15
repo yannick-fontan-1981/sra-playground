@@ -28,6 +28,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10R · P20, P32 et P02](../rs10r/README.md) · Une commande inconnue peut départager deux prédictions et limiter le déplacement prévu. Sur GARE, 17 réponses mesurées. Les deux comparaisons isolées suffisent tour à tour à retrouver le choix, selon la situation.
 
+[RS-10S · P08 et P23](../rs10s/README.md) · À chaque premier usage d’un rail après une progression, le motif et la continuité sont requis. Les dix réactions prévues sont observées, leur retrait conserve les gestes.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

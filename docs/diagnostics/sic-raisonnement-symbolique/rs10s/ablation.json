@@ -1,0 +1,494 @@
+[
+  {
+    "name": "native",
+    "checked": 40,
+    "turns": [
+      {
+        "order": 16,
+        "level": 3,
+        "prior": 15,
+        "control": {
+          "x": 49,
+          "y": 13
+        },
+        "columns": false,
+        "links": 6,
+        "claim": "The selected alignment and the next alignment have the same effects and the same distance. The search selects the earlier alignment with the order of the search. Use the rail at pixel (50, 14) to move the empty train at pixel (33, 14) to pixel (38, 14). The model predicts 4 transfers after the current shift. The load at pixel (40, 4) should reach pixel (40, 34) through the transfer arms at pixel (40, 9), pixel (40, 19), and pixel (40, 29). The transfer arm at pixel (35, 39) should move the load from pixel (35, 44) to the receiver at pixel (35, 34) to expose the slot at pixel (35, 44).",
+        "finding": "The train moved from pixel (33, 14) to pixel (38, 14). A load moved from pixel (35, 44) into the receiving position at pixel (35, 34). A load moved from pixel (40, 4) into the receiving position at pixel (40, 34). The slot at pixel (35, 44) became visible."
+      },
+      {
+        "order": 18,
+        "level": 4,
+        "prior": 17,
+        "control": {
+          "x": 19,
+          "y": 53
+        },
+        "columns": false,
+        "links": 6,
+        "claim": "Use the rail at pixel (20, 54) to move the loaded train at pixel (40, 54) to pixel (30, 54). No available shift should fill a slot or expose a slot in 1 move. The transfer arm at pixel (20, 9) should move the load from pixel (20, 4) to the receiver at pixel (20, 14). The transfer arm at pixel (25, 9) should move the load from pixel (25, 4) to the receiver at pixel (25, 14). The transfer arm at pixel (30, 9) should move the load from pixel (30, 4) to the receiver at pixel (30, 14). The prepared route requires 1 remaining move to expose the slot. The next move should shift the empty train at pixel (20, 44) to pixel (25, 44). The transfer arm at pixel (25, 49) should move the load from pixel (25, 54) to the receiver at pixel (25, 44) to expose the slot at pixel (25, 54) when the next move is complete.",
+        "finding": "The train moved from pixel (40, 54) to pixel (30, 54). The receivers at pixel (20, 14), pixel (25, 14), and pixel (30, 14) were occupied."
+      },
+      {
+        "order": 34,
+        "level": 5,
+        "prior": 33,
+        "control": {
+          "x": 59,
+          "y": 13
+        },
+        "columns": false,
+        "links": 3,
+        "claim": "The selected alignment and the next alignment project 1 filled slot and 0 exposed slots. The selected alignment projects 5 transfers, while the next alignment projects 4 transfers. Use the rail at pixel (60, 14) to move the empty train at pixel (50, 14) to pixel (55, 14). The model predicts 5 transfers after the current shift. The load at pixel (15, 4) should reach the matching slot at pixel (15, 44) through the transfer arms at pixel (15, 9), pixel (15, 19), pixel (15, 29), and pixel (15, 39). The transfer arm at pixel (55, 9) should move the load from pixel (55, 4) to the receiver at pixel (55, 14).",
+        "finding": "The train moved from pixel (50, 14) to pixel (55, 14). A load moved from pixel (55, 4) into the receiving position at pixel (55, 14). A load moved from pixel (15, 4) into the matching slot at pixel (15, 44)."
+      },
+      {
+        "order": 50,
+        "level": 6,
+        "prior": 49,
+        "control": {
+          "x": 49,
+          "y": 33
+        },
+        "columns": false,
+        "links": 7,
+        "claim": "The load at pixel (40, 4) should reach the matching slot at pixel (40, 44) through the transfer arms at pixel (40, 9), pixel (40, 19), pixel (40, 29), and pixel (40, 39). Both alignments project 1 filled slot, 1 exposed slot, and 7 transfers. This shift requires 1 cell, while the other shift requires 2 cells. The transfer arm at pixel (35, 39) should move the load from pixel (35, 44) to the receiver at pixel (35, 34) to expose the slot at pixel (35, 44).",
+        "finding": "The train moved from pixel (30, 34) to pixel (35, 34). A load moved from pixel (20, 4) into the receiving position at pixel (20, 24). A load moved from pixel (35, 44) into the receiving position at pixel (35, 34). The slot at pixel (35, 44) became visible. A load moved from pixel (40, 4) into the matching slot at pixel (40, 44)."
+      }
+    ],
+    "exchanges": [
+      {
+        "order": 53,
+        "level": 6,
+        "origin": 52,
+        "tied": 1,
+        "selected": "11,6",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      },
+      {
+        "order": 54,
+        "level": 6,
+        "origin": 53,
+        "tied": 1,
+        "selected": "10,8",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      },
+      {
+        "order": 55,
+        "level": 6,
+        "origin": 54,
+        "tied": 1,
+        "selected": "2,6",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "order": 17,
+        "frame": 3
+      },
+      {
+        "order": 33,
+        "frame": 7
+      },
+      {
+        "order": 49,
+        "frame": 3
+      },
+      {
+        "order": 55,
+        "frame": 5
+      }
+    ]
+  },
+  {
+    "name": "transpose",
+    "checked": 40,
+    "turns": [
+      {
+        "order": 16,
+        "level": 3,
+        "prior": 15,
+        "control": {
+          "x": 13,
+          "y": 49
+        },
+        "columns": true,
+        "links": 6,
+        "claim": "The selected alignment and the next alignment have the same effects and the same distance. The search selects the earlier alignment with the order of the search. Use the rail at pixel (14, 50) to move the empty train at pixel (14, 33) to pixel (14, 38). The model predicts 4 transfers after the current shift. The load at pixel (4, 40) should reach pixel (34, 40) through the transfer arms at pixel (9, 40), pixel (19, 40), and pixel (29, 40). The transfer arm at pixel (39, 35) should move the load from pixel (44, 35) to the receiver at pixel (34, 35) to expose the slot at pixel (44, 35).",
+        "finding": "The train moved from pixel (14, 33) to pixel (14, 38). A load moved from pixel (44, 35) into the receiving position at pixel (34, 35). A load moved from pixel (4, 40) into the receiving position at pixel (34, 40). The slot at pixel (44, 35) became visible."
+      },
+      {
+        "order": 18,
+        "level": 4,
+        "prior": 17,
+        "control": {
+          "x": 53,
+          "y": 19
+        },
+        "columns": true,
+        "links": 6,
+        "claim": "Use the rail at pixel (54, 20) to move the loaded train at pixel (54, 40) to pixel (54, 30). No available shift should fill a slot or expose a slot in 1 move. The transfer arm at pixel (9, 20) should move the load from pixel (4, 20) to the receiver at pixel (14, 20). The transfer arm at pixel (9, 25) should move the load from pixel (4, 25) to the receiver at pixel (14, 25). The transfer arm at pixel (9, 30) should move the load from pixel (4, 30) to the receiver at pixel (14, 30). The prepared route requires 1 remaining move to expose the slot. The next move should shift the empty train at pixel (44, 20) to pixel (44, 25). The transfer arm at pixel (49, 25) should move the load from pixel (54, 25) to the receiver at pixel (44, 25) to expose the slot at pixel (54, 25) when the next move is complete.",
+        "finding": "The train moved from pixel (54, 40) to pixel (54, 30). The receivers at pixel (14, 20), pixel (14, 25), and pixel (14, 30) were occupied."
+      },
+      {
+        "order": 34,
+        "level": 5,
+        "prior": 33,
+        "control": {
+          "x": 13,
+          "y": 59
+        },
+        "columns": true,
+        "links": 3,
+        "claim": "The selected alignment and the next alignment project 1 filled slot and 0 exposed slots. The selected alignment projects 5 transfers, while the next alignment projects 4 transfers. Use the rail at pixel (14, 60) to move the empty train at pixel (14, 50) to pixel (14, 55). The model predicts 5 transfers after the current shift. The load at pixel (4, 15) should reach the matching slot at pixel (44, 15) through the transfer arms at pixel (9, 15), pixel (19, 15), pixel (29, 15), and pixel (39, 15). The transfer arm at pixel (9, 55) should move the load from pixel (4, 55) to the receiver at pixel (14, 55).",
+        "finding": "The train moved from pixel (14, 50) to pixel (14, 55). A load moved from pixel (4, 55) into the receiving position at pixel (14, 55). A load moved from pixel (4, 15) into the matching slot at pixel (44, 15)."
+      },
+      {
+        "order": 50,
+        "level": 6,
+        "prior": 49,
+        "control": {
+          "x": 33,
+          "y": 49
+        },
+        "columns": true,
+        "links": 7,
+        "claim": "The load at pixel (4, 40) should reach the matching slot at pixel (44, 40) through the transfer arms at pixel (9, 40), pixel (19, 40), pixel (29, 40), and pixel (39, 40). Both alignments project 1 filled slot, 1 exposed slot, and 7 transfers. This shift requires 1 cell, while the other shift requires 2 cells. The transfer arm at pixel (39, 35) should move the load from pixel (44, 35) to the receiver at pixel (34, 35) to expose the slot at pixel (44, 35).",
+        "finding": "The train moved from pixel (34, 30) to pixel (34, 35). A load moved from pixel (4, 20) into the receiving position at pixel (24, 20). A load moved from pixel (44, 35) into the receiving position at pixel (34, 35). The slot at pixel (44, 35) became visible. A load moved from pixel (4, 40) into the matching slot at pixel (44, 40)."
+      }
+    ],
+    "exchanges": [
+      {
+        "order": 53,
+        "level": 6,
+        "origin": 52,
+        "tied": 1,
+        "selected": "11,6",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      },
+      {
+        "order": 54,
+        "level": 6,
+        "origin": 53,
+        "tied": 1,
+        "selected": "10,8",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      },
+      {
+        "order": 55,
+        "level": 6,
+        "origin": 54,
+        "tied": 1,
+        "selected": "2,6",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "order": 17,
+        "frame": 3
+      },
+      {
+        "order": 33,
+        "frame": 7
+      },
+      {
+        "order": 49,
+        "frame": 3
+      },
+      {
+        "order": 55,
+        "frame": 5
+      }
+    ]
+  },
+  {
+    "name": "alternating",
+    "checked": 40,
+    "turns": [
+      {
+        "order": 16,
+        "level": 3,
+        "prior": 15,
+        "control": {
+          "x": 13,
+          "y": 49
+        },
+        "columns": true,
+        "links": 6,
+        "claim": "The selected alignment and the next alignment have the same effects and the same distance. The search selects the earlier alignment with the order of the search. Use the rail at pixel (14, 50) to move the empty train at pixel (14, 33) to pixel (14, 38). The model predicts 4 transfers after the current shift. The load at pixel (4, 40) should reach pixel (34, 40) through the transfer arms at pixel (9, 40), pixel (19, 40), and pixel (29, 40). The transfer arm at pixel (39, 35) should move the load from pixel (44, 35) to the receiver at pixel (34, 35) to expose the slot at pixel (44, 35).",
+        "finding": "The train moved from pixel (14, 33) to pixel (14, 38). A load moved from pixel (44, 35) into the receiving position at pixel (34, 35). A load moved from pixel (4, 40) into the receiving position at pixel (34, 40). The slot at pixel (44, 35) became visible."
+      },
+      {
+        "order": 18,
+        "level": 4,
+        "prior": 17,
+        "control": {
+          "x": 19,
+          "y": 53
+        },
+        "columns": false,
+        "links": 6,
+        "claim": "Use the rail at pixel (20, 54) to move the loaded train at pixel (40, 54) to pixel (30, 54). No available shift should fill a slot or expose a slot in 1 move. The transfer arm at pixel (20, 9) should move the load from pixel (20, 4) to the receiver at pixel (20, 14). The transfer arm at pixel (25, 9) should move the load from pixel (25, 4) to the receiver at pixel (25, 14). The transfer arm at pixel (30, 9) should move the load from pixel (30, 4) to the receiver at pixel (30, 14). The prepared route requires 1 remaining move to expose the slot. The next move should shift the empty train at pixel (20, 44) to pixel (25, 44). The transfer arm at pixel (25, 49) should move the load from pixel (25, 54) to the receiver at pixel (25, 44) to expose the slot at pixel (25, 54) when the next move is complete.",
+        "finding": "The train moved from pixel (40, 54) to pixel (30, 54). The receivers at pixel (20, 14), pixel (25, 14), and pixel (30, 14) were occupied."
+      },
+      {
+        "order": 34,
+        "level": 5,
+        "prior": 33,
+        "control": {
+          "x": 13,
+          "y": 59
+        },
+        "columns": true,
+        "links": 3,
+        "claim": "The selected alignment and the next alignment project 1 filled slot and 0 exposed slots. The selected alignment projects 5 transfers, while the next alignment projects 4 transfers. Use the rail at pixel (14, 60) to move the empty train at pixel (14, 50) to pixel (14, 55). The model predicts 5 transfers after the current shift. The load at pixel (4, 15) should reach the matching slot at pixel (44, 15) through the transfer arms at pixel (9, 15), pixel (19, 15), pixel (29, 15), and pixel (39, 15). The transfer arm at pixel (9, 55) should move the load from pixel (4, 55) to the receiver at pixel (14, 55).",
+        "finding": "The train moved from pixel (14, 50) to pixel (14, 55). A load moved from pixel (4, 55) into the receiving position at pixel (14, 55). A load moved from pixel (4, 15) into the matching slot at pixel (44, 15)."
+      },
+      {
+        "order": 50,
+        "level": 6,
+        "prior": 49,
+        "control": {
+          "x": 49,
+          "y": 33
+        },
+        "columns": false,
+        "links": 7,
+        "claim": "The load at pixel (40, 4) should reach the matching slot at pixel (40, 44) through the transfer arms at pixel (40, 9), pixel (40, 19), pixel (40, 29), and pixel (40, 39). Both alignments project 1 filled slot, 1 exposed slot, and 7 transfers. This shift requires 1 cell, while the other shift requires 2 cells. The transfer arm at pixel (35, 39) should move the load from pixel (35, 44) to the receiver at pixel (35, 34) to expose the slot at pixel (35, 44).",
+        "finding": "The train moved from pixel (30, 34) to pixel (35, 34). A load moved from pixel (20, 4) into the receiving position at pixel (20, 24). A load moved from pixel (35, 44) into the receiving position at pixel (35, 34). The slot at pixel (35, 44) became visible. A load moved from pixel (40, 4) into the matching slot at pixel (40, 44)."
+      }
+    ],
+    "exchanges": [
+      {
+        "order": 53,
+        "level": 6,
+        "origin": 52,
+        "tied": 1,
+        "selected": "11,6",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      },
+      {
+        "order": 54,
+        "level": 6,
+        "origin": 53,
+        "tied": 1,
+        "selected": "10,8",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      },
+      {
+        "order": 55,
+        "level": 6,
+        "origin": 54,
+        "tied": 1,
+        "selected": "2,6",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "order": 17,
+        "frame": 3
+      },
+      {
+        "order": 33,
+        "frame": 7
+      },
+      {
+        "order": 49,
+        "frame": 3
+      },
+      {
+        "order": 55,
+        "frame": 5
+      }
+    ]
+  },
+  {
+    "name": "opposite",
+    "checked": 40,
+    "turns": [
+      {
+        "order": 17,
+        "level": 3,
+        "prior": 16,
+        "control": {
+          "x": 30,
+          "y": 14
+        },
+        "columns": true,
+        "links": 6,
+        "claim": "The selected alignment and the next alignment have the same effects and the same distance. The search selects the earlier alignment with the order of the search. Use the rail at pixel (31, 15) to move the empty train at pixel (31, 33) to pixel (31, 28). The model predicts 4 transfers after the current shift. The transfer arm at pixel (26, 30) should move the load from pixel (21, 30) to the receiver at pixel (31, 30) to expose the slot at pixel (21, 30). The load at pixel (61, 25) should reach pixel (31, 25) through the transfer arms at pixel (56, 25), pixel (46, 25), and pixel (36, 25).",
+        "finding": "The train moved from pixel (31, 33) to pixel (31, 28). The slot at pixel (21, 30) became visible. A load moved from pixel (61, 25) into the receiving position at pixel (31, 25). A load moved from pixel (21, 30) into the receiving position at pixel (31, 30)."
+      },
+      {
+        "order": 19,
+        "level": 4,
+        "prior": 18,
+        "control": {
+          "x": 20,
+          "y": 54
+        },
+        "columns": true,
+        "links": 3,
+        "claim": "Use the rail at pixel (21, 55) to move the empty train at pixel (21, 45) to pixel (21, 50). No available shift should fill a slot or expose a slot in 1 move. The transfer arm at pixel (56, 35) should move the load from pixel (61, 35) to the receiver at pixel (51, 35). The transfer arm at pixel (56, 40) should move the load from pixel (61, 40) to the receiver at pixel (51, 40). The transfer arm at pixel (56, 45) should move the load from pixel (61, 45) to the receiver at pixel (51, 45). The prepared route requires 1 remaining move to expose the slot. The next move should shift the loaded train at pixel (11, 25) to pixel (11, 45). The transfer arm at pixel (16, 50) should move the load from pixel (11, 50) to the receiver at pixel (21, 50) to expose the slot at pixel (11, 50) when the next move is complete.",
+        "finding": "The train moved from pixel (21, 45) to pixel (21, 50). The receivers at pixel (51, 35), pixel (51, 40), and pixel (51, 45) were occupied."
+      },
+      {
+        "order": 34,
+        "level": 5,
+        "prior": 33,
+        "control": {
+          "x": 50,
+          "y": 4
+        },
+        "columns": true,
+        "links": 3,
+        "claim": "The selected alignment and the next alignment project 1 filled slot and 0 exposed slots. The selected alignment projects 5 transfers, while the next alignment projects 4 transfers. Use the rail at pixel (51, 5) to move the empty train at pixel (51, 15) to pixel (51, 10). The model predicts 5 transfers after the current shift. The transfer arm at pixel (56, 10) should move the load from pixel (61, 10) to the receiver at pixel (51, 10). The load at pixel (61, 50) should reach the matching slot at pixel (21, 50) through the transfer arms at pixel (56, 50), pixel (46, 50), pixel (36, 50), and pixel (26, 50).",
+        "finding": "The train moved from pixel (51, 15) to pixel (51, 10). A load moved from pixel (61, 50) into the matching slot at pixel (21, 50). A load moved from pixel (61, 10) into the receiving position at pixel (51, 10)."
+      },
+      {
+        "order": 50,
+        "level": 6,
+        "prior": 49,
+        "control": {
+          "x": 30,
+          "y": 14
+        },
+        "columns": true,
+        "links": 7,
+        "claim": "The load at pixel (61, 25) should reach the matching slot at pixel (21, 25) through the transfer arms at pixel (56, 25), pixel (46, 25), pixel (36, 25), and pixel (26, 25). Both alignments project 1 filled slot, 1 exposed slot, and 7 transfers. This shift requires 1 cell, while the other shift requires 2 cells. The transfer arm at pixel (26, 30) should move the load from pixel (21, 30) to the receiver at pixel (31, 30) to expose the slot at pixel (21, 30).",
+        "finding": "The train moved from pixel (31, 35) to pixel (31, 30). A load moved from pixel (61, 25) into the matching slot at pixel (21, 25). The slot at pixel (21, 30) became visible. A load moved from pixel (21, 30) into the receiving position at pixel (31, 30). A load moved from pixel (61, 45) into the receiving position at pixel (41, 45)."
+      }
+    ],
+    "exchanges": [
+      {
+        "order": 56,
+        "level": 6,
+        "origin": 55,
+        "tied": 1,
+        "selected": "3,5",
+        "observed": [
+          "conditional-only"
+        ],
+        "removal": {
+          "C16": false,
+          "C13": false,
+          "exchange": false
+        },
+        "masked": [
+          "unknown"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "order": 18,
+        "frame": 3
+      },
+      {
+        "order": 33,
+        "frame": 3
+      },
+      {
+        "order": 49,
+        "frame": 3
+      },
+      {
+        "order": 56,
+        "frame": 3
+      }
+    ]
+  }
+]
