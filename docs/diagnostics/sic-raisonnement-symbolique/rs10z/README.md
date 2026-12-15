@@ -27,3 +27,7 @@ Le calcul de changement de terrain est indépendant du jeu et de la palette. Son
 Le [rendu](../../../../src/games/hdl2/render.mjs) place les prises tenues au-dessus des plaques et des stations. La position sélectionnée garde son point central. Les gestes 11 et 12 montrent quatre pixels jaunes sur le bouton, avec changement de sélection. La démo autonome a été régénérée. Le parcours témoin continu des huit salles vérifie les images et les frontières en 451 commandes. Il est distinct de la partie autonome. Les six contrôles du transport individuel sont passés.
 
 Avec Node 24 depuis ce dossier, `node verify.mjs` vérifie les 48 gestes archivés, leurs commandes, clics, empreintes et conséquences. `node transfer.mjs` exécute uniquement les deux variantes. La relecture de `../rs10y/verify.mjs` retrouve les cinq crédits archivés de HDLE en 404 gestes.
+
+## Contrôles de développement
+
+[Campagne GitHub Actions](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49588158130) sur `c0c07d0ca`. Les 34 jeux protégés et PRSM conservent les 35 empreintes de trajectoire, 244 niveaux et 11 162 gestes. SS10 et SS11 gardent huit crédits en 562 et 325 gestes, PRSM six en 26. Les vingt lots disjoints ont pris 10 min 54 s du premier départ à la dernière fin, avec un pic de vingt et une durée cumulée de 88 min 22 s, installation comprise. En local, `SIC_REUSE_ONLY=1 npm run test:sic-continuity` a consommé 31 parties et démarré zéro partie. Le périmètre ne couvre pas tout le catalogue.
