@@ -29,7 +29,8 @@ import { SS06_LEVELS } from '../experiments/sinking-star-ss06/src/levels.ts';
 import { compileLevel as compileSetLevel, initialState as initialSetState, stepDetailed as stepSetWorld } from '../experiments/sinking-star-ss07/src/core.ts';
 import { SS07_LEVELS } from '../experiments/sinking-star-ss07/src/levels.ts';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { readCohort, requireExecutionAllowed } from './sic-active-receipts.mjs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -1528,20 +1529,8 @@ export function checkRun(run) {
   }
   return result;
 }
-function main() {
-  const root = fileURLToPath(new URL('../', import.meta.url));
-  const temp = mkdtempSync(join(tmpdir(), 'sic-continuity-'));
-  const env = { ...process.env, SIC_STUDY_CONTINUITY: '1', SIC_STUDY_WORKERS: '1', SIC_STUDY_SOLVER: 'sic' };
-  const execute = (args) => {
-    const r = spawnSync(process.execPath, args, { env, cwd: root, stdio: 'inherit' });
-    if (r.error) throw r.error;
-    assert.equal(r.status, 0, 'Check failed: ' + args.join(' '));
-  };
-  let files = process.argv.slice(2);
-  if (!files.length) {
-    execute(['scripts/prepare-python.mjs']);
-    files = [];
-    for (const [name, cohort, end, cap] of [
+export function continuityCohorts() {
+  return [
       ['oriented-delivery', 'source:WA30', String(orientedDeliveryCeilings.length), String(Math.max(...orientedDeliveryCeilings))],
       ['mirror-isles', 'SS01', '8', '120'],
       ['la-force-rouge', 'SS02', '8', '160'],
@@ -1572,13 +1561,51 @@ function main() {
       ['surface-routes', 'source:ETAG', String(surfaceContinuity.length), String(Math.max(...surfaceCeilings))],
       ['grid-navigation', 'source:SNAR', String(gridContinuity.length), String(Math.max(...gridCeilings))],
       ['native-sources', 'source:AR25,HANO', '1', '120'],
-    ]) {
+  ].map(([name,cohort,end,cap])=>({name,cohort,end:Number(end),cap:Number(cap)}));
+}
+
+function main() {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const temp = mkdtempSync(join(tmpdir(), 'sic-continuity-'));
+  const env = { ...process.env, SIC_STUDY_CONTINUITY: '1', SIC_STUDY_WORKERS: '1', SIC_STUDY_SOLVER: 'sic' };
+  const execute = (args) => {
+    const r = spawnSync(process.execPath, args, { env, cwd: root, stdio: 'inherit' });
+    if (r.error) throw r.error;
+    assert.equal(r.status, 0, 'Check failed: ' + args.join(' '));
+  };
+  const files = process.argv.slice(2);
+  if (!files.length) {
+    let prepared = false, reused = 0, started = 0;
+    const study = Object.keys(env).some(k=>k.startsWith('SIC_STUDY_') &&
+      !['SIC_STUDY_CONTINUITY','SIC_STUDY_WORKERS','SIC_STUDY_SOLVER','SIC_STUDY_PROGRESS'].includes(k));
+    for (const {name, cohort, end, cap} of continuityCohorts()) {
       const output = join(temp, name + '.jsonl');
       files.push(output);
-      execute(['scripts/compare-source100.mjs', '.', '.', output, cohort, '1', end, cap]);
+      const pending = [], proven = [];
+      for (const code of cohort.replace(/^source:/,'').split(',')) {
+        const row = study ? undefined : readCohort(code,end,cap);
+        if (row) {
+          proven.push(row);
+          reused++;
+        } else {
+          requireExecutionAllowed(code);
+          pending.push(code);
+        }
+      }
+      if (proven.length) writeFileSync(output,proven.map(r=>JSON.stringify(r)+'\n').join(''));
+      if (pending.length) {
+        if (!prepared && cohort.startsWith('source:')) {
+          execute(['scripts/prepare-python.mjs']);
+          prepared = true;
+        }
+        started+=pending.length;
+        const subset = (cohort.startsWith('source:')?'source:':'')+pending.join(',');
+        execute(['scripts/compare-source100.mjs', '.', '.', output, subset, '1', String(end), String(cap)]);
+      }
       // Refuse an incomplete witness before starting another long campaign.
       for (const line of readFileSync(output, 'utf8').trim().split(/\r?\n/)) checkRun(JSON.parse(line));
     }
+    console.log('GSR continuity', {reused,started});
   }
   const runs = files.flatMap((file) =>
     readFileSync(file, 'utf8')

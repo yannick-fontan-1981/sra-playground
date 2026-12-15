@@ -63,7 +63,7 @@ export function compileRecoveryPack(input: unknown = defaultRecoveryPack): Recov
     }
     const preference = Object.hasOwn(pack, 'informationPreference') ? compileInformationPreference(pack.informationPreference) : undefined;
     return Object.freeze({ version: 1, mode: pack.mode, maxDepth: pack.maxDepth, maxNodes: pack.maxNodes, solver: pack.solver,
-      ...(pack.relationMode ? { relationMode: pack.relationMode as 'active' | 'observe' } : {}),
+      ...(pack.solver === 'sic' ? { relationMode: pack.relationMode === 'observe' ? 'observe' as const : 'active' as const } : {}),
       ...(preference ? { informationPreference: preference } : {}) });
   }
   const order = pack.strategyOrder;

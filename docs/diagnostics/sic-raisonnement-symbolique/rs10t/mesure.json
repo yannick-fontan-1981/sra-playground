@@ -6,6 +6,7 @@
   "priorDir": "10G",
   "extraFiles": [
     "prsm",
-    "controls"
+    "controls",
+    "hdle"
   ]
 }

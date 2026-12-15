@@ -1,0 +1,928 @@
+{
+  "catalogue": {
+    "games": 111,
+    "contexts": 557,
+    "reproduced": 508,
+    "trials": 532,
+    "command": 30,
+    "suffix": 38,
+    "suspended": 188,
+    "criterion": 7,
+    "same": 269,
+    "rulesTested": 24,
+    "commandsChanged": 10,
+    "different": 20,
+    "affectedGames": 22,
+    "rules": [
+      {
+        "id": "C01",
+        "trials": 11,
+        "command": 3,
+        "suffix": 0,
+        "suspended": 7,
+        "criterion": 0,
+        "same": 1,
+        "games": [
+          "GARE",
+          "KEYD",
+          "SMLP"
+        ],
+        "changed": [
+          "GARE",
+          "KEYD",
+          "SMLP"
+        ]
+      },
+      {
+        "id": "C02",
+        "trials": 1,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "CONN"
+        ],
+        "changed": [
+          "CONN"
+        ]
+      },
+      {
+        "id": "C03",
+        "trials": 35,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 16,
+        "criterion": 0,
+        "same": 18,
+        "games": [
+          "DNOI",
+          "KEYD",
+          "R11L",
+          "SYME",
+          "TRIA"
+        ],
+        "changed": [
+          "DNOI",
+          "KEYD",
+          "R11L",
+          "SYME"
+        ]
+      },
+      {
+        "id": "C04",
+        "trials": 36,
+        "command": 0,
+        "suffix": 2,
+        "suspended": 17,
+        "criterion": 0,
+        "same": 17,
+        "games": [
+          "HANO",
+          "SB26"
+        ],
+        "changed": [
+          "HANO",
+          "SB26"
+        ]
+      },
+      {
+        "id": "C05",
+        "trials": 9,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 9,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "GARE"
+        ],
+        "changed": [
+          "GARE"
+        ]
+      },
+      {
+        "id": "C06",
+        "trials": 28,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 28,
+        "games": [
+          "HANO",
+          "RECR",
+          "SB26"
+        ],
+        "changed": []
+      },
+      {
+        "id": "C07",
+        "trials": 15,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 2,
+        "criterion": 3,
+        "same": 9,
+        "games": [
+          "SMLP"
+        ],
+        "changed": [
+          "SMLP"
+        ]
+      },
+      {
+        "id": "C08",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C09",
+        "trials": 12,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 6,
+        "criterion": 0,
+        "same": 6,
+        "games": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "UPST",
+          "VOIS"
+        ],
+        "changed": [
+          "HANO",
+          "UPST",
+          "VOIS"
+        ]
+      },
+      {
+        "id": "C10",
+        "trials": 10,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 10,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "HANO",
+          "VOIS"
+        ],
+        "changed": [
+          "HANO",
+          "VOIS"
+        ]
+      },
+      {
+        "id": "C11",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C12",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C13",
+        "trials": 30,
+        "command": 12,
+        "suffix": 11,
+        "suspended": 0,
+        "criterion": 1,
+        "same": 6,
+        "games": [
+          "CATR",
+          "CONN",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "MIND",
+          "RLAI",
+          "RSRV",
+          "SS09",
+          "UPST"
+        ],
+        "changed": [
+          "CATR",
+          "CONN",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "RLAI",
+          "RSRV",
+          "SS09",
+          "UPST"
+        ]
+      },
+      {
+        "id": "C14",
+        "trials": 16,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 15,
+        "criterion": 0,
+        "same": 1,
+        "games": [
+          "SMLP",
+          "SS07"
+        ],
+        "changed": [
+          "SMLP"
+        ]
+      },
+      {
+        "id": "C15",
+        "trials": 28,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 8,
+        "criterion": 0,
+        "same": 19,
+        "games": [
+          "DNOI",
+          "GARE",
+          "MIND",
+          "RLAI",
+          "RSRV",
+          "TRIA"
+        ],
+        "changed": [
+          "DNOI",
+          "GARE",
+          "TRIA"
+        ]
+      },
+      {
+        "id": "C16",
+        "trials": 5,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 5,
+        "games": [
+          "GARE"
+        ],
+        "changed": []
+      },
+      {
+        "id": "C17",
+        "trials": 7,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 7,
+        "games": [
+          "SKBN"
+        ],
+        "changed": []
+      },
+      {
+        "id": "C18",
+        "trials": 38,
+        "command": 0,
+        "suffix": 2,
+        "suspended": 19,
+        "criterion": 0,
+        "same": 17,
+        "games": [
+          "HANO",
+          "RECR",
+          "SB26",
+          "VOIS"
+        ],
+        "changed": [
+          "HANO",
+          "RECR",
+          "SB26",
+          "VOIS"
+        ]
+      },
+      {
+        "id": "C19",
+        "trials": 16,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 16,
+        "games": [
+          "HANO",
+          "SB26"
+        ],
+        "changed": []
+      },
+      {
+        "id": "C20",
+        "trials": 8,
+        "command": 2,
+        "suffix": 6,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "CATR",
+          "HOLE",
+          "UPST"
+        ],
+        "changed": [
+          "CATR",
+          "HOLE",
+          "UPST"
+        ]
+      },
+      {
+        "id": "C21",
+        "trials": 30,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 17,
+        "criterion": 0,
+        "same": 13,
+        "games": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "TEQU",
+          "VOIS"
+        ],
+        "changed": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "VOIS"
+        ]
+      },
+      {
+        "id": "C22",
+        "trials": 11,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 4,
+        "criterion": 0,
+        "same": 7,
+        "games": [
+          "SK48",
+          "SKBN"
+        ],
+        "changed": [
+          "SKBN"
+        ]
+      },
+      {
+        "id": "C23",
+        "trials": 15,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 2,
+        "criterion": 3,
+        "same": 9,
+        "games": [
+          "SMLP"
+        ],
+        "changed": [
+          "SMLP"
+        ]
+      },
+      {
+        "id": "C24",
+        "trials": 76,
+        "command": 5,
+        "suffix": 15,
+        "suspended": 5,
+        "criterion": 0,
+        "same": 51,
+        "games": [
+          "CATR",
+          "DNOI",
+          "GARE",
+          "GMAP",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "RLAI",
+          "RSRV",
+          "SB26",
+          "SMLP",
+          "SYME",
+          "UPST",
+          "WEAV"
+        ],
+        "changed": [
+          "CATR",
+          "DNOI",
+          "GARE",
+          "HOLE",
+          "SB26",
+          "SMLP",
+          "SYME",
+          "UPST"
+        ]
+      },
+      {
+        "id": "C25",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C26",
+        "trials": 15,
+        "command": 3,
+        "suffix": 0,
+        "suspended": 12,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "KEYD",
+          "SMLP",
+          "TRCP",
+          "UPST"
+        ],
+        "changed": [
+          "KEYD",
+          "SMLP",
+          "TRCP",
+          "UPST"
+        ]
+      },
+      {
+        "id": "C27",
+        "trials": 45,
+        "command": 0,
+        "suffix": 2,
+        "suspended": 18,
+        "criterion": 0,
+        "same": 25,
+        "games": [
+          "DNOI",
+          "HANO",
+          "SYME",
+          "TRIA",
+          "VOIS"
+        ],
+        "changed": [
+          "DNOI",
+          "HANO",
+          "VOIS"
+        ]
+      },
+      {
+        "id": "C28",
+        "trials": 35,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 21,
+        "criterion": 0,
+        "same": 14,
+        "games": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "LOGI",
+          "TEQU",
+          "VOIS"
+        ],
+        "changed": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "VOIS"
+        ]
+      }
+    ]
+  },
+  "extras": {
+    "games": 4,
+    "contexts": 35,
+    "reproduced": 32,
+    "trials": 93,
+    "command": 23,
+    "suffix": 0,
+    "suspended": 54,
+    "criterion": 0,
+    "same": 16,
+    "rulesTested": 16,
+    "commandsChanged": 11,
+    "different": 14,
+    "affectedGames": 4,
+    "rules": [
+      {
+        "id": "C01",
+        "trials": 14,
+        "command": 3,
+        "suffix": 0,
+        "suspended": 9,
+        "criterion": 0,
+        "same": 2,
+        "games": [
+          "HDLE",
+          "PRSM"
+        ],
+        "changed": [
+          "HDLE",
+          "PRSM"
+        ]
+      },
+      {
+        "id": "C02",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C03",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C04",
+        "trials": 3,
+        "command": 3,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "SS10",
+          "SS11"
+        ],
+        "changed": [
+          "SS10",
+          "SS11"
+        ]
+      },
+      {
+        "id": "C05",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C06",
+        "trials": 2,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 1,
+        "games": [
+          "HDLE",
+          "SS11"
+        ],
+        "changed": [
+          "SS11"
+        ]
+      },
+      {
+        "id": "C07",
+        "trials": 5,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 1,
+        "criterion": 0,
+        "same": 3,
+        "games": [
+          "HDLE",
+          "SS11"
+        ],
+        "changed": [
+          "HDLE",
+          "SS11"
+        ]
+      },
+      {
+        "id": "C08",
+        "trials": 5,
+        "command": 2,
+        "suffix": 0,
+        "suspended": 3,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "SS10",
+          "SS11"
+        ],
+        "changed": [
+          "SS10",
+          "SS11"
+        ]
+      },
+      {
+        "id": "C09",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C10",
+        "trials": 6,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 6,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "PRSM"
+        ],
+        "changed": [
+          "PRSM"
+        ]
+      },
+      {
+        "id": "C11",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C12",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C13",
+        "trials": 18,
+        "command": 3,
+        "suffix": 0,
+        "suspended": 14,
+        "criterion": 0,
+        "same": 1,
+        "games": [
+          "HDLE",
+          "PRSM",
+          "SS10",
+          "SS11"
+        ],
+        "changed": [
+          "HDLE",
+          "PRSM",
+          "SS10",
+          "SS11"
+        ]
+      },
+      {
+        "id": "C14",
+        "trials": 8,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 8,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "HDLE"
+        ],
+        "changed": [
+          "HDLE"
+        ]
+      },
+      {
+        "id": "C15",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C16",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C17",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C18",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C19",
+        "trials": 1,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "SS11"
+        ],
+        "changed": [
+          "SS11"
+        ]
+      },
+      {
+        "id": "C20",
+        "trials": 1,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 1,
+        "games": [
+          "SS11"
+        ],
+        "changed": []
+      },
+      {
+        "id": "C21",
+        "trials": 1,
+        "command": 1,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "SS10"
+        ],
+        "changed": [
+          "SS10"
+        ]
+      },
+      {
+        "id": "C22",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C23",
+        "trials": 0,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [],
+        "changed": []
+      },
+      {
+        "id": "C24",
+        "trials": 12,
+        "command": 3,
+        "suffix": 0,
+        "suspended": 7,
+        "criterion": 0,
+        "same": 2,
+        "games": [
+          "PRSM"
+        ],
+        "changed": [
+          "PRSM"
+        ]
+      },
+      {
+        "id": "C25",
+        "trials": 2,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 2,
+        "games": [
+          "SS10",
+          "SS11"
+        ],
+        "changed": []
+      },
+      {
+        "id": "C26",
+        "trials": 2,
+        "command": 2,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 0,
+        "games": [
+          "SS11"
+        ],
+        "changed": [
+          "SS11"
+        ]
+      },
+      {
+        "id": "C27",
+        "trials": 7,
+        "command": 0,
+        "suffix": 0,
+        "suspended": 6,
+        "criterion": 0,
+        "same": 1,
+        "games": [
+          "PRSM",
+          "SS11"
+        ],
+        "changed": [
+          "PRSM"
+        ]
+      },
+      {
+        "id": "C28",
+        "trials": 6,
+        "command": 3,
+        "suffix": 0,
+        "suspended": 0,
+        "criterion": 0,
+        "same": 3,
+        "games": [
+          "HDLE",
+          "SS10",
+          "SS11"
+        ],
+        "changed": [
+          "SS10",
+          "SS11"
+        ]
+      }
+    ]
+  }
+}

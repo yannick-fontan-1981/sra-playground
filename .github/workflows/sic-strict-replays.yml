@@ -45,6 +45,7 @@ jobs:
     timeout-minutes: 6
     outputs:
       plan: ${{ steps.lookup.outputs.plan }}
+      complete: ${{ steps.lookup.outputs.complete }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,13 +54,21 @@ jobs:
         with:
           node-version: 24
       - id: lookup
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/sic-replay-reuse.mjs find strict
+      - name: Preserve the ten verified active campaigns
+        if: steps.lookup.outputs.complete == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-qualified-verified-${{ github.sha }}
+          path: verified/parts/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
   replay:
     needs: [scope, history]
-    if: needs.scope.outputs.route == 'full'
+    if: needs.scope.outputs.route == 'full' && needs.history.outputs.complete != 'true'
     name: Strict replay / ${{ matrix.game }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -104,14 +113,22 @@ jobs:
           retention-days: 7
   qualified-replays:
     name: Original budgets on the combined source
-    needs: [scope, replay]
+    needs: [scope, history, replay]
     if: always() && needs.scope.result == 'success' && needs.scope.outputs.route == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       SIC_REPLAY_JOB_RESULT: ${{ needs.replay.result }}
+      SIC_HISTORY_RESULT: ${{ needs.history.result }}
+      FULL_REUSE: ${{ needs.history.outputs.complete }}
     steps:
       - uses: actions/download-artifact@v4
+        if: needs.history.outputs.complete == 'true'
+        with:
+          name: sic-qualified-verified-${{ github.sha }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        if: needs.history.outputs.complete != 'true'
         with:
           pattern: sic-strict-part-${{ github.sha }}-*
           path: parts
@@ -147,7 +164,10 @@ jobs:
           const raw = Buffer.concat(parts.flatMap(part => part.raw ? [part.raw] : []));
           writeFileSync('qualification/strict.jsonl', raw);
           writeFileSync('qualification/strict.jsonl.levels', Buffer.concat(parts.flatMap(part => part.levels ? [part.levels] : [])));
-          assert.equal(process.env.SIC_REPLAY_JOB_RESULT, 'success');
+          assert.equal(process.env.SIC_HISTORY_RESULT, 'success');
+          const fullReuse = process.env.FULL_REUSE === 'true';
+          assert.equal(process.env.SIC_REPLAY_JOB_RESULT, fullReuse ? 'skipped' : 'success');
+          if (fullReuse) assert.ok(parts.every(p=>p.origin && /^[0-9a-f]{40}$/.test(JSON.parse(p.origin).sha)));
           const runs = parts.map(({ code, source, raw, levels }) => {
             assert.equal(source?.toString().trim(), sourceSha, code + ' checked-out source');
             assert.ok(raw && levels, code + ' strict receipts');
@@ -160,7 +180,7 @@ jobs:
           writeFileSync('qualification/source.sha', parts[0].source);
           for (const run of runs) {
             assert.equal(run.reason, 'target_levels_completed', run.code + ' strict completion');
-            assert.equal(run.mode, 'sic'); assert.equal(run.parallelWorkers, 1);
+            assert.equal(run.mode, 'sic'); assert.equal(run.relations?.mode, 'active'); assert.equal(run.parallelWorkers, 1);
             assert.equal(run.target, targets[run.code]); assert.equal(run.levels, targets[run.code]);
             assert.equal(run.authority, run.actions);
             assert.deepEqual(run.recoveries, { reset: 0, undo: 0 });

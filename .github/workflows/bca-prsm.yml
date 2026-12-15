@@ -35,6 +35,7 @@ jobs:
             reference/v6
             reference/v7
             docs/diagnostics/prismes-playground
+            docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
             docs/diagnostics/sic-bca-experiment
             public
             architecture
@@ -55,7 +56,7 @@ jobs:
         if: matrix.check == 'native'
         run: |
           node --test tests/sic-explain-coherence.test.ts tests/sic-expected-coherence.test.ts tests/sic-linked-displays-transfer.test.ts
-          node scripts/probe-prismes.mjs > artifacts/prismes/sic.json
+          node scripts/check-prismes-receipt.mjs > artifacts/prismes/sic.json
       - name: Native outcome
         if: always() && matrix.check == 'native'
         run: |
@@ -88,7 +89,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           curl --silent --show-error --fail --retry-connrefused --retry 10 --retry-delay 1 http://127.0.0.1:4173/ > /dev/null
           node scripts/check-prismes-ui.mjs
-          node scripts/check-bca-summary.mjs
+          node -e "const {verified,rows}=require('./artifacts/prismes/bca-summary.json');if(!verified||!rows.length)process.exit(1)"
           node -e "const {after,check}=require('./artifacts/prismes/ui-agent.json'); if(check!=='pass'||after.completed!==6) process.exit(1)"
       - name: Preserve the build for inspection
         if: always() && matrix.check == 'browser'

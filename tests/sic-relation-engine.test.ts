@@ -19,9 +19,12 @@ const observation = (rows: number[][], revision: number) =>
     },
     revision,
   );
-test('the original configuration stays distinct from both opt-in policies', () => {
+test('SIC is the active relation engine by default, including older requests without relationMode', () => {
   const pack = { ...defaultRecoveryPack, solver: 'sic' };
-  assert.deepEqual(compileRecoveryPack(pack), pack);
+  assert.deepEqual(compileRecoveryPack(pack), { ...pack, relationMode: 'active' });
+  assert.deepEqual(compileRecoveryPack(pack), compileRecoveryPack({ ...pack, relationMode: 'active' }));
+  assert.equal(compileRecoveryPack({ ...pack, solver: 'sic-fallback' }).relationMode, undefined);
+  assert.equal(compileRecoveryPack(defaultRecoveryPack).relationMode, undefined);
   for (const relationMode of ['observe', 'active'])
     assert.equal(compileRecoveryPack({ ...pack, relationMode }).relationMode, relationMode);
   for (const relationMode of ['unknown', null, true])

@@ -30,6 +30,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10S · P08 et P23](../rs10s/README.md) · À chaque premier usage d’un rail après une progression, le motif et la continuité sont requis. Les dix réactions prévues sont observées, leur retrait conserve les gestes.
 
+[RS-10T · Les 32 principes](../rs10t/README.md) · 31 opérations consultées dans les 111 jeux dont 26 avant le geste et 24 au retour. P07 reste à établir.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

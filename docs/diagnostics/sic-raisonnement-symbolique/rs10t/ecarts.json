@@ -1,0 +1,328 @@
+[
+  {
+    "code": "GARE",
+    "first": 8,
+    "atLevel": 2,
+    "local": 1,
+    "delta": -1,
+    "previous": [
+      {
+        "id": 6,
+        "xy": {
+          "x": 4,
+          "y": 13
+        },
+        "pixels": 540,
+        "region": [
+          7,
+          1,
+          56,
+          62
+        ],
+        "frames": 16,
+        "level": 1,
+        "strategy": "test_reception_by_analogy",
+        "family": "sic_framed_reception"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 6,
+          "y": 13
+        },
+        "pixels": 156,
+        "region": [
+          2,
+          1,
+          36,
+          15
+        ],
+        "frames": 7,
+        "level": 1,
+        "strategy": "test_banded_control",
+        "family": "sic_framed_reception"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 16,
+          "y": 23
+        },
+        "pixels": 194,
+        "region": [
+          12,
+          21,
+          56,
+          25
+        ],
+        "frames": 5,
+        "level": 1,
+        "strategy": "test_banded_control",
+        "family": "sic_framed_reception"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 6,
+          "y": 23
+        },
+        "pixels": 140,
+        "region": [
+          2,
+          21,
+          36,
+          25
+        ],
+        "frames": 3,
+        "level": 1,
+        "strategy": "reuse_measured_offset",
+        "family": "sic_framed_reception"
+      }
+    ],
+    "now": [
+      {
+        "id": 6,
+        "xy": {
+          "x": 4,
+          "y": 13
+        },
+        "pixels": 540,
+        "region": [
+          7,
+          1,
+          56,
+          62
+        ],
+        "frames": 16,
+        "level": 1,
+        "strategy": "test_reception_by_analogy",
+        "family": "sic_framed_reception"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 59,
+          "y": 23
+        },
+        "pixels": 98,
+        "region": [
+          32,
+          21,
+          61,
+          25
+        ],
+        "frames": 2,
+        "level": 1,
+        "strategy": "test_banded_control",
+        "family": "sic_framed_reception"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 6,
+          "y": 13
+        },
+        "pixels": 156,
+        "region": [
+          2,
+          1,
+          36,
+          15
+        ],
+        "frames": 7,
+        "level": 1,
+        "strategy": "test_banded_control",
+        "family": "sic_framed_reception"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 19,
+          "y": 23
+        },
+        "pixels": 194,
+        "region": [
+          17,
+          21,
+          61,
+          25
+        ],
+        "frames": 5,
+        "level": 1,
+        "strategy": "test_banded_control",
+        "family": "sic_framed_reception"
+      }
+    ],
+    "start": 8,
+    "index": 0,
+    "questions": [
+      "C13",
+      "C15"
+    ],
+    "principles": [
+      "P32",
+      "P20",
+      "P02",
+      "P05",
+      "P09"
+    ],
+    "linked": [
+      "C15",
+      "C13"
+    ],
+    "decisive": []
+  },
+  {
+    "code": "SMLP",
+    "first": 4,
+    "atLevel": 2,
+    "local": 1,
+    "delta": -25,
+    "previous": [
+      {
+        "id": 5,
+        "xy": null,
+        "pixels": 2461,
+        "region": [
+          2,
+          2,
+          61,
+          62
+        ],
+        "frames": 77,
+        "level": 1,
+        "strategy": "P02",
+        "family": "sic_verify_shared_arrival_configuration"
+      },
+      {
+        "id": 5,
+        "xy": null,
+        "pixels": 177,
+        "region": [
+          2,
+          1,
+          61,
+          5
+        ],
+        "frames": 155,
+        "level": 1,
+        "strategy": "compare_public_input",
+        "family": "sic_public_input_exploration"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 31,
+          "y": 7
+        },
+        "pixels": 0,
+        "region": null,
+        "frames": 1,
+        "level": 1,
+        "strategy": "compare_public_input",
+        "family": "sic_public_input_exploration"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 39,
+          "y": 35
+        },
+        "pixels": 0,
+        "region": null,
+        "frames": 1,
+        "level": 1,
+        "strategy": "compare_public_input",
+        "family": "sic_public_input_exploration"
+      }
+    ],
+    "now": [
+      {
+        "id": 5,
+        "xy": null,
+        "pixels": 2461,
+        "region": [
+          2,
+          2,
+          61,
+          62
+        ],
+        "frames": 77,
+        "level": 1,
+        "strategy": "P02",
+        "family": "sic_verify_shared_arrival_configuration"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 44,
+          "y": 38
+        },
+        "pixels": 9,
+        "region": [
+          43,
+          37,
+          45,
+          39
+        ],
+        "frames": 2,
+        "level": 1,
+        "strategy": "P05",
+        "family": "sic_verify_shared_arrival_configuration"
+      },
+      {
+        "id": 6,
+        "xy": {
+          "x": 36,
+          "y": 38
+        },
+        "pixels": 9,
+        "region": [
+          35,
+          37,
+          37,
+          39
+        ],
+        "frames": 2,
+        "level": 1,
+        "strategy": "P02",
+        "family": "sic_verify_shared_arrival_configuration"
+      },
+      {
+        "id": 5,
+        "xy": null,
+        "pixels": 2368,
+        "region": [
+          2,
+          8,
+          61,
+          62
+        ],
+        "frames": 77,
+        "level": 2,
+        "strategy": "P02",
+        "family": "sic_verify_shared_arrival_configuration"
+      }
+    ],
+    "start": 4,
+    "index": 0,
+    "questions": [
+      "C01",
+      "C02",
+      "C07",
+      "C14",
+      "C23",
+      "C24",
+      "C26"
+    ],
+    "principles": [
+      "P11",
+      "P05",
+      "P08",
+      "P22",
+      "P09"
+    ],
+    "linked": [],
+    "decisive": []
+  }
+]

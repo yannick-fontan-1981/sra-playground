@@ -77,6 +77,7 @@ jobs:
     timeout-minutes: 6
     outputs:
       plan: ${{ steps.lookup.outputs.plan }}
+      complete: ${{ steps.lookup.outputs.complete }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,10 +86,27 @@ jobs:
         with:
           node-version: 24
       - id: lookup
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/sic-replay-reuse.mjs find continuity
+      - name: Preserve the matched active tickets and physical witnesses
+        if: steps.lookup.outputs.complete == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-continuity-${{ github.sha }}-verified
+          path: verified/continuity/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+      - name: Preserve both complete active actor campaigns
+        if: steps.lookup.outputs.complete == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-actors-${{ github.sha }}
+          path: verified/actors/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
   contracts:
     needs: scope
     if: needs.scope.outputs.route == 'full'
@@ -106,7 +124,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: node --test tests/sic-replay-reuse.test.mjs
+      - run: node --test tests/sic-replay-reuse.test.mjs tests/sic-active-receipts.test.mjs tests/sic-relation-engine.test.ts
       - run: node docs/diagnostics/sic-bca-experiment/extraction-109/transferts.mjs
       - run: node docs/diagnostics/sic-bca-experiment/bca28/transfert.mjs
       - run: node --test tests/sic-continuity-contract.test.mjs tests/sic-continuity-evidence.test.mjs tests/sic-verified-walking-series.test.ts tests/sic-spatial-series.test.ts tests/v6-branch-routing-kernel.test.ts
@@ -141,7 +159,7 @@ jobs:
 
   cohort-replays:
     needs: [scope, history]
-    if: needs.scope.outputs.route == 'full'
+    if: needs.scope.outputs.route == 'full' && needs.history.outputs.complete != 'true'
     name: Continuity / ${{ matrix.name }}
     runs-on: ubuntu-24.04
     # Historical cohorts took up to 2m13s; retain room for WA30 and runner variance.
@@ -210,7 +228,7 @@ jobs:
         run: |
           node scripts/prepare-python.mjs
           mkdir -p continuity
-          node scripts/compare-source100.mjs . . "continuity/$COHORT_NAME.jsonl" "$COHORT" 1 "$LAST_LEVEL" "$ACTION_CAP"
+          node scripts/compare-source100.mjs . . "continuity/$COHORT_NAME.jsonl" "${SIC_MISSING_COHORT:-$COHORT}" 1 "$LAST_LEVEL" "$ACTION_CAP"
       - name: Validate cohort and bind evidence to the checkout
         run: |
           node --input-type=module <<'NODE'
@@ -229,7 +247,7 @@ jobs:
             assert.equal(run.start, 1); assert.equal(run.initialCompleted, 0);
             assert.equal(run.finish, Number(process.env.LAST_LEVEL));
             assert.equal(run.cap, Number(process.env.ACTION_CAP));
-            assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic');
+            assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic'); assert.equal(run.relationMode, 'active');
             checkRun(run);
           }
           const origin = process.env.REUSE_SIC_ORIGIN;
@@ -251,7 +269,7 @@ jobs:
 
   observed-actor-campaigns:
     needs: [scope, history]
-    if: needs.scope.outputs.route == 'full'
+    if: needs.scope.outputs.route == 'full' && needs.history.outputs.complete != 'true'
     name: Complete actor campaign / ${{ matrix.game }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -290,6 +308,7 @@ jobs:
           const run = JSON.parse(readFileSync('actor-campaign/result.jsonl', 'utf8'));
           assert.equal(run.code, process.env.GAME);
           assert.equal(run.mode, 'sic');
+          assert.equal(run.relations?.mode, 'active');
           assert.equal(run.parallelWorkers, 1);
           assert.equal(run.reason, 'target_levels_completed');
           assert.equal(run.levels, 8);
@@ -306,7 +325,7 @@ jobs:
 
   executed-series:
     name: Executed series and final reconciliation
-    needs: [scope, new-game, contracts, cohort-replays, observed-actor-campaigns]
+    needs: [scope, new-game, contracts, history, cohort-replays, observed-actor-campaigns]
     if: always()
     runs-on: ubuntu-24.04
     # Only artifact checks and deterministic physical verification run here.
@@ -320,6 +339,8 @@ jobs:
           CONTRACTS_RESULT: ${{ needs.contracts.result }}
           ACTOR_CAMPAIGNS_RESULT: ${{ needs.observed-actor-campaigns.result }}
           REPLAYS_RESULT: ${{ needs.cohort-replays.result }}
+          HISTORY_RESULT: ${{ needs.history.result }}
+          ACTIVE_RECEIPTS: ${{ needs.history.outputs.complete }}
         run: |
           test "$SCOPE_RESULT" = success
           case "$ROUTE" in
@@ -333,8 +354,15 @@ jobs:
             full)
               test "$NEW_GAME_RESULT" = skipped
               test "$CONTRACTS_RESULT" = success
-              test "$REPLAYS_RESULT" = success
-              test "$ACTOR_CAMPAIGNS_RESULT" = success
+              test "$HISTORY_RESULT" = success
+              if [ "$ACTIVE_RECEIPTS" = true ]; then
+                test "$REPLAYS_RESULT" = skipped
+                test "$ACTOR_CAMPAIGNS_RESULT" = skipped
+                echo 'GSR active campaigns validated before fan-out. Checking all physical contracts below.'
+              else
+                test "$REPLAYS_RESULT" = success
+                test "$ACTOR_CAMPAIGNS_RESULT" = success
+              fi
               ;;
             *) echo 'Missing or invalid delivery classification.'; exit 1 ;;
           esac
@@ -357,6 +385,8 @@ jobs:
           merge-multiple: true
       - name: Verify the complete cohort set and matching source revision
         if: needs.scope.outputs.route == 'full'
+        env:
+          FULL_REUSE: ${{ needs.history.outputs.complete }}
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -398,9 +428,21 @@ jobs:
             const file = `${name}.jsonl`, raw = readFileSync(`continuity/${file}`);
             const codes = cohort.replace(/^source:/, '').split(',').sort();
             const { reusedFrom, ...manifest } = JSON.parse(readFileSync(`continuity/${name}.manifest.json`, 'utf8'));
+            if (process.env.FULL_REUSE === 'true') assert.ok(reusedFrom?.evidence);
             if (reusedFrom) {
-              assert.match(reusedFrom.sha, /^[0-9a-f]{40}$/);
-              assert.ok(Number.isSafeInteger(reusedFrom.id));
+              if (reusedFrom.evidence) {
+                const proven = Object.keys(reusedFrom.evidence).sort();
+                assert.ok(proven.length && proven.every(code => codes.includes(code)));
+                if (process.env.FULL_REUSE === 'true') assert.deepEqual(proven,codes);
+                for (const { active, physical } of Object.values(reusedFrom.evidence)) {
+                  assert.match(active.sha,/^[0-9a-f]{40}$/);
+                  assert.match(active.sha256,/^[0-9a-f]{64}$/);
+                  assert.match(physical.sha256,/^[0-9a-f]{64}$/);
+                }
+              } else {
+                assert.match(reusedFrom.sha, /^[0-9a-f]{40}$/);
+                assert.ok(Number.isSafeInteger(reusedFrom.id));
+              }
               console.log('Validated original receipts', name, reusedFrom);
             }
             assert.deepEqual(manifest,
@@ -411,7 +453,7 @@ jobs:
             for (const run of runs) {
               assert.equal(run.start, 1); assert.equal(run.initialCompleted, 0);
               assert.equal(run.finish, end); assert.equal(run.cap, cap);
-              assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic');
+              assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic'); assert.equal(run.relationMode, 'active');
             }
           }
           NODE

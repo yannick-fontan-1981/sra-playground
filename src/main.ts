@@ -1789,8 +1789,8 @@ app.innerHTML = `
             <div id="agent-panel" role="tabpanel" aria-labelledby="agent-tab" data-agent-status="${AGENT_STATUS.status}" data-agent-available="${AGENT_STATUS.available}">
               <h3>Solve with SRA.</h3>
               <p id="agent-message" class="agent-message" role="status" aria-live="polite" aria-atomic="true" tabindex="0">Ready to run from level 1.</p>
-              <label for="agent-planning">Planning</label>
-              <select id="agent-planning"><option value="sic">SIC</option><option value="sic-observe">SIC + BCA (observe)</option><option value="sic-relations">SIC + BCA (active)</option><option value="sic-fallback">SIC Fallback</option></select>
+              <p id="agent-engine"><strong>GSR</strong> — General Symbolic Reasoning</p>
+              <input id="agent-planning" type="hidden" value="sic">
               <div class="agent-run-controls">
                 <button id="agent-run" type="button" class="primary-button">Run to next level</button>
                 <button id="agent-solve-all" type="button" class="primary-button">Solve All</button>
@@ -1818,10 +1818,10 @@ app.innerHTML = `
 
         <section id="sic-panel" class="sic-panel" aria-labelledby="sic-title" hidden>
           <header class="sic-header">
-            <div><h3 id="sic-title">SIC · How does this command work?</h3><p data-sic-context></p></div>
+            <div><h3 id="sic-title">GSR · How does this command work?</h3><p data-sic-context></p></div>
             <span class="sic-mode" data-sic-mode>Read-only preview</span>
           </header>
-          <div class="sic-tabs" role="tablist" aria-label="SIC perspectives" data-sic-tabs>
+          <div class="sic-tabs" role="tablist" aria-label="GSR perspectives" data-sic-tabs>
             <button type="button" id="sic-perceptions-tab" role="tab" aria-selected="true" aria-controls="sic-perceptions">Perceptions</button>
             <button type="button" id="sic-information-tab" role="tab" aria-selected="false" aria-controls="sic-information" tabindex="-1">Information</button>
             <button type="button" id="sic-strategies-tab" role="tab" aria-selected="false" aria-controls="sic-strategies" tabindex="-1">Strategies</button>
@@ -1933,9 +1933,9 @@ app.innerHTML = `
             <section class="sic-card">
               <h4>Ways to solve the situation</h4>
               <details class="sic-details sic-strategy-editor">
-                <summary>Active SIC settings</summary>
+                <summary>Active GSR settings</summary>
                 <form data-sic-recovery-settings>
-                  <p>Changes apply to new agent sessions. Contact recovery in shadow stops at its counterexample.</p>
+                  <p>GSR uses the search limits and information experiment priority in new sessions. Other settings are kept for research and pack export.</p>
                   <label for="sic-recovery-mode">Recovery mode</label>
                   <select id="sic-recovery-mode" name="mode"><option value="active">Active</option><option value="shadow">Shadow</option></select>
                   <label for="sic-recovery-priority">First contact-recovery strategy</label>
@@ -1947,7 +1947,7 @@ app.innerHTML = `
                   <select id="sic-frontier-input-order" name="frontierInputOrder"></select>
                   <p data-sic-frontier-preview></p>
                   <label for="sic-family-agenda">Selection across strategy families</label>
-                  <select id="sic-family-agenda" name="familyAgenda"><option value="native">Native selection</option><option value="shadow">Compare SIC in shadow</option><option value="active">Use the SIC agenda</option></select>
+                  <select id="sic-family-agenda" name="familyAgenda"><option value="native">Native selection</option><option value="shadow">Compare the strategy agenda in shadow</option><option value="active">Use the strategy agenda</option></select>
                   <label><input type="checkbox" name="adaptiveReasoning"> Adaptive reasoning modes</label>
                   <label for="sic-opening-curiosity">Opening curiosity</label>
                   <select id="sic-opening-curiosity" name="openingCuriosity"><option value="native">Native order</option><option value="shadow">Compare the richest composition in shadow</option><option value="active">Investigate the richest composition first</option></select>
@@ -1972,10 +1972,10 @@ app.innerHTML = `
                     <div data-sic-graph-coverage></div>
                     <div data-sic-action-coverage></div>
                   </details>
-                  <button type="submit">Save SIC settings</button>
+                  <button type="submit">Save GSR settings</button>
                   <button type="button" data-sic-recovery-rollback>Restore previous revision</button>
                   <details class="sic-details">
-                    <summary>Import or export SIC settings</summary>
+                    <summary>Import or export GSR settings</summary>
                     <label for="sic-recovery-pack">Pack JSON</label>
                     <textarea id="sic-recovery-pack" name="pack" rows="6" maxlength="32768" spellcheck="false"></textarea>
                     <label for="sic-recovery-signer">Trusted signer fingerprint (for signed packs)</label>
@@ -2266,10 +2266,7 @@ const agent = new BrowserV6Agent({
   undoAction:()=>presentAgentRecovery(()=>runtime.undo(),'undo'),
   recoveryConfiguration: () => {
     const { maxDepth, maxNodes, informationPreference } = recoveryConfiguration();
-    const selection = element<HTMLSelectElement>('#agent-planning').value;
-    const solver = selection === 'sic-fallback' ? 'sic-fallback' : 'sic';
-    const relationMode = selection === 'sic-observe' ? 'observe' as const : selection === 'sic-relations' ? 'active' as const : undefined;
-    return { ...defaultRecoveryPack, maxDepth, maxNodes, solver, ...(relationMode ? { relationMode } : {}),
+    return { ...defaultRecoveryPack, maxDepth, maxNodes, solver: 'sic', relationMode: 'active',
       ...(informationPreference ? { informationPreference } : {}) };
   },
   dispatch: async (action, presentation) => {
@@ -2466,7 +2463,7 @@ function updateSicModeLabel(): void {
   const label = recoveryStop === 'sic_recovery_shadow' ? 'Contact recovery observed in shadow'
     : recoveryStop ? 'Contact recovery limited'
     : mode === 'agent' && selectedGame.code === 'AS66' && element<HTMLInputElement>('#agent-sic-pause').checked ? 'Pause for review enabled'
-    : mode === 'agent' ? (element<HTMLSelectElement>('#agent-planning').selectedOptions[0]?.text ?? 'SIC')
+    : mode === 'agent' ? 'GSR'
     : 'Read-only preview';
   if (sicModeLabel.textContent !== label) sicModeLabel.textContent = label;
 }
@@ -2477,8 +2474,6 @@ function updateAgentInterface(): void {
   const grounded = Boolean(observation?.availableActionIds.some(id => id >= 1 && id <= 7));
   const needsRestart = Boolean(observation && !state?.sessionId && (observation.level !== 1 || observation.levelsCompleted !== 0));
   const available = mode === 'agent' && ready() && !terminal && grounded && !needsRestart;
-  const planning = element<HTMLSelectElement>('#agent-planning');
-  planning.disabled = solveAllActive || Boolean(state?.busy) || busy || loading;
   const reviewing = Boolean(contradictionReview);
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-sic-prepare]')) {
     button.disabled = solveAllActive || reviewing || !ready() || terminal || !grounded || needsRestart || Boolean(state?.busy || state?.pendingAction)
@@ -2520,9 +2515,9 @@ function updateAgentInterface(): void {
     : state?.status === 'idle' ? 'Ready to run from level 1.'
     : state?.message ?? 'Ready to run from level 1.';
   element('#agent-message').textContent = contradictionReview
-    ? `SIC paused after action ${contradictionReview.sequence}. The return contradicted the prediction. Confirm to continue toward the next level.`
-    : recoveryStop === 'sic_recovery_shadow' ? 'SIC recorded the contact counterexample. This session uses shadow recovery.'
-    : recoveryStop === 'rooted_cell_access_unresolved' ? 'SIC found no access within the current contact-recovery limits.'
+    ? `GSR paused after action ${contradictionReview.sequence}. The return contradicted the prediction. Confirm to continue toward the next level.`
+    : recoveryStop === 'sic_recovery_shadow' ? 'GSR recorded the contact counterexample. This session uses shadow recovery.'
+    : recoveryStop === 'rooted_cell_access_unresolved' ? 'GSR found no access within the current contact-recovery limits.'
     : message ?? '';
   element('#agent-message').setAttribute('data-status', state?.status ?? 'idle');
   element('#agent-action-count').textContent = String(state?.actionCount ?? 0);
@@ -3138,9 +3133,6 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-sic-pre
     void agent.prepare();
   });
 }
-element('#agent-planning').addEventListener('change', () => {
-  agent.invalidate('Planning selection changed. Start a new reasoning session on the current board.');
-});
 element('#agent-run').addEventListener('click', () => {
   if (contradictionReview) return;
   const start = performance.now();

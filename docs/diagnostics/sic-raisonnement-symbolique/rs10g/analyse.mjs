@@ -423,7 +423,13 @@ if (process.argv.includes('--check')) {
   assert.ok(!output, 'compléments hors catalogue');
   for (const label of extraFiles) {
     const file=join(root,currentDir,label+'.jsonl');
-    for (const r of read(file).split('\n').map(JSON.parse)) console.log(r.code,await extract(file,r));
+    for (const r of read(file).split('\n').map(JSON.parse)) {
+      if (r.status==='harness_error' && !r.actions && !r.levelStats) {
+        console.log('unavailable before first observation', r.code, r.message);
+        continue;
+      }
+      console.log(r.code,await extract(file,r));
+    }
   }
 }
 console.log({

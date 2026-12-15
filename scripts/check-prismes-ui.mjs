@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { auditSummary } from './check-bca-summary.mjs';
 import { game } from '../experiments/sic-g03-r04/arc3-v3/engine.mjs';
 
 const dir = 'artifacts/prismes/';
@@ -101,6 +102,14 @@ async function agent(p,r) {
   console.log('PRSM_UI_SUMMARY',JSON.stringify(r.summary.slice(0,650)));
   await p.screenshot({path:dir+'sic-summary.png'});
   assert.notEqual(r.after.state,'error',r.after.message);
+  const report={before:r.before,after:{...r.after,game:await p.locator('#game-select').inputValue(),
+    mode:await p.locator('#agent-planning').inputValue(),clicks:r.after.actions,status:r.after.state},
+    levels:[],rows:[],verified:false,pageErrors:r.errors.length};
+  try {
+    await auditSummary(p,report);
+  } finally {
+    await writeFile(dir+'bca-summary.json',JSON.stringify(report,null,2)+'\n');
+  }
 }
 try {
   for(const [mode,probe] of [['manual',manual],['agent',agent]]){

@@ -230,7 +230,11 @@ for (const s of gun('complements')) {
   const t = extras.find((x) => x.code === s.code);
   assert.ok(!sessions.find((x) => x.code === s.code));
   assert.equal(s.records.length, t.actions);
-  assert.equal(t.actions, t.matched);
+  assert.equal(t.comparable??t.actions, t.matched);
+  if (t.comparable!==undefined) {
+    assert.equal(t.comparable,t.levels.filter(l=>l.won).reduce((s,l)=>s+l.actions,0));
+    assert.equal(t.credits,t.levels.filter(l=>l.won).length);
+  }
   assert.equal(t.issued, s.records.filter((r) => r.linked.length).length);
   for (const l of t.levels) {
     assert.equal(s.records.filter((r) => r.level === l.level).length, l.actions);

@@ -1,0 +1,4205 @@
+{
+  "target": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+  "baseline": "c921bd5569a656f7bb50f49e50c317a602824f98",
+  "runId": 49545067526,
+  "conclusion": "success",
+  "results": {
+    "measured": 111,
+    "levels": 720,
+    "actions": 19532,
+    "previous": 19558,
+    "previousLevels": 720,
+    "reset": 5,
+    "undo": 0,
+    "same": 109,
+    "starts": 11824,
+    "advice": 3056,
+    "issued": 438,
+    "compared": 43,
+    "decisive": 42,
+    "scheduled": 7952,
+    "broke": 202,
+    "creditStops": 2,
+    "witnessed": 27,
+    "linked": 21,
+    "both": 19,
+    "withdrawn": 5,
+    "changes": 5,
+    "consulted": 31,
+    "calculating": 26,
+    "reviewing": 24,
+    "complete": 111,
+    "gamesWithQuestion": 75,
+    "withLink": 21,
+    "withChange": 6
+  },
+  "time": {
+    "elapsed": 922,
+    "total": 7107,
+    "peak": 19,
+    "created": "2026-12-15T12:56:17Z",
+    "finished": "2026-12-15T13:11:39Z"
+  },
+  "incomplete": [],
+  "completed": 27,
+  "totals": [
+    {
+      "id": "C01",
+      "name": "Correspondance",
+      "quantity": {
+        "before": 2518,
+        "targeted": 16,
+        "enumerated": 2506,
+        "onReturn": 105,
+        "elsewhere": 14,
+        "read": 792,
+        "proposed": 15,
+        "executed": 10,
+        "linkedBefore": 10,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "AMZE",
+          "AR25",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CATR",
+          "CAVA",
+          "CGWL",
+          "COLM",
+          "COMB",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DICO",
+          "DNOI",
+          "ESCT",
+          "ETAG",
+          "FOGW",
+          "FT09",
+          "GABA",
+          "GARE",
+          "GLOB",
+          "GMAP",
+          "HOLE",
+          "ISOS",
+          "KATA",
+          "KEYD",
+          "LF52",
+          "LOGI",
+          "LP85",
+          "MIND",
+          "MOTO",
+          "ONDE",
+          "POLA",
+          "PORT",
+          "RE86",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SIGN",
+          "SK48",
+          "SMLP",
+          "SNAR",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS09",
+          "STCK",
+          "SYME",
+          "TEQU",
+          "TN36",
+          "TRCP",
+          "TRIA",
+          "TU93",
+          "UPST",
+          "VOIS",
+          "WA30"
+        ],
+        "targeted": [
+          "GARE",
+          "KEYD",
+          "SMLP"
+        ],
+        "enumerated": [
+          "AMZE",
+          "AR25",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CATR",
+          "CAVA",
+          "CGWL",
+          "COLM",
+          "COMB",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DICO",
+          "DNOI",
+          "ESCT",
+          "ETAG",
+          "FOGW",
+          "FT09",
+          "GABA",
+          "GARE",
+          "GLOB",
+          "GMAP",
+          "HOLE",
+          "ISOS",
+          "KATA",
+          "KEYD",
+          "LF52",
+          "LOGI",
+          "LP85",
+          "MIND",
+          "MOTO",
+          "ONDE",
+          "POLA",
+          "PORT",
+          "RE86",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SIGN",
+          "SK48",
+          "SMLP",
+          "SNAR",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS09",
+          "STCK",
+          "SYME",
+          "TEQU",
+          "TN36",
+          "TRCP",
+          "TRIA",
+          "TU93",
+          "UPST",
+          "VOIS",
+          "WA30"
+        ],
+        "onReturn": [
+          "BP35",
+          "CASC",
+          "CATR",
+          "CLRS",
+          "CN04",
+          "CONN",
+          "DNOI",
+          "FT09",
+          "GARE",
+          "GORI",
+          "HPDL",
+          "LOGI",
+          "MEMO",
+          "R11L",
+          "RSRV",
+          "RSWP",
+          "SC25",
+          "SMLP",
+          "SPOR",
+          "STCK",
+          "SU15",
+          "SYME",
+          "THER",
+          "TICT",
+          "TRCP",
+          "UPST",
+          "VALV",
+          "VC33",
+          "ZIPP"
+        ],
+        "elsewhere": [
+          "DNOI",
+          "FT09",
+          "PIPE",
+          "RLAI",
+          "RSRV",
+          "SMLP",
+          "SYME",
+          "TN36",
+          "VC33"
+        ],
+        "read": [
+          "AMZE",
+          "AR25",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CAVA",
+          "CGWL",
+          "COLM",
+          "COMB",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DICO",
+          "DNOI",
+          "ESCT",
+          "ETAG",
+          "FT09",
+          "GABA",
+          "GARE",
+          "GLOB",
+          "GMAP",
+          "HOLE",
+          "ISOS",
+          "KATA",
+          "KEYD",
+          "LF52",
+          "LOGI",
+          "LP85",
+          "MIND",
+          "ONDE",
+          "RE86",
+          "REWI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SIGN",
+          "SK48",
+          "SMLP",
+          "SNAR",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS09",
+          "STCK",
+          "SYME",
+          "TEQU",
+          "TN36",
+          "TRCP",
+          "TU93",
+          "UPST",
+          "VOIS",
+          "WA30"
+        ],
+        "proposed": [
+          "GARE",
+          "KEYD",
+          "SMLP"
+        ],
+        "executed": [
+          "GARE"
+        ],
+        "linkedBefore": [
+          "GARE"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C02",
+      "name": "Complétude",
+      "quantity": {
+        "before": 2421,
+        "targeted": 0,
+        "enumerated": 2421,
+        "onReturn": 0,
+        "elsewhere": 3,
+        "read": 691,
+        "proposed": 3,
+        "executed": 3,
+        "linkedBefore": 0,
+        "compared": 3,
+        "decisive": 3
+      },
+      "seen": {
+        "before": [
+          "AMZE",
+          "AR25",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CATR",
+          "CAVA",
+          "CGWL",
+          "COLM",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DICO",
+          "DNOI",
+          "ESCT",
+          "ETAG",
+          "FOGW",
+          "FT09",
+          "GABA",
+          "GARE",
+          "GLOB",
+          "GMAP",
+          "HOLE",
+          "ISOS",
+          "KATA",
+          "KEYD",
+          "LF52",
+          "LOGI",
+          "LP85",
+          "MIND",
+          "MOTO",
+          "ONDE",
+          "POLA",
+          "PORT",
+          "RE86",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SIGN",
+          "SK48",
+          "SMLP",
+          "SNAR",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS09",
+          "STCK",
+          "SYME",
+          "TEQU",
+          "TN36",
+          "TRCP",
+          "TRIA",
+          "TU93",
+          "UPST",
+          "VOIS",
+          "WA30"
+        ],
+        "targeted": [],
+        "enumerated": [
+          "AMZE",
+          "AR25",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CATR",
+          "CAVA",
+          "CGWL",
+          "COLM",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DICO",
+          "DNOI",
+          "ESCT",
+          "ETAG",
+          "FOGW",
+          "FT09",
+          "GABA",
+          "GARE",
+          "GLOB",
+          "GMAP",
+          "HOLE",
+          "ISOS",
+          "KATA",
+          "KEYD",
+          "LF52",
+          "LOGI",
+          "LP85",
+          "MIND",
+          "MOTO",
+          "ONDE",
+          "POLA",
+          "PORT",
+          "RE86",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SIGN",
+          "SK48",
+          "SMLP",
+          "SNAR",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS09",
+          "STCK",
+          "SYME",
+          "TEQU",
+          "TN36",
+          "TRCP",
+          "TRIA",
+          "TU93",
+          "UPST",
+          "VOIS",
+          "WA30"
+        ],
+        "onReturn": [],
+        "elsewhere": [
+          "CONN"
+        ],
+        "read": [
+          "AMZE",
+          "AR25",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CAVA",
+          "CGWL",
+          "COLM",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DICO",
+          "DNOI",
+          "ESCT",
+          "ETAG",
+          "FT09",
+          "GABA",
+          "GLOB",
+          "GMAP",
+          "HOLE",
+          "ISOS",
+          "KATA",
+          "KEYD",
+          "LF52",
+          "LOGI",
+          "LP85",
+          "MIND",
+          "ONDE",
+          "RE86",
+          "REWI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SIGN",
+          "SK48",
+          "SMLP",
+          "SNAR",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS09",
+          "STCK",
+          "SYME",
+          "TEQU",
+          "TN36",
+          "TRCP",
+          "TU93",
+          "UPST",
+          "VOIS",
+          "WA30"
+        ],
+        "proposed": [
+          "CONN"
+        ],
+        "executed": [
+          "CONN"
+        ],
+        "linkedBefore": [],
+        "compared": [
+          "CONN"
+        ],
+        "decisive": [
+          "CONN"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "name": "Symétrie",
+      "quantity": {
+        "before": 336,
+        "targeted": 336,
+        "enumerated": 0,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 3,
+        "proposed": 3,
+        "executed": 0,
+        "linkedBefore": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "BP35",
+          "CONN",
+          "DAME",
+          "DC22",
+          "DICO",
+          "DNOI",
+          "FT09",
+          "GIGO",
+          "KATA",
+          "KEYD",
+          "LP85",
+          "M0R0",
+          "MEMO",
+          "R11L",
+          "SYME",
+          "TEQU",
+          "TICT",
+          "TN36",
+          "TRIA",
+          "UPST",
+          "WEAV"
+        ],
+        "targeted": [
+          "BP35",
+          "CONN",
+          "DAME",
+          "DC22",
+          "DICO",
+          "DNOI",
+          "FT09",
+          "GIGO",
+          "KATA",
+          "KEYD",
+          "LP85",
+          "M0R0",
+          "MEMO",
+          "R11L",
+          "SYME",
+          "TEQU",
+          "TICT",
+          "TN36",
+          "TRIA",
+          "UPST",
+          "WEAV"
+        ],
+        "enumerated": [],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "KEYD"
+        ],
+        "proposed": [
+          "KEYD"
+        ],
+        "executed": [],
+        "linkedBefore": [],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C04",
+      "name": "Conservation",
+      "quantity": {
+        "before": 70,
+        "targeted": 40,
+        "enumerated": 66,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 53,
+        "proposed": 53,
+        "executed": 84,
+        "linkedBefore": 84,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "SB26",
+          "SS05"
+        ],
+        "targeted": [
+          "SB26",
+          "SS05"
+        ],
+        "enumerated": [
+          "HANO",
+          "SB26"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "HANO",
+          "SB26"
+        ],
+        "proposed": [
+          "HANO",
+          "SB26"
+        ],
+        "executed": [
+          "HANO",
+          "SB26"
+        ],
+        "linkedBefore": [
+          "HANO",
+          "SB26"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C05",
+      "name": "Continuité",
+      "quantity": {
+        "before": 40,
+        "targeted": 0,
+        "enumerated": 40,
+        "onReturn": 0,
+        "elsewhere": 8,
+        "read": 40,
+        "proposed": 40,
+        "executed": 40,
+        "linkedBefore": 40,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "GARE"
+        ],
+        "targeted": [],
+        "enumerated": [
+          "GARE"
+        ],
+        "onReturn": [],
+        "elsewhere": [
+          "GARE",
+          "HANO"
+        ],
+        "read": [
+          "GARE"
+        ],
+        "proposed": [
+          "GARE"
+        ],
+        "executed": [
+          "GARE"
+        ],
+        "linkedBefore": [
+          "GARE"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C06",
+      "name": "Exclusivité",
+      "quantity": {
+        "before": 59,
+        "targeted": 0,
+        "enumerated": 59,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 2,
+        "proposed": 2,
+        "executed": 0,
+        "linkedBefore": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "RECR",
+          "SB26"
+        ],
+        "targeted": [],
+        "enumerated": [
+          "HANO",
+          "RECR",
+          "SB26"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "HANO"
+        ],
+        "proposed": [
+          "HANO"
+        ],
+        "executed": [],
+        "linkedBefore": [],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C07",
+      "name": "Complémentarité",
+      "quantity": {
+        "before": 33,
+        "targeted": 33,
+        "enumerated": 33,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 7,
+        "proposed": 7,
+        "executed": 5,
+        "linkedBefore": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "SMLP"
+        ],
+        "targeted": [
+          "SMLP"
+        ],
+        "enumerated": [
+          "SMLP"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "SMLP"
+        ],
+        "proposed": [
+          "SMLP"
+        ],
+        "executed": [
+          "SMLP"
+        ],
+        "linkedBefore": [
+          "SMLP"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C08",
+      "name": "Dépendance",
+      "quantity": {
+        "before": 17,
+        "targeted": 17,
+        "enumerated": 0,
+        "onReturn": 11,
+        "elsewhere": 9,
+        "read": 2,
+        "proposed": 2,
+        "executed": 1,
+        "linkedBefore": 1,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "SS05"
+        ],
+        "targeted": [
+          "SS05"
+        ],
+        "enumerated": [],
+        "onReturn": [
+          "SS05"
+        ],
+        "elsewhere": [
+          "SS05"
+        ],
+        "read": [
+          "SS05"
+        ],
+        "proposed": [
+          "SS05"
+        ],
+        "executed": [
+          "SS05"
+        ],
+        "linkedBefore": [
+          "SS05"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C09",
+      "name": "Utilité fonctionnelle",
+      "quantity": {
+        "before": 18,
+        "targeted": 4,
+        "enumerated": 16,
+        "onReturn": 163,
+        "elsewhere": 14,
+        "read": 15,
+        "proposed": 15,
+        "executed": 5,
+        "linkedBefore": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "UPST",
+          "VOIS"
+        ],
+        "targeted": [
+          "HANO",
+          "KEYD",
+          "UPST"
+        ],
+        "enumerated": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "VOIS"
+        ],
+        "onReturn": [
+          "BP35",
+          "CASC",
+          "CATR",
+          "CN04",
+          "CONN",
+          "DNOI",
+          "ETAG",
+          "FT09",
+          "GARE",
+          "GORI",
+          "HOLE",
+          "HPDL",
+          "LOGI",
+          "MEMO",
+          "RSRV",
+          "RSWP",
+          "SC25",
+          "SMLP",
+          "SPOR",
+          "STCK",
+          "SU15",
+          "SYME",
+          "THER",
+          "TICT",
+          "TRCP",
+          "UPST",
+          "VALV",
+          "VC33",
+          "ZIPP"
+        ],
+        "elsewhere": [
+          "DNOI",
+          "FT09",
+          "PIPE",
+          "RLAI",
+          "RSRV",
+          "SMLP",
+          "SYME",
+          "TN36",
+          "VC33"
+        ],
+        "read": [
+          "HANO",
+          "HOLE",
+          "KEYD"
+        ],
+        "proposed": [
+          "HANO",
+          "HOLE",
+          "KEYD"
+        ],
+        "executed": [
+          "HANO",
+          "HOLE",
+          "KEYD"
+        ],
+        "linkedBefore": [
+          "HANO",
+          "HOLE",
+          "KEYD"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C10",
+      "name": "Progression",
+      "quantity": {
+        "before": 19,
+        "targeted": 19,
+        "enumerated": 0,
+        "onReturn": 32,
+        "elsewhere": 16,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "linkedBefore": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "VOIS"
+        ],
+        "targeted": [
+          "HANO",
+          "VOIS"
+        ],
+        "enumerated": [],
+        "onReturn": [
+          "DNOI",
+          "SYME"
+        ],
+        "elsewhere": [
+          "VOIS"
+        ],
+        "read": [],
+        "proposed": [],
+        "executed": [],
+        "linkedBefore": [],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C11",
+      "name": "Cohérence causale",
+      "quantity": {
+        "before": 85,
+        "targeted": 1,
+        "enumerated": 84,
+        "onReturn": 327,
+        "elsewhere": 3,
+        "read": 85,
+        "proposed": 85,
+        "executed": 85,
+        "linkedBefore": 85,
+        "compared": 1,
+        "decisive": 1
+      },
+      "seen": {
+        "before": [
+          "COMB",
+          "ONDE",
+          "TEQU"
+        ],
+        "targeted": [
+          "ONDE"
+        ],
+        "enumerated": [
+          "COMB",
+          "TEQU"
+        ],
+        "onReturn": [
+          "COLM",
+          "HANO",
+          "MOTO",
+          "RECR",
+          "SB26",
+          "SMLP",
+          "SPOR",
+          "VOIS",
+          "WEAV"
+        ],
+        "elsewhere": [
+          "WEAV"
+        ],
+        "read": [
+          "COMB",
+          "ONDE",
+          "TEQU"
+        ],
+        "proposed": [
+          "COMB",
+          "ONDE",
+          "TEQU"
+        ],
+        "executed": [
+          "COMB",
+          "ONDE",
+          "TEQU"
+        ],
+        "linkedBefore": [
+          "COMB",
+          "ONDE",
+          "TEQU"
+        ],
+        "compared": [
+          "ONDE"
+        ],
+        "decisive": [
+          "ONDE"
+        ]
+      }
+    },
+    {
+      "id": "C12",
+      "name": "Cohérence temporelle",
+      "quantity": {
+        "before": 0,
+        "targeted": 0,
+        "enumerated": 0,
+        "onReturn": 8,
+        "elsewhere": 0,
+        "read": 55,
+        "proposed": 55,
+        "executed": 8,
+        "linkedBefore": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [],
+        "targeted": [],
+        "enumerated": [],
+        "onReturn": [
+          "SIGN",
+          "SMLP"
+        ],
+        "elsewhere": [],
+        "read": [
+          "SIGN",
+          "SMLP"
+        ],
+        "proposed": [
+          "SIGN",
+          "SMLP"
+        ],
+        "executed": [
+          "SIGN",
+          "SMLP"
+        ],
+        "linkedBefore": [],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C13",
+      "name": "Cohérence informationnelle",
+      "quantity": {
+        "before": 142,
+        "targeted": 142,
+        "enumerated": 84,
+        "onReturn": 1,
+        "elsewhere": 21,
+        "read": 154,
+        "proposed": 151,
+        "executed": 150,
+        "linkedBefore": 132,
+        "compared": 43,
+        "decisive": 42
+      },
+      "seen": {
+        "before": [
+          "COMB",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "LP85",
+          "ONDE",
+          "RLAI",
+          "RSRV",
+          "SS05",
+          "SS09",
+          "TEQU"
+        ],
+        "targeted": [
+          "COMB",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "LP85",
+          "ONDE",
+          "RLAI",
+          "RSRV",
+          "SS05",
+          "SS09",
+          "TEQU"
+        ],
+        "enumerated": [
+          "COMB",
+          "TEQU"
+        ],
+        "onReturn": [
+          "SPOR"
+        ],
+        "elsewhere": [
+          "CATR",
+          "CONN",
+          "MIND",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "UPST"
+        ],
+        "read": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "ONDE",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "SS05",
+          "TEQU",
+          "UPST"
+        ],
+        "proposed": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "ONDE",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "SS05",
+          "TEQU",
+          "UPST"
+        ],
+        "executed": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "ONDE",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "TEQU",
+          "UPST"
+        ],
+        "linkedBefore": [
+          "COMB",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "ONDE",
+          "RLAI",
+          "RSRV",
+          "TEQU"
+        ],
+        "compared": [
+          "CATR",
+          "CONN",
+          "DICO",
+          "ONDE",
+          "RECR",
+          "UPST"
+        ],
+        "decisive": [
+          "CATR",
+          "CONN",
+          "DICO",
+          "ONDE",
+          "RECR",
+          "UPST"
+        ]
+      }
+    },
+    {
+      "id": "C14",
+      "name": "Cohérence du but",
+      "quantity": {
+        "before": 34,
+        "targeted": 34,
+        "enumerated": 33,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 33,
+        "proposed": 33,
+        "executed": 11,
+        "linkedBefore": 11,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "SMLP",
+          "SS07"
+        ],
+        "targeted": [
+          "SMLP",
+          "SS07"
+        ],
+        "enumerated": [
+          "SMLP"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "SMLP"
+        ],
+        "proposed": [
+          "SMLP"
+        ],
+        "executed": [
+          "SMLP"
+        ],
+        "linkedBefore": [
+          "SMLP"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C15",
+      "name": "Consensus",
+      "quantity": {
+        "before": 64,
+        "targeted": 14,
+        "enumerated": 50,
+        "onReturn": 0,
+        "elsewhere": 1,
+        "read": 14,
+        "proposed": 14,
+        "executed": 14,
+        "linkedBefore": 14,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "DNOI",
+          "FT09",
+          "GARE",
+          "MIND",
+          "RLAI",
+          "RSRV",
+          "TRIA"
+        ],
+        "targeted": [
+          "GARE",
+          "RLAI",
+          "RSRV"
+        ],
+        "enumerated": [
+          "DNOI",
+          "FT09",
+          "MIND",
+          "TRIA"
+        ],
+        "onReturn": [],
+        "elsewhere": [
+          "RSRV"
+        ],
+        "read": [
+          "GARE",
+          "RLAI",
+          "RSRV"
+        ],
+        "proposed": [
+          "GARE",
+          "RLAI",
+          "RSRV"
+        ],
+        "executed": [
+          "GARE",
+          "RLAI",
+          "RSRV"
+        ],
+        "linkedBefore": [
+          "GARE",
+          "RLAI",
+          "RSRV"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C16",
+      "name": "Réciprocité",
+      "quantity": {
+        "before": 20,
+        "targeted": 0,
+        "enumerated": 20,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 3,
+        "proposed": 3,
+        "executed": 3,
+        "linkedBefore": 3,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "GARE"
+        ],
+        "targeted": [],
+        "enumerated": [
+          "GARE"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "GARE"
+        ],
+        "proposed": [
+          "GARE"
+        ],
+        "executed": [
+          "GARE"
+        ],
+        "linkedBefore": [
+          "GARE"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C17",
+      "name": "Réversibilité",
+      "quantity": {
+        "before": 17,
+        "targeted": 0,
+        "enumerated": 17,
+        "onReturn": 6031,
+        "elsewhere": 1256,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "linkedBefore": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "SKBN"
+        ],
+        "targeted": [],
+        "enumerated": [
+          "SKBN"
+        ],
+        "onReturn": [
+          "AR25",
+          "AS66",
+          "BP35",
+          "CASC",
+          "CD82",
+          "CGWL",
+          "CLRS",
+          "CN04",
+          "COLM",
+          "COMB",
+          "CWSE",
+          "DC22",
+          "ELAS",
+          "ESCT",
+          "ETAG",
+          "FITE",
+          "FOGW",
+          "FUIT",
+          "G50T",
+          "GABA",
+          "GIGO",
+          "GMAP",
+          "GORI",
+          "GRAV",
+          "GRIL",
+          "KA59",
+          "KATA",
+          "KEYD",
+          "KLOT",
+          "LF52",
+          "LKEY",
+          "LS19",
+          "LS20",
+          "M0R0",
+          "ONDE",
+          "POLA",
+          "PORT",
+          "PRTL",
+          "RE86",
+          "REGN",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "SC25",
+          "SELE",
+          "SEQN",
+          "SERI",
+          "SIGN",
+          "SK48",
+          "SKBN",
+          "SNAR",
+          "SP80",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS08",
+          "SS09",
+          "SWCH",
+          "TEQU",
+          "THER",
+          "TR87",
+          "TRIA",
+          "TU93",
+          "VOIS",
+          "WA30",
+          "WEAV"
+        ],
+        "elsewhere": [
+          "AR25",
+          "BP35",
+          "CASC",
+          "CD82",
+          "CGWL",
+          "CN04",
+          "COLM",
+          "DC22",
+          "ELAS",
+          "ESCT",
+          "ETAG",
+          "FITE",
+          "FOGW",
+          "FUIT",
+          "G50T",
+          "GABA",
+          "GRAV",
+          "KA59",
+          "KATA",
+          "KEYD",
+          "KLOT",
+          "LF52",
+          "LKEY",
+          "LS19",
+          "LS20",
+          "M0R0",
+          "PORT",
+          "RE86",
+          "SC25",
+          "SIGN",
+          "SK48",
+          "SKBN",
+          "SNAR",
+          "SP80",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS08",
+          "SS09",
+          "SWCH",
+          "TR87",
+          "TU93",
+          "VOIS",
+          "WA30",
+          "WEAV"
+        ],
+        "read": [],
+        "proposed": [],
+        "executed": [],
+        "linkedBefore": [],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C18",
+      "name": "Compensation",
+      "quantity": {
+        "before": 84,
+        "targeted": 84,
+        "enumerated": 65,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 23,
+        "proposed": 23,
+        "executed": 58,
+        "linkedBefore": 58,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "RECR",
+          "SB26",
+          "VOIS"
+        ],
+        "targeted": [
+          "HANO",
+          "RECR",
+          "SB26",
+          "VOIS"
+        ],
+        "enumerated": [
+          "RECR",
+          "SB26"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "SB26"
+        ],
+        "proposed": [
+          "SB26"
+        ],
+        "executed": [
+          "SB26"
+        ],
+        "linkedBefore": [
+          "SB26"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C19",
+      "name": "Substitution",
+      "quantity": {
+        "before": 31,
+        "targeted": 0,
+        "enumerated": 31,
+        "onReturn": 0,
+        "elsewhere": 2,
+        "read": 2,
+        "proposed": 2,
+        "executed": 0,
+        "linkedBefore": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "SB26"
+        ],
+        "targeted": [],
+        "enumerated": [
+          "HANO",
+          "SB26"
+        ],
+        "onReturn": [],
+        "elsewhere": [
+          "HANO"
+        ],
+        "read": [
+          "HANO"
+        ],
+        "proposed": [
+          "HANO"
+        ],
+        "executed": [],
+        "linkedBefore": [],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C20",
+      "name": "Équivalence fonctionnelle",
+      "quantity": {
+        "before": 31,
+        "targeted": 31,
+        "enumerated": 0,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 31,
+        "proposed": 31,
+        "executed": 47,
+        "linkedBefore": 47,
+        "compared": 3,
+        "decisive": 3
+      },
+      "seen": {
+        "before": [
+          "CATR",
+          "HOLE",
+          "UPST"
+        ],
+        "targeted": [
+          "CATR",
+          "HOLE",
+          "UPST"
+        ],
+        "enumerated": [],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "CATR",
+          "HOLE",
+          "UPST"
+        ],
+        "proposed": [
+          "CATR",
+          "HOLE",
+          "UPST"
+        ],
+        "executed": [
+          "CATR",
+          "HOLE",
+          "UPST"
+        ],
+        "linkedBefore": [
+          "CATR",
+          "HOLE",
+          "UPST"
+        ],
+        "compared": [
+          "CATR",
+          "UPST"
+        ],
+        "decisive": [
+          "CATR",
+          "UPST"
+        ]
+      }
+    },
+    {
+      "id": "C21",
+      "name": "Composition",
+      "quantity": {
+        "before": 89,
+        "targeted": 0,
+        "enumerated": 89,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 48,
+        "proposed": 48,
+        "executed": 48,
+        "linkedBefore": 48,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "TEQU",
+          "VOIS"
+        ],
+        "targeted": [],
+        "enumerated": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "TEQU",
+          "VOIS"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "HANO",
+          "HOLE",
+          "KEYD"
+        ],
+        "proposed": [
+          "HANO",
+          "HOLE",
+          "KEYD"
+        ],
+        "executed": [
+          "HOLE"
+        ],
+        "linkedBefore": [
+          "HOLE"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C22",
+      "name": "Propagation",
+      "quantity": {
+        "before": 20,
+        "targeted": 0,
+        "enumerated": 20,
+        "onReturn": 65,
+        "elsewhere": 0,
+        "read": 0,
+        "proposed": 0,
+        "executed": 0,
+        "linkedBefore": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "SK48",
+          "SKBN"
+        ],
+        "targeted": [],
+        "enumerated": [
+          "SK48",
+          "SKBN"
+        ],
+        "onReturn": [
+          "SKBN"
+        ],
+        "elsewhere": [],
+        "read": [],
+        "proposed": [],
+        "executed": [],
+        "linkedBefore": [],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C23",
+      "name": "Synchronisation",
+      "quantity": {
+        "before": 33,
+        "targeted": 33,
+        "enumerated": 33,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 7,
+        "proposed": 7,
+        "executed": 5,
+        "linkedBefore": 5,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "SMLP"
+        ],
+        "targeted": [
+          "SMLP"
+        ],
+        "enumerated": [
+          "SMLP"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "SMLP"
+        ],
+        "proposed": [
+          "SMLP"
+        ],
+        "executed": [
+          "SMLP"
+        ],
+        "linkedBefore": [
+          "SMLP"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C24",
+      "name": "Provenance",
+      "quantity": {
+        "before": 346,
+        "targeted": 262,
+        "enumerated": 84,
+        "onReturn": 103,
+        "elsewhere": 127,
+        "read": 222,
+        "proposed": 221,
+        "executed": 241,
+        "linkedBefore": 241,
+        "compared": 4,
+        "decisive": 4
+      },
+      "seen": {
+        "before": [
+          "CATR",
+          "COMB",
+          "DNOI",
+          "GARE",
+          "GMAP",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "ONDE",
+          "RLAI",
+          "RSRV",
+          "SB26",
+          "SMLP",
+          "SYME",
+          "TEQU",
+          "UPST",
+          "WEAV"
+        ],
+        "targeted": [
+          "CATR",
+          "DNOI",
+          "GARE",
+          "GMAP",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "ONDE",
+          "RLAI",
+          "RSRV",
+          "SB26",
+          "SMLP",
+          "SYME",
+          "UPST",
+          "WEAV"
+        ],
+        "enumerated": [
+          "COMB",
+          "TEQU"
+        ],
+        "onReturn": [
+          "BP35",
+          "CASC",
+          "CATR",
+          "CN04",
+          "CONN",
+          "DNOI",
+          "FT09",
+          "GARE",
+          "GORI",
+          "HPDL",
+          "LOGI",
+          "MEMO",
+          "RLAI",
+          "RSRV",
+          "RSWP",
+          "SC25",
+          "SMLP",
+          "SPOR",
+          "STCK",
+          "SU15",
+          "SYME",
+          "THER",
+          "TICT",
+          "TRCP",
+          "UPST",
+          "VALV",
+          "VC33",
+          "ZIPP"
+        ],
+        "elsewhere": [
+          "DNOI",
+          "FT09",
+          "MOTO",
+          "PIPE",
+          "RLAI",
+          "RSRV",
+          "SMLP",
+          "SS06",
+          "SS08",
+          "SS09",
+          "SYME",
+          "TN36",
+          "VC33",
+          "VOIS",
+          "WEAV"
+        ],
+        "read": [
+          "CATR",
+          "COMB",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "ONDE",
+          "SMLP",
+          "TEQU",
+          "UPST",
+          "WEAV"
+        ],
+        "proposed": [
+          "CATR",
+          "COMB",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "ONDE",
+          "SMLP",
+          "TEQU",
+          "UPST",
+          "WEAV"
+        ],
+        "executed": [
+          "CATR",
+          "COMB",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "ONDE",
+          "SMLP",
+          "TEQU",
+          "UPST",
+          "WEAV"
+        ],
+        "linkedBefore": [
+          "CATR",
+          "COMB",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "ONDE",
+          "SMLP",
+          "TEQU",
+          "UPST",
+          "WEAV"
+        ],
+        "compared": [
+          "CATR",
+          "ONDE",
+          "UPST"
+        ],
+        "decisive": [
+          "CATR",
+          "ONDE",
+          "UPST"
+        ]
+      }
+    },
+    {
+      "id": "C25",
+      "name": "Persistance conditionnelle",
+      "quantity": {
+        "before": 1,
+        "targeted": 1,
+        "enumerated": 0,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 1,
+        "proposed": 1,
+        "executed": 0,
+        "linkedBefore": 0,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "SS05"
+        ],
+        "targeted": [
+          "SS05"
+        ],
+        "enumerated": [],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "SS05"
+        ],
+        "proposed": [
+          "SS05"
+        ],
+        "executed": [],
+        "linkedBefore": [],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C26",
+      "name": "Déblocage",
+      "quantity": {
+        "before": 256,
+        "targeted": 3,
+        "enumerated": 253,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 15,
+        "proposed": 15,
+        "executed": 13,
+        "linkedBefore": 13,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "KEYD",
+          "SMLP",
+          "TRCP",
+          "UPST"
+        ],
+        "targeted": [
+          "SMLP",
+          "UPST"
+        ],
+        "enumerated": [
+          "KEYD",
+          "TRCP"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "KEYD",
+          "SMLP"
+        ],
+        "proposed": [
+          "KEYD",
+          "SMLP"
+        ],
+        "executed": [
+          "KEYD"
+        ],
+        "linkedBefore": [
+          "KEYD"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C27",
+      "name": "Minimalité",
+      "quantity": {
+        "before": 159,
+        "targeted": 159,
+        "enumerated": 0,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 19,
+        "proposed": 19,
+        "executed": 15,
+        "linkedBefore": 15,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "DNOI",
+          "FT09",
+          "HANO",
+          "SYME",
+          "TRIA",
+          "VOIS"
+        ],
+        "targeted": [
+          "DNOI",
+          "FT09",
+          "HANO",
+          "SYME",
+          "TRIA",
+          "VOIS"
+        ],
+        "enumerated": [],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "HANO"
+        ],
+        "proposed": [
+          "HANO"
+        ],
+        "executed": [
+          "HANO"
+        ],
+        "linkedBefore": [
+          "HANO"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    },
+    {
+      "id": "C28",
+      "name": "Hiérarchie des contraintes",
+      "quantity": {
+        "before": 103,
+        "targeted": 18,
+        "enumerated": 87,
+        "onReturn": 0,
+        "elsewhere": 0,
+        "read": 55,
+        "proposed": 55,
+        "executed": 56,
+        "linkedBefore": 56,
+        "compared": 0,
+        "decisive": 0
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "LOGI",
+          "TEQU",
+          "VOIS"
+        ],
+        "targeted": [
+          "HANO",
+          "LOGI",
+          "VOIS"
+        ],
+        "enumerated": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "TEQU",
+          "VOIS"
+        ],
+        "onReturn": [],
+        "elsewhere": [],
+        "read": [
+          "HANO",
+          "HOLE",
+          "KEYD"
+        ],
+        "proposed": [
+          "HANO",
+          "HOLE",
+          "KEYD"
+        ],
+        "executed": [
+          "HANO",
+          "HOLE"
+        ],
+        "linkedBefore": [
+          "HANO",
+          "HOLE"
+        ],
+        "compared": [],
+        "decisive": []
+      }
+    }
+  ],
+  "shared": [
+    {
+      "id": "P01",
+      "name": "Départager",
+      "quantity": {
+        "before": 185,
+        "after": 0,
+        "starts": 185,
+        "active": 185,
+        "joint": 128,
+        "count": 272
+      },
+      "seen": {
+        "before": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "MIND",
+          "ONDE",
+          "RECR",
+          "TEQU",
+          "THER",
+          "UPST"
+        ],
+        "after": [],
+        "starts": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "MIND",
+          "ONDE",
+          "RECR",
+          "TEQU",
+          "THER",
+          "UPST"
+        ],
+        "active": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "MIND",
+          "ONDE",
+          "RECR",
+          "TEQU",
+          "THER",
+          "UPST"
+        ],
+        "joint": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "MIND",
+          "ONDE",
+          "RECR",
+          "TEQU",
+          "UPST"
+        ],
+        "count": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "MIND",
+          "ONDE",
+          "RECR",
+          "TEQU",
+          "THER",
+          "UPST"
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "name": "Choix commun",
+      "quantity": {
+        "before": 76,
+        "after": 0,
+        "starts": 76,
+        "active": 76,
+        "joint": 20,
+        "count": 79
+      },
+      "seen": {
+        "before": [
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV"
+        ],
+        "after": [],
+        "starts": [
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV"
+        ],
+        "active": [
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV"
+        ],
+        "joint": [
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV"
+        ],
+        "count": [
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "name": "Appartenance",
+      "quantity": {
+        "before": 32,
+        "after": 11,
+        "starts": 32,
+        "active": 42,
+        "joint": 32,
+        "count": 352
+      },
+      "seen": {
+        "before": [
+          "KEYD",
+          "MEMO",
+          "R11L"
+        ],
+        "after": [
+          "CLRS",
+          "R11L"
+        ],
+        "starts": [
+          "KEYD",
+          "MEMO",
+          "R11L"
+        ],
+        "active": [
+          "CLRS",
+          "KEYD",
+          "MEMO",
+          "R11L"
+        ],
+        "joint": [
+          "KEYD",
+          "MEMO",
+          "R11L"
+        ],
+        "count": [
+          "CLRS",
+          "KEYD",
+          "MEMO",
+          "R11L"
+        ]
+      }
+    },
+    {
+      "id": "P04",
+      "name": "Restauration",
+      "quantity": {
+        "before": 1,
+        "after": 6231,
+        "starts": 1,
+        "active": 6231,
+        "joint": 0,
+        "count": 13646
+      },
+      "seen": {
+        "before": [
+          "REGN"
+        ],
+        "after": [
+          "AR25",
+          "AS66",
+          "BP35",
+          "CASC",
+          "CD82",
+          "CGWL",
+          "CLRS",
+          "CN04",
+          "COLM",
+          "COMB",
+          "CWSE",
+          "DC22",
+          "ELAS",
+          "ESCT",
+          "ETAG",
+          "FITE",
+          "FOGW",
+          "FUIT",
+          "G50T",
+          "GABA",
+          "GIGO",
+          "GMAP",
+          "GORI",
+          "GRAV",
+          "GRIL",
+          "KA59",
+          "KATA",
+          "KEYD",
+          "KLOT",
+          "LF52",
+          "LKEY",
+          "LS19",
+          "LS20",
+          "M0R0",
+          "ONDE",
+          "POLA",
+          "PORT",
+          "PRTL",
+          "RE86",
+          "REGN",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "SC25",
+          "SELE",
+          "SEQN",
+          "SERI",
+          "SIGN",
+          "SK48",
+          "SKBN",
+          "SNAR",
+          "SP80",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS08",
+          "SS09",
+          "SWCH",
+          "TEQU",
+          "THER",
+          "TR87",
+          "TRIA",
+          "TU93",
+          "VOIS",
+          "WA30",
+          "WEAV"
+        ],
+        "starts": [
+          "REGN"
+        ],
+        "active": [
+          "AR25",
+          "AS66",
+          "BP35",
+          "CASC",
+          "CD82",
+          "CGWL",
+          "CLRS",
+          "CN04",
+          "COLM",
+          "COMB",
+          "CWSE",
+          "DC22",
+          "ELAS",
+          "ESCT",
+          "ETAG",
+          "FITE",
+          "FOGW",
+          "FUIT",
+          "G50T",
+          "GABA",
+          "GIGO",
+          "GMAP",
+          "GORI",
+          "GRAV",
+          "GRIL",
+          "KA59",
+          "KATA",
+          "KEYD",
+          "KLOT",
+          "LF52",
+          "LKEY",
+          "LS19",
+          "LS20",
+          "M0R0",
+          "ONDE",
+          "POLA",
+          "PORT",
+          "PRTL",
+          "RE86",
+          "REGN",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "SC25",
+          "SELE",
+          "SEQN",
+          "SERI",
+          "SIGN",
+          "SK48",
+          "SKBN",
+          "SNAR",
+          "SP80",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS08",
+          "SS09",
+          "SWCH",
+          "TEQU",
+          "THER",
+          "TR87",
+          "TRIA",
+          "TU93",
+          "VOIS",
+          "WA30",
+          "WEAV"
+        ],
+        "joint": [],
+        "count": [
+          "AR25",
+          "AS66",
+          "BP35",
+          "CASC",
+          "CD82",
+          "CGWL",
+          "CLRS",
+          "CN04",
+          "COLM",
+          "COMB",
+          "CWSE",
+          "DC22",
+          "ELAS",
+          "ESCT",
+          "ETAG",
+          "FITE",
+          "FOGW",
+          "FUIT",
+          "G50T",
+          "GABA",
+          "GIGO",
+          "GMAP",
+          "GORI",
+          "GRAV",
+          "GRIL",
+          "KA59",
+          "KATA",
+          "KEYD",
+          "KLOT",
+          "LF52",
+          "LKEY",
+          "LS19",
+          "LS20",
+          "M0R0",
+          "ONDE",
+          "POLA",
+          "PORT",
+          "PRTL",
+          "RE86",
+          "REGN",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "SC25",
+          "SELE",
+          "SEQN",
+          "SERI",
+          "SIGN",
+          "SK48",
+          "SKBN",
+          "SNAR",
+          "SP80",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS08",
+          "SS09",
+          "SWCH",
+          "TEQU",
+          "THER",
+          "TR87",
+          "TRIA",
+          "TU93",
+          "VOIS",
+          "WA30",
+          "WEAV"
+        ]
+      }
+    },
+    {
+      "id": "P05",
+      "name": "Prémisse commune",
+      "quantity": {
+        "before": 125,
+        "after": 52,
+        "starts": 125,
+        "active": 168,
+        "joint": 125,
+        "count": 374
+      },
+      "seen": {
+        "before": [
+          "DNOI",
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV",
+          "SMLP",
+          "SYME",
+          "TRIA"
+        ],
+        "after": [
+          "RLAI",
+          "RSRV",
+          "SS06",
+          "SS08",
+          "SS09",
+          "VOIS"
+        ],
+        "starts": [
+          "DNOI",
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV",
+          "SMLP",
+          "SYME",
+          "TRIA"
+        ],
+        "active": [
+          "DNOI",
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV",
+          "SMLP",
+          "SS06",
+          "SS08",
+          "SS09",
+          "SYME",
+          "TRIA",
+          "VOIS"
+        ],
+        "joint": [
+          "DNOI",
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV",
+          "SMLP",
+          "SYME",
+          "TRIA"
+        ],
+        "count": [
+          "DNOI",
+          "GARE",
+          "GMAP",
+          "RLAI",
+          "RSRV",
+          "SMLP",
+          "SS06",
+          "SS08",
+          "SS09",
+          "SYME",
+          "TRIA",
+          "VOIS"
+        ]
+      }
+    },
+    {
+      "id": "P06",
+      "name": "Possibilité créée",
+      "quantity": {
+        "before": 4,
+        "after": 24,
+        "starts": 4,
+        "active": 28,
+        "joint": 4,
+        "count": 31
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "KEYD",
+          "UPST"
+        ],
+        "after": [
+          "HANO",
+          "KEYD",
+          "UPST"
+        ],
+        "starts": [
+          "HANO",
+          "KEYD",
+          "UPST"
+        ],
+        "active": [
+          "HANO",
+          "KEYD",
+          "UPST"
+        ],
+        "joint": [
+          "HANO",
+          "KEYD",
+          "UPST"
+        ],
+        "count": [
+          "HANO",
+          "KEYD",
+          "UPST"
+        ]
+      }
+    },
+    {
+      "id": "P07",
+      "name": "Information conservée",
+      "quantity": {
+        "before": 0,
+        "after": 0,
+        "starts": 0,
+        "active": 0,
+        "joint": 0,
+        "count": 0
+      },
+      "seen": {
+        "before": [],
+        "after": [],
+        "starts": [],
+        "active": [],
+        "joint": [],
+        "count": []
+      }
+    },
+    {
+      "id": "P08",
+      "name": "Transfert de rôle",
+      "quantity": {
+        "before": 50,
+        "after": 11,
+        "starts": 50,
+        "active": 57,
+        "joint": 45,
+        "count": 273
+      },
+      "seen": {
+        "before": [
+          "CATR",
+          "GARE",
+          "HOLE",
+          "SMLP",
+          "THER",
+          "UPST"
+        ],
+        "after": [
+          "GARE",
+          "HOLE",
+          "SMLP"
+        ],
+        "starts": [
+          "CATR",
+          "GARE",
+          "HOLE",
+          "SMLP",
+          "THER",
+          "UPST"
+        ],
+        "active": [
+          "CATR",
+          "GARE",
+          "HOLE",
+          "SMLP",
+          "THER",
+          "UPST"
+        ],
+        "joint": [
+          "CATR",
+          "GARE",
+          "HOLE",
+          "SMLP",
+          "UPST"
+        ],
+        "count": [
+          "CATR",
+          "GARE",
+          "HOLE",
+          "SMLP",
+          "THER",
+          "UPST"
+        ]
+      }
+    },
+    {
+      "id": "P09",
+      "name": "Étapes",
+      "quantity": {
+        "before": 416,
+        "after": 1,
+        "starts": 416,
+        "active": 416,
+        "joint": 384,
+        "count": 614
+      },
+      "seen": {
+        "before": [
+          "COLM",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "SB26",
+          "SIGN",
+          "SMLP",
+          "SS05",
+          "WEAV"
+        ],
+        "after": [
+          "RSRV"
+        ],
+        "starts": [
+          "COLM",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "SB26",
+          "SIGN",
+          "SMLP",
+          "SS05",
+          "WEAV"
+        ],
+        "active": [
+          "COLM",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "SB26",
+          "SIGN",
+          "SMLP",
+          "SS05",
+          "WEAV"
+        ],
+        "joint": [
+          "COLM",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "SB26",
+          "SMLP",
+          "SS05",
+          "WEAV"
+        ],
+        "count": [
+          "COLM",
+          "DICO",
+          "FUIT",
+          "GARE",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "MOTO",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "SB26",
+          "SIGN",
+          "SMLP",
+          "SS05",
+          "WEAV"
+        ]
+      }
+    },
+    {
+      "id": "P10",
+      "name": "Obligation créée",
+      "quantity": {
+        "before": 91,
+        "after": 29,
+        "starts": 91,
+        "active": 120,
+        "joint": 61,
+        "count": 323
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "VOIS"
+        ],
+        "after": [
+          "HANO",
+          "VOIS"
+        ],
+        "starts": [
+          "HANO",
+          "VOIS"
+        ],
+        "active": [
+          "HANO",
+          "VOIS"
+        ],
+        "joint": [
+          "HANO",
+          "VOIS"
+        ],
+        "count": [
+          "HANO",
+          "VOIS"
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "name": "Viabilité",
+      "quantity": {
+        "before": 63,
+        "after": 0,
+        "starts": 63,
+        "active": 63,
+        "joint": 63,
+        "count": 99
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "SMLP"
+        ],
+        "after": [],
+        "starts": [
+          "HANO",
+          "SMLP"
+        ],
+        "active": [
+          "HANO",
+          "SMLP"
+        ],
+        "joint": [
+          "HANO",
+          "SMLP"
+        ],
+        "count": [
+          "HANO",
+          "SMLP"
+        ]
+      }
+    },
+    {
+      "id": "P12",
+      "name": "État intermédiaire",
+      "quantity": {
+        "before": 50,
+        "after": 29,
+        "starts": 50,
+        "active": 79,
+        "joint": 50,
+        "count": 154
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "VOIS"
+        ],
+        "after": [
+          "HANO",
+          "VOIS"
+        ],
+        "starts": [
+          "HANO",
+          "VOIS"
+        ],
+        "active": [
+          "HANO",
+          "VOIS"
+        ],
+        "joint": [
+          "HANO",
+          "VOIS"
+        ],
+        "count": [
+          "HANO",
+          "VOIS"
+        ]
+      }
+    },
+    {
+      "id": "P13",
+      "name": "Réserve",
+      "quantity": {
+        "before": 86,
+        "after": 0,
+        "starts": 86,
+        "active": 86,
+        "joint": 64,
+        "count": 1521
+      },
+      "seen": {
+        "before": [
+          "RECR",
+          "SB26"
+        ],
+        "after": [],
+        "starts": [
+          "RECR",
+          "SB26"
+        ],
+        "active": [
+          "RECR",
+          "SB26"
+        ],
+        "joint": [
+          "RECR",
+          "SB26"
+        ],
+        "count": [
+          "RECR",
+          "SB26"
+        ]
+      }
+    },
+    {
+      "id": "P14",
+      "name": "Relève",
+      "quantity": {
+        "before": 0,
+        "after": 2,
+        "starts": 0,
+        "active": 2,
+        "joint": 0,
+        "count": 2
+      },
+      "seen": {
+        "before": [],
+        "after": [
+          "HANO"
+        ],
+        "starts": [],
+        "active": [
+          "HANO"
+        ],
+        "joint": [],
+        "count": [
+          "HANO"
+        ]
+      }
+    },
+    {
+      "id": "P15",
+      "name": "Accès",
+      "quantity": {
+        "before": 292,
+        "after": 69,
+        "starts": 292,
+        "active": 361,
+        "joint": 274,
+        "count": 503
+      },
+      "seen": {
+        "before": [
+          "COLM",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "LKEY",
+          "REGN",
+          "SS01",
+          "SS04",
+          "SS05",
+          "TRCP",
+          "VOIS"
+        ],
+        "after": [
+          "ETAG",
+          "HOLE"
+        ],
+        "starts": [
+          "COLM",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "LKEY",
+          "REGN",
+          "SS01",
+          "SS04",
+          "SS05",
+          "TRCP",
+          "VOIS"
+        ],
+        "active": [
+          "COLM",
+          "ETAG",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "LKEY",
+          "REGN",
+          "SS01",
+          "SS04",
+          "SS05",
+          "TRCP",
+          "VOIS"
+        ],
+        "joint": [
+          "COLM",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "SS05",
+          "TRCP",
+          "VOIS"
+        ],
+        "count": [
+          "COLM",
+          "ETAG",
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "LKEY",
+          "REGN",
+          "SS01",
+          "SS04",
+          "SS05",
+          "TRCP",
+          "VOIS"
+        ]
+      }
+    },
+    {
+      "id": "P16",
+      "name": "Correction",
+      "quantity": {
+        "before": 47,
+        "after": 135,
+        "starts": 47,
+        "active": 180,
+        "joint": 47,
+        "count": 192
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "VOIS"
+        ],
+        "after": [
+          "HANO",
+          "VOIS"
+        ],
+        "starts": [
+          "HANO",
+          "VOIS"
+        ],
+        "active": [
+          "HANO",
+          "VOIS"
+        ],
+        "joint": [
+          "HANO",
+          "VOIS"
+        ],
+        "count": [
+          "HANO",
+          "VOIS"
+        ]
+      }
+    },
+    {
+      "id": "P17",
+      "name": "Composition",
+      "quantity": {
+        "before": 115,
+        "after": 2,
+        "starts": 115,
+        "active": 117,
+        "joint": 103,
+        "count": 474
+      },
+      "seen": {
+        "before": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "SS05",
+          "TEQU",
+          "VOIS"
+        ],
+        "after": [
+          "SS05"
+        ],
+        "starts": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "SS05",
+          "TEQU",
+          "VOIS"
+        ],
+        "active": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "SS05",
+          "TEQU",
+          "VOIS"
+        ],
+        "joint": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "SS05",
+          "TEQU",
+          "VOIS"
+        ],
+        "count": [
+          "HANO",
+          "HOLE",
+          "KEYD",
+          "SS05",
+          "TEQU",
+          "VOIS"
+        ]
+      }
+    },
+    {
+      "id": "P18",
+      "name": "Contraintes conjointes",
+      "quantity": {
+        "before": 16,
+        "after": 0,
+        "starts": 16,
+        "active": 16,
+        "joint": 4,
+        "count": 16
+      },
+      "seen": {
+        "before": [
+          "LOGI"
+        ],
+        "after": [],
+        "starts": [
+          "LOGI"
+        ],
+        "active": [
+          "LOGI"
+        ],
+        "joint": [
+          "LOGI"
+        ],
+        "count": [
+          "LOGI"
+        ]
+      }
+    },
+    {
+      "id": "P19",
+      "name": "Réception",
+      "quantity": {
+        "before": 0,
+        "after": 107,
+        "starts": 0,
+        "active": 107,
+        "joint": 0,
+        "count": 214
+      },
+      "seen": {
+        "before": [],
+        "after": [
+          "COLM",
+          "RECR",
+          "SB26"
+        ],
+        "starts": [],
+        "active": [
+          "COLM",
+          "RECR",
+          "SB26"
+        ],
+        "joint": [],
+        "count": [
+          "COLM",
+          "RECR",
+          "SB26"
+        ]
+      }
+    },
+    {
+      "id": "P20",
+      "name": "Effet et information",
+      "quantity": {
+        "before": 149,
+        "after": 39,
+        "starts": 149,
+        "active": 152,
+        "joint": 83,
+        "count": 1400
+      },
+      "seen": {
+        "before": [
+          "DICO",
+          "GARE",
+          "LP85",
+          "MIND",
+          "RLAI",
+          "RSRV"
+        ],
+        "after": [
+          "DICO",
+          "GARE",
+          "RLAI",
+          "RSRV"
+        ],
+        "starts": [
+          "DICO",
+          "GARE",
+          "LP85",
+          "MIND",
+          "RLAI",
+          "RSRV"
+        ],
+        "active": [
+          "DICO",
+          "GARE",
+          "LP85",
+          "MIND",
+          "RLAI",
+          "RSRV"
+        ],
+        "joint": [
+          "DICO",
+          "GARE",
+          "LP85",
+          "MIND",
+          "RLAI",
+          "RSRV"
+        ],
+        "count": [
+          "DICO",
+          "GARE",
+          "LP85",
+          "MIND",
+          "RLAI",
+          "RSRV"
+        ]
+      }
+    },
+    {
+      "id": "P21",
+      "name": "Détour et attente",
+      "quantity": {
+        "before": 52,
+        "after": 0,
+        "starts": 52,
+        "active": 52,
+        "joint": 0,
+        "count": 70
+      },
+      "seen": {
+        "before": [
+          "EVAS",
+          "SIGN"
+        ],
+        "after": [],
+        "starts": [
+          "EVAS",
+          "SIGN"
+        ],
+        "active": [
+          "EVAS",
+          "SIGN"
+        ],
+        "joint": [],
+        "count": [
+          "EVAS",
+          "SIGN"
+        ]
+      }
+    },
+    {
+      "id": "P22",
+      "name": "Synchronisation",
+      "quantity": {
+        "before": 65,
+        "after": 5,
+        "starts": 65,
+        "active": 68,
+        "joint": 28,
+        "count": 150074
+      },
+      "seen": {
+        "before": [
+          "SIGN",
+          "SMLP"
+        ],
+        "after": [
+          "SMLP"
+        ],
+        "starts": [
+          "SIGN",
+          "SMLP"
+        ],
+        "active": [
+          "SIGN",
+          "SMLP"
+        ],
+        "joint": [
+          "SMLP"
+        ],
+        "count": [
+          "SIGN",
+          "SMLP"
+        ]
+      }
+    },
+    {
+      "id": "P23",
+      "name": "Réaction",
+      "quantity": {
+        "before": 33,
+        "after": 11,
+        "starts": 33,
+        "active": 36,
+        "joint": 26,
+        "count": 113
+      },
+      "seen": {
+        "before": [
+          "FUIT",
+          "GARE"
+        ],
+        "after": [
+          "FUIT",
+          "GARE"
+        ],
+        "starts": [
+          "FUIT",
+          "GARE"
+        ],
+        "active": [
+          "FUIT",
+          "GARE"
+        ],
+        "joint": [
+          "FUIT",
+          "GARE"
+        ],
+        "count": [
+          "FUIT",
+          "GARE"
+        ]
+      }
+    },
+    {
+      "id": "P24",
+      "name": "Histoires compatibles",
+      "quantity": {
+        "before": 13,
+        "after": 30,
+        "starts": 13,
+        "active": 43,
+        "joint": 13,
+        "count": 169
+      },
+      "seen": {
+        "before": [
+          "SMLP"
+        ],
+        "after": [
+          "SIGN",
+          "SMLP"
+        ],
+        "starts": [
+          "SMLP"
+        ],
+        "active": [
+          "SIGN",
+          "SMLP"
+        ],
+        "joint": [
+          "SMLP"
+        ],
+        "count": [
+          "SIGN",
+          "SMLP"
+        ]
+      }
+    },
+    {
+      "id": "P25",
+      "name": "Effet tardif",
+      "quantity": {
+        "before": 77,
+        "after": 71,
+        "starts": 77,
+        "active": 80,
+        "joint": 77,
+        "count": 232
+      },
+      "seen": {
+        "before": [
+          "MOTO",
+          "WEAV"
+        ],
+        "after": [
+          "MOTO",
+          "WEAV"
+        ],
+        "starts": [
+          "MOTO",
+          "WEAV"
+        ],
+        "active": [
+          "MOTO",
+          "WEAV"
+        ],
+        "joint": [
+          "MOTO",
+          "WEAV"
+        ],
+        "count": [
+          "MOTO",
+          "WEAV"
+        ]
+      }
+    },
+    {
+      "id": "P26",
+      "name": "Réfutation locale",
+      "quantity": {
+        "before": 0,
+        "after": 82,
+        "starts": 0,
+        "active": 82,
+        "joint": 0,
+        "count": 86
+      },
+      "seen": {
+        "before": [],
+        "after": [
+          "FUIT",
+          "GARE",
+          "MOTO",
+          "WEAV"
+        ],
+        "starts": [],
+        "active": [
+          "FUIT",
+          "GARE",
+          "MOTO",
+          "WEAV"
+        ],
+        "joint": [],
+        "count": [
+          "FUIT",
+          "GARE",
+          "MOTO",
+          "WEAV"
+        ]
+      }
+    },
+    {
+      "id": "P27",
+      "name": "Option d’annulation",
+      "quantity": {
+        "before": 10,
+        "after": 10,
+        "starts": 10,
+        "active": 11,
+        "joint": 10,
+        "count": 172
+      },
+      "seen": {
+        "before": [
+          "RLAI",
+          "RSRV"
+        ],
+        "after": [
+          "RLAI",
+          "RSRV"
+        ],
+        "starts": [
+          "RLAI",
+          "RSRV"
+        ],
+        "active": [
+          "RLAI",
+          "RSRV"
+        ],
+        "joint": [
+          "RLAI",
+          "RSRV"
+        ],
+        "count": [
+          "RLAI",
+          "RSRV"
+        ]
+      }
+    },
+    {
+      "id": "P28",
+      "name": "Interruption",
+      "quantity": {
+        "before": 0,
+        "after": 19532,
+        "starts": 0,
+        "active": 19532,
+        "joint": 0,
+        "count": 19532
+      },
+      "seen": {
+        "before": [],
+        "after": [
+          "AMZE",
+          "AR25",
+          "AS66",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CATR",
+          "CAVA",
+          "CD82",
+          "CGWL",
+          "CLRS",
+          "CN04",
+          "COLM",
+          "COMB",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DC22",
+          "DICO",
+          "DNOI",
+          "ELAS",
+          "ESCT",
+          "ETAG",
+          "EVAS",
+          "FITE",
+          "FOGW",
+          "FT09",
+          "FUIT",
+          "G50T",
+          "GABA",
+          "GARE",
+          "GIGO",
+          "GLOB",
+          "GMAP",
+          "GORI",
+          "GRAV",
+          "GRIL",
+          "HANO",
+          "HOLE",
+          "HPDL",
+          "ISOS",
+          "KA59",
+          "KATA",
+          "KEYD",
+          "KLOT",
+          "LF52",
+          "LIFE",
+          "LKEY",
+          "LOGI",
+          "LP85",
+          "LS19",
+          "LS20",
+          "M0R0",
+          "MEMO",
+          "MIND",
+          "MOTO",
+          "ONDE",
+          "PIPE",
+          "POLA",
+          "PORT",
+          "PRTL",
+          "R11L",
+          "RE86",
+          "RECR",
+          "REGN",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "RSWP",
+          "S5I5",
+          "SB26",
+          "SC25",
+          "SELE",
+          "SEQN",
+          "SERI",
+          "SIGN",
+          "SK48",
+          "SKBN",
+          "SMLP",
+          "SNAR",
+          "SP80",
+          "SPOR",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS08",
+          "SS09",
+          "STCK",
+          "SU15",
+          "SWCH",
+          "SYME",
+          "TEQU",
+          "THER",
+          "TICT",
+          "TN36",
+          "TR87",
+          "TRCP",
+          "TRIA",
+          "TU93",
+          "UPST",
+          "VALV",
+          "VC33",
+          "VOIS",
+          "WA30",
+          "WEAV",
+          "ZIPP"
+        ],
+        "starts": [],
+        "active": [
+          "AMZE",
+          "AR25",
+          "AS66",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CATR",
+          "CAVA",
+          "CD82",
+          "CGWL",
+          "CLRS",
+          "CN04",
+          "COLM",
+          "COMB",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DC22",
+          "DICO",
+          "DNOI",
+          "ELAS",
+          "ESCT",
+          "ETAG",
+          "EVAS",
+          "FITE",
+          "FOGW",
+          "FT09",
+          "FUIT",
+          "G50T",
+          "GABA",
+          "GARE",
+          "GIGO",
+          "GLOB",
+          "GMAP",
+          "GORI",
+          "GRAV",
+          "GRIL",
+          "HANO",
+          "HOLE",
+          "HPDL",
+          "ISOS",
+          "KA59",
+          "KATA",
+          "KEYD",
+          "KLOT",
+          "LF52",
+          "LIFE",
+          "LKEY",
+          "LOGI",
+          "LP85",
+          "LS19",
+          "LS20",
+          "M0R0",
+          "MEMO",
+          "MIND",
+          "MOTO",
+          "ONDE",
+          "PIPE",
+          "POLA",
+          "PORT",
+          "PRTL",
+          "R11L",
+          "RE86",
+          "RECR",
+          "REGN",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "RSWP",
+          "S5I5",
+          "SB26",
+          "SC25",
+          "SELE",
+          "SEQN",
+          "SERI",
+          "SIGN",
+          "SK48",
+          "SKBN",
+          "SMLP",
+          "SNAR",
+          "SP80",
+          "SPOR",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS08",
+          "SS09",
+          "STCK",
+          "SU15",
+          "SWCH",
+          "SYME",
+          "TEQU",
+          "THER",
+          "TICT",
+          "TN36",
+          "TR87",
+          "TRCP",
+          "TRIA",
+          "TU93",
+          "UPST",
+          "VALV",
+          "VC33",
+          "VOIS",
+          "WA30",
+          "WEAV",
+          "ZIPP"
+        ],
+        "joint": [],
+        "count": [
+          "AMZE",
+          "AR25",
+          "AS66",
+          "BP35",
+          "CASC",
+          "CATL",
+          "CATR",
+          "CAVA",
+          "CD82",
+          "CGWL",
+          "CLRS",
+          "CN04",
+          "COLM",
+          "COMB",
+          "CONN",
+          "CRAF",
+          "CWSE",
+          "DAME",
+          "DC22",
+          "DICO",
+          "DNOI",
+          "ELAS",
+          "ESCT",
+          "ETAG",
+          "EVAS",
+          "FITE",
+          "FOGW",
+          "FT09",
+          "FUIT",
+          "G50T",
+          "GABA",
+          "GARE",
+          "GIGO",
+          "GLOB",
+          "GMAP",
+          "GORI",
+          "GRAV",
+          "GRIL",
+          "HANO",
+          "HOLE",
+          "HPDL",
+          "ISOS",
+          "KA59",
+          "KATA",
+          "KEYD",
+          "KLOT",
+          "LF52",
+          "LIFE",
+          "LKEY",
+          "LOGI",
+          "LP85",
+          "LS19",
+          "LS20",
+          "M0R0",
+          "MEMO",
+          "MIND",
+          "MOTO",
+          "ONDE",
+          "PIPE",
+          "POLA",
+          "PORT",
+          "PRTL",
+          "R11L",
+          "RE86",
+          "RECR",
+          "REGN",
+          "REWI",
+          "RLAI",
+          "RSRV",
+          "RSWP",
+          "S5I5",
+          "SB26",
+          "SC25",
+          "SELE",
+          "SEQN",
+          "SERI",
+          "SIGN",
+          "SK48",
+          "SKBN",
+          "SMLP",
+          "SNAR",
+          "SP80",
+          "SPOR",
+          "SS01",
+          "SS02",
+          "SS03",
+          "SS04",
+          "SS05",
+          "SS06",
+          "SS07",
+          "SS08",
+          "SS09",
+          "STCK",
+          "SU15",
+          "SWCH",
+          "SYME",
+          "TEQU",
+          "THER",
+          "TICT",
+          "TN36",
+          "TR87",
+          "TRCP",
+          "TRIA",
+          "TU93",
+          "UPST",
+          "VALV",
+          "VC33",
+          "VOIS",
+          "WA30",
+          "WEAV",
+          "ZIPP"
+        ]
+      }
+    },
+    {
+      "id": "P29",
+      "name": "Comparaison appariée",
+      "quantity": {
+        "before": 1,
+        "after": 4,
+        "starts": 1,
+        "active": 5,
+        "joint": 1,
+        "count": 29
+      },
+      "seen": {
+        "before": [
+          "SS05"
+        ],
+        "after": [
+          "SS05"
+        ],
+        "starts": [
+          "SS05"
+        ],
+        "active": [
+          "SS05"
+        ],
+        "joint": [
+          "SS05"
+        ],
+        "count": [
+          "SS05"
+        ]
+      }
+    },
+    {
+      "id": "P30",
+      "name": "Qualification",
+      "quantity": {
+        "before": 131,
+        "after": 429,
+        "starts": 131,
+        "active": 470,
+        "joint": 118,
+        "count": 1078
+      },
+      "seen": {
+        "before": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "DICO",
+          "ONDE",
+          "RLAI",
+          "RSRV",
+          "TEQU",
+          "THER",
+          "UPST"
+        ],
+        "after": [
+          "COLM",
+          "COMB",
+          "CONN",
+          "HANO",
+          "MIND",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SERI",
+          "TEQU"
+        ],
+        "starts": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "DICO",
+          "ONDE",
+          "RLAI",
+          "RSRV",
+          "TEQU",
+          "THER",
+          "UPST"
+        ],
+        "active": [
+          "CATR",
+          "COLM",
+          "COMB",
+          "CONN",
+          "DICO",
+          "HANO",
+          "MIND",
+          "ONDE",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SERI",
+          "TEQU",
+          "THER",
+          "UPST"
+        ],
+        "joint": [
+          "CATR",
+          "COMB",
+          "CONN",
+          "DICO",
+          "ONDE",
+          "RLAI",
+          "RSRV",
+          "TEQU",
+          "UPST"
+        ],
+        "count": [
+          "CATR",
+          "COLM",
+          "COMB",
+          "CONN",
+          "DICO",
+          "HANO",
+          "MIND",
+          "ONDE",
+          "RECR",
+          "RLAI",
+          "RSRV",
+          "S5I5",
+          "SB26",
+          "SERI",
+          "TEQU",
+          "THER",
+          "UPST"
+        ]
+      }
+    },
+    {
+      "id": "P31",
+      "name": "Progrès utile",
+      "quantity": {
+        "before": 0,
+        "after": 42,
+        "starts": 0,
+        "active": 42,
+        "joint": 0,
+        "count": 42
+      },
+      "seen": {
+        "before": [],
+        "after": [
+          "SS06",
+          "SS08",
+          "SS09",
+          "VOIS"
+        ],
+        "starts": [],
+        "active": [
+          "SS06",
+          "SS08",
+          "SS09",
+          "VOIS"
+        ],
+        "joint": [],
+        "count": [
+          "SS06",
+          "SS08",
+          "SS09",
+          "VOIS"
+        ]
+      }
+    },
+    {
+      "id": "P32",
+      "name": "Valeur de l’information",
+      "quantity": {
+        "before": 41,
+        "after": 0,
+        "starts": 41,
+        "active": 41,
+        "joint": 32,
+        "count": 73
+      },
+      "seen": {
+        "before": [
+          "DICO",
+          "GARE",
+          "RLAI",
+          "RSRV",
+          "SS09"
+        ],
+        "after": [],
+        "starts": [
+          "DICO",
+          "GARE",
+          "RLAI",
+          "RSRV",
+          "SS09"
+        ],
+        "active": [
+          "DICO",
+          "GARE",
+          "RLAI",
+          "RSRV",
+          "SS09"
+        ],
+        "joint": [
+          "DICO",
+          "GARE",
+          "RLAI",
+          "RSRV",
+          "SS09"
+        ],
+        "count": [
+          "DICO",
+          "GARE",
+          "RLAI",
+          "RSRV",
+          "SS09"
+        ]
+      }
+    }
+  ]
+}

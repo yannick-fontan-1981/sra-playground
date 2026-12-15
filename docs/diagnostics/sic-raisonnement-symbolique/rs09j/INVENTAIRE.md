@@ -120,5 +120,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10Q · C01, C03, C20 et C24](../rs10q/README.md) · Un même contour active le transfert dans deux familles. Sur GARE les huit retraits du masque changent le point essayé, les deux reflets butent encore au L1.
 - [10R · C13, C15, P20 et P32](../rs10r/README.md) · Dans 17 essais sur GARE, 8 commandes différentes à état égal. Les deux reflets passent de zéro à six niveaux. Une transposition réservée se bloque au troisième.
 - [10S · C05, C01, C24 et C16](../rs10s/README.md) · 160 lectures suspendues sans C05, dont 16 transferts suspendus également sans C01 ou C24. Les dix épreuves de réponse ont une seule commande admissible.
+- [10T · Les 28 présuppositions](../rs10t/README.md) · 27 ouvertes avant une commande sur 75 jeux, 21 rattachées à des gestes et 20 avec une conséquence sur une proposition lors des retraits locaux.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

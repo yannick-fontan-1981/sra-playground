@@ -290,7 +290,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10S · Réutiliser un contrôle sur un autre axe](rs10s/README.md)** · Sur GARE, C05 relie les segments. P08 vérifie la marque et sa provenance avec C01 et C24. La transposition passe de deux à six crédits. L’alternance de repère entre niveaux conserve les six en 55 gestes. Les dix réponses de C16 confirment les prévisions de P23 sans modifier les commandes.
 
-**Priorité · RS-10T** · Comparer le moteur de 10S à 10G sur les 111 jeux depuis L1 avec une seule campagne. Distinguer les changements des choix, des crédits, des gestes et des calculs communs. Étendre le contrôle de dépendance aux raisons qui ne figurent pas dans le registre restreint.
+**[RS-10T · GSR et la mesure des décisions sur 111 jeux](rs10t/README.md)** · 720 crédits en 19 532 gestes. GARE gagne un geste et SMLP en gagne 25. Les 109 autres trajectoires restent identiques. 27 cohérences ouvertes avant le geste, 21 liées à des commandes, 31 principes communs appelés. Les 532 retraits locaux sur 508 propositions reproduites distinguent dix cohérences qui changent une première commande. La livraison réutilise les preuves actives.
+
+**Priorité · RS-10U** · Partir des retours temporels C12. Rendre vérifiable le moment où une régularité devient une question avant le geste et éprouver sa conservation par P07 malgré un changement de géométrie. Faire le contrôle sur traces puis sur un transfert indépendant avec et sans la preuve. Conserver la généralité à parité de résultat.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
