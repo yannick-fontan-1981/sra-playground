@@ -88,7 +88,7 @@ const isDirectionalNativeGame = (code: string): boolean => code === 'SS02' || co
 type MultiHeroGameCode = 'SS06' | 'SS07' | 'SS08' | 'SS09' | 'SS10' | 'SS11' | 'SS12' | 'SS13' | 'SS14' | 'SS15' | 'SS16' | 'SS17' | 'SS18' | 'SS19' | 'SS20' | 'SS21' | 'SS22' | 'SS23' | 'SS24' | 'SS25';
 const isMultiHeroNativeGame = (code: string): code is MultiHeroGameCode => code === 'SS06' || code === 'SS07' || code === 'SS08' || code === 'SS09' || code === 'SS10' || code === 'SS11' || code === 'SS12' || code === 'SS13' || code === 'SS14' || code === 'SS15' || code === 'SS16' || code === 'SS17' || code === 'SS18' || code === 'SS19' || code === 'SS20' || code === 'SS21' || code === 'SS22' || code === 'SS23' || code === 'SS24' || code === 'SS25';
 const usesReflectionShortcut = (code: string): boolean => code === 'SS05' || isMultiHeroNativeGame(code);
-const usesNativeManualControls = (code: string): boolean => code === 'HDL2' || code === 'HDLE' || usesReflectionShortcut(code) || isDirectionalNativeGame(code);
+const usesNativeManualControls = (code: string): boolean => code === 'HDL3' || code === 'HDL2' || code === 'HDLE' || usesReflectionShortcut(code) || isDirectionalNativeGame(code);
 const icon = (name: string, cls = ''): string => {
   const paths: Record<string, string> = {
     arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
@@ -123,7 +123,7 @@ const defaultGame = getPlaygroundGame(defaultGameCode);
 if (!defaultGame) throw new Error(`The ${defaultGameCode} catalogue entry is missing.`);
 let selectedGame: PlaygroundEntry = getPlaygroundGame(new URL(window.location.href).searchParams.get('game') ?? defaultGameCode) ?? defaultGame;
 function requestedLevel(url: URL, game: PlaygroundEntry, parameter = 'level'): number | undefined {
-  if (game.group === 'experimental' && game.code !== 'HDLE' && game.code !== 'HDL2' && parameter === 'level') return undefined;
+  if (game.group === 'experimental' && game.code !== 'HDL3' && game.code !== 'HDLE' && game.code !== 'HDL2' && parameter === 'level') return undefined;
   const value = url.searchParams.get(parameter);
   if (!value || !/^\d+$/.test(value)) return undefined;
   const level = Number(value);
@@ -2731,7 +2731,7 @@ function updateInterface(): void {
       : `Practice level ${observation.level} completed.`;
   }
   element<HTMLButtonElement>('#hdl2-win-restart').disabled = !ready() || !hdl2Win || Boolean(agentState?.busy);
-  element('#runtime-overlay').hidden = !failed && (!loading || gameCode === 'HDLE' || gameCode === 'HDL2' || gameCode === 'PRSM' || gameCode === 'RLAI' || gameCode === 'RSRV');
+  element('#runtime-overlay').hidden = !failed && (!loading || gameCode === 'HDL3' || gameCode === 'HDLE' || gameCode === 'HDL2' || gameCode === 'PRSM' || gameCode === 'RLAI' || gameCode === 'RSRV');
   element('#runtime-spinner').hidden = !loading;
   element<HTMLButtonElement>('#retry-button').hidden = !failed;
   element('#game-availability').textContent = loading ? 'Loading' : failed ? 'Unavailable' : 'Ready';
@@ -3094,6 +3094,7 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     : directional ? `${game.code} game board. Use the arrow keys to ${movement}.`
     : `${game.code} game board. Use the arrow keys, Space, or click to interact.`);
   element('#keyboard-help').textContent = bard ? 'Flèches pour marcher et entraîner les objets proches. Espace ou X pour les reflets. Z pour annuler. R pour recommencer.'
+    : game.code === 'HDL3' ? 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level.'
     : game.code === 'HDL2' ? 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level.'
     : game.code === 'HDLE' ? 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level.'
     : directional
