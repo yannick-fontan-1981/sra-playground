@@ -252,7 +252,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09Z · Progrès utile, nouveauté et confirmation](rs09z/README.md)** · P31 fait passer VOIS de 74 à 61 décisions pour 196 gestes. Les trois commandes modifiées de SS09 L1 sont isolées par retrait. Les 22 niveaux des trois jeux restent crédités sans gain de gestes.
 
-**Priorité · RS-10A** · P20. Sur La Réserve, Les Relais et DICO, comparer le changement produit par une commande et la façon dont son observation sépare les modèles. Garder les deux mesures distinctes, même quand la décision reste identique.
+**[RS-10A · Effet et information de deux commandes](rs10a/README.md)** · P20 est commun aux compteurs et aux tests de groupe. Sur DICO le retrait de C13 change 23 choix locaux. Dans le contrôle natif sans contraste, le niveau 5 atteint le plafond. Les trois parcours actifs conservent les 18 niveaux et les 86 gestes de la référence.
+
+**Priorité · RS-10B** · P03. Distinguer la marque qui suit un élément de celle qui appartient au fond. Mesurer le transfert et conserver les attributions indécidables.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

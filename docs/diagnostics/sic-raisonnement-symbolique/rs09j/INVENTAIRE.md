@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**26 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 6 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**27 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 5 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P17 · Composition | oui | C21, C07 | Permuter l’ordre des opérations et vérifier l’effet de chacune en gardant les autres conditions fixes. |
 | P18 · Contraintes conjointes | oui | C06, C07, C14 | Chercher une affectation conjointe quand plusieurs solutions locales sont incompatibles. |
 | P19 · Réception | oui | C11, C22 | Comparer deux récepteurs plausibles. Exiger l’effet sur la bonne cible et suspendre en cas de masquage. |
-| P20 · Effet et information | ouvert | C13, C10 | Séparer la valeur d’un effet visible de la réduction d’incertitude pour un choix futur. |
+| P20 · Effet et information | oui | C13, C10 | Séparer la valeur d’un effet visible de la réduction d’incertitude pour un choix futur. |
 | P21 · Détour et attente | oui | C12, C28 | Comparer deux détours de durées différentes à destination et ressources égales. |
 | P22 · Synchronisation | oui | C12, C23 | Déplacer l’arrivée d’un instant avant et après la fenêtre prévue, sans changer la géométrie. |
 | P23 · Réaction | oui | C16, C22 | Prédire quel partenaire réagit. Distinguer réaction provoquée et simple mouvement concomitant. |
@@ -101,5 +101,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09X · P10, C11 et C28](../rs09x/README.md) · Les dix pertes temporaires de 09W sont observées puis réparées à échéance, dont quatre sur une image finale. Vingt décisions réutilisent les deux sources de création. Trente variantes physiques isolent le rôle local et la réussite globale.
 - [09Y · P12, C21, C28 et C09](../rs09y/README.md) · Six libérations et cinq arrivées mesurées, dont une après deux libérations. À 71 gestes VOIS L6 passe de cinq pertes à une, de 14 sélections à dix, mais de 16 décisions à 24.
 - [09Z · P31, C10 et C24](../rs09z/README.md) · VOIS garde ses 196 gestes avec 61 décisions contre 74. SS08 et SS09 séparent les premières mesures des répétitions. SS09 change trois commandes en L1 et reconnaît une arrivée utile au dernier geste de L8.
+- [10A · P20 et C13](../rs10a/README.md) · DICO conserve 6 niveaux en 52 gestes. Retirer le contraste bloque au cinquième après 212 gestes. Sur RLAI et RSRV, cinq départs perdent une garantie de suite commune ou adaptative sans changer le premier geste.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

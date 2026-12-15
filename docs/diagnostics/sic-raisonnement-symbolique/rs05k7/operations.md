@@ -1,4 +1,4 @@
-# Revue des 6 opérations ouvertes et des 26 calculs partagés
+# Revue des 5 opérations ouvertes et des 27 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -8,7 +8,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 |---|---|---|
 | P03 · Appartenance | [K.2](../rs05k2/README.md) · Une observation et sa copie rattachées au même geste. | Garder la filiation. [08W](../rs08w/README.md) contrôle les positions des deux motifs et préserve les effets indépendants. L’identité individuelle de deux objets indiscernables reste à vérifier. |
 | P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
-| P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
 | P27 · Option d’annulation | [SS10 L2](../rs05k5/README.md) · Après le test, l’annulation économise 29 gestes face à la réparation. | Séparer la valeur du retour de la valeur du test. |
@@ -34,6 +33,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P17 · Composition | Une même recherche accepte plusieurs modèles. [U](../rs06u/README.md) partage la préparation entre HOLE et TEQU. [08U](../rs08u/README.md) réutilise les transitions et unifie le calcul d’occupation pour éprouver un contact distant. Les transitions dépendent toujours d’adaptateurs. |
 | P18 · Contraintes conjointes | [SS11](../rs05k4/README.md) et [08X](../rs08x/README.md) lient plusieurs appuis à des conditions d’accès. [09C](../rs09c/README.md) partage le calcul des affectations entre SS15 et LOGI. L’action imposée se déplace dans une scène réfléchie et le retrait de C28 inverse le choix. MIND n’est contrôlé qu’en rejeu pour cette opération. |
 | P19 · Réception | [09S](../rs09s/README.md) vérifie le destinataire et la marque ou l’ordre sur SB26, RECR et COLM. 107 réceptions visibles, 96 départs vérifiés. Onze débits indéterminés. Une réception contredite peut coexister avec un crédit. |
+| P20 · Effet et information | [10A](../rs10a/README.md) sépare les effets à un geste des modèles discernables par les observations. RSRV et RLAI documentent 68 comparaisons de compteurs différents à information égale. Sur DICO, retirer le contraste de P20 bloque au L5. |
 | P21 · Détour et attente | [09L](../rs09l/README.md) vérifie la boucle de huit gestes de SIGN. [09M](../rs09m/README.md) réemploie la recherche temporelle sur EVAS. Une attente de 80 instants est interrompue au L4 et possible au L5, au prix de deux commandes de plus que le détour. Les cas où une autre ressource se consomme sont contrôlés en simulation. |
 | P22 · Synchronisation | [09L](../rs09l/README.md) confronte les ouvertures et les dates simultanées de SMLP au maintien de deux instants sur SIGN. Douze niveaux conservent leur empreinte. Le retrait de la seconde succession sur SIGN fait perdre le L4. Une cadence régulière peut encore être trompeuse. |
 | P23 · Réaction | [09N](../rs09n/README.md) et [09O](../rs09o/README.md) confrontent la réponse d’un destinataire ou d’un mobile à son évolution indépendante. Le même arbitrage et le même examen des retours préservent les accords ambigus. Sur FUIT, la comparaison change le geste 12 et réduit le coût du L1 de 48 à 40 gestes. Sur GARE, le choix reste le même. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-09Z](../rs09z/README.md) distingue le progrès et la nouveauté. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P20, deux actions ont-elles le même effet et séparent-elles les mêmes modèles ?
+[RS-10A](../rs10a/README.md) sépare le changement et l’information. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P03, comment distinguer les marques qui suivent un objet de celles qui restent sur le fond ?
 
 ## Protocole antérieur de la relève
 

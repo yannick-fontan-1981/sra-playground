@@ -1605,7 +1605,7 @@
     {
       "id": "P20",
       "name": "Effet et information",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C13",
         "C10"
