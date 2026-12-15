@@ -1,6 +1,6 @@
 import { sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
 import { recoverInference } from './inner-voice-return.ts';
-import type { NativeFamily, NativeProposal, NativeObservation } from '../logos-engine/v6-native-types.ts';
+import type { NativeFamily, NativeProposal, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { ContrastTrial } from './contrast-trial.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -9,6 +9,7 @@ import {
   rankChoices,
   compareReturns,
   measuredContrast,
+  bindPreparedContrast,
   conditionalReadings,
   assessExperiment,
   freshBelief,
@@ -32,6 +33,26 @@ type Trial = NativeProposal & {
 function sameScene(a: Scene | undefined, b: Scene) {
   return !!a && JSON.stringify(a) === JSON.stringify(b);
 }
+function actualProjection(trial: Trial, i: number, before: NativeObservation, rows: NativeRows) {
+  const leg = trial.legs[i]!,
+    chosen = leg.ranking.chosen;
+  if (i === 0) return chosen.projection;
+  if (
+    !chosen.informative ||
+    trial.binding?.level_epoch !== before.level_epoch ||
+    trial.binding.observation_ref === before.observation_ref ||
+    !sameScene(readChoices(rows), leg.scene)
+  )
+    return;
+  return bindPreparedContrast(
+    { ...leg.scene, energy: Math.min(leg.scene.energy, trial.budget - i) },
+    trial.belief,
+    chosen.index,
+    chosen.projection,
+    before.observation_ref,
+  );
+}
+
 export function createConditionalExperiment(): NativeFamily<Trial> {
   const scope = (frame: NativeObservation) =>
     frame.frame_hash &&
@@ -228,7 +249,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
             sameScene(readChoices(packet.frame_rows), p.legs[i]!.scene);
       return { admitted, reason: admitted ? 'choice_bound' : 'choice_changed' };
     },
-    after(p, i, before, after, _rows, returned, _frames, undoAvailable) {
+    after(p, i, before, after, rows, returned, _frames, undoAvailable) {
       if (after.levels_completed > before.levels_completed)
         return {
           matched: true,
@@ -254,7 +275,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           undoAvailable === true,
           same,
           {
-            projection: i === 0 ? leg.ranking.chosen.projection : undefined,
+            projection: actualProjection(p, i, before, rows),
             action: command.action_ref + ':' + command.data.x + ',' + command.data.y,
             priorImage: before.frame_hash,
             returnedImage: after.frame_hash,
@@ -275,16 +296,14 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         reason: matched ? 'confirmed_conditional_path' : 'reassess_observed_effects',
       };
     },
-    record(before, after, command, _rows, returned, trial, index) {
+    record(before, after, command, rows, returned, trial, index) {
       const p = { ...trial.legs[index]!, belief: trial.belief };
       const boundary =
         before.level_epoch !== after.level_epoch ||
         before.levels_completed !== after.levels_completed ||
         before.state !== after.state;
       const next = boundary ? undefined : readChoices(returned);
-      // Only the initial projection is anchored to this decision's public frame.
-      // Later legs are checked against their newly measured preconditions.
-      const projection = index === 0 ? p.ranking.chosen.projection : undefined;
+      const projection = actualProjection(trial, index, before, rows);
       const checked = compareReturns(
         p.scene,
         p.ranking.chosen.index,

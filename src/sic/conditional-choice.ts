@@ -229,14 +229,47 @@ export function rankChoices(
     : [];
   return { ...report, chosen, viability, comparisons };
 }
+const offeredControls = (scene: Scene) =>
+  scene.offers.map(
+    ({ box: [x, y, r, b] }) => 'ACTION6:' + Math.floor((x + r) / 2) + ',' + Math.floor((y + b) / 2),
+  );
+const projectedScope = (scene: Scene) => JSON.stringify([scene.values, scene.energy, scene.offers]);
+
+// Bind just the measurement, not the entire choice search. The projection
+// must have been made for these resources, this control and these models.
+export function bindPreparedContrast(
+  scene: Scene,
+  prior: Belief,
+  index: number,
+  projected: ExperimentProjection | undefined,
+  source: string,
+) {
+  if (!source || !projected?.contrast || projected.source !== projectedScope(scene)) return;
+  const available = offeredControls(scene);
+  const action = available[index];
+  if (!action || action !== projected.action) return;
+  const predicted = prior.models.map((m) => advance(scene, scene.values, index, m));
+  const measured = predictExperiment(
+    {
+      source,
+      goal: JSON.stringify(['counters', scene.ink, scene.capacity]),
+      horizon: 1,
+      models: prior.models,
+      available,
+    },
+    { action, effects: predicted, readings: predicted },
+  );
+  return measured?.contrast && JSON.stringify({ ...projected, source }) === JSON.stringify(measured)
+    ? measured
+    : undefined;
+}
+
 function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: number, history?: string) {
   const { models } = belief;
   // The counters are both an effect and an observation. Consuming a
   // different button is still handled by the full continuation search.
-  const available = scene.offers.map(
-    ({ box: [x, y, r, b] }) => 'ACTION6:' + Math.floor((x + r) / 2) + ',' + Math.floor((y + b) / 2),
-  );
-  const source = history ?? JSON.stringify([scene.values, scene.energy, scene.offers]);
+  const available = offeredControls(scene);
+  const source = history ?? projectedScope(scene);
   const objective = JSON.stringify(['counters', scene.ink, scene.capacity]);
   function distinguish(
     index: number,

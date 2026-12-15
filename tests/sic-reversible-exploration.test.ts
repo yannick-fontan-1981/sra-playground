@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { reviewUndo, weighUndo } from '../src/sic/inner-voice-undo.ts';
 import {
   assessExperiment,
+  bindPreparedContrast,
   compareReturns,
   freshBelief,
   rankChoices,
@@ -57,6 +58,21 @@ const scene: Scene = {
     effects: [a!, b!],
   })),
 };
+test('a prepared experiment is rebound only on its measured scene and expected models', () => {
+  const prior = freshBelief();
+  const { chosen } = rankChoices(scene, prior, 'reversible', 4);
+  const projection = chosen.projection!;
+  const bind = (s: Scene) => bindPreparedContrast(s, prior, chosen.index, projection, 'now');
+  assert.deepEqual(bind(scene), { ...projection, source: 'now' });
+  assert.equal(bind({ ...scene, energy: 1 }), undefined);
+  assert.equal(bind({ ...scene, offers: scene.offers.slice().reverse() }), undefined);
+  assert.equal(bind({ ...scene, ink: scene.ink.slice().reverse() }), undefined);
+  assert.equal(bind({ ...scene, values: [1, 0, 0, 0] }), undefined);
+  const changed = { ...projection, readings: projection.readings!.slice().reverse() };
+  assert.equal(bindPreparedContrast(scene, prior, chosen.index, changed, 'now'), undefined);
+  assert.equal(bindPreparedContrast(scene, prior, chosen.index, projection, ''), undefined);
+  assert.equal(bindPreparedContrast(scene, prior, chosen.index + 1, projection, 'now'), undefined);
+});
 test('two disjoint routes, no oracle, actual feedback is decisive and scoped', () => {
   const p = freshBelief();
   const { chosen } = rankChoices(scene, p, 'reversible', 4);
