@@ -211,6 +211,7 @@ export function startHandles(
       actor: contours.actor,
       base: contours.actor,
       carriers: contours.carriers,
+      ...(o.frame_hash ? { entryFrame: o.frame_hash } : {}),
       loads: contours.loads,
       marker: rows[y]![x]!,
       verified: {},

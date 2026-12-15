@@ -11,6 +11,7 @@ import { changedPath, prepareTurn, turnGuard, turnReturn, recordTurn, type Turn 
 import { freshContact } from './inner-voice-reorientation.ts';
 export type Contours = {
   turns?: Turn[];
+  entryFrame?: string;
   base: Contour;
   carriers: Contour[];
   actor: Contour;
@@ -152,11 +153,14 @@ function visible(m: HandleStudy, p: Pose, rows: NativeRows) {
   });
 }
 
+export function contourRoute(m: HandleStudy) {
+  return m.pose.actors.length > 1 ? assemble(m, planner) : planner(m);
+}
 export function contourPlan(m: HandleStudy, rows: NativeRows, remaining: number) {
   const c = m.contours!,
     ref = m.latest;
   if (!visible(m, m.pose, rows)) return;
-  const route = m.pose.actors.length > 1 ? assemble(m, planner) : planner(m);
+  const route = contourRoute(m);
   if (!route?.length) return;
   const steps: HandleStep[] = [];
   let p = m.pose;

@@ -12,7 +12,7 @@ import {
   type OrientationTrial,
 } from './inner-voice-reorientation.ts';
 
-export type Turn = { pattern: string; count: number; before: string; source: string };
+export type Turn = { pattern: string; count: number; before: string; source: string; priorFrame?: string };
 const actor = (p: Pose) => p.actors[0]!;
 const places = (m: HandleStudy, pattern: string) =>
   m.surfaces.filter((t) => t.pattern === pattern).map((t) => t.at);
@@ -224,6 +224,22 @@ export function turnReturn(m: HandleStudy, q: OrientationTrial, rows: NativeRows
   const result = decideOrientation(q, after, possible);
   if (result) return { result, group };
 }
+function applyOrientation(m: HandleStudy, group: ReturnType<typeof participantsAt>, count: number) {
+  const c = m.contours!;
+  for (const { index, turns, carrier } of group) {
+    if (index === -1) {
+      c.carriers[carrier] = turns[count]!;
+      if (carrier === m.pose.active) c.actor = c.carriers[carrier]!;
+    } else c.loads[index] = turns[count]!;
+  }
+}
+export function projectKnownOrientation(m: HandleStudy, pattern: string) {
+  const known = m.contours!.turns?.find((t) => t.pattern === pattern);
+  const group = participantsAt(m, pattern);
+  if (!known || !group.length) return false;
+  applyOrientation(m, group, known.count);
+  return true;
+}
 export function recordTurn(m: HandleStudy, q: OrientationTrial, rows: NativeRows, after: string) {
   const c = m.contours!,
     answer = turnReturn(m, q, rows, after);
@@ -232,12 +248,7 @@ export function recordTurn(m: HandleStudy, q: OrientationTrial, rows: NativeRows
   c.turns = (c.turns ?? []).filter((t) => t.pattern !== q.pattern);
   if (result.count) {
     c.turns.push({ pattern: q.pattern, count: result.count, before: m.latest, source: after });
-    for (const { index, turns, carrier } of group) {
-      if (index === -1) {
-        c.carriers[carrier] = turns[result.count]!;
-        if (carrier === m.pose.active) c.actor = c.carriers[carrier]!;
-      } else c.loads[index] = turns[result.count]!;
-    }
+    applyOrientation(m, group, result.count);
     delete c.engaged;
     c.changed = after;
   } else c.tried.push(q.pattern);
