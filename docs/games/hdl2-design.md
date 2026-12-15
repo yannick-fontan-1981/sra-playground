@@ -1,12 +1,16 @@
 # HDL2 — authored level design
 
-Coordinates in this note are zero-based tiles, not pixel inputs. These notes document construction and intended dependencies; they are not runtime hints and contain no replay script. No test campaign, solver campaign, complete level replay, or SIC qualification was run. The rooms received static geometry review. Initial data checks establish twelve 12-character floor rows, floor placement of all objects, distinct bodies, legal initial handles, matching crate/target counts, valid plate/gate association groups, and **exactly two exchange stations in every room**. They do not certify all possible play paths or empirical completion.
+Coordinates in this note are zero-based tiles, not pixel inputs. These notes document construction and dependencies; they are not runtime hints. The first delivery received only static geometry review. At Yannick's explicit request of 15 December 2026, all eight rooms have now been replayed through public commands in one continuous campaign from level 1 to native WIN, without an intermediate reset. The [recorded witnesses](hdl2-witnesses.json) and [execution report](hdl2-feasibility.json) remain separate from production runtime data. See the [feasibility notes](hdl2-feasibility.md).
 
 All four-sided green crates use push handles for Sokoban-style corner preparation. Blue crates start with two opposing drag handles. The final two rooms add three-actor brown transport, directional preparation, and strict ordering. Every level retains white 3×3 goal centers and lateral actor exits from failed compatible crate moves. Pair exchange transports the crate, its handles, and gripping actors as one footprint; orientations do not change.
 
-## 1. The crossing
+## 1. The replacement
 
-One green crate and two actors. The western actor presses magenta `(1,2)`. The other approaches the crate from above and pushes it from `(3,3)` down through gate `(3,6)` to exchange `(3,9)`. The pair delivers crate and pusher to `(9,9)` and `(9,8)` in the disconnected eastern room. The actor circles the crate along the east side, gets below it, and pushes it up to `(9,7)`. The central descending lane and final room both leave clear lateral exits. This introduces a held pressure plate, a floor gate, and an occupied/empty exchange without a written board tutorial.
+Two green crates and two actors. Actor `a` holds the magenta plate `(2,2)`. Actor `b` reaches `(3,6)` and pulls the second crate, initially at `(3,7)`, north to `(3,2)` through the gate. This crate has four pull handles. Actor `a` then steps left to `(1,2)`, pulling the crate onto the plate in the same transaction that releases their own weight. The plate is also that crate's target, so it can remain there while both actors leave the upper chamber.
+
+The executed witness shows the replacement after command 13 and both actors in the lower room after command 32. Actor `b` releases the adjacent cargo handle before Space, then travels alone from exchange `(3,9)` to `(9,9)` at command 34. The other actor pushes the cargo, initially `(4,9)`, left onto the exchange, transports it with its pusher, and delivers it to `(9,7)`. Both targets are filled at command 52. The pressure circuit remains visible around the white 3×3 goal mark on the parked weight.
+
+The original layout could earn its single crate credit in 23 commands while leaving an actor on the plate. That did not demonstrate the intended release and solo exchange; the replacement crate now makes that intended sequence executable.
 
 ## 2. Two weights
 

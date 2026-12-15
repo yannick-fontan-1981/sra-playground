@@ -2,7 +2,7 @@
 const levels = [
   {
     "id": "HDL2-01",
-    "title": "The crossing",
+    "title": "The replacement",
     "floor": [
       "############",
       "#.....######",
@@ -33,8 +33,8 @@ const levels = [
       {
         "id": "g1",
         "color": "green",
-        "x": 3,
-        "y": 3,
+        "x": 4,
+        "y": 9,
         "handles": [
           {
             "side": "N",
@@ -53,6 +53,30 @@ const levels = [
             "type": "push"
           }
         ]
+      },
+      {
+        "id": "g2",
+        "color": "green",
+        "x": 3,
+        "y": 7,
+        "handles": [
+          {
+            "side": "N",
+            "type": "pull"
+          },
+          {
+            "side": "E",
+            "type": "pull"
+          },
+          {
+            "side": "S",
+            "type": "pull"
+          },
+          {
+            "side": "W",
+            "type": "pull"
+          }
+        ]
       }
     ],
     "targets": [
@@ -60,11 +84,16 @@ const levels = [
         "color": "green",
         "x": 9,
         "y": 7
+      },
+      {
+        "color": "green",
+        "x": 2,
+        "y": 2
       }
     ],
     "plates": [
       {
-        "x": 1,
+        "x": 2,
         "y": 2,
         "color": 6
       }
