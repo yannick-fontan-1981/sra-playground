@@ -1,5 +1,7 @@
 import { populationClarityChoice, populationUnconfirmedColors, populationPlacementReturnFocus, measurePopulationPlacementReturn, readPopulationPlacementReturn, type PopulationPlacementIntent } from './population-placement-clarity.ts';
 import { maximumInjectiveMatching } from '../logos-engine/v5-reference-population-calculus.ts';
+import { placementCorrection } from './correction-readers.ts';
+import { forecastCorrection, reviewCorrection, type Correction } from './inner-voice-correction.ts';
 import { composeVacancyMoves } from './vacancy-composition.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -42,7 +44,7 @@ type PlacementWitness = { epoch: number; score: number; pitch: number; controls:
 type Choice = { command: NativeCommand; cell: Cell; expected: Cell | null; slot: Cell | null; retainsSlot?: boolean; ordered?: boolean;
   placementOrder?: 'keep_access' | 'move_vacancy';
   inquiry?: { stationary: Cell; mask: number } };
-type Proposal = NativeProposal & { local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
+type Proposal = NativeProposal & { correction?: Correction; local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
 const key = referencePopulationCellKey;
 const supportKey = (cells: readonly Cell[]) => cells.length === 1 ? key(cells[0]!)
   : JSON.stringify([...cells].sort(([row, col], [otherRow, otherCol]) => row - otherRow || col - otherCol));
@@ -545,6 +547,11 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       let move: Choice | null = null, probe: Choice | null = null, pick: Choice | null = null;
       let route: Choice[] = [];
       const ordered = local.ordered?.[0];
+      const problem = ordered && !ordered.inquiry
+        ? placementCorrection(observation.observation_ref, scene.reference_digest, scene.bodies.map(b => b.cell),
+          targets, local.ordered!, remaining) : undefined;
+      const correction = problem && forecastCorrection(problem);
+      if (correction === null) return null;
       if (ordered) {
         if (ordered.command.action_ref === 'ACTION6') {
           pick = ordered;
@@ -640,7 +647,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const point = [choice.command.data.x, choice.command.data.y] as NativePoint;
       const binding = phase === 'select_unplaced_piece'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : undefined;
-      return { status: 'proposed', kind: family, actions, local, choice, strategy: phase, needId: need.id,
+      return { status: 'proposed', kind: family, actions, local, choice, ...(correction ? { correction } : {}), strategy: phase, needId: need.id,
         ...(choice.inquiry?{roleArrangementForecast:{stationary:choice.inquiry.stationary,actor:choice.cell,
           destination:choice.slot,expectedMask:choice.inquiry.mask,reference:scene.reference_digest}}:{}),
         ...(planned.length > 1 ? { route: planned } : {}),
@@ -760,7 +767,10 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       }
       const scene = index > 0 ? measureReferencePopulation(first, proposal.local.scene) as Scene | null : proposal.local.scene;
       const measured = scene && compareMovement(scene, choice.cell, second), expected = choice.expected;
-      const matched = !!measured && (!expected || !!measured.destination && key(measured.destination) === key(expected));
+      const matched = !!measured && (!expected || !!measured.destination && key(measured.destination) === key(expected))
+        && (!proposal.correction || !!reviewCorrection(proposal.correction, index + 1, {
+          source: after.observation_ref, goal: measured.next.reference_digest,
+          present: measured.next.bodies.map(body => key(body.cell)) })?.matched);
       if (matched && proposal.local.support && proposal.local.ordered?.length === index + 1) {
         return { matched: false, seal_prefix: true, reason: 'neighbor_placement_did_not_complete_reference' };
       }

@@ -1,3 +1,5 @@
+import { stackCorrection, stackGoal } from './correction-readers.ts';
+import { forecastCorrection, reviewCorrection, type Correction } from './inner-voice-correction.ts';
 import { supportPriority } from './replacement-use.ts';
 import { stackQuestions, conservedWidth } from './resource-questions.ts';
 import { declaredSupportOrders, planSupportTransfers, measureOrderedSupportScene, measureSupportBand,
@@ -18,7 +20,7 @@ const graph = compileStrategyGraph({ id: 'complete_ordered_support', version: 1,
 }, ['referenceBound']);
 
 type Transfer = { source: number; destination: number; member: MaterialBand; expected: number[][]; remaining: number };
-type TransferProposal = NativeProposal & { transfer: Transfer; scene: OrderedSupportScene; before: NativeRows; key: string; needId: string };
+type TransferProposal = NativeProposal & { correction?: Correction; transfer: Transfer; scene: OrderedSupportScene; before: NativeRows; key: string; needId: string };
 const same = (a: unknown, b: unknown) => v6Canonical(a) === v6Canonical(b);
 
 async function observeCompletedStack(proposal: TransferProposal, index: number, before: NativeObservation,
@@ -100,6 +102,9 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const placement = receiving === undefined ? `support ${destination + 1} is empty`
         : `the exposed piece on support ${destination + 1} is wider (${receiving} pixels)`;
       const transfers = result.selected!.plan.steps;
+      const problem = stackCorrection(ref, scene.configuration, scene.target, transfers, remaining);
+      const correction = problem && forecastCorrection(problem);
+      if (correction === null) return null;
       const nextTransfer = transfers[1];
       const freesNext = nextTransfer?.source_support_index === source
         ? ` This exposes the ${nextTransfer.extent}-pixel piece on support ${source + 1} for the next transfer.` : '';
@@ -122,7 +127,7 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         point_binding: await ObservedInputDomain.makeLocusWitness(observation, rows, [action.data.x!, action.data.y!],
           { reason: label, evidence: proof }),
       })));
-      return { status: 'proposed', kind: supportTransferId, actions, steps, resources, ...(priority ? { priority } : {}), key, scene, before: rows, needId: need.id,
+      return { status: 'proposed', kind: supportTransferId, actions, steps, resources, ...(correction ? { correction } : {}), ...(priority ? { priority } : {}), key, scene, before: rows, needId: need.id,
         transfer: { source, destination, member, expected, remaining: transfers.length },
         support_plan: { member, destination: scene.structural_supports[destination], scene: { target: scene.target } },
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -144,7 +149,13 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         return { matched: null, seal_prefix: true, reason: 'official_boundary',
           ...(after.levels_completed > before.levels_completed ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
-      const matched = await check(proposal, index, rows);
+      let preserved = true;
+      const measured = await check(proposal, index, rows, current => {
+        if (proposal.correction) preserved = !!reviewCorrection(proposal.correction, index + 1, {
+          source: after.observation_ref, goal: stackGoal(current.target, current.configuration),
+          present: current.configuration[current.target]!.map(String) })?.matched;
+      });
+      const matched = measured && preserved;
       // The prefix remains open on selection. Publish that measurement here,
       // before the placement can be admitted and independently of its result.
       return { matched, seal_prefix: !matched || index === 1, reason: index === 0 ? 'check_transfer_selection' : 'check_ordered_transfer',
