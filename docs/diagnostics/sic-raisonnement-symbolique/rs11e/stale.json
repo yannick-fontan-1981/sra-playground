@@ -1,0 +1,32 @@
+[
+  {
+    "n": 33,
+    "site": 388,
+    "event": "closing",
+    "at": 578,
+    "raw": "7/11/14",
+    "remaining": "7/11",
+    "removed": 2,
+    "retained": 7
+  },
+  {
+    "n": 33,
+    "site": 389,
+    "event": "closing",
+    "at": 578,
+    "raw": "7/11/14",
+    "remaining": "7/11",
+    "removed": 2,
+    "retained": 7
+  },
+  {
+    "n": 33,
+    "site": 390,
+    "event": "closing",
+    "at": 578,
+    "raw": "7/11/14",
+    "remaining": "7/11",
+    "removed": 2,
+    "retained": 7
+  }
+]

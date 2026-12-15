@@ -1,0 +1,197 @@
+[
+  {
+    "game": "SS15",
+    "level": 4,
+    "subject": "142",
+    "observed": "turn"
+  },
+  {
+    "game": "SS10",
+    "level": 2,
+    "preparation": "occupy/0",
+    "contrast": true,
+    "retained": [
+      "all/1",
+      "all/0/1"
+    ]
+  },
+  {
+    "game": "SS10",
+    "level": 2,
+    "preparation": "occupy/1",
+    "contrast": false,
+    "retained": [
+      "all/1",
+      "all/0/1"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 393,
+    "active": [
+      324
+    ],
+    "retained": [
+      "all/130",
+      "all/130/324"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 393,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 393,
+    "active": [
+      130
+    ],
+    "retained": [
+      "all/130/324"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 393,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 393,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 393,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 1039,
+    "active": [
+      272,
+      322
+    ],
+    "retained": [
+      "all/334",
+      "all/272/334",
+      "all/322/334",
+      "all/272/322/334"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 1039,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 1039,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 1039,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 1039,
+    "active": [
+      322,
+      334
+    ],
+    "retained": [
+      "all/272/334",
+      "all/272/322/334"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "cell": 1039,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 5,
+    "cell": 516,
+    "active": [
+      328
+    ],
+    "retained": [
+      "all/330",
+      "all/328/330"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 5,
+    "cell": 516,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 5,
+    "cell": 516,
+    "active": [
+      330
+    ],
+    "retained": [
+      "all/328/330"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 5,
+    "cell": 516,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 5,
+    "cell": 653,
+    "active": [
+      328
+    ],
+    "retained": [
+      "all/330",
+      "all/328/330"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 5,
+    "cell": 653,
+    "distinguish": false
+  },
+  {
+    "game": "SS15",
+    "level": 5,
+    "cell": 653,
+    "active": [
+      330
+    ],
+    "retained": [
+      "all/328/330"
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 5,
+    "cell": 653,
+    "distinguish": false
+  }
+]

@@ -1,0 +1,949 @@
+{
+  "actions": [
+    {
+      "n": 1,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        202,
+        201
+      ],
+      "motion": "-1,1/-1,1:in"
+    },
+    {
+      "n": 2,
+      "action": "ACTION6",
+      "point": {
+        "x": 14,
+        "y": 38
+      },
+      "origins": [
+        203,
+        202
+      ]
+    },
+    {
+      "n": 3,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        204,
+        201
+      ],
+      "motion": "-1,1/-1,1:in"
+    },
+    {
+      "n": 4,
+      "action": "ACTION6",
+      "point": {
+        "x": 9,
+        "y": 18
+      },
+      "origins": [
+        202,
+        205,
+        204,
+        203
+      ]
+    },
+    {
+      "n": 5,
+      "action": "ACTION4",
+      "point": {},
+      "origins": [
+        199,
+        202,
+        206,
+        204,
+        203,
+        205
+      ],
+      "motion": "-1,1/-1,1:side"
+    },
+    {
+      "n": 6,
+      "action": "ACTION4",
+      "point": {},
+      "origins": [
+        202,
+        207,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 7,
+      "action": "ACTION4",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        208,
+        204,
+        203,
+        205
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 8,
+      "action": "ACTION4",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        209,
+        204,
+        203,
+        205
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 9,
+      "action": "ACTION5",
+      "point": {},
+      "origins": [
+        202,
+        210,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 10,
+      "action": "ACTION6",
+      "point": {
+        "x": 14,
+        "y": 43
+      },
+      "origins": [
+        205,
+        202,
+        211,
+        204,
+        203
+      ]
+    },
+    {
+      "n": 11,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        167,
+        205,
+        202,
+        212,
+        204,
+        203
+      ],
+      "motion": "-1,1/-1,1:out"
+    },
+    {
+      "n": 12,
+      "action": "ACTION6",
+      "point": {
+        "x": 29,
+        "y": 18
+      },
+      "origins": [
+        202,
+        213,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 13,
+      "action": "ACTION3",
+      "point": {},
+      "origins": [
+        202,
+        214,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 14,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        202,
+        215,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 15,
+      "action": "ACTION6",
+      "point": {
+        "x": 29,
+        "y": 28
+      },
+      "origins": [
+        202,
+        216,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 16,
+      "action": "ACTION4",
+      "point": {},
+      "origins": [
+        202,
+        217,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 17,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        202,
+        218,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 18,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        219,
+        204,
+        203,
+        205,
+        211
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 19,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        220,
+        204,
+        203,
+        205,
+        211
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 20,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        221,
+        204,
+        203,
+        205,
+        211
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 21,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        222,
+        204,
+        203,
+        205,
+        211
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 22,
+      "action": "ACTION5",
+      "point": {},
+      "origins": [
+        23,
+        41,
+        202,
+        223,
+        204,
+        203,
+        205,
+        211
+      ]
+    },
+    {
+      "n": 23,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        224,
+        204,
+        203,
+        205,
+        211
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 24,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        225,
+        204,
+        203,
+        205,
+        211
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 25,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        226,
+        204,
+        203,
+        205,
+        211,
+        213
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 26,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        227,
+        204,
+        203,
+        205,
+        211
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 27,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        184,
+        202,
+        228,
+        204,
+        203,
+        205,
+        211
+      ],
+      "motion": "0/0:side:group/2"
+    },
+    {
+      "n": 28,
+      "action": "ACTION6",
+      "point": {
+        "x": 14,
+        "y": 38
+      },
+      "origins": [
+        202,
+        229,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 29,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        202,
+        230,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 30,
+      "action": "ACTION3",
+      "point": {},
+      "origins": [
+        199,
+        202,
+        231,
+        204,
+        203,
+        205
+      ],
+      "motion": "-1,1/-1,1:side"
+    },
+    {
+      "n": 31,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        202,
+        232,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 32,
+      "action": "ACTION4",
+      "point": {},
+      "origins": [
+        201,
+        202,
+        233,
+        204,
+        203,
+        205
+      ],
+      "motion": "-1,1/-1,1:in"
+    },
+    {
+      "n": 33,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        199,
+        202,
+        234,
+        204,
+        203,
+        205
+      ],
+      "motion": "-1,1/-1,1:side"
+    },
+    {
+      "n": 34,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        202,
+        235,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 35,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        202,
+        236,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 36,
+      "action": "ACTION3",
+      "point": {},
+      "origins": [
+        202,
+        237,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 37,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        202,
+        238,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 38,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        202,
+        239,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 39,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        202,
+        240,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 40,
+      "action": "ACTION4",
+      "point": {},
+      "origins": [
+        199,
+        202,
+        241,
+        204,
+        203,
+        205
+      ],
+      "motion": "-1,1/-1,1:side"
+    },
+    {
+      "n": 41,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        202,
+        242,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 42,
+      "action": "ACTION1",
+      "point": {},
+      "origins": [
+        199,
+        202,
+        243,
+        204,
+        203,
+        205
+      ],
+      "motion": "-1,1/-1,1:side"
+    },
+    {
+      "n": 43,
+      "action": "ACTION3",
+      "point": {},
+      "origins": [
+        202,
+        244,
+        204,
+        203,
+        205
+      ]
+    },
+    {
+      "n": 44,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        201,
+        202,
+        245,
+        204,
+        203,
+        205
+      ],
+      "motion": "-1,1/-1,1:in"
+    },
+    {
+      "n": 45,
+      "action": "ACTION2",
+      "point": {},
+      "origins": [
+        201,
+        202,
+        246,
+        204,
+        203,
+        205
+      ],
+      "motion": "-1,1/-1,1:in"
+    }
+  ],
+  "checks": [
+    {
+      "n": 1,
+      "subject": "outline/257",
+      "alternatives": [
+        {
+          "model": "target",
+          "values": [
+            "outline"
+          ]
+        },
+        {
+          "model": "decoration",
+          "values": [
+            "floor"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "subject": "occupant/450",
+      "alternatives": [
+        {
+          "model": "actor",
+          "values": [
+            "selected"
+          ]
+        },
+        {
+          "model": "pattern",
+          "values": [
+            "unchanged"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "subject": "backing/450",
+      "alternatives": [
+        {
+          "model": "stationary",
+          "values": [
+            "pattern"
+          ]
+        },
+        {
+          "model": "carried",
+          "values": [
+            "floor"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "subject": "contacts/261",
+      "alternatives": [
+        {
+          "model": "reconfigured",
+          "values": [
+            "changed"
+          ]
+        },
+        {
+          "model": "inert",
+          "values": [
+            "stable"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "subject": "1,516,518,450,-1,129,517,578>1,520,522,450,-1,129,521,578",
+      "alternatives": [
+        {
+          "model": "movement",
+          "values": [
+            "movement"
+          ]
+        },
+        {
+          "model": "blocked",
+          "values": [
+            "blocked"
+          ]
+        }
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "n": 3,
+      "affected": [
+        {
+          "site": 328,
+          "held": [
+            450
+          ],
+          "open": false
+        },
+        {
+          "site": 329,
+          "held": [
+            450
+          ],
+          "open": false
+        },
+        {
+          "site": 330,
+          "held": [
+            450
+          ],
+          "open": false
+        },
+        {
+          "site": 388,
+          "held": [
+            129,
+            578
+          ],
+          "open": true
+        },
+        {
+          "site": 389,
+          "held": [
+            129,
+            578
+          ],
+          "open": true
+        },
+        {
+          "site": 390,
+          "held": [
+            129,
+            578
+          ],
+          "open": true
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "affected": [
+        {
+          "site": 328,
+          "held": [
+            450
+          ],
+          "open": true
+        },
+        {
+          "site": 329,
+          "held": [
+            450
+          ],
+          "open": true
+        },
+        {
+          "site": 330,
+          "held": [
+            450
+          ],
+          "open": true
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "affected": [
+        {
+          "site": 328,
+          "held": [
+            450
+          ],
+          "open": false
+        },
+        {
+          "site": 329,
+          "held": [
+            450
+          ],
+          "open": false
+        },
+        {
+          "site": 330,
+          "held": [
+            450
+          ],
+          "open": false
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "affected": [
+        {
+          "site": 328,
+          "held": [
+            450
+          ],
+          "open": true
+        },
+        {
+          "site": 329,
+          "held": [
+            450
+          ],
+          "open": true
+        },
+        {
+          "site": 330,
+          "held": [
+            450
+          ],
+          "open": true
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "affected": [
+        {
+          "site": 328,
+          "held": [
+            450
+          ],
+          "open": false
+        },
+        {
+          "site": 329,
+          "held": [
+            450
+          ],
+          "open": false
+        },
+        {
+          "site": 330,
+          "held": [
+            450
+          ],
+          "open": false
+        }
+      ]
+    }
+  ],
+  "hidden": [
+    {
+      "n": 1,
+      "unknown": [
+        {
+          "model": "target",
+          "values": [
+            "outline"
+          ],
+          "status": "unknown"
+        },
+        {
+          "model": "decoration",
+          "values": [
+            "floor"
+          ],
+          "status": "unknown"
+        }
+      ],
+      "counter": "decoration"
+    },
+    {
+      "n": 2,
+      "unknown": [
+        {
+          "model": "actor",
+          "values": [
+            "selected"
+          ],
+          "status": "unknown"
+        },
+        {
+          "model": "pattern",
+          "values": [
+            "unchanged"
+          ],
+          "status": "unknown"
+        }
+      ],
+      "counter": "pattern"
+    },
+    {
+      "n": 3,
+      "unknown": [
+        {
+          "model": "stationary",
+          "values": [
+            "pattern"
+          ],
+          "status": "unknown"
+        },
+        {
+          "model": "carried",
+          "values": [
+            "floor"
+          ],
+          "status": "unknown"
+        }
+      ],
+      "counter": "carried"
+    }
+  ],
+  "blocked": [
+    [
+      19,
+      388
+    ],
+    [
+      19,
+      389
+    ],
+    [
+      19,
+      390
+    ],
+    [
+      25,
+      328
+    ],
+    [
+      25,
+      329
+    ],
+    [
+      25,
+      330
+    ]
+  ],
+  "readings": [
+    "target",
+    "actor",
+    "stationary",
+    "reconfigured"
+  ]
+}

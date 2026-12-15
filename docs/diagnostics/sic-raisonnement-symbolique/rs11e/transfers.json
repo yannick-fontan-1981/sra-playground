@@ -1,0 +1,363 @@
+[
+  {
+    "name": "quarter",
+    "events": {
+      "firstPush": [
+        1,
+        "ACTION4"
+      ],
+      "transport": 22
+    },
+    "commands": [
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 24,
+          "y": 13
+        }
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 44,
+          "y": 8
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION5"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 19,
+          "y": 13
+        }
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 44,
+          "y": 28
+        }
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 34,
+          "y": 28
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION5"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 24,
+          "y": 13
+        }
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      }
+    ],
+    "verified": true,
+    "verdicts": [
+      "target",
+      "actor",
+      "stationary",
+      "reconfigured"
+    ],
+    "turns": [
+      1,
+      3
+    ]
+  },
+  {
+    "name": "half",
+    "events": {
+      "firstPush": [
+        1,
+        "ACTION2"
+      ],
+      "transport": 22
+    },
+    "commands": [
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 23
+        }
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 54,
+          "y": 43
+        }
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION5"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 18
+        }
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 34,
+          "y": 33
+        }
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 34,
+          "y": 43
+        }
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION5"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 23
+        }
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION3"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION2"
+      },
+      {
+        "id": "ACTION4"
+      },
+      {
+        "id": "ACTION1"
+      },
+      {
+        "id": "ACTION1"
+      }
+    ],
+    "verified": true,
+    "verdicts": [
+      "target",
+      "actor",
+      "stationary",
+      "reconfigured"
+    ],
+    "turns": [
+      1,
+      3
+    ]
+  }
+]
