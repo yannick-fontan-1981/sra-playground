@@ -1,4 +1,5 @@
-import { trackedPrediction } from './tracked-choice.ts';
+import { trackedPixel, trackedPrediction } from './tracked-choice.ts';
+import type { RetreatTrial } from './tracked-reactions.ts';
 import { branchStepExplanation, type BranchAlignmentFacts } from './choice-branch-alignment-rationale.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, noun, pair, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
@@ -344,6 +345,7 @@ export function cuePreparationChoice(facts: {
 }
 
 export function reactiveApproachChoice(facts: {
+  retreat?: RetreatTrial;
   kind: 'sampled' | 'chase' | 'grip' | 'tracked'; mechanism: string; verified: boolean; contact: boolean;
   beforePeers: number; afterPeers: number; routeLength: number | null; alternatives: number; rejected: number;
   held: boolean; projectedHeld: boolean; blocksRetreat: boolean; freeExits: number | null; occupiedExits: number | null;
@@ -380,6 +382,15 @@ export function reactiveApproachChoice(facts: {
     action('have', { subject: n('arrangement', 'projected'), object: c('occurrence', facts.visits, 'earlier') }))
     : action('support', { subject: n(facts.verified ? 'pattern' : 'hypothesis', facts.verified ? 'measured' : 'current'), object: n('route', 'shortest') });
   const projection = trackedPrediction(facts);
+  const t = facts.retreat;
+  if (t?.comparison.selected.distinguishes && t.comparison.default !== t.forecast.input) {
+    cause = list(
+      action('predict', { subject: c('model', 2), object: n('position', 'same'),
+        destination: { preposition: 'with', term: n('inputValue', 'other') } }),
+      action('predict', { subject: n('model', 'conditional'), object: trackedPixel(t.forecast.conditional[0]!) }),
+      action('predict', { subject: n('model', 'autonomous'), object: trackedPixel(t.forecast.independent[0]!) }),
+      check(action('reach', { subject: n('target', 'moving'), object: trackedPixel(t.forecast.conditional[0]!) })));
+  }
   return choiceRationale('reactive-target.response-hypotheses-and-contact-prerequisites.v1', projection?.why ?? list(cause,
     facts.kind !== 'sampled' && facts.routeLength !== null && action('reach', { subject: n('route', 'modeled'), object: facts.kind === 'grip' ? c('sprite', facts.beforePeers, 'remaining') : n(facts.routeGoal === 'probe' ? 'test' : 'contact'),
       extent: c('command', facts.routeLength), tense: 'may' }),

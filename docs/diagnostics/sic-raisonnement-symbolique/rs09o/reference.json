@@ -1,0 +1,1062 @@
+[
+  {
+    "order": 1,
+    "depth": 17,
+    "independent": [
+      "23,22",
+      "28,17"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "23,22",
+          "28,17"
+        ],
+        "disjoint": false,
+        "certain": false,
+        "consistent": true
+      }
+    ],
+    "observed": "28,17",
+    "actorMatched": true
+  },
+  {
+    "order": 2,
+    "depth": 16,
+    "independent": [
+      "33,17"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "28,12",
+          "33,17"
+        ],
+        "disjoint": false,
+        "certain": false,
+        "consistent": true
+      }
+    ],
+    "observed": "28,12",
+    "actorMatched": true
+  },
+  {
+    "order": 3,
+    "depth": 15,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 4,
+    "depth": 14,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 5,
+    "depth": 13,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 6,
+    "depth": 12,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION4",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 7,
+    "depth": 11,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION4",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 8,
+    "depth": 10,
+    "independent": [
+      "33,12"
+    ],
+    "options": [],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 9,
+    "depth": 9,
+    "independent": [
+      "33,12"
+    ],
+    "options": [],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 10,
+    "depth": 8,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 11,
+    "depth": 7,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 12,
+    "depth": 6,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      },
+      {
+        "id": "ACTION4",
+        "selected": false,
+        "reply": [
+          "28,12"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 13,
+    "depth": 5,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION4",
+        "selected": true,
+        "reply": [
+          "28,12"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "28,12",
+    "actorMatched": true
+  },
+  {
+    "order": 14,
+    "depth": 4,
+    "independent": [
+      "23,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "23,12",
+          "28,17"
+        ],
+        "disjoint": false,
+        "certain": false,
+        "consistent": true
+      },
+      {
+        "id": "ACTION3",
+        "selected": false,
+        "reply": [
+          "23,12",
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": false,
+        "consistent": true
+      }
+    ],
+    "observed": "28,17",
+    "actorMatched": true
+  },
+  {
+    "order": 15,
+    "depth": 7,
+    "independent": [
+      "28,22"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "28,12"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "28,12",
+    "actorMatched": true
+  },
+  {
+    "order": 16,
+    "depth": 6,
+    "independent": [
+      "23,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "23,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "23,12",
+    "actorMatched": true
+  },
+  {
+    "order": 17,
+    "depth": 5,
+    "independent": [
+      "18,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "18,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": false
+      },
+      {
+        "id": "ACTION3",
+        "selected": false,
+        "reply": [
+          "18,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": false
+      }
+    ],
+    "observed": "18,12",
+    "actorMatched": true
+  },
+  {
+    "order": 18,
+    "depth": 6,
+    "independent": [
+      "18,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "18,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "18,12",
+    "actorMatched": true
+  },
+  {
+    "order": 19,
+    "depth": 5,
+    "independent": [
+      "18,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "18,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "18,12",
+    "actorMatched": true
+  },
+  {
+    "order": 20,
+    "depth": 4,
+    "independent": [
+      "18,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "23,12"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "23,12",
+    "actorMatched": true
+  },
+  {
+    "order": 21,
+    "depth": 3,
+    "independent": [
+      "28,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "28,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": false
+      },
+      {
+        "id": "ACTION4",
+        "selected": false,
+        "reply": [
+          "28,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": false
+      }
+    ],
+    "observed": "28,12",
+    "actorMatched": true
+  },
+  {
+    "order": 22,
+    "depth": 10,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      },
+      {
+        "id": "ACTION4",
+        "selected": false,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 23,
+    "depth": 9,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      },
+      {
+        "id": "ACTION4",
+        "selected": false,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 24,
+    "depth": 8,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION4",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 25,
+    "depth": 7,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION4",
+        "selected": true,
+        "reply": [
+          "33,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,12",
+    "actorMatched": true
+  },
+  {
+    "order": 26,
+    "depth": 6,
+    "independent": [
+      "33,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION4",
+        "selected": true,
+        "reply": [
+          "28,12"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "28,12",
+    "actorMatched": true
+  },
+  {
+    "order": 27,
+    "depth": 5,
+    "independent": [
+      "23,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "23,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "23,12",
+    "actorMatched": true
+  },
+  {
+    "order": 28,
+    "depth": 4,
+    "independent": [
+      "18,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "23,17"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": false
+      },
+      {
+        "id": "ACTION3",
+        "selected": false,
+        "reply": [
+          "18,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": false
+      }
+    ],
+    "observed": "23,17",
+    "actorMatched": true
+  },
+  {
+    "order": 29,
+    "depth": 30,
+    "independent": [
+      "23,22"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "23,22"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "23,22",
+    "actorMatched": true
+  },
+  {
+    "order": 30,
+    "depth": 29,
+    "independent": [
+      "18,22"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "28,22"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "28,22",
+    "actorMatched": true
+  },
+  {
+    "order": 31,
+    "depth": 28,
+    "independent": [
+      "33,22"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "33,22"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      },
+      {
+        "id": "ACTION4",
+        "selected": false,
+        "reply": [
+          "33,22"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,22",
+    "actorMatched": true
+  },
+  {
+    "order": 32,
+    "depth": 27,
+    "independent": [
+      "33,22"
+    ],
+    "options": [
+      {
+        "id": "ACTION4",
+        "selected": true,
+        "reply": [
+          "33,22"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "33,22",
+    "actorMatched": true
+  },
+  {
+    "order": 33,
+    "depth": 26,
+    "independent": [
+      "33,22"
+    ],
+    "options": [
+      {
+        "id": "ACTION4",
+        "selected": true,
+        "reply": [
+          "28,22"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "28,22",
+    "actorMatched": true
+  },
+  {
+    "order": 34,
+    "depth": 25,
+    "independent": [
+      "28,27"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "28,27"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      },
+      {
+        "id": "ACTION2",
+        "selected": false,
+        "reply": [
+          "28,17"
+        ],
+        "disjoint": true,
+        "certain": true,
+        "consistent": false
+      }
+    ],
+    "observed": "28,27",
+    "actorMatched": true
+  },
+  {
+    "order": 35,
+    "depth": 24,
+    "independent": [
+      "28,32"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "28,32"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "28,32",
+    "actorMatched": true
+  },
+  {
+    "order": 36,
+    "depth": 23,
+    "independent": [
+      "23,32"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "23,32"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "23,32",
+    "actorMatched": true
+  },
+  {
+    "order": 37,
+    "depth": 22,
+    "independent": [
+      "18,32"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "18,32"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": false
+      }
+    ],
+    "observed": "18,32",
+    "actorMatched": true
+  },
+  {
+    "order": 38,
+    "depth": 21,
+    "independent": [
+      "13,32"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "13,32"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "13,32",
+    "actorMatched": true
+  },
+  {
+    "order": 39,
+    "depth": 20,
+    "independent": [
+      "8,32"
+    ],
+    "options": [
+      {
+        "id": "ACTION2",
+        "selected": true,
+        "reply": [
+          "8,32"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "8,32",
+    "actorMatched": true
+  },
+  {
+    "order": 40,
+    "depth": 19,
+    "independent": [
+      "8,27"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "8,27"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": false
+      }
+    ],
+    "observed": "8,27",
+    "actorMatched": true
+  },
+  {
+    "order": 41,
+    "depth": 8,
+    "independent": [
+      "8,22"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "8,22"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "8,22",
+    "actorMatched": true
+  },
+  {
+    "order": 42,
+    "depth": 7,
+    "independent": [
+      "8,17"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "8,17"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "8,17",
+    "actorMatched": true
+  },
+  {
+    "order": 43,
+    "depth": 6,
+    "independent": [
+      "8,12"
+    ],
+    "options": [
+      {
+        "id": "ACTION3",
+        "selected": true,
+        "reply": [
+          "8,12"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "8,12",
+    "actorMatched": true
+  },
+  {
+    "order": 44,
+    "depth": 5,
+    "independent": [
+      "8,7"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "8,7"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "8,7",
+    "actorMatched": true
+  },
+  {
+    "order": 45,
+    "depth": 4,
+    "independent": [
+      "8,7"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "8,7"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "8,7",
+    "actorMatched": true
+  },
+  {
+    "order": 46,
+    "depth": 3,
+    "independent": [
+      "8,7"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "8,7"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "8,7",
+    "actorMatched": true
+  },
+  {
+    "order": 47,
+    "depth": 2,
+    "independent": [
+      "8,7"
+    ],
+    "options": [
+      {
+        "id": "ACTION1",
+        "selected": true,
+        "reply": [
+          "8,7"
+        ],
+        "disjoint": false,
+        "certain": true,
+        "consistent": true
+      }
+    ],
+    "observed": "8,7",
+    "actorMatched": true
+  }
+]

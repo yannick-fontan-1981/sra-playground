@@ -58,6 +58,21 @@ test('P09 only counts the intervention once, with an unchanged choice attributio
   assert.equal(result.decisions[0]?.result, 'matched');
   assert.equal(d.report().at(-1)?.credit, false);
 });
+test('P09 keeps a justified suffix without counting it as a second trial', () => {
+  const base = proposal(),
+    d = new DecisionPhases();
+  const p = {
+    ...base,
+    phasePlan: phasePlan(who, 'o1', 'o1', ['o1'], base.actions, [purpose[0]!, purpose[2]!, null]),
+  };
+  for (let i = 0; i < p.actions.length; i++) play(d, p, i);
+  assert.deepEqual(
+    d.report().map((row) => row.phase),
+    ['selection', 'intervention'],
+  );
+  assert.equal(phasePlan(who, 'o1', 'o1', ['o1'], p.actions, [purpose[0]!, null, purpose[2]!]), undefined);
+});
+
 test('P09 rejects a different owner, intent, source, missing proof, displaced click or excess suffix', () => {
   const p = proposal();
   for (const other of [

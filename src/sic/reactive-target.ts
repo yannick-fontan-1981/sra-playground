@@ -1,3 +1,5 @@
+import { chooseRetreat, forecastRetreat, reviewRetreat, type RetreatTrial } from './tracked-reactions.ts';
+import { phasePlan } from './decision-phases.ts';
 import { reactiveApproachChoice } from './choice-motion-rationales.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import {newPreviewLearning,visualLayout} from './witnessed-preview-transfer.ts';
@@ -33,6 +35,7 @@ type Return = Pair & { evidence: string };
 type Hypothesis = { order: Direction[]; matches: number };
 type ReactionRevision = { observationRef: string; explanation: string; facts?: { predicted: Pair; observed: Pair; actorMatched: boolean; competingOrders: number } };
 type Memory = { epoch: number; layout: Layout; edges: Record<string, Return>; visits: Record<string, number>;
+  lastTest?: { at: string; after: string; input: string; verdict: ReturnType<typeof reviewRetreat> };
   hypotheses: Hypothesis[]; refs: string[]; count: number; reactionRevision?: ReactionRevision | null };
 type Plan = { input: Input; target: Pair; condition: 'contact' | 'route' | 'probe' };
 type Leg = { from: Pair; plan: Plan; previous: Leg | null };
@@ -46,6 +49,7 @@ type GripMemory = { epoch: number; terrain: GripTerrain; at?: GripState; heldInk
   plan: GripLeg[]; blocked: boolean };
 type GripPlan = { local: GripMemory; observed: GripState; legs: GripLeg[] };
 type Proposal = NativeProposal & ({ local: Memory; at: Pair; plan: Plan; needId: string; crowd?: never; grip?: never; sampled?:never;
+  comparisons?: (RetreatTrial | undefined)[]; testedObstacle?: number;
   walk?: { from: Pair; plan: Plan; predicted: PursuitState }[]; obstacle?: number }
   | { crowd: CrowdPlan; needId: string; grip?: never; sampled?:never } | { grip: GripPlan; needId: string; crowd?: never; sampled?:never }
   | {sampled:PursuitChoice;needId:string;crowd?:never;grip?:never;walk?:never;obstacle?:never;local?:never;at?:never;plan?:never});
@@ -338,7 +342,7 @@ function prediction(layout: Layout, actor: NativePoint, peer: NativePoint, order
 }
 
 type TrackedSelection = { criterion: 'contact_breadth_first' | 'few_moves_and_visits'; score: number | null; depth: number; visits: number; compared: { depth: number; visits: number; score: number; target: Pair }[] };
-function choose(at: Pair, local: Memory): { first: Plan; tail: Leg; selection: TrackedSelection } | null {
+function choose(at: Pair, local: Memory, start?: Input, limit = Infinity): { first: Plan; tail: Leg; selection: TrackedSelection } | null {
   const { layout, edges, visits, hypotheses } = local;
   const queue: { at: Pair; first: Plan | null; depth: number; previous: Leg | null }[] = [{ at, first: null, depth: 0, previous: null }];
   const seen = new Set([pairKey(at)]);
@@ -346,7 +350,9 @@ function choose(at: Pair, local: Memory): { first: Plan; tail: Leg; selection: T
   const compared: TrackedSelection['compared'] = [];
   const order = hypotheses[0]!.order;
   for (const item of queue) {
+    if (item.depth >= limit) break;
     for (const d of inputs) {
+      if (!item.depth && start && d[0] !== start) continue;
       const input = d[0], actor = shift(item.at.actor, d, layout.pitch);
       if (!layout.cells[key(actor)]) continue;
       const returned = edges[edgeKey(item.at, input)];
@@ -368,6 +374,47 @@ function choose(at: Pair, local: Memory): { first: Plan; tail: Leg; selection: T
     }
   }
   return probe ? { first: probe.first, tail: probe.tail, selection: { criterion: 'few_moves_and_visits', score: probe.score, depth: probe.depth, visits: probe.visits, compared } } : null;
+}
+
+
+function legsOf(tail: Leg) {
+  const route: Leg[] = [];
+  for (let leg: Leg | null = tail; leg; leg = leg.previous) route.push(leg);
+  return route.reverse();
+}
+
+// Only replace a modeled first probe by another first probe on a shortest
+// contact route. The route is prepared here, never replanned mid-prefix.
+function compareTrackedStarts(source: string, local: Memory, state: PursuitState,
+  orders: readonly Direction[][], legs: Leg[], index: number, mayChange: boolean) {
+  const { from, plan } = legs[index]!;
+  const input = inputs.find(d => d[0] === plan.input)!;
+  const first = forecastRetreat(source, local.layout, state, orders, input);
+  if (!first) return;
+  const options = [first];
+  const routes = new Map<string, Leg[]>();
+  const remaining = legs.length - index;
+  if (mayChange && plan.condition === 'probe' && legs.at(-1)?.plan.condition === 'contact'
+    && first.test && first.test.conditional === first.test.independent
+    && same(first.conditional[0]!, plan.target.peer) && same(first.actor, plan.target.actor)) {
+    for (const d of inputs) {
+      if (d === input || local.edges[edgeKey(from, d[0])]) continue;
+      const option = forecastRetreat(source, local.layout, state, orders, d);
+      if (!option?.test || option.test.conditional === option.test.independent) continue;
+      const candidate = choose(from, local, d[0], remaining);
+      if (!candidate || candidate.selection.criterion !== 'contact_breadth_first'
+        || candidate.selection.depth + 1 !== remaining || candidate.first.condition !== 'probe'
+        || !same(candidate.first.target.actor, option.actor)
+        || !same(candidate.first.target.peer, option.conditional[0]!)) continue;
+      options.push(option);
+      routes.set(option.input, legsOf(candidate.tail));
+    }
+  }
+  const trial = chooseRetreat(options);
+  if (!trial) return;
+  const replacement = routes.get(trial.forecast.input);
+  if (replacement) legs.splice(index, remaining, ...replacement);
+  return trial;
 }
 
 function leadingReactions(local: Memory, actor: NativePoint, peer: NativePoint) {
@@ -687,12 +734,8 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
       const situation = plan.condition === 'contact' ? 'Test contact with the tracked sprite'
         : plan.condition === 'route' ? 'Reuse a measured movement of both sprites'
           : 'Test how the second sprite reacts to this move and update the route';
-      const action = { action_ref: plan.input, data: {} };
-      const legs: Leg[] = [];
-      if (selected?.first === plan) {
-        for (let leg: Leg | null = selected.tail; leg; leg = leg.previous) legs.push(leg);
-        legs.reverse();
-      }
+      const searched = selected?.first === plan ? selected : null;
+      const legs = searched ? legsOf(searched.tail) : [];
       const training = calibration?.epoch === local.epoch ? calibration : null;
       const orders = training?.orders ?? [];
       const [goalX, goalY] = layout.goals[0]!;
@@ -703,8 +746,12 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         : local.hypotheses.filter(hypothesis => hypothesis.matches === best).map(hypothesis => hypothesis.order);
       let projected = obstacle !== undefined && obstacle !== layout.actor && obstacle !== layout.peer
         ? readPursuitState(rows, layout, obstacle) : null;
-      for (const leg of legs.slice(0, Math.min(remaining, maximumCommittedActions, 100 - local.count))) {
-        if (!projected || leg.plan.condition === 'contact') break;
+      const comparisons: (RetreatTrial | undefined)[] = [];
+      const bound = Math.min(legs.length, remaining, maximumCommittedActions, 100 - local.count);
+      for (let index = 0; index < bound; index++) {
+        if (!projected || legs[index]!.plan.condition === 'contact') break;
+        comparisons[index] = compareTrackedStarts(ref, local, projected, forecasts, legs, index, best >= 2);
+        const leg = legs[index]!;
         const input = inputs.find(direction => direction[0] === leg.plan.input)!;
         const known = local.edges[edgeKey(leg.from, leg.plan.input)] || best >= 2;
         if (!known || projected.obstacles.some(site => same(site, leg.plan.target.actor))) break;
@@ -717,10 +764,22 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
         series.push({ from: leg.from, plan: leg.plan, predicted });
         projected = predicted;
       }
+      plan = legs[0]?.plan ?? plan;
+      const action = { action_ref: plan.input, data: {} };
       const walk = series.length > 1 ? series : undefined;
       const actions = walk?.map(step => ({ action_ref: step.plan.input, data: {} })) ?? [action];
+      const tests = comparisons.slice(0, actions.length);
+      const attribution = tests.some(t => t?.comparison.selected.distinguishes)
+        ? phasePlan(family, ref, ref, [ref], actions, actions.map((_, i) => {
+          const next = tests.slice(i).find(t => t?.comparison.selected.distinguishes);
+          if (!next) return null;
+          return { rules: ['C13'], phase: next === tests[i] ? 'intervention' : 'preparation',
+            question: JSON.stringify(next.comparison.selected.tests) };
+        })) : undefined;
       return {
         status: 'proposed', kind: family, at, plan, local, needId: need.id,
+        ...(tests.some(Boolean) ? { comparisons: tests, testedObstacle: obstacle } : {}),
+        ...(attribution ? { phasePlan: attribution } : {}),
         ...(walk ? { walk, obstacle } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => {
@@ -728,7 +787,7 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
           const revision = index === 0 && local.reactionRevision?.observationRef === ref ? local.reactionRevision : undefined;
           return { action, expected_after: walk?.[index]?.predicted ?? plan.target,
             resolutionExplanation: { ...explainTrackedStep(walk?.[index]?.from ?? at, attempted, local, legs, index, revision),
-              choice: reactiveApproachChoice({ kind: 'tracked', mechanism: selected?.first === plan ? 'search' : 'first_untested', verified: !!exact,
+              choice: reactiveApproachChoice({ kind: 'tracked', mechanism: searched ? 'search' : 'first_untested', verified: !!exact,
                 contact: attempted.condition === 'contact', beforePeers: 1, afterPeers: 1,
                 routeLength: legs.length ? legs.length - index : null, alternatives: forecasts.length, rejected: 0,
                 held: false, projectedHeld: false, blocksRetreat: false, freeExits: null, occupiedExits: null,
@@ -736,11 +795,12 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
                 previousEdge: local.edges[edgeKey(walk?.[index]?.from ?? at, attempted.input)]?.evidence ?? null,
                 revision: revision?.observationRef ?? null, routeGoal: legs.at(-1)?.plan.condition === 'contact' ? 'contact' : legs.length ? 'probe' : null,
                 visits: legs.length ? local.visits[pairKey(legs.at(-1)!.plan.target)] ?? 0 : null,
-                rank: selected?.first === plan ? selected.selection : { criterion: 'first_untested', visitsHere: local.visits[pairKey(at)] ?? 0 },
+                rank: searched ? searched.selection : { criterion: 'first_untested', visitsHere: local.visits[pairKey(at)] ?? 0 },
                 before: walk?.[index]?.from ?? at, projected: attempted.target,
-                forecast: { hypotheses: local.hypotheses, calibratedOrders: orders, revision: revision?.facts ?? null }, milestone: null,
-                selectionScore: selected?.first === plan ? selected.selection.score : null,
-                alternateScore: selected?.first === plan ? selected.selection.compared.filter(candidate => !same(candidate.target.actor, legs.at(-1)?.plan.target.actor ?? at.actor)
+                forecast: { hypotheses: local.hypotheses, calibratedOrders: orders, revision: revision?.facts ?? null },
+                ...(comparisons[index] ? { retreat: comparisons[index] } : {}), milestone: null,
+                selectionScore: searched ? searched.selection.score : null,
+                alternateScore: searched ? searched.selection.compared.filter(candidate => !same(candidate.target.actor, legs.at(-1)?.plan.target.actor ?? at.actor)
                   || !same(candidate.target.peer, legs.at(-1)?.plan.target.peer ?? at.peer))
                   .reduce<number | null>((best, candidate) => best === null || candidate.score < best ? candidate.score : best, null) : null }, evidence) } };
         }),
@@ -901,6 +961,12 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
       calibration = fitReactiveReturns(local, direction, first, second, after.observation_ref, trained);
       const k = edgeKey(at, plan.input), stateKey = pairKey(at);
       const actual = positions(geometricComponents(second), local.layout);
+      const comparison = proposal.comparisons?.[index];
+      const source = proposal.binding?.observation_ref;
+      const verdict = comparison && proposal.testedObstacle !== undefined && typeof source === 'string'
+        ? reviewRetreat(comparison, source, _action.action_ref,
+          readPursuitState(first, local.layout, proposal.testedObstacle),
+          readPursuitState(second, local.layout, proposal.testedObstacle)) : undefined;
       const trial = actual && !local.edges[k] && !same(at.actor, actual.actor) ? actual : null;
       const hypotheses = trial ? local.hypotheses.map(h => ({ ...h, matches: h.matches
         + Number(same(prediction(local.layout, trial.actor, at.peer, h.order), trial.peer)) })).sort((a, b) => b.matches - a.matches) : local.hypotheses;
@@ -915,7 +981,9 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
             ? ' This matched a competing forecast for the same command.' : ''}`
           : `The route expected the controlled piece at ${location(plan.target.actor)}. The piece was observed at ${location(actual.actor)}.`
         : '';
-      memory = { ...local, count: local.count + 1, visits: { ...local.visits, [stateKey]: (local.visits[stateKey] ?? 0) + 1 },
+      memory = { ...local,
+        ...(verdict ? { lastTest: { at: before.observation_ref, after: after.observation_ref, input: plan.input, verdict } } : {}),
+        count: local.count + 1, visits: { ...local.visits, [stateKey]: (local.visits[stateKey] ?? 0) + 1 },
         refs: [...local.refs.slice(-4), after.observation_ref], hypotheses,
         reactionRevision: reason ? { observationRef: after.observation_ref,
           explanation: `${reason} SIC searched again using the observed positions.`,

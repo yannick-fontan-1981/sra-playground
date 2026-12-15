@@ -20,7 +20,8 @@ export type PhasePlan = {
   family: string;
   origin: string;
   proof: string[];
-  steps: (Intent & { command: string })[];
+  // An already justified suffix may continue after the last real test.
+  steps: ((Intent & { command: string }) | null)[];
 };
 type Pending = Intent & {
   at: string;
@@ -58,7 +59,7 @@ export function phasePlan(
   origin: string,
   proof: readonly string[],
   commands: readonly NativeCommand[],
-  steps: readonly Intent[],
+  steps: readonly (Intent | null)[],
 ): PhasePlan | undefined {
   if (
     !source ||
@@ -66,6 +67,8 @@ export function phasePlan(
     !proof.includes(origin) ||
     !commands.length ||
     commands.length !== steps.length ||
+    !steps[0] ||
+    steps.some((step, i) => i > 0 && step && !steps[i - 1]) ||
     commands.length > 16
   )
     return;
@@ -74,7 +77,7 @@ export function phasePlan(
     source,
     origin,
     proof: [...new Set(proof)],
-    steps: steps.map((t, i) => ({ ...t, command: observedCommandKey(commands[i]!) })),
+    steps: steps.map((t, i) => t && { ...t, command: observedCommandKey(commands[i]!) }),
   };
 }
 

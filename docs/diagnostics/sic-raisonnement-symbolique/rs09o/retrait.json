@@ -1,0 +1,109 @@
+[
+  {
+    "order": 12,
+    "active": {
+      "first": "ACTION4",
+      "depth": 6,
+      "trial": {
+        "source": "source",
+        "default": "ACTION1",
+        "selected": {
+          "input": "ACTION4",
+          "tests": [
+            {
+              "source": "source",
+              "input": "ACTION4",
+              "subject": "28,22/33,12/23,7;48,17;33,32;23,37;38,37;18,47;33,47",
+              "conditional": "28,12",
+              "independent": "33,12",
+              "contrast": true
+            }
+          ],
+          "distinguishes": 1
+        },
+        "options": [
+          {
+            "input": "ACTION1",
+            "tests": [
+              {
+                "source": "source",
+                "input": "ACTION1",
+                "subject": "28,22/33,12/23,7;48,17;33,32;23,37;38,37;18,47;33,47",
+                "conditional": "33,12",
+                "independent": "33,12",
+                "contrast": false
+              }
+            ],
+            "distinguishes": 0
+          },
+          {
+            "input": "ACTION4",
+            "tests": [
+              {
+                "source": "source",
+                "input": "ACTION4",
+                "subject": "28,22/33,12/23,7;48,17;33,32;23,37;38,37;18,47;33,47",
+                "conditional": "28,12",
+                "independent": "33,12",
+                "contrast": true
+              }
+            ],
+            "distinguishes": 1
+          }
+        ]
+      }
+    },
+    "cut": {
+      "first": "ACTION1",
+      "depth": 6,
+      "trial": {
+        "source": "source",
+        "default": "ACTION1",
+        "selected": {
+          "input": "ACTION1",
+          "tests": [
+            {
+              "source": "source",
+              "input": "ACTION1",
+              "subject": "28,22/33,12/23,7;48,17;33,32;23,37;38,37;18,47;33,47",
+              "conditional": "33,12",
+              "independent": "33,12",
+              "contrast": false
+            }
+          ],
+          "distinguishes": 0
+        },
+        "options": [
+          {
+            "input": "ACTION1",
+            "tests": [
+              {
+                "source": "source",
+                "input": "ACTION1",
+                "subject": "28,22/33,12/23,7;48,17;33,32;23,37;38,37;18,47;33,47",
+                "conditional": "33,12",
+                "independent": "33,12",
+                "contrast": false
+              }
+            ],
+            "distinguishes": 0
+          },
+          {
+            "input": "ACTION4",
+            "tests": [
+              {
+                "source": "source",
+                "input": "ACTION4",
+                "subject": "28,22/33,12/23,7;48,17;33,32;23,37;38,37;18,47;33,47",
+                "conditional": "28,12",
+                "independent": "33,12",
+                "contrast": false
+              }
+            ],
+            "distinguishes": 0
+          }
+        ]
+      }
+    }
+  }
+]
