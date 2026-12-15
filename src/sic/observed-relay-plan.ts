@@ -1,3 +1,4 @@
+import {pairedMovement} from './inner-voice-paired-movement.ts';
 import { closeParallelTranslation } from './parallel-translation.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 
@@ -285,7 +286,8 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single
           }
           if(target!==undefined){
             if(s.actors.includes(target)?exchange.actor:(s.loads.includes(target)||!!model.sinkingSubjects&&s.subjects?.includes(target))&&exchange.cargo){
-              const exchanged=shift(model,s,new Map([[at,target],[target,at]]));
+              const moves=pairedMovement(at,target,[],[]);
+              const exchanged=moves&&shift(model,s,moves);
               if(exchanged)emit(action,exchanged);
             }
             continue;

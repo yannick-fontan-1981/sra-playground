@@ -31,7 +31,7 @@ import { supervise, bindMotion, groupReturn, type GroupTrial } from './handle-pa
 import type { Clearance } from './inner-voice-occupancy.ts';
 import {
   accessScene,
-  accessPose,
+  accessGuard,
   accessAfter,
   accessPlan,
   recordAccess,
@@ -404,7 +404,7 @@ export function handleGuard(
   ref: string,
   policy: HandlePolicy,
 ) {
-  if (m.access) return accessPose(m, s.before, rows);
+  if (m.access) return accessGuard(m, s, rows);
   if (m.linked) return observedPose(m, s.before, rows);
   const current = read(m, rows, ref, policy);
   if (!current || !matches(current, m, s.before)) return false;

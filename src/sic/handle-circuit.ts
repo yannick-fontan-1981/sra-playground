@@ -87,7 +87,12 @@ export function readCircuit(
 ) {
   if (s.bodies.length !== s.goals.length || s.actors.length < 2) return;
   const pair = s.surfaces;
-  if (pair.length !== 2 || !same(pair[0]!.mask, pair[1]!.mask)) return;
+  if (pair.length !== 2) return;
+  const [first, second] = [pair[0]!, pair[1]!];
+  const sameMark =
+    first.pattern === second.pattern &&
+    first.mask.every((v, i) => first.pattern[i] === '0' || v === second.mask[i]);
+  if (!sameMark) return;
   const reusable =
     transfer &&
     available.includes(transfer.input) &&
@@ -95,6 +100,8 @@ export function readCircuit(
     transfer.subject &&
     transfer.subject !== transfer.cargo &&
     transfer.pattern === pair[0]!.pattern;
+  // Only the foreground is comparable when loads hide both backgrounds.
+  if (!same(first.mask, second.mask) && !(reusable && pair.every((t) => t.concealed !== undefined))) return;
   const g = s.grid,
     d = g.pitch;
   const cells = new Map<number, number[]>();
@@ -112,16 +119,25 @@ export function readCircuit(
   for (const [site, gate] of cells) {
     const wall = gate[mid]!;
     if (wall === g.floor || !inside.every((j) => gate[j] === wall)) continue;
-    if (
-      ![1, 64].some(
-        (k) =>
-          [site + k, site - k].every((n) => cells.get(n)?.every((v) => v === wall)) &&
-          [site + 64 / k, site - 64 / k].every(
-            (n) => s.floor.includes(n) || s.marks.some((t) => t.site === n),
-          ),
-      )
-    )
-      continue;
+    // A door can be a band of contiguous identical cells. Start at a
+    // solid flank and require a second flank beyond the last cell.
+    const spans: number[][] = [];
+    for (const k of [1, 64]) {
+      const solid = (n: number) => cells.get(n)?.every((v) => v === wall);
+      if (!solid(site - k)) continue;
+      const span = [site];
+      let next = site + k;
+      while (cells.has(next) && same(cells.get(next)!, gate)) {
+        span.push(next);
+        next += k;
+      }
+      if (!solid(next)) continue;
+      const ground = (n: number) =>
+        s.floor.includes(n) || s.marks.some((t) => t.site === n) || s.actors.some((t) => t.at === n);
+      if (span.every((n) => ground(n + 64 / k) && ground(n - 64 / k))) spans.push(span);
+    }
+    if (spans.length !== 1) continue;
+    const sites = spans[0]!;
     const palette = [...new Set(rim.map((i) => gate[i]!))].sort((a, b) => a - b);
     if (palette.length < 2 || palette.includes(wall) || palette.includes(g.floor)) continue;
     const hidden: Contact[] = [];
@@ -165,7 +181,7 @@ export function readCircuit(
         if (mask.every((v, i) => pixels[i] === (overlay.get(i) ?? v)) && !controls.includes(n))
           controls.push(n);
       }
-      if (controls.length < 2) continue;
+      if (!controls.length) continue;
       const signature = palette.join('/');
       const link: Access = {
         site,
@@ -174,7 +190,21 @@ export function readCircuit(
         source,
         terrain: { floor: g.floor, wall, rim, visible: inside },
       };
-      if (!controls.every((control) => dependency({ ...link, control }))) continue;
+      if (!controls.every((control) => sites.every((site) => dependency({ ...link, control, site }))))
+        continue;
+      const base = {
+        link,
+        marker: cells.get(s.active)![mid]!,
+        silhouette: indices.filter((i) => cells.get(s.active)![i] === actorInk),
+        button: mask,
+        pair: pair.map((t) => t.at),
+      };
+      const scene = { ...s, floor: [...floor, ...controls] };
+      if (controls.length === 1) {
+        if (reusable) matches.push({ access: { ...base, passage: { sites, transfer } }, hidden, scene });
+        continue;
+      }
+      if (sites.length !== 1) continue;
       const variables = controls.flatMap((n) => [
         ['condition', String(site), String(n)],
         ['variable', String(n)],
@@ -192,14 +222,10 @@ export function readCircuit(
       )
         continue;
       const access: AccessStudy = {
-        link,
-        marker: cells.get(s.active)![mid]!,
-        silhouette: indices.filter((i) => cells.get(s.active)![i] === actorInk),
-        button: mask,
-        pair: pair.map((t) => t.at),
+        ...base,
         circuit: { group, ...(reusable ? { transfer } : {}) },
       };
-      matches.push({ access, hidden, scene: { ...s, floor: [...floor, ...controls] } });
+      matches.push({ access, hidden, scene });
     }
   }
   if (matches.length === 1) return matches[0];
