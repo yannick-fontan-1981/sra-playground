@@ -67,6 +67,7 @@ export function fitTest(
     reason: role,
     alternatives: [
       { model: role, reply: 'effect' },
+      ...(role === 'transform' ? [{ model: 'rotation', reply: 'rotated' }] : []),
       { model: 'independent', reply: 'no-effect' },
     ],
   };

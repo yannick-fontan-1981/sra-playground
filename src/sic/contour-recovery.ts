@@ -54,7 +54,7 @@ export function compareTurnRoutes(
   reset: boolean,
   budget: number,
 ) {
-  const q = step.orientation;
+  const q = step.orientation ?? step.alternate;
   if (
     !q ||
     !m.contours ||

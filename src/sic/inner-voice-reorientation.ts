@@ -42,8 +42,13 @@ export function askOrientation(
   pattern: string,
   sites: number[],
   signatures: string[],
+  local = false,
 ): OrientationTrial | undefined {
-  if (!positions.length || !linkedSites(source, pattern, sites) || !positions.every((p) => sites.includes(p)))
+  if (
+    !positions.length ||
+    (!(local && positions.length === 1) && !linkedSites(source, pattern, sites)) ||
+    !positions.every((p) => sites.includes(p))
+  )
     return;
   const subject = JSON.stringify(positions);
   if (!expectationFor('C09', source, ['nouvelAccès', subject], ['interaction', input, subject])) return;

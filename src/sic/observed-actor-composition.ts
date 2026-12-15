@@ -267,7 +267,7 @@ import {handlePoint} from './handle-observations.ts';
 type History = {
   handleChecked?:boolean;
   handles?:HandleStudy;
-  gripMemory?:Pick<HandleStudy,'known'|'commands'|'changes'|'interact'|'teams'|'transfer'|'joint'|'fitLaw'>;
+  gripMemory?:Pick<HandleStudy,'known'|'commands'|'changes'|'interact'|'teams'|'transfer'|'joint'|'fitLaw'|'surfaceLessons'>;
   study?: MotionStudy;
   disputes?:Dispute[];
   accessChange?:{actor:number;control:Cell;site:Cell;opened:string;closed?:string;blocked?:string};
@@ -7957,7 +7957,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(contact&&h.handles&&handlePolicy){
         const boundary=a.levels_completed>b.levels_completed;
         const matched=boundary||handleCheck(h.handles,contact,second,a.observation_ref,handlePolicy);
-        if(!boundary&&matched&&contact.orientation&&controls){
+        if(!boundary&&matched&&(contact.orientation||contact.alternate)&&controls){
           const returnReview=compareTurnRoutes(h.handles,contact,b,a,first,second,undoAvailable===true,controls.reset,controls.budget);
           if(returnReview)return {matched,seal_prefix:true,reason:'observed_contact_pose',returnReview};
         }
@@ -8123,13 +8123,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(contact&&h.handles&&handlePolicy){
         if(a.level_epoch===b.level_epoch&&a.levels_completed===b.levels_completed)
           recordHandle(h.handles,contact,first,second,b,a,handlePolicy);
-        if(contact.orientation&&b.frame_hash){
+        if((contact.orientation||contact.alternate)&&b.frame_hash){
           const turn=h.handles.contours?.turns?.find(t=>t.source===a.observation_ref);
           if(turn)turn.priorFrame=b.frame_hash;
         }
         if(a.levels_completed>b.levels_completed){
-          const {known,commands,changes,interact,teams,transfer,joint,fitLaw}=h.handles;
-          h.gripMemory=structuredClone({known,commands,changes,interact,teams,...(fitLaw?{fitLaw}:{}),...(transfer?{transfer}:{}),...(joint?{joint}:{})});
+          const {known,commands,changes,interact,teams,transfer,joint,fitLaw,surfaceLessons}=h.handles;
+          h.gripMemory=structuredClone({known,commands,changes,interact,teams,...(surfaceLessons?{surfaceLessons}:{}),...(fitLaw?{fitLaw}:{}),...(transfer?{transfer}:{}),...(joint?{joint}:{})});
         }
         return {events:[]};
       }

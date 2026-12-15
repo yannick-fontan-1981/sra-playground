@@ -53,6 +53,7 @@ import { readContours } from './contour-geometry.ts';
 import { contourPlan, contourGuard, contourCheck, recordContour, type Contours } from './contour-motion.ts';
 export type HandleStudy = {
   contours?: Contours;
+  surfaceLessons?: import('./inner-voice-surface.ts').ChangeLesson<import('./contour-geometry.ts').Contour>[];
   fitLaw?: import('./inner-voice-fit.ts').FitLaw;
   occlusions?: Occlusions;
   joint?: import('./inner-voice-proof-transfer.ts').Schema;
@@ -91,6 +92,7 @@ export type HandleStudy = {
 export type HandleStep = {
   coupled?: number[];
   orientation?: import('./inner-voice-reorientation.ts').OrientationTrial;
+  alternate?: import('./inner-voice-reorientation.ts').OrientationTrial;
   fit?: import('./inner-voice-fit.ts').FitTest;
   assignment?: import('./inner-voice-support-trials.ts').Allocation & {
     team: number;
@@ -131,7 +133,15 @@ export function startHandles(
   policy: HandlePolicy,
   prior?: Pick<
     HandleStudy,
-    'known' | 'commands' | 'changes' | 'interact' | 'teams' | 'transfer' | 'joint' | 'fitLaw'
+    | 'known'
+    | 'commands'
+    | 'changes'
+    | 'interact'
+    | 'teams'
+    | 'transfer'
+    | 'joint'
+    | 'fitLaw'
+    | 'surfaceLessons'
   >,
 ) {
   const origin = o.observation_ref;
@@ -207,6 +217,12 @@ export function startHandles(
   if (contours) {
     const [x, y] = handlePoint(contours.grid, contours.active);
     const law = prior?.commands.every((v, i) => commands[i] === v) ? prior.fitLaw : undefined;
+    if (
+      prior?.surfaceLessons &&
+      prior.interact === m.interact &&
+      prior.commands.every((v, i) => commands[i] === v)
+    )
+      m.surfaceLessons = structuredClone(prior.surfaceLessons);
     m.contours = {
       actor: contours.actor,
       base: contours.actor,

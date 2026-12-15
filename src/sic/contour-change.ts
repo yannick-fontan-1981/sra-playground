@@ -148,7 +148,7 @@ function participantsAt(m: HandleStudy, pattern: string) {
     };
   });
 }
-export function prepareTurn(m: HandleStudy, pattern: string): HandleStep | undefined {
+export function prepareTurn(m: HandleStudy, pattern: string, local = false): HandleStep | undefined {
   const c = m.contours!,
     input = m.interact;
   if (!input) return;
@@ -163,6 +163,7 @@ export function prepareTurn(m: HandleStudy, pattern: string): HandleStep | undef
     pattern,
     places(m, pattern),
     signatures,
+    local,
   );
   if (!trial) return;
   return {
@@ -198,7 +199,11 @@ function matches(
     } else if (e?.relief) return false;
   }
   const holes = shape.edges.filter((e) => !e.relief).flatMap((e) => e.pixels);
-  if (!holes.every((j) => face[j] !== ink && face[j] !== surface.mask[j])) return false;
+  // A recess may expose the plain background of a station. A painted
+  // symbol hiding it cannot by itself attest a missing piece.
+  if (!holes.every((j) => face[j] !== ink)) return false;
+  if (holes.length && !holes.some((j) => surface.pattern[j] !== '1' || face[j] !== surface.mask[j]))
+    return false;
   return face.every(
     (v, j) =>
       v >= 0 &&
