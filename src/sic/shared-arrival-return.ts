@@ -1,3 +1,5 @@
+import {routeChange,routeSteps} from './arrival-passage.ts';
+import {observedPassage} from './choice-arrival-passage.ts';
 import { configuredCrosses, configuredDistances, configuredPatch, configuredScene, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
@@ -85,7 +87,8 @@ export function observedSharedArrivalReturn(choice: CapturedChoiceRationale, rec
         origin: noun('region', { article: 'this' }), destination: { preposition: 'in', term: reference('frame', end.frameIndex + 2) } }),
       action('complete', { subject: such('SIC'), object: reference('level', receipt.fromLevel), tense: 'past' }));
   }
-  if (check.reason !== 'observe_route_or_arrival_return' || firstSceneChange(boards.before, frames) !== -1) return;
+  if (check.reason !== (r.kind==='passage'?'observed_passage_opening':'observe_route_or_arrival_return') ||
+      firstSceneChange(boards.before, frames) !== -1) return;
   if (r.kind === 'approaches' && receipt.command === 5 && !prior?.edit) return approaches(scene, frames, r.samples);
   if (receipt.command !== 6 || check.matched !== true || !point(r.edit) || !same(prior?.edit, r.edit)
     || !same(r.edit, receipt.clickPosition) || !natural(r.frameIndex) || !frames[r.frameIndex]
@@ -96,6 +99,12 @@ export function observedSharedArrivalReturn(choice: CapturedChoiceRationale, rec
   const witness = frames[r.frameIndex]!;
   const witnessed = (p: [number, number]) => !same(configuredPatch(boards.before, p), configuredPatch(boards.after, p))
     && same(configuredPatch(witness, p), configuredPatch(boards.after, p));
+  if(r.kind==='passage'){
+    if(!witnessed(r.edit)||choice.criterion!=='shared-arrival.transfer-passage'||!Array.isArray(r.distances))return;
+    const confirmed=routeChange(scene,after,r.edit,String(r.beforeRef),String(r.afterRef));
+    if(!confirmed?.opening||!same(r.distances,choice.facts.projected)||!same(routeSteps(after),r.distances))return;
+    return observedPassage(r.edit,routeSteps(after),scene.actors);
+  }
   if (r.kind === 'routes') {
     if (scene.actors.length !== 2 || !scene.base.has(String(r.edit)) || after.base.has(String(r.edit)) || !witnessed(r.edit)
       || !natural(r.length) || !r.length || r.length !== choice.facts.projectedLength) return;
