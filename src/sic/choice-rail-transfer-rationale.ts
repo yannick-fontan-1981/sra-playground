@@ -23,6 +23,7 @@ export interface RailChoiceFacts {
     firstRetainedReception?: { afterMoves: number; effect: RailTransferEffect } | null;
     terminalEffect: RailTransferEffect | null } | null;
   retainedReturn: string | null;
+  response?: {before:string;at:string;changed:boolean;recipients:Train[];predictions: (import('./inner-voice-reactions.ts').Reaction & {contrast:boolean})[] };
 }
 
 export const point = (grid: Grid, cell: Cell): readonly [number, number] =>
@@ -159,6 +160,15 @@ function preference(facts: RailChoiceFacts): { criterion: string; clause: Clause
     action('project', { subject: pair(selected, rival), object: noun('effect', { modifier: 'same', plural: true }) }),
     relate('while', action('require', { subject: selected, object: noun('shift', { of: count('cell', facts.move.travel) }) }),
       action('require', { subject: rival, object: noun('shift', { of: count('cell', other.move.travel) }) }), 'comma')) };
+  if (facts.response?.changed && facts.response.recipients.length && facts.response.predictions.some(p=>p.contrast)) {
+    const recipients = facts.response.recipients.map(t=>trainAt(facts.grid,t));
+    return { criterion:'test_reciprocal_transfer', clause: sentences(
+      action('project', { subject:noun('alignment',{modifier:'both', plural:true}),
+        object:termList(count('slot',current.filled,undefined,'filled'),count('slot',current.exposed,undefined,'exposed'),count('transfer',current.transfers)) }),
+      action('require', { subject:pair(selected,rival), object:noun('shift',{of:count('cell',facts.move.travel)}) }),
+      action('test', {subject:selected, object:noun('transfer', {of:noun('load',{article:'a'})}),
+        origin:trainAt(facts.grid,facts.before), destination:{preposition:'to',term:recipients.length===1?recipients[0]!:termList(...recipients)}})) };
+  }
   return { criterion: 'retain_search_order', clause: sentences(
     action('have', { subject: pair(selected, rival), object: pair(noun('effect', { modifier: 'same', plural: true }), noun('distance', { modifier: 'same' })) }),
     action('select', { subject: noun('search'), object: noun('alignment', { modifier: 'earlier' }), instrument: noun('order', { of: noun('search') }) })) };

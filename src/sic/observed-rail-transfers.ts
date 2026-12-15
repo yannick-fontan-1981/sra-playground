@@ -1,4 +1,5 @@
-import { responseTrials, reviewResponses, type ResponseTrial } from './response-trials.ts';
+import { phasePlan } from './decision-phases.ts';
+import { responseTrials, reviewResponses, compareResponseTrials, reviewReactionTrials, type ResponseTrial } from './response-trials.ts';
 import { continuity, responses, type Influence } from './interaction-questions.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -24,7 +25,8 @@ type Route = { moves: Move[]; purpose: 'expose' | 'fill' };
 type Choice = { move: Move; prediction: Projection; continuation?: Route };
 type RailSelection = 'retained' | 'immediate' | 'preparation';
 type Proposal = NativeProposal & { move: Move; projection: Projection; needId: string; grid: Grid; continuation?: Route;
-  effect?: TransferEvidence; responseTests?: ResponseTrial[] };
+  effect?: TransferEvidence; responseTests?: ResponseTrial[];
+  responseChoice?: ReturnType<typeof compareResponseTrials> };
 
 const key = ({ col, row }: Cell) => `${col},${row}`;
 const at = (grid: Grid, { col, row }: Cell): NativePoint =>
@@ -324,6 +326,42 @@ const compareRailEffects = (a: Choice, b: Choice) => b.prediction.filled - a.pre
   || a.prediction.disturbed - b.prediction.disturbed || b.prediction.transfers - a.prediction.transfers
   || a.move.travel - b.move.travel || a.move.rail.row - b.move.rail.row;
 
+// Keep the progress and preservation criteria of the spatial reader. A
+// response can displace only the arbitrary ordering of equivalent moves.
+function equalRailPurpose(a: Choice, b: Choice) {
+  const p=a.prediction, q=b.prediction;
+  if (p.filled!==q.filled || p.exposed!==q.exposed || p.disturbed!==q.disturbed ||
+      p.transfers!==q.transfers || a.move.travel!==b.move.travel) return false;
+  return p.trains.every((train,i)=>train.bays.every((bay,j)=>{
+    const other=q.trains[i]?.bays[j];
+    return !!other && (!bay.alreadyFilled || bay.box===other.box);
+  }));
+}
+
+function chooseRailResponse(source: string, board: Board, tests: ResponseTrial[], primary: Choice,
+  selection: RailSelection, ordered: Choice[]) {
+  if (!tests.length) return;
+  const sameGoal=selection==='immediate'?ordered.filter(c=>equalRailPurpose(primary,c)):[primary];
+  const m=primary.move;
+  // Run the observed transfer rule without changing any carrier position.
+  // This is the prediction of a rival model, not an available wait action.
+  const fixed=project(board,{...m,col:board.trains[m.train]!.col,travel:0});
+  const independent=fixed?observedExchanges(board,{...board,trains:fixed.trains}):null;
+  const comparison=compareResponseTrials(source,tests,sameGoal.map(c=>key(c.move.rail)),independent);
+  if (!comparison) return;
+  const choice=sameGoal.find(c=>key(c.move.rail)===comparison.selected.input);
+  if (!choice) return;
+  return {choice,comparison};
+}
+
+function responseFacts(board: Board, tests: ResponseTrial[], selected: NonNullable<ReturnType<typeof compareResponseTrials>>,
+  before: string): NonNullable<RailChoiceFacts['response']> {
+  const trial = selected.selected;
+  const recipients = board.trains.filter((_,i)=>tests.some(q=>q.to==='train/'+i &&
+    trial.tests.some(t=>t.contrast && t.subject===JSON.stringify([q.from,q.to]))));
+  return { before, at: selected.source, changed: selected.default !== trial.input, predictions: trial.tests, recipients };
+}
+
 function railPreference(selected: Choice, alternative?: Choice) {
   if (!alternative) return 'This is the only projected alignment available.';
   const first = selected.prediction, other = alternative.prediction;
@@ -400,18 +438,19 @@ function railReturnFacts(proposal: Proposal, before: NativeObservation, after: N
       a.row === b.row && a.col === b.col && a.dy === b.dy));
   const responses = tests?.length ? reviewResponses(before.observation_ref, tests, key(proposal.move.rail),
     comparable ? observedExchanges(origin, settled) : null) : [];
+  const reactions = reviewReactionTrials(proposal.responseChoice, before.observation_ref, key(proposal.move.rail), responses);
   const confirmed = !!observed && matches(observed, proposal.projection);
   return {
     schema: 'sic.rail-transfer-return.v1', kind: 'rail_transfer_return',
     beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
     grid: proposal.grid, move: proposal.move, expected: proposal.projection,
     observed, confirmed, effect: proposal.effect ?? null,
-    ...(responses.length ? { responses } : {}),
+    ...(responses.length ? { responses } : {}), ...(reactions.length ? { reactions } : {}),
     officialCompleted: after.levels_completed > before.levels_completed, frameIndex,
   };
 }
 
-function explainRailMove(choice: Choice, board: Board, selection: RailSelection, options: readonly Choice[], effect?: TransferEvidence) {
+function explainRailMove(choice: Choice, board: Board, selection: RailSelection, options: readonly Choice[], effect?: TransferEvidence, changed=false) {
   const { move, prediction, continuation } = choice;
   const direction = move.col < board.trains[move.train]!.col ? 'left' : 'right';
   const named = effect && `The arm at ${railLocation(effect.arm)} is expected to move the load from ${railLocation(effect.source)} to ${railLocation(effect.destination)}${effect.fills ? ', filling its matching slot' : ', uncovering the slot beneath it'}.`;
@@ -425,7 +464,7 @@ function explainRailMove(choice: Choice, board: Board, selection: RailSelection,
   const ranked = options.filter(option => key(option.move.rail) !== key(move.rail)).sort(compareRailEffects).slice(0, 4);
   const priority = selection === 'retained' ? 'This continues the prepared route.'
     : selection === 'preparation' ? 'No available shift is projected to fill or uncover a slot in one move.'
-      : railPreference(choice, ranked[0]);
+      : changed ? '' : railPreference(choice, ranked[0]);
   const alternatives = ranked.map(alternative => {
     const { move: other, prediction: result } = alternative;
     const forecast = result.filled || result.exposed
@@ -436,7 +475,7 @@ function explainRailMove(choice: Choice, board: Board, selection: RailSelection,
     return { id: `Use the rail at ${railLocation(other.rail)}`, applicability: 'applicable', result: 'lower_priority',
       reason: forecast + preserving + distance };
   });
-  return { why: `${effects} ${priority}`, expected, ...(alternatives.length ? { alternatives } : {}),
+  return { why: priority ? `${effects} ${priority}` : effects, expected, ...(alternatives.length ? { alternatives } : {}),
     boardFocus: [
       { label: 'Train before the click', box: box(board.grid, board.trains[move.train]!, board.trains[move.train]!.length) },
       { label: 'Rail clicked', box: box(board.grid, move.rail) },
@@ -476,7 +515,7 @@ export function observedExchanges(before: Board, after: Board): Influence[] {
   });
 }
 
-type Exchange = { ref: string; effects: Influence[] };
+type Exchange = { before: string; ref: string; effects: Influence[] };
 export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
   let witness: Witness | null = null;
   let stopped: number | null = null;
@@ -521,14 +560,20 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         input: key(move.rail), actor: 'train/' + move.train,
         projected: observedExchanges(board, { ...board, trains: prediction.trains }),
       }))) : [];
-      const immediate = !retained && options.filter(({ prediction }) => prediction.exposed || prediction.filled).sort(compareRailEffects)[0];
-      const choice: Choice | null = retained || immediate || nextOnRoute(board, available, await planTransfers(board, network.connected, execution));
-      if (!choice) return null;
+      const ranked = retained ? [] : options.filter(({ prediction }) => prediction.exposed || prediction.filled).sort(compareRailEffects);
+      const immediate = ranked[0];
+      const primary: Choice | null = retained || immediate || nextOnRoute(board, available, await planTransfers(board, network.connected, execution));
+      if (!primary) return null;
       const selection: RailSelection = retained ? 'retained' : immediate ? 'immediate' : 'preparation';
+      const response = exchange?.before && exchange.ref === observation.observation_ref
+        ? chooseRailResponse(exchange.ref, board, responseTests, primary, selection, ranked) : undefined;
+      const choice = response?.choice ?? primary;
       const { move, prediction, continuation: next } = choice, { grid } = board, point = at(grid, move.rail), [x, y] = point;
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const ref = observation.observation_ref, parent = 'G_official_completion';
-      const evidence: [string, ...string[]] = [ref, ...witness.evidence,
+      const trial = response?.comparison.selected;
+      const origin = trial?.tests.length && exchange?.before ? exchange.before : null;
+      const evidence: [string, ...string[]] = [ref, ...witness.evidence, ...(origin && !witness.evidence.includes(origin) ? [origin] : []),
         ...(selection === 'retained' && continuationEvidence ? [continuationEvidence] : [])];
       const offer = { input: 'ACTION6', expected: point, evidence };
       const mode = execution?.reasoningMode ?? 'solving';
@@ -548,12 +593,19 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = observedRailTransfersId + ':' + need.id;
       const effect = railTransferEvidence(board, choice);
       const sourceFacts = retainedRailChoiceFacts(choice, board, selection, options, effect, continuationEvidence);
+      const changed = !!response && response.comparison.default !== response.comparison.selected.input;
+      if (response && trial?.tests.length) {
+        sourceFacts.response = responseFacts(board, responseTests, response.comparison, exchange!.before);
+      }
+      const receipt = origin && trial ? phasePlan(observedRailTransfersId,ref,origin,[origin,ref],actions,
+        [{ phase:'intervention', rules:trial.distinguishes?['C16','C13']:['C16'], question:JSON.stringify(trial.tests) }]) : null;
       const sourceChoice = railTransferChoice(sourceFacts, evidence);
       return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, reciprocal, responseTests, projection: prediction, needId: need.id,
+        ...(response ? { responseChoice: response.comparison } : {}), ...(receipt ? { phasePlan:receipt } : {}),
         ...(effect ? { effect } : {}),
         ...(next ? { continuation: next } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: { ...explainRailMove(choice, board, selection, options, effect), choice: sourceChoice, evidence } }],
+        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: { ...explainRailMove(choice, board, selection, options, effect, changed), choice: sourceChoice, evidence } }],
         sicSituationCard: { strategy, need: 'Move loads into compatible receiving slots', mode, situation, evidence, agenda: nav.entries,
           triggerCard: nav.card, target: box(grid, move.rail), train: box(grid, board.trains[move.train]!, board.trains[move.train]!.length),
           transfers: prediction.transfers, arms: prediction.arms.map(arm => box(grid, arm)) },
@@ -598,7 +650,7 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       }
       if (witness?.epoch === after.level_epoch) {
         const effects = transfers && prior ? observedExchanges(prior, board) : [];
-        if (effects.length) exchange = { ref: after.observation_ref, effects };
+        if (effects.length) exchange = { before: before.observation_ref, ref: after.observation_ref, effects };
         continuation = proposal.continuation ?? null;
         continuationEvidence = continuation ? after.observation_ref : null;
         witness = { ...witness, evidence: [...witness.evidence.slice(-4), after.observation_ref] };

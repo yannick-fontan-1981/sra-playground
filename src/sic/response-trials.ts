@@ -1,3 +1,4 @@
+import { chooseReaction, answerReaction } from './inner-voice-reactions.ts';
 import type { Influence, InteractionQuestion } from './interaction-questions.ts';
 
 type Option = { input: string; actor: string; projected: readonly Influence[] };
@@ -47,4 +48,53 @@ export function reviewResponses(
             ? 'observed'
             : 'contradicted',
     }));
+}
+
+// Pair identity is part of the question. One operation can test several
+// pairs, but a possible reversal on another arm cannot answer this one.
+export function compareResponseTrials(
+  source: string,
+  tests: readonly ResponseTrial[],
+  eligible: readonly string[],
+  independent: readonly Influence[] | null,
+) {
+  const alternatives = tests
+    .filter((t) => t.source === source && t.from && t.to && t.from !== t.to)
+    .flatMap((test) =>
+      test.inputs.map((input) => ({
+        source,
+        input,
+        subject: JSON.stringify([test.from, test.to]),
+        conditional: 'transfer',
+        independent:
+          independent === null ? null : independent.some((t) => samePair(test, t)) ? 'transfer' : 'absent',
+      })),
+    );
+  return chooseReaction(source, eligible, alternatives);
+}
+export function reviewReactionTrials(
+  selection: ReturnType<typeof compareResponseTrials>,
+  source: string,
+  input: string,
+  returns: ReturnType<typeof reviewResponses>,
+) {
+  if (!selection || selection.source !== source || selection.selected.input !== input) return [];
+  return selection.selected.tests.map((test) => {
+    const observed = returns.find((t) => JSON.stringify([t.from, t.to]) === test.subject);
+    const result =
+      !observed || observed.status === 'untested'
+        ? 'untested'
+        : answerReaction(
+            test,
+            source,
+            input,
+            test.subject,
+            observed.status === 'observed'
+              ? 'transfer'
+              : observed.status === 'contradicted'
+                ? 'absent'
+                : null,
+          );
+    return { subject: test.subject, result };
+  });
 }
