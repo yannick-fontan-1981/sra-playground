@@ -1,0 +1,714 @@
+{
+  "total": {
+    "local": {
+      "score": {
+        "right": 19,
+        "wrong": 5,
+        "abstain": 108
+      },
+      "direct": {
+        "right": 19,
+        "wrong": 6,
+        "abstain": 107
+      },
+      "conflicts": 9,
+      "regained": 0,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 69,
+      "nodes": 144
+    },
+    "context": {
+      "score": {
+        "right": 9,
+        "wrong": 5,
+        "abstain": 118
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 0,
+        "abstain": 132
+      },
+      "conflicts": 0,
+      "regained": 3,
+      "gained": 3,
+      "lost": 13,
+      "pairs": 69,
+      "nodes": 159
+    },
+    "time": {
+      "score": {
+        "right": 13,
+        "wrong": 3,
+        "abstain": 116
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 3,
+        "abstain": 129
+      },
+      "conflicts": 6,
+      "regained": 3,
+      "gained": 3,
+      "lost": 9,
+      "pairs": 69,
+      "nodes": 110
+    },
+    "combined": {
+      "score": {
+        "right": 3,
+        "wrong": 5,
+        "abstain": 124
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 0,
+        "abstain": 132
+      },
+      "conflicts": 0,
+      "regained": 3,
+      "gained": 3,
+      "lost": 19,
+      "pairs": 69,
+      "nodes": 136
+    }
+  },
+  "development": {
+    "local": {
+      "score": {
+        "right": 4,
+        "wrong": 2,
+        "abstain": 25
+      },
+      "direct": {
+        "right": 4,
+        "wrong": 2,
+        "abstain": 25
+      },
+      "conflicts": 1,
+      "regained": 0,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 9,
+      "nodes": 31
+    },
+    "context": {
+      "score": {
+        "right": 0,
+        "wrong": 1,
+        "abstain": 30
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 0,
+        "abstain": 31
+      },
+      "conflicts": 0,
+      "regained": 0,
+      "gained": 0,
+      "lost": 4,
+      "pairs": 9,
+      "nodes": 30
+    },
+    "time": {
+      "score": {
+        "right": 4,
+        "wrong": 0,
+        "abstain": 27
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 0,
+        "abstain": 31
+      },
+      "conflicts": 0,
+      "regained": 1,
+      "gained": 1,
+      "lost": 1,
+      "pairs": 9,
+      "nodes": 20
+    },
+    "combined": {
+      "score": {
+        "right": 0,
+        "wrong": 1,
+        "abstain": 30
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 0,
+        "abstain": 31
+      },
+      "conflicts": 0,
+      "regained": 0,
+      "gained": 0,
+      "lost": 4,
+      "pairs": 9,
+      "nodes": 26
+    }
+  },
+  "comparison": {
+    "local": {
+      "score": {
+        "right": 15,
+        "wrong": 3,
+        "abstain": 83
+      },
+      "direct": {
+        "right": 15,
+        "wrong": 4,
+        "abstain": 82
+      },
+      "conflicts": 8,
+      "regained": 0,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 60,
+      "nodes": 113
+    },
+    "context": {
+      "score": {
+        "right": 9,
+        "wrong": 4,
+        "abstain": 88
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 0,
+        "abstain": 101
+      },
+      "conflicts": 0,
+      "regained": 3,
+      "gained": 3,
+      "lost": 9,
+      "pairs": 60,
+      "nodes": 129
+    },
+    "time": {
+      "score": {
+        "right": 9,
+        "wrong": 3,
+        "abstain": 89
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 3,
+        "abstain": 98
+      },
+      "conflicts": 6,
+      "regained": 2,
+      "gained": 2,
+      "lost": 8,
+      "pairs": 60,
+      "nodes": 90
+    },
+    "combined": {
+      "score": {
+        "right": 3,
+        "wrong": 4,
+        "abstain": 94
+      },
+      "direct": {
+        "right": 0,
+        "wrong": 0,
+        "abstain": 101
+      },
+      "conflicts": 0,
+      "regained": 3,
+      "gained": 3,
+      "lost": 15,
+      "pairs": 60,
+      "nodes": 110
+    }
+  },
+  "exploratory": {
+    "score": {
+      "right": 22,
+      "wrong": 5,
+      "abstain": 105
+    },
+    "retries": 9,
+    "extraPairs": 21,
+    "extraNodes": 39,
+    "peakPairs": 6,
+    "peakNodes": 7
+  },
+  "recoveries": [
+    {
+      "trace": 2,
+      "asOf": 27,
+      "truth": true,
+      "forecast": true,
+      "proof": {
+        "linkChanged": {
+          "value": true,
+          "prior": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:8faba54a8a2b91f2\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:674294ed7001da59\"]"
+          ],
+          "learnedFrom": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:8faba54a8a2b91f2\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:674294ed7001da59\"]"
+          ],
+          "without": "unknown"
+        },
+        "seenControl": {
+          "value": true,
+          "prior": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:24:frame:a14a437f069bcc46\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:25:frame:6b9dd1ae427d5537\"]"
+          ],
+          "learnedFrom": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:8faba54a8a2b91f2\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:674294ed7001da59\"]"
+          ],
+          "without": "unknown"
+        }
+      }
+    },
+    {
+      "trace": 3,
+      "asOf": 31,
+      "truth": true,
+      "forecast": true,
+      "proof": {
+        "linkChanged": {
+          "value": true,
+          "prior": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:8faba54a8a2b91f2\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:674294ed7001da59\"]"
+          ],
+          "learnedFrom": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:8faba54a8a2b91f2\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:674294ed7001da59\"]"
+          ],
+          "without": "unknown"
+        },
+        "seenControl": {
+          "value": true,
+          "prior": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:a14a437f069bcc46\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:6b9dd1ae427d5537\"]"
+          ],
+          "learnedFrom": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:8faba54a8a2b91f2\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:674294ed7001da59\"]"
+          ],
+          "without": "unknown"
+        }
+      }
+    },
+    {
+      "trace": 7,
+      "asOf": 22,
+      "truth": true,
+      "forecast": true,
+      "proof": {
+        "linkChanged": {
+          "value": true,
+          "prior": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:5415cb04f3d0e460\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:2f8911914bdf87b2\"]"
+          ],
+          "learnedFrom": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:5415cb04f3d0e460\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:2f8911914bdf87b2\"]"
+          ],
+          "without": "unknown"
+        },
+        "seenControl": {
+          "value": true,
+          "prior": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:19:frame:ae373146f7133800\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:f66766b1492b7da0\"]"
+          ],
+          "learnedFrom": [
+            "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:5415cb04f3d0e460\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:2f8911914bdf87b2\"]"
+          ],
+          "without": "unknown"
+        }
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "trace": 2,
+      "asOf": 27,
+      "truth": true,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": null,
+          "keys": [
+            [
+              "shared"
+            ],
+            [
+              "display",
+              "mark"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": true,
+          "keys": [
+            [
+              "linkChanged"
+            ],
+            [
+              "seenControl"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": null,
+          "keys": [
+            [
+              "linkChanged"
+            ],
+            [
+              "shared"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "trace": 3,
+      "asOf": 11,
+      "truth": false,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": false,
+          "keys": [
+            [
+              "display"
+            ],
+            [
+              "distinctFields"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": null,
+          "keys": [
+            [
+              "seenControl"
+            ],
+            [
+              "seenTarget"
+            ],
+            [
+              "valueSeen"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": false,
+          "keys": [
+            [
+              "valueSeen"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "trace": 3,
+      "asOf": 12,
+      "truth": true,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": false,
+          "keys": [
+            [
+              "display"
+            ],
+            [
+              "distinctFields"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": null,
+          "keys": [
+            [
+              "seenTarget"
+            ],
+            [
+              "valueSeen"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": false,
+          "keys": [
+            [
+              "valueSeen"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "trace": 3,
+      "asOf": 17,
+      "truth": false,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": false,
+          "keys": [
+            [
+              "display"
+            ],
+            [
+              "distinctFields"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": null,
+          "keys": [
+            [
+              "seenControl"
+            ],
+            [
+              "seenTarget"
+            ],
+            [
+              "valueSeen"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": false,
+          "keys": [
+            [
+              "valueSeen"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "trace": 3,
+      "asOf": 18,
+      "truth": true,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": false,
+          "keys": [
+            [
+              "display"
+            ],
+            [
+              "distinctFields"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": null,
+          "keys": [
+            [
+              "seenTarget"
+            ],
+            [
+              "valueSeen"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": false,
+          "keys": [
+            [
+              "valueSeen"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "trace": 3,
+      "asOf": 31,
+      "truth": true,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": null,
+          "keys": [
+            [
+              "shared"
+            ],
+            [
+              "display",
+              "mark"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": true,
+          "keys": [
+            [
+              "linkChanged"
+            ],
+            [
+              "seenControl"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": null,
+          "keys": [
+            [
+              "linkChanged"
+            ],
+            [
+              "shared"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "trace": 6,
+      "asOf": 3,
+      "truth": false,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": false,
+          "keys": [
+            [
+              "display"
+            ],
+            [
+              "distinctFields"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": null,
+          "keys": [
+            [
+              "seenControl"
+            ],
+            [
+              "seenTarget"
+            ],
+            [
+              "valueSeen"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": false,
+          "keys": [
+            [
+              "valueSeen"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "trace": 6,
+      "asOf": 4,
+      "truth": true,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": false,
+          "keys": [
+            [
+              "display"
+            ],
+            [
+              "distinctFields"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": null,
+          "keys": [
+            [
+              "seenTarget"
+            ],
+            [
+              "valueSeen"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": false,
+          "keys": [
+            [
+              "valueSeen"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "trace": 7,
+      "asOf": 22,
+      "truth": true,
+      "views": {
+        "local": {
+          "forecast": null,
+          "keys": []
+        },
+        "context": {
+          "forecast": null,
+          "keys": [
+            [
+              "shared"
+            ],
+            [
+              "display",
+              "mark"
+            ]
+          ]
+        },
+        "time": {
+          "forecast": true,
+          "keys": [
+            [
+              "linkChanged"
+            ],
+            [
+              "seenControl"
+            ]
+          ]
+        },
+        "combined": {
+          "forecast": null,
+          "keys": [
+            [
+              "linkChanged"
+            ],
+            [
+              "shared"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}
