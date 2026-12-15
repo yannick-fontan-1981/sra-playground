@@ -16,7 +16,13 @@ import type { AccessStudy } from './handle-access.ts';
 
 export const stateOf = (p: Pose) => ({ actors: p.actors, loads: p.bodies, reflectors: [], supports: [] });
 export type Transfer = { pattern: string; input: string; subject: string; cargo: string };
-export type Circuit = { group: PressureGroup; transfer?: Transfer; released?: string };
+export type Circuit = {
+  group: PressureGroup;
+  transfer?: Transfer;
+  released?: string;
+  peers?: { site: number; group: PressureGroup; opened?: string }[];
+};
+export const outputs = (c: Circuit, site: number) => [site, ...(c.peers ?? []).map((p) => p.site)];
 const same = (x: number[], y: number[]) => x.length === y.length && x.every((v, i) => v === y[i]);
 const contains = (p: Pose, n: number) => p.actors.includes(n) || p.bodies.includes(n);
 export function contactChange(g: PressureGroup, s: HandleStep) {
@@ -62,16 +68,24 @@ export function updateContacts(
   const test = forecastContacts(g, site, s, before);
   if (!s.predictions || JSON.stringify(s.predictions) !== JSON.stringify(test?.forecasts)) return false;
   if (!test || open === null) return false;
+  if (s.pressures && JSON.stringify(test) !== JSON.stringify(s.pressures.find((t) => t.cell === site)))
+    return false;
   const revised = revisePressure(g, test, before, after, second, open);
-  if (!revised?.live.length) return false;
+  if (!revised) return false;
   c.group = revised;
-  return true;
+  return !!revised.live.length;
 }
-export function accessRequirements(c: Circuit, site: number, p: Pose, ref: string) {
+export function accessRequirements(
+  c: Circuit,
+  site: number,
+  p: Pose,
+  ref: string,
+  learned?: import('./inner-voice-proof-transfer.ts').Schema,
+) {
   const g = c.group;
   const roles = pressureRequirements(g);
   if (!roles) return;
-  const requirements = crossingRoles(g, site, stateOf(p), ref);
+  const requirements = crossingRoles(g, site, stateOf(p), ref, learned);
   if (!requirements || !requirements.every((n) => roles.mandatory.includes(n))) return;
   return requirements;
 }
@@ -204,12 +218,19 @@ export function readCircuit(
         if (reusable) matches.push({ access: { ...base, passage: { sites, transfer } }, hidden, scene });
         continue;
       }
-      if (sites.length !== 1) continue;
-      const variables = controls.flatMap((n) => [
-        ['condition', String(site), String(n)],
-        ['variable', String(n)],
-      ]);
-      if (!expectationFor('C23', source, ...variables)) continue;
+      if (
+        !sites.every((cell) =>
+          expectationFor(
+            'C23',
+            source,
+            ...controls.flatMap((n) => [
+              ['condition', String(cell), String(n)],
+              ['variable', String(n)],
+            ]),
+          ),
+        )
+      )
+        continue;
       const group = groupFor(
         controls,
         { actors: s.actors.map((a) => a.at), loads: s.bodies.map((b) => b.at), reflectors: [], supports: [] },
@@ -223,7 +244,13 @@ export function readCircuit(
         continue;
       const access: AccessStudy = {
         ...base,
-        circuit: { group, ...(reusable ? { transfer } : {}) },
+        circuit: {
+          group,
+          ...(reusable ? { transfer } : {}),
+          ...(sites.length > 1
+            ? { peers: sites.slice(1).map((site) => ({ site, group: structuredClone(group) })) }
+            : {}),
+        },
       };
       matches.push({ access, hidden, scene });
     }
