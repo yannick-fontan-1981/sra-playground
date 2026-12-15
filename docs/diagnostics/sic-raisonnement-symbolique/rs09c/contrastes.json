@@ -1,0 +1,488 @@
+{
+  "tests": [
+    {
+      "n": 8,
+      "level": 4,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 63,
+      "robust": [],
+      "fixed": [],
+      "goal": 1
+    },
+    {
+      "n": 9,
+      "level": 4,
+      "before": 5,
+      "with": 5,
+      "withoutC28": 5,
+      "possible": 61,
+      "robust": [],
+      "fixed": [],
+      "goal": 33
+    },
+    {
+      "n": 10,
+      "level": 4,
+      "before": 3,
+      "with": 3,
+      "withoutC28": 3,
+      "possible": 59,
+      "robust": [],
+      "fixed": [],
+      "goal": 41
+    },
+    {
+      "n": 11,
+      "level": 4,
+      "before": 1,
+      "with": 1,
+      "withoutC28": 1,
+      "possible": 49,
+      "robust": [],
+      "fixed": [],
+      "goal": 43
+    },
+    {
+      "n": 12,
+      "level": 4,
+      "before": 2,
+      "with": 2,
+      "withoutC28": 2,
+      "possible": 45,
+      "robust": [],
+      "fixed": [],
+      "goal": 47
+    },
+    {
+      "n": 13,
+      "level": 4,
+      "before": 4,
+      "with": 4,
+      "withoutC28": 4,
+      "possible": 34,
+      "robust": [],
+      "fixed": [],
+      "goal": 63
+    },
+    {
+      "n": 14,
+      "level": 4,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 6,
+      "robust": [],
+      "fixed": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 22
+    },
+    {
+      "n": 15,
+      "level": 4,
+      "before": 3,
+      "with": 3,
+      "withoutC28": 3,
+      "possible": 6,
+      "robust": [
+        22
+      ],
+      "fixed": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 22
+    },
+    {
+      "n": 16,
+      "level": 4,
+      "before": 5,
+      "with": 5,
+      "withoutC28": 5,
+      "possible": 2,
+      "robust": [
+        22
+      ],
+      "fixed": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "goal": 22
+    },
+    {
+      "n": 17,
+      "level": 5,
+      "before": 2,
+      "with": 2,
+      "withoutC28": 2,
+      "possible": 31,
+      "robust": [],
+      "fixed": [],
+      "goal": 4
+    },
+    {
+      "n": 18,
+      "level": 5,
+      "before": 4,
+      "with": 4,
+      "withoutC28": 4,
+      "possible": 30,
+      "robust": [],
+      "fixed": [],
+      "goal": 20
+    },
+    {
+      "n": 19,
+      "level": 5,
+      "before": 3,
+      "with": 3,
+      "withoutC28": 3,
+      "possible": 14,
+      "robust": [],
+      "fixed": [
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 28
+    },
+    {
+      "n": 20,
+      "level": 5,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 10,
+      "robust": [],
+      "fixed": [
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 19
+    },
+    {
+      "n": 21,
+      "level": 5,
+      "before": 3,
+      "with": 3,
+      "withoutC28": 3,
+      "possible": 2,
+      "robust": [
+        21
+      ],
+      "fixed": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 21
+    },
+    {
+      "n": 22,
+      "level": 6,
+      "before": 2,
+      "with": 2,
+      "withoutC28": 2,
+      "possible": 63,
+      "robust": [],
+      "fixed": [],
+      "goal": 4
+    },
+    {
+      "n": 23,
+      "level": 6,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 62,
+      "robust": [],
+      "fixed": [],
+      "goal": 5
+    },
+    {
+      "n": 24,
+      "level": 6,
+      "before": 2,
+      "with": 2,
+      "withoutC28": 2,
+      "missing": 0,
+      "goal": 1
+    },
+    {
+      "n": 25,
+      "level": 6,
+      "before": 1,
+      "with": 1,
+      "withoutC28": 1,
+      "missing": 0,
+      "goal": 3
+    },
+    {
+      "n": 26,
+      "level": 6,
+      "before": 5,
+      "with": 5,
+      "withoutC28": 5,
+      "missing": 0,
+      "goal": 35
+    },
+    {
+      "n": 27,
+      "level": 6,
+      "before": 3,
+      "with": 3,
+      "withoutC28": 3,
+      "missing": 0,
+      "goal": 11
+    },
+    {
+      "n": 28,
+      "level": 6,
+      "before": 4,
+      "with": 4,
+      "withoutC28": 4,
+      "missing": 0,
+      "goal": 27
+    },
+    {
+      "n": 29,
+      "level": 6,
+      "before": 5,
+      "with": 5,
+      "withoutC28": 5,
+      "missing": 0,
+      "goal": 27
+    },
+    {
+      "n": 30,
+      "level": 6,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "missing": 0,
+      "goal": 26
+    }
+  ],
+  "remove": [
+    {
+      "removed": 1,
+      "n": 14,
+      "level": 4,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 16,
+      "robust": [],
+      "fixed": [
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 22
+    },
+    {
+      "removed": 33,
+      "n": 14,
+      "level": 4,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 6,
+      "robust": [],
+      "fixed": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 22
+    },
+    {
+      "removed": 41,
+      "n": 14,
+      "level": 4,
+      "before": 5,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 10,
+      "robust": [],
+      "fixed": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 30
+    },
+    {
+      "removed": 43,
+      "n": 14,
+      "level": 4,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 15,
+      "robust": [],
+      "fixed": [
+        [
+          0,
+          0
+        ]
+      ],
+      "goal": 22
+    },
+    {
+      "removed": 47,
+      "n": 14,
+      "level": 4,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 9,
+      "robust": [],
+      "fixed": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "goal": 22
+    }
+  ],
+  "transformed": [
+    {
+      "reflect": true,
+      "dx": 0,
+      "dy": 1,
+      "shift": 5,
+      "click": {
+        "x": 58,
+        "y": 51
+      },
+      "n": 14,
+      "level": 4,
+      "before": 0,
+      "with": 5,
+      "withoutC28": 0,
+      "possible": 6,
+      "robust": [],
+      "fixed": [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "goal": 26
+    },
+    {
+      "reflect": false,
+      "dx": 1,
+      "dy": 1,
+      "shift": 6,
+      "click": {
+        "x": 6,
+        "y": 51
+      },
+      "n": 14,
+      "level": 4,
+      "before": 0,
+      "with": 0,
+      "withoutC28": 0,
+      "possible": 6,
+      "robust": [],
+      "fixed": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "goal": 22
+    }
+  ]
+}

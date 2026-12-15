@@ -14,6 +14,7 @@ const hook = registerHooks({
 });
 const { gateHypotheses } = await import('../../../../src/sic/logic-cascade.ts?direct');
 hook.deregister();
+export { gateHypotheses };
 const bit = (mask, i) => Boolean(mask & (1 << i));
 export function directCascade({ layout, rows, samples }) {
   const n = layout.controls.length;
