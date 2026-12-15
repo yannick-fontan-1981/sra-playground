@@ -10,6 +10,8 @@ const catalog = data('../rs04/catalogue'),
 const wide = data('../rs06m/resultats').rules,
   local = data('../rs09g/comparaison').matrix;
 const withdrawals = data('../rs09i/retraits');
+const actual = data('parcours').impact.counts,
+  control = data('retraits');
 const examples = read('../rs07d/README.md')
   .split('\n')
   .filter((l) => /^\| C\d\d · /.test(l))
@@ -94,6 +96,16 @@ const coherences = catalog.map(({ id, nom, minimum, concurrent, verification }, 
     },
     panel7: { opened: recent.opened.games, proposed: recent.proposed.games },
     localChangeI: changes,
+    ss13J: {
+      interventions: actual[id].executed,
+      choices: control.flatMap((t) => {
+        const choice = t.choices.find((c) => c.id === id);
+        if (!choice) return [];
+        return [
+          { variant: t.v, changed: JSON.stringify(choice.action) !== JSON.stringify(t.choices[0].action) },
+        ];
+      }),
+    },
     planned: trials.filter((t) => t.rules.includes(id)).map((t) => t.id),
   };
 });
@@ -134,10 +146,10 @@ const lines = [
     count((t) => t.localChangeI) +
     ' retraits changent le choix de la famille sur les trois présentations du même niveau. Le crédit sans chaque cohérence reste à mesurer.',
   '',
-  'Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, il s’agit de commandes différentes lors du retrait. Pour 09G, il s’agit de questions ouvertes puis de propositions identifiées. La dernière colonne compte les présentations modifiées. Un tiret indique une absence de mesure dans ce périmètre. Zéro indique que le compteur du protocole est nul.',
+  'Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, il s’agit de commandes différentes lors du retrait. Pour 09G, il s’agit de questions ouvertes puis de propositions identifiées. La colonne 09I compte les présentations modifiées. Le contrôle de 09J ajoute les interventions réellement suivies sur SS13 L5 et les changements du premier choix du lecteur après retrait local sur trois présentations. Un tiret indique une absence de mesure dans ce périmètre. Zéro indique que le compteur du protocole est nul.',
   '',
-  '| Cohérence | Condition minimale | Exemple | 06M · choix /111 | 09G · ouverture /7 | 09G · offre /7 | 09I · choix /3 |',
-  '| --- | --- | --- | ---: | ---: | ---: | ---: |',
+  '| Cohérence | Condition minimale | Exemple | 06M · choix /111 | 09G · ouverture /7 | 09G · offre /7 | 09I · choix /3 | 09J · gestes /38 | 09J · choix /3 |',
+  '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |',
   ...coherences.map(
     (t) =>
       '| ' +
@@ -149,6 +161,8 @@ const lines = [
         t.panel7.opened.length,
         t.panel7.proposed.length,
         t.localChangeI || '—',
+        t.ss13J.interventions,
+        t.ss13J.choices.length ? t.ss13J.choices.filter((c) => c.changed).length : '—',
       ].join(' | ') +
       ' |',
   ),
@@ -170,7 +184,7 @@ const lines = [
       ' |',
   ),
   '',
-  'Les dossiers de chaque étape apportent les preuves d’emploi et les réserves de transfert. La priorité de travail commence par P09 et C24. La première capacité décisionnelle à étendre est C15 avec P02, puis les relations temporelles, la réciprocité, la réversibilité et la compensation.',
+  'Les dossiers de chaque étape apportent les preuves d’emploi et les réserves de transfert. La séparation des phases de P09 est maintenant mesurée sur [09J](README.md). La validation indépendante des effets reste à étendre. La prochaine capacité décisionnelle à étendre est C15 avec P02, puis les relations temporelles, la réciprocité, la réversibilité et la compensation.',
 ];
 write('INVENTAIRE.md', lines.join('\n'));
 write('inventaire.json', JSON.stringify({ coherences, principles }, null, 2));

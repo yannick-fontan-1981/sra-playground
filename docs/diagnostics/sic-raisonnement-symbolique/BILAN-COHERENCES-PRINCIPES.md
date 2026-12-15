@@ -136,6 +136,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09I](rs09i/README.md) · SS13 conserve 280 gestes puis retrouve le L5 en 38. C23 envisage l’occupation conjointe, C13 la départage au geste 5. C20 et C24 contribuent au choix. Retirer séparément chacune des quatre questions change la première proposition sur les trois présentations. Quatre tables logiques restent possibles. L6 ouvert. Sur les versions successives 31/31, mesure figée de G inchangée à 29/31.
 
+[RS-09J](rs09j/README.md) · [28 cohérences et 32 principes](rs09j/INVENTAIRE.md). P09 distingue les phases de 38 gestes natifs sur SS13 L5 et de 153 gestes relus sur SS10 L8. P14 et C19 distinguent deux relèves et un seul maintien actif. Les cinq crédits de SS13 restent à 318 gestes. Le retrait local de C19 conserve le choix. Ceux de C13, C20, C23 et C24 le modifient sur les trois présentations.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

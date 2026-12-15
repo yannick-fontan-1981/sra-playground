@@ -39,6 +39,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P03"
       ]
@@ -85,6 +89,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P10"
       ]
@@ -122,6 +130,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P03"
       ]
@@ -164,6 +176,10 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P04",
         "P13"
@@ -204,6 +220,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P15"
       ]
@@ -248,6 +268,10 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P11",
         "P18"
@@ -300,6 +324,10 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P17",
         "P18"
@@ -353,6 +381,10 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P29"
       ]
@@ -390,6 +422,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P06",
         "P31"
@@ -429,6 +465,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P10",
         "P20",
@@ -470,6 +510,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P19",
         "P24",
@@ -513,6 +557,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P21",
         "P22",
@@ -564,6 +612,23 @@
         ]
       },
       "localChangeI": 3,
+      "ss13J": {
+        "interventions": 1,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": true
+          },
+          {
+            "variant": 1,
+            "changed": true
+          },
+          {
+            "variant": 2,
+            "changed": true
+          }
+        ]
+      },
       "planned": [
         "P01",
         "P02",
@@ -610,6 +675,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 1,
+        "choices": []
+      },
       "planned": [
         "P18"
       ]
@@ -646,6 +715,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P02",
         "P05",
@@ -684,6 +757,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P23"
       ]
@@ -725,6 +802,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P04",
         "P16",
@@ -771,6 +852,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P13"
       ]
@@ -816,6 +901,23 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 2,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": false
+          },
+          {
+            "variant": 1,
+            "changed": false
+          },
+          {
+            "variant": 2,
+            "changed": false
+          }
+        ]
+      },
       "planned": [
         "P14"
       ]
@@ -868,6 +970,23 @@
         ]
       },
       "localChangeI": 3,
+      "ss13J": {
+        "interventions": 1,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": true
+          },
+          {
+            "variant": 1,
+            "changed": true
+          },
+          {
+            "variant": 2,
+            "changed": true
+          }
+        ]
+      },
       "planned": [
         "P03",
         "P08",
@@ -908,6 +1027,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P09",
         "P12",
@@ -949,6 +1072,10 @@
         "proposed": []
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P19",
         "P23"
@@ -996,6 +1123,23 @@
         "proposed": []
       },
       "localChangeI": 3,
+      "ss13J": {
+        "interventions": 1,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": true
+          },
+          {
+            "variant": 1,
+            "changed": true
+          },
+          {
+            "variant": 2,
+            "changed": true
+          }
+        ]
+      },
       "planned": [
         "P22"
       ]
@@ -1036,6 +1180,23 @@
         "proposed": []
       },
       "localChangeI": 3,
+      "ss13J": {
+        "interventions": 0,
+        "choices": [
+          {
+            "variant": 0,
+            "changed": true
+          },
+          {
+            "variant": 1,
+            "changed": true
+          },
+          {
+            "variant": 2,
+            "changed": true
+          }
+        ]
+      },
       "planned": [
         "P05",
         "P07",
@@ -1092,6 +1253,10 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P14",
         "P29"
@@ -1136,6 +1301,10 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P06",
         "P15"
@@ -1178,6 +1347,10 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 0,
+        "choices": []
+      },
       "planned": [
         "P16"
       ]
@@ -1223,6 +1396,10 @@
         ]
       },
       "localChangeI": 0,
+      "ss13J": {
+        "interventions": 1,
+        "choices": []
+      },
       "planned": [
         "P10",
         "P11",

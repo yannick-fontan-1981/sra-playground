@@ -11,38 +11,38 @@ La BCA ouvre une question dès que les relations minimales sont visibles. Une oc
 - Sur les sept parcours de 09G, 23 cohérences ouvertes et 11 reconnues dans une proposition. Les absentes sont C12, C15, C16, C17, C18.
 - Sur la décision de 09I, 4 retraits changent le choix de la famille sur les trois présentations du même niveau. Le crédit sans chaque cohérence reste à mesurer.
 
-Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, il s’agit de commandes différentes lors du retrait. Pour 09G, il s’agit de questions ouvertes puis de propositions identifiées. La dernière colonne compte les présentations modifiées. Un tiret indique une absence de mesure dans ce périmètre. Zéro indique que le compteur du protocole est nul.
+Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, il s’agit de commandes différentes lors du retrait. Pour 09G, il s’agit de questions ouvertes puis de propositions identifiées. La colonne 09I compte les présentations modifiées. Le contrôle de 09J ajoute les interventions réellement suivies sur SS13 L5 et les changements du premier choix du lecteur après retrait local sur trois présentations. Un tiret indique une absence de mesure dans ce périmètre. Zéro indique que le compteur du protocole est nul.
 
-| Cohérence | Condition minimale | Exemple | 06M · choix /111 | 09G · ouverture /7 | 09G · offre /7 | 09I · choix /3 |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | COMB | — | 6 | 0 | — |
-| C02 · Complétude | Un motif se répète et une place attendue de ce motif est visible et vide. | CONN | 1 | 6 | 0 | — |
-| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | SYME | — | 1 | 0 | — |
-| C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | HANO | — | 2 | 1 | — |
-| C05 · Continuité | Deux segments distincts présentent des extrémités en contact et compatibles. | GARE | — | 2 | 0 | — |
-| C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | HANO | — | 1 | 1 | — |
-| C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | SMLP | — | 2 | 1 | — |
-| C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | SS10 | 1 | 5 | 1 | — |
-| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | KEYD | — | 1 | 0 | — |
-| C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | SYME | — | 1 | 0 | — |
-| C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | COMB | — | 2 | 0 | — |
-| C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | SMLP | — | 0 | 0 | — |
-| C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | COMB | 6 | 4 | 1 | 3 |
-| C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | SMLP | — | 4 | 0 | — |
-| C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | MIND | — | 0 | 0 | — |
-| C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | GARE | — | 0 | 0 | — |
-| C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | SKBN | — | 0 | 0 | — |
-| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | RECR | — | 0 | 0 | — |
-| C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | HANO | — | 2 | 1 | — |
-| C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | UPST | 2 | 3 | 1 | 3 |
-| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | KEYD | — | 1 | 0 | — |
-| C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | SK48 | — | 1 | 0 | — |
-| C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | SMLP | — | 1 | 0 | 3 |
-| C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | COMB | — | 3 | 0 | 3 |
-| C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | SS10 | 1 | 4 | 1 | — |
-| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | KEYD | — | 1 | 1 | — |
-| C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | SYME | — | 2 | 1 | — |
-| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | KEYD | — | 2 | 1 | — |
+| Cohérence | Condition minimale | Exemple | 06M · choix /111 | 09G · ouverture /7 | 09G · offre /7 | 09I · choix /3 | 09J · gestes /38 | 09J · choix /3 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | COMB | — | 6 | 0 | — | 0 | — |
+| C02 · Complétude | Un motif se répète et une place attendue de ce motif est visible et vide. | CONN | 1 | 6 | 0 | — | 0 | — |
+| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | SYME | — | 1 | 0 | — | 0 | — |
+| C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | HANO | — | 2 | 1 | — | 0 | — |
+| C05 · Continuité | Deux segments distincts présentent des extrémités en contact et compatibles. | GARE | — | 2 | 0 | — | 0 | — |
+| C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | HANO | — | 1 | 1 | — | 0 | — |
+| C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | SMLP | — | 2 | 1 | — | 0 | — |
+| C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | SS10 | 1 | 5 | 1 | — | 0 | — |
+| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | KEYD | — | 1 | 0 | — | 0 | — |
+| C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | SYME | — | 1 | 0 | — | 0 | — |
+| C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | COMB | — | 2 | 0 | — | 0 | — |
+| C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | SMLP | — | 0 | 0 | — | 0 | — |
+| C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | COMB | 6 | 4 | 1 | 3 | 1 | 3 |
+| C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | SMLP | — | 4 | 0 | — | 1 | — |
+| C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | MIND | — | 0 | 0 | — | 0 | — |
+| C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | GARE | — | 0 | 0 | — | 0 | — |
+| C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | SKBN | — | 0 | 0 | — | 0 | — |
+| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | RECR | — | 0 | 0 | — | 0 | — |
+| C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | HANO | — | 2 | 1 | — | 2 | 0 |
+| C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | UPST | 2 | 3 | 1 | 3 | 1 | 3 |
+| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | KEYD | — | 1 | 0 | — | 0 | — |
+| C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | SK48 | — | 1 | 0 | — | 0 | — |
+| C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | SMLP | — | 1 | 0 | 3 | 1 | 3 |
+| C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | COMB | — | 3 | 0 | 3 | 0 | 3 |
+| C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | SS10 | 1 | 4 | 1 | — | 0 | — |
+| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | KEYD | — | 1 | 1 | — | 0 | — |
+| C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | SYME | — | 2 | 1 | — | 0 | — |
+| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | KEYD | — | 2 | 1 | — | 1 | — |
 
 ## Principes
 
@@ -83,4 +83,4 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P31 · Progrès utile | ouvert | C09, C10 | Comparer deux effets confirmés dont un seul donne accès à la suite. |
 | P32 · Valeur de l’information | oui | C13, C15 | Mesurer combien de décisions ultérieures réutilisent une distinction qui a coûté des gestes. |
 
-Les dossiers de chaque étape apportent les preuves d’emploi et les réserves de transfert. La priorité de travail commence par P09 et C24. La première capacité décisionnelle à étendre est C15 avec P02, puis les relations temporelles, la réciprocité, la réversibilité et la compensation.
+Les dossiers de chaque étape apportent les preuves d’emploi et les réserves de transfert. La séparation des phases de P09 est maintenant mesurée sur [09J](README.md). La validation indépendante des effets reste à étendre. La prochaine capacité décisionnelle à étendre est C15 avec P02, puis les relations temporelles, la réciprocité, la réversibilité et la compensation.
