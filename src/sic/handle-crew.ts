@@ -1,7 +1,7 @@
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { HandleFact, HandlePolicy } from '../logos-engine/v6-handle.ts';
 import { locateStencil, type HandleScene } from './handle-observations.ts';
-import { expectationFor } from './expected-coherences.ts';
+import { commonGoal, goalCoverage } from './composed-questions.ts';
 import { explainCooperation, reuseCooperation, type RoleScene } from './inner-voice-cooperation.ts';
 import { review } from './inner-voice-common.ts';
 import type { HandleStep, HandleStudy, Pose } from './handle-study.ts';
@@ -24,12 +24,17 @@ export function admitGroup(m: HandleStudy, p: Pose, index: number, ref: string) 
   if (peers.length < 2) return true;
   const target = String(p.bodies[index]);
   const sites = peers.map((i) => String(p.actors[i]));
-  return !!expectationFor(
-    'C07',
+  const facts = commonGoal(
     ref,
-    ...sites.map((site) => ['partie', target, site]),
-    ...peers.map((i, k) => ['offre', String(i), sites[k]!]),
+    target,
+    peers.map((i, k) => ({
+      criterion: sites[k]!,
+      contributor: String(i),
+      variable: false,
+    })),
   );
+  const scope = goalCoverage(ref, target, sites, facts);
+  return scope.common && scope.complementary;
 }
 function configuration(m: HandleStudy, p: Pose, index: number, ref: string): RoleScene {
   const body = p.bodies[index]!,

@@ -103,7 +103,7 @@ export function reconcileInterface(
   return true;
 }
 
-import { minimumAssignment } from './minimum-assignment.ts';
+import { groupViability } from './inner-voice-group-viability.ts';
 import { admitGroup, crew, shift, teamFor } from './handle-crew.ts';
 type Move = { delta: number; mark?: Mark; expected?: Mark[]; source?: string };
 type Path = { index: number; at: number; marks: Mark[]; moves: Move[]; probe?: boolean };
@@ -215,11 +215,15 @@ export function changingRoute(m: HandleStudy, available: readonly string[], ref:
   // A union of compatible goals can hide two objects competing for the same goal.
   function assign(rest: number[], used: Set<number>): boolean {
     const positions = [...choices.keys()].filter((n) => !used.has(n));
-    return Number.isFinite(
-      minimumAssignment(
-        positions,
-        rest.map((i) => new Map(positions.filter((n) => choices.get(n)!.has(i)).map((n) => [n, 0]))),
-      ),
+    if (!rest.length) return true;
+    return (
+      groupViability(
+        ref,
+        rest.map((i) => ({
+          criterion: 'body/' + i,
+          candidates: positions.filter((n) => choices.get(n)!.has(i)).map((n) => 'destination/' + n),
+        })),
+      ).status === 'witness'
     );
   }
   const missing = !assign(bodies, new Set());
