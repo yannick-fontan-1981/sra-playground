@@ -1,6 +1,6 @@
 import { explainJointCondition, type JointSample } from './inner-voice-joint-condition.ts';
 import { jointAssignments } from './inner-voice-joint-assignments.ts';
-import { review } from './inner-voice-common.ts';
+import { adjudicate } from './inner-voice-refutations.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { compareExperiments, type Forecast, type Context } from './inner-voice-rivals.ts';
 import { relaySingleSteps, type RelayState, type RelayModel, type RelayStep } from './observed-relay-plan.ts';
@@ -232,19 +232,18 @@ export function revisePressure(
     JSON.stringify(predictions(group, actual)) !== JSON.stringify(test.forecasts)
   )
     return;
-  const claims = test.forecasts.map((f) => ({
-    id: f.model,
-    needs: ['measured'],
-    tested: true,
-    witness: f.outcome === (open ? 'open' : 'closed'),
-  }));
-  const { keep } = review({
-    premises: { measured: true },
-    claims,
-    goal: claims[0]!.id,
-    boundary: true,
-    handled: false,
-  }).propose;
+  const subject = 'pressure/' + test.cell + '/' + test.site;
+  const result = adjudicate(
+    {
+      source: test.source,
+      input: test.input,
+      subject,
+      predictions: test.forecasts.map((f) => ({ model: f.model, values: [f.outcome] })),
+    },
+    { source: before, input: test.input, subject, after, value: open ? 'open' : 'closed' },
+  );
+  if (!result) return;
+  const keep = result.answers.filter((a) => a.status === 'compatible').map((a) => a.model);
   const live = group.live.filter((r) => keep.includes(r.id));
   return {
     sites: group.sites,

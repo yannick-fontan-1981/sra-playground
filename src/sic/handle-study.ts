@@ -37,6 +37,7 @@ import {
   recordAccess,
   type AccessStudy,
 } from './handle-access.ts';
+import { readNetwork } from './handle-network.ts';
 import { readCircuit, type Transfer } from './handle-circuit.ts';
 export type HandleStudy = {
   transfer?: Transfer;
@@ -72,6 +73,7 @@ export type HandleStudy = {
   suspended?: true;
 };
 export type HandleStep = {
+  trial?: Parameters<typeof import('./inner-voice-refutations.ts').adjudicate>[0];
   predictions?: import('./inner-voice-rivals.ts').Forecast[];
   activation?: boolean;
   groupTrial?: GroupTrial;
@@ -107,11 +109,12 @@ export function startHandles(
   const origin = o.observation_ref;
   const scanned = readHandleScene(rows, origin, policy);
   const extra = scanned
-    ? readCircuit(scanned, rows, origin, prior?.transfer, o.available_action_refs)
+    ? (readCircuit(scanned, rows, origin, prior?.transfer, o.available_action_refs) ??
+      readNetwork(scanned, rows, origin, prior?.transfer, o.available_action_refs))
     : accessScene(rows, origin, policy);
   const s = extra?.scene ?? scanned;
   const recovered =
-    s && prior && prior.interact && o.available_action_refs.includes(prior.interact)
+    !extra?.access.network && s && prior && prior.interact && o.available_action_refs.includes(prior.interact)
       ? layers(s, rows, prior)
       : undefined;
   if (s && recovered) {

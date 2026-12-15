@@ -1,0 +1,219 @@
+{
+  "visibleGoals": 2,
+  "recoveredGoals": 3,
+  "links": [
+    [
+      194,
+      261
+    ],
+    [
+      264,
+      456
+    ]
+  ],
+  "plans": 27,
+  "trials": [
+    {
+      "turn": 4,
+      "command": "ACTION1",
+      "subject": "switch/194",
+      "alternatives": [
+        "change/stable",
+        "change/261",
+        "change/456"
+      ],
+      "result": "change/261"
+    },
+    {
+      "turn": 5,
+      "command": "ACTION1",
+      "subject": "switch/194",
+      "alternatives": [
+        "change/stable",
+        "change/261",
+        "change/456"
+      ],
+      "result": "change/261"
+    },
+    {
+      "turn": 6,
+      "command": "ACTION2",
+      "subject": "switch/194",
+      "alternatives": [
+        "change/stable",
+        "change/261",
+        "change/456"
+      ],
+      "result": "change/261"
+    },
+    {
+      "turn": 9,
+      "command": "ACTION2",
+      "subject": "switch/264",
+      "alternatives": [
+        "change/stable",
+        "change/261",
+        "change/456"
+      ],
+      "result": "change/456"
+    },
+    {
+      "turn": 10,
+      "command": "ACTION2",
+      "subject": "switch/264",
+      "alternatives": [
+        "change/stable",
+        "change/closed"
+      ],
+      "result": "change/stable"
+    },
+    {
+      "turn": 11,
+      "command": "ACTION2",
+      "subject": "switch/264",
+      "alternatives": [
+        "change/stable",
+        "change/261",
+        "change/456"
+      ],
+      "result": "change/456"
+    },
+    {
+      "turn": 19,
+      "command": "ACTION2",
+      "subject": "switch/194",
+      "alternatives": [
+        "change/stable",
+        "change/261",
+        "change/456"
+      ],
+      "result": "change/261"
+    },
+    {
+      "turn": 23,
+      "command": "ACTION3",
+      "subject": "switch/194",
+      "alternatives": [
+        "change/stable",
+        "change/261",
+        "change/456"
+      ],
+      "result": "change/261"
+    },
+    {
+      "turn": 28,
+      "command": "ACTION4",
+      "subject": "switch/264",
+      "alternatives": [
+        "change/stable",
+        "change/261",
+        "change/456"
+      ],
+      "result": "change/456"
+    },
+    {
+      "turn": 34,
+      "command": "ACTION5",
+      "subject": "1,194,520,-1,66,584,264>1,194,515,-1,66,579,264",
+      "alternatives": [
+        "movement",
+        "blocked"
+      ],
+      "result": "movement"
+    },
+    {
+      "turn": 42,
+      "command": "ACTION5",
+      "subject": "1,194,579,-1,66,514,264>1,194,584,-1,66,514,264",
+      "alternatives": [
+        "movement",
+        "blocked"
+      ],
+      "result": "movement"
+    },
+    {
+      "turn": 49,
+      "command": "ACTION4",
+      "subject": "switch/264",
+      "alternatives": [
+        "change/stable",
+        "change/closed"
+      ],
+      "result": "change/stable"
+    }
+  ],
+  "grips": [
+    {
+      "turn": 4,
+      "control": 194,
+      "yellow": [
+        1,
+        3,
+        6,
+        8
+      ]
+    },
+    {
+      "turn": 10,
+      "control": 264,
+      "yellow": [
+        21,
+        23,
+        16,
+        18
+      ]
+    },
+    {
+      "turn": 49,
+      "control": 264,
+      "yellow": [
+        9,
+        19,
+        8,
+        18
+      ]
+    }
+  ],
+  "crossings": [
+    [
+      15,
+      261
+    ],
+    [
+      25,
+      261
+    ],
+    [
+      26,
+      261
+    ],
+    [
+      31,
+      456
+    ],
+    [
+      32,
+      456
+    ],
+    [
+      44,
+      456
+    ]
+  ],
+  "withdrawals": [
+    "subject",
+    "cargo",
+    "input",
+    "pattern",
+    {
+      "turn": 4,
+      "refuted": 261,
+      "retained": false
+    },
+    {
+      "turn": 11,
+      "refuted": 456,
+      "retained": true
+    }
+  ]
+}

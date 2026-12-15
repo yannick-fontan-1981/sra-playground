@@ -2,6 +2,8 @@
 
 **[GSR · Les 28 cohérences et les 32 principes sur les 111 jeux en RS-10T](rs10t/BILAN.md)** · [Gestes et crédits](rs10t/README.md) · [Conditions de réutilisation des tests](rs10t/LIVRAISON.md)
 
+**[RS-11C · Quatre niveaux de HDL2](rs11c/README.md)** · Huit cohérences affectent le L4 et treize au moins une phase du parcours complet. P18 répartit trois charges. P26 change 21 validations au retrait sur les niveaux 2 à 4, dont les deux transferts du L4. Les retraits locaux du L4 bloquent des étapes sans choisir de trajet alternatif. Le lecteur commun retrouve huit verdicts sur les deux portes de SS15 L5. [Retraits](rs11c/impact.json) · [Prévisions](rs11c/verification.json) · [Autre famille](rs11c/outside.json).
+
 **[RS-11B · Mesure locale sur les trois premiers niveaux de HDL2](rs11b/README.md)** · 13 cohérences sensibles au retrait sur ce parcours. Quatre donnent lieu à une commande différente au L2. Les autres retraits bloquent une proposition ou sa validation. P18, P29 et P30 influencent les décisions. P26 est comparé hors ligne. [Retraits détaillés](rs11b/impact.json).
 
 Pour l’ensemble des 111 jeux, le tableau de RS-10T reste une mesure sur la révision de cette campagne. Les mesures locales ultérieures ne mettent pas à jour les nombres du catalogue.

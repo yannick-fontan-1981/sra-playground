@@ -1,0 +1,32 @@
+{
+  "source": "boundary/f94ddc9fc9e64116",
+  "actors": 3,
+  "contacts": 6,
+  "first": null,
+  "response": [
+    {
+      "buttons": 1,
+      "width": 1,
+      "passage": 1,
+      "conditions": 0
+    },
+    {
+      "buttons": 1,
+      "width": 3,
+      "passage": 3,
+      "conditions": 0
+    },
+    {
+      "buttons": 2,
+      "width": 1,
+      "passage": 0,
+      "conditions": 2
+    },
+    {
+      "buttons": 2,
+      "width": 3,
+      "passage": 0,
+      "conditions": 0
+    }
+  ]
+}
