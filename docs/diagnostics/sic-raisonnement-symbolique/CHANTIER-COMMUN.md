@@ -236,7 +236,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09R · Réfuter une prévision et garder les autres](rs09r/README.md)** · P26 relie les réponses C16 de GARE et la comparaison C13 de FUIT. À gestes égaux, le L1 de FUIT passe de 19 à 16 décisions, avec cinq écarts au lieu de sept. Le retrait de l’appui C13 de cette seule révision restaure le trajet de 09O.
 
-**Priorité · RS-09S** · Relier P09 et P19 à C11, C18 et C24. Distinguer sélection, préparation, débit, réception à la bonne destination et crédit officiel. Quand une quantité cesse d’être visible, ne pas conclure à son débit à partir de la seule réception.
+**[RS-09S · Séparer départ, réception et crédit](rs09s/README.md)** · P09 et P19 partagent la vérification des étapes sur trois jeux. 107 réceptions sont observées, 96 départs vérifiés, onze quotas restent illisibles. C11 et C24 soutiennent les mêmes dix séries de SB26 que C04 et C18.
+
+**Priorité · RS-09T** · Relier P05 à C24 et C15. Deux conclusions peuvent provenir de la même observation. Identifier cette filiation avant de compter les appuis. Retirer le fait et toutes ses copies sans perdre les preuves étrangères.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

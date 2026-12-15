@@ -1493,7 +1493,7 @@
     {
       "id": "P09",
       "name": "Étapes",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C24",
         "C21"
@@ -1595,7 +1595,7 @@
     {
       "id": "P19",
       "name": "Réception",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C11",
         "C22"

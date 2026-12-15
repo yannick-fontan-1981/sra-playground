@@ -1,0 +1,159 @@
+{
+  "summary": [
+    {
+      "code": "SB26",
+      "actions": 124,
+      "selection": 58,
+      "preparation": 0,
+      "transfers": 58,
+      "validation": 8,
+      "debit": 58,
+      "unread": 0,
+      "creditAtReceipt": 0
+    },
+    {
+      "code": "RECR",
+      "actions": 53,
+      "selection": 0,
+      "preparation": 0,
+      "transfers": 17,
+      "validation": 0,
+      "debit": 6,
+      "unread": 11,
+      "creditAtReceipt": 0
+    },
+    {
+      "code": "COLM",
+      "actions": 103,
+      "selection": 0,
+      "preparation": 57,
+      "transfers": 32,
+      "validation": 0,
+      "debit": 32,
+      "unread": 0,
+      "creditAtReceipt": 6
+    }
+  ],
+  "removals": [
+    {
+      "level": 1,
+      "order": 3,
+      "lengths": {
+        "active": 6,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 6,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 2,
+      "order": 12,
+      "lengths": {
+        "active": 12,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 12,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 3,
+      "order": 27,
+      "lengths": {
+        "active": 12,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 12,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 4,
+      "order": 42,
+      "lengths": {
+        "active": 2,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 2,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 4,
+      "order": 46,
+      "lengths": {
+        "active": 8,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 8,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 5,
+      "order": 59,
+      "lengths": {
+        "active": 12,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 12,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 6,
+      "order": 76,
+      "lengths": {
+        "active": 14,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 14,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 7,
+      "order": 95,
+      "lengths": {
+        "active": 12,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 12,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 8,
+      "order": 110,
+      "lengths": {
+        "active": 4,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 4,
+        "selection": 1,
+        "transaction": 1
+      }
+    },
+    {
+      "level": 8,
+      "order": 116,
+      "lengths": {
+        "active": 8,
+        "C11": 1,
+        "C24": 1,
+        "unrelated": 8,
+        "selection": 1,
+        "transaction": 1
+      }
+    }
+  ]
+}
