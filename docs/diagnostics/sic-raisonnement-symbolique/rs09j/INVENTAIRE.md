@@ -115,5 +115,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10L · C01, C11, C24 et P08, P26](../rs10l/README.md) · PRSM garde un accès sans lecture et une lecture sans accès. Les deux preuves modifient les commandes. 26 gestes contre 28.
 - [10M · C07, C14, C23 et C26](../rs10m/README.md) · SMLP L2 de 28 à 3 gestes. Deux décisions changent si une contribution, la synchronisation ou le lien du passage perd sa preuve.
 - [10N · C06, C19 et C05](../rs10n/README.md) · P11 remplace la recherche spécialisée de deux lecteurs. P06 et P14 distinguent vacance, réemploi et rétablissement. HANO 4 en 60, trois vues, 180 retours. À budget complet la préférence raccourcit le calcul sans changer le geste.
+- [10O · C21, C26, C28, C24, C01 et C03](../rs10o/README.md) · P17 suit chaque usage jusqu’à confirmation ou expiration. C01 et C03 retrouvent un cadre plus grand que la zone transférée. KEYD, 6 crédits en 153 gestes sur trois vues. Après échange des axes, 2 puis 6 crédits.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

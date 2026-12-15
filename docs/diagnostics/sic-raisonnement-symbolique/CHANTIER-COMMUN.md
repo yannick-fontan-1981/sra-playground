@@ -280,7 +280,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10N · La place a-t-elle été occupée sans interruption ?](rs10n/README.md)** · HANO conserve ses 4 crédits en 60 gestes sur trois vues. P11 prend la place de la recherche spécialisée des deux lecteurs d’appuis. C06 et C19 réduisent le calcul dans cinq des six remplacements observés, sans changement de geste au budget normal. C09 et C24 motivent le réemploi de la place. P14 confirme le rétablissement et réfute la continuité dans les six cas. Les 720 retraits locaux séparent admission, coût et explication.
 
-**Priorité · RS-10O** · C21, C26, C28 et P17. Sur KEYD, identifier quelle opération rend la suivante possible, ce qui manque et quand la preuve devient périmée. Tester l’ordre inverse, le transfert sur d’autres dispositions et la réutilisation du mécanisme commun.
+**[RS-10O · Quelle préparation est encore valable ?](rs10o/README.md)** · KEYD conserve 6 crédits en 153 gestes et passe de 91 à 76 décisions. P17 suit onze usages et deux expirations. C24 relie douze explications à leur origine. Sur les axes échangés, C01, C03 et P03 retrouvent le cadre malgré une fenêtre de transfert plus étroite. Deux crédits avant, six après. Trois vues finales, 459 gestes et 1 596 retraits locaux.
+
+**Priorité · RS-10P** · Éprouver P17 hors inventaire. Sur HOLE, relier C21 et C28 aux choix de sélection, C09 et C24 aux applications, vérifier un usage multiple et le moment où la sélection devient caduque. Tester si ces preuves suffisent à engager plusieurs actions sans perdre les contrôles physiques.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

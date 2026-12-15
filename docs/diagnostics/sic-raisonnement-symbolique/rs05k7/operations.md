@@ -20,6 +20,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10N · P06, P09, P11 et P14](../rs10n/README.md) · Deux dépôts distincts séparent une libération mesurée du retour d’occupation. La présence finale ne prouve aucune continuité. HANO L3 et L4, puis deux changements de géométrie. Les 33 900 comparaisons du parcours commun et de la recherche directe coïncident.
 
+[RS-10O · P03, P06, P09, P15 et P17](../rs10o/README.md) · KEYD conserve 6 crédits et passe de 91 à 76 décisions en 153 gestes. Onze effets de composition et deux expirations. La consommation contredit la persistance sans réfuter l’usage. Même résultat après réflexion et permutation des axes.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |
