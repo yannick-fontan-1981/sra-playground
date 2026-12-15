@@ -56,6 +56,6 @@ for (let i = start; i < records.length - 1; i++) {
 }
 assert.deepEqual(
   gaps.map((g) => g.n),
-  [33, 33, 33],
+  [],
 );
 console.log(JSON.stringify(gaps, null, 2));

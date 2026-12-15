@@ -258,7 +258,7 @@ function scan(
             bodies.filter(
               (b) =>
                 axes.includes(b.at - site) &&
-                (!known ||
+                ((!known && !covered) ||
                   occluded ||
                   profile(plain, d, site - b.at, background)[0]!.some((k) => Math.abs(k) < d >> 1)),
             ).length === 1,

@@ -27,8 +27,8 @@ for (const move of [false, true]) {
   });
 }
 assert.deepEqual(report[0].face, report[1].face);
-assert.equal(report[0].claims.length, 0);
-assert.equal(report[0].input, null);
+assert.deepEqual(report[0].claims, report[1].claims);
+assert.equal(report[0].input, report[1].input);
 assert.equal(report[1].claims.length, 1);
 assert.ok(report[1].input);
 console.log(JSON.stringify(report, null, 2));
