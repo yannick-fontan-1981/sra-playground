@@ -172,12 +172,14 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-10A](rs10a/README.md) · P20 est commun aux compteurs et aux tests de groupe. Sur DICO le retrait de C13 change 23 choix locaux. Dans le contrôle natif sans contraste, le niveau 5 atteint le plafond. Les trois parcours actifs conservent les 18 niveaux et les 86 gestes de la référence.
 
+[RS-10B](rs10b/README.md) · P03 partage le contrôle d’appartenance. C01 départage les sites et C03 vérifie les points reflétés. CLRS conserve six niveaux en 84 gestes, R11L six en 97 et HDLE trois en 208. Trois retraits ciblés font perdre le premier crédit. Une preuve de mouvement contradictoire n’entre plus dans la mémoire.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
 - Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - [RS-06K](rs06k/README.md) réunit huit identifiants dans le suivi de sept jeux, dont C20. Les 19 commandes modifiées au retrait sont distinctes des 84 commandes partagées sans retrait mesuré. La matrice couvre les 28 identifiants, les lecteurs restent partiels.
-- **27 calculs partagés sur 32 principes** depuis [10A](rs10a/README.md). Les 5 autres disposent d’une fiche avec preuve disponible et question à trancher. P20 sépare l’effet et l’information des commandes pour la recherche de groupe et pour le choix de ressources.
+- **28 calculs partagés sur 32 principes** depuis [10B](rs10b/README.md). Les 4 autres disposent d’une fiche avec preuve disponible et question à trancher. Retirer C01 ou C03 de P03 modifie le parcours de L1 sur trois essais.
 - Le [contrôle du bilan](bilan.mjs) rapproche noms, conditions, mesures historiques et identifiants sans relancer un jeu. La portée causale des expériences reste à examiner séparément.
 
 ## Où intervient la BCA ?
@@ -191,9 +193,9 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 
 | Cohérence | Condition minimale du catalogue | P | I | M exécutées | M retraits | M modifiées | Preuve ou limite |
 |---|---|---|---|---:|---:|---:|---|
-| C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | Oui | — | 84 | — | — | Très fréquente. 12 069 lectures positives sur 111 jeux en observation. La ressemblance seule sélectionne peu. |
+| C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | Oui | — | 84 | — | — | Très fréquente. 12 069 lectures positives sur 111 jeux en observation. La ressemblance seule sélectionne peu. [10B](rs10b/README.md) Le repérage du même signe est nécessaire à P03 sur CLRS et R11L. |
 | C02 · Complétude | Un motif se répète et une place attendue de ce motif est visible et vide. | Oui | 3 | 87 | 3 | 3 | 90 lectures positives sur deux jeux. Le retrait historique change trois gestes sur CONN. Y vérifie les places vides avant les contraintes apprises. Aucun manque fonctionnel établi par le lecteur K.3 sur le catalogue. |
-| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | — | — | — | — | — | [T](rs06t/README.md) · Axes envisagés avant la lecture des couleurs. Un clic différent sur DNOI et 63 suspensions locales sur SYME au retrait. |
+| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | — | — | — | — | — | [T](rs06t/README.md) · Axes envisagés avant la lecture des couleurs. Un clic différent sur DNOI et 63 suspensions locales sur SYME au retrait. [10B](rs10b/README.md) Un point sans correspondant invalide le reflet. Retirer la symétrie dans P03 bloque R11L L1. |
 | C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | — | — | — | — | — | V retrouve 30 largeurs sur HANO et 58 marques sur SB26 après déplacement. [08U](rs08u/README.md) exige un motif mesurable avant le contact et vérifie sa translation sur SS15 L4. [09Q](rs09q/README.md) lie la marque au stock requis pour terminer la suite. |
 | C05 · Continuité | Deux segments distincts présentent des extrémités en contact et compatibles. | — | — | — | — | — | W remplace le calcul direct sur les rails. Mêmes 1 060 options sur GARE. O change le choix du train en retirant une jonction. |
 | C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | — | — | — | — | — | Sur SS15 L1, retirer la réservation coûte 26 gestes dans le pilote M. Gain ciblé. V relève 36 opérations visant une ressource disputée sur trois jeux. [09V](rs09v/README.md) douze comparaisons sur quatre décisions de destination de HDLE. |

@@ -1,4 +1,4 @@
-# Revue des 5 opérations ouvertes et des 27 calculs partagés
+# Revue des 4 opérations ouvertes et des 28 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -6,7 +6,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 | Opération | Preuve disponible | Décision |
 |---|---|---|
-| P03 · Appartenance | [K.2](../rs05k2/README.md) · Une observation et sa copie rattachées au même geste. | Garder la filiation. [08W](../rs08w/README.md) contrôle les positions des deux motifs et préserve les effets indépendants. L’identité individuelle de deux objets indiscernables reste à vérifier. |
 | P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
@@ -18,6 +17,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 |---|---|
 | P01 · Départager | CWSE distingue cinq prédictions au geste 3. Deux prédisent la même image immédiate. [06F](../rs06f/README.md) partage C13 entre deux familles. [06H](../rs06h/README.md) compare des essais encore sans modèle sur LP85. [06P](../rs06p/README.md) départage les commandes essayées dans une autre scène. [06R](../rs06r/README.md) distingue l’ordre de la colonne cinq fois sur MIND sans geste supplémentaire. |
 | P02 · Choix commun | [09K](../rs09k/README.md) partage l’examen des premiers gestes viables entre navigation et effets conditionnels. Trois cartes construites récupèrent un choix précédemment perdu. Sur RSRV L3 un accord cache une suite impossible à choisir. Les parcours de GMAP, RLAI et RSRV conservent leurs crédits au même coût. La sécurité à plusieurs coups reste à établir sur les cartes. |
+| P03 · Appartenance | [10B](../rs10b/README.md) · C01 rattache un signe à un site. C03 vérifie le reflet des points du contour. CLRS, R11L et HDLE partagent le calcul. Le rôle peut changer sans déplacement et deux signes identiques peuvent rester indécidables. |
 | P04 · Restauration | [09P](../rs09p/README.md) vérifie les conditions de l’essai, la disponibilité et l’effet de sa commande témoin. REGN distingue trois effets reproduits après une inversion, trois retours sans témoin, et un contrôle préparé. SKBN refuse les trois restaurations de charge. La portée est limitée aux propriétés explicitement déclarées. |
 | P05 · Prémisse commune | [09T](../rs09t/README.md) suit les lectures des recommandations et des prédictions. Sur cinq jeux, dix accords C15 avec une seule source et 27 retraits qui font perdre un appui nécessaire. Voir aussi les [retraits de SS15](../rs08p/README.md). |
 | P06 · Possibilité créée | [SS10](../rs05k4/README.md) et [HANO](../rs06v/README.md) ont préparé le contrôle des appuis. [08S](../rs08s/README.md) relie une condition nouvellement satisfaite à une interaction dans deux familles. Le passage au lecteur de compartiments conserve ses preuves et la mesure directionnelle change sur SS15. Le bénéfice global reste à démontrer. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-10A](../rs10a/README.md) sépare le changement et l’information. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P03, comment distinguer les marques qui suivent un objet de celles qui restent sur le fond ?
+[RS-10B](../rs10b/README.md) vérifie l’appartenance des signes. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Question de P07, quel savoir reste utilisable après un détour ou un retour ?
 
 ## Protocole antérieur de la relève
 

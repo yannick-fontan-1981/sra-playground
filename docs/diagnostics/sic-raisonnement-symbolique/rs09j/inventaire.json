@@ -1432,7 +1432,7 @@
     {
       "id": "P03",
       "name": "Appartenance",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C01",
         "C03",
