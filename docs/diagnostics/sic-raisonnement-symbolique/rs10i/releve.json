@@ -1,0 +1,104 @@
+{
+  "code": "SS11",
+  "revision": "c921bd5569a656f7bb50f49e50c317a602824f98",
+  "trace": "8ba1d4d5fded052772e84109d0551f85d1e7ec540a07f00c683d2c8ba1dc2542",
+  "levels": 8,
+  "actions": 325,
+  "handover": [
+    {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:244:frame:405d45076a90f8ba",
+      "level": 7,
+      "index": 0,
+      "start": 244,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "action": "ACTION3",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:245:frame:95ab0003da872495",
+      "reason": "actor_outcome_observed",
+      "order": 244,
+      "levelOrder": 30,
+      "calls": {
+        "plan-step.decidePlanContinuation": 1,
+        "inner-voice-handover.assessHandover": 1,
+        "inner-voice-common.review": 1,
+        "inner-voice-restoration.oppositeTest": 1
+      },
+      "questions": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:244:frame:405d45076a90f8ba",
+          "id": "C19",
+          "requested": true,
+          "terms": [
+            [
+              "contact",
+              "528"
+            ],
+            [
+              "occupe",
+              "actor/1",
+              "528"
+            ],
+            [
+              "compatible",
+              "load/970",
+              "528"
+            ]
+          ]
+        },
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:244:frame:405d45076a90f8ba",
+          "id": "C05",
+          "requested": true,
+          "terms": [
+            [
+              "bout",
+              "actor/1",
+              "528"
+            ],
+            [
+              "départ",
+              "load/970",
+              "528"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:247:frame:09d731fb3bbcbd93",
+      "level": 7,
+      "index": 2,
+      "start": 245,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "action": "ACTION4",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:248:frame:234dfbea83a4de47",
+      "reason": "actor_outcome_observed",
+      "order": 247,
+      "levelOrder": 33,
+      "calls": {
+        "plan-step.decidePlanContinuation": 1,
+        "inner-voice-handover.extendHandover": 3,
+        "inner-voice-restoration.oppositeTest": 3
+      },
+      "questions": []
+    },
+    {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:251:frame:3114df6968af1b44",
+      "level": 7,
+      "index": 3,
+      "start": 248,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "action": "ACTION5",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:252:frame:0f16fc39cb39f4d1",
+      "reason": "actor_outcome_observed",
+      "order": 251,
+      "levelOrder": 37,
+      "calls": {
+        "plan-step.decidePlanContinuation": 1,
+        "inner-voice-handover.extendHandover": 4,
+        "inner-voice-restoration.oppositeTest": 3,
+        "inner-voice-maintenance.verifyRelease": 1
+      },
+      "questions": []
+    }
+  ]
+}

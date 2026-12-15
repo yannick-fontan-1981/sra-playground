@@ -268,7 +268,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10H · Faut-il vraiment relâcher cet appui ?](rs10h/README.md)** · C08 et C25 donnent à P32 deux possibilités de retour. Sur SS10 L2, le maintien coûte 61 gestes et le retrait de l’indice de lien dans le calcul en coûte 85, annulation comprise. Deux transformations conservent les 61 gestes. Les 5 460 vérifications de préfixes sont à parité avec une règle informée.
 
-**Priorité · RS-10I** · Sur SS05, chercher où C08 et C25 peuvent remplacer un jugement spécialisé sur le maintien et la libération. Refuser une relève affirmée sans contrôle du signal. Vérifier le transfert de la relation à un autre lecteur.
+**[RS-10I · Conserver une ouverture nécessaire](rs10i/README.md)** · SS05 garde 8 crédits en 393 gestes. C08, C25 et C13 passent par le même calcul de libération que sur SS10. P15 vérifie si un autre accès subsiste. Retirer le lien en miroir coûte le crédit L1. La vue transposée reste bloquée à la première transformation.
+
+**Priorité · RS-10J** · C04, C17, P13, P27 et P07. Quand la première expérience transforme une charge en support, suivre l’autre charge, comparer son utilité aux besoins visibles et déterminer si un retour préserverait une connaissance. Vérifier la vue transposée de SS05 depuis L1, des témoins sans déficit et le premier geste après le retour.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

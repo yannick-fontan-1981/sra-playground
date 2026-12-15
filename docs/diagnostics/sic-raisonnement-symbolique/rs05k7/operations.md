@@ -8,6 +8,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10H · P32 et le dernier usage](../rs10h/README.md) · Sur SS10, la comparaison utilise le coût du trajet complet et une borne favorable à l’expérience. Vérifier séparément les changements d’occupant et la continuité du signal sous P14.
 
+[RS-10I · P15 et le maintien d’un accès](../rs10i/README.md) · Sur SS05, le moteur projette la libération d’un appui puis compare deux états d’une ouverture en gardant les autres chemins disponibles. Le test de C25 reste une possibilité quand le risque suffit à renoncer à l’expérience.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |
