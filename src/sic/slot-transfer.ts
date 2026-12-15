@@ -28,7 +28,7 @@ type Move = { stage: Stage; command: NativeCommand; expected: SlotState<SlotValu
 type Witness = Stage | `call:${Stage}`;
 type State = { epoch: number; layout: Layout; evidence: string[]; stopped: boolean; confirmed?: readonly Witness[];
   receipts?: Partial<Record<Witness, string>>; reference?: readonly NativeBox[] };
-type Proposal = NativeProposal & { schedule:Allocation[]; stock:ReturnType<typeof slotReserve>; local: State; move: Move; needId: string; balance?: ReturnType<typeof projectCompensation>; resources: ReturnType<typeof tokenQuestions> };
+type Proposal = NativeProposal & { schedule:Allocation[]; stock?:ReturnType<typeof slotReserve>; local: State; move: Move; needId: string; balance?: ReturnType<typeof projectCompensation>; resources: ReturnType<typeof tokenQuestions> };
 const sameState = (a: SlotState<SlotValue>, b: SlotState<SlotValue> | null) => b !== null && JSON.stringify(a) === JSON.stringify(b);
 const readState = (rows: NativeRows, layout: Layout) => 'portable' in layout ? readPortableSlotState(rows, layout) : readSlotState(rows, layout);
 export const measureVisibleSlotLayout = (observation: NativeObservation, rows: NativeRows,
@@ -174,7 +174,7 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
               missing: move.choiceFacts.contents.filter(v => v === null).length,
               stock: move.choiceFacts.available!.filter(Boolean).length,
               needed: move.choiceFacts.contents.filter((v, i) => v === null && layout.targets[i] === layout.targets[move.choiceFacts.slot!]).length,
-            matching: move.choiceFacts.available!.filter((ok, i) => ok && values[i] === layout.targets[move.choiceFacts.slot!]).length,
+              matching: move.choiceFacts.available!.filter((ok, i) => ok && values[i] === layout.targets[move.choiceFacts.slot!]).length,
             } } : {}),
             sourceBox: move.source, slotBox: move.destination, referenceBoxes: local.reference,
             expectedAvailable: move.expected?.[0], expectedContents: move.expected?.[1], expectedActive: move.expected?.[2] }, evidence) };
@@ -190,7 +190,7 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
           return { rules: ['C04','C18'], phase: selected ? 'selection' : 'intervention',
             question: JSON.stringify({ source, slot, expected: deposit.balance.expected }) };
         })) : undefined;
-      return { status: 'proposed', kind: slotTransferId, actions, local, move, resources, schedule, stock,
+      return { status: 'proposed', kind: slotTransferId, actions, local, move, resources, schedule, ...(stock ? { stock } : {}),
         ...(phases ? { phasePlan: phases } : {}),
         ...(balance && move.stage === 'place_selected_token' ? { balance } : {}), needId: need.id, steps,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { splitNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
 import { compareReserves, reserveFor } from '../src/sic/inner-voice-reserves.ts';
 import { queueReserve, rankQueueReserves } from '../src/sic/queue-reserves.ts';
 import { slotReserve } from '../src/sic/slot-reserves.ts';
@@ -16,6 +17,8 @@ const path = [
 test('P13 finds the first compromised obligation and does not spend a refund early', () => {
   const reserve = (fuel: number | null) => reserveFor('now', { fuel }, path)!;
   assert.deepEqual(reserve(4).suffix, [{ fuel: 4 }, { fuel: 3 }]);
+  for (const fuel of [2, 4, null])
+    assert.doesNotThrow(() => splitNativeState({ reserve: reserve(fuel) }, 'reservation'));
   assert.equal(reserve(4).final?.fuel, 1);
   assert.deepEqual(reserve(1).gap, {
     index: 0,

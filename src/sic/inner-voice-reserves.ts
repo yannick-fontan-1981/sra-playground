@@ -81,7 +81,7 @@ export function reserveFor(source: string, initial: Stock, steps: readonly Oblig
     source,
     status,
     unknown,
-    gap,
+    ...(gap ? { gap } : {}),
     suffix,
     final: status === 'covered' ? Object.fromEntries(stock) : null,
   };
