@@ -59,13 +59,16 @@ export function fieldEffect(
   };
 }
 type Plan = NonNullable<ReturnType<typeof fieldEffect>>;
-function measure(phase: Scene, p: Plan, includeTarget = true) {
+// A frame around a different number of cells cannot identify this group.
+const possibleGroup = (phase: Scene, p: Plan) =>
+  phase.mark_alternatives.some((m: Group) => m.values.length === p.members);
+function measure(phase: Scene, p: Plan) {
   const samples = phase.mark
     ? [sample('group', mark(phase.mark))]
-    : phase.mark_alternatives.length
+    : possibleGroup(phase, p)
       ? []
       : [sample('group', null)];
-  if (includeTarget && p.sites.length) {
+  if (p.sites.length) {
     const grid = queuedFieldBoard(phase, p.empty);
     samples.push(
       sample(
@@ -107,7 +110,7 @@ export function fieldResult(
     for (const [frame, rows] of frames.entries()) {
       const phase = read(rows);
       if (!phase) continue;
-      if (phase.mark_alternatives.length) {
+      if (possibleGroup(phase, p)) {
         if (
           departure !== undefined ||
           !phase.mark ||
