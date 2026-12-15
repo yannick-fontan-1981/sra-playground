@@ -2,7 +2,9 @@
 
 **[GSR · Les 28 cohérences et les 32 principes sur les 111 jeux en RS-10T](rs10t/BILAN.md)** · [Gestes et crédits](rs10t/README.md) · [Conditions de réutilisation des tests](rs10t/LIVRAISON.md)
 
-Pour les mesures du moteur livré, utiliser le tableau de RS-10T. Les colonnes historiques ci-dessous documentent les jalons antérieurs.
+**[RS-11B · Mesure locale sur les trois premiers niveaux de HDL2](rs11b/README.md)** · 13 cohérences sensibles au retrait sur ce parcours. Quatre donnent lieu à une commande différente au L2. Les autres retraits bloquent une proposition ou sa validation. P18, P29 et P30 influencent les décisions. P26 est comparé hors ligne. [Retraits détaillés](rs11b/impact.json).
+
+Pour l’ensemble des 111 jeux, le tableau de RS-10T reste une mesure sur la révision de cette campagne. Les mesures locales ultérieures ne mettent pas à jour les nombres du catalogue.
 
 [Chantier commun](CHANTIER-COMMUN.md) · [Catalogue BCA](rs04/catalogue.json) · [Architecture des principes](../sic-causal-111/architecture/README.md) · [Dernière mesure des 111 jeux](rs10g/BILAN.md) · [Référence antérieure](rs06m/jeux.csv) · [Parcours expérimentaux](rs05y/niveaux.csv)
 

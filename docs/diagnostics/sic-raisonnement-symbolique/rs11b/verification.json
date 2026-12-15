@@ -1,0 +1,429 @@
+{
+  "plans": [
+    22,
+    18,
+    8
+  ],
+  "steps": [
+    {
+      "turn": 1,
+      "input": "ACTION5",
+      "pose": {
+        "active": 0,
+        "actors": [
+          264,
+          322,
+          324
+        ],
+        "bodies": [
+          328,
+          323
+        ]
+      },
+      "sources": [
+        23,
+        41
+      ]
+    },
+    {
+      "turn": 2,
+      "input": "ACTION2",
+      "pose": {
+        "active": 0,
+        "actors": [
+          328,
+          322,
+          324
+        ],
+        "bodies": [
+          392,
+          323
+        ]
+      },
+      "sources": [
+        88,
+        90
+      ],
+      "test": "-1,1/-1,1:in"
+    },
+    {
+      "turn": 3,
+      "input": "ACTION2",
+      "pose": {
+        "active": 0,
+        "actors": [
+          392,
+          322,
+          324
+        ],
+        "bodies": [
+          456,
+          323
+        ]
+      },
+      "sources": [
+        91,
+        90
+      ],
+      "test": "-1,1/-1,1:in"
+    },
+    {
+      "turn": 4,
+      "input": "ACTION2",
+      "pose": {
+        "active": 0,
+        "actors": [
+          456,
+          322,
+          324
+        ],
+        "bodies": [
+          520,
+          323
+        ]
+      },
+      "sources": [
+        92,
+        92,
+        90
+      ],
+      "test": "-1,1/-1,1:in"
+    },
+    {
+      "turn": 5,
+      "input": "ACTION6",
+      "pose": {
+        "active": 1,
+        "actors": [
+          456,
+          322,
+          324
+        ],
+        "bodies": [
+          520,
+          323
+        ]
+      },
+      "sources": [
+        92,
+        90
+      ]
+    },
+    {
+      "turn": 6,
+      "input": "ACTION1",
+      "pose": {
+        "active": 1,
+        "actors": [
+          456,
+          258,
+          260
+        ],
+        "bodies": [
+          520,
+          259
+        ]
+      },
+      "sources": [
+        92,
+        90
+      ],
+      "test": "0/0:side:group/2"
+    },
+    {
+      "turn": 7,
+      "input": "ACTION1",
+      "pose": {
+        "active": 1,
+        "actors": [
+          456,
+          194,
+          196
+        ],
+        "bodies": [
+          520,
+          195
+        ]
+      },
+      "sources": [
+        95,
+        92,
+        90
+      ],
+      "test": "0/0:side:group/2"
+    },
+    {
+      "turn": 8,
+      "input": "ACTION1",
+      "pose": {
+        "active": 1,
+        "actors": [
+          456,
+          130,
+          132
+        ],
+        "bodies": [
+          520,
+          131
+        ]
+      },
+      "sources": [
+        96,
+        92,
+        96,
+        90
+      ],
+      "test": "0/0:side:group/2"
+    }
+  ],
+  "withdrawals": [
+    {
+      "turn": 1,
+      "field": "cargo"
+    },
+    {
+      "turn": 1,
+      "field": "subject"
+    },
+    {
+      "turn": 1,
+      "field": "input"
+    },
+    {
+      "turn": 1,
+      "field": "pattern"
+    },
+    {
+      "turn": 1,
+      "key": "C01"
+    },
+    {
+      "turn": 1,
+      "key": "C08"
+    },
+    {
+      "turn": 1,
+      "key": "C13"
+    },
+    {
+      "turn": 1,
+      "key": "C20"
+    },
+    {
+      "turn": 1,
+      "key": "C24"
+    },
+    {
+      "turn": 1,
+      "key": "movement"
+    },
+    {
+      "turn": 3,
+      "key": "C11",
+      "opening": false
+    },
+    {
+      "turn": 3,
+      "key": "C13",
+      "opening": false
+    },
+    {
+      "turn": 3,
+      "key": "C21",
+      "opening": false
+    },
+    {
+      "turn": 3,
+      "key": "C25",
+      "opening": false
+    },
+    {
+      "turn": 4,
+      "individualOpenings": 3
+    },
+    {
+      "turn": 6,
+      "key": "C13"
+    },
+    {
+      "turn": 7,
+      "individualOpenings": 3
+    }
+  ],
+  "errors": [
+    34
+  ],
+  "negative": {
+    "blank": "suspended",
+    "unchanged": "rejected",
+    "erased": "guard",
+    "oneMixedCell": 3
+  },
+  "shadowP26": [
+    {
+      "level": 2,
+      "turn": 2,
+      "input": "ACTION1",
+      "unique": null,
+      "alternatives": [
+        [
+          "all/130",
+          "compatible"
+        ],
+        [
+          "all/516",
+          "refuted"
+        ],
+        [
+          "all/130/516",
+          "compatible"
+        ],
+        [
+          "atLeast/1",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "level": 2,
+      "turn": 3,
+      "input": "ACTION1",
+      "unique": null,
+      "alternatives": [
+        [
+          "all/130",
+          "compatible"
+        ],
+        [
+          "all/130/516",
+          "compatible"
+        ]
+      ]
+    },
+    {
+      "level": 2,
+      "turn": 8,
+      "input": "ACTION1",
+      "unique": "all/130/516",
+      "alternatives": [
+        [
+          "all/130",
+          "refuted"
+        ],
+        [
+          "all/130/516",
+          "compatible"
+        ]
+      ]
+    },
+    {
+      "level": 2,
+      "turn": 10,
+      "input": "ACTION2",
+      "unique": null,
+      "alternatives": [
+        [
+          "all/130/516",
+          "compatible"
+        ]
+      ]
+    },
+    {
+      "level": 2,
+      "turn": 27,
+      "input": "ACTION1",
+      "unique": null,
+      "alternatives": [
+        [
+          "all/130/516",
+          "compatible"
+        ]
+      ]
+    },
+    {
+      "level": 2,
+      "turn": 37,
+      "input": "ACTION2",
+      "unique": null,
+      "alternatives": [
+        [
+          "all/130/516",
+          "compatible"
+        ]
+      ]
+    },
+    {
+      "level": 3,
+      "turn": 1,
+      "input": "ACTION5",
+      "unique": "exchange",
+      "alternatives": [
+        [
+          "exchange",
+          "compatible"
+        ],
+        [
+          "blocked",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "level": 3,
+      "turn": 6,
+      "input": "ACTION1",
+      "unique": "joint",
+      "alternatives": [
+        [
+          "joint",
+          "compatible"
+        ],
+        [
+          "blocked",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "level": 3,
+      "turn": 7,
+      "input": "ACTION1",
+      "unique": "joint",
+      "alternatives": [
+        [
+          "joint",
+          "compatible"
+        ],
+        [
+          "blocked",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "level": "SS15 L4",
+      "turn": 45,
+      "input": "ACTION2",
+      "unique": "turn",
+      "alternatives": [
+        [
+          "ordinary",
+          "refuted"
+        ],
+        [
+          "turn",
+          "compatible"
+        ]
+      ]
+    }
+  ],
+  "SS15": {
+    "level": 4,
+    "turn": 45,
+    "action": "ACTION2",
+    "from": 142,
+    "to": 273,
+    "unchanged": true,
+    "withoutMovement": null
+  }
+}
