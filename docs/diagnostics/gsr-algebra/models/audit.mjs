@@ -38,7 +38,54 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
   const handle = V6AgentService.prototype.handle;
   const digest = (frame) => createHash('sha256').update(JSON.stringify(frame)).digest('hex');
   const sessions = new WeakMap();
+  // Optional second pass over a short run. Never export frame contents.
+  const measured = new WeakMap();
+  function compareReturn(service, prior, board) {
+    const index = measured.get(service) ?? new Map();
+    measured.set(service, index);
+    const { actionRef, data } = prior.ticket;
+    const before = prior.board;
+    const key = digest([before.level, before.frame, actionRef, Object.entries(data).sort()]);
+    const context = digest([before.palette, before.state, before.availableActionIds, before.levelsCompleted]);
+    const films = digest(before.frames);
+    record('context', {
+      observationRef: prior.ticket.observationRef,
+      context,
+      films,
+      length: before.frames.length,
+    });
+    const first = index.get(key);
+    if (!first) {
+      index.set(key, { frame: board.frame, state: board.state });
+      return;
+    }
+    if (digest(first.frame) === digest(board.frame)) return;
+    let count = 0,
+      left = Infinity,
+      top = Infinity,
+      right = -1,
+      bottom = -1;
+    for (let y = 0; y < Math.max(first.frame.length, board.frame.length); y++) {
+      const a = first.frame[y] ?? [],
+        b = board.frame[y] ?? [];
+      for (let x = 0; x < Math.max(a.length, b.length); x++)
+        if (a[x] !== b[x]) {
+          count++;
+          left = Math.min(left, x);
+          right = Math.max(right, x);
+          top = Math.min(top, y);
+          bottom = Math.max(bottom, y);
+        }
+    }
+    record('differentReturn', {
+      observationRef: prior.ticket.observationRef,
+      sameStateAfter: first.state === board.state,
+      count,
+      box: count ? [left, top, right, bottom] : null,
+    });
+  }
   V6AgentService.prototype.handle = async function (op, signal) {
+    if (op.type === 'init') measured.delete(this);
     const prior = sessions.get(this);
     const response = await handle.call(this, op, signal);
     const board = op.observation ?? prior?.board;
@@ -46,6 +93,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       if (!prior?.ticket || prior.ticket.id !== op.ticketId || !op.observation)
         throw Error('Unmatched ticket');
       const { id, actionRef, data, observationRef } = prior.ticket;
+      if (process.env.MEASURE_REPEATS === '1') compareReturn(this, prior, board);
       record('ticket', {
         id,
         actionRef,

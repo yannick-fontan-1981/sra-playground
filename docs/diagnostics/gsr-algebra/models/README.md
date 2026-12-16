@@ -1,6 +1,6 @@
 # Modèles explicatifs concurrents · bilan des cinq lots
 
-16 décembre 2026 · Moteur de départ `fd0087142` · Moteur évalué `510811c81`
+16 décembre 2026 · Référence `fd0087142` · Première version `510811c81` · Priorité corrigée `afc73184d`
 
 **Sept rôles sur huit isolés, aucun niveau supplémentaire remporté.** À budget égal, sur trois grilles difficiles, SIC choisit désormais des manœuvres qui départagent les explications possibles. Cela améliore ce qu’il sait du monde. Il reste à démontrer qu’il sait s’en servir pour prendre de meilleures décisions jusqu’au but.
 
@@ -30,6 +30,10 @@ Les [11 prévisions ultérieures](m03-later.json) ne couvrent que **deux** rôle
 
 **Exemple concret de limite sur SS17.** Une porte s’ouvre au contact d’une nouvelle plaque tandis qu’une première plaque est déjà occupée. Le nouveau contact suffit-il, ou faut-il maintenir les deux ? Les deux théories expliquent l’ouverture. Si le plan doit libérer la première plaque, il vaut la peine de les départager. Si le trajet peut maintenir les deux, cette expérience peut coûter des gestes sans rapprocher du but.
 
+**Quand une enquête coûte trop cher.** Sur SS06, le premier essai peut laisser cinq explications sur sept. Il retarde de sept gestes les deux premières poussées et enfreint le contrat de continuité, bien que le niveau soit gagné. Pour prendre la priorité au départ, l’enquête doit maintenant garantir un progrès commun vers le but ou réduire au moins de moitié les possibilités. Le moteur retrouve [les 36 commandes d’origine](ss06.json), avec les premières poussées aux gestes 8 et 14. Les seuils du contrat restent inchangés.
+
+**Pourquoi mémoriser le passé ?** Aux gestes 49 et 56 de SS20, l’observation publique coïncide au numéro du tour près. Un même clic donne deux images différentes. Dans les deux cas, le clic rétablit l’image antérieure, différente d’un essai à l’autre. C’est le seul désaccord observé sur 46 répétitions. En ajoutant l’image précédente à la description, il reste 31 répétitions comparables et aucun désaccord. [Ce cas réel](M03.md#ss20-et-la-mémoire-courte) motive un test de mémoire courte. Il ne démontre pas l’existence d’un compteur.
+
 ## Où l’algèbre apporte un gain mesuré
 
 - **Lois puis labyrinthe.** Quand les commandes disponibles empêchent de tout découvrir en un geste, le laboratoire passe de 48 à 144 réussites sur 144 lois. Prendre le premier désaccord disponible donne les mêmes parcours. Ce résultat justifie les essais partiels, sans établir la supériorité du calcul de tout l’arbre de décisions.
@@ -48,5 +52,6 @@ Dans un essai de M05, trois lois prévoient une impulsion tous les six événeme
 ## Vérifications
 
 - Compilation TypeScript réussie. Les bancs reproductibles M04 et M05 concordent avec les fichiers versionnés via `node docs/diagnostics/gsr-algebra/models/verify.mjs` sous Node 24. Les protocoles des parties natives figurent dans [M01](M01.md) et [M03](M03.md).
-- Sur la sélection étendue, 403 tests sur 406 passent. Les trois échecs portant sur la formulation des jauges F41 et A43 dans [ce fichier](../../../../tests/sic-periodic-profile-explanation.test.ts) étaient déjà reproductibles sur la base avant M01. Ils restent ouverts.
+- Après la correction de priorité, les huit parcours M03, leurs prévisions ultérieures et le diagnostic des répétitions reproduisent exactement les données versionnées. Le contrôle en navigateur de SS06 affiche le niveau 2 après 36 commandes.
+- Sur la sélection étendue, 404 tests sur 407 passent. Les trois échecs portant sur la formulation des jauges F41 et A43 dans [ce fichier](../../../../tests/sic-periodic-profile-explanation.test.ts) étaient déjà reproductibles sur la base avant M01. Ils restent ouverts.
 - Le contrôle de continuité SIC et les parcours locaux complémentaires sont en cours. Cette branche de travail n’est ni intégrée à `main` ni publiée sur le site hébergé.

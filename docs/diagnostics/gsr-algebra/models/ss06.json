@@ -1,0 +1,58 @@
+{
+  "game": "SS06",
+  "level": 1,
+  "workers": 1,
+  "cap": 125,
+  "contract": "scripts/verify-sic-continuity.mjs#measureActorComposition",
+  "firstPushCeilings": {
+    "merchant": 12,
+    "warrior": 20
+  },
+  "runs": [
+    {
+      "revision": "fd0087142",
+      "actions": 36,
+      "credit": true,
+      "finished": true,
+      "firstPush": {
+        "merchant": 8,
+        "warrior": 14
+      },
+      "firstTransfer": {
+        "warrior": 19,
+        "merchant": 33
+      },
+      "actionDigest": "aa87a042fc59a135a43b13803bf844bb0f046abb446fd187e926f8d73939fd8e"
+    },
+    {
+      "revision": "510811c81",
+      "actions": 43,
+      "credit": true,
+      "finished": true,
+      "firstPush": {
+        "merchant": 15,
+        "warrior": 21
+      },
+      "firstTransfer": {
+        "warrior": 26,
+        "merchant": 40
+      },
+      "actionDigest": "3833134c41ded1525249cfe9d1b8884d73e5cc7bc2fadb82eab8a99851bdbfad"
+    },
+    {
+      "revision": "afc73184d",
+      "actions": 36,
+      "credit": true,
+      "finished": true,
+      "firstPush": {
+        "merchant": 8,
+        "warrior": 14
+      },
+      "firstTransfer": {
+        "warrior": 19,
+        "merchant": 33
+      },
+      "actionDigest": "aa87a042fc59a135a43b13803bf844bb0f046abb446fd187e926f8d73939fd8e"
+    }
+  ]
+}

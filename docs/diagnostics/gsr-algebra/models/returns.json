@@ -1,0 +1,96 @@
+{
+  "SS12": {
+    "commands": 240,
+    "distinctSourceImages": 158,
+    "repeatedImageAndCommand": 45,
+    "currentObservationWithoutIndex": {
+      "repetitions": 44,
+      "divergentGroups": 0
+    },
+    "plusPreviousImage": {
+      "repetitions": 24,
+      "divergentGroups": 0
+    },
+    "conflicts": [],
+    "changesFromFirstReturn": []
+  },
+  "SS17": {
+    "commands": 240,
+    "distinctSourceImages": 177,
+    "repeatedImageAndCommand": 43,
+    "currentObservationWithoutIndex": {
+      "repetitions": 37,
+      "divergentGroups": 0
+    },
+    "plusPreviousImage": {
+      "repetitions": 33,
+      "divergentGroups": 0
+    },
+    "conflicts": [],
+    "changesFromFirstReturn": []
+  },
+  "SS20": {
+    "commands": 240,
+    "distinctSourceImages": 143,
+    "repeatedImageAndCommand": 53,
+    "currentObservationWithoutIndex": {
+      "repetitions": 46,
+      "divergentGroups": 1
+    },
+    "plusPreviousImage": {
+      "repetitions": 31,
+      "divergentGroups": 0
+    },
+    "conflicts": [
+      {
+        "commands": [
+          43,
+          49,
+          56
+        ],
+        "animationLengths": [
+          3,
+          1,
+          1
+        ],
+        "observationsWithoutIndex": [
+          1,
+          2,
+          2
+        ],
+        "previousCommands": [
+          1,
+          2,
+          2
+        ],
+        "previousImages": [
+          1,
+          2,
+          3
+        ],
+        "nextImages": [
+          1,
+          1,
+          2
+        ],
+        "returnsToPreviousImage": [
+          false,
+          true,
+          true
+        ]
+      }
+    ],
+    "changesFromFirstReturn": [
+      {
+        "pixels": 2,
+        "box": [
+          15,
+          48,
+          16,
+          49
+        ],
+        "sameStateAfter": true
+      }
+    ]
+  }
+}
