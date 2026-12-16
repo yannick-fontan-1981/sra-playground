@@ -2,6 +2,8 @@ import {pairedMovement} from './inner-voice-paired-movement.ts';
 import { closeParallelTranslation } from './parallel-translation.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 
+export const relayAxes: readonly number[] = [-64, 64, -1, 1];
+
 /** Bounded counterfactual search for a movable relay and opposing gates.
  * This module receives a visible scene and control hypotheses. Only the caller
  * can release a command, after binding it to a fresh observation. */

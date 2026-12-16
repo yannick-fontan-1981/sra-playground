@@ -84,6 +84,7 @@ import type { Forecast } from './inner-voice-rivals.ts';
 import {
   findRelayPlan,
   projectRelayReflection,
+  relayAxes as axes,
   relaySingleSteps,
   relayTransitionKey,
   type RelayModel,
@@ -108,7 +109,6 @@ type Shape = {
   mask: number[];
   phase: readonly [number, number];
 };
-const axes = [-64, 64, -1, 1];
 const initialControls = () => axes.map((axis, i) => ({ axis, action: 'ACTION' + (i + 1) }));
 export const motionCell = (n: number) => [n % 64, n >> 6].join(',');
 type Position = { active: number; state: RelayState };

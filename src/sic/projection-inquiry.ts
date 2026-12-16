@@ -2,7 +2,7 @@ import type { NativeExecution, NativeObservation, NativeRows } from '../logos-en
 import type { MotionStudy, MotionInstruction } from './motion-study.ts';
 import { tile } from './motion-corner.ts';
 import { routeCost } from './motion-passage.ts';
-import { findRelayPlan, type RelayModel, type RelayState } from './observed-relay-plan.ts';
+import { findRelayPlan, relayAxes, type RelayModel, type RelayState } from './observed-relay-plan.ts';
 import { diagonalAperture, outlinedAperture } from './visible-reflection.ts';
 import { weighted } from './pressure-hypotheses.ts';
 
@@ -40,7 +40,13 @@ export async function planProjectionInquiry(
   );
   if (triggers.length !== 1) return;
   const trigger = triggers[0]!;
-  const route = await findRelayPlan({ ...model, trigger, requireExposedProjection: true }, state, {
+  // Equal-cost branches compete for a finite budget. Break ties by the observed
+  // direction, keeping the learned command attached and the evidence in place.
+  const controls = model.controls.map((group) =>
+    [...group].sort((a, b) => relayAxes.indexOf(a.axis) - relayAxes.indexOf(b.axis)),
+  );
+  const hypothesis = { ...model, controls, trigger, requireExposedProjection: true };
+  const route = await findRelayPlan(hypothesis, state, {
     maxNodes: 24000,
     singleStep: true,
     yieldControl: execution?.yieldControl ?? (async () => {}),

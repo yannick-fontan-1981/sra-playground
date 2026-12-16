@@ -101,6 +101,24 @@ function makeScene(rotated: boolean) {
   return { study, frame, draw, tile, blank, mirror, pivot, origin, target, trigger, axis, mark, control };
 }
 for (const rotated of [false, true]) {
+  test('M06 — a tie between two preparations is independent of input order ' + rotated, async () => {
+    async function prepare(reverse: boolean) {
+      const { study: m, frame, origin, axis, draw } = makeScene(rotated);
+      // A two-by-two square offers two equally short approaches to the same ray.
+      const start = origin + (64 + 1) * axis;
+      m.position.state.actors[0] = start;
+      m.floor.push(start, origin + 64 * axis, origin + axis);
+      if (reverse) m.controls.reverse();
+      const learned = structuredClone(m.controls);
+      const result = await nextMotion(m, frame(1), draw(start), 30);
+      assert.ok(m.projectionInquiry && result?.length && m.shortened?.length);
+      assert.deepEqual(m.controls, learned);
+      assert.equal(result[0]!.input, m.shortened[0]!.action);
+      return m.shortened.map((step) => step.action);
+    }
+    assert.deepEqual(await prepare(true), await prepare(false));
+  });
+
   test('M06 — a forecast needs a visible outline and a fresh, confirmed transfer ' + rotated, async () => {
     const { study: m, frame, draw, trigger, target } = makeScene(rotated);
     const start = draw();
