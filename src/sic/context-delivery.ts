@@ -330,13 +330,7 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
       .map(Number)
       .filter((n) => board.cells[n] === roles[index]!.load);
   const occupied = (board: Board, index: number) => [board.positions[index]!, ...pieces(board, index)];
-  const solve = async (
-    board: Board,
-    actor: number,
-    relaxed: boolean,
-    avoid?: number[],
-    partial?: number[],
-  ) => {
+  const solve = async (board: Board, actor: number, avoid?: number[], partial?: number[]) => {
     const foreign = roles.flatMap((r, i) =>
       i === actor ? [] : [board.positions[i]!, ...(permitted(roles[actor]!, r.load) ? [] : pieces(board, i))],
     );
@@ -344,11 +338,7 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
     const floor = new Set(
       Object.keys(board.cells)
         .map(Number)
-        .filter(
-          (n) =>
-            (loads.includes(n) || walkable(board, actor, n) || (relaxed && foreign.includes(n))) &&
-            (relaxed || !foreign.includes(n)),
-        ),
+        .filter((n) => (loads.includes(n) || walkable(board, actor, n)) && !foreign.includes(n)),
     );
     const start: RelayState = { actors: [board.positions[actor]!], loads, reflectors: [], supports: [] };
     const goal = roles[actor]!.goal;
@@ -408,22 +398,61 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
     for (const step of steps) pose = pose && advanceDelivery(pose, step);
     return pose;
   };
-  const complete = (end: Board | undefined) =>
-    !!end &&
-    arrivals.every((i) => end.positions[i] === roles[i]!.goal) &&
-    targetsByRole.every((sites, i) => sites.every((n) => end.cells[n] === roles[i]!.load));
+  const satisfies = (state: Board | undefined, i: number) =>
+    !!state &&
+    (!arrivals.includes(i) || state.positions[i] === roles[i]!.goal) &&
+    targetsByRole[i]!.every((n) => state.cells[n] === roles[i]!.load);
+  const complete = (end: Board | undefined) => roles.every((_, i) => satisfies(end, i));
+  // Relax exactly one role, keeping every other obstacle. The predicted
+  // corridor must survive a real preparation and a replay on the full state.
+  const assist = async (state: Board, who: number, peer: number, directAlreadyFailed = false) => {
+    const obstacles = occupied(state, peer),
+      corridor = new Set<number>();
+    const relaxed = {
+      ...state,
+      positions: state.positions.map((n, i) => (i === peer ? -1 : n)),
+      cells: { ...state.cells },
+    };
+    for (const n of pieces(state, peer))
+      relaxed.cells[n] = state.delivery!.layers?.[n]?.at(-1) ?? state.delivery!.ground[n]!;
+    return diagnoseAccess<Intent>({
+      signal: execution?.signal,
+      search: async (loose) =>
+        !loose && directAlreadyFailed ? undefined : solve(loose ? relaxed : state, who),
+      accepts: (steps) => satisfies(run(steps, state), who),
+      conflict: (steps) => {
+        let pose = relaxed,
+          first = -1;
+        for (const [i, t] of steps.entries()) {
+          const next = advanceDelivery(pose, t);
+          if (!next) return;
+          for (const n of occupied(next, who)) {
+            corridor.add(n);
+            if (first === -1 && obstacles.includes(n)) first = i;
+          }
+          pose = next;
+        }
+        const sites = obstacles.filter((n) => corridor.has(n));
+        if (first !== -1) return { sites, first };
+      },
+      repair: () => solve(state, peer, [...corridor]),
+    });
+  };
   const participants = roles.flatMap((_, i) => (arrivals.includes(i) || targetsByRole[i]!.length ? [i] : []));
   if (roles.length > 2 || participants.length > 1 || !arrivals.length) {
     // Try the cyclic order first. Recompute applicability after each task,
     // undo only the failing ordering and preserve the joint terminal test.
-    let attempts = 0;
+    const limit = Math.max(32, roles.length * roles.length * 2);
+    let attempts = 0,
+      partial = 0,
+      preparations = 0;
     const compose = async (state: Board, open: number[]): Promise<Intent[] | undefined> => {
       if (!open.length) return complete(state) ? [] : undefined;
       for (let gap = 0; gap < roles.length; gap++) {
         const who = (state.active + gap) % roles.length;
         if (!open.includes(who)) continue;
-        if (execution?.signal?.aborted || ++attempts > 32) return;
-        const prefix = await solve(state, who, false);
+        if (execution?.signal?.aborted || ++attempts > limit) return;
+        const prefix = await solve(state, who);
         const middle = prefix && run(prefix, state);
         if (!prefix || !middle) continue;
         const rest = await compose(
@@ -440,47 +469,47 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
         if (sites.length - held.length + (arrivals.includes(who) ? 1 : 0) < 2) continue;
         for (const n of sites) {
           if (held.includes(n)) continue;
-          if (execution?.signal?.aborted || ++attempts > 32) return;
-          const prefix = await solve(state, who, false, undefined, [...held, n]);
+          if (execution?.signal?.aborted || ++attempts > limit) return;
+          const prefix = await solve(state, who, undefined, [...held, n]);
           const middle = prefix && run(prefix, state);
           if (!prefix?.length || !middle || middle.cells[n] !== roles[who]!.load) continue;
           const rest = await compose(middle, open);
-          if (rest) return [...prefix, ...rest];
+          if (rest) {
+            partial++;
+            return [...prefix, ...rest];
+          }
         }
       }
+      // A role may have to move an obstacle even when it has no direct
+      // route of its own. Never commit the relaxed witness alone.
+      for (const who of open)
+        for (const peer of open) {
+          if (who === peer) continue;
+          if (execution?.signal?.aborted || ++attempts > limit) return;
+          const fixed = await assist(state, who, peer, true);
+          const prefix = fixed.steps;
+          const middle = prefix && run(prefix, state);
+          if (!prefix?.length || !middle) continue;
+          const rest = await compose(
+            middle,
+            open.filter((i) => i !== who),
+          );
+          if (rest) {
+            preparations++;
+            return [...prefix, ...rest];
+          }
+        }
     };
     const steps = await compose(b, participants);
     return steps
-      ? { diagnosis: { kind: 'direct' as const }, steps }
+      ? {
+          diagnosis:
+            partial || preparations
+              ? { kind: 'interleaved' as const, partial, preparations }
+              : { kind: 'direct' as const },
+          steps,
+        }
       : { diagnosis: { kind: 'unresolved' as const, stage: 'replay' as const }, steps: undefined };
   }
-  const corridor = new Set<number>();
-  return diagnoseAccess<Intent>({
-    signal: execution?.signal,
-    search: (relaxed) => solve(b, owner, relaxed),
-    accepts: (steps) => complete(run(steps)),
-    conflict: (steps) => {
-      const obstacles = occupied(b, helper);
-      const relaxed = {
-        ...b,
-        positions: b.positions.map((n, i) => (i === helper ? -1 : n)),
-        cells: { ...b.cells },
-      };
-      for (const n of obstacles) relaxed.cells[n] = b.delivery!.ground[n]!;
-      let pose = relaxed,
-        first = -1;
-      for (const [i, t] of steps.entries()) {
-        const next = advanceDelivery(pose, t);
-        if (!next) return;
-        for (const n of occupied(next, owner)) {
-          corridor.add(n);
-          if (first === -1 && obstacles.includes(n)) first = i;
-        }
-        pose = next;
-      }
-      const sites = obstacles.filter((n) => corridor.has(n));
-      if (first !== -1) return { sites, first };
-    },
-    repair: () => solve(b, helper, false, [...corridor]),
-  });
+  return assist(b, owner, helper);
 }

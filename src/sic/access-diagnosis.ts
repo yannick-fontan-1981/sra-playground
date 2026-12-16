@@ -2,6 +2,7 @@
 // impossibility. A relaxed path is not executable until repaired and replayed.
 export type AccessDiagnosis =
   | { kind: 'direct' }
+  | { kind: 'interleaved'; partial: number; preparations: number }
   | { kind: 'interference'; sites: number[]; first: number; preparation: number }
   | { kind: 'unresolved'; stage: 'relaxation' | 'attribution' | 'repair' | 'replay' };
 
