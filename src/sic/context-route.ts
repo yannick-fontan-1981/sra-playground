@@ -17,8 +17,7 @@ import {
 } from './context-board.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { planDelivery } from './context-delivery.ts';
-import { exposeGround } from './context-delivery.ts';
+import { exposeGround, planDelivery } from './context-delivery.ts';
 import type { AccessDiagnosis } from './access-diagnosis.ts';
 
 export type RoleStudy = {
@@ -234,7 +233,13 @@ export async function proposeRole(
       if (push && !study.pushes.includes(b.active) && motions.length) break;
       motions.push({ input, axis: intent.axis, push });
       b = next;
-      if (push) break;
+      // A confirmed push can be repeated until a move may reveal an
+      // unobserved surface. Its receipt must precede any following intent.
+      if (
+        push &&
+        (!study.pushes.includes(intent.actor) || b.delivery?.covered.includes(b.positions[intent.actor]!))
+      )
+        break;
     }
   if (!motions.length) return null;
   const probe = !!motions[0]!.probe,

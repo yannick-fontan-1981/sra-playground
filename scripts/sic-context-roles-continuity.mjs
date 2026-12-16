@@ -3,13 +3,25 @@ import { createDimsBackend } from '../src/games/dims/backend.ts';
 import { createDim2Backend } from '../src/games/dim2/backend.ts';
 
 export function measureAssignedDelivery(issued, continued, level, tickets) {
-  const [max, minimum] = [
-    [15, 3],
-    [66, 34],
-    [97, 61],
-    [114, 80],
+  // C15 from L1. L4 formerly required 80/114 continued commands. Its
+  // shorter route now requires 75/88 and 19 physically linked pushes.
+  const [max, minimum, pairs] = [
+    [15, 3, 0],
+    [66, 56, 16],
+    [89, 75, 13],
+    [88, 75, 19],
+    [63, 52, 9],
+    [75, 59, 6],
+    [91, 72, 6],
+    [118, 86, 11],
   ][level - 1];
-  assert.ok(issued.length <= max && continued >= minimum);
+  assert.ok(issued.length <= max && continued >= minimum, 'DIM2 L' + level + ' lost executed continuity');
+  const events = replayAssignedDelivery(issued, level, tickets);
+  assert.ok(events.filter((e) => e.continuous).length >= pairs, 'DIM2 L' + level + ' lost linked pushes');
+  return events;
+}
+
+export function replayAssignedDelivery(issued, level, tickets) {
   const backend = createDim2Backend();
   let state = backend.dispatch({ type: 'load', code: 'DIM2', level: 1 });
   const play = (t) => backend.dispatch({ type: 'action', actionId: Number(t.action.slice(6)), data: {} });
@@ -44,6 +56,7 @@ export function measureAssignedDelivery(issued, continued, level, tickets) {
       if (t.outcome.reason === 'observed_contextual_substrate') {
         assert.equal(kind, 'translation');
         assert.ok(!end);
+        assert.equal(t.sealed, t.actionIndex + 1, 'The prefix must end at a substrate revision');
         events.push({ kind: 'revealed material', first: i + 1, last: i + 1 });
       } else assert.equal(t.outcome.reason, end ? 'official_boundary' : 'observed_contextual_' + kind);
     }
@@ -60,25 +73,35 @@ export function measureAssignedDelivery(issued, continued, level, tickets) {
     if (
       push &&
       previous?.action === t.action &&
-      Math.abs(Math.min(...xs) - previous.x) + Math.abs(Math.min(...ys) - previous.y) === width
+      previous.width === width &&
+      previous.horizontal === (span(xs) === length) &&
+      (previous.horizontal
+        ? Math.abs(Math.min(...xs) - previous.x) === width && Math.min(...ys) === previous.y
+        : Math.abs(Math.min(...ys) - previous.y) === width && Math.min(...xs) === previous.x)
     ) {
-      events.push({ kind: 'consecutive load motion', first: i, last: i + 1 });
+      const continuous = t.actionIndex > 0 && t.decisionRevision === issued[i - 1].decisionRevision;
+      events.push({ kind: 'consecutive load motion', first: i, last: i + 1, continuous });
     }
-    previous = push ? { action: t.action, x: Math.min(...xs), y: Math.min(...ys) } : undefined;
+    previous = push
+      ? { action: t.action, x: Math.min(...xs), y: Math.min(...ys), width, horizontal: span(xs) === length }
+      : undefined;
     state = next;
   }
   assert.ok(events.filter((t) => t.kind === 'transfer control').length >= (level === 1 ? 2 : 1));
   if (level >= 2) assert.ok(events.some((t) => t.kind === 'consecutive load motion'));
   if (level === 3) assert.ok(events.some((t) => t.kind === 'revealed material'));
   assert.equal(state.levelsCompleted, level);
-  assert.equal(state.level, level + 1);
+  if (level === state.levelCount) {
+    assert.equal(state.level, level);
+    assert.equal(state.state, 'WIN');
+  } else assert.equal(state.level, level + 1);
   return events;
 }
 
 // Replay the issued controls against another live palette. The verifier has
 // no access to the planner, the board decoder or the level layout.
 export function measureContextRoles(issued, continued, level, tickets) {
-  assert.ok(level === 1 ? issued.length <= 34 && continued > 0 : issued.length <= 107 && continued >= 60);
+  assert.ok(level === 1 ? issued.length <= 34 && continued >= 23 : issued.length <= 107 && continued >= 81);
   const backend = createDimsBackend();
   let state = backend.dispatch({ type: 'load', code: 'DIMS', level: 1 });
   for (const t of tickets.filter((t) => t.level < level))
