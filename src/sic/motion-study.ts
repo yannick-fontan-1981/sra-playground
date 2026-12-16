@@ -43,6 +43,7 @@ import {
   visibleTransferMark,
 } from './projection-inquiry.ts';
 import { motionContribution, type MotionScore } from './motion-contribution.ts';
+import { sameLayers, sharedCrossing } from './motion-beliefs.ts';
 import { reachableContrast, worthOpeningInquiry } from './motion-inquiry.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
@@ -115,6 +116,7 @@ type Position = { active: number; state: RelayState };
 const pose = (p: Position) => motionOutcome(p.state, p.active);
 type Intent = { actor: number; input: string; forecasts: Forecast[] };
 export type MotionInstruction = {
+  sharedAfter?: RelayState;
   expectedPivot?: number;
   contribution?: MotionScore;
   actor: number;
@@ -140,6 +142,7 @@ export type MotionInstruction = {
   to: number;
 };
 export type MotionStudy = {
+  sharedRoute?: RelayStep[];
   projectionInquiry?: { trigger: string; source: string };
   shortened?: RelayStep[];
   jointDestinations?: { route: RelayStep[] };
@@ -257,7 +260,7 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
       } else if (v(mid) === motif[mid]) loads.push(n);
     }
   }
-  if (m.projectionInquiry) {
+  if (m.projectionInquiry || m.sharedRoute) {
     const missing =
       m.position.state.loads.length + m.position.state.supports.length - loads.length - supports.length;
     loads.push(...loadsOnSupports(m, rows, actors, supports, missing));
@@ -651,6 +654,19 @@ export async function nextMotion(
   if (turn) return [turn];
   let route: RelayStep[] | undefined;
   if (!m.pending) {
+    if (!m.phase && !m.rebound && !m.passage && !m.corner && !m.assignment && !m.projectionInquiry && !m.inherited) {
+      const plan = m.sharedRoute ?? (await sharedCrossing(m, model, remaining, execution));
+      if (plan?.length && sameLayers(plan[0]!.before, state) && routeCost(plan, active) <= remaining) {
+        const steps = issueMotion(m, o, rows, remaining, model, plan);
+        if (steps?.length) {
+          m.sharedRoute = plan;
+          for (const [index, step] of steps.entries())
+            step.sharedAfter = step.selection ? state : plan[index]!.after;
+          return steps;
+        }
+      }
+      delete m.sharedRoute;
+    }
     const search = () =>
       findRelayPlan(model, state, {
         objective: phaseObjective(m) ?? frontier(model, state, m.gates ?? [], source),
@@ -1088,6 +1104,7 @@ export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRo
   const { p, test } = readReturn(m, s, rows);
   const matched =
     !!p &&
+    (!s.sharedAfter || sameLayers(s.sharedAfter, p.state)) &&
     (s.expectedPivot === undefined || p.state.reflectors[0] === s.expectedPivot) &&
     (!s.corner || sameCorner(m, rows, s.corner.corner)) &&
     gateMatches(m, p.state, rows, test ?? testedPressure(s, pose(p))) &&
@@ -1268,6 +1285,16 @@ export function recordMotion(
     return;
   }
   const observed = pose(p);
+  if (m.sharedRoute) {
+    const planned = m.sharedRoute[0];
+    if (!planned || observed !== s.expected || planned.actor !== s.actor ||
+        (!s.selection && planned.action !== s.input) || !sameLayers(s.selection ? planned.before : planned.after, p.state)) {
+      delete m.sharedRoute;
+    } else if (!s.selection) {
+      m.sharedRoute.shift();
+      if (!m.sharedRoute.length) delete m.sharedRoute;
+    }
+  }
   const independent = observed !== s.expected && separateReturn(m, s, p.state);
   if (m.shortened) {
     const planned = m.shortened[0];
