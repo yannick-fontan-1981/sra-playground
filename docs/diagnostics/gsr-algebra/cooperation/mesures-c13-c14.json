@@ -1,0 +1,500 @@
+{
+  "version": "cf3419ab9",
+  "physical": [
+    {
+      "level": 1,
+      "actions": 15,
+      "roles": 2,
+      "continued": 3,
+      "changes": 2,
+      "revised": [],
+      "pairs": 1,
+      "continuousPairs": 0
+    },
+    {
+      "level": 2,
+      "actions": 66,
+      "roles": 2,
+      "continued": 35,
+      "changes": 1,
+      "revised": [],
+      "pairs": 18,
+      "continuousPairs": 0
+    },
+    {
+      "level": 3,
+      "actions": 89,
+      "roles": 3,
+      "continued": 53,
+      "changes": 3,
+      "revised": [
+        39
+      ],
+      "pairs": 16,
+      "continuousPairs": 0
+    },
+    {
+      "level": 4,
+      "actions": 88,
+      "roles": 3,
+      "continued": 44,
+      "changes": 2,
+      "revised": [
+        75
+      ],
+      "pairs": 22,
+      "continuousPairs": 0
+    },
+    {
+      "level": 5,
+      "actions": 63,
+      "roles": 3,
+      "continued": 35,
+      "changes": 2,
+      "revised": [],
+      "pairs": 13,
+      "continuousPairs": 0
+    },
+    {
+      "level": 6,
+      "actions": 75,
+      "roles": 3,
+      "continued": 39,
+      "changes": 4,
+      "revised": [],
+      "pairs": 10,
+      "continuousPairs": 0
+    },
+    {
+      "level": 7,
+      "actions": 91,
+      "roles": 4,
+      "continued": 55,
+      "changes": 7,
+      "revised": [],
+      "pairs": 7,
+      "continuousPairs": 0
+    },
+    {
+      "level": 8,
+      "actions": 118,
+      "roles": 5,
+      "continued": 60,
+      "changes": 24,
+      "revised": [
+        15
+      ],
+      "pairs": 17,
+      "continuousPairs": 0
+    }
+  ],
+  "series": {
+    "first": [
+      {
+        "level": 1,
+        "actions": 15,
+        "activeMs": 7135,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "09bfb2e01602a90a718f8791cfde4e9ac40662ed8e729710194f2be3a4bcdf39"
+      },
+      {
+        "level": 2,
+        "actions": 66,
+        "activeMs": 23725,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "18fd8bed305ab71d6084cb5ccf8732bdfcac99df2393429fa977e547d0520ac5"
+      },
+      {
+        "level": 3,
+        "actions": 89,
+        "activeMs": 33615,
+        "won": true,
+        "budget": {
+          "actions": 117,
+          "activeTimeMs": 197000,
+          "source": "C12 native SIC local 8896828b4 DIM2 L1-3",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "6424fccf7bb4671f4a44e562668462235d5b6fbab1017f15912611b13075d148"
+      },
+      {
+        "level": 4,
+        "actions": 88,
+        "activeMs": 47063,
+        "won": true,
+        "budget": {
+          "actions": 137,
+          "activeTimeMs": 231000,
+          "source": "C12 native SIC local 8896828b4 DIM2 L1-4",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "08508a101723b545e66c4e1d02be37a67af2d3c33aafa4a3c2ce25337627c9e6"
+      },
+      {
+        "level": 5,
+        "actions": 63,
+        "activeMs": 36672,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "0fe7e133d91c1941f6129a046402cf010ae3c02a7a18ed70674bdd3ed14f994c"
+      },
+      {
+        "level": 6,
+        "actions": 75,
+        "activeMs": 56887,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "96e3f14c44f7e45d142eaa0db3f19f608bd25ee9e53fb0279e162aec42898131"
+      },
+      {
+        "level": 7,
+        "actions": 91,
+        "activeMs": 72999,
+        "won": true,
+        "budget": {
+          "actions": 110,
+          "activeTimeMs": 185000,
+          "source": "C14 native SIC local cf3419ab9 DIM2 L1-7",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "52872e65c10b94af235fb5818ef0f68424882e8adabb5e8ee2b3e4300ecb2dc7"
+      },
+      {
+        "level": 8,
+        "actions": 118,
+        "activeMs": 137150,
+        "won": true,
+        "budget": {
+          "actions": 142,
+          "activeTimeMs": 239000,
+          "source": "C14 native SIC local cf3419ab9 DIM2 L1-8",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "a67e181921e0cf78e9b590199a68807bfcf7c51e4c39543caba318b90b2db94b"
+      }
+    ],
+    "reflection": [
+      {
+        "level": 1,
+        "actions": 15,
+        "activeMs": 6523,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "4e1212a46445340d02bb005d33159b6c6902d455405b977fad0cf1324638efaf"
+      },
+      {
+        "level": 2,
+        "actions": 66,
+        "activeMs": 21410,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "5ebd97aa00da3b478311f762803f068c0d77f4fae887e4080b0a432ba1e5478e"
+      },
+      {
+        "level": 3,
+        "actions": 89,
+        "activeMs": 31234,
+        "won": true,
+        "budget": {
+          "actions": 117,
+          "activeTimeMs": 197000,
+          "source": "C12 native SIC local 8896828b4 DIM2 L1-3",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "79842f339e041f24eccc17038b894004307425df5ef758c9ba0ffee340664370"
+      },
+      {
+        "level": 4,
+        "actions": 88,
+        "activeMs": 44244,
+        "won": true,
+        "budget": {
+          "actions": 137,
+          "activeTimeMs": 231000,
+          "source": "C12 native SIC local 8896828b4 DIM2 L1-4",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "8a7dcb67eafc472ed5686931827bc82dbc445ece56d83eaba0eddaca151a46a6"
+      },
+      {
+        "level": 5,
+        "actions": 63,
+        "activeMs": 29615,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "7bb8310a9e17154dfdb5d6da674e4183142deecd279b99cfde94ca5de9784f9f"
+      },
+      {
+        "level": 6,
+        "actions": 75,
+        "activeMs": 53072,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "9778b4a87c4d74566acde9332d146ad58e1cf56d04ffef2fcd20db29d41fba25"
+      },
+      {
+        "level": 7,
+        "actions": 91,
+        "activeMs": 67874,
+        "won": true,
+        "budget": {
+          "actions": 110,
+          "activeTimeMs": 185000,
+          "source": "C14 native SIC local cf3419ab9 DIM2 L1-7",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "a652aa11a5e037248027828e1c4ba2163531c46d08c19b6b205c66bdde62900b"
+      },
+      {
+        "level": 8,
+        "actions": 118,
+        "activeMs": 122572,
+        "won": true,
+        "budget": {
+          "actions": 142,
+          "activeTimeMs": 239000,
+          "source": "C14 native SIC local cf3419ab9 DIM2 L1-8",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "57a77bddb4b51e21b0df35b4da6ccb913ed888d16d69c3b5a1ede8b321ca9d89"
+      }
+    ],
+    "palette-controls": [
+      {
+        "level": 1,
+        "actions": 16,
+        "activeMs": 7286,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "655aa461e47d9e4862a71f9375fff054601f96ec5a0c7d43a83486e2555b3b6c"
+      },
+      {
+        "level": 2,
+        "actions": 66,
+        "activeMs": 23133,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "e1ccf01acf78ecb0b5f98d8ecc47f33814706c19232ec42e2fc2d1d3a5109b5c"
+      },
+      {
+        "level": 3,
+        "actions": 89,
+        "activeMs": 33919,
+        "won": true,
+        "budget": {
+          "actions": 117,
+          "activeTimeMs": 197000,
+          "source": "C12 native SIC local 8896828b4 DIM2 L1-3",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "cbfb659f967c1775d125dd8b41305419d3d6c579e656898919c36676b15c45d8"
+      },
+      {
+        "level": 4,
+        "actions": 88,
+        "activeMs": 46985,
+        "won": true,
+        "budget": {
+          "actions": 137,
+          "activeTimeMs": 231000,
+          "source": "C12 native SIC local 8896828b4 DIM2 L1-4",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "defdb0118df1655ad90b39cb2016f9153673cc83920d97dd8a8b2102cf78a1c2"
+      },
+      {
+        "level": 5,
+        "actions": 63,
+        "activeMs": 36463,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "ecc28c7a5b22a5f4350ace882c6efe6f119ac09d469e345020cb396b5e941642"
+      },
+      {
+        "level": 6,
+        "actions": 75,
+        "activeMs": 56941,
+        "won": true,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "prefixHash": "79d8878f2ff4b904182aec80e87756e2c331bcf222180e9f933a7c34d70fc478"
+      },
+      {
+        "level": 7,
+        "actions": 91,
+        "activeMs": 73223,
+        "won": true,
+        "budget": {
+          "actions": 110,
+          "activeTimeMs": 185000,
+          "source": "C14 native SIC local cf3419ab9 DIM2 L1-7",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "618b4f0488e8030c2bec1cbd8bf0f8ba77aee731c07cd232989760c02247ecab"
+      },
+      {
+        "level": 8,
+        "actions": 118,
+        "activeMs": 135774,
+        "won": true,
+        "budget": {
+          "actions": 142,
+          "activeTimeMs": 239000,
+          "source": "C14 native SIC local cf3419ab9 DIM2 L1-8",
+          "timeBasis": "estimated_from_actions"
+        },
+        "prefixHash": "ae7788addb659cdda0b3b03af0c8c083b14898fffc5e9ad9b7401e71de741503"
+      }
+    ]
+  },
+  "ui": {
+    "first": {
+      "game": "DIM2",
+      "mode": "sic",
+      "level": "1",
+      "state": "idle",
+      "message": "Ready to run from level 1.",
+      "actions": 0,
+      "completed": 0,
+      "button": "Solve All"
+    },
+    "checkpoints": [
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "2",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 15,
+        "completed": 1,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "3",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 81,
+        "completed": 2,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "4",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 170,
+        "completed": 3,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "5",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 258,
+        "completed": 4,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "6",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 321,
+        "completed": 5,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "7",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 396,
+        "completed": 6,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "8",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 487,
+        "completed": 7,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "8",
+        "state": "stopped",
+        "message": "The game reports WIN.",
+        "actions": 605,
+        "completed": 8,
+        "button": "Solve All"
+      }
+    ]
+  }
+}

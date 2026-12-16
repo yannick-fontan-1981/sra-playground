@@ -16,6 +16,14 @@
 
 [Analogie entre jeux · Mémoire des cas et mémoire des méthodes](ANALOGIE.md)
 
+[Lots C8 à C10 · Comparaison du rappel de méthodes et du choix générique sur DIM2 L2](C8-C10.md)
+
+[Lot C11 · Passages temporaires et DIMS L2](C11.md)
+
+[Lot C12 · Révision locale d’un matériau masqué et DIM2 L3–4](C12.md)
+
+[Lots C13 à C15 · Les huit niveaux de DIM2 et la continuité des poussées](C13-C15.md)
+
 Suite du [bilan de pilotage](../PILOTAGE.md) · Proposition de chantier et [essai exécutable](essai.mjs) · 16 décembre 2026
 
 **Quelle inconnue, si je la levais, changerait mon prochain geste utile au but ?** C’est la question commune. Elle permet aussi de décider qu’une inconnue peut rester ouverte. Le périmètre du premier développement serait une décision difficile, depuis son premier prérequis incertain jusqu’au retour de l’action. On conserve Logos, le GSR, les lecteurs et l’autorité d’exécution en place.
