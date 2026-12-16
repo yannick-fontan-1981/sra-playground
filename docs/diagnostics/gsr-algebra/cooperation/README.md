@@ -4,6 +4,8 @@
 
 [Lot C2 · Régression des objectifs et crédit de SS12 L2](C2.md)
 
+[Lot C3 · Invention d’un critère de reconnaissance et crédit de SS12 L3](C3.md)
+
 Suite du [bilan de pilotage](../PILOTAGE.md) · Proposition de chantier et [essai exécutable](essai.mjs) · 16 décembre 2026
 
 **Quelle inconnue, si je la levais, changerait mon prochain geste utile au but ?** C’est la question commune. Elle permet aussi de décider qu’une inconnue peut rester ouverte. Le périmètre du premier développement serait une décision difficile, depuis son premier prérequis incertain jusqu’au retour de l’action. On conserve Logos, le GSR, les lecteurs et l’autorité d’exécution en place.

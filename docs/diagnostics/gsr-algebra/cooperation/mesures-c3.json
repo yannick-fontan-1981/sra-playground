@@ -1,0 +1,234 @@
+{
+  "engine": "da039daa85420e5ec2378e6d097a3739ebebe06a",
+  "before": {
+    "level": 3,
+    "won": false,
+    "actions": 240,
+    "prefixHash": "d67ee3f412d22a48cdfd5f5b863065d7d82432d82f94120cd8b0f1a6b4b3bd0a"
+  },
+  "native": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 77,
+      "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 47,
+      "prefixHash": "8d70140b701c216b94418eaf3a7b4ef4c32c7822d0ea895b0fc42c190d3554be"
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 68,
+      "prefixHash": "6f18552689836db61739d316d9e348f05eb2b2b895f35ebbac9a696316933bbe"
+    }
+  ],
+  "variants": {
+    "omit": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 77,
+        "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 47,
+        "prefixHash": "8d70140b701c216b94418eaf3a7b4ef4c32c7822d0ea895b0fc42c190d3554be"
+      },
+      {
+        "level": 3,
+        "won": false,
+        "actions": 240,
+        "prefixHash": "d67ee3f412d22a48cdfd5f5b863065d7d82432d82f94120cd8b0f1a6b4b3bd0a"
+      }
+    ],
+    "reader": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 77,
+        "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 47,
+        "prefixHash": "8d70140b701c216b94418eaf3a7b4ef4c32c7822d0ea895b0fc42c190d3554be"
+      },
+      {
+        "level": 3,
+        "won": false,
+        "actions": 240,
+        "prefixHash": "d67ee3f412d22a48cdfd5f5b863065d7d82432d82f94120cd8b0f1a6b4b3bd0a"
+      }
+    ],
+    "literal": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 77,
+        "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 47,
+        "prefixHash": "8d70140b701c216b94418eaf3a7b4ef4c32c7822d0ea895b0fc42c190d3554be"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 68,
+        "prefixHash": "6f18552689836db61739d316d9e348f05eb2b2b895f35ebbac9a696316933bbe"
+      }
+    ],
+    "palette-controls": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 88,
+        "prefixHash": "8ec9f7bf407c620a7c5e9394388e582dd323862218d3d33858a90a444a929a8e"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 47,
+        "prefixHash": "20d5fd5c8936ff10c0fb66f39ab0149457b042235158071515b387cb20238e71"
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 64,
+        "prefixHash": "9bf4debbd2f48a32d8ce19431c584393dfd29772ac746e15a07aa799fd6cd2be"
+      }
+    ]
+  },
+  "changed": {
+    "surface": {
+      "from": 124,
+      "initial": "f546ec09c675c6aa38f8227e4715333917e0845f95a0981a0328611aeef05e8c",
+      "result": {
+        "level": 3,
+        "won": true,
+        "actions": 68,
+        "prefixHash": "969c6e1d2a5e634a092bce7eca03cdfaf6dcb45db3014de96bba7e390391a57f"
+      },
+      "reason": "target_levels_completed"
+    },
+    "surface-literal": {
+      "from": 124,
+      "initial": "f546ec09c675c6aa38f8227e4715333917e0845f95a0981a0328611aeef05e8c",
+      "result": {
+        "level": 3,
+        "won": false,
+        "actions": 240,
+        "prefixHash": "9787909cbae85943af18d844ac045fd5b7d07aa6015c22f85f92ceb6f42c5bba"
+      },
+      "reason": "level_action_budget"
+    },
+    "repaint": {
+      "from": 125,
+      "initial": "b5bbf051b68bc2242e004a74d1682f40e5f9b8dfb1b6769027d8c56361d1ff14",
+      "result": {
+        "level": 3,
+        "won": false,
+        "actions": 211
+      },
+      "reason": "level_wall_time_budget"
+    },
+    "repaint-literal": {
+      "from": 125,
+      "initial": "b5bbf051b68bc2242e004a74d1682f40e5f9b8dfb1b6769027d8c56361d1ff14",
+      "result": {
+        "level": 3,
+        "won": false,
+        "actions": 211
+      },
+      "reason": "level_wall_time_budget"
+    }
+  },
+  "controls": {
+    "SS18": {
+      "level": 1,
+      "won": true,
+      "actions": 41,
+      "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+    },
+    "HDLE": {
+      "level": 1,
+      "won": true,
+      "actions": 82,
+      "prefixHash": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+    },
+    "PRSM": {
+      "level": 1,
+      "won": true,
+      "actions": 4,
+      "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+    }
+  },
+  "physical": {
+    "continued": 35,
+    "decisions": 33,
+    "events": [
+      {
+        "kind": "open passage",
+        "first": 11,
+        "last": 11
+      },
+      {
+        "kind": "use support 1",
+        "first": 27,
+        "last": 27
+      },
+      {
+        "kind": "move existing support",
+        "first": 41,
+        "last": 41
+      },
+      {
+        "kind": "use support 0",
+        "first": 54,
+        "last": 54
+      },
+      {
+        "kind": "transfer actor 0",
+        "first": 61,
+        "last": 61
+      },
+      {
+        "kind": "transfer actor 1",
+        "first": 64,
+        "last": 64
+      }
+    ],
+    "unmatched": 0
+  },
+  "ui": {
+    "start": {
+      "game": "SS12",
+      "mode": "sic",
+      "level": "1",
+      "state": "idle",
+      "message": "Ready to run from level 1.",
+      "actions": 0,
+      "completed": 0,
+      "button": "Solve All"
+    },
+    "end": {
+      "game": "SS12",
+      "mode": "sic",
+      "level": "4",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 192,
+      "completed": 3,
+      "button": "Solve All"
+    }
+  }
+}
