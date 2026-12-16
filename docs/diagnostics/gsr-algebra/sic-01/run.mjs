@@ -20,10 +20,13 @@ async function series(){
     const code=queue.shift();
     if(!all.includes(code) || PLAYGROUND_GAMES.find(c=>c.code===code)?.levels!==8)throw Error(code);
     const file=join(out,code);
+    // Only a scalar activation threshold leaves the control run.
+    const startAfter=arm==='B'?JSON.parse(readFileSync(join(folder,'A',code))).levels:0;
+    if(!Number.isInteger(startAfter))throw Error('Missing baseline '+code);
     if(existsSync(file) || existsSync(file+'.public'))throw Error('Existing run '+file);
     const start=Date.now();
     const p=spawn(process.execPath,['scripts/check-sic-chronological.mjs',code,'8',file,'1','sic'],{
-      env:{...process.env,SIC_REPLAY_REFERENCES:refs,NODE_OPTIONS:'--import='+preload,GSA_ARM:arm},
+      env:{...process.env,SIC_REPLAY_REFERENCES:refs,NODE_OPTIONS:'--import='+preload,GSA_ARM:arm,GSA_AFTER:String(startAfter)},
       stdio:['ignore','ignore','inherit'],windowsHide:true});
     const exit=await new Promise(resolve=>p.once('close',resolve));
     const run=existsSync(file)?JSON.parse(readFileSync(file)):{};
@@ -32,4 +35,4 @@ async function series(){
     if(exit || !run.levelStats)process.exitCode=1;
   }
 }
-await Promise.all(Array.from({length:4},series));
+await Promise.all(Array.from({length:Number(process.env.GSA_JOBS??4)},series));

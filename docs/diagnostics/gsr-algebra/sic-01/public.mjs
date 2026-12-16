@@ -1,6 +1,7 @@
 // The observer never writes an action. Record actual tickets after their return.
 import { appendFileSync } from 'node:fs';
 if(process.env.SIC_REPLAY_CHILD==='1'){
+  if(process.env.GSA_ARM==='B')await import('./activate.mjs');
   const {V6AgentService}=await import('../../../../src/runtime/v6-agent-service.ts');
   const handle=V6AgentService.prototype.handle;
   const sessions=new WeakMap();
