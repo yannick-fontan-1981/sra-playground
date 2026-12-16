@@ -1,3 +1,4 @@
+import { pushAssignment, pushDistances } from './push-assignment.ts';
 import type { NativeRows, NativeExecution } from '../logos-engine/v6-native-types.ts';
 import type { Board, Intent } from './context-board.ts';
 import { findRelayPlan, relayAxes, type RelayModel, type RelayState } from './observed-relay-plan.ts';
@@ -6,6 +7,7 @@ import { diagnoseAccess } from './access-diagnosis.ts';
 export type Delivery = {
   ground: Record<number, number>;
   sites: number[];
+  otherSites: number[];
   owner: number;
   stamp: number;
 };
@@ -94,6 +96,7 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
     const positions: number[] = [],
       goals: number[] = [],
       sites: number[] = [],
+      otherSites: number[] = [],
       loads: number[] = [];
     let stamp: number | undefined;
     const cells: Record<number, number> = {},
@@ -118,6 +121,9 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
       } else if (matches(p, key.load, cross, tip)) {
         sites.push(n);
         cells[n] = ground[n] = key.floor;
+      } else if (matches(p, other.load, cross, tip)) {
+        otherSites.push(n);
+        cells[n] = ground[n] = key.floor;
       } else if (
         p[0] === key.load &&
         p[diagonals[0]!] !== key.load &&
@@ -133,7 +139,8 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
       positions.length !== 2 ||
       goals.length !== 1 ||
       !sites.length ||
-      sites.length !== loads.length ||
+      sites.length > loads.length ||
+      otherSites.length > Object.values(cells).filter((v) => v === other.load).length ||
       stamp === undefined
     )
       continue;
@@ -143,21 +150,28 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
       { ink: cursor.ink, load: key.load, floor: key.floor, goal: goals[0]!, cue: 'key' },
       { ink: key.peer, load: other.load, floor: key.floor, goal: positions[1]!, cue: 'key' },
     ];
-    const board = { grid, positions, cells, active: 0, delivery: { owner: 0, ground, sites, stamp } };
+    const board = {
+      grid,
+      positions,
+      cells,
+      active: 0,
+      delivery: { owner: 0, ground, sites, otherSites, stamp },
+    };
     if (confirmsDelivery(board, rows)) found.push(board);
   }
   return only(found);
 }
 
 export function confirmsDelivery(b: Board, rows: NativeRows) {
-  const { sites, owner, stamp } = b.delivery!,
+  const { sites, otherSites, owner, stamp } = b.delivery!,
     { tip, pitch: q, roles } = b.grid;
   const { corners, center, cross, diagonals, token, filled } = glyph(q);
   const main = roles[owner]!;
   for (const [k, color] of Object.entries(b.cells)) {
     const n = Number(k),
       p = patch(rows, b.grid, n),
-      actor = b.positions.indexOf(n);
+      actor = b.positions.indexOf(n),
+      material = sites.includes(n) ? main.load : otherSites.includes(n) ? roles[1 - owner]!.load : undefined;
     if (actor >= 0) {
       const ink = roles[actor]!.ink;
       if (
@@ -167,15 +181,15 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
             (corners.includes(i)
               ? n === main.goal
                 ? tip
-                : color
+                : (material ?? color)
               : i === center && actor === b.active
                 ? tip
                 : ink),
         )
       )
         return false;
-    } else if (sites.includes(n)) {
-      if (!matches(p, main.load, color === main.load ? filled : cross, tip)) return false;
+    } else if (material !== undefined && (color === main.floor || color === material)) {
+      if (!matches(p, material, color === material ? filled : cross, tip)) return false;
     } else if (n === main.goal && color === main.floor) {
       if (!matches(p, tip, token, main.ink)) return false;
     } else if (color === roles[b.active]!.load) {
@@ -205,7 +219,7 @@ export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | unde
 // Use the existing single-actor solver for both the delivery and its
 // preparation. The helper needs no personal goal to have a useful action.
 export async function planDelivery(b: Board, execution?: NativeExecution) {
-  const { sites, owner } = b.delivery!,
+  const { sites, otherSites, owner } = b.delivery!,
     helper = 1 - owner,
     roles = b.grid.roles;
   const pieces = (board: Board, index: number) =>
@@ -213,19 +227,19 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
       .map(Number)
       .filter((n) => board.cells[n] === roles[index]!.load);
   const occupied = (board: Board, index: number) => [board.positions[index]!, ...pieces(board, index)];
-  const solve = async (actor: number, relaxed: boolean, avoid?: number[]) => {
-    const foreign = occupied(b, 1 - actor);
-    const loads = pieces(b, actor);
+  const solve = async (board: Board, actor: number, relaxed: boolean, avoid?: number[]) => {
+    const foreign = occupied(board, 1 - actor);
+    const loads = pieces(board, actor);
     const floor = new Set(
-      Object.keys(b.cells)
+      Object.keys(board.cells)
         .map(Number)
         .filter(
           (n) =>
-            (loads.includes(n) || walkable(b, actor, n) || (relaxed && foreign.includes(n))) &&
+            (loads.includes(n) || walkable(board, actor, n) || (relaxed && foreign.includes(n))) &&
             (relaxed || !foreign.includes(n)),
         ),
     );
-    const start: RelayState = { actors: [b.positions[actor]!], loads, reflectors: [], supports: [] };
+    const start: RelayState = { actors: [board.positions[actor]!], loads, reflectors: [], supports: [] };
     const goal = roles[actor]!.goal;
     const model: RelayModel = {
       floor,
@@ -234,17 +248,21 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
       gates: [],
       arms: [],
       trigger: '',
-      goals: [goal],
+      goals: actor === owner ? [goal] : [],
       capacity: [1],
       controls: [relayAxes.map((axis) => ({ axis, action: String(axis) }))],
     };
+    const targets = actor === owner ? sites : otherSites;
     const accept = (s: RelayState) =>
       avoid
         ? ![...s.actors, ...s.loads].some((n) => avoid.includes(n))
-        : s.actors[0] === goal && sites.every((n) => s.loads.includes(n));
+        : (actor !== owner || s.actors[0] === goal) && targets.every((n) => s.loads.includes(n));
     if (accept(start)) return [];
+    const coupled = !avoid && (sites.length + otherSites.length > 1 || loads.length > targets.length);
+    const estimate = coupled ? pushAssignment(targets.map((n) => pushDistances(floor, n))) : undefined;
+    if (estimate && !estimate.admit(start)) return;
     const path = await findRelayPlan(model, start, {
-      singleStep: true,
+      singleStep: !coupled,
       maxNodes: 4096,
       signal: execution?.signal,
       yieldControl: execution?.yieldControl ?? (async () => {}),
@@ -253,7 +271,8 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
         rank: (s) =>
           avoid
             ? [...s.actors, ...s.loads].filter((n) => avoid.includes(n)).length
-            : sites.filter((n) => !s.loads.includes(n)).length * 4,
+            : targets.filter((n) => !s.loads.includes(n)).length * 4,
+        ...estimate,
       },
     });
     return path?.map((step) => ({ actor, axis: Number(step.action) }));
@@ -263,18 +282,29 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
     for (const step of steps) pose = pose && advanceDelivery(pose, step);
     return pose;
   };
+  const complete = (end: Board | undefined) =>
+    !!end &&
+    end.positions[owner] === roles[owner]!.goal &&
+    sites.every((n) => end.cells[n] === roles[owner]!.load) &&
+    otherSites.every((n) => end.cells[n] === roles[helper]!.load);
+  if (otherSites.length) {
+    // Bind each set to its own material and re-solve on the *result* of
+    // the preceding task. A later action must preserve the joint objective.
+    for (const first of [owner, helper]) {
+      const prefix = await solve(b, first, false);
+      const middle = prefix && run(prefix);
+      if (!prefix || !middle || execution?.signal?.aborted) continue;
+      const rest = await solve(middle, 1 - first, false);
+      if (rest && complete(run(rest, middle)))
+        return { diagnosis: { kind: 'direct' as const }, steps: [...prefix, ...rest] };
+    }
+    return { diagnosis: { kind: 'unresolved' as const, stage: 'replay' as const }, steps: undefined };
+  }
   const corridor = new Set<number>();
   return diagnoseAccess<Intent>({
     signal: execution?.signal,
-    search: (relaxed) => solve(owner, relaxed),
-    accepts: (steps) => {
-      const end = run(steps);
-      return (
-        !!end &&
-        end.positions[owner] === roles[owner]!.goal &&
-        sites.every((n) => end.cells[n] === roles[owner]!.load)
-      );
-    },
+    search: (relaxed) => solve(b, owner, relaxed),
+    accepts: (steps) => complete(run(steps)),
     conflict: (steps) => {
       const obstacles = occupied(b, helper);
       const relaxed = {
@@ -297,6 +327,6 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
       const sites = obstacles.filter((n) => corridor.has(n));
       if (first !== -1) return { sites, first };
     },
-    repair: () => solve(helper, false, [...corridor]),
+    repair: () => solve(b, helper, false, [...corridor]),
   });
 }
