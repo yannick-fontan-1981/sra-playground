@@ -22,6 +22,7 @@ import { measurePressureStop, planPressureWithStop, verifyPressureStop, type Mov
 
 export const coupledMotionId = 'sic_coupled_motion';
 export const verifyCoupledRouteId = 'sic_verify_coupled_route';
+export const continueBoundRoles = 'continue_confirmed_role_route';
 export const coupledMotionStrategies = {
   measure_pair_displacement: 'Test a direction and compare the movement of both pieces',
   route_coupled_pieces: 'Move both pieces toward a possible meeting point',
@@ -484,6 +485,13 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
     id: verifyCoupledRouteId,
     async attachPrograms(registry) {
       decide = await registry.registerProgram(chooseLanding, {}, await landingModule());
+    },
+    async proposeInSubquestion(_group, question, observation, rows, _inputs, remaining, execution) {
+      if (question !== continueBoundRoles || !roleTransfer) return null;
+      // The controls have receipts, but the scene and plan still have to
+      // bind to the current public observation. Unknown cases pass through.
+      const next = await proposeRole(verifyCoupledRouteId, decide, role, observation, rows, remaining, execution, roleTransfer);
+      return next && !next.motions[0]?.probe ? next : null;
     },
     async proposeInGroup(group, observation, rows, inputs, remaining, execution): Promise<Proposal | null> {
       if (group !== observedMechanicsGroup) return this.propose(observation, rows, inputs, remaining, execution);

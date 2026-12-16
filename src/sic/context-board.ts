@@ -17,6 +17,7 @@ type Material = {
   load: number;
   goal: number;
   pass?: number;
+  surfaces?: number[];
   order?: number;
   cue: 'key' | 'neighborhood' | 'both';
 };

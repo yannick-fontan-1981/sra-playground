@@ -7,6 +7,7 @@ import { diagnoseAccess } from './access-diagnosis.ts';
 export type Delivery = {
   ground: Record<number, number>;
   covered: number[];
+  layers?: Record<number, number[]>;
   sites: number[];
   targets: number[][];
   arrivals: number[];
@@ -43,7 +44,13 @@ function matches(p: number[], background: number, mask: number[], ink: number) {
 
 // A two-band key relates a token, a movable material and the surfaces
 // that can be traversed. Infer its orientation, not its screen location.
-export function keyFor(rows: NativeRows, pieces: Piece[], ink: number, marked: boolean) {
+export function keyFor(
+  rows: NativeRows,
+  pieces: Piece[],
+  ink: number,
+  marked: boolean,
+  expected?: { axis: number; floor: number },
+) {
   const readings = [];
   for (const a of pieces.filter((p) => p.ink === ink && p.marked === marked && p.size % 2 === 0)) {
     const { size: q } = a;
@@ -56,25 +63,35 @@ export function keyFor(rows: NativeRows, pieces: Piece[], ink: number, marked: b
       const b = pieces.find((p) => p.x === a.x + x * q && p.y === a.y + y * q && p.size === q && !p.marked);
       if (!b) continue;
       for (const sign of [1, -1]) {
-        const stripes = [0, 1].map((k) => {
+        const stripes = Array.from({ length: q }, (_, j) => {
           const colors = new Set<number | undefined>();
+          const offset = sign === 1 ? q + j : -1 - j;
           for (const chip of [a, b])
             for (let i = 0; i < q; i++)
-              for (let j = (k * q) / 2; j < ((k + 1) * q) / 2; j++) {
-                const offset = sign === 1 ? q + j : -1 - j;
-                colors.add(
-                  rows[chip.y + Math.abs(y) * i + Math.abs(x) * offset]?.[
-                    chip.x + Math.abs(x) * i + Math.abs(y) * offset
-                  ],
-                );
-              }
+              colors.add(
+                rows[chip.y + Math.abs(y) * i + Math.abs(x) * offset]?.[
+                  chip.x + Math.abs(x) * i + Math.abs(y) * offset
+                ],
+              );
           return only([...colors]);
         });
-        const [floor, peer] = stripes;
-        if (floor !== undefined && peer !== undefined && new Set([floor, peer, ink, b.ink]).size === 4)
+        if (stripes.some((v) => v === undefined)) continue;
+        const surfaces = (stripes as number[]).filter((v, i) => stripes[i - 1] !== v);
+        if (
+          q % surfaces.length !== 0 ||
+          stripes.some((c, j) => c !== surfaces[Math.floor((j * surfaces.length) / q)])
+        )
+          continue;
+        const [floor, peer] = surfaces;
+        if (
+          floor !== undefined &&
+          peer !== undefined &&
+          new Set([...surfaces, ink, b.ink]).size === surfaces.length + 2
+        )
           readings.push({
             floor,
             peer,
+            surfaces,
             load: b.ink,
             order: sign * (Math.abs(x) * a.y + Math.abs(y) * a.x),
             axis: x ? sign : sign * 64,
@@ -82,7 +99,9 @@ export function keyFor(rows: NativeRows, pieces: Piece[], ink: number, marked: b
       }
     }
   }
-  return only(readings);
+  return only(
+    !expected ? readings : readings.filter((t) => t.axis === expected.axis && t.floor === expected.floor),
+  );
 }
 
 export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]): Board | undefined {
@@ -103,12 +122,12 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
     const tokens = [];
     for (const [n, p] of map) {
       const ink = p[1]!;
-      if (ink === key.floor || ink === tip || p[0] !== key.floor) continue;
+      if (ink === key.floor || ink === tip || p[0] === ink) continue;
       const active = p[center] === tip;
-      if (!p.every((v, i) => v === (corners.includes(i) ? key.floor : i === center && active ? tip : ink)))
+      if (!p.every((v, i) => v === (corners.includes(i) ? p[0] : i === center && active ? tip : ink)))
         continue;
-      const band = keyFor(rows, pieces, ink, active);
-      if (band && band.floor === key.floor && band.axis === key.axis)
+      const band = keyFor(rows, pieces, ink, active, key);
+      if (band && band.floor === key.floor && band.axis === key.axis && band.surfaces.includes(p[0]!))
         tokens.push({ ...band, ink, n, active });
     }
     const size = tokens.length;
@@ -139,7 +158,8 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
         cells[n] = ink;
         ground[n] = load < 0 ? ink : key.floor;
       } else if (positions.includes(n)) {
-        cells[n] = ground[n] = key.floor;
+        cells[n] = ink;
+        ground[n] = load < 0 ? ink : key.floor;
       } else if (bearing >= 0 && matches(p, tip, token, ink)) {
         goals[bearing]!.push(n);
         cells[n] = ground[n] = key.floor;
@@ -171,6 +191,7 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
       load: t.load,
       floor: t.floor,
       pass: t.peer,
+      surfaces: t.surfaces,
       order: t.order,
       goal: goals[i]![0] ?? t.n,
       cue: 'key',
@@ -216,7 +237,9 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
             v ===
             (corners.includes(i)
               ? goal
-                ? tip
+                ? goal.ink === ink
+                  ? tip
+                  : goal.ink
                 : (material ?? color)
               : i === center && actor === b.active
                 ? tip
@@ -243,15 +266,17 @@ export function exposeGround(before: Board, expected: Board, rows: NativeRows): 
   const actor = expected.active,
     n = expected.positions[actor]!,
     role = expected.grid.roles[actor]!;
-  if (before.cells[n] !== role.load || !delivery.covered.includes(n) || n === before.positions[actor]) return;
+  if (
+    before.cells[n] !== role.load ||
+    !delivery.covered.includes(n) ||
+    delivery.layers?.[n]?.length ||
+    n === before.positions[actor]
+  )
+    return;
   const pixels = patch(rows, expected.grid, n);
   const { corners } = glyph(expected.grid.pitch);
   const surface = pixels[0];
-  if (
-    surface === undefined ||
-    !(surface === role.floor || surface === role.pass) ||
-    !corners.every((i) => pixels[i] === surface)
-  )
+  if (surface === undefined || !permitted(role, surface) || !corners.every((i) => pixels[i] === surface))
     return;
   const revised = {
     ...expected,
@@ -265,22 +290,33 @@ export function exposeGround(before: Board, expected: Board, rows: NativeRows): 
   return confirmsDelivery(revised, rows) ? revised : undefined;
 }
 
-const walkable = (b: Board, actor: number, n: number) =>
-  b.cells[n] === b.grid.roles[actor]!.floor ||
-  (b.cells[n] !== undefined && b.cells[n] === b.grid.roles[actor]!.pass);
+const permitted = (role: Board['grid']['roles'][number], color: number | undefined) =>
+  color !== undefined && (role.floor === color || role.pass === color || !!role.surfaces?.includes(color));
+const walkable = (b: Board, actor: number, n: number) => permitted(b.grid.roles[actor]!, b.cells[n]);
 export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | undefined {
   const target = b.positions[actor]! + axis,
     beyond = target + axis;
   const role = b.grid.roles[actor]!;
   if (b.positions.includes(target)) return;
   const positions = b.positions.slice();
-  let cells = b.cells;
+  let cells = b.cells,
+    delivery = b.delivery!;
   if (cells[target] === role.load) {
     if (!walkable(b, actor, beyond) || positions.includes(beyond)) return;
-    cells = { ...cells, [target]: b.delivery!.ground[target]!, [beyond]: role.load };
+    // Restore the material the load was standing on, even when it was
+    // itself a movable object. Rendering the top layer cannot erase a peer.
+    const layers = { ...delivery.layers };
+    const source = layers[target] ?? [];
+    const exposed = source.at(-1) ?? delivery.ground[target]!;
+    if (source.length > 1) layers[target] = source.slice(0, -1);
+    else delete layers[target];
+    if (cells[beyond] !== delivery.ground[beyond])
+      layers[beyond] = [...(layers[beyond] ?? []), cells[beyond]!];
+    delivery = { ...delivery, layers };
+    cells = { ...cells, [target]: exposed, [beyond]: role.load };
   } else if (!walkable(b, actor, target)) return;
   positions[actor] = target;
-  return { ...b, positions, cells, active: actor };
+  return { ...b, positions, cells, active: actor, delivery };
 }
 
 // Use the existing single-actor solver for both the delivery and its
@@ -294,9 +330,15 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
       .map(Number)
       .filter((n) => board.cells[n] === roles[index]!.load);
   const occupied = (board: Board, index: number) => [board.positions[index]!, ...pieces(board, index)];
-  const solve = async (board: Board, actor: number, relaxed: boolean, avoid?: number[]) => {
+  const solve = async (
+    board: Board,
+    actor: number,
+    relaxed: boolean,
+    avoid?: number[],
+    partial?: number[],
+  ) => {
     const foreign = roles.flatMap((r, i) =>
-      i === actor ? [] : [board.positions[i]!, ...(r.load === roles[actor]!.pass ? [] : pieces(board, i))],
+      i === actor ? [] : [board.positions[i]!, ...(permitted(roles[actor]!, r.load) ? [] : pieces(board, i))],
     );
     const loads = pieces(board, actor);
     const floor = new Set(
@@ -321,29 +363,44 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
       capacity: [1],
       controls: [relayAxes.map((axis) => ({ axis, action: String(axis) }))],
     };
-    const targets = targetsByRole[actor]!;
+    const targets = partial ?? targetsByRole[actor]!;
     const accept = (s: RelayState) =>
       avoid
         ? ![...s.actors, ...s.loads].some((n) => avoid.includes(n))
-        : (!arrivals.includes(actor) || s.actors[0] === goal) && targets.every((n) => s.loads.includes(n));
+        : (!!partial || !arrivals.includes(actor) || s.actors[0] === goal) &&
+          targets.every((n) => s.loads.includes(n));
     if (accept(start)) return [];
     const coupled = !avoid && (targetsByRole.flat().length > 1 || loads.length > targets.length);
     const estimate = coupled ? pushAssignment(targets.map((n) => pushDistances(floor, n))) : undefined;
     if (estimate && !estimate.admit(start)) return;
-    const path = await findRelayPlan(model, start, {
-      singleStep: !coupled,
-      maxNodes: 4096,
-      signal: execution?.signal,
-      yieldControl: execution?.yieldControl ?? (async () => {}),
-      objective: {
-        accept,
-        rank: (s) =>
-          avoid
-            ? [...s.actors, ...s.loads].filter((n) => avoid.includes(n)).length
-            : targets.filter((n) => !s.loads.includes(n)).length * 4,
-        ...estimate,
-      },
-    });
+    const baseRank = (s: RelayState) =>
+      avoid
+        ? [...s.actors, ...s.loads].filter((n) => avoid.includes(n)).length
+        : targets.filter((n) => !s.loads.includes(n)).length * 4;
+    // Cheapest first. A strongly weighted assignment remains a fallback
+    // when exploring all shorter prefixes is too expensive. Both searches
+    // share the same expansion ceiling and use the same acceptance test.
+    let spent = 0,
+      exhausted = false;
+    const search = (maxNodes: number, rank: (s: RelayState) => number) =>
+      findRelayPlan(model, start, {
+        singleStep: !coupled,
+        maxNodes,
+        signal: execution?.signal,
+        yieldControl: execution?.yieldControl ?? (async () => {}),
+        allowExpansion: () => {
+          spent++;
+          return true;
+        },
+        onExhausted: () => {
+          exhausted = true;
+        },
+        objective: { accept, ...estimate, rank },
+      });
+    const budget = 4096;
+    let path = estimate ? await search(budget / 2, estimate.lowerBound) : await search(budget, baseRank);
+    if (!path && estimate && !exhausted && !execution?.signal?.aborted)
+      path = await search(budget - spent, estimate.rank);
     return path?.map((step) => ({ actor, axis: Number(step.action) }));
   };
   const run = (steps: readonly Intent[], start: Board = b) => {
@@ -374,6 +431,22 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
           open.filter((i) => i !== who),
         );
         if (rest) return [...prefix, ...rest];
+      }
+      // Whole jobs can be mutually blocked. Let a role leave one more
+      // load on a site and then yield. Keep every previous obligation.
+      for (const who of open) {
+        const sites = targetsByRole[who]!;
+        const held = sites.filter((n) => state.cells[n] === roles[who]!.load);
+        if (sites.length - held.length + (arrivals.includes(who) ? 1 : 0) < 2) continue;
+        for (const n of sites) {
+          if (held.includes(n)) continue;
+          if (execution?.signal?.aborted || ++attempts > 32) return;
+          const prefix = await solve(state, who, false, undefined, [...held, n]);
+          const middle = prefix && run(prefix, state);
+          if (!prefix?.length || !middle || middle.cells[n] !== roles[who]!.load) continue;
+          const rest = await compose(middle, open);
+          if (rest) return [...prefix, ...rest];
+        }
       }
     };
     const steps = await compose(b, participants);

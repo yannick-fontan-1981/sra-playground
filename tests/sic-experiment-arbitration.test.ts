@@ -7,6 +7,7 @@ import { recoveryRevision, readRecoveryRevision } from '../src/sic/recovery-pack
 import { continuePreparedControlGroup, evidencedPlanGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation,
   recordReturn, mayPursueWitnessedEffect, transferredPreviewGroup } from '../src/sic/experiment-arbitration.ts';
 import { initialMemory } from '../src/sic/preparation-experiments.ts';
+import { continueBoundRoles, verifyCoupledRouteId } from '../src/sic/coupled-motion.ts';
 import { planningGroupsWithExperiments } from '../src/sic/experiment-selection-groups.ts';
 import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { observedPressureRecoveryGroup, publicInputExplorationId } from '../src/sic/public-input-exploration.ts';
@@ -52,7 +53,7 @@ test('all original fallback entries retain their order and experiments share the
   for (const original of standalonePlanningGroups) {
     const group = groups.find(candidate => candidate.id === original.id)!;
     assert.deepEqual(group.families.filter((id, index) => id !== preparedEffectsId && id !== compositionFamily
-      && ![continueMarkedField, continueCatalogueViewsGroup, continuePanelChainGroup, continueCrossingRowsGroup].includes(group.entryPoints?.[index] ?? '')), original.families);
+      && ![continueBoundRoles,continueMarkedField, continueCatalogueViewsGroup, continuePanelChainGroup, continueCrossingRowsGroup].includes(group.entryPoints?.[index] ?? '')), original.families);
     if (group.entryPoints) assert.equal(group.families.length, group.entryPoints.length);
   }
   const markerGroup = groups.find(group => group.id === observedPressureRecoveryGroup)!;
@@ -64,6 +65,10 @@ test('all original fallback entries retain their order and experiments share the
   assert.equal(markerGroup.families[1], verifyOrderedFeedbackId);
   assert.equal(exactContinuation, 2);
   assert.equal(markerGroup.families[exactContinuation], preparedEffectsId);
+  const bound = markerGroup.entryPoints!.indexOf(continueBoundRoles);
+  assert.ok(bound > exactContinuation && bound < generalExperiment);
+  assert.equal(markerGroup.families[bound], verifyCoupledRouteId);
+  assert.equal(markerGroup.entryPoints!.lastIndexOf(continueBoundRoles),bound);
   assert.ok(generalExperiment > exactContinuation);
   assert.equal(markerGroup.families[generalExperiment], preparedEffectsId);
   const continuations = markerGroup.families.filter((_id, index) => markerGroup.entryPoints?.[index] === continueMarkedField);

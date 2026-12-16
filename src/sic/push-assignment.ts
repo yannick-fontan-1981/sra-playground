@@ -26,6 +26,7 @@ export function pushAssignment(targets: readonly ReadonlyMap<number, number>[]) 
     return cost;
   };
   return {
+    lowerBound: estimate,
     rank: (state: RelayState) => estimate(state) * 10,
     admit: (state: RelayState) => Number.isFinite(estimate(state)),
   };

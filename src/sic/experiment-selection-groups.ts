@@ -8,6 +8,7 @@ import { continueMarkedField, learnMarkedLatticeId, verifyMarkedLatticeId } from
 import { catalogueComparisonId, continueCatalogueViewsGroup } from './catalogue-comparison.ts';
 import { continuePanelChainGroup, verifyPanelConfigurationId } from './panel-matching.ts';
 import { continueCrossingRowsGroup, learnCrossingRowsId, verifyCrossingRowsId } from './crossing-rows.ts';
+import { verifyCoupledRouteId, continueBoundRoles } from './coupled-motion.ts';
 import { verifyOrderedFeedbackId } from './feedback-trial.ts';
 
 export function planningGroupsWithExperiments(groups: readonly NativeSelectionGroup[], prioritizeCoverage = false, withdrawPrimaryFamily = true): NativeSelectionGroup[] {
@@ -23,6 +24,7 @@ export function planningGroupsWithExperiments(groups: readonly NativeSelectionGr
       // Preserve the contact guard and any verified ordered entry before the exact comparison.
       const orderedOwner = entries.findIndex(item => item.id === verifyOrderedFeedbackId);
       entries.splice(Math.max(orderedOwner, 0) + 1, 0, { id: preparedEffectsId, entry: continuePreparedControlGroup });
+      entries.splice(Math.max(orderedOwner, 0) + 2, 0, { id: verifyCoupledRouteId, entry: continueBoundRoles });
       entries.push({ id: verifyMarkedLatticeId, entry: continueMarkedField }, { id: learnMarkedLatticeId, entry: continueMarkedField });
       entries.push({ id: catalogueComparisonId, entry: continueCatalogueViewsGroup });
       entries.push({ id: verifyPanelConfigurationId, entry: continuePanelChainGroup });
