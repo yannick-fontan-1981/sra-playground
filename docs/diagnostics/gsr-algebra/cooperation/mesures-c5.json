@@ -1,0 +1,190 @@
+{
+  "engine": "a8a7789f6195cfcd884d9b9afdfb807448404911",
+  "native": {
+    "level": 1,
+    "actions": 34,
+    "won": true,
+    "prefixHash": "c3ec0ed2e2386b7477a3400e31fa65231b7b6cb2b4f05782452e8283aec9f24d"
+  },
+  "second": {
+    "level": 2,
+    "actions": 80,
+    "won": false,
+    "prefixHash": "945fc1975a82c0b77481b6214306797ecb6f2bc240d4b24c26f3aee5fa534b37"
+  },
+  "draw": 1,
+  "arms": {
+    "full": {
+      "won": true,
+      "actions": 34,
+      "prefixHash": "279c1cb470af9508c844723eb6d7334e1b5d442b42a2301cd5e928558819285b"
+    },
+    "study": {
+      "won": false,
+      "actions": 80,
+      "prefixHash": "b7577b45adff1eb9ec4350b53a06a0b9157fafe7df2ebf8aecdb9d6d902cbc56"
+    },
+    "joint": {
+      "won": true,
+      "actions": 70,
+      "prefixHash": "b2c656d5a7adcb0a3a0fbffbb7d69aa181f1e19c7461f0f4e4162763d51a9e80"
+    },
+    "key": {
+      "won": true,
+      "actions": 34,
+      "prefixHash": "279c1cb470af9508c844723eb6d7334e1b5d442b42a2301cd5e928558819285b"
+    },
+    "local": {
+      "won": true,
+      "actions": 34,
+      "prefixHash": "279c1cb470af9508c844723eb6d7334e1b5d442b42a2301cd5e928558819285b"
+    },
+    "key-local": {
+      "won": false,
+      "actions": 80,
+      "prefixHash": "b7577b45adff1eb9ec4350b53a06a0b9157fafe7df2ebf8aecdb9d6d902cbc56"
+    },
+    "joint-key": {
+      "won": false,
+      "actions": 80,
+      "prefixHash": "b7577b45adff1eb9ec4350b53a06a0b9157fafe7df2ebf8aecdb9d6d902cbc56"
+    },
+    "joint-local": {
+      "won": true,
+      "actions": 70,
+      "prefixHash": "b2c656d5a7adcb0a3a0fbffbb7d69aa181f1e19c7461f0f4e4162763d51a9e80"
+    },
+    "joint-key-local": {
+      "won": false,
+      "actions": 80,
+      "prefixHash": "b7577b45adff1eb9ec4350b53a06a0b9157fafe7df2ebf8aecdb9d6d902cbc56"
+    }
+  },
+  "variants": {
+    "reflection": {
+      "level": 1,
+      "actions": 34,
+      "won": true,
+      "prefixHash": "384c2bbb951b7ea6d12cd90db9eb9dd91cadeed1459683e563a777ebe9f75065"
+    },
+    "palette-controls": {
+      "level": 1,
+      "actions": 34,
+      "won": true,
+      "prefixHash": "d8d750baa191fbe4b30313f5a4b9321f6010212ea67e49407ba08ecdf9b39519"
+    }
+  },
+  "physical": [
+    {
+      "kind": "verified contextual relay",
+      "first": 0,
+      "last": 33,
+      "switches": 1,
+      "continued": 22
+    }
+  ],
+  "ui": {
+    "start": {
+      "game": "DIMS",
+      "mode": "sic",
+      "level": "1",
+      "state": "idle",
+      "message": "Ready to run from level 1.",
+      "actions": 0,
+      "completed": 0,
+      "button": "Solve All"
+    },
+    "end": {
+      "game": "DIMS",
+      "mode": "sic",
+      "level": "2",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 34,
+      "completed": 1,
+      "button": "Solve All"
+    }
+  },
+  "ss12": [
+    {
+      "level": 1,
+      "actions": 77,
+      "won": true,
+      "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+    },
+    {
+      "level": 2,
+      "actions": 47,
+      "won": true,
+      "prefixHash": "8d70140b701c216b94418eaf3a7b4ef4c32c7822d0ea895b0fc42c190d3554be"
+    },
+    {
+      "level": 3,
+      "actions": 68,
+      "won": true,
+      "prefixHash": "6f18552689836db61739d316d9e348f05eb2b2b895f35ebbac9a696316933bbe"
+    },
+    {
+      "level": 4,
+      "actions": 51,
+      "won": true,
+      "prefixHash": "f00ea9acfc3ca292388d3bdacd4a187d9b821e612cca54a1fcf8700d9120e934"
+    },
+    {
+      "level": 5,
+      "actions": 240,
+      "won": false,
+      "prefixHash": "ac6a7dc5cca11139c26c7684bd9259d6b7cbb08aacc9c38bf4eebbf7b671a87b"
+    }
+  ],
+  "recognition": {
+    "objects": 3,
+    "subsets": [
+      {
+        "kept": 2,
+        "decoded": true,
+        "plain": false
+      },
+      {
+        "kept": 1,
+        "decoded": true,
+        "plain": false
+      }
+    ],
+    "interactions": 140
+  },
+  "controls": {
+    "SS18": {
+      "level": 1,
+      "actions": 41,
+      "won": true,
+      "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+    },
+    "HDLE": {
+      "level": 1,
+      "actions": 82,
+      "won": true,
+      "prefixHash": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+    },
+    "PRSM": {
+      "level": 1,
+      "actions": 4,
+      "won": true,
+      "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+    }
+  },
+  "reserved": {
+    "HDL2": {
+      "level": 1,
+      "actions": 48,
+      "won": true,
+      "prefixHash": "59e2d32648b146bbbbb349b73b5d500895955d93ffd5d33080cd3600a1408dfc"
+    },
+    "HDL3": {
+      "level": 1,
+      "actions": 29,
+      "won": true,
+      "prefixHash": "33479ba7cc1fc0f1f4e00f49d6d1a203566ac57b13c98f24ea7eaa5ce5b3526b"
+    }
+  }
+}

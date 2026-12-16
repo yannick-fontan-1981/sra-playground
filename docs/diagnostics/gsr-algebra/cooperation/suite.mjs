@@ -8,7 +8,7 @@ const [directory, ...selected] = process.argv.slice(2);
 if (!directory) throw Error('Expected an output directory and optionally game codes');
 const out = resolve(directory);
 const suite = new Map([
-  ['SS12', 4],
+  ['SS12', 5],
   ['DIMS', 1],
   ['HDLE', 1],
   ['PRSM', 1],
@@ -17,29 +17,12 @@ const suite = new Map([
 const games = selected.length ? selected : [...suite.keys()];
 if (!games.every((game) => suite.has(game))) throw Error('Unknown test game');
 mkdirSync(out, { recursive: true });
-const sha = 'b89ae0ee7963c1828905906af6c7c47e55e1e251';
-function dims() {
-  // Keep the experimental catalog and site untouched. Materialize the
-  // four runtime files from the same Git object for both comparison arms.
-  const root = join(out, 'fixtures', sha);
-  const dir = join(root, 'src/games/dims');
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(root, 'package.json'), '{"type":"module"}\n');
-  for (const name of ['backend.ts', 'engine.mjs', 'levels.mjs', 'render.mjs']) {
-    const data = execFileSync('git', ['cat-file', 'blob', sha + ':src/games/dims/' + name], {
-      windowsHide: true,
-    });
-    writeFileSync(join(dir, name), data);
-  }
-  return { DIMS_ROOT: root, NODE_OPTIONS: '--import=' + new URL('dims.mjs', import.meta.url).href };
-}
 const results = [];
 for (const code of games) {
   const output = join(out, 'native-' + code);
   const env = {
     ...process.env,
     SIC_REPLAY_REFERENCES: fileURLToPath(new URL('../models/references.json', import.meta.url)),
-    ...(code === 'DIMS' ? dims() : {}),
   };
   execFileSync(
     process.execPath,
@@ -57,7 +40,6 @@ for (const code of games) {
     reason,
     levels: levels.map(({ level, won, actions, prefixHash }) => ({ level, won, actions, prefixHash })),
   };
-  if (code === 'DIMS') report.fixture = sha;
   results.push(report);
 }
 writeFileSync(join(out, 'suite.json'), JSON.stringify(results, null, 2) + '\n');
