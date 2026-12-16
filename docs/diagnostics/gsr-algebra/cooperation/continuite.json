@@ -1,0 +1,255 @@
+{
+  "engine": "8fa5845e8865cf8dc7bf5a5f6088f5eb39966421",
+  "node": "v24.22.3",
+  "command": "npm run test:sic-continuity -- <32 JSONL>",
+  "exit": 0,
+  "firstPass": {
+    "concurrentCohorts": 4,
+    "workersPerGame": 1,
+    "failed": [
+      "DC22 L6 level_active_time_budget",
+      "LF52 L9 level_active_time_budget"
+    ]
+  },
+  "replayedFromLevelOneIndividually": [
+    "DC22",
+    "LF52"
+  ],
+  "cohorts": 32,
+  "games": 33,
+  "levels": 204,
+  "won": 204,
+  "byGame": [
+    {
+      "code": "AR25",
+      "levels": 1,
+      "wins": 1,
+      "actions": 17,
+      "tickets": "168a282c13b6d32ed8f98204fe1bb9f13948ac5b5b6d3eac71a482c31971b718"
+    },
+    {
+      "code": "CGWL",
+      "levels": 6,
+      "wins": 6,
+      "actions": 167,
+      "tickets": "ba7bf994269e691eb20ec8a1273770ad527df1c71d905075c8050121db7b0efe"
+    },
+    {
+      "code": "COLM",
+      "levels": 6,
+      "wins": 6,
+      "actions": 103,
+      "tickets": "b33df13fead2bb99e4b76e66b9a2d70b13b7cfce6c1d69c2b6c5ae8a1378e6f8"
+    },
+    {
+      "code": "DC22",
+      "levels": 6,
+      "wins": 6,
+      "actions": 630,
+      "tickets": "8af6e7100a7f9a623c302cb0f70b30af33daafedbad22ea296a45b1392629d3a"
+    },
+    {
+      "code": "ESCT",
+      "levels": 6,
+      "wins": 6,
+      "actions": 118,
+      "tickets": "e6c3d6d9adbad655b773e13bfa67ea9de37885bad6d53e0a98fc8a96885aee0d"
+    },
+    {
+      "code": "ETAG",
+      "levels": 6,
+      "wins": 6,
+      "actions": 274,
+      "tickets": "e6b7da6cc287b6477b1384679635b8abb1af94594f3b4604ca904d0a8f45ecb4"
+    },
+    {
+      "code": "EVAS",
+      "levels": 6,
+      "wins": 6,
+      "actions": 86,
+      "tickets": "0215e43415943bc411644878bb1e73cc921010a60e7295356ca007af421d7f90"
+    },
+    {
+      "code": "FUIT",
+      "levels": 6,
+      "wins": 6,
+      "actions": 182,
+      "tickets": "52814d4f84c8a5ca48cb368ebc24288401acbc23f0650ab06a20b5a0fbc867c5"
+    },
+    {
+      "code": "GABA",
+      "levels": 6,
+      "wins": 6,
+      "actions": 447,
+      "tickets": "a4fabbdd7876aed6f81c2ec6368fb5022cc2220488441dcbad42e3db9c34bd4f"
+    },
+    {
+      "code": "GRAV",
+      "levels": 6,
+      "wins": 6,
+      "actions": 80,
+      "tickets": "795460b05f7d1a445e4629a24c6830ba83305c9c784d14b6453b4dd3db3e99bc"
+    },
+    {
+      "code": "HANO",
+      "levels": 1,
+      "wins": 1,
+      "actions": 6,
+      "tickets": "d2c90364e5a17fdca0c6ba5f5139db0479c753ab7cd78325caadf6948b759c48"
+    },
+    {
+      "code": "LF52",
+      "levels": 10,
+      "wins": 10,
+      "actions": 713,
+      "tickets": "9cb077807e752220a3232957b36df703240904dfd874f501c0c341c0f62ea265"
+    },
+    {
+      "code": "LKEY",
+      "levels": 6,
+      "wins": 6,
+      "actions": 119,
+      "tickets": "a53321ada9a875c6e4a79c2cea9a3956e91064275638c068ac3c8f57d405929d"
+    },
+    {
+      "code": "LS20",
+      "levels": 7,
+      "wins": 7,
+      "actions": 393,
+      "tickets": "65dde1af9b1e6edd2cced496e028aeba44f7685544bda8ec201940e6cf9b8a85"
+    },
+    {
+      "code": "PORT",
+      "levels": 6,
+      "wins": 6,
+      "actions": 116,
+      "tickets": "6ca529558e78e7b767fa763536b5d307654ae86627de0ec5802fd45d15eaa50f"
+    },
+    {
+      "code": "SB26",
+      "levels": 8,
+      "wins": 8,
+      "actions": 124,
+      "tickets": "4987c636d8236a91a60958dadff62d0e1107dac65add08c3d619056f08f5cc40"
+    },
+    {
+      "code": "SIGN",
+      "levels": 6,
+      "wins": 6,
+      "actions": 271,
+      "tickets": "64557e2718b5fd15834a6c7c3bab240d6b5127b4fdee3bbc092f0a7a07109f77"
+    },
+    {
+      "code": "SK48",
+      "levels": 8,
+      "wins": 8,
+      "actions": 348,
+      "tickets": "8e5c3dcc7e96406592f57b9f8a501608c36854c949fcc54d13dfae9a6358ad6c"
+    },
+    {
+      "code": "SNAR",
+      "levels": 6,
+      "wins": 6,
+      "actions": 163,
+      "tickets": "08054c3b670ccdfe197866f61321a6d181e16b572a5e8d3667f7ebe262aff2aa"
+    },
+    {
+      "code": "SS01",
+      "levels": 8,
+      "wins": 8,
+      "actions": 444,
+      "tickets": "d280dfb76da5acdc4191cbcbb73df24cefafa794706a23d8e055b7904b6c006e"
+    },
+    {
+      "code": "SS02",
+      "levels": 8,
+      "wins": 8,
+      "actions": 546,
+      "tickets": "83c1d66c85dee98226f3fc836366357d9848bdc5aae2097f61a194cd220a12eb"
+    },
+    {
+      "code": "SS03",
+      "levels": 8,
+      "wins": 8,
+      "actions": 491,
+      "tickets": "5ffad724e959b2ae97e4d651d84e0d9d502350287ff1feb23508fddc87829474"
+    },
+    {
+      "code": "SS04",
+      "levels": 8,
+      "wins": 8,
+      "actions": 443,
+      "tickets": "6b0e12979d9a43a5d5238d4c00589853d1370e2f726e5db33680fd1e804c3c1d"
+    },
+    {
+      "code": "SS05",
+      "levels": 8,
+      "wins": 8,
+      "actions": 393,
+      "tickets": "9d2b1ce6e144bbc223ec8f1361d27a5e04c7828ceaa66af11357704073b3230b"
+    },
+    {
+      "code": "SS06",
+      "levels": 8,
+      "wins": 8,
+      "actions": 405,
+      "tickets": "e052d3b38fe061905672a5f13b6ca5c69c857d1e35d9070325e951cc789b2d0c"
+    },
+    {
+      "code": "SS07",
+      "levels": 8,
+      "wins": 8,
+      "actions": 549,
+      "tickets": "e7af75dd31f26b0169e3b18d7de8e7d8298a8f8aa46ad86a2425d43cdae1dfa9"
+    },
+    {
+      "code": "SS10",
+      "levels": 7,
+      "wins": 7,
+      "actions": 409,
+      "tickets": "3fbf363c09f4f3c73e1a00a866441f2a42c4331b0b29da4a41738a9cb2da323e"
+    },
+    {
+      "code": "SS11",
+      "levels": 5,
+      "wins": 5,
+      "actions": 180,
+      "tickets": "b9f5382b9860e9512b4848cc12c07504d0f5641cc77400a2d583bda4f725da9d"
+    },
+    {
+      "code": "SS12",
+      "levels": 1,
+      "wins": 1,
+      "actions": 77,
+      "tickets": "a1f7c73c00db6494f5dbfe93c0c58b2e6d526ba36ef974e7dd1cb1f957f0b649"
+    },
+    {
+      "code": "SS17",
+      "levels": 1,
+      "wins": 1,
+      "actions": 201,
+      "tickets": "8fc8e2842b3b8b6629012bcea272ab04682bc487c08ff5b9fdf0de67ffa97bd4"
+    },
+    {
+      "code": "VOIS",
+      "levels": 6,
+      "wins": 6,
+      "actions": 196,
+      "tickets": "34a07d279732cd6594a4b6caf66a92ffc1f0a13e31a084dc71dced5168cd881a"
+    },
+    {
+      "code": "WA30",
+      "levels": 9,
+      "wins": 9,
+      "actions": 613,
+      "tickets": "238884472ad9f14039fd6e703c97c0a71eeeffa9d5f32acd0c6a0c5dd6e00691"
+    },
+    {
+      "code": "WEAV",
+      "levels": 6,
+      "wins": 6,
+      "actions": 199,
+      "tickets": "6097a4db155a64611b1cdd970954121da9708eb630bb56f4b307604804e821c6"
+    }
+  ]
+}
