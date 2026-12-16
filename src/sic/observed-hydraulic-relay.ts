@@ -1,19 +1,10 @@
-import { minimumAssignment } from './minimum-assignment.ts';
+import { pushAssignment, pushDistances } from './push-assignment.ts';
 import { findRelayPlan, projectRelayReflection, relayPlatformAvailable, type RelayModel, type RelayPlatform, type RelayState, type RelayStep } from './observed-relay-plan.ts';
 import { planConditionalAccess } from './access-policy.ts';
 import { composePlan, type ComposableEffect } from './effect-composer.ts';
 
 const axes=[-64,64,-1,1];
 const distance=(a:number,b:number)=>Math.abs(a%64-b%64)+Math.abs((a>>6)-(b>>6));
-
-function pushDistances(floor:ReadonlySet<number>,target:number){
-  const distances=new Map([[target,0]]);
-  for(const [cell,n] of distances)for(const axis of axes){
-    const from=cell-axis;
-    if(floor.has(from)&&floor.has(from-axis)&&!distances.has(from))distances.set(from,n+1);
-  }
-  return distances;
-}
 
 function bankFrom(floor:ReadonlySet<number>,start:number,blocked?:ReadonlySet<number>){
   const cells=new Set([start]);
@@ -153,19 +144,9 @@ async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
     if(steps?.length)return {steps,purpose:'cross_while_the_observed_platforms_are_held'};
   }
   if(!span.every(cell=>pose.loads.includes(cell))){
-    const estimates=new Map<string,number>();
-    const estimate=(state:RelayState)=>{
-      const signature=state.loads.join(',');
-      const previous=estimates.get(signature);
-      if(previous!==undefined)return previous;
-      const cost=minimumAssignment(state.loads,targets);
-      estimates.set(signature,cost);
-      return cost;
-    };
     const steps=await findRelayPlan({...held,trigger:''},pose,{...search,objective:{
       accept:state=>span.every(cell=>state.loads.includes(cell)),
-      rank:state=>estimate(state)*10,
-      admit:state=>Number.isFinite(estimate(state)),
+      ...pushAssignment(targets),
     }});
     if(steps?.length)return {steps,purpose:'load_the_platforms_for_permanent_crossing'};
     return;
