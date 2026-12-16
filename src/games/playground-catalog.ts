@@ -13,6 +13,13 @@ const signal=(code:string,name:string,description:string):PlaygroundEntry=>({
 });
 export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [
   {
+    code: 'DIMS', id: 'dims-v2', name: 'Dimensions', group: 'experimental',
+    family: 'dimensions', levels: 9, availability: 'playable',
+    description: 'Nine puzzles where colored spaces change roles between dimensions.',
+    sourcePath: 'src/games/dims/backend.ts',
+    sourceUrl: SOURCE_REPOSITORY + '/blob/main/src/games/dims/backend.ts',
+  },
+  {
     code: 'HDL3', id: 'hdl3-v3', name: 'Handle Interlock', group: 'experimental',
     family: 'handles', levels: 8, availability: 'playable',
     description: 'Eight cooperative puzzles with interlocking pieces and shape-changing stations.',
