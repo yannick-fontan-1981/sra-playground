@@ -12,7 +12,12 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       const r = next(url, ctx);
       if (url.endsWith('/sic/motion-study.ts')) {
         const hook = 'const kept = decision.propose.keep;';
-        const src = String(r.source);
+        let src = String(r.source);
+        if (process.env.M03_READER_ONLY === '1') {
+          const call = 'const probe = reachableContrast(';
+          if (src.split(call).length !== 2) throw Error('Inquiry ablation location has changed');
+          src = src.replace(call, 'const probe = undefined && reachableContrast(');
+        }
         if (src.split(hook).length !== 2) throw Error('Motion audit location has changed');
         r.source = src.replace(
           hook,

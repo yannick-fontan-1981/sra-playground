@@ -1,0 +1,177 @@
+{
+  "SS12": {
+    "lastRevised": {
+      "0": [
+        "collective",
+        "field"
+      ],
+      "1": [
+        "push"
+      ]
+    },
+    "identified": {
+      "1": {
+        "at": 5,
+        "role": "push"
+      }
+    },
+    "laterTests": []
+  },
+  "SS17": {
+    "lastRevised": {
+      "0": [
+        "exchange"
+      ],
+      "1": [
+        "push"
+      ],
+      "2": [
+        "pull"
+      ]
+    },
+    "identified": {
+      "0": {
+        "at": 16,
+        "role": "exchange"
+      },
+      "1": {
+        "at": 11,
+        "role": "push"
+      },
+      "2": {
+        "at": 4,
+        "role": "pull"
+      }
+    },
+    "laterTests": [
+      {
+        "at": 18,
+        "actor": 2,
+        "role": "pull",
+        "since": 4,
+        "input": "ACTION1",
+        "exact": true,
+        "changedObjects": false
+      },
+      {
+        "at": 19,
+        "actor": 2,
+        "role": "pull",
+        "since": 4,
+        "input": "ACTION1",
+        "exact": true,
+        "changedObjects": false
+      },
+      {
+        "at": 20,
+        "actor": 2,
+        "role": "pull",
+        "since": 4,
+        "input": "ACTION1",
+        "exact": true,
+        "changedObjects": false
+      }
+    ]
+  },
+  "SS20": {
+    "lastRevised": {
+      "0": [
+        "collective"
+      ],
+      "1": [
+        "pull"
+      ],
+      "2": [
+        "push"
+      ]
+    },
+    "identified": {
+      "0": {
+        "at": 2,
+        "role": "collective"
+      },
+      "1": {
+        "at": 4,
+        "role": "pull"
+      },
+      "2": {
+        "at": 15,
+        "role": "push"
+      }
+    },
+    "laterTests": [
+      {
+        "at": 17,
+        "actor": 0,
+        "role": "collective",
+        "since": 2,
+        "input": "ACTION2",
+        "exact": true,
+        "changedObjects": true
+      },
+      {
+        "at": 18,
+        "actor": 0,
+        "role": "collective",
+        "since": 2,
+        "input": "ACTION2",
+        "exact": true,
+        "changedObjects": true
+      },
+      {
+        "at": 19,
+        "actor": 0,
+        "role": "collective",
+        "since": 2,
+        "input": "ACTION2",
+        "exact": true,
+        "changedObjects": true
+      },
+      {
+        "at": 20,
+        "actor": 0,
+        "role": "collective",
+        "since": 2,
+        "input": "ACTION3",
+        "exact": true,
+        "changedObjects": true
+      },
+      {
+        "at": 21,
+        "actor": 0,
+        "role": "collective",
+        "since": 2,
+        "input": "ACTION2",
+        "exact": true,
+        "changedObjects": true
+      },
+      {
+        "at": 22,
+        "actor": 0,
+        "role": "collective",
+        "since": 2,
+        "input": "ACTION2",
+        "exact": true,
+        "changedObjects": true
+      },
+      {
+        "at": 23,
+        "actor": 0,
+        "role": "collective",
+        "since": 2,
+        "input": "ACTION2",
+        "exact": true,
+        "changedObjects": true
+      },
+      {
+        "at": 24,
+        "actor": 0,
+        "role": "collective",
+        "since": 2,
+        "input": "ACTION2",
+        "exact": true,
+        "changedObjects": true
+      }
+    ]
+  }
+}

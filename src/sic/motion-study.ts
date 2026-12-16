@@ -36,6 +36,7 @@ import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { goalContinuation } from './algebra/goal-continuations.ts';
 import { motionContribution, type MotionScore } from './motion-contribution.ts';
+import { reachableContrast } from './motion-inquiry.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
 import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
@@ -43,6 +44,7 @@ import type { NativeExecution, NativeObservation, NativeRows } from '../logos-en
 import {
   coveredMotionSite,
   gateMatches,
+  unfamiliarMotion,
   recordPressure,
   releaseTrial,
   observeRelease,
@@ -100,6 +102,7 @@ type Shape = {
   phase: readonly [number, number];
 };
 const axes = [-64, 64, -1, 1];
+const initialControls = () => axes.map((axis, i) => ({ axis, action: 'ACTION' + (i + 1) }));
 export const motionCell = (n: number) => [n % 64, n >> 6].join(',');
 type Position = { active: number; state: RelayState };
 const pose = (p: Position) => motionOutcome(p.state, p.active);
@@ -306,6 +309,18 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
   const variant = motionVariant(mobile ? subjectModel(base, mobile.cells) : base, roles);
   return m.corner?.exchange === undefined ? variant : withBend(variant, m.corner.exchange);
 }
+export function startControlledStudy(
+  scene: Parameters<typeof unfamiliarMotion>[0],
+  shape: Shape,
+  o: NativeObservation,
+  rows: NativeRows,
+) {
+  const m = unfamiliarMotion(scene, shape, o, initialControls());
+  if (!m) return;
+  const observed = readMotion(m, rows);
+  if (observed && pose(observed) === pose(m.position) && gateMatches(m, observed.state, rows)) return m;
+}
+
 export function startMotionStudy(
   scene: MotionScene,
   shape: Shape,
@@ -313,7 +328,7 @@ export function startMotionStudy(
   rows: NativeRows,
   remaining: number,
 ) {
-  const controls = axes.map((axis, i) => ({ axis, action: 'ACTION' + (i + 1) }));
+  const controls = initialControls();
   if (!controls.every((d) => o.available_action_refs.includes(d.action))) return;
   const source = o.observation_ref;
   const board = motionBoard(scene, shape);
@@ -526,6 +541,30 @@ export async function nextMotion(
     m,
     m.candidates.map((cs) => cs[0]!),
   );
+  if (m.gates?.length && !m.inherited && !m.pending && !m.passage && !m.corner && !m.assignment) {
+    const probe = reachableContrast({
+      source,
+      start: state,
+      active,
+      roles: m.candidates,
+      goals: m.goals,
+      sites: [...m.plates, ...m.gates.map((g) => g.cell)],
+      actions: m.controls.map((c) => c.action).filter((a) => o.available_action_refs.includes(a)),
+      remaining,
+      project: (actor, role) => {
+        const variant = modelFor(
+          m,
+          m.candidates.map((rs, i) => (i === actor ? role : rs[0]!)),
+        );
+        variant.controls = variant.controls.map((xs, i) => (i === actor ? xs : []));
+        return variant;
+      },
+    });
+    if (probe) {
+      const steps = issueMotion(m, o, rows, remaining, model, probe.steps);
+      if (steps?.length) return steps;
+    }
+  }
   if (m.jointDestinations) {
     const goal = m.jointDestinations;
     if (!goal.route.length) {

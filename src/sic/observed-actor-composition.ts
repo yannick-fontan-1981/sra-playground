@@ -257,7 +257,7 @@ type LoadHeldGate = {
   sourceActor: number;
   retained?: string;
 };
-import { startMotionStudy, motionCell, nextMotion, passageMotion, relayProjectionTrial, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
+import { startMotionStudy, startControlledStudy, motionCell, nextMotion, passageMotion, relayProjectionTrial, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
 
 import {loadHandlePolicy,type HandlePolicy} from '../logos-engine/v6-handle.ts';
 import { clearancePhases } from './handle-joint.ts';
@@ -7575,7 +7575,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       let scene=recovered?.scene??decode(rows,shape,h);
       if(scene&&!h.shape&&!h.study){
         const opened=h.transfer?.motionRoles?transferMotion(h.transfer.motionRoles,scene,shape,o)
-          :!h.transfer?startMotionStudy(scene,shape,o,rows,remaining):undefined;
+          :!h.transfer?startMotionStudy(scene,shape,o,rows,remaining)??startControlledStudy(scene,shape,o,rows):undefined;
         if(opened){h.study=opened;restoreRoles(h,shape,o);}
       }
       if(h.study&&!h.study.suspended){

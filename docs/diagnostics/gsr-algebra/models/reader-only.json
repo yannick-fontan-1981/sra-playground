@@ -1,0 +1,100 @@
+{
+  "SS12": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "3548bc46a343fd17977b9a158b72725f24f884cbcbb894d05d979c9c83f80e57",
+    "decisions": {
+      "calibrate_actor_action": 6,
+      "approach_a_visible_transfer_alignment": 115,
+      "test_reachable_object_contact": 94,
+      "contrast_capacity_at_a_row_of_objects": 5,
+      "test_reachable_pressure_composition": 3,
+      "test_observed_object_interaction": 11,
+      "test_reachable_object_composition": 6
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  },
+  "SS17": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "9687825a1f922cadd7b5c9ba8c97c695af95210172a90ba701bbeb34d8d65570",
+    "decisions": {
+      "bring_actors_to_joint_destinations": 5,
+      "compare_visible_motion_hypotheses": 1,
+      "calibrate_actor_action": 4,
+      "approach_a_visible_transfer_alignment": 64,
+      "verify_visible_transport_destination": 24,
+      "contrast_capacity_at_a_row_of_objects": 5,
+      "test_reachable_object_contact": 51,
+      "test_displacement_on_withdrawal": 1,
+      "test_reachable_pressure_composition": 15,
+      "test_observed_object_interaction": 61,
+      "compare_element_responses": 2,
+      "restore_reference_for_element_tests": 4,
+      "test_reachable_object_composition": 3
+    },
+    "motion": {
+      "reviews": 5,
+      "rivals": 5,
+      "disagreement": 1,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": 2
+    }
+  },
+  "SS20": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "ca99ec9f128d7607a66c6375b3a23b19933691167c610266962a399057b26821",
+    "decisions": {
+      "bring_actors_to_joint_destinations": 8,
+      "compare_visible_motion_hypotheses": 2,
+      "calibrate_actor_action": 4,
+      "test_reachable_object_contact": 129,
+      "test_displacement_on_withdrawal": 1,
+      "test_reachable_pressure_composition": 13,
+      "test_observed_object_interaction": 21,
+      "contrast_capacity_at_a_row_of_objects": 38,
+      "compose_object_with_stationary_mark": 24
+    },
+    "motion": {
+      "reviews": 9,
+      "rivals": 9,
+      "disagreement": 2,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": 2
+    }
+  }
+}
