@@ -1,0 +1,124 @@
+{
+  "initial": {
+    "variant": "initial",
+    "worlds": 144,
+    "solved": 48,
+    "wrong": 0,
+    "stopped": 96,
+    "outside": 48,
+    "conditional": 0,
+    "moves": 1862,
+    "sha256": "db0836c58fd9a47734a628ab70a0616363eb9c923a9141e7fb933305b728b2c4"
+  },
+  "greedy": {
+    "variant": "greedy",
+    "worlds": 144,
+    "solved": 144,
+    "wrong": 0,
+    "stopped": 0,
+    "outside": 48,
+    "conditional": 0,
+    "moves": 5624,
+    "sha256": "a9b6f8a2d5c6a92c0fc889ba0efd0c2f521b1a8e860be94012109a277b39d174"
+  },
+  "branch": {
+    "variant": "branch",
+    "worlds": 144,
+    "solved": 144,
+    "wrong": 0,
+    "stopped": 0,
+    "outside": 48,
+    "conditional": 96,
+    "moves": 5624,
+    "firstConditional": {
+      "index": 0,
+      "events": [
+        {
+          "kind": "survey",
+          "id": "C01"
+        },
+        {
+          "kind": "survey",
+          "id": "C07"
+        },
+        {
+          "kind": "survey",
+          "id": "C02"
+        },
+        {
+          "kind": "survey",
+          "id": "C03"
+        },
+        {
+          "kind": "contingent",
+          "id": "C04",
+          "before": 4,
+          "remaining": 2,
+          "worst": 2
+        },
+        {
+          "kind": "experiment",
+          "id": "C06",
+          "outside": false
+        }
+      ],
+      "status": "solved",
+      "actions": 34
+    },
+    "sha256": "a9b6f8a2d5c6a92c0fc889ba0efd0c2f521b1a8e860be94012109a277b39d174"
+  },
+  "moving": {
+    "2": {
+      "distance": {
+        "outside": 112,
+        "reached": 144,
+        "no-plan": 64,
+        "budget": 64
+      },
+      "information": {
+        "outside": 336,
+        "reached": 48
+      },
+      "contingent": {
+        "outside": 16,
+        "reached": 112,
+        "no-plan": 256
+      },
+      "repair": {
+        "reached": 128,
+        "no-plan": 256
+      },
+      "greedy-repair": {
+        "reached": 176,
+        "no-plan": 64,
+        "budget": 144
+      },
+      "explore": {
+        "reached": 176,
+        "no-plan": 64,
+        "budget": 144
+      }
+    },
+    "4": {
+      "distance": {
+        "reached": 768
+      },
+      "information": {
+        "reached": 672,
+        "budget": 96
+      },
+      "contingent": {
+        "reached": 768
+      },
+      "repair": {
+        "reached": 768
+      },
+      "greedy-repair": {
+        "reached": 768
+      },
+      "explore": {
+        "reached": 768
+      }
+    }
+  }
+}

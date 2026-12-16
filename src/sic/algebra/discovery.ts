@@ -4,6 +4,7 @@ import { predictExperiment } from '../inner-voice-experiment-comparison.ts';
 import { episodes } from './episodes.ts';
 import { induce, predict, type Condition } from './conditions.ts';
 import { chooseExperiment, reviewExperiment, type Experiment } from './experiment.ts';
+import { contingentPlan } from './contingent.ts';
 import { compose, type Transformation } from './transitions.ts';
 import type { Fields } from './terms.ts';
 
@@ -65,6 +66,20 @@ export function investigate(lab:Laboratory) {
     });
     const plan=chooseExperiment({...q,remaining:1,common:{wins:1,cost:0}},offers);
     if(plan)return {kind:'experiment',id:plan.input,keys,plan} as const;
+    // A partial split can be sufficient if every outcome admits another
+    // affordable test. Refit from actual returns before taking a second step.
+    if(possible.every(p=>p.answers.every(a=>a!==null))){
+      const tree=contingentPlan({
+        source:q.source, subject:q.goal, models:ids.map(String), start:0,
+        key:String, available:()=>q.available,
+        project:(_,model,input)=>{
+          const delta=possible.find(p=>p.id===input)!.answers[Number(model)];
+          if(delta)return {state:0,value:JSON.stringify(delta)};
+        },
+        achieved:(_,live)=>live.length===1,remaining:Math.min(12-observations.length,models.length-1),limit:4096,
+      });
+      if(tree?.status==='plan')return {kind:'contingent',id:tree.choice.input,keys,plan:tree.choice} as const;
+    }
   }
   // Collect missing measurements instead of interpreting a missing value as a refutation.
   const gaps=possible.filter(p=>p.answers.includes(null));
