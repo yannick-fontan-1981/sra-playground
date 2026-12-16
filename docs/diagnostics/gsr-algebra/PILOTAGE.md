@@ -1,4 +1,8 @@
-# Où le raisonnement fait-il gagner un niveau ?
+# Pilotage de l’algèbre symbolique commune
+
+**[Chantier prioritaire U0–U9 · Moteur symbolique universel](cooperation/MOTEUR-UNIVERSEL.md)** · Couverture des capacités, transfert autonome et coopération. Les résultats de résolution ci-dessous servent de repères historiques.
+
+## Où le raisonnement fait-il gagner un niveau ?
 
 [Chantier détaillé et exemple exécutable de coopération des quatre capacités](cooperation/README.md)
 
