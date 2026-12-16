@@ -1,0 +1,574 @@
+{
+  "engine": "ad7670a4862d9734b4d91e7d07eda48b82ef84e0",
+  "node": "v24.22.3",
+  "firstPass": {
+    "command": "npm run test:sic-continuity",
+    "startUTC": "2026-12-16T05:24:00.919Z",
+    "endUTC": "2026-12-16T06:42:36.980Z",
+    "elapsedSeconds": 4716,
+    "exit": 1,
+    "validatedRuns": 32,
+    "reason": "ENOENT during archive check after all game results passed",
+    "missing": "docs/diagnostics/sic-clarity-lot-3/evidence-7bd42b/SMLP/action-1.json.gz"
+  },
+  "reconciliation": {
+    "command": "npm run test:sic-continuity -- <same 31 JSONL files>",
+    "endUTC": "2026-12-16T06:46:57.165Z",
+    "elapsedSeconds": 4,
+    "inputFiles": 31,
+    "exit": 0,
+    "archivedChecks": [
+      "Archived arrival prefix and current proposals",
+      "Archived transfers and current handovers",
+      "Archived inventory and current prerequisites",
+      "Archived selection and confirmed beneficiaries"
+    ]
+  },
+  "mode": "sic",
+  "startLevel": 1,
+  "initialCompleted": 0,
+  "workersPerGame": 1,
+  "reused": 0,
+  "started": 32,
+  "overall": {
+    "games": 32,
+    "levels": 203,
+    "commands": 9302,
+    "continued": 5305
+  },
+  "seriesHashFields": [
+    "level",
+    "action",
+    "data or null",
+    "actionIndex",
+    "sealed",
+    "outcomeCount",
+    "sealCount"
+  ],
+  "games": [
+    {
+      "code": "WA30",
+      "levels": 9,
+      "commands": 613,
+      "continued": 252,
+      "longest": 16,
+      "commandsByLevel": [
+        26,
+        59,
+        76,
+        48,
+        113,
+        48,
+        42,
+        135,
+        66
+      ],
+      "seriesHash": "5259c5a54ba689fcc01d9cc86a56259f4594a94483fbcf56d8ad26b342326afc"
+    },
+    {
+      "code": "SS01",
+      "levels": 8,
+      "commands": 444,
+      "continued": 243,
+      "longest": 16,
+      "commandsByLevel": [
+        36,
+        32,
+        42,
+        79,
+        61,
+        116,
+        37,
+        41
+      ],
+      "seriesHash": "3df98b2451ca973741f762b9b04218ab6ec1dd81c1f458f172223067bf278408"
+    },
+    {
+      "code": "SS02",
+      "levels": 8,
+      "commands": 546,
+      "continued": 439,
+      "longest": 16,
+      "commandsByLevel": [
+        40,
+        27,
+        39,
+        80,
+        126,
+        96,
+        54,
+        84
+      ],
+      "seriesHash": "c8e56b2533e07ec9ea1e22ff3ff6202ec3fa5216e71fab8e30632609d0bf8359"
+    },
+    {
+      "code": "SS03",
+      "levels": 8,
+      "commands": 491,
+      "continued": 424,
+      "longest": 16,
+      "commandsByLevel": [
+        47,
+        27,
+        63,
+        40,
+        38,
+        56,
+        60,
+        160
+      ],
+      "seriesHash": "d7e0835a9d8d8f26ab231264f57d311115ae5a193cf7aa19f9ae412317268bf4"
+    },
+    {
+      "code": "SS04",
+      "levels": 8,
+      "commands": 443,
+      "continued": 374,
+      "longest": 16,
+      "commandsByLevel": [
+        51,
+        54,
+        14,
+        47,
+        79,
+        35,
+        82,
+        81
+      ],
+      "seriesHash": "642a74180711afc26a16c542cf294a271472830e79c33a44f7944b4cd8dd9d4a"
+    },
+    {
+      "code": "SS05",
+      "levels": 8,
+      "commands": 393,
+      "continued": 351,
+      "longest": 16,
+      "commandsByLevel": [
+        36,
+        65,
+        51,
+        87,
+        31,
+        26,
+        59,
+        38
+      ],
+      "seriesHash": "8e1a81c4886efaf23d960f16824d5bf4fc82dcc3b304ba969b2567935e611dc1"
+    },
+    {
+      "code": "SS06",
+      "levels": 8,
+      "commands": 405,
+      "continued": 287,
+      "longest": 16,
+      "commandsByLevel": [
+        36,
+        41,
+        89,
+        37,
+        45,
+        33,
+        63,
+        61
+      ],
+      "seriesHash": "b6af8712c29a63c71db1b5f84253e897b225a9c80864e94173e6699fc14b1b51"
+    },
+    {
+      "code": "SS07",
+      "levels": 8,
+      "commands": 549,
+      "continued": 437,
+      "longest": 16,
+      "commandsByLevel": [
+        54,
+        59,
+        28,
+        73,
+        69,
+        45,
+        87,
+        134
+      ],
+      "seriesHash": "021ec94830c74aca3833a1d260fefd360766a8142096bf6162aeff191f8451e3"
+    },
+    {
+      "code": "SS10",
+      "levels": 7,
+      "commands": 409,
+      "continued": 255,
+      "longest": 16,
+      "commandsByLevel": [
+        73,
+        61,
+        62,
+        40,
+        18,
+        73,
+        82
+      ],
+      "seriesHash": "6213b5e09f9d526e91e334adc9ead609f9a48eeb54dcc4b6b7f4fc6d5d6d9cab"
+    },
+    {
+      "code": "SS11",
+      "levels": 5,
+      "commands": 180,
+      "continued": 107,
+      "longest": 14,
+      "commandsByLevel": [
+        63,
+        29,
+        17,
+        31,
+        40
+      ],
+      "seriesHash": "9c0b56cb290b68532cc204cdd56aa5099ae4d21766a63b1c3ac225bdf2fec351"
+    },
+    {
+      "code": "SS12",
+      "levels": 1,
+      "commands": 77,
+      "continued": 50,
+      "longest": 16,
+      "commandsByLevel": [
+        77
+      ],
+      "seriesHash": "454e3b09ee4d8dc072c6bff14de5188fea59835d8cc49303b76d91889dc0da50",
+      "physical": "load on support 40-40, move reflector 57-57, transfer actor 1 60-60, transfer actor 0 73-73"
+    },
+    {
+      "code": "SIGN",
+      "levels": 6,
+      "commands": 271,
+      "continued": 117,
+      "longest": 10,
+      "commandsByLevel": [
+        15,
+        44,
+        56,
+        22,
+        53,
+        81
+      ],
+      "seriesHash": "ea4d9684e14d5f0b51fad942d48447b894a65c26040d75340cfac4fa10e1841c"
+    },
+    {
+      "code": "SB26",
+      "levels": 8,
+      "commands": 124,
+      "continued": 80,
+      "longest": 14,
+      "commandsByLevel": [
+        9,
+        15,
+        15,
+        15,
+        17,
+        19,
+        17,
+        17
+      ],
+      "seriesHash": "b81e56048eee4f63bd3079d7157b5fcb5f1b7af77901dbe317dfd350d3990328"
+    },
+    {
+      "code": "FUIT",
+      "levels": 6,
+      "commands": 182,
+      "continued": 46,
+      "longest": 16,
+      "commandsByLevel": [
+        40,
+        18,
+        25,
+        47,
+        26,
+        26
+      ],
+      "seriesHash": "beaee6e782db0feca4dd3d3c0bd73e9cf6473d840f71b9665cad2e681dd8d523"
+    },
+    {
+      "code": "EVAS",
+      "levels": 6,
+      "commands": 86,
+      "continued": 9,
+      "longest": 4,
+      "commandsByLevel": [
+        3,
+        4,
+        13,
+        16,
+        27,
+        23
+      ],
+      "seriesHash": "74a4743f04766369a1249d9caa786cd53709661cc94c4b0428ba5f103fab32e9"
+    },
+    {
+      "code": "GABA",
+      "levels": 6,
+      "commands": 447,
+      "continued": 408,
+      "longest": 16,
+      "commandsByLevel": [
+        47,
+        37,
+        67,
+        88,
+        106,
+        102
+      ],
+      "seriesHash": "2d22b488ff8473535bf785db94b60d0bf56d0589ba736dd762d03cb76ea853bc"
+    },
+    {
+      "code": "LKEY",
+      "levels": 6,
+      "commands": 119,
+      "continued": 78,
+      "longest": 16,
+      "commandsByLevel": [
+        8,
+        8,
+        20,
+        29,
+        24,
+        30
+      ],
+      "seriesHash": "839bdef92e285d8bb79fcd823c1eeafefef0d7d4d2d81cbad89cc4dac7a5b8cc"
+    },
+    {
+      "code": "COLM",
+      "levels": 6,
+      "commands": 103,
+      "continued": 57,
+      "longest": 4,
+      "commandsByLevel": [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ],
+      "seriesHash": "575e83c391ffaa81fca66343d098dbad2890ceaca9490adb0d3a342adfe17da2"
+    },
+    {
+      "code": "ESCT",
+      "levels": 6,
+      "commands": 118,
+      "continued": 9,
+      "longest": 6,
+      "commandsByLevel": [
+        16,
+        17,
+        21,
+        22,
+        17,
+        25
+      ],
+      "seriesHash": "18dac10f1943d8407dc867cefe60566c4d7c3a52da640a837e48c9020f386f47"
+    },
+    {
+      "code": "VOIS",
+      "levels": 6,
+      "commands": 196,
+      "continued": 135,
+      "longest": 12,
+      "commandsByLevel": [
+        14,
+        18,
+        34,
+        23,
+        36,
+        71
+      ],
+      "seriesHash": "90eb833a0d8e97e673a2e68300868ac9045088821992b0abfdc7867a913111fa"
+    },
+    {
+      "code": "PORT",
+      "levels": 6,
+      "commands": 116,
+      "continued": 65,
+      "longest": 9,
+      "commandsByLevel": [
+        16,
+        18,
+        26,
+        19,
+        19,
+        18
+      ],
+      "seriesHash": "eab7ac8f9276544e6a986ceb1571c8cd219f7220790c21ecf0768f5559ac7e21"
+    },
+    {
+      "code": "LS20",
+      "levels": 7,
+      "commands": 393,
+      "continued": 127,
+      "longest": 14,
+      "commandsByLevel": [
+        15,
+        45,
+        41,
+        43,
+        48,
+        94,
+        107
+      ],
+      "seriesHash": "fd96030e8afb5a00f5a959299f90970d70ca4933fe619cfcd5e5b9312578078f"
+    },
+    {
+      "code": "GRAV",
+      "levels": 6,
+      "commands": 80,
+      "continued": 15,
+      "longest": 10,
+      "commandsByLevel": [
+        11,
+        32,
+        6,
+        8,
+        13,
+        10
+      ],
+      "seriesHash": "da3321924fa8dca387efefd79e88dfc81f50f553822be9d54a0a2225ec98adcd"
+    },
+    {
+      "code": "DC22",
+      "levels": 6,
+      "commands": 630,
+      "continued": 131,
+      "longest": 16,
+      "commandsByLevel": [
+        22,
+        44,
+        45,
+        76,
+        185,
+        258
+      ],
+      "seriesHash": "5d2c8f7d26b3f36ae1a64a632fdf46d46f3ddec4af46226fdf0d4d830236e78f"
+    },
+    {
+      "code": "CGWL",
+      "levels": 6,
+      "commands": 167,
+      "continued": 45,
+      "longest": 7,
+      "commandsByLevel": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "seriesHash": "7827e6d936edfb31309e59651b6f8fe7817b27d622093e1c21248ec80303ff95"
+    },
+    {
+      "code": "WEAV",
+      "levels": 6,
+      "commands": 199,
+      "continued": 10,
+      "longest": 3,
+      "commandsByLevel": [
+        27,
+        28,
+        24,
+        40,
+        40,
+        40
+      ],
+      "seriesHash": "dd6bcce6040a327af00c6404bbf57aace698542f996b3548647976d739ebc36c"
+    },
+    {
+      "code": "LF52",
+      "levels": 10,
+      "commands": 713,
+      "continued": 177,
+      "longest": 13,
+      "commandsByLevel": [
+        8,
+        40,
+        46,
+        54,
+        99,
+        91,
+        148,
+        68,
+        112,
+        47
+      ],
+      "seriesHash": "923c23e4a2d941f8297cbb3695f4a40aa1932fba93ee9b98486891a2710945e7"
+    },
+    {
+      "code": "SK48",
+      "levels": 8,
+      "commands": 348,
+      "continued": 297,
+      "longest": 16,
+      "commandsByLevel": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "seriesHash": "db361e9f616369201fa04e56ba7a50c194b460ae90ef293de76d8c1dc1932c9b"
+    },
+    {
+      "code": "ETAG",
+      "levels": 6,
+      "commands": 274,
+      "continued": 223,
+      "longest": 16,
+      "commandsByLevel": [
+        7,
+        35,
+        40,
+        46,
+        66,
+        80
+      ],
+      "seriesHash": "ba445969b9fbc087e6953be00be55c5dd73a5fd3ec07ac26ba1e21e17572c55e"
+    },
+    {
+      "code": "SNAR",
+      "levels": 6,
+      "commands": 163,
+      "continued": 42,
+      "longest": 8,
+      "commandsByLevel": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "seriesHash": "c63cc43827cd4353440a7bb641edc0b3be05ea140cd995fd7136457c24001684"
+    },
+    {
+      "code": "AR25",
+      "levels": 1,
+      "commands": 17,
+      "continued": 12,
+      "longest": 10,
+      "commandsByLevel": [
+        17
+      ],
+      "seriesHash": "54194d84eaab1d8908b1f8367100bbd7d4868d87c1b4ca95ab917bb3c9d24c0e"
+    },
+    {
+      "code": "HANO",
+      "levels": 1,
+      "commands": 6,
+      "continued": 3,
+      "longest": 2,
+      "commandsByLevel": [
+        6
+      ],
+      "seriesHash": "4c6c6464f408277ea5655bfe20581f72bc0ae376d84226b01bd2a805e3faaf6b"
+    }
+  ]
+}
