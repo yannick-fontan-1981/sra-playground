@@ -1,5 +1,7 @@
 # Où le raisonnement fait-il gagner un niveau ?
 
+[Chantier détaillé et exemple exécutable de coopération des quatre capacités](cooperation/README.md)
+
 Bilan du 16 décembre 2026 · Moteur `ad7670a48` · Dossier de mesures `f7fb732f9` · Branche `feat/gsa-world-models`
 
 **Une capacité devient décisive quand elle fournit à la suivante ce dont elle avait besoin.** SS12 en donne une preuve locale. SS18 montre qu’un simple changement de priorité peut aussi suffire. Le meilleur investissement me paraît être le lien entre une expérience et le trajet qu’elle rend possible.
