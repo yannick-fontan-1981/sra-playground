@@ -13,6 +13,37 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       if (url.endsWith('/sic/motion-study.ts')) {
         const hook = 'const kept = decision.propose.keep;';
         let src = String(r.source);
+        const omit = process.env.M06_WITHOUT;
+        if (omit) {
+          const variants = {
+            preview: [
+              'const plan = await planProjectionInquiry(',
+              'const plan = undefined && await planProjectionInquiry(',
+            ],
+            repair: [
+              'const independent = observed !== s.expected',
+              'const independent = false && observed !== s.expected',
+            ],
+            layer: ['loads.push(...loadsOnSupports(', 'false && loads.push(...loadsOnSupports('],
+            pivot: [
+              'm.projectionInquiry ? visiblePivot(m, rows)',
+              'm.projectionInquiry ? m.position.state.reflectors[0]',
+            ],
+          };
+          const pair = Object.hasOwn(variants, omit) && variants[omit];
+          if (!pair || src.split(pair[0]).length !== 2) throw Error('Unknown or stale ablation ' + omit);
+          src = src.replace(...pair);
+        }
+        const preview = 'm.projectionInquiry = { source, trigger: plan.trigger };';
+        src = src.replace(
+          preview,
+          preview +
+            `
+          globalThis.recordTheoryAudit('preview', {
+            source, steps:plan.route.length, cost:routeCost(plan.route, active),
+            projected:plan.route.filter(t=>t.projected.length).length
+          });`,
+        );
         if (process.env.M03_READER_ONLY === '1') {
           const call = 'const probe = reachableContrast(';
           if (src.split(call).length !== 2) throw Error('Inquiry ablation location has changed');
@@ -27,7 +58,10 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
           before, after, actor:s.actor, input:s.input, expected:s.expected,
           offered:s.forecasts, actual:observed, revised:forecasts, kept,
           delayed:!!later, contact:!!s.contact, candidates:m.candidates[s.actor],
-          origin:s.before
+          origin:s.before, separate:typeof independent === 'boolean' && independent,
+          projected:s.targets.length, pivot:s.expectedPivot !== undefined &&
+            m.position.state.reflectors[0] !== s.expectedPivot,
+          layers:p.state.loads.filter(n=>p.state.supports.includes(n)).length
         });`,
         );
       }

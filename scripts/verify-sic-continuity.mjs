@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { measureProjectionInquiry } from './sic-projection-inquiry-continuity.mjs';
 import { requireExecutedPrefix } from './sic-continuity-contract.mjs';
 import { requirePassengerContinuity, passengerCeilings, passengerContinuity } from './sic-passenger-continuity-contract.mjs';
 import { requireCrossingContinuity, crossingCeilings, crossingContinuity } from './sic-crossing-continuity.mjs';
@@ -56,7 +57,7 @@ const requiredPhysical = {
   7: ['crate', 'position'],
   8: ['crate', 'mirror', 'position'],
 };
-const sources = { SB26: 'click', FUIT: 'move', EVAS: 'click', SNAR: 'move', ETAG: 'move', SK48: 'mixed', LF52: 'mixed', AR25: 'move', CGWL: 'move', WEAV: 'move', HANO: 'click', DC22: 'mixed', GRAV: 'move', SIGN: 'move', GABA: 'move', LKEY: 'move', COLM: 'move', ESCT: 'move', VOIS: 'mixed', PORT: 'move', LS20: 'move', WA30: 'move', SS02: 'move', SS03: 'move', SS04: 'move', SS05: 'move', SS06: 'move', SS07: 'move', SS11: 'move' };
+const sources = { SB26: 'click', FUIT: 'move', EVAS: 'click', SNAR: 'move', ETAG: 'move', SK48: 'mixed', LF52: 'mixed', AR25: 'move', CGWL: 'move', WEAV: 'move', HANO: 'click', DC22: 'mixed', GRAV: 'move', SIGN: 'move', GABA: 'move', LKEY: 'move', COLM: 'move', ESCT: 'move', VOIS: 'mixed', PORT: 'move', LS20: 'move', WA30: 'move', SS02: 'move', SS03: 'move', SS04: 'move', SS05: 'move', SS06: 'move', SS07: 'move', SS11: 'move', SS12: 'move' };
 const markedFieldContinuity = [[15, 4], [44, 26], [56, 28], [22, 0], [53, 28], [81, 31]];
 const cargoContinuity = [[47, 38], [37, 34], [67, 62], [88, 82], [106, 99], [102, 93]];
 // Actual [commands, continued commands], chronological 165991ec, 2026-11-27.
@@ -1087,7 +1088,7 @@ export function checkRun(run) {
     assert.equal(run.start, 1, 'ESCT must start at level one');
     assert.equal(run.initialCompleted, 0, 'ESCT must preserve one chronological session');
   }
-  if (['SB26', 'FUIT', 'EVAS', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'SS10', 'SS11'].includes(code)) {
+  if (['SB26', 'FUIT', 'EVAS', 'VOIS', 'PORT', 'LS20', 'GRAV', 'DC22', 'CGWL', 'WEAV', 'LF52', 'SK48', 'ETAG', 'SNAR', 'SS10', 'SS11', 'SS12'].includes(code)) {
     assert.equal(run.start, 1, code + ' must start at level one');
     assert.equal(run.initialCompleted, 0, code + ' must preserve one chronological session');
     assert.equal(run.parallelWorkers, 1, code + ' must use one native worker');
@@ -1441,6 +1442,7 @@ export function checkRun(run) {
       : code === 'WA30' ? requireOrientedDelivery(row.level, issued, groups)
       : code === 'SS02' ? consecutiveStonePushes(row.level, issued) : code === 'SS03' ? consecutiveStonePulls(row.level, issued)
       : code === 'SS04' ? measuredExchangeSeries(row.level, issued) : code === 'SS05' ? measuredCarrySeries(row.level, issued)
+      : code === 'SS12' ? measureProjectionInquiry(issued, continued)
       : code === 'SS06' ? [measureActorComposition,measureJointActorTransfer,measureLinkedGateRelay,measureBypassWithStackedSupport,measureSharedPressureTransport,measureReleasedControlCrossing,measureBridgeToReflector,measureWeightedPlatformCrossing][row.level-1](issued)
       : code === 'SS07' ? row.level<=3?[measureDestinationSet,measureReflectorWithdrawal,measureLinkedReflectorAccess][row.level-1](issued)
         :row.level===8?measureHydraulicCrossing(issued)
@@ -1541,6 +1543,7 @@ export function continuityCohorts() {
       ['destination-set', 'SS07', '8', '180'],
       ['pressure-transfer', 'SS10', '7', '150'],
       ['exchange-access', 'SS11', '5', '240'],
+      ['projection-inquiry', 'SS12', '1', '240'],
       ['marked-field', 'source:SIGN', '6', '98'],
       ['slot-reserve', 'source:SB26', '8', '80'],
       ['reactive-motion', 'source:FUIT', '6', '58'],
@@ -1613,7 +1616,7 @@ function main() {
       .split(/\r?\n/)
       .map((line) => JSON.parse(line)),
   );
-  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'EVAS', 'FUIT', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SB26', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'SS10', 'SS11', 'VOIS', 'WA30', 'WEAV']);
+  assert.deepEqual(runs.map((r) => r.code).sort(), ['AR25', 'CGWL', 'COLM', 'DC22', 'ESCT', 'ETAG', 'EVAS', 'FUIT', 'GABA', 'GRAV', 'HANO', 'LF52', 'LKEY', 'LS20', 'PORT', 'SB26', 'SIGN', 'SK48', 'SNAR', 'SS01', 'SS02', 'SS03', 'SS04', 'SS05', 'SS06', 'SS07', 'SS10', 'SS11', 'SS12', 'VOIS', 'WA30', 'WEAV']);
   console.table(runs.flatMap(checkRun));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
