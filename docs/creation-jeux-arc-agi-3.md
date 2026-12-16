@@ -38,6 +38,7 @@ Pour chaque nouveau jeu, fixer les règles ci-dessous dans sa fiche avant de con
 
 ## 4. Fiches de jeu
 
+- [Dimensions III — DIM3](../src/games/dim3/specification.md)
 - [Dimensions II — DIM2](../src/games/dim2/specification.md)
 - [Dimensions — DIMS](../src/games/dims/specification.md)
 - [Handle Interlock — HDL3](../src/games/hdl3/specification.md)
