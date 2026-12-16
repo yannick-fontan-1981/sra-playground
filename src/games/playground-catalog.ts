@@ -13,6 +13,13 @@ const signal=(code:string,name:string,description:string):PlaygroundEntry=>({
 });
 export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [
   {
+    code: 'DIM3', id: 'dim3-v1', name: 'Dimensions III', group: 'experimental',
+    family: 'dimensions', levels: 8, availability: 'playable',
+    description: 'Eight compact Sokoban puzzles with separate floors and living supports.',
+    sourcePath: 'src/games/dim3/backend.ts',
+    sourceUrl: SOURCE_REPOSITORY + '/blob/main/src/games/dim3/backend.ts',
+  },
+  {
     code: 'DIM2', id: 'dim2-v1', name: 'Dimensions II', group: 'experimental',
     family: 'dimensions', levels: 8, availability: 'playable',
     description: 'Eight Sokoban warehouses with changing color roles and mixed cargo goals.',
