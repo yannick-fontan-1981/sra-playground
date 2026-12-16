@@ -5,7 +5,7 @@ import { pushAssignment, pushDistances } from './push-assignment.ts';
 import { uniqueConnector } from './motion-subjects.ts';
 
 type Stepper = (b: Board, t: Intent) => Board | undefined;
-type Stop = { actor: number; goals: number[]; supply: number[] };
+type Stop = { actor: number; goals: number[]; supply: number[]; preserveAccess?: boolean };
 
 function reachable(floor: Set<number>, start: number, blocked?: number) {
   const seen = new Set([start]);
@@ -67,7 +67,13 @@ function schedule(b: Board, driver: number, path: number[]) {
   return stops;
 }
 
-async function prepare(b: Board, dp: number, reserve: Set<number>, step: Stop, execution?: NativeExecution) {
+async function prepare(
+  b: Board,
+  dp: number | undefined,
+  reserve: Set<number>,
+  step: Stop,
+  execution?: NativeExecution,
+) {
   const { actor, goals, supply } = step;
   const role = b.grid.roles[actor]!,
     origin = b.positions[actor]!;
@@ -96,9 +102,17 @@ async function prepare(b: Board, dp: number, reserve: Set<number>, step: Stop, e
     capacity: [1],
   };
   const state: RelayState = { actors: [origin], loads, reflectors: [], supports: [] };
+  // When a producer can also reach its own goal, clear that return
+  // before pushing and require it to remain open after delivery.
+  const keepAccess = step.preserveAccess && supply.length && goals.some((n) => region.has(n));
+  const open = (s: RelayState) => {
+    const walkable = new Set([...region].filter((n) => !s.loads.includes(n)));
+    const seen = reachable(walkable, s.actors[0]!);
+    return goals.some((n) => seen.has(n));
+  };
   const accept = (s: RelayState) =>
     supply.length
-      ? supply.every((n) => s.loads.includes(n)) && !reserve.has(s.actors[0]!)
+      ? supply.every((n) => s.loads.includes(n)) && !reserve.has(s.actors[0]!) && (!keepAccess || open(s))
       : goals.includes(s.actors[0]!);
   if (accept(state)) return [];
   const objective = supply.length
@@ -112,14 +126,23 @@ async function prepare(b: Board, dp: number, reserve: Set<number>, step: Stop, e
             ),
           ),
       };
-  const route = await findRelayPlan(model, state, {
+  const options = { yieldControl: execution?.yieldControl ?? (async () => {}), signal: execution?.signal };
+  const prefix =
+    keepAccess && !open(state)
+      ? await findRelayPlan(model, state, {
+          ...options,
+          maxNodes: 512,
+          objective: { ...objective, rank: () => 0, accept: open },
+        })
+      : [];
+  if (!prefix || execution?.signal?.aborted) return;
+  const route = await findRelayPlan(model, prefix.at(-1)?.after ?? state, {
+    ...options,
     maxNodes: 4096,
     singleStep: !supply.length,
-    yieldControl: execution?.yieldControl ?? (async () => {}),
-    signal: execution?.signal,
     objective,
   });
-  return route?.map((t) => ({ actor, axis: +t.action }));
+  return route && [...prefix, ...route].map((t) => ({ actor, axis: +t.action }));
 }
 
 export async function planMovingPassages(initial: Board, advance: Stepper, execution?: NativeExecution) {
@@ -161,5 +184,108 @@ export async function planMovingPassages(initial: Board, advance: Stepper, execu
       }
     }
     if (state.grid.roles.every((r, i) => state.positions[i] === r.goal)) return steps;
+  }
+}
+
+// Relax a foreign surface only when a unique producer can cover it with
+// a material this role accepts. One delivery costs more than a full walk.
+// This search asks for prerequisites. Only forward replay can supply a plan.
+function passageNeeds(b: Board, actor: number) {
+  const roles = b.grid.roles,
+    role = roles[actor]!,
+    origin = b.positions[actor]!;
+  const surface = (r: typeof role, c: number) => c === r.floor || c === r.pass;
+  const providers = new Map<number, number>();
+  for (const [i, r] of roles.entries()) {
+    if (actor === i || !surface(role, r.load)) continue;
+    for (const material of new Set([r.floor, r.pass])) {
+      if (material === undefined) continue;
+      providers.set(material, providers.has(material) ? -1 : i);
+    }
+  }
+  const rate = 2 * Object.keys(b.cells).length + 1;
+  const costs = new Map([[origin, 0]]),
+    parent = new Map<number, number>(),
+    pending = new Set([origin]);
+  const missing = new Map<number, number>();
+  while (pending.size) {
+    let cell = pending.values().next().value!;
+    for (const n of pending) if (costs.get(n)! < costs.get(cell)!) cell = n;
+    pending.delete(cell);
+    if (cell === role.goal) {
+      const path = new Set([cell]),
+        supply: { supplier: number; cell: number }[] = [];
+      for (const n of path) {
+        if (n === origin) break;
+        if (missing.has(n)) supply.push({ supplier: missing.get(n)!, cell: n });
+        path.add(parent.get(n)!);
+      }
+      return { path, supply };
+    }
+    for (const axis of relayAxes) {
+      const n = cell + axis,
+        color = b.cells[n];
+      if (color === undefined || b.positions.includes(n)) continue;
+      const charge = surface(role, color) ? 1 : color === role.load ? 2 : rate;
+      if (charge === rate) {
+        const provider = providers.get(color);
+        if (provider === undefined || provider < 0) continue;
+        missing.set(n, provider);
+      }
+      const score = costs.get(cell)! + charge;
+      if (score >= (costs.get(n) ?? Infinity)) continue;
+      parent.set(n, cell);
+      costs.set(n, score);
+      pending.add(n);
+    }
+  }
+}
+
+// A supplier can have an inaccessible goal of its own. Separate its
+// deliveries from its arrival and revisit it after a peer has acted.
+export async function planSuppliedPassages(initial: Board, advance: Stepper, execution?: NativeExecution) {
+  const roles = initial.grid.roles,
+    needs = roles.map((_, i) => passageNeeds(initial, i));
+  if (needs.some((n) => !n) || !needs.some((n) => n?.supply.length)) return;
+  const tasks = roles.map((role, i) => {
+    const supply = [
+      ...new Set(needs.flatMap((n) => n!.supply.filter((t) => t.supplier === i).map((t) => t.cell))),
+    ];
+    const paths = new Set(needs.flatMap((n, j) => (i === j ? [] : [...n!.path])));
+    return { actor: i, goals: [role.goal], supply, paths };
+  });
+  let state = initial;
+  const steps: Intent[] = [];
+  for (let round = 0; round < roles.length; round++) {
+    const previous = steps.length;
+    for (let k = 0; k < roles.length; k++) {
+      const i = (initial.active + k) % roles.length,
+        role = roles[i]!,
+        task = tasks[i]!;
+      const reserve = new Set([...task.paths].filter((n) => state.cells[n] === role.load));
+      for (const supply of task.supply.length ? [task.supply, []] : [[]]) {
+        if (execution?.signal?.aborted) return;
+        if (
+          supply.length ? supply.every((n) => state.cells[n] === role.load) : state.positions[i] === role.goal
+        )
+          continue;
+        const path = await prepare(
+          state,
+          undefined,
+          reserve,
+          { ...task, supply, preserveAccess: true },
+          execution,
+        );
+        if (!path?.length) break;
+        for (const t of path) {
+          const next = advance(state, t);
+          if (!next) return;
+          state = next;
+          steps.push(t);
+        }
+      }
+    }
+    if (roles.every((r, i) => state.positions[i] === r.goal)) return steps;
+    if (previous === steps.length) return;
   }
 }

@@ -1,7 +1,7 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeRows, NativeExecution } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayAxes, type RelayState, type RelayModel } from './observed-relay-plan.ts';
-import { planMovingPassages } from './context-passages.ts';
+import { planMovingPassages, planSuppliedPassages } from './context-passages.ts';
 import { uniqueConnector } from './motion-subjects.ts';
 import {
   advanceDelivery,
@@ -70,7 +70,7 @@ function colorKey(rows: NativeRows, squares: Piece[], role: Piece) {
               strip.push(rows[square.y + dx * sign * q + j]?.[square.x + dy * sign * q + i] ?? -1);
         const floor = solid(strip);
         if (floor !== undefined && floor >= 0 && new Set([floor, item.ink, role.ink]).size === 3)
-          matches.push({ floor, load: item.ink });
+          matches.push({ floor, load: item.ink, order: sign * (dx * y + dy * x) });
       }
     }
   }
@@ -294,7 +294,11 @@ export function advance(b: Board, { actor, axis }: Intent): Board | undefined {
 // Try each ordering. A direct arrival is sufficient when both routes exist.
 // Otherwise require the producer to leave material at the missing connection.
 export async function connectRoles(b: Board, execution?: NativeExecution) {
-  if (b.grid.roles.length > 2) return planMovingPassages(b, advance, execution);
+  if (b.grid.roles.length > 2) {
+    const mobile = await planMovingPassages(b, advance, execution);
+    if (mobile || execution?.signal?.aborted) return mobile;
+    return planSuppliedPassages(b, advance, execution);
+  }
   const choices: Intent[][] = [];
   for (const [consumer, role] of b.grid.roles.entries()) {
     const producer = 1 - consumer,
