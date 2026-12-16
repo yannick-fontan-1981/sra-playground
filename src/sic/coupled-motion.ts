@@ -13,6 +13,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
+import { admitRole, proposeRole, readRole, recordRole, retainControls, type RoleProposal, type RoleStudy, type RoleTransfer } from './context-route.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { confirmedPressureControl, measureHeldPressureMeeting, measurePressureField, planPressureRoute, pressureCellBox, pressureOpen,
@@ -44,7 +45,8 @@ type AuxiliaryTransfer = { epoch: number; pairColor: number; auxiliaryColor: num
 type Candidate = { input: string; route: State['remainingRoute'] };
 type PairProposal = NativeProposal & ({ local: State; candidate: Candidate; auxiliary?: undefined } | { auxiliary: AuxiliaryRoute }) & { needId: string };
 type PressureProposal = NativeProposal & { pressure: PressureState; pressureSteps: PressureStep[]; pressureStop?: MovableStop; needId: string };
-type Proposal = PairProposal | PressureProposal;
+type Proposal = PairProposal | PressureProposal | RoleProposal;
+const contextual = (p: Proposal): p is RoleProposal => Object.hasOwn(p, 'contextual');
 const isPressure = (proposal: Proposal): proposal is PressureProposal => Object.hasOwn(proposal, 'pressure');
 const displayBox = ([t, l, b, r]: CoupledPairBox): NativeBox => [l, t, r, b];
 const keys = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'];
@@ -287,6 +289,8 @@ export function observeRevalidatedPair({ local, route, input }: NonNullable<Retu
 }
 
 export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
+  let role: RoleStudy | undefined;
+  let roleTransfer: RoleTransfer | undefined;
   let state: State | null = null;
   let auxiliary: AuxiliaryRoute | null = null;
   let auxiliaryTransfer: AuxiliaryTransfer | null = null;
@@ -558,6 +562,8 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
           preconditions: {}, preserve_refs: [], evidence, actions, outcome_guard: { path: ['value'], contains: id } } };
     },
     async propose(observation, rows, _inputs, remaining, execution) {
+      const board = await proposeRole(verifyCoupledRouteId, decide, role, observation, rows, remaining, execution, roleTransfer);
+      if (board) return board;
       const available = keys.filter(input => observation.available_action_refs.includes(input));
       if (remaining < 1 || available.length < 3 || rows.length < 3) return null;
       if (pressure?.epoch === observation.level_epoch) return proposePressure(observation, rows, remaining, execution);
@@ -639,6 +645,10 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
           preconditions: {}, preserve_refs: [], evidence, actions, outcome_guard: { path: ['value'], contains: id } } };
     },
     before(proposal, index, packet, observation) {
+      if (contextual(proposal)) {
+        const admitted = admitRole(proposal, index, packet.frame_rows, observation);
+        return { admitted, reason: admitted ? 'role_state_confirmed' : 'role_state_changed' };
+      }
       if (isPressure(proposal)) {
         const previous = proposal.pressureSteps[index - 1];
         const admitted = index === 0 ? proposal.binding?.observation_ref === observation.observation_ref
@@ -665,6 +675,11 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
     after(proposal, index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
+      if (contextual(proposal)) {
+        const matched = before.level_epoch === after.level_epoch && !!readRole(proposal, index, second);
+        return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
+          reason: matched ? 'observed_contextual_translation' : 'contextual_prediction_refuted' };
+      }
       if (isPressure(proposal)) {
         const { field } = proposal.pressure, step = proposal.pressureSteps[index];
         const inScope = before.level_epoch === after.level_epoch && before.state === after.state;
@@ -700,6 +715,13 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
     },
     record(before, after, command, first, second, proposal, index, frames) {
       const won = after.levels_completed > before.levels_completed;
+      if (contextual(proposal)) {
+        const aligned = proposal.motions[index]?.input === command.action_ref;
+        role = !aligned ? { ...proposal.contextual, stopped: true }
+          : won ? undefined : recordRole(proposal, index, before, after, second, role);
+        if (won || role?.stopped) roleTransfer = won && aligned ? retainControls(proposal.contextual) : undefined;
+        return { events: [] };
+      }
       const visible = won && new Set(publicCompletionFrames(before, after, second, frames));
       if (isPressure(proposal)) {
         const local = index > 0 && pressure?.epoch === before.level_epoch ? pressure : proposal.pressure;
@@ -858,8 +880,11 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         : 'The returned positions differ from the joint forecast. SIC stops the planned sequence.'
         : describeCoupledProbe(second, previous) };
     },
-    state: () => ({ state, auxiliary, auxiliaryTransfer, ...(pressure ? { pressure } : {}), ...(pressureStop ? { pressureStop } : {}) }),
+    state: () => ({ state, auxiliary, auxiliaryTransfer, ...(pressure ? { pressure } : {}), ...(pressureStop ? { pressureStop } : {}),
+      ...(role ? { role } : {}), ...(roleTransfer ? { roleTransfer } : {}) }),
     restore(value: NativeRecord) {
+      role = structuredClone(value.role as RoleStudy | undefined);
+      roleTransfer = structuredClone(value.roleTransfer as RoleTransfer | undefined);
       state = structuredClone(value.state as State | null);
       auxiliary = structuredClone((value.auxiliary as AuxiliaryRoute | undefined) ?? null);
       auxiliaryTransfer = structuredClone((value.auxiliaryTransfer as AuxiliaryTransfer | undefined) ?? null);

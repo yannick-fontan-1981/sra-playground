@@ -1,0 +1,245 @@
+import type {
+  NativeExecution,
+  NativeObservation,
+  NativeProgramHandle,
+  NativeProposal,
+  NativeRows,
+} from '../logos-engine/v6-native-types.ts';
+import { relayAxes } from './observed-relay-plan.ts';
+import {
+  advance,
+  confirms,
+  connectRoles,
+  directions,
+  readBoard,
+  type Board,
+  type Intent,
+} from './context-board.ts';
+import { sicNeedId } from './need-identity.ts';
+import { maximumCommittedActions } from './plan-step.ts';
+
+export type RoleStudy = {
+  epoch: number;
+  board: Board;
+  ref: string;
+  controls: Record<string, number>;
+  proofs: string[];
+  path: Intent[];
+  pushes: number[];
+  selected?: string;
+  stopped?: boolean;
+};
+type Step = { input: string; axis?: number; change?: boolean; probe?: boolean; push?: boolean };
+export type RoleProposal = NativeProposal & { contextual: RoleStudy; needId: string; motions: Step[] };
+export type RoleTransfer = Pick<RoleStudy, 'controls' | 'proofs' | 'selected'> & { pitch: number };
+export function retainControls(study: RoleStudy): RoleTransfer | undefined {
+  if (study.stopped || !study.selected || !directions.every((d) => study.controls[d])) return;
+  return {
+    pitch: study.board.grid.pitch,
+    controls: study.controls,
+    selected: study.selected,
+    proofs: study.proofs.slice(-12),
+  };
+}
+
+function forecast(b: Board, step: Step) {
+  if (step.change) return { ...b, active: 1 - b.active };
+  if (step.axis !== undefined) return advance(b, { actor: b.active, axis: step.axis });
+}
+function pose(p: RoleProposal, i: number) {
+  let b: Board | undefined = p.contextual.board;
+  for (const t of p.motions.slice(0, i)) b = b && forecast(b, t);
+  return b;
+}
+
+export function admitRole(p: RoleProposal, i: number, rows: NativeRows, o: NativeObservation) {
+  const b = pose(p, i);
+  return (
+    !!b &&
+    o.level_epoch === p.contextual.epoch &&
+    (i > 0 || p.contextual.ref === o.observation_ref) &&
+    confirms(b, rows)
+  );
+}
+export function readRole(p: RoleProposal, i: number, rows: NativeRows) {
+  const b = pose(p, i),
+    t = p.motions[i];
+  if (!b || !t) return;
+  if (!t.probe) {
+    const expected = forecast(b, t);
+    if (expected && confirms(expected, rows)) return { board: expected, axis: t.axis };
+    return;
+  }
+  const outcomes = relayAxes.flatMap((axis) => {
+    const moved = advance(b, { actor: b.active, axis });
+    return moved && confirms(moved, rows) ? [{ board: moved, axis }] : [];
+  });
+  return outcomes.length === 1 ? outcomes[0] : undefined;
+}
+
+export function recordRole(
+  p: RoleProposal,
+  i: number,
+  o: NativeObservation,
+  after: NativeObservation,
+  rows: NativeRows,
+  previous?: RoleStudy,
+) {
+  const study = i === 0 ? p.contextual : previous;
+  const t = p.motions[i]!;
+  const result = readRole(p, i, rows);
+  if (
+    !study ||
+    !result ||
+    o.observation_ref !== study.ref ||
+    o.level_epoch !== after.level_epoch ||
+    (t.probe && Object.values(study.controls).includes(result.axis!))
+  )
+    return { ...p.contextual, stopped: true };
+  const controls = t.probe ? { ...study.controls, [t.input]: result.axis! } : study.controls;
+  return {
+    ...study,
+    controls,
+    board: result.board,
+    ref: after.observation_ref,
+    path: t.change ? study.path : t.probe ? [] : study.path.slice(1),
+    ...(t.change ? { selected: t.input } : {}),
+    pushes: t.push ? [...new Set([...study.pushes, study.board.active])] : study.pushes,
+    proofs:
+      t.probe || t.change || t.push
+        ? [...study.proofs, o.observation_ref, after.observation_ref]
+        : study.proofs,
+  };
+}
+
+export async function proposeRole(
+  idFamily: string,
+  decide: NativeProgramHandle | undefined,
+  prior: RoleStudy | undefined,
+  o: NativeObservation,
+  rows: NativeRows,
+  remaining: number,
+  execution?: NativeExecution,
+  transfer?: RoleTransfer,
+): Promise<RoleProposal | null> {
+  const keys = o.available_action_refs;
+  const switches = keys.filter(
+    (k) => !directions.includes(k) && k !== 'ACTION6' && k !== 'ACTION7' && k !== 'RESET',
+  );
+  if (!directions.every((d) => keys.includes(d)) || switches.length !== 1 || !decide || remaining < 1)
+    return null;
+  const epoch = o.level_epoch,
+    ref = o.observation_ref;
+  let study = prior?.epoch === epoch ? prior : undefined;
+  if (!study) {
+    const board = readBoard(rows);
+    if (!board || !confirms(board, rows)) return null;
+    const reusable = transfer?.pitch === board.grid.pitch && transfer.selected === switches[0];
+    study = {
+      epoch,
+      board,
+      ref,
+      proofs: [],
+      controls: {},
+      path: [],
+      pushes: [],
+      ...(reusable ? transfer : {}),
+    };
+  }
+  if (study.stopped || study.ref !== ref || !confirms(study.board, rows)) return null;
+  let b = study.board;
+  const path = study.path.length ? study.path : await connectRoles(b, execution);
+  if (!path?.length || execution?.signal?.aborted) return null;
+  const probes = directions.filter((d) => !study!.controls[d]);
+  const changes = path.filter((s, i) => s.actor !== (path[i - 1]?.actor ?? b.active)).length;
+  if (path.length + changes + probes.length > remaining) return null;
+  const motions: Step[] = [];
+  if (probes.length) motions.push({ input: probes[0]!, probe: true });
+  else if (path[0]!.actor !== b.active) motions.push({ input: study.selected ?? switches[0]!, change: true });
+  else
+    for (const intent of path.slice(0, maximumCommittedActions)) {
+      if (intent.actor !== b.active) break;
+      const input = directions.find((key) => study!.controls[key] === intent.axis);
+      const next = advance(b, intent);
+      if (!input || !next) return null;
+      const push = b.cells[b.positions[b.active]! + intent.axis] === b.grid.roles[b.active]!.load;
+      if (push && !study.pushes.includes(b.active) && motions.length) break;
+      motions.push({ input, axis: intent.axis, push });
+      b = next;
+      if (push) break;
+    }
+  if (!motions.length) return null;
+  const probe = !!motions[0]!.probe,
+    mode = execution?.reasoningMode ?? (probe ? 'exploration' : 'solving');
+  const facts = { routeSupported: !probe, eligibleProbe: probe, knownInteraction: false, mode };
+  const decision = await decide.run({ situation: facts }, { signal: execution?.signal });
+  const strategy = decision.result;
+  if (strategy !== (probe ? 'P05' : 'P07')) return null;
+  const parent = 'G_official_completion',
+    evidence = [...new Set([ref, ...study.proofs])];
+  const objective = {
+    kind: 'connect_dependent_routes',
+    scope: ref.split(':revision:', 1)[0]!,
+    subjects: ['mobile_material', 'conditional_access'],
+    parentObjective: parent,
+    satisfactionContract: 'official_progress_after_joint_arrival',
+  };
+  const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
+  const id = 'role-motion:' + need.id;
+  const label = probe
+    ? 'Measure which token responds and in which direction'
+    : 'Move a shared material to connect the other route';
+  const actions = motions.map((t) => ({ action_ref: t.input, data: {} }));
+  return {
+    status: 'proposed',
+    kind: idFamily,
+    contextual: { ...study, path },
+    motions,
+    needId: need.id,
+    actions,
+    binding: { observation_ref: ref, level_epoch: epoch },
+    steps: actions.map((action, i) => ({
+      action,
+      expected_after: motions[i],
+      resolutionExplanation: {
+        why: label,
+        expected: motions[i]!.change
+          ? 'Check whether the focus mark moves to the other token.'
+          : motions[i]!.push
+            ? 'Check the displaced material and the exposed surface.'
+            : 'Compare the positions and verify the other token stays in place.',
+      },
+    })),
+    sicSrcDecision: {
+      workflow: decision.receipt.workflow,
+      hash: decision.receipt.src_hash,
+      instructions: decision.receipt.instructions,
+      edited: 'edited' in decision.receipt && decision.receipt.edited === true,
+      situation: facts,
+    },
+    sicSituationCard: {
+      strategy,
+      need: 'Connect both routes to their respective marks',
+      mode,
+      situation: label,
+      evidence,
+      agenda: [],
+      triggerCard: decision.receipt.workflow,
+    },
+    question: { reason: label, hypothesis_refs: evidence },
+    route_refs: evidence,
+    compositions: [{ id, observed: false, open_question: label, relations: ['contributes_to:' + parent] }],
+    sicLocalDecision: { strategy, objective: { id, label, parent }, need },
+    bundle_template: {
+      operation_key: 'OP18',
+      composition_ref: id,
+      objective_ref: parent,
+      purpose: label,
+      preconditions: {},
+      preserve_refs: [],
+      evidence,
+      actions,
+      outcome_guard: { path: ['value'], contains: id },
+    },
+  };
+}

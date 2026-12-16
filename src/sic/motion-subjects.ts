@@ -17,18 +17,23 @@ const gap = (a: number, b: number) => Math.abs((a % 64) - (b % 64)) + Math.abs((
 export function singleBridge(model: RelayModel, state: RelayState) {
   const first = state.actors[0];
   if (first === undefined || state.supports.length !== 1 || !model.goals.length) return;
+  return uniqueConnector(model.floor,model.water,first,[...model.goals,...state.actors],state.reflectors);
+}
+
+export function uniqueConnector(floor:ReadonlySet<number>, candidates:ReadonlySet<number>, first:number,
+  targets:readonly number[], blocked:readonly number[] = []) {
   function connects(extra?: number) {
     const reached = new Set([first!]);
     for (const n of reached)
       for (const d of [-64, 64, -1, 1]) {
         const next = n + d;
-        if ((model.floor.has(next) || extra === next) && !state.reflectors.includes(next)) reached.add(next);
+        if ((floor.has(next) || extra === next) && !blocked.includes(next)) reached.add(next);
       }
-    return [...model.goals, ...state.actors].every((n) => reached.has(n));
+    return targets.every((n) => reached.has(n));
   }
   if (connects()) return;
-  const candidates = [...model.water].filter((n) => connects(n));
-  if (candidates.length === 1) return candidates[0];
+  const links = [...candidates].filter((n) => connects(n));
+  if (links.length === 1) return links[0];
 }
 export function subjectModel(model: RelayModel, cells: number[]): RelayModel {
   return {
