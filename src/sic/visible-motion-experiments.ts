@@ -90,7 +90,30 @@ export function motionBoard(scene: MotionScene, shape: Geometry, controlledGates
   }
   if (!state.loads.length) return;
   const plain = !controlledGates?.size && !water.size && !state.reflectors.length;
-  if (plain && (outlines.size || [...scene.tiles.values()].some(t=>t.plate))) return;
+  if (plain) {
+    if (outlines.size || [...scene.tiles.values()].some((t) => t.plate)) return;
+    // Keep the normal walking planner when each connected region has enough
+    // actors. Otherwise at least one objective needs a change of occupancy.
+    const unvisited = new Set(goals);
+    let deficit = false;
+    for (const goal of unvisited) {
+      const region = new Set<number>();
+      if (!state.loads.includes(goal)) region.add(goal);
+      for (const cell of region) {
+        for (const d of [-64, 64, -1, 1]) {
+          const next = cell + d;
+          if (floor.has(next) && !state.loads.includes(next)) region.add(next);
+        }
+      }
+      const targets = goals.filter((n) => region.has(n) || n === goal);
+      if (actors.filter((n) => region.has(n)).length < targets.length) {
+        deficit = true;
+        break;
+      }
+      for (const n of targets) unvisited.delete(n);
+    }
+    if (!deficit) return;
+  }
   state.loads.sort((a, b) => a - b);
   const base: RelayModel = {
     floor,

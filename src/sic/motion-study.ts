@@ -315,33 +315,37 @@ export function startMotionStudy(
   const source = o.observation_ref;
   const board = motionBoard(scene, shape);
   if (!board || !o.available_action_refs.includes('ACTION6')) return;
-  const result = board.plain ? undefined : motionExperiments(
-    scene,
-    shape,
-    { directions: controls, select: 'ACTION6', project: 'ACTION5' },
-    {
-      stamp: {
-        session: source.split(':epoch:')[0]!,
-        episodeNonce: String(o.level_epoch),
-        revision: o.revision,
-        frameDigest: o.frame_hash,
-        observationRef: source,
-      },
-      binding: 'visible-actor-experiment',
-      guard: source,
-      hypothesisSince: o.revision,
-      sealedAt: o.revision,
-      available: o.available_action_refs,
-    },
-    remaining,
-  );
-  if (!board.plain && !result?.choice) return;
+  const result = board.plain
+    ? undefined
+    : motionExperiments(
+        scene,
+        shape,
+        { directions: controls, select: 'ACTION6', project: 'ACTION5' },
+        {
+          stamp: {
+            session: source.split(':epoch:')[0]!,
+            episodeNonce: String(o.level_epoch),
+            revision: o.revision,
+            frameDigest: o.frame_hash,
+            observationRef: source,
+          },
+          binding: 'visible-actor-experiment',
+          guard: source,
+          hypothesisSince: o.revision,
+          sealedAt: o.revision,
+          available: o.available_action_refs,
+        },
+        remaining,
+      );
+  const choice = result?.choice;
+  if (!board.plain && !choice) return;
   const { state, base, active, outlines } = board;
   const first = state.loads[0]!;
   const motif = scene.tiles.get(motionCell(first))!.pixels;
-  const target = state.reflectors.length
-    ? projectRelayReflection({ ...base, trigger: result!.choice!.input }, state, active)?.projected[0]
-    : undefined;
+  const target =
+    state.reflectors.length && choice
+      ? projectRelayReflection({ ...base, trigger: choice.input }, state, active)?.projected[0]
+      : undefined;
   const m: MotionStudy = {
     shape,
     initial: source,
@@ -364,8 +368,9 @@ export function startMotionStudy(
     verified: [],
     directions: [],
     rejected: [],
-    ...(result?.choice ? {pending: {actor:result.choice.actor,input:result.choice.input,forecasts:result.choice.forecasts}}
-      : {jointDestinations:{route:[]}}),
+    ...(choice
+      ? { pending: { actor: choice.actor, input: choice.input, forecasts: choice.forecasts } }
+      : { jointDestinations: { route: [] } }),
   };
   const observed = readMotion(m, rows);
   if (observed && pose(observed) === pose(m.position)) return m;
@@ -519,13 +524,13 @@ export async function nextMotion(
     m.candidates.map((cs) => cs[0]!),
   );
   if (m.jointDestinations) {
-    const goal=m.jointDestinations;
+    const goal = m.jointDestinations;
     if (!goal.route.length) {
-      const solution=goalContinuation(model,state,active,m.candidates,remaining);
+      const solution = goalContinuation(model, state, active, m.candidates, remaining);
       if (!solution) return;
-      goal.route=solution.steps;
+      goal.route = solution.steps;
     }
-    return issueMotion(m,o,rows,remaining,model,goal.route);
+    return issueMotion(m, o, rows, remaining, model, goal.route);
   }
   if (m.phase) {
     const test = phaseStep(m, model) ?? phaseProjection(m, model);
@@ -1131,10 +1136,10 @@ export function recordMotion(
   }
   const observed = pose(p);
   if (m.jointDestinations && !s.selection) {
-    const planned=m.jointDestinations.route[0];
-    if (observed===s.expected && planned?.actor===s.actor && planned.action===s.input)
+    const planned = m.jointDestinations.route[0];
+    if (observed === s.expected && planned?.actor === s.actor && planned.action === s.input)
       m.jointDestinations.route.shift();
-    else m.jointDestinations.route=[];
+    else m.jointDestinations.route = [];
   }
   if (s.selection) {
     if (observed !== s.expected) {
@@ -1161,6 +1166,23 @@ export function recordMotion(
     }
     const later = !forecasts.some((f) => f.outcome === observed) && laterMotion(m, s, frames, p, after);
     if (later) m.later = later;
+    // A changed interface can invalidate just one transferred role. Reopen
+    // that actor only when another model explains the entire visible pose.
+    if (
+      m.jointDestinations &&
+      m.inherited &&
+      moving &&
+      !later &&
+      !forecasts.some((f) => f.outcome === observed)
+    ) {
+      const candidates = m.candidates.map((rs, i) => (i === s.actor ? [...motionModels] : rs));
+      const alternatives = forecast({ ...m, candidates }, m.position.state, s.actor, s.input);
+      if (alternatives.some((f) => f.outcome === observed)) {
+        m.candidates = candidates;
+        m.proofs[s.actor] = [];
+        forecasts = alternatives;
+      }
+    }
     const decision = reviseMotion(forecasts, before, after, later ? later.intermediate : observed);
     const kept = decision.propose.keep;
     if (s.surfaceProbe) {

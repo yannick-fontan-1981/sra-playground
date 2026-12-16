@@ -121,7 +121,7 @@ export function transferMotion(
     return;
   const tiles = [...scene.tiles];
   const gates = tiles.filter(([, t]) => t.gate);
-  if (!gates.length) return;
+  if (!gates.length && !motionBoard(scene, shape)?.plain) return;
   const source = o.observation_ref;
   const relations: MotionGate[] = [];
   const p = shape.pitch;
@@ -325,6 +325,7 @@ export function transferMotion(
     contour: null,
     position: { active, state },
     candidates: roles.map((rs) => [rs[0]!.model]),
+    ...(board.plain ? { jointDestinations: { route: [] } } : {}),
     proofs: roles.map((rs) => [...rs[0]!.proofs]),
     controls: memory.controls.map((c) => ({ ...c })),
     verified: [...memory.verified],
