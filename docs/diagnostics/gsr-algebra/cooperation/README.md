@@ -10,6 +10,10 @@
 
 [Lot C5 · Deux lectures indépendantes et un passage à préparer pour un autre acteur dans DIMS L1](C5.md)
 
+[Inventaire après C5 · 267 questions de capacité et leurs épreuves](INVENTAIRE.md)
+
+[Analogie entre jeux · Mémoire des cas et mémoire des méthodes](ANALOGIE.md)
+
 Suite du [bilan de pilotage](../PILOTAGE.md) · Proposition de chantier et [essai exécutable](essai.mjs) · 16 décembre 2026
 
 **Quelle inconnue, si je la levais, changerait mon prochain geste utile au but ?** C’est la question commune. Elle permet aussi de décider qu’une inconnue peut rester ouverte. Le périmètre du premier développement serait une décision difficile, depuis son premier prérequis incertain jusqu’au retour de l’action. On conserve Logos, le GSR, les lecteurs et l’autorité d’exécution en place.
