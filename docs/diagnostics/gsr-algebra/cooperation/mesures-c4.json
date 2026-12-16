@@ -1,0 +1,187 @@
+{
+  "engine": "462c229c44a7d403ea8185f2e8c09267e7776fd5",
+  "native": [
+    {
+      "level": 1,
+      "actions": 77,
+      "won": true,
+      "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+    },
+    {
+      "level": 2,
+      "actions": 47,
+      "won": true,
+      "prefixHash": "8d70140b701c216b94418eaf3a7b4ef4c32c7822d0ea895b0fc42c190d3554be"
+    },
+    {
+      "level": 3,
+      "actions": 68,
+      "won": true,
+      "prefixHash": "6f18552689836db61739d316d9e348f05eb2b2b895f35ebbac9a696316933bbe"
+    },
+    {
+      "level": 4,
+      "actions": 51,
+      "won": true,
+      "prefixHash": "f00ea9acfc3ca292388d3bdacd4a187d9b821e612cca54a1fcf8700d9120e934"
+    }
+  ],
+  "comparisons": {
+    "base": [
+      {
+        "level": 4,
+        "actions": 240,
+        "won": false,
+        "prefixHash": "9506928ef4edba5a8fe2aa6248b6629dab2e25be345308e59d972b20b9a566ba"
+      }
+    ],
+    "short": [
+      {
+        "level": 4,
+        "actions": 240,
+        "won": false,
+        "prefixHash": "9506928ef4edba5a8fe2aa6248b6629dab2e25be345308e59d972b20b9a566ba"
+      }
+    ],
+    "long": [
+      {
+        "level": 4,
+        "actions": 51,
+        "won": true,
+        "prefixHash": "f00ea9acfc3ca292388d3bdacd4a187d9b821e612cca54a1fcf8700d9120e934"
+      },
+      {
+        "level": 5,
+        "actions": 240,
+        "won": false,
+        "prefixHash": "ac6a7dc5cca11139c26c7684bd9259d6b7cbb08aacc9c38bf4eebbf7b671a87b"
+      }
+    ],
+    "palette-controls": [
+      {
+        "level": 4,
+        "actions": 48,
+        "won": true,
+        "prefixHash": "79dc0fe3bec13e7b71cd633dc13c69afc16a1353eaa4ecbdf512d767b6ac27ef"
+      }
+    ]
+  },
+  "decisions": {
+    "long": {
+      "proposals": 1,
+      "firstDifference": null,
+      "stop": "experiment",
+      "commonStop": "nodes",
+      "expanded": 1684,
+      "comparison": {
+        "worlds": 2,
+        "common": {
+          "wins": 0,
+          "cost": 0
+        },
+        "conditional": {
+          "wins": 1,
+          "cost": 46
+        },
+        "rescued": 1,
+        "saved": -46,
+        "decision": "invest"
+      }
+    },
+    "short": {
+      "proposals": 0,
+      "firstDifference": 6,
+      "stop": "nodes",
+      "commonStop": "nodes",
+      "expanded": 256
+    },
+    "base": {
+      "proposals": 0,
+      "firstDifference": 6
+    }
+  },
+  "controls": {
+    "SS18": {
+      "level": 1,
+      "actions": 41,
+      "won": true,
+      "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+    },
+    "HDLE": {
+      "level": 1,
+      "actions": 82,
+      "won": true,
+      "prefixHash": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+    },
+    "PRSM": {
+      "level": 1,
+      "actions": 4,
+      "won": true,
+      "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+    }
+  },
+  "dims": {
+    "before": {
+      "level": 1,
+      "actions": 80,
+      "won": false,
+      "prefixHash": "0dba2ba5feb9ac6dffa48324351849f0c04d7e8bb7864d2f95aeabafca44e219"
+    },
+    "after": {
+      "level": 1,
+      "actions": 80,
+      "won": false,
+      "prefixHash": "47dc4e518ac7f046a8f6ec8079fe86f4dae738618b3b49b7f77e3f1ff6846286"
+    },
+    "sameCommands": true
+  },
+  "ui": {
+    "start": {
+      "game": "SS12",
+      "mode": "sic",
+      "level": "1",
+      "state": "idle",
+      "message": "Ready to run from level 1.",
+      "actions": 0,
+      "completed": 0,
+      "button": "Solve All"
+    },
+    "end": {
+      "game": "SS12",
+      "mode": "sic",
+      "level": "5",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 243,
+      "completed": 4,
+      "button": "Solve All"
+    }
+  },
+  "physical": {
+    "continued": 32,
+    "decisions": 19,
+    "events": [
+      {
+        "kind": "move independent subject 0",
+        "first": 2,
+        "last": 2
+      },
+      {
+        "kind": "move independent subject 1",
+        "first": 13,
+        "last": 13
+      },
+      {
+        "kind": "transmit to reflector and load",
+        "first": 23,
+        "last": 23
+      },
+      {
+        "kind": "release load and open downstream gate",
+        "first": 25,
+        "last": 25
+      }
+    ],
+    "unmatched": 0
+  }
+}
