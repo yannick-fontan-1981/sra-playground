@@ -17,6 +17,7 @@ import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-ty
 import { dependencyQuestion, releaseQuestion, measureRelease } from './control-questions.ts';
 import {
   motionBoard,
+  motionModels,
   type MotionScene,
   type MotionTile,
   type MotionModel,
@@ -119,6 +120,44 @@ export function transferMotion(
     new Set(roles.map((rs) => rs[0])).size !== roles.length
   )
     return;
+  return readControlledScene(scene, shape, o, memory.controls, memory.pattern, {
+    memory,
+    roles: roles.map((rs) => rs[0]!),
+  });
+}
+
+// A compatible mark is a reason to test a dependency. It provides no
+// evidence about an actor's movement, a direction or a prior level.
+export function unfamiliarMotion(
+  scene: Scene,
+  shape: Shape,
+  o: NativeObservation,
+  controls: RelayMotion[],
+): MotionStudy | undefined {
+  const tiles = [...scene.tiles.values()];
+  const available = o.available_action_refs;
+  if (
+    !o.observation_ref ||
+    !tiles.some((t) => t.gate) ||
+    !available.includes('ACTION6') ||
+    !controls.length ||
+    controls.some((c) => !available.includes(c.action))
+  )
+    return;
+  const motifs = new Set(tiles.filter((t) => t.object).map((t) => pattern(o, t.pixels)));
+  if (motifs.size !== 1) return;
+  return readControlledScene(scene, shape, o, controls, [...motifs][0]!);
+}
+
+function readControlledScene(
+  scene: Scene,
+  shape: Shape,
+  o: NativeObservation,
+  controls: RelayMotion[],
+  motifKey: string,
+  prior?: { memory: MotionTransfer; roles: MotionTransfer['members'] },
+): MotionStudy | undefined {
+  const memory = prior?.memory;
   const tiles = [...scene.tiles];
   const gates = tiles.filter(([, t]) => t.gate);
   if (!gates.length && !motionBoard(scene, shape)?.plain) return;
@@ -126,7 +165,7 @@ export function transferMotion(
   const relations: MotionGate[] = [];
   const p = shape.pitch;
   const corners = [0, p - 1, p * (p - 1), p * p - 1];
-  const cargo = tiles.find(([, t]) => t.object && pattern(o, t.pixels) === memory.pattern)?.[1];
+  const cargo = tiles.find(([, t]) => t.object && pattern(o, t.pixels) === motifKey)?.[1];
   if (!cargo) return;
   // A load may already be holding an open passage. Require the learned
   // interior as well as the full pressure mark, independently of polarity.
@@ -219,7 +258,7 @@ export function transferMotion(
     const marked = tiles.filter(
       ([, x]) =>
         x.object &&
-        pattern(o, x.pixels) !== memory.pattern &&
+        pattern(o, x.pixels) !== motifKey &&
         x.pixels.every((v, i) => v === (i === (p * p - 1) / 2 ? t.plateAccent : rim)),
     );
     if (marked.length !== 1) return;
@@ -260,7 +299,7 @@ export function transferMotion(
   }
   const motif = [...cargo.pixels];
   let rebound: MotionStudy['rebound'];
-  const memoryOfBodies = memory.subjects;
+  const memoryOfBodies = memory?.subjects;
   if (memoryOfBodies) {
     const bodies = tiles.filter(([, t]) => pattern(o, t.pixels) === memoryOfBodies.appearance);
     if (bodies.length) {
@@ -278,7 +317,7 @@ export function transferMotion(
           t.after &&
           t.before !== t.after &&
           o.available_action_refs.includes(t.input) &&
-          roles.some((rs) => rs[0]?.model === t.role),
+          prior?.roles.some((r) => r.model === t.role),
       );
       const required = ['joint', 'exchange', 'disappearance'];
       if (
@@ -302,15 +341,15 @@ export function transferMotion(
       state.subjects = [...cells].sort((a, b) => a - b);
     }
   }
-  const surfaceReading = memory.surfaceProof && recoverSurfaces(memory.surfaceProof, scene, base, state, o);
+  const surfaceReading = memory?.surfaceProof && recoverSurfaces(memory.surfaceProof, scene, base, state, o);
   const overlays =
-    memory.mirrorProof && memory.surfaceProof
+    memory?.mirrorProof && memory.surfaceProof
       ? readOverlays(tiles, base, shape, o, memory.mirrorProof, memory.surfaceProof, relations)
       : undefined;
   return {
     ...(overlays ? { overlays } : {}),
-    ...(memory.mirrorProof ? { mirrorProof: memory.mirrorProof } : {}),
-    ...(memory.surfaceProof ? { surfaceProof: memory.surfaceProof } : {}),
+    ...(memory?.mirrorProof ? { mirrorProof: memory.mirrorProof } : {}),
+    ...(memory?.surfaceProof ? { surfaceProof: memory.surfaceProof } : {}),
     ...(surfaceReading ? { surfaceReading } : {}),
     initial: source,
     latest: source,
@@ -324,18 +363,18 @@ export function transferMotion(
     arms: base.arms.map((a) => [...a]),
     contour: null,
     position: { active, state },
-    candidates: roles.map((rs) => [rs[0]!.model]),
+    candidates: prior ? prior.roles.map((r) => [r.model]) : state.actors.map(() => [...motionModels]),
     ...(board.plain ? { jointDestinations: { route: [] } } : {}),
-    proofs: roles.map((rs) => [...rs[0]!.proofs]),
-    controls: memory.controls.map((c) => ({ ...c })),
-    verified: [...memory.verified],
-    directions: [...memory.directions],
+    proofs: prior ? prior.roles.map((r) => [...r.proofs]) : state.actors.map(() => []),
+    controls: controls.map((c) => ({ ...c })),
+    verified: [...(memory?.verified ?? [])],
+    directions: [...(memory?.directions ?? [])],
     rejected: [],
     gates: relations,
     ...(relations.some((g) => g.inverse) ? { phase: { refs: [source], confirmed: [] } } : {}),
     ...(surfaces.length ? { surfaces } : {}),
-    inherited: memory.boundary,
-    ...(memory.subjects ? { subjectMemory: memory.subjects } : {}),
+    ...(memory ? { inherited: memory.boundary } : {}),
+    ...(memory?.subjects ? { subjectMemory: memory.subjects } : {}),
     ...(rebound ? { rebound } : {}),
   };
 }

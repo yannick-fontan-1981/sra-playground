@@ -3,6 +3,7 @@ import { explainJointCondition } from '../src/sic/inner-voice-joint-condition.ts
 import test from 'node:test';
 import {
   preserveMotion,
+  unfamiliarMotion,
   transferMotion,
   gateMatches,
   releaseTrial,
@@ -103,7 +104,16 @@ for (const rotated of [false, true])
         });
       }
       const scene = { actors, active: actors[0]!, goals: [label(8), label(9)], tiles };
+      const fresh = unfamiliarMotion(scene, shape, frame(1), memory.controls)!;
+      assert.deepEqual(fresh.proofs, [[], []]);
+      assert.deepEqual(fresh.verified, []);
+      assert.equal(fresh.inherited, undefined);
+      assert.ok(fresh.candidates.every((roles) => roles.includes('field') && roles.includes('exchange')));
+      assert.equal(unfamiliarMotion(scene, shape, frame(1), [{ action: 'missing', axis: 1 }]), undefined);
+      assert.equal(preserveMotion(fresh, frame(1), { ...frame(2), levels_completed: 2 }), undefined);
       const m = transferMotion(memory, scene, shape, frame(1))!;
+      assert.deepEqual(fresh.gates, m.gates);
+      assert.deepEqual(fresh.position, m.position);
       assert.deepEqual(m.candidates, [['field'], ['exchange']]);
       assert.deepEqual(m.proofs, [['prior-load'], ['prior-exchange']]);
       assert.deepEqual(m.controls, memory.controls);

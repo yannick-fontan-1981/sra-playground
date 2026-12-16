@@ -1,0 +1,67 @@
+{
+  "SS17": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "dd3a0bc6e23ae51dbadd37c1d29fa534e2ca823b70b8234a74ccd75b3ec93325",
+    "decisions": {
+      "calibrate_actor_action": 4,
+      "approach_a_visible_transfer_alignment": 71,
+      "verify_visible_transport_destination": 24,
+      "contrast_capacity_at_a_row_of_objects": 5,
+      "test_reachable_object_contact": 50,
+      "test_displacement_on_withdrawal": 1,
+      "test_reachable_pressure_composition": 15,
+      "test_observed_object_interaction": 61,
+      "compare_element_responses": 2,
+      "restore_reference_for_element_tests": 4,
+      "test_reachable_object_composition": 3
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  },
+  "SS20": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "2c2fb8ed5f98f5819e458fa43da33ce4a46b14badb8ba473a7400d98a62545ae",
+    "decisions": {
+      "calibrate_actor_action": 4,
+      "test_reachable_object_contact": 138,
+      "test_displacement_on_withdrawal": 1,
+      "test_reachable_pressure_composition": 22,
+      "contrast_capacity_at_a_row_of_objects": 41,
+      "test_observed_object_interaction": 20,
+      "test_gate_response_after_repeated_route": 2,
+      "compose_object_with_stationary_mark": 12
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  }
+}
