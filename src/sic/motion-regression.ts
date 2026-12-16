@@ -12,6 +12,7 @@ import {
   type RelayStep,
 } from './observed-relay-plan.ts';
 import { sameLayers } from './motion-beliefs.ts';
+import { uniqueConnector } from './motion-subjects.ts';
 
 function component(domain: Set<number>, from: number, omit: number) {
   const region = new Set([from]);
@@ -50,6 +51,61 @@ export function transmission(model: RelayModel, step: RelayStep) {
 }
 
 export type RegressedPath = { chain: string[]; route: RelayStep[] };
+
+// If reaching the goals first requires a support from a distant component,
+// solve for access to that component before trying to place the support.
+// Geometry identifies a candidate only. Each abstract step must admit a
+// continuous physical realization, including the interventions en route.
+export async function regressRelay(
+  m: MotionStudy, model: RelayModel, remaining: number, execution?: NativeExecution,
+): Promise<RegressedPath | undefined> {
+  const {state,active}=m.position;
+  if (!model.trigger || !state.reflectors.length || !state.loads.length || !model.goals.length ||
+    state.actors.length!==model.goals.length || !m.candidates.every((cs,i)=>cs.length===1&&m.proofs[i]?.length) ||
+    !m.controls.every(c=>m.verified.includes(c.action))) return;
+  const reachable = new Set([...model.floor,...state.supports]);
+  const destination=component(reachable,model.goals[0]!, -1);
+  if(!model.goals.every(n=>destination.has(n))||state.actors.some(n=>destination.has(n)))return;
+  for(const origin of state.loads){
+    const bank=component(reachable,origin,-1);
+    if(state.actors.some(n=>bank.has(n))||destination.has(origin))continue;
+    const gap=uniqueConnector(reachable, model.water, origin, model.goals,state.reflectors);
+    if(gap===undefined)continue;
+    const access=(p:RelayState)=>p.actors.every(n=>bank.has(n));
+    const bridge=(p:RelayState)=>p.supports.includes(gap);
+    const finish=(p:RelayState)=>model.goals.every(n=>p.actors.includes(n));
+    const chain=backwardPlan([],['destinations'],[
+      {id:'transfer',needs:[],adds:['bank']},
+      {id:'bridge',needs:['bank'],adds:['support']},
+      {id:'finish',needs:['support'],adds:['destinations']},
+    ],32);
+    if(chain?.status!=='plan')return;
+    const rank=(p:RelayState)=>{
+      if(bridge(p))return 0;
+      const cargo=p.loads.filter(n=>bank.has(n));
+      return Math.min(...cargo.map(n=>7*distance(n,gap)+p.actors.reduce((cost,a,i)=>
+        cost+distance(a,n)*(model.capacity[i]?0.25:1),0)),1e4);
+    };
+    const route:RelayStep[]=[];
+    let pose=state, current=active;
+    for(const {operator} of chain.chain){
+      if(execution?.signal?.aborted)return;
+      const objective=operator.id==='transfer'?{accept:access,rank:()=>0}
+        :operator.id==='bridge'?{accept:bridge,rank}:undefined;
+      const path=await findRelayPlan({...model,activeActor:current},pose,{
+        maxNodes:12000,singleStep:true,objective,signal:execution?.signal,
+        yieldControl:execution?.yieldControl??(async()=>{}),
+      });
+      if(!path?.length)break;
+      route.push(...path);
+      if(routeCost(route,active)>remaining)break;
+      pose=path.at(-1)!.after;
+      current=path.at(-1)!.actor;
+    }
+    if(finish(pose)&&routeCost(route,active)<=remaining && route.some(s=>s.projected.length))
+      return {route,chain:chain.chain.map(t=>t.operator.id)};
+  }
+}
 
 // Invert equal-span projection from an isolated destination component.
 // A geometrically possible launch still needs a complete forward witness.

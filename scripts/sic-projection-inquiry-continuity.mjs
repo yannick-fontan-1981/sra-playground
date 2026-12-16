@@ -5,6 +5,39 @@ import { SS12_LEVELS } from '../experiments/sinking-star-ss12/src/levels.ts';
 
 const same = (p, q) => p.x === q.x && p.y === q.y;
 
+export function measureDependentRelay(issued, continued) {
+  const world = compileLevel(SS12_LEVELS[4]);
+  let state = initialState(world);
+  const events = [], moved = new Set();
+  const mark = (kind, i) => events.push({ kind, first: i + 1, last: i + 1 });
+  assert.ok(issued.length <= 43 && issued.every(t => !t.resets && t.outcome?.matched));
+  assert.ok(continued * 43 >= 25 * issued.length);
+  let opened = false, bridged = false;
+  for (const [i, t] of issued.entries()) {
+    const { state: next, phases } = stepDetailed(world, state, Number(t.action.slice(6)), t.data);
+    if (state.gateClosed.some((closed, k) => closed && !next.gateClosed[k])) {
+      mark('open distant passage', i);
+      opened = true;
+    }
+    for (const phase of phases.filter(p => p.kind === 'reflect')) {
+      for (const move of phase.moves.filter(m => m.actor === 'hero')) {
+        const who = state.heroes.findIndex(h => same(h.at, move.from));
+        assert.ok(who >= 0 && opened && same(next.heroes[who].at,move.to));
+        moved.add(who);
+        mark('transfer actor ' + who, i);
+      }
+    }
+    if (next.supports.length > state.supports.length) {
+      assert.equal(moved.size, state.heroes.length);
+      bridged = true;
+      mark('make crossing', i);
+    }
+    state = next;
+  }
+  assert.ok(opened && bridged && state.complete);
+  return events;
+}
+
 export function measureReviewedRelease(issued) {
   const world = compileLevel(SS12_LEVELS[3]);
   let state = initialState(world);

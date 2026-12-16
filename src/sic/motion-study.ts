@@ -44,7 +44,7 @@ import {
 } from './projection-inquiry.ts';
 import { motionContribution, type MotionScore } from './motion-contribution.ts';
 import { sameLayers, sharedCrossing } from './motion-beliefs.ts';
-import { regressCrossing, regressProjection, transmission } from './motion-regression.ts';
+import { regressCrossing, regressProjection, regressRelay, transmission } from './motion-regression.ts';
 import { watchUnbound, followUnbound, reconsider, ejection, type MotionReview } from './motion-review.ts';
 import { reachableContrast, worthOpeningInquiry } from './motion-inquiry.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
@@ -746,8 +746,10 @@ export async function nextMotion(
         }
         const triggers = o.available_action_refs.filter(a=>a!=='ACTION6' && !m.controls.some(c=>c.action===a));
         const trigger = triggers.length===1 ? triggers[0] : undefined;
-        const projected = trigger && m.surfaceReading && m.inherited
+        const direct = trigger && m.surfaceReading && m.inherited
           ? await regressProjection(m,{...model,trigger},remaining,execution) : undefined;
+        const projected = direct ?? (trigger && m.inherited && m.arms.length===1
+          ? await regressRelay(m,{...model,trigger},remaining,execution) : undefined);
         const plan = projected ?? await regressCrossing(m, model, remaining, execution);
         if (plan) {
           const previousFloor=m.floor;

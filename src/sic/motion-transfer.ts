@@ -1,4 +1,4 @@
-import { gatePhase } from './observed-gate-phase.ts';
+import { coveredAperture, gatePhase } from './observed-gate-phase.ts';
 import { readOverlays } from './motion-bank.ts';
 import { rememberMirror, type MirrorProof } from './motion-allocation.ts';
 import { closesOnPress } from './remote-phase-barrier.ts';
@@ -122,10 +122,39 @@ export function transferMotion(
     new Set(roles.map((rs) => rs[0])).size !== roles.length
   )
     return;
-  return readControlledScene(scene, shape, o, memory.controls, memory.pattern, {
-    memory,
-    roles: roles.map((rs) => rs[0]!),
-  });
+  const prior = { memory, roles: roles.map((rs) => rs[0]!) };
+  const ordinary = readControlledScene(scene, shape, o, memory.controls, memory.pattern, prior);
+  if (ordinary) return ordinary;
+  const alternate = partitionControls(scene, shape, o, memory.pattern);
+  return alternate && readControlledScene(alternate, shape, o, memory.controls, memory.pattern, prior);
+}
+
+// A framed body need not be another instance of the learned load. A novel
+// rim repeated on an unbound figure suggests a testable remote dependency.
+// Keep the original observations intact. The next pressure change must
+// actually change the distant aperture before crossing is admissible.
+export function partitionControls(scene: Scene, shape: Shape, o: NativeObservation, motif: string) {
+  const tiles = new Map(scene.tiles);
+  const items = [...tiles].filter(([, t]) => t.object && !t.gate);
+  if (!items.some(([, t]) => pattern(o, t.pixels) === motif)) return;
+  const foreign = items.filter(([, t]) => pattern(o, t.pixels) !== motif);
+  if (!foreign.length) return;
+  const mid = (shape.pitch ** 2 - 1) / 2;
+  const occupied = new Set([...scene.actors.map(a => a.cell), ...scene.goals]);
+  for (const [key, t] of foreign) {
+    const accent = t.pixels[0];
+    if (accent === undefined || accent === shape.floor || occupied.has(key) ||
+      t.pixels[mid] === shape.floor || t.pixels[mid] === accent ||
+      !t.pixels.every((v,i) => i === mid || v === accent) ||
+      items.filter(([, a]) => a.pixels[0] === accent).length !== 1) return;
+    const controls = [...tiles].filter(([k, p]) => !occupied.has(k) && !p.gate && !p.object && !p.mirror &&
+      p.pixels.every((v,i) => v === (shape.mask.includes(i) ? accent : shape.floor)));
+    if (controls.length !== 1) return;
+    const [pad, mark] = controls[0]!;
+    tiles.set(key, { ...t, object: false, gate: { accent, open: false } });
+    tiles.set(pad, { ...mark, plate: true, plateAccent: accent });
+  }
+  return { ...scene, tiles };
 }
 
 // A compatible mark is a reason to test a dependency. It provides no
@@ -202,7 +231,7 @@ function readControlledScene(
   for (const [key, gate] of gates) {
     const rim = gate.pixels[0],
       { accent, open } = gate.gate!;
-    if (rim === undefined || rim === accent) return;
+    if (rim === undefined) return;
     const controls: number[] = [];
     for (const [pad, plate] of plates) {
       if (plate.plateAccent !== accent) continue;
@@ -410,7 +439,10 @@ export function gateMatches(m: MotionStudy, p: RelayState, rows: NativeRows, pro
     const held = coveredMotionSite(p, gate.control) !== !!gate.inverse;
     if (coveredMotionSite(p, gate.cell))
       return held && !!(gate.opened || (gate.initiallyOpen && !gate.closed));
-    return visibleGate(m, gate, rows) === held;
+    const reading = visibleGate(m, gate, rows);
+    if (reading === undefined && held && gate.opened && gate.rim === gate.accent && m.projectionInquiry)
+      return coveredAperture(m.shape,gate,rows,m.contour,m.inks);
+    return reading === held;
   });
 }
 export function recordPressure(

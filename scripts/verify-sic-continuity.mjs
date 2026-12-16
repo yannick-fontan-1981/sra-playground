@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { measureSharedCrossing } from './sic-shared-crossing-continuity.mjs';
 import { measureContextRoles } from './sic-context-roles-continuity.mjs';
-import { measureProjectionInquiry, measureRegressedCrossing, measureInheritedSupport, measureReviewedRelease } from './sic-projection-inquiry-continuity.mjs';
+import { measureProjectionInquiry, measureRegressedCrossing, measureInheritedSupport, measureReviewedRelease, measureDependentRelay } from './sic-projection-inquiry-continuity.mjs';
 import { requireExecutedPrefix } from './sic-continuity-contract.mjs';
 import { requirePassengerContinuity, passengerCeilings, passengerContinuity } from './sic-passenger-continuity-contract.mjs';
 import { requireCrossingContinuity, crossingCeilings, crossingContinuity } from './sic-crossing-continuity.mjs';
@@ -1072,7 +1072,7 @@ export function checkRun(run) {
   assert.ok(Array.isArray(tickets) && tickets.length > 0, 'Missing executed tickets');
   assert.equal(tickets.length, run.sic);
   assert.equal(tickets.length, run.issued);
-  const campaignLengths = { SB26: 8, FUIT: 6, EVAS: 6, SS11: 5, SS12: 4, SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
+  const campaignLengths = { SB26: 8, FUIT: 6, EVAS: 6, SS11: 5, SS12: 5, SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
   assert.equal(levels.length, code === 'SS10' ? 7 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
   if (code === 'WA30') {
     assert.equal(run.start, 1, 'WA30 must start at level one');
@@ -1446,7 +1446,7 @@ export function checkRun(run) {
       : code === 'SS04' ? measuredExchangeSeries(row.level, issued) : code === 'SS05' ? measuredCarrySeries(row.level, issued)
       : code === 'SS17' ? measureSharedCrossing(issued, continued)
       : code === 'DIMS' ? measureContextRoles(issued, continued)
-      : code === 'SS12' ? (row.level === 1 ? measureProjectionInquiry(issued, continued) : row.level === 2 ? measureRegressedCrossing(issued, continued) : row.level === 3 ? measureInheritedSupport(issued) : measureReviewedRelease(issued))
+      : code === 'SS12' ? (row.level === 1 ? measureProjectionInquiry(issued, continued) : row.level === 2 ? measureRegressedCrossing(issued, continued) : row.level === 3 ? measureInheritedSupport(issued) : row.level === 4 ? measureReviewedRelease(issued) : measureDependentRelay(issued, continued))
       : code === 'SS06' ? [measureActorComposition,measureJointActorTransfer,measureLinkedGateRelay,measureBypassWithStackedSupport,measureSharedPressureTransport,measureReleasedControlCrossing,measureBridgeToReflector,measureWeightedPlatformCrossing][row.level-1](issued)
       : code === 'SS07' ? row.level<=3?[measureDestinationSet,measureReflectorWithdrawal,measureLinkedReflectorAccess][row.level-1](issued)
         :row.level===8?measureHydraulicCrossing(issued)
@@ -1547,7 +1547,7 @@ export function continuityCohorts() {
       ['destination-set', 'SS07', '8', '180'],
       ['pressure-transfer', 'SS10', '7', '150'],
       ['exchange-access', 'SS11', '5', '240'],
-      ['projection-inquiry', 'SS12', '4', '240'],
+      ['projection-inquiry', 'SS12', '5', '240'],
       ['shared-crossing', 'SS17', '1', '240'],
       ['context-roles', 'DIMS', '1', '80'],
       ['marked-field', 'source:SIGN', '6', '98'],
