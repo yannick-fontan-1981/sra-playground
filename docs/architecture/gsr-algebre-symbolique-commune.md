@@ -117,6 +117,7 @@ Chaque ligne produit un résultat relisible indépendamment. Les fichiers propos
 | **[07 · Réécriture et apprentissage des procédures](../diagnostics/gsr-algebra/07/README.md)** | Après 06, seulement si des répétitions sont mesurées, représenter une suite de calculs par un arbre typé. Proposer une simplification justifiée ou une nouvelle combinaison de primitives. | Comparer les réponses, les preuves, les exceptions et le coût. Une simplification équivalente constitue une optimisation. Une procédure apprise exige en plus un problème inédit résolu sans fournir sa suite d’opérations. |
 | **[07B · Entrées et conditions d’application](../diagnostics/gsr-algebra/07b/README.md)** | Choisir les arguments et les conditions d’une procédure parmi les observations disponibles avant retour. | Mesurer séparément les gains, erreurs et abstentions par famille. Retirer chaque condition et les témoins utilisés, puis recalculer. |
 | **[07C · Exceptions et choix de procédure](../diagnostics/gsr-algebra/07c/README.md)** | Apprendre quand corriger une réponse, s’abstenir ou consulter une autre procédure. | Séparer les erreurs corrigées, les réponses perdues et les gains après abstention. Contrôler la dépendance à un seul jeu. |
+| **[GSA · La loi des cristaux](../diagnostics/gsr-algebra/universe-01/README.md)** | Induire une loi, la mettre à l’épreuve et planifier dans un labyrinthe révélé après le gel du modèle. | Départager deux mondes initialement indiscernables et résoudre le défi avec des commandes inédites. |
 
 ### Les trois premières contributions à préparer
 

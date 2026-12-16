@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSA · La loi des cristaux</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2eb;color:#192e33;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,94vw);margin:2.8vw auto 24px}header,nav,.bar,.actions,.metrics,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}.kicker,small,code,.tag{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+.kicker{text-transform:uppercase;color:#276f67}.wordmark{font:800 19px/1 system-ui;letter-spacing:-.05em;color:#192e33;border-right:1px solid #a3b0a9;padding-right:14px;margin-right:10px}
+h1,h2,p{margin:0}h1{font:500 clamp(32px,4vw,54px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:18px 0 10px}
+h2{font:500 clamp(25px,3vw,36px)/1.17 Georgia,serif;letter-spacing:-.03em;margin:9px 0 15px}
+p{max-width:68ch}p+p{margin-top:10px}.muted,footer{color:#4d6667}.sub{max-width:none;margin:0 0 24px}
+button{cursor:pointer;border:1px solid #b7c4bd;color:#193537;background:transparent;padding:10px 15px;border-radius:8px;font:650 14px system-ui}
+button:hover{border-color:#14887c}button.active,.primary{background:#12675f;color:white;border-color:#12675f}.primary:hover{background:#0b544f}button:disabled{opacity:.55;cursor:default}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px 0 14px}
+.track b{font-size:13px;padding:10px 0;border-top:3px solid #cfd3cb;color:#748381}
+.track .past{border-color:#5ba99c;color:#33645f}.track .now{border-color:#c55335;color:#a23823}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article,aside{border-radius:18px;padding:clamp(18px,2.6vw,32px);min-width:0}
+article{background:#fffefa;border:1px solid #deded5}aside{background:#122f36;color:#f3f4ed}aside .kicker{color:#92d6c7}
+aside .muted{color:#adcdcd}.crystal{display:block;width:100%;max-width:250px;margin:4px auto}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-top:1px solid #dce1db;padding:9px 0}
+aside .row{border-color:#36535a}.row strong{font-size:23px;line-height:1.2}
+.row.good{color:#90efc8}.row.bad{color:#efb6a5}.props{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.tag{border-radius:6px;padding:5px 9px;background:#28434b;color:#d7efee}.tag.hot{color:#182d31;background:#a3e4c6}
+.actions{margin-top:22px}.answer{padding:12px 14px;margin:16px 0;border-radius:9px;background:#e3f2e9;color:#154f46}
+.panel{padding:15px 0}.metrics{margin:20px 0;gap:28px}.metrics b{display:block;font-size:24px}.metrics span{font-size:13px}.board{display:block;max-width:420px;margin:auto;width:100%}
+.mini{width:40px;height:40px;display:inline-block;vertical-align:middle}
+.history .row{grid-template-columns:auto 1fr auto}.history small{font-size:11px}
+.script{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}.script code{border-radius:4px;padding:3px 5px;background:#e9ebe6}
+.script .done{background:#bce2d6}.script .next{background:#c45335;color:white}
+footer{font-size:13px;margin-top:18px}details{margin-top:12px}summary{cursor:pointer;font-weight:600}footer p{margin-top:9px;max-width:none}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.track b{font-size:11px}.track{margin-top:15px}nav{gap:6px}button{padding:9px 11px}.crystal{max-width:150px}main{margin-top:18px}article,aside{padding:18px}h1{margin-top:20px}.sub{margin-bottom:12px}}
+aside h2{font-size:27px}.crystal{max-width:188px}.params{margin:16px auto 0;font-size:14px}.params .row{padding:8px 0}.choice{display:inline-block;background:#edf2ef;padding:4px 10px;border-radius:5px;font-weight:650}
+@media(max-width:720px){.crystal{max-width:115px}nav button{padding:10px;font-size:13px}.row{padding:6px 0}}
+</style>
+<main>
+<header><div class="kicker"><span class="wordmark">GSA</span> Laboratoire 01</div>
+<nav><button id="a">Monde A</button><button id="b">Monde B</button><button id="c">Monde C</button><button id="random">Nouveau tirage ↗</button></nav></header>
+<h1>La loi des cristaux</h1>
+<p class="muted sub">Seize cristaux déplacent un mobile. GSA doit découvrir leur loi, puis trouver la sortie avec des cristaux jamais essayés.</p>
+<div class="track"><b>01 · Observer</b><b>02 · Départager</b><b>03 · Vérifier</b><b>04 · Résoudre</b></div>
+<div class="grid"><aside id="visual"></aside><article id="story" aria-live="polite">Calcul en cours…</article></div>
+<footer><div class="bar"><span id="run"></span><button id="export" disabled>Exporter la trace ↓</button></div>
+<details><summary>Ce que le moteur sait au départ</summary><p>Le lecteur reçoit quatre propriétés binaires par cristal et les positions du mobile. Il sait calculer une différence de coordonnées, chercher les conditions les plus simples et composer des déplacements. Il ignore quelles propriétés agissent et dans quel sens. Les murs et l’objectif lui sont communiqués après vérification de la loi.</p>
+<p>Le monde choisit deux propriétés et associe leurs quatre combinaisons aux directions par permutation. Le lecteur tourne dans un processus Web Worker dédié. Les boutons A et B reprennent deux mondes du banc d’essai. Le nouveau tirage change les cristaux, la loi et le labyrinthe. Tout est recalculé dans le navigateur, sans réseau.</p></details>
+</footer>
+</main>
+<script>/*BUNDLE*/</script>
+</html>
