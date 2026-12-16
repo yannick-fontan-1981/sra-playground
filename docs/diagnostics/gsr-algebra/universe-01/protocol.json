@@ -1,0 +1,9 @@
+{
+  "reference":"2e3fe75df2510d9330e125a5f8d31ad301cb86de",
+  "family":"16 controls with four public binary features. Any two features secretly determine a bijection to four unit vectors. All 6 x 24 laws included.",
+  "public":"Symbolic attributes and positions only. Initial survey of four diverse inputs, minimum-width deterministic conditions, a discriminating probe, measurements if incomplete, two precommitted fresh checks. Stop on disagreement.",
+  "challenge":"After the freeze, submit one entire plan on a new 11 by 11 perfect maze using only untried controls. Every position must agree. Independent distance from maze construction. No retries.",
+  "audit":"Verify all 16 effects in each world after play. Include all worlds in totals. Illustrate a matched pair with identical survey, probe and challenge controls, where swapping the plan causes immediate collision.",
+  "development":"test",
+  "evaluation":"New seed generated after freeze. Same maze and control order for all laws within each seed."
+}
