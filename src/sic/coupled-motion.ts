@@ -676,9 +676,11 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (contextual(proposal)) {
-        const matched = before.level_epoch === after.level_epoch && !!readRole(proposal, index, second);
+        const outcome = before.level_epoch === after.level_epoch && readRole(proposal, index, second);
+        const matched = !!outcome;
         return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
-          reason: matched ? 'observed_contextual_translation' : 'contextual_prediction_refuted' };
+          reason: !outcome ? 'contextual_prediction_refuted' : 'blocked' in outcome ? 'observed_contextual_obstruction'
+            : outcome.board.delivery && proposal.motions[index]?.change ? 'observed_contextual_switch' : 'observed_contextual_translation' };
       }
       if (isPressure(proposal)) {
         const { field } = proposal.pressure, step = proposal.pressureSteps[index];

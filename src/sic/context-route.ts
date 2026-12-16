@@ -17,6 +17,8 @@ import {
 } from './context-board.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { planDelivery } from './context-delivery.ts';
+import type { AccessDiagnosis } from './access-diagnosis.ts';
 
 export type RoleStudy = {
   epoch: number;
@@ -28,6 +30,8 @@ export type RoleStudy = {
   pushes: number[];
   selected?: string;
   stopped?: boolean;
+  diagnosis?: AccessDiagnosis;
+  blocked?: Record<string, number[]>;
 };
 type Step = { input: string; axis?: number; change?: boolean; probe?: boolean; push?: boolean };
 export type RoleProposal = NativeProposal & { contextual: RoleStudy; needId: string; motions: Step[] };
@@ -74,6 +78,10 @@ export function readRole(p: RoleProposal, i: number, rows: NativeRows) {
     const moved = advance(b, { actor: b.active, axis });
     return moved && confirms(moved, rows) ? [{ board: moved, axis }] : [];
   });
+  if (b.delivery && !outcomes.length && confirms(b, rows)) {
+    const blocked = relayAxes.filter((axis) => !advance(b, { actor: b.active, axis }));
+    if (blocked.length) return { board: b, axis: undefined, blocked };
+  }
   return outcomes.length === 1 ? outcomes[0] : undefined;
 }
 
@@ -96,10 +104,26 @@ export function recordRole(
     (t.probe && Object.values(study.controls).includes(result.axis!))
   )
     return { ...p.contextual, stopped: true };
-  const controls = t.probe ? { ...study.controls, [t.input]: result.axis! } : study.controls;
+  if (
+    t.probe &&
+    result.axis !== undefined &&
+    study.blocked?.[t.input] &&
+    !study.blocked[t.input]!.includes(result.axis)
+  )
+    return { ...study, stopped: true };
+  const controls =
+    t.probe && result.axis !== undefined ? { ...study.controls, [t.input]: result.axis } : study.controls;
+  const blocked =
+    'blocked' in result && Array.isArray(result.blocked)
+      ? {
+          ...study.blocked,
+          [t.input]: result.blocked.filter((axis: number) => !Object.values(controls).includes(axis)),
+        }
+      : study.blocked;
   return {
     ...study,
     controls,
+    ...(blocked ? { blocked } : {}),
     board: result.board,
     ref: after.observation_ref,
     path: t.change ? study.path : t.probe ? [] : study.path.slice(1),
@@ -148,18 +172,27 @@ export async function proposeRole(
   }
   if (study.stopped || study.ref !== ref || !confirms(study.board, rows)) return null;
   let b = study.board;
-  const path = study.path.length ? study.path : await connectRoles(b, execution);
+  const delivery = !study.path.length && b.delivery ? await planDelivery(b, execution) : undefined;
+  const path = study.path.length ? study.path : delivery ? delivery.steps : await connectRoles(b, execution);
+  if (delivery) study = { ...study, diagnosis: delivery.diagnosis };
   if (!path?.length || execution?.signal?.aborted) return null;
   const probes = directions.filter((d) => !study!.controls[d]);
   const changes = path.filter((s, i) => s.actor !== (path[i - 1]?.actor ?? b.active)).length;
   if (path.length + changes + probes.length > remaining) return null;
   const motions: Step[] = [];
-  if (probes.length) motions.push({ input: probes[0]!, probe: true });
+  const untested = probes.filter((d) => !study!.blocked?.[d]);
+  if (untested.length) motions.push({ input: untested[0]!, probe: true });
   else if (path[0]!.actor !== b.active) motions.push({ input: study.selected ?? switches[0]!, change: true });
   else
     for (const intent of path.slice(0, maximumCommittedActions)) {
       if (intent.actor !== b.active) break;
       const input = directions.find((key) => study!.controls[key] === intent.axis);
+      if (!input && b.delivery && !motions.length) {
+        const possible = probes.filter((k) => study!.blocked?.[k]?.includes(intent.axis));
+        if (possible.length === 1) motions.push({ input: possible[0]!, probe: true });
+        break;
+      }
+      if (!input && motions.length) break;
       const next = advance(b, intent);
       if (!input || !next) return null;
       const push = b.cells[b.positions[b.active]! + intent.axis] === b.grid.roles[b.active]!.load;
@@ -182,13 +215,19 @@ export async function proposeRole(
     scope: ref.split(':revision:', 1)[0]!,
     subjects: ['mobile_material', 'conditional_access'],
     parentObjective: parent,
-    satisfactionContract: 'official_progress_after_joint_arrival',
+    satisfactionContract: b.delivery
+      ? 'official_progress_after_delivery'
+      : 'official_progress_after_joint_arrival',
   };
   const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
   const id = 'role-motion:' + need.id;
   const label = probe
     ? 'Measure which token responds and in which direction'
-    : 'Move a shared material to connect the other route';
+    : b.delivery
+      ? study.diagnosis?.kind === 'interference' && path[0]!.actor !== b.delivery.owner
+        ? 'Clear the obstruction on the projected delivery route'
+        : 'Deliver the material and reach the associated mark'
+      : 'Move a shared material to connect the other route';
   const actions = motions.map((t) => ({ action_ref: t.input, data: {} }));
   return {
     status: 'proposed',

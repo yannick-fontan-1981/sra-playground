@@ -2,6 +2,7 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeRows, NativeExecution } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayAxes, type RelayState, type RelayModel } from './observed-relay-plan.ts';
 import { uniqueConnector } from './motion-subjects.ts';
+import { advanceDelivery, confirmsDelivery, readDelivery, type Delivery } from './context-delivery.ts';
 
 type Material = {
   ink: number;
@@ -11,7 +12,13 @@ type Material = {
   cue: 'key' | 'neighborhood' | 'both';
 };
 type Grid = { pitch: number; left: number; top: number; tip: number; roles: Material[] };
-export type Board = { grid: Grid; cells: Record<number, number>; positions: number[]; active: number };
+export type Board = {
+  grid: Grid;
+  cells: Record<number, number>;
+  positions: number[];
+  active: number;
+  delivery?: Delivery;
+};
 export const directions = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'];
 type Piece = { x: number; y: number; ink: number; size: number; marked: boolean };
 const cell = (x: number, y: number) => x + 64 * y;
@@ -88,6 +95,7 @@ function surface(rows: NativeRows, g: Grid, position: number, goal: number) {
 // lattice. Neither position, handedness nor absolute colors are identifiers.
 export function readBoard(rows: NativeRows): Board | undefined {
   const squares: Piece[] = [];
+  const rounded: Piece[] = [];
   for (const {
     bbox: [x, y, r, b],
     area,
@@ -96,6 +104,8 @@ export function readBoard(rows: NativeRows): Board | undefined {
     const size = r - x + 1;
     if (size >= 3 && size === b - y + 1 && size * size - area <= 1)
       squares.push({ x, y, size, ink: color, marked: area !== size * size });
+    if (size >= 5 && size % 2 === 1 && size === b - y + 1 && size * size - area === 5)
+      rounded.push({ x, y, size, ink: color, marked: true });
   }
   if (squares.length > 64) return;
   const boards: Board[] = [];
@@ -178,6 +188,7 @@ export function readBoard(rows: NativeRows): Board | undefined {
     });
     boards.push({ grid, cells, positions, active });
   }
+  if (!boards.length && rounded.length && rounded.length <= 8) return readDelivery(rows, squares, rounded);
   return only(boards);
 }
 
@@ -230,6 +241,7 @@ async function route(b: Board, actor: number, deliver: number | undefined, execu
 export function advance(b: Board, { actor, axis }: Intent): Board | undefined {
   const role = b.grid.roles[actor];
   if (!role || !relayAxes.includes(axis)) return;
+  if (b.delivery) return advanceDelivery(b, { actor, axis });
   const target = b.positions[actor]! + axis,
     beyond = target + axis;
   if (b.positions.includes(target)) return;
@@ -268,6 +280,7 @@ export async function connectRoles(b: Board, execution?: NativeExecution) {
 }
 
 export function confirms(b: Board, rows: NativeRows) {
+  if (b.delivery) return confirmsDelivery(b, rows);
   const g = b.grid,
     q = g.pitch,
     mid = q >> 1;
