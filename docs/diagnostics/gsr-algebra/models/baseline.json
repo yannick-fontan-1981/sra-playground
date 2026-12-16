@@ -1,0 +1,298 @@
+{
+  "SS15": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 41,
+    "authority": 41,
+    "levels": 1,
+    "reason": "target_levels_completed",
+    "trace": "00ae80166c0359ffd6e10c39ca527350a84a5665c09cdb97236dda6af2a6e7cf",
+    "decisions": {
+      "compare_visible_motion_hypotheses": 4,
+      "bring_actors_to_joint_destinations": 37
+    },
+    "motion": {
+      "reviews": 36,
+      "rivals": 18,
+      "disagreement": 3,
+      "uniqueMatch": 2,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": 2
+    }
+  },
+  "SS13": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 49,
+    "authority": 49,
+    "levels": 1,
+    "reason": "target_levels_completed",
+    "trace": "787fc6ba65b4d5f591b1a14e90fb8bdf00a1b0d00d5581c00bc1a68304d6f981",
+    "decisions": {
+      "compare_visible_motion_hypotheses": 8,
+      "bring_actors_to_joint_destinations": 41
+    },
+    "motion": {
+      "reviews": 44,
+      "rivals": 12,
+      "disagreement": 8,
+      "uniqueMatch": 6,
+      "noMatch": 1,
+      "firstMiss": 5,
+      "later": 1,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": 1
+    }
+  },
+  "SS18": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 41,
+    "authority": 41,
+    "levels": 1,
+    "reason": "target_levels_completed",
+    "trace": "808b2260bd8b98e7180ac535d7e8c2a34bf58418660bc51bcfaaaa05efb12d7e",
+    "decisions": {
+      "compare_visible_motion_hypotheses": 8,
+      "bring_actors_to_joint_destinations": 33
+    },
+    "motion": {
+      "reviews": 35,
+      "rivals": 11,
+      "disagreement": 8,
+      "uniqueMatch": 3,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": 1
+    }
+  },
+  "SS12": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "3548bc46a343fd17977b9a158b72725f24f884cbcbb894d05d979c9c83f80e57",
+    "decisions": {
+      "calibrate_actor_action": 6,
+      "approach_a_visible_transfer_alignment": 115,
+      "test_reachable_object_contact": 94,
+      "contrast_capacity_at_a_row_of_objects": 5,
+      "test_reachable_pressure_composition": 3,
+      "test_observed_object_interaction": 11,
+      "test_reachable_object_composition": 6
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  },
+  "SS16": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "b56fae6cee5892cf2df81c27e256a7c249b7071d637b873c8eda34f2d0e455b1",
+    "decisions": {
+      "calibrate_actor_action": 5,
+      "compose_object_with_stationary_mark": 22,
+      "test_displacement_on_withdrawal": 1,
+      "contrast_capacity_at_a_row_of_objects": 11,
+      "test_reachable_object_contact": 60,
+      "test_reachable_chain_composition": 6,
+      "test_reachable_pressure_composition": 9,
+      "test_observed_object_interaction": 113,
+      "compare_element_responses": 1,
+      "restore_reference_for_element_tests": 1,
+      "test_reachable_object_composition": 11
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  },
+  "SS21": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "6f08bfc1593602cc87dadaa6edc91c3ed5b92af3131e27e18ebd3f0d5152a258",
+    "decisions": {
+      "calibrate_actor_action": 4,
+      "compose_object_with_stationary_mark": 5,
+      "approach_a_visible_transfer_alignment": 57,
+      "verify_visible_transport_destination": 10,
+      "test_reachable_object_contact": 70,
+      "compare_element_responses": 4,
+      "restore_reference_for_element_tests": 69,
+      "test_unmeasured_command_near_object": 2,
+      "test_displacement_on_withdrawal": 1,
+      "test_observed_object_interaction": 12,
+      "contrast_capacity_at_a_row_of_objects": 1,
+      "test_reachable_pressure_composition": 5
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  },
+  "SS22": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "fbfe869f8f7fef673d17ca60eb6703897f706a323ea0d9d4fe92ecb8c3789b4b",
+    "decisions": {
+      "calibrate_actor_action": 4,
+      "test_reachable_object_composition": 9,
+      "test_displacement_on_withdrawal": 1,
+      "contrast_capacity_at_a_row_of_objects": 78,
+      "compose_object_with_stationary_mark": 3,
+      "test_reachable_object_contact": 58,
+      "approach_a_visible_transfer_alignment": 17,
+      "test_reachable_chain_composition": 2,
+      "test_reachable_pressure_composition": 15,
+      "test_observed_object_interaction": 37,
+      "verify_remote_exchange_reversal": 1,
+      "compare_element_responses": 5,
+      "restore_reference_for_element_tests": 1,
+      "verify_visible_transport_destination": 9
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  },
+  "SS23": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 240,
+    "authority": 240,
+    "levels": 0,
+    "reason": "session_action_budget",
+    "trace": "d51aac97259d6d41d1aa6a0535df905a03030822de5ab9a90e8c46ec14cc630c",
+    "decisions": {
+      "calibrate_actor_action": 4,
+      "bring_actor_to_unoccupied_destination": 120,
+      "verify_transfer_of_control": 1,
+      "test_complete_destination_arrangement": 18,
+      "test_reachable_pressure_composition": 11,
+      "test_effect_to_open_observed_access": 43,
+      "approach_a_visible_transfer_alignment": 23,
+      "compare_element_responses": 5,
+      "restore_reference_for_element_tests": 3,
+      "test_observed_object_interaction": 3,
+      "test_reachable_object_composition": 1,
+      "contrast_capacity_at_a_row_of_objects": 5,
+      "test_reachable_object_contact": 3
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  },
+  "HDLE": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 82,
+    "authority": 82,
+    "levels": 1,
+    "reason": "target_levels_completed",
+    "trace": "1f4518a92f85dca1fab152458a4fa9c1b4e97f7b85a65e834471ddeb6298700b",
+    "decisions": {
+      "bring_objects_to_matching_outlines": 74,
+      "compare_contact_motion": 8
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  },
+  "PRSM": {
+    "mode": "sic",
+    "target": 1,
+    "actions": 4,
+    "authority": 4,
+    "levels": 1,
+    "reason": "target_levels_completed",
+    "trace": "ce0301c6b1b8211c894818fc9adfa74adffdc9011aba306aaffd7452ba1a71c0",
+    "decisions": {
+      "sic_measure_and_match": 4
+    },
+    "motion": {
+      "reviews": 0,
+      "rivals": 0,
+      "disagreement": 0,
+      "uniqueMatch": 0,
+      "noMatch": 0,
+      "firstMiss": null,
+      "later": 0,
+      "recalculated": 0,
+      "noneKept": 0,
+      "firstSplit": null
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "SS12": {
+    "actors": 2,
+    "destinations": 2,
+    "gates": 1,
+    "readBoard": false,
+    "returnLine": 60,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS14": {
+    "actors": 2,
+    "destinations": 2,
+    "gates": 0,
+    "readBoard": true,
+    "returnLine": null,
+    "selectedExperiment": false,
+    "plain": false
+  },
+  "SS16": {
+    "actors": 3,
+    "destinations": 3,
+    "gates": 1,
+    "readBoard": false,
+    "returnLine": 60,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS17": {
+    "actors": 3,
+    "destinations": 3,
+    "gates": 1,
+    "readBoard": false,
+    "returnLine": 60,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS18": {
+    "actors": 3,
+    "destinations": 3,
+    "gates": 0,
+    "readBoard": true,
+    "returnLine": null,
+    "selectedExperiment": false,
+    "plain": true
+  },
+  "SS19": {
+    "actors": 2,
+    "destinations": 0,
+    "gates": 2,
+    "readBoard": false,
+    "returnLine": 50,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS20": {
+    "actors": 3,
+    "destinations": 3,
+    "gates": 3,
+    "readBoard": false,
+    "returnLine": 60,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS21": {
+    "actors": 4,
+    "destinations": 4,
+    "gates": 6,
+    "readBoard": false,
+    "returnLine": 60,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS22": {
+    "actors": 4,
+    "destinations": 4,
+    "gates": 4,
+    "readBoard": false,
+    "returnLine": 60,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS23": {
+    "actors": 4,
+    "destinations": 4,
+    "gates": 1,
+    "readBoard": false,
+    "returnLine": 60,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS24": {
+    "actors": 3,
+    "destinations": 1,
+    "gates": 2,
+    "readBoard": false,
+    "returnLine": 50,
+    "selectedExperiment": false,
+    "plain": null
+  },
+  "SS25": {
+    "actors": 3,
+    "destinations": 1,
+    "gates": 1,
+    "readBoard": false,
+    "returnLine": 50,
+    "selectedExperiment": false,
+    "plain": null
+  }
+}
