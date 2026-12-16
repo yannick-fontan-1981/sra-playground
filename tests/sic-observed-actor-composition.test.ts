@@ -884,13 +884,60 @@ test('invalidates the exact choice that unexpectedly consumed a movable load', a
   assert.deepEqual(result,{matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss});
   await family.record(observation,after,command,packet.frame_rows,rows,offer,0,[]);
   assert.equal(family.requestedStopReason!(after),sicObservedUnplannedMaterialLoss);
-  const recovered=family.stateAfterActionUndo!(checkpoint);
+  const recovered=family.stateAfterActionUndo!(checkpoint,{
+    cause:sicObservedUnplannedMaterialLoss, observed:after,
+    restored:await measureNativeObservation(packet,2,'actor-fixture'),
+  });
   assert.ok(recovered);
   family.restore(recovered);
   assert.equal((await family.before(offer,0,packet,observation)).admitted,false);
   assert.equal(family.requestedStopReason!(observation),null);
   assert.deepEqual(family.state().transfer,checkpoint.transfer);
 });
+
+for (const {pitch, inks, controls, shift} of [
+  {pitch:3, inks:[9,10], controls:directions, shift:0},
+  {pitch:5, inks:[11,9], controls:permuted, shift:1},
+]) {
+  test('an invalidated selection rules out only the same contact setup at pitch '+pitch, async () => {
+    const learned = await study(habitat(pitch,inks,controls,'activation'),inks[1]!);
+    const family = createObservedActorComposition();
+    family.restore(learned.state);
+    // Switching control hides the selected actor's adjacent mark. The
+    // original image returns after two successful changes of control.
+    let other = false;
+    const game = habitat(pitch,inks,controls,'activation',{
+      level:2, hideGoals:true, loadPositions:[], offset:[shift,0],
+      objects:[
+        {cell:[3+shift,7],paint:()=>other?2:13},
+        {cell:[3+shift,3],paint:()=>other?14:2},
+      ],
+    });
+    let first: string | undefined, original: string | undefined;
+    for (let i=0;i<2;i++) {
+      const before = await game.observed();
+      const plan = await family.propose(before.observation,before.packet.frame_rows,[],40-i);
+      assert.ok(plan?.offer.test && plan.offer.steps[1]?.contact);
+      assert.equal(plan.actions.length,1);
+      const click = plan.actions[0]!;
+      assert.equal(click.action_ref,'ACTION6');
+      assert.equal(plan.steps[0]!.select,inks[1-i]);
+      assert.ok((await family.before(plan,0,before.packet,before.observation)).admitted);
+      first ??= plan.offer.test;
+      original ??= before.observation.frame_hash;
+      game.perform(click);
+      other = !other;
+      const after = await game.observed();
+      await family.record(before.observation,after.observation,click,before.packet.frame_rows,after.packet.frame_rows,plan,0,[]);
+      assert.ok(!family.state().guarded.includes(plan.offer.test));
+    }
+    const repeated = await game.observed();
+    assert.equal(repeated.observation.frame_hash,original);
+    const next = await family.propose(repeated.observation,repeated.packet.frame_rows,[],38);
+    assert.ok(next?.offer.test && next.offer.steps.at(-1)?.contact);
+    assert.notEqual(next.offer.test,first);
+  });
+}
 
 test('tests each visible object instance with no mirror, pressure control or known objective', async () => {
   const learned=await study(habitat(3,[9,10],directions,'activation'),10);

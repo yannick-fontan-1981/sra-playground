@@ -3756,6 +3756,9 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
           const probeLanding=landing?{cell:landing,glyph:tileKey(tile)}:undefined;
           const test=JSON.stringify(['object_interaction',object.cell,object.glyph,actor.ink,stance,ref,probeLanding?.glyph??null]);
           if(h.guarded.includes(test))continue;
+          // A previous switch on this image invalidated the proposed contact.
+          // The contact itself is still untested and may be valid in a different pose.
+          if(actor.ink!==scene.active.ink&&h.guarded.includes(selectionSetupKey(o,test)))continue;
           const contact={action:command(ref),actor:actor.ink,from:stance,contact:object.cell,tile:object.glyph,
             ...(probeLanding?{probeLanding}:{})};
           if(refutedMovement(scene,h,contact))continue;
