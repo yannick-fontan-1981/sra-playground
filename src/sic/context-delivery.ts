@@ -1,3 +1,4 @@
+import { permitted } from './context-material.ts';
 import { pushAssignment, pushDistances } from './push-assignment.ts';
 import type { NativeRows, NativeExecution } from '../logos-engine/v6-native-types.ts';
 import type { Board, Intent } from './context-board.ts';
@@ -42,14 +43,23 @@ function matches(p: number[], background: number, mask: number[], ink: number) {
   return p.every((v, i) => v === (mask.includes(i) ? ink : background));
 }
 
-// A two-band key relates a token, a movable material and the surfaces
+function bands(stripes: (number | undefined)[]) {
+  const q = stripes.length;
+  if (!q || stripes.some((v) => v === undefined)) return;
+  const colors = (stripes as number[]).filter((v, i) => stripes[i - 1] !== v);
+  if (q % colors.length !== 0 || stripes.some((c, j) => c !== colors[Math.floor((j * colors.length) / q)]))
+    return;
+  return colors;
+}
+
+// An oriented key relates a token, movable materials and the surfaces
 // that can be traversed. Infer its orientation, not its screen location.
 export function keyFor(
   rows: NativeRows,
   pieces: Piece[],
   ink: number,
   marked: boolean,
-  expected?: { axis: number; floor: number },
+  expected?: { axis: number; floor?: number; multiple?: boolean },
 ) {
   const readings = [];
   for (const a of pieces.filter((p) => p.ink === ink && p.marked === marked && p.size % 2 === 0)) {
@@ -60,8 +70,27 @@ export function keyFor(
       [0, 1],
       [0, -1],
     ] as const) {
-      const b = pieces.find((p) => p.x === a.x + x * q && p.y === a.y + y * q && p.size === q && !p.marked);
-      if (!b) continue;
+      const bx = a.x + x * q,
+        by = a.y + y * q;
+      const chip = pieces.find((p) => p.x === bx && p.y === by && p.size === q && !p.marked);
+      const columns =
+        expected?.multiple && !chip
+          ? Array.from({ length: q }, (_, j) => {
+              const colors = new Set<number | undefined>();
+              for (let i = 0; i < q; i++) {
+                const shift = x + y > 0 ? j : q - 1 - j;
+                colors.add(
+                  rows[by + Math.abs(x) * i + Math.abs(y) * shift]?.[
+                    bx + Math.abs(y) * i + Math.abs(x) * shift
+                  ],
+                );
+              }
+              return only([...colors]);
+            })
+          : [];
+      const loads = chip ? [chip.ink] : bands(columns);
+      if (!loads?.length || (!chip && loads.length === 1)) continue;
+      const b = { x: bx, y: by, ink: loads[0]! };
       for (const sign of [1, -1]) {
         const stripes = Array.from({ length: q }, (_, j) => {
           const colors = new Set<number | undefined>();
@@ -75,23 +104,19 @@ export function keyFor(
               );
           return only([...colors]);
         });
-        if (stripes.some((v) => v === undefined)) continue;
-        const surfaces = (stripes as number[]).filter((v, i) => stripes[i - 1] !== v);
-        if (
-          q % surfaces.length !== 0 ||
-          stripes.some((c, j) => c !== surfaces[Math.floor((j * surfaces.length) / q)])
-        )
-          continue;
+        const surfaces = bands(stripes);
+        if (!surfaces) continue;
         const [floor, peer] = surfaces;
         if (
           floor !== undefined &&
           peer !== undefined &&
-          new Set([...surfaces, ink, b.ink]).size === surfaces.length + 2
+          new Set([...surfaces, ink, ...loads]).size === surfaces.length + loads.length + 1
         )
           readings.push({
             floor,
             peer,
             surfaces,
+            loads,
             load: b.ink,
             order: sign * (Math.abs(x) * a.y + Math.abs(y) * a.x),
             axis: x ? sign : sign * 64,
@@ -100,7 +125,11 @@ export function keyFor(
     }
   }
   return only(
-    !expected ? readings : readings.filter((t) => t.axis === expected.axis && t.floor === expected.floor),
+    !expected
+      ? readings
+      : readings.filter(
+          (t) => t.axis === expected.axis && (expected.floor === undefined || t.floor === expected.floor),
+        ),
   );
 }
 
@@ -290,8 +319,6 @@ export function exposeGround(before: Board, expected: Board, rows: NativeRows): 
   return confirmsDelivery(revised, rows) ? revised : undefined;
 }
 
-const permitted = (role: Board['grid']['roles'][number], color: number | undefined) =>
-  color !== undefined && (role.floor === color || role.pass === color || !!role.surfaces?.includes(color));
 const walkable = (b: Board, actor: number, n: number) => permitted(b.grid.roles[actor]!, b.cells[n]);
 export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | undefined {
   const target = b.positions[actor]! + axis,

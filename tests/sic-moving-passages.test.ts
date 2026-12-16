@@ -34,6 +34,20 @@ function crossing(turn: boolean, gap: number) {
   const board: Board = { grid: { roles, pitch: 3, left: 0, top: 0, tip: 0 }, positions, active: 0, cells };
   return { board, gate: n(4, 1 + gap), hole, load };
 }
+test('a carrier may finish to the side after the last required crossing', async () => {
+  const { board } = crossing(false, 2);
+  const driver = board.grid.roles[0]!;
+  driver.goal += 1;
+  board.cells[driver.goal] = driver.floor;
+  const route = await connectRoles(board);
+  assert.ok(route?.length);
+  assert.deepEqual(route.at(-1), { actor: 0, axis: 1 });
+  const final = route.reduce((pose, t) => advance(pose, t)!, board);
+  assert.deepEqual(
+    final.positions,
+    board.grid.roles.map((r) => r.goal),
+  );
+});
 for (const [turn, gap] of [
   [true, 4],
   [false, 2],

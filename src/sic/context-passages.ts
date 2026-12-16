@@ -1,3 +1,4 @@
+import { permitted, pushable } from './context-material.ts';
 import type { NativeExecution } from '../logos-engine/v6-native-types.ts';
 import type { Board, Intent } from './context-board.ts';
 import { findRelayPlan, relayAxes, type RelayState } from './observed-relay-plan.ts';
@@ -21,11 +22,11 @@ function schedule(b: Board, driver: number, path: number[]) {
     engine = roles[driver]!;
   const reserve = new Set(path);
   const stops: Stop[][] = path.map(() => []);
-  const gaps = path.slice(1).filter((n) => b.cells[n] !== engine.floor && b.cells[n] !== engine.pass);
+  const gaps = path.slice(1).filter((n) => !permitted(engine, b.cells[n]));
   const supplier = new Map<number, number>();
   for (const n of gaps) {
     const eligible = roles.flatMap((r, i) =>
-      i !== driver && r.floor === b.cells[n] && r.load === engine.floor ? [i] : [],
+      i !== driver && r.floor === b.cells[n] && pushable(r, engine.floor) ? [i] : [],
     );
     if (eligible.length !== 1) return;
     supplier.set(n, eligible[0]!);
@@ -39,7 +40,7 @@ function schedule(b: Board, driver: number, path: number[]) {
         .map(Number)
         .filter((n) =>
           !reserve.has(n)
-            ? b.cells[n] === r.floor || b.cells[n] === r.load
+            ? permitted(r, b.cells[n]) || pushable(r, b.cells[n])
             : b.cells[n] === engine.pass || supplier.get(n) === i || n === path[0],
         ),
     );
@@ -62,6 +63,7 @@ function schedule(b: Board, driver: number, path: number[]) {
         : relayAxes.map((d) => path[k]! + d).filter((n) => far.has(n) && !reserve.has(n));
       if (!goals.length && !due.length) return;
       stops[k]!.push({ actor: i, goals, supply: due });
+      if (last && due.length) stops[k]!.push({ actor: i, goals, supply: [] });
     }
   }
   return stops;
@@ -84,11 +86,11 @@ async function prepare(
         (n) =>
           (!reserve.has(n) || n === dp || supply.includes(n)) &&
           (!b.positions.includes(n) || n === origin) &&
-          (b.cells[n] === role.floor || b.cells[n] === role.load || b.cells[n] === role.pass),
+          (permitted(role, b.cells[n]) || pushable(role, b.cells[n])),
       ),
   );
   const region = reachable(floor, origin);
-  const loads = [...region].filter((n) => b.cells[n] === role.load);
+  const loads = [...region].filter((n) => pushable(role, b.cells[n]));
   if (supply.some((n) => !region.has(n)) || (!goals.some((n) => region.has(n)) && !supply.length)) return;
   const model = {
     floor: region,
@@ -149,15 +151,19 @@ export async function planMovingPassages(initial: Board, advance: Stepper, execu
   for (const [actor, role] of initial.grid.roles.entries()) {
     if (role.pass === undefined) continue;
     const start = initial.positions[actor]!;
+    const delta = role.goal - start;
+    const projected = (d: number) =>
+      Math.abs(d) === 64 ? ((role.goal >> 6) - (start >> 6)) * 64 : (role.goal % 64) - (start % 64);
     const axis = relayAxes.find(
       (d) =>
         initial.cells[start + d] === role.load &&
-        (role.goal - start) / d > 0 &&
-        Number.isInteger((role.goal - start) / d) &&
-        Math.abs((role.goal - start) / d) < 64,
+        projected(d) / d > 0 &&
+        (delta === projected(d) || relayAxes.includes(delta - projected(d))),
     );
     if (!axis) continue;
-    const path = Array.from({ length: (role.goal - start) / axis + 1 }, (_, i) => start + (i + 1) * axis);
+    const distance = projected(axis),
+      finish = delta - distance;
+    const path = Array.from({ length: distance / axis + 1 }, (_, i) => start + (i + 1) * axis);
     if (path.some((n) => initial.cells[n] === undefined)) continue;
     const stages = schedule(initial, actor, path);
     if (!stages) continue;
@@ -183,6 +189,7 @@ export async function planMovingPassages(initial: Board, advance: Stepper, execu
         if (!trySteps(subplan)) return;
       }
     }
+    if (finish && !trySteps([{ actor, axis: finish }])) return;
     if (state.grid.roles.every((r, i) => state.positions[i] === r.goal)) return steps;
   }
 }

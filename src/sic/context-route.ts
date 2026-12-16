@@ -5,6 +5,7 @@ import type {
   NativeProposal,
   NativeRows,
 } from '../logos-engine/v6-native-types.ts';
+import { pushable } from './context-material.ts';
 import { relayAxes } from './observed-relay-plan.ts';
 import {
   advance,
@@ -229,7 +230,7 @@ export async function proposeRole(
       if (!input && motions.length) break;
       const next = advance(b, intent);
       if (!input || !next) return null;
-      const push = b.cells[b.positions[b.active]! + intent.axis] === b.grid.roles[b.active]!.load;
+      const push = pushable(b.grid.roles[b.active]!, b.cells[b.positions[b.active]! + intent.axis]);
       if (push && !study.pushes.includes(b.active) && motions.length) break;
       motions.push({ input, axis: intent.axis, push });
       b = next;

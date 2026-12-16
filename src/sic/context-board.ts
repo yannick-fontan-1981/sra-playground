@@ -1,3 +1,4 @@
+import { permitted, pushable } from './context-material.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeRows, NativeExecution } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayAxes, type RelayState, type RelayModel } from './observed-relay-plan.ts';
@@ -18,6 +19,7 @@ type Material = {
   goal: number;
   pass?: number;
   surfaces?: number[];
+  loads?: number[];
   order?: number;
   cue: 'key' | 'neighborhood' | 'both';
 };
@@ -125,6 +127,7 @@ export function readBoard(rows: NativeRows): Board | undefined {
       mid = pitch >> 1,
       tip = rows[cursor.y + mid]![cursor.x + mid]!;
     if (tip === cursor.ink) continue;
+    const anchor = keyFor(rows, squares, cursor.ink, true);
     const grid: Grid = { pitch, tip, left: cursor.x % pitch, top: cursor.y % pitch, roles: [] };
     const positions: number[] = [],
       cells: Record<number, number> = {};
@@ -157,9 +160,22 @@ export function readBoard(rows: NativeRows): Board | undefined {
       }
       const goal = only(marks);
       if (goal === undefined) continue;
-      const band = keyFor(rows, squares, token.ink, token.marked);
+      const band = keyFor(
+        rows,
+        squares,
+        token.ink,
+        token.marked,
+        anchor ? { axis: anchor.axis, multiple: true } : undefined,
+      );
       const key = band
-          ? { floor: band.floor, load: band.load, pass: band.peer, order: band.order }
+          ? {
+              floor: band.floor,
+              load: band.load,
+              pass: band.peer,
+              order: band.order,
+              ...(band.loads.length > 1 ? { loads: band.loads } : {}),
+              ...(band.surfaces.length > 2 ? { surfaces: band.surfaces } : {}),
+            }
           : colorKey(rows, squares, token),
         local = surface(rows, grid, position, goal);
       if (key && local && (key.floor !== local.floor || key.load !== local.load)) {
@@ -204,10 +220,7 @@ export function readBoard(rows: NativeRows): Board | undefined {
     }
     for (const n of lattice(rows, grid)) {
       const color = inkAt(rows, grid, n);
-      if (
-        color !== undefined &&
-        grid.roles.some((r) => color === r.floor || color === r.load || color === r.pass)
-      )
+      if (color !== undefined && grid.roles.some((r) => permitted(r, color) || pushable(r, color)))
         cells[n] = color;
     }
     grid.roles.forEach((r, i) => {
@@ -276,16 +289,15 @@ export function advance(b: Board, { actor, axis }: Intent): Board | undefined {
   const cells = { ...b.cells },
     positions = b.positions.slice();
   let under = b.under;
-  const walkable = (n: number) =>
-    cells[n] !== undefined && (cells[n] === role.floor || cells[n] === role.pass);
-  if (cells[target] === role.load) {
+  const walkable = (n: number) => permitted(role, cells[n]);
+  if (pushable(role, cells[target])) {
     if (!walkable(beyond) || positions.includes(beyond)) return;
     if (role.pass !== undefined) {
       under = { ...b.under, [beyond]: cells[beyond]! };
       delete under[target];
     }
+    cells[beyond] = cells[target]!;
     cells[target] = b.under?.[target] ?? role.floor;
-    cells[beyond] = role.load;
   } else if (!walkable(target)) return;
   positions[actor] = target;
   return { ...b, cells, positions, active: actor, ...(under ? { under } : {}) };
