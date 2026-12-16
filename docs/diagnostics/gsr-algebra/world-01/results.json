@@ -1,0 +1,319 @@
+{
+  "runs": {
+    "open": {
+      "code": "SS18",
+      "reason": "session_action_budget",
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "series": [
+        8,
+        3,
+        11,
+        2,
+        2,
+        2,
+        10,
+        3,
+        2,
+        9,
+        7,
+        2,
+        2,
+        3,
+        2
+      ],
+      "trace": "0577d82b0aec3242fac54b0902127c1e1cb0b68441e574c63bdf16e3199ddd6a",
+      "levelsDetail": [
+        {
+          "level": 1,
+          "won": false,
+          "actions": 240,
+          "activeMs": 101291,
+          "budget": {
+            "actions": 240,
+            "activeTimeMs": 426000,
+            "source": "RS-04 SS12-25 cap",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "0577d82b0aec3242fac54b0902127c1e1cb0b68441e574c63bdf16e3199ddd6a"
+        }
+      ],
+      "reference": "fb6e1f220edb19ebff5625939fc69d9df9baad34a184c94941bd88fbadb16145"
+    },
+    "path": {
+      "code": "SS18",
+      "reason": "level_action_budget",
+      "levels": 1,
+      "actions": 281,
+      "authority": 281,
+      "series": [
+        6,
+        2,
+        6,
+        2,
+        11,
+        4,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "trace": "d150d564421773392280701c402daea93ca9faa9d30253c0faf6d1e2185b6e35",
+      "levelsDetail": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 41,
+          "activeMs": 14095,
+          "budget": {
+            "actions": 240,
+            "activeTimeMs": 426000,
+            "source": "RS-04 SS12-25 cap",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+        },
+        {
+          "level": 2,
+          "won": false,
+          "actions": 240,
+          "activeMs": 250666,
+          "budget": {
+            "actions": 240,
+            "activeTimeMs": 426000,
+            "source": "RS-04 SS12-25 cap",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "d150d564421773392280701c402daea93ca9faa9d30253c0faf6d1e2185b6e35"
+        }
+      ],
+      "reference": "fb6e1f220edb19ebff5625939fc69d9df9baad34a184c94941bd88fbadb16145"
+    },
+    "final": {
+      "code": "SS18",
+      "reason": "target_levels_completed",
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "series": [
+        6,
+        2,
+        6,
+        2,
+        11
+      ],
+      "trace": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af",
+      "levelsDetail": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 41,
+          "activeMs": 18214,
+          "budget": {
+            "actions": 240,
+            "activeTimeMs": 426000,
+            "source": "RS-04 SS12-25 cap",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+        }
+      ],
+      "reference": "fb6e1f220edb19ebff5625939fc69d9df9baad34a184c94941bd88fbadb16145"
+    },
+    "anchor": {
+      "code": "SS13",
+      "reason": "target_levels_completed",
+      "levels": 1,
+      "actions": 49,
+      "authority": 49,
+      "series": [
+        3,
+        6,
+        5,
+        12,
+        8
+      ],
+      "trace": "d0b8cbd231a8c546c471e6a5becafc52e8ce5e168124316a8c0c7a0c2aa7f9b5",
+      "levelsDetail": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 49,
+          "activeMs": 14809,
+          "budget": {
+            "actions": 240,
+            "activeTimeMs": 426000,
+            "source": "RS-04 SS12-25 cap",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "d0b8cbd231a8c546c471e6a5becafc52e8ce5e168124316a8c0c7a0c2aa7f9b5"
+        }
+      ],
+      "reference": "d0b8cbd231a8c546c471e6a5becafc52e8ce5e168124316a8c0c7a0c2aa7f9b5"
+    },
+    "chords": {
+      "code": "SS15",
+      "reason": "target_levels_completed",
+      "levels": 1,
+      "actions": 45,
+      "authority": 45,
+      "series": [
+        4,
+        5,
+        4,
+        9,
+        2,
+        6,
+        6
+      ],
+      "trace": "a8972b6c21a75ad4ad3ef23886970dc2a12411f57914b1cd8011d2dc34d1e7e2",
+      "levelsDetail": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 45,
+          "activeMs": 10205,
+          "budget": {
+            "actions": 240,
+            "activeTimeMs": 426000,
+            "source": "RS-04 SS12-25 cap",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "a8972b6c21a75ad4ad3ef23886970dc2a12411f57914b1cd8011d2dc34d1e7e2"
+        }
+      ],
+      "reference": "a8972b6c21a75ad4ad3ef23886970dc2a12411f57914b1cd8011d2dc34d1e7e2"
+    },
+    "handle": {
+      "code": "HDL3",
+      "reason": "target_levels_completed",
+      "levels": 1,
+      "actions": 29,
+      "authority": 29,
+      "series": [
+        5,
+        2,
+        5,
+        4,
+        2,
+        3
+      ],
+      "trace": "33479ba7cc1fc0f1f4e00f49d6d1a203566ac57b13c98f24ea7eaa5ce5b3526b",
+      "levelsDetail": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 29,
+          "activeMs": 8714,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "33479ba7cc1fc0f1f4e00f49d6d1a203566ac57b13c98f24ea7eaa5ce5b3526b"
+        }
+      ],
+      "reference": "33479ba7cc1fc0f1f4e00f49d6d1a203566ac57b13c98f24ea7eaa5ce5b3526b"
+    },
+    "prism": {
+      "code": "PRSM",
+      "reason": "target_levels_completed",
+      "levels": 1,
+      "actions": 4,
+      "authority": 4,
+      "series": [],
+      "trace": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f",
+      "levelsDetail": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 4,
+          "activeMs": 4496,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+        }
+      ],
+      "reference": null
+    }
+  },
+  "ui": [
+    {
+      "button": "Run to next level",
+      "first": {
+        "game": "SS18",
+        "mode": "sic",
+        "level": "1",
+        "state": "idle",
+        "message": "Ready to run from level 1.",
+        "actions": 0,
+        "completed": 0,
+        "button": "Solve All"
+      },
+      "observed": {
+        "game": "SS18",
+        "mode": "sic",
+        "level": "2",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 41,
+        "completed": 1,
+        "button": "Solve All"
+      },
+      "errors": []
+    },
+    {
+      "button": "Solve All",
+      "first": {
+        "game": "SS18",
+        "mode": "sic",
+        "level": "1",
+        "state": "idle",
+        "message": "Ready to run from level 1.",
+        "actions": 0,
+        "completed": 0,
+        "button": "Solve All"
+      },
+      "observed": {
+        "game": "SS18",
+        "mode": "sic",
+        "level": "2",
+        "state": "thinking",
+        "message": "Reading the board and planning…",
+        "actions": 43,
+        "completed": 1,
+        "button": "Stop"
+      },
+      "errors": []
+    }
+  ]
+}
