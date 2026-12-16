@@ -339,7 +339,7 @@ export function confirms(b: Board, rows: NativeRows) {
   for (const [key, value] of Object.entries(b.cells)) {
     const n = Number(key),
       token = b.positions.indexOf(n);
-    const mark = g.roles.find((r) => r.goal === n);
+    const mark = g.roles.find((r, i) => r.goal === n && (token < 0 || token === i));
     if (!mark && token < 0) {
       if (inkAt(rows, g, n) !== value) return false;
       continue;

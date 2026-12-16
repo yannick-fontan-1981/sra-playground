@@ -6,7 +6,8 @@ import { pushAssignment, pushDistances } from './push-assignment.ts';
 import { uniqueConnector } from './motion-subjects.ts';
 
 type Stepper = (b: Board, t: Intent) => Board | undefined;
-type Stop = { actor: number; goals: number[]; supply: number[]; preserveAccess?: boolean };
+type NextPush = { from: number; to: number; protect: Set<number> };
+type Stop = { actor: number; goals: number[]; supply: number[]; preserveAccess?: boolean; future?: NextPush };
 
 function reachable(floor: Set<number>, start: number, blocked?: number) {
   const seen = new Set([start]);
@@ -112,9 +113,34 @@ async function prepare(
     const seen = reachable(walkable, s.actors[0]!);
     return goals.some((n) => seen.has(n));
   };
+  // A helper can leave a pushable obstruction on its way back. Exclude
+  // preparations that would seal this return even if every free stance
+  // were usable. The forward simulation below still has to reach the goal.
+  const escape = (s: RelayState) => {
+    if (!step.future) return true;
+    const { from, to, protect } = step.future;
+    if (s.loads.some((n) => protect.has(n))) return false;
+    const occupied = new Set(s.loads);
+    occupied.delete(to);
+    occupied.add(from);
+    for (const n of reserve) if (b.cells[n] === role.load) occupied.add(n);
+    const ok = (n: number) => occupied.has(n) || region.has(n) || permitted(role, b.cells[n]);
+    const seen = new Set([s.actors[0]!]);
+    for (const n of seen)
+      for (const d of relayAxes) {
+        const m = n + d,
+          beyond = m + d;
+        if (seen.has(m) || !ok(m)) continue;
+        if (!occupied.has(m) || (ok(beyond) && !occupied.has(beyond))) seen.add(m);
+      }
+    return goals.some((n) => seen.has(n));
+  };
   const accept = (s: RelayState) =>
     supply.length
-      ? supply.every((n) => s.loads.includes(n)) && !reserve.has(s.actors[0]!) && (!keepAccess || open(s))
+      ? supply.every((n) => s.loads.includes(n)) &&
+        !reserve.has(s.actors[0]!) &&
+        (!keepAccess || open(s)) &&
+        escape(s)
       : goals.includes(s.actors[0]!);
   if (accept(state)) return [];
   const objective = supply.length
@@ -197,7 +223,7 @@ export async function planMovingPassages(initial: Board, advance: Stepper, execu
 // Relax a foreign surface only when a unique producer can cover it with
 // a material this role accepts. One delivery costs more than a full walk.
 // This search asks for prerequisites. Only forward replay can supply a plan.
-function passageNeeds(b: Board, actor: number) {
+function passageNeeds(b: Board, actor: number, stance?: number) {
   const roles = b.grid.roles,
     role = roles[actor]!,
     origin = b.positions[actor]!;
@@ -219,7 +245,7 @@ function passageNeeds(b: Board, actor: number) {
     let cell = pending.values().next().value!;
     for (const n of pending) if (costs.get(n)! < costs.get(cell)!) cell = n;
     pending.delete(cell);
-    if (cell === role.goal) {
+    if (cell === (stance ?? role.goal)) {
       const path = new Set([cell]),
         supply: { supplier: number; cell: number }[] = [];
       for (const n of path) {
@@ -233,7 +259,8 @@ function passageNeeds(b: Board, actor: number) {
       const n = cell + axis,
         color = b.cells[n];
       if (color === undefined || b.positions.includes(n)) continue;
-      const charge = surface(role, color) ? 1 : color === role.load ? 2 : rate;
+      if (stance !== undefined && pushable(role, color)) continue;
+      const charge = permitted(role, color) ? 1 : color === role.load ? 2 : rate;
       if (charge === rate) {
         const provider = providers.get(color);
         if (provider === undefined || provider < 0) continue;
@@ -261,38 +288,93 @@ export async function planSuppliedPassages(initial: Board, advance: Stepper, exe
     const paths = new Set(needs.flatMap((n, j) => (i === j ? [] : [...n!.path])));
     return { actor: i, goals: [role.goal], supply, paths };
   });
-  let state = initial;
-  const steps: Intent[] = [];
-  for (let round = 0; round < roles.length; round++) {
-    const previous = steps.length;
-    for (let k = 0; k < roles.length; k++) {
-      const i = (initial.active + k) % roles.length,
-        role = roles[i]!,
-        task = tasks[i]!;
-      const reserve = new Set([...task.paths].filter((n) => state.cells[n] === role.load));
-      for (const supply of task.supply.length ? [task.supply, []] : [[]]) {
-        if (execution?.signal?.aborted) return;
-        if (
-          supply.length ? supply.every((n) => state.cells[n] === role.load) : state.positions[i] === role.goal
-        )
-          continue;
-        const path = await prepare(
-          state,
-          undefined,
-          reserve,
-          { ...task, supply, preserveAccess: true },
-          execution,
+  const attempt = async (steps: Intent[] = [], first = initial.active, claims?: Set<number>) => {
+    let state = initial;
+    for (const t of steps) {
+      const next = advance(state, t);
+      if (!next) return;
+      state = next;
+    }
+    for (let round = 0; round < roles.length; round++) {
+      const previous = steps.length;
+      for (let k = 0; k < roles.length; k++) {
+        const i = (first + k) % roles.length,
+          role = roles[i]!,
+          task = tasks[i]!;
+        const reserve = new Set(
+          [...(claims && i === first ? claims : task.paths)].filter((n) => state.cells[n] === role.load),
         );
-        if (!path?.length) break;
-        for (const t of path) {
-          const next = advance(state, t);
-          if (!next) return;
-          state = next;
-          steps.push(t);
+        for (const supply of task.supply.length ? [task.supply, []] : [[]]) {
+          if (execution?.signal?.aborted) return;
+          if (
+            supply.length
+              ? supply.every((n) => state.cells[n] === role.load)
+              : state.positions[i] === role.goal
+          )
+            continue;
+          const path = await prepare(
+            state,
+            undefined,
+            reserve,
+            { ...task, supply, preserveAccess: true },
+            execution,
+          );
+          if (!path?.length) break;
+          for (const t of path) {
+            const next = advance(state, t);
+            if (!next) return;
+            state = next;
+            steps.push(t);
+          }
         }
       }
+      if (roles.every((r, i) => state.positions[i] === r.goal)) return steps;
+      if (previous === steps.length) return;
     }
-    if (roles.every((r, i) => state.positions[i] === r.goal)) return steps;
-    if (previous === steps.length) return;
+  };
+  const direct = await attempt();
+  if (direct || execution?.signal?.aborted) return direct;
+
+  // A missing delivery may require somebody else to provide the stance
+  // for the push. Protect the recipient's route and free it for the
+  // producer as soon as that delivery has been carried out.
+  for (const task of tasks) {
+    const actor = task.actor,
+      role = roles[actor]!;
+    if (!task.supply.length) continue;
+    const claims = new Set(
+      needs.flatMap((n) => (n!.supply.some((t) => t.supplier === actor) ? [...n!.path] : [])),
+    );
+    for (const to of task.supply)
+      for (const axis of relayAxes) {
+        const from = to - axis,
+          stance = from - axis;
+        if (initial.cells[from] !== role.load || claims.has(from) || !permitted(role, initial.cells[stance]))
+          continue;
+        const access = passageNeeds(initial, actor, stance);
+        if (!access?.supply.length || access.path.has(from)) continue;
+        const supplier = access.supply[0]!.supplier;
+        if (access.supply.some((t) => t.supplier !== supplier) || roles[supplier]!.load !== role.floor)
+          continue;
+        const reserve = new Set([...access.path].filter((n) => initial.cells[n] === role.floor));
+        const protect = new Set([from, ...[...claims].filter((n) => initial.cells[n] === role.load)]);
+        const supply = [...new Set([to, ...access.supply.map((t) => t.cell)])];
+        const prefix = await prepare(
+          initial,
+          undefined,
+          reserve,
+          {
+            actor: supplier,
+            goals: tasks[supplier]!.goals,
+            supply,
+            future: { from, to, protect },
+          },
+          execution,
+        );
+        if (execution?.signal?.aborted) return;
+        if (!prefix?.length) continue;
+        const plan = await attempt(prefix, actor, claims);
+        if (plan || execution?.signal?.aborted) return plan;
+      }
   }
 }
