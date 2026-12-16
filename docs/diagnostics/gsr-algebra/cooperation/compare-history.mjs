@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-export function compareHistory({ dir, engine, full, rows }, reference, gains = { SS12: 1 }) {
+export function compareHistory({ dir, engine, full, rows, folder = 'ct' }, reference, gains = { SS12: 1 }) {
   const previous = JSON.parse(readFileSync(new URL(reference, import.meta.url), 'utf8'));
   const hash = (ts) =>
     createHash('sha256')
       .update(JSON.stringify(ts.map((t) => [t.level, t.action, t.data, t.actionIndex])))
       .digest('hex');
-  const files = readdirSync(join(dir, 'ct')).filter((f) => f.endsWith('.jsonl'));
-  const runs = files.flatMap((f) => rows('ct/' + f));
+  const files = readdirSync(join(dir, folder)).filter((f) => f.endsWith('.jsonl'));
+  const runs = files.flatMap((f) => rows(folder + '/' + f));
   const added = Object.keys(gains).filter((code) => !previous.byGame.some((r) => r.code === code));
   assert.equal(files.length, previous.cohorts + added.length);
   assert.equal(runs.length, previous.games + added.length);

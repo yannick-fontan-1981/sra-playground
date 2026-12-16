@@ -1,0 +1,255 @@
+{
+  "c6": {
+    "engine": "faf7601f197a42efc0cafe4583aa30a61bf630b9",
+    "ss12": [
+      {
+        "level": 1,
+        "actions": 77,
+        "won": true,
+        "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+      },
+      {
+        "level": 2,
+        "actions": 47,
+        "won": true,
+        "prefixHash": "8d70140b701c216b94418eaf3a7b4ef4c32c7822d0ea895b0fc42c190d3554be"
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "won": true,
+        "prefixHash": "6f18552689836db61739d316d9e348f05eb2b2b895f35ebbac9a696316933bbe"
+      },
+      {
+        "level": 4,
+        "actions": 51,
+        "won": true,
+        "prefixHash": "f00ea9acfc3ca292388d3bdacd4a187d9b821e612cca54a1fcf8700d9120e934"
+      },
+      {
+        "level": 5,
+        "actions": 43,
+        "won": true,
+        "prefixHash": "85bca3b0254977c9044828f75bb137d8a6683eff0a944cb545c5fb4a0a1c67d4"
+      },
+      {
+        "level": 6,
+        "actions": 240,
+        "won": false,
+        "prefixHash": "0523982855e3c6673b74a61937ee41c9fd4c8226816de33182c610fd9c815fec"
+      }
+    ],
+    "variants": {
+      "reflection": {
+        "level": 5,
+        "actions": 43,
+        "won": true,
+        "prefixHash": "6c5866a1af7b5d0ca0bfee38ea704fa16bb1a4647479cb7cba883292035806a4",
+        "start": [
+          "ACTION1",
+          "ACTION1",
+          "ACTION1",
+          "ACTION1",
+          "ACTION1"
+        ]
+      },
+      "palette-controls": {
+        "level": 5,
+        "actions": 47,
+        "won": true,
+        "prefixHash": "036d5ce93307b8fda004495f5d0cb4e97a34de5e6e63850846dc0d9e97ef00d1",
+        "start": [
+          "ACTION4",
+          "ACTION4",
+          "ACTION4",
+          "ACTION4",
+          "ACTION4"
+        ]
+      }
+    },
+    "ui": {
+      "start": {
+        "game": "SS12",
+        "mode": "sic",
+        "level": "1",
+        "state": "idle",
+        "message": "Ready to run from level 1.",
+        "actions": 0,
+        "completed": 0,
+        "button": "Solve All"
+      },
+      "end": {
+        "game": "SS12",
+        "mode": "sic",
+        "level": "6",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 286,
+        "completed": 5,
+        "button": "Solve All"
+      }
+    },
+    "validation": {
+      "game": "SS12",
+      "level": 5,
+      "commands": 43,
+      "continued": 26,
+      "physical": "open distant passage 7-7, transfer actor 0 8-8, transfer actor 1 10-10, make crossing 29-29",
+      "series": 4,
+      "longest": 11
+    },
+    "controls": {
+      "DIMS": {
+        "level": 1,
+        "actions": 34,
+        "won": true,
+        "prefixHash": "c35d813845f787098759a08cf8ca4bafaa76165f330bb6459e9ba88f9ad9e481"
+      },
+      "HDLE": {
+        "level": 1,
+        "actions": 82,
+        "won": true,
+        "prefixHash": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+      },
+      "PRSM": {
+        "level": 1,
+        "actions": 4,
+        "won": true,
+        "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+      },
+      "SS18": {
+        "level": 1,
+        "actions": 41,
+        "won": true,
+        "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+      }
+    }
+  },
+  "c7": {
+    "engine": "e12543e9475fa326e1998d4d5cd0ee6a73ab2113",
+    "dim2": {
+      "level": 1,
+      "actions": 15,
+      "won": true,
+      "prefixHash": "364e1a66c11165101ea0e126fde61f8a59bf58203d7ccf568602ae1a928f2395"
+    },
+    "variants": {
+      "reflection": {
+        "level": 1,
+        "actions": 15,
+        "won": true,
+        "prefixHash": "8e2454b2f355fcd08d56a7c437302d2dbb68ac3204f7e272da258fe884059dcf",
+        "start": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4",
+          "ACTION5"
+        ]
+      },
+      "palette-controls": {
+        "level": 1,
+        "actions": 16,
+        "won": true,
+        "prefixHash": "f86a5fb3d73cc89b46cc043c133a2237dfebe4a3f8b07593185fbfe4bbc2fe12",
+        "start": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4",
+          "ACTION5"
+        ]
+      }
+    },
+    "ui": {
+      "start": {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "1",
+        "state": "idle",
+        "message": "Ready to run from level 1.",
+        "actions": 0,
+        "completed": 0,
+        "button": "Solve All"
+      },
+      "end": {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "2",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 15,
+        "completed": 1,
+        "button": "Solve All"
+      }
+    },
+    "validation": {
+      "game": "DIM2",
+      "level": 1,
+      "commands": 15,
+      "continued": 3,
+      "physical": "transfer control 5-5, transfer control 8-8",
+      "series": 1,
+      "longest": 4
+    },
+    "controls": {
+      "DIMS": {
+        "level": 1,
+        "actions": 34,
+        "won": true,
+        "prefixHash": "f85c0486282ee67e5f49dda512e9168b80952c10e3db0bdd8557e5e600cb7e44"
+      },
+      "HDLE": {
+        "level": 1,
+        "actions": 82,
+        "won": true,
+        "prefixHash": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+      },
+      "PRSM": {
+        "level": 1,
+        "actions": 4,
+        "won": true,
+        "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+      },
+      "SS18": {
+        "level": 1,
+        "actions": 41,
+        "won": true,
+        "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+      }
+    },
+    "arms": {
+      "direct": {
+        "level": 1,
+        "actions": 80,
+        "won": false,
+        "prefixHash": "3a3d94bb575450c6131cfcc0634c8c927b704cf95812e7cc66c306877f97f150",
+        "frame": "e5ed4891b54df631",
+        "initial": {
+          "kind": "unresolved",
+          "stage": "relaxation"
+        }
+      },
+      "repair": {
+        "level": 1,
+        "actions": 15,
+        "won": true,
+        "prefixHash": "ce9182328dfdd7b9c47ef3ebbe9dd4425a68a84cfc0f1642ced29f695d40d635",
+        "frame": "e5ed4891b54df631",
+        "initial": {
+          "kind": "interference",
+          "sites": [
+            199
+          ],
+          "first": 1,
+          "preparation": 2
+        }
+      }
+    },
+    "following": {
+      "level": 2,
+      "actions": 49,
+      "won": false
+    }
+  }
+}

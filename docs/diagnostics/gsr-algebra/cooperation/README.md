@@ -10,6 +10,8 @@
 
 [Lot C5 · Deux lectures indépendantes et un passage à préparer pour un autre acteur dans DIMS L1](C5.md)
 
+[Lots C6 et C7 · Découpage fonctionnel sur SS12 L5 et réparation de trajet sur DIM2 L1](C6-C7.md)
+
 [Inventaire après C5 · 267 questions de capacité et leurs épreuves](INVENTAIRE.md)
 
 [Analogie entre jeux · Mémoire des cas et mémoire des méthodes](ANALOGIE.md)
