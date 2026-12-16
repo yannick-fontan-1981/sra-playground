@@ -36,7 +36,7 @@ import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { goalContinuation } from './algebra/goal-continuations.ts';
 import { motionContribution, type MotionScore } from './motion-contribution.ts';
-import { reachableContrast } from './motion-inquiry.ts';
+import { reachableContrast, worthOpeningInquiry } from './motion-inquiry.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
 import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
@@ -561,6 +561,7 @@ export async function nextMotion(
       },
     });
     if (probe) {
+      if (source === m.initial && !worthOpeningInquiry(probe)) return;
       const steps = issueMotion(m, o, rows, remaining, model, probe.steps);
       if (steps?.length) return steps;
     }

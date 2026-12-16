@@ -23,6 +23,13 @@ type Query = {
 };
 type Proposal = { steps: RelayStep[]; cost: number; removed: number; size: number; gain: number };
 
+// Before displacing an existing controller, require either progress in
+// every model or one guaranteed bit of discrimination (at most half the
+// roles can survive). Later probes in an open inquiry may be partial.
+export function worthOpeningInquiry(p: Pick<Proposal, 'size' | 'removed' | 'gain'>) {
+  return p.gain > 0 || (p.size > 1 && 2 * p.removed >= p.size);
+}
+
 // Look for a reachable test of a role. Any preparation must have exactly the
 // same full pose in all of that actor's surviving models. Never combine a
 // pressure test with a role test. The usual controller rechecks the prefix.

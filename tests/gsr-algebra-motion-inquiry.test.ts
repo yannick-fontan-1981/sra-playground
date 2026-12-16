@@ -1,8 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reachableContrast } from '../src/sic/motion-inquiry.ts';
+import { reachableContrast, worthOpeningInquiry } from '../src/sic/motion-inquiry.ts';
 import { motionVariant } from '../src/sic/visible-motion-experiments.ts';
 import type { RelayModel, RelayState } from '../src/sic/observed-relay-plan.ts';
+
+test('M03 — opening an inquiry must justify interrupting ordinary work', () => {
+  for (const size of [2, 3, 4, 7, 8, 11]) {
+    const removed = Math.ceil(size / 2);
+    assert.equal(worthOpeningInquiry({ size, removed, gain: 0 }), true);
+    assert.equal(worthOpeningInquiry({ size, removed: removed - 1, gain: 0 }), false);
+    assert.equal(worthOpeningInquiry({ size, removed: 1, gain: 1 }), true);
+  }
+});
 
 for (const axis of [1, -64])
   test('M03 — a common preparation precedes the first reachable disagreement along ' + axis, () => {
