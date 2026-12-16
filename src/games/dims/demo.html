@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DIMS · Dimensions</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e9edf4;background:#0b0e14;font-synthesis:none;--panel:#141923;--line:#2b3343;--muted:#a3aec2;--accent:#b1c7ff;--active:#a7c7ff}*{box-sizing:border-box}body{margin:0;min-height:100svh}button,select,input{font:inherit}button,select{color:inherit;border:1px solid var(--line);background:#1b2230;border-radius:9px;min-height:42px;padding:9px 13px}button{cursor:pointer;transition:background .12s,border-color .12s}button:hover{background:#283245;border-color:#637593}button:active{transform:translateY(1px)}button:disabled{opacity:.38;cursor:default;transform:none}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid #d0ddff;outline-offset:4px}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#c8d1e1 50%),linear-gradient(135deg,#c8d1e1 50%,transparent 50%);background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px;width:100%}.page{width:min(1180px,100%);margin:auto;padding:24px 28px 30px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.brand{display:flex;align-items:baseline;gap:15px}.brand h1{font:800 30px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;margin:0;color:#fff}.brand span{color:var(--muted);font-size:16px}.demo-tag{font:500 12px/1.3 ui-monospace,monospace;letter-spacing:.08em;color:#a3aec2;border:1px solid #303a4c;padding:7px 10px;border-radius:6px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:24px;align-items:start}.board-panel{background:#06080c;border:1px solid #2f3745;border-radius:14px;overflow:hidden;box-shadow:0 22px 65px #0005}.board-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 18px;border-bottom:1px solid #252d3a;background:#111720}.eyebrow{font-size:12px;letter-spacing:.1em;color:#97a9c8;text-transform:uppercase}.board-heading h2{font-size:18px;line-height:1.3;font-weight:600;margin:5px 0 0}.level-count{font:500 14px ui-monospace,monospace;color:#afbdd2;white-space:nowrap}.canvas-wrap{display:grid;place-items:center;padding:18px;background:#06080c}canvas{display:block;width:min(100%,640px);height:auto;aspect-ratio:1;background:#000;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;outline:none}.board-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #252d3a;padding:12px 18px;font-size:14px;color:#aebbd0}.foot-mode{display:flex;gap:10px;align-items:center}.mode-badge{font-size:12px;border:1px solid #34415a;border-radius:5px;padding:3px 6px;color:#bfcce4}.moves{font-variant-numeric:tabular-nums;white-space:nowrap}.sidebar{display:flex;flex-direction:column;gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}.card h3{font-size:15px;font-weight:600;margin:0 0 13px}.card p{font-size:14px;line-height:1.6;color:#acb8cc;margin:10px 0 0}.cursor-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.cursor-header h3{margin:0}.cursor-index{font-size:13px;color:var(--muted)}.cursor-list{display:flex;gap:9px;flex-wrap:wrap}.cursor-button{width:42px;height:42px;padding:9px;border:1px solid #3d4554;background:#0b0f16;border-radius:8px;position:relative}.cursor-button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}.cursor-button i{display:block;width:100%;height:100%;border-radius:1px;background:var(--cursor-color)}.cursor-button.done:after{content:"";position:absolute;background:white;width:4px;height:4px;left:18px;top:18px}.dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:17px auto 12px;max-width:238px}.dpad button{min-height:44px;padding:9px 4px;font-size:14px}.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.primary{background:#b9cfff;color:#101b30;border-color:#b9cfff;font-weight:600}.primary:hover{background:#d0dfff;border-color:#e0eaff}.full{width:100%}.button-row{display:flex;gap:8px}.button-row>*{flex:1;font-size:14px;padding-left:8px;padding-right:8px}.small-link{width:100%;border:0;background:transparent;color:#a9bad7;padding:10px 0 0;min-height:34px;font-size:13px;text-align:left}.small-link:hover{background:none;color:#fff;border:0}kbd{font:12px ui-monospace,monospace;border:1px solid #3d4759;background:#1d2533;padding:2px 5px;border-radius:4px;white-space:nowrap}.key-help{font-size:13px;line-height:1.8;color:#aab8ce;margin-top:13px}.key-help span{display:block}.notice{background:#162636;border:1px solid #456681;border-radius:10px;padding:15px;margin-top:15px}.notice h3{margin:0 0 7px;font-size:17px;color:#e0f2ff}.notice p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#b4cee0}.notice[hidden]{display:none}details.card{padding:0}summary{cursor:pointer;padding:16px 17px;font-size:14px;font-weight:600;list-style-position:inside}details .inside{padding:0 17px 17px}details p{font-size:14px;line-height:1.6;color:#b1bdd0;margin:0 0 12px}.roles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.role{font-size:12px;color:#a8b5c9}.role-swatches{display:flex;height:12px;margin-top:6px;border-radius:2px;overflow:hidden}.role-swatches i{flex:1}.seed-row{display:flex;gap:7px;margin:9px 0}.seed-row input{min-width:0;width:100%;border:1px solid #3c485c;color:#dce4f4;background:#0d131d;border-radius:7px;padding:9px;font:13px ui-monospace,monospace}.settings-label{font-size:13px;color:#a8b5c9}.footer{color:#7e8da7;font-size:12px;line-height:1.6;margin-top:16px;display:flex;justify-content:space-between;gap:14px}.status{min-height:20px;font-size:13px;color:#b5c6e2}.loading{padding:12px;text-align:center;color:#b8c8e1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:850px){.page{padding:18px}.layout{grid-template-columns:minmax(0,1fr) 250px;gap:16px}.canvas-wrap{padding:10px}.card{padding:14px}.board-heading{padding:13px}.brand h1{font-size:26px}}@media(max-width:660px){.page{padding:15px 12px 24px}.masthead{margin-bottom:14px}.brand{gap:10px}.brand h1{font-size:24px}.brand span{font-size:14px}.demo-tag{font-size:10px}.layout{display:flex;flex-direction:column;gap:14px}.board-panel,.sidebar{width:100%}.canvas-wrap{padding:8px}.board-heading h2{font-size:16px}.board-foot{padding:10px 12px}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:11px}.controls-card{grid-column:1/-1}.controls-card .controls-body{display:grid;grid-template-columns:1fr 1fr;gap:14px}.dpad{margin:0 auto 10px;width:100%}.cursor-header{margin-bottom:11px}.key-help{margin-top:10px}.sidebar details{grid-column:1/-1}.level-card{grid-column:1/-1}.notice{margin:10px 0 0}.footer{display:block}.footer span{display:block}.card p{font-size:14px}}@media(prefers-reduced-motion:reduce){button{transition:none}}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead"><div class="brand"><h1>DIMS</h1><span>Dimensions</span></div><span class="demo-tag">DÉMO HTML · 02</span></header>
+  <div class="layout">
+    <section class="board-panel" aria-label="Jeu Dimensions">
+      <div class="board-heading"><div><div class="eyebrow">Dimensions</div><h2 id="level-title">Chargement du plateau</h2></div><span class="level-count" id="level-count">1 / 9</span></div>
+      <div class="canvas-wrap"><canvas id="board" width="64" height="64" tabindex="0" aria-label="Plateau DIMS. Flèches pour déplacer le curseur, Espace pour changer de curseur. Cliquez un curseur ou sa légende pour le sélectionner."></canvas></div>
+      <div class="board-foot"><div class="foot-mode"><span class="mode-badge" id="mode-badge">CAMPAGNE</span><span id="progress-label">0 / 9</span></div><span class="moves" id="moves">0 déplacement</span></div>
+    </section>
+    <aside class="sidebar" aria-label="Commandes de la démo">
+      <section class="card controls-card">
+        <div class="cursor-header"><h3>Curseur actif</h3><span class="cursor-index" id="cursor-index"></span></div>
+        <div class="controls-body"><div><div class="cursor-list" id="cursor-list"></div><div class="key-help"><span><kbd>Espace</kbd> change de curseur</span><span>Clic sur le plateau ou la légende</span></div></div>
+        <div><div class="dpad" role="group" aria-label="Déplacement"><button class="up" data-action="1">Haut</button><button class="left" data-action="3">Gauche</button><button class="down" data-action="2">Bas</button><button class="right" data-action="4">Droite</button></div><button class="full primary" id="cycle">Changer de curseur</button></div></div>
+        <div class="button-row" style="margin-top:15px"><button id="undo" disabled>Annuler</button><button id="reset">Recommencer</button></div>
+        <div class="key-help"><span><kbd>Flèches</kbd> déplacement · <kbd>Z</kbd> annuler · <kbd>R</kbd> recommencer</span></div>
+        <div class="notice" id="win" hidden aria-live="polite"><h3 id="win-title">Dimensions alignées</h3><p id="win-detail"></p><button class="primary full" id="win-restart">Reprendre la campagne</button></div>
+      </section>
+      <section class="card level-card"><h3><label for="level-select">Explorer les niveaux</label></h3><select id="level-select" aria-label="Choisir un niveau"></select><button class="small-link" id="restart">Reprendre la campagne au niveau 1</button></section>
+      <details class="card"><summary>Lire la légende</summary><div class="inside"><p>Chaque curseur lit les couleurs à sa manière. Dans sa légende : les <strong>murs à gauche</strong>, les <strong>caisses à droite</strong> et les <strong>sols en dessous</strong>.</p><div class="roles"><div class="role">Murs<div class="role-swatches" id="wall-colors"></div></div><div class="role">Sols<div class="role-swatches" id="floor-colors"></div></div><div class="role">Caisses<div class="role-swatches" id="crate-colors"></div></div></div><p style="margin-top:14px">Les autres couleurs et le noir bloquent le passage. Une caisse se pousse sur un sol compatible. Tous les curseurs doivent rejoindre ensemble leur cible de même couleur.</p><p>Le blanc indique la sélection et les cibles. La légende clignote sur le sol parcouru, la caisse poussée ou le mur rencontré. Les neuf barres en bas à gauche indiquent les niveaux terminés.</p></div></details>
+      <details class="card"><summary>Réglages de la démo</summary><div class="inside"><label class="settings-label" for="seed">Graine des couleurs</label><div class="seed-row"><input id="seed" type="text" maxlength="32" spellcheck="false" aria-label="Graine des couleurs"><button id="apply-seed">Appliquer</button></div><button class="full" id="recolor">Nouvelles couleurs</button><p>Les couleurs changent ensemble. Les associations et la disposition restent cohérentes.</p><label class="settings-label"><input id="motion" type="checkbox" checked> Animations rapides</label><button class="small-link" id="export">Exporter mon parcours</button></div></details>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </aside>
+  </div>
+  <footer class="footer"><span>64 × 64 pixels · 16 couleurs · 9 niveaux</span><span>Démo autonome · fonctionne hors ligne</span></footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const {GRID,TOKENS,BLACK,WHITE,tokenToIndex,makePalette,makeColorMap,render}=(()=>{
+/** DIMS: native 64×64 indexed-pixel renderer. No DOM, text, or interpolation. */
+const GRID = Object.freeze({width:17,height:21,cell:3,x:13,y:1});
+const TOKENS = '123456789ABCDE';
+const BLACK = 5;
+const WHITE = 0;
+/** Canonical ARC-AGI-3 indices, never permuted or recolored. */
+const PALETTE = Object.freeze(['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC','#F93C31','#1E93FF','#88D8F1','#FFDC00','#FF851B','#921231','#4FCC30','#A356D6']);
+const COLOR_INDICES = Object.freeze([1,2,3,4,6,7,8,9,10,11,12,13,14,15]);
+function makePalette() {return [...PALETTE];}
+/** Only the assignment of semantic tokens to the 14 permitted indices varies. */
+function makeColorMap(seed = 1) {
+  let s = 2166136261;
+  for (const c of String(seed)) s = Math.imul(s ^ c.charCodeAt(0), 16777619) >>> 0;
+  const random = () => {s += 0x6D2B79F5;let n=s;n=Math.imul(n^(n>>>15),n|1);n^=n+Math.imul(n^(n>>>7),n|61);return ((n^(n>>>14))>>>0)/4294967296;};
+  const colors = [...COLOR_INDICES];
+  for (let i=colors.length-1;i>0;i--) {const j=Math.floor(random()*(i+1));[colors[i],colors[j]]=[colors[j],colors[i]];}
+  return Object.fromEntries([...TOKENS].map((token,i)=>[token,colors[i]]));
+}
+const DEFAULT_COLOR_MAP = Object.freeze(makeColorMap(1));
+const tokenToIndex = (token,colorMap=DEFAULT_COLOR_MAP) => token === '.' ? BLACK : token === 'W' ? WHITE : colorMap[token];
+const dot = (frame,x,y,c) => {if(x>=0&&x<64&&y>=0&&y<64)frame[y][x]=c;};
+function box(frame,x,y,w,h,c) {for(let j=0;j<h;j++)for(let i=0;i<w;i++)dot(frame,x+i,y+j,c);}
+function swatch(frame,x,y,w,h,colors,axis='vertical',colorMap=DEFAULT_COLOR_MAP) {
+  // All alternatives form a line: vertical bands for walls/crates, horizontal for floors.
+  const count=colors.length;
+  colors.forEach((c,i)=>axis==='horizontal'
+    ?box(frame,x,y+i*h/count,w,h/count,tokenToIndex(c,colorMap))
+    :box(frame,x+i*w/count,y,w/count,h,tokenToIndex(c,colorMap)));
+}
+function target(frame,x,y,color) {
+  for(let j=0;j<3;j++)for(let i=0;i<3;i++)dot(frame,x+i,y+j,(i===j||i+j===2)?color:WHITE);
+}
+const same = (point,x,y) => point && point[0]===x && point[1]===y;
+function render(state, level, options={}) {
+  const frame = Array.from({length:64},()=>Array(64).fill(BLACK));
+  const colorMap=options.colorMap??DEFAULT_COLOR_MAP,index=token=>tokenToIndex(token,colorMap);
+  const selectedId = options.selectedId ?? state.selectedId;
+  const motion=options.motion, movingPush=motion?.push, selected=level.cursors.find(c=>c.id===selectedId);
+  const shownTile = (x,y) => movingPush&&same(movingPush.from,x,y)?movingPush.revealed:state.tiles[y][x];
+  for(let y=0;y<21;y++)for(let x=0;x<17;x++)box(frame,13+x*3,1+y*3,3,3,index(shownTile(x,y).color));
+  for(const cursor of level.cursors) {
+    const [x,y]=cursor.target,tile=shownTile(x,y);
+    // A pushed tile covers the destination, even if it is floor in another dimension.
+    if(tile.under.length===0)target(frame,13+x*3,1+y*3,index(cursor.color));
+  }
+  if(movingPush)box(frame,13+movingPush.from[0]*3+motion.dx*motion.offset,1+movingPush.from[1]*3+motion.dy*motion.offset,3,3,index(movingPush.color));
+  for(const actor of state.actors) {
+    const rule=level.cursors.find(c=>c.id===actor.id),moves=motion?.actorId===actor.id;
+    const x=13+actor.x*3+(moves?motion.dx*motion.offset:0),y=1+actor.y*3+(moves?motion.dy*motion.offset:0);
+    box(frame,x,y,3,3,index(rule.color));
+    const arrived=moves?motion.offset===3&&same(rule.target,actor.x+motion.dx,actor.y+motion.dy):same(rule.target,actor.x,actor.y);
+    if(arrived)for(const [i,j]of[[0,0],[2,0],[0,2],[2,2]])dot(frame,x+i,y+j,WHITE);
+    if(actor.id===selectedId)dot(frame,x+1,y+1,WHITE);
+  }
+  level.cursors.forEach((c,i)=>{
+    const y=1+9*i;
+    const colors=role=>{
+      const values=c[role],flash=options.legendFlash;
+      if(!flash||flash.actorId!==c.id||flash.role!==role)return values;
+      return flash.color&&values.includes(flash.color)?values.map(color=>color===flash.color?'W':color):values.map(()=>'W');
+    };
+    swatch(frame,0,y,4,8,colors('wall'),'vertical',colorMap);
+    box(frame,4,y,4,4,index(c.color));
+    swatch(frame,8,y,4,4,colors('crate'),'vertical',colorMap);
+    swatch(frame,4,y+4,8,4,colors('floor'),'horizontal',colorMap);
+    if(c.id===selectedId){dot(frame,5,y+1,WHITE);dot(frame,12,y+1,WHITE);dot(frame,12,y+2,WHITE);}
+  });
+  const completed=new Set(options.completed??[]),green=14,muted=3;
+  const levelCount=options.levelCount??8,progressY=levelCount>8?46:47;
+  for(let i=0;i<levelCount;i++) {
+    const y=progressY+i*2;
+    box(frame,2,y,9,1,completed.has(i)?green:muted);
+    if(i===options.levelIndex&&!completed.has(i))dot(frame,1,y,WHITE);
+  }
+  for(const pos of options.flash??[]) {
+    if(pos[0]>=0&&pos[0]<17&&pos[1]>=0&&pos[1]<21)box(frame,13+pos[0]*3,1+pos[1]*3,3,3,WHITE);
+  }
+  if(options.flashSelection&&selected) {
+    const i=level.cursors.indexOf(selected);box(frame,4,1+9*i,4,4,WHITE);
+  }
+  return frame;
+}
+
+return {GRID,TOKENS,BLACK,WHITE,tokenToIndex,makePalette,makeColorMap,render};
+})();
+const {DIMSGame}=(()=>{
+
+/** All movement rules live here; the browser only displays returned native frames. */
+const DIRECTIONS=Object.freeze({N:[0,-1],S:[0,1],W:[-1,0],E:[1,0]});
+const copy=value=>structuredClone(value);
+const inBounds=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<17&&y>=0&&y<21;
+const validToken=token=>typeof token==='string'&&token.length===1&&(TOKENS.includes(token)||token==='.');
+const isTarget=(rule,x,y)=>rule.target[0]===x&&rule.target[1]===y;
+function validateLevel(level) {
+  if(!level||!Array.isArray(level.grid)||level.grid.length!==21||level.grid.some(row=>typeof row!=='string'||row.length!==17||[...row].some(c=>!validToken(c))))throw new Error('DIMS requires a 17 × 21 color grid.');
+  if(!Array.isArray(level.cursors)||level.cursors.length<2||level.cursors.length>5)throw new Error('DIMS requires two to five cursors.');
+  const ids=new Set(),colors=new Set(),positions=new Set(),targets=new Set();
+  for(const c of level.cursors) {
+    if(typeof c.id!=='string'||!c.id||ids.has(c.id)||!TOKENS.includes(c.color)||c.color.length!==1||colors.has(c.color))throw new Error('Cursor IDs and colors must be distinct.');
+    ids.add(c.id);colors.add(c.color);
+    const roles=[...c.wall,...c.floor,...c.crate];
+    if([c.wall,c.floor,c.crate].some(a=>!Array.isArray(a)||![1,2,4].includes(a.length))||roles.some(t=>!TOKENS.includes(t)||t.length!==1)||new Set(roles).size!==roles.length||roles.includes(c.color))throw new Error('Each cursor needs disjoint wall, floor and crate sets of one, two or four colors.');
+    if(!inBounds(c.x,c.y)||positions.has(c.x+','+c.y)||!Array.isArray(c.target)||!inBounds(...c.target)||targets.has(c.target.join(',')))throw new Error('Cursor positions and targets must be distinct and on the grid.');
+    if(level.grid[c.y][c.x]==='.'||level.grid[c.target[1]][c.target[0]]==='.')throw new Error('A cursor or target cannot occupy a universal wall.');
+    positions.add(c.x+','+c.y);targets.add(c.target.join(','));
+  }
+}
+function initialState(level) {
+  validateLevel(level);
+  const tiles=level.grid.map((row,y)=>[...row].map((color,x)=>{
+    const underneath=level.underlays?.[x+','+y];
+    const under=underneath===undefined?[]:Array.isArray(underneath)?[...underneath]:[underneath];
+    if(under.some(t=>!validToken(t)||t==='.'))throw new Error('Underlays must use associated floor colors.');
+    return {color,under};
+  }));
+  return {tiles,actors:level.cursors.map(({id,x,y})=>({id,x,y})),selectedId:level.cursors[0].id};
+}
+function roleAt(state,level,actorId,x,y) {
+  if(!inBounds(x,y))return 'wall';
+  const rule=level.cursors.find(c=>c.id===actorId);if(!rule)throw new Error('Unknown DIMS cursor.');
+  const tile=state.tiles[y][x];
+  if(tile.color==='.')return 'wall';
+  if(isTarget(rule,x,y)&&tile.under.length===0)return 'floor';
+  if(rule.floor.includes(tile.color))return 'floor';
+  if(rule.crate.includes(tile.color))return 'crate';
+  return 'wall';
+}
+function isSolved(state,level) {
+  return level.cursors.every(c=>{const a=state.actors.find(a=>a.id===c.id);return a&&isTarget(c,a.x,a.y);});
+}
+function transition(state,level,actorId,dir) {
+  const delta=DIRECTIONS[dir];if(!delta)throw new Error('Unknown DIMS direction.');
+  const actor=state.actors.find(a=>a.id===actorId),rule=level.cursors.find(c=>c.id===actorId);
+  if(!actor||!rule)throw new Error('Unknown DIMS cursor.');
+  const [dx,dy]=delta,x=actor.x+dx,y=actor.y+dy;
+  const refuse=(reason,blockedAt=[x,y])=>({state,changed:false,blocked:true,event:{kind:'blocked',reason,actorId,at:blockedAt},pushed:null});
+  if(!inBounds(x,y))return refuse('boundary');
+  if(state.actors.some(a=>a.x===x&&a.y===y))return refuse('actor');
+  const role=roleAt(state,level,actorId,x,y);
+  if(role==='wall')return refuse('wall');
+  let pushed=null;
+  if(role==='crate') {
+    const tx=x+dx,ty=y+dy;
+    if(!inBounds(tx,ty))return refuse('boundary',[tx,ty]);
+    if(state.actors.some(a=>a.x===tx&&a.y===ty))return refuse('actor',[tx,ty]);
+    if(roleAt(state,level,actorId,tx,ty)!=='floor')return refuse('push-destination',[tx,ty]);
+    const source=state.tiles[y][x],destination=state.tiles[ty][tx];
+    const under=[...source.under],candidate=under.shift();
+    const revealed={color:rule.floor.includes(candidate)?candidate:rule.floor[0],under};
+    pushed={color:source.color,from:[x,y],to:[tx,ty],revealed,covered:copy(destination)};
+  }
+  const next={...state,actors:state.actors.map(a=>a.id===actorId?{...a,x,y}:a)};
+  if(pushed) {
+    next.tiles=state.tiles.map(row=>row.slice());
+    next.tiles[y][x]=pushed.revealed;
+    const [tx,ty]=pushed.to;
+    next.tiles[ty][tx]={color:pushed.color,under:[pushed.covered.color,...pushed.covered.under]};
+  }
+  return {state:next,changed:true,blocked:false,event:{kind:pushed?'push':'move',actorId,from:[actor.x,actor.y],to:[x,y]},pushed};
+}
+
+/** Synchronous campaign wrapper: every action ends at a stable native frame. */
+class DIMSGame {
+  constructor(levels,options={}) {
+    if(!Array.isArray(levels)||!levels.length||levels.length>9)throw new Error('DIMS expects one to nine levels.');
+    this.levels=levels;
+    this.seed=options.seed??1;
+    this.palette=makePalette();
+    this.colorMap=makeColorMap(this.seed);
+    this.mode=options.mode==='practice'?'practice':'campaign';
+    this.index=0;this.completed=new Set();this.history=[];
+    this.totalActions=0;this.levelActions=levels.map(()=>0);
+    this.status='NOT_FINISHED';this.current=initialState(levels[0]);
+    this.event={kind:'load',blocked:false};
+    this.lastFrames=[this.render()];this.lastDurations=[0];
+  }
+  render(state=this.current,options={}) {
+    return render(state,this.levels[this.index],{palette:this.palette,colorMap:this.colorMap,completed:[...this.completed],levelIndex:this.index,levelCount:this.levels.length,...options});
+  }
+  snapshot() {
+    return {index:this.index,current:copy(this.current),completed:[...this.completed],status:this.status,mode:this.mode};
+  }
+  restore(saved) {
+    this.index=saved.index;this.current=copy(saved.current);this.completed=new Set(saved.completed);this.status=saved.status;this.mode=saved.mode;
+  }
+  observe() {
+    return {
+      game_code:'DIMS',state:this.status,level:this.index+1,levelCount:this.levels.length,
+      levelsCompleted:this.completed.size,completed:[...this.completed],mode:this.mode,
+      selectedId:this.current.selectedId,canUndo:this.history.length>0,totalActions:this.totalActions,
+      levelActions:[...this.levelActions],event:copy(this.event),
+      frame:this.lastFrames.at(-1),frames:this.lastFrames,frameDurationsMs:this.lastDurations,
+      palette:[...this.palette],colorMap:{...this.colorMap},available_actions:this.status==='WIN'?[7]:[1,2,3,4,5,6,7],
+      grid:{columns:GRID.width,rows:GRID.height,cellWidthPx:GRID.cell,cellHeightPx:GRID.cell,originXPx:GRID.x,originYPx:GRID.y},
+    };
+  }
+  stable(event) {
+    this.event=event;this.lastFrames=[this.render()];this.lastDurations=[0];return this.observe();
+  }
+  setSeed(seed) {
+    this.seed=seed;this.colorMap=makeColorMap(seed);return this.stable({kind:'palette',blocked:false});
+  }
+  reset(options={}) {
+    if(options.full) {
+      this.mode='campaign';this.index=0;this.completed=new Set();this.totalActions=0;this.levelActions=this.levels.map(()=>0);
+    } else this.completed.delete(this.index);
+    this.current=initialState(this.levels[this.index]);this.status='NOT_FINISHED';this.history=[];
+    return this.stable({kind:options.full?'restart':'reset',blocked:false});
+  }
+  practice(index) {
+    if(!Number.isInteger(index)||index<0||index>=this.levels.length)throw new RangeError('Unknown DIMS level.');
+    this.mode='practice';this.index=index;this.completed=new Set();this.totalActions=0;this.levelActions=this.levels.map(()=>0);this.history=[];
+    this.current=initialState(this.levels[index]);this.status='NOT_FINISHED';
+    return this.stable({kind:'practice',blocked:false});
+  }
+  cursorAtPixel(x,y) {
+    if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>63||y<0||y>63)return undefined;
+    if(x<12) {
+      const i=Math.floor((y-1)/9),relative=y-1-i*9;
+      if(i>=0&&i<this.levels[this.index].cursors.length&&relative>=0&&relative<8)return this.levels[this.index].cursors[i].id;
+    }
+    if(x<13||y<1)return undefined;
+    const gx=Math.floor((x-13)/3),gy=Math.floor((y-1)/3);
+    return this.current.actors.find(a=>a.x===gx&&a.y===gy)?.id;
+  }
+  step(action,data={}) {
+    if(action&&typeof action==='object') {data=action.data??action;action=action.action??action.id;}
+    if(typeof action==='string')action=/^ACTION\d$/.test(action)?Number(action.slice(-1)):Number(action);
+    if(!Number.isInteger(action)||action<0||action>7)throw new RangeError('DIMS accepts ACTION0–ACTION7.');
+    if(action===0)return this.reset();
+    if(action===7) {
+      if(!this.history.length)return this.stable({kind:'undo-empty',blocked:false});
+      this.totalActions++;this.levelActions[this.index]++;
+      this.restore(this.history.pop());
+      return this.stable({kind:'undo',blocked:false});
+    }
+    if(this.status==='WIN')return this.stable({kind:'complete',blocked:false});
+    const before=this.snapshot();
+    this.totalActions++;this.levelActions[this.index]++;
+    if(action===5||action===6) {
+      const actors=this.levels[this.index].cursors;
+      const nextId=action===5?actors[(actors.findIndex(a=>a.id===this.current.selectedId)+1)%actors.length].id:this.cursorAtPixel(data.x,data.y);
+      if(!nextId||nextId===this.current.selectedId)return this.stable({kind:'select-unchanged',blocked:false});
+      this.history.push(before);this.current={...this.current,selectedId:nextId};
+      return this.stable({kind:'select',blocked:false,actorId:nextId});
+    }
+    const direction=['','N','S','W','E'][action],actorId=this.current.selectedId;
+    const level=this.levels[this.index],rule=level.cursors.find(c=>c.id===actorId);
+    const result=transition(this.current,level,actorId,direction);
+    const legendFeedback=(role,position)=>{
+      const color=inBounds(...position)?this.current.tiles[position[1]][position[0]].color:undefined;
+      return {actorId,role,...(rule[role].includes(color)?{color}:{})};
+    };
+    this.event={...result.event,blocked:result.blocked};
+    if(result.blocked) {
+      const actor=this.current.actors.find(a=>a.id===actorId);
+      const legendFlash=result.event.reason==='actor'?undefined:legendFeedback(roleAt(this.current,level,actorId,...result.event.at)==='crate'?'crate':'wall',result.event.at);
+      this.lastFrames=[this.render(this.current,{flash:[[actor.x,actor.y],result.event.at],legendFlash}),this.render()];
+      this.lastDurations=[75,0];return this.observe();
+    }
+    this.history.push(before);
+    const [dx,dy]=DIRECTIONS[direction];
+    const legendFlash=legendFeedback(result.pushed?'crate':'floor',result.event.to);
+    this.lastFrames=[1,2].map(offset=>this.render(this.current,{motion:{actorId,dx,dy,offset,push:result.pushed},legendFlash}));
+    this.current=result.state;this.lastFrames.push(this.render());this.lastDurations=[40,40,0];
+    if(isSolved(this.current,this.levels[this.index])) {
+      this.completed.add(this.index);
+      this.lastFrames[this.lastFrames.length-1]=this.render();
+      this.event={...this.event,completedLevel:this.index+1};
+      if(this.mode==='campaign'&&this.index+1<this.levels.length) {
+        this.lastDurations[this.lastDurations.length-1]=200;
+        this.index++;this.current=initialState(this.levels[this.index]);
+        this.lastFrames.push(this.render());this.lastDurations.push(0);
+        this.event.advanced=true;
+      } else {this.status='WIN';this.event.won=true;}
+    }
+    return this.observe();
+  }
+}
+
+return {DIMSGame};
+})();
+const LEVELS=[{"id":"dims-v2-room-1","title":"Deux regards","description":"Deux pièces et un passage : une caisse pour le premier curseur devient un sol pour le second.","grid":[".................",".................",".................",".......555555555.",".......555333355.",".111111553333335.",".114444153333335.",".144444453333335.",".144444433333355.",".144443445555555.",".144444433333335.",".144444453333335.",".114444453333335.",".111111555338355.",".......555553555.",".......555553555.",".......555555555.",".................",".................",".................","................."],"cursors":[{"id":"2","color":"2","wall":["1"],"floor":["4"],"crate":["3"],"x":3,"y":7,"target":[3,11]},{"id":"6","color":"6","wall":["5"],"floor":["3"],"crate":["8"],"x":12,"y":5,"target":[12,14]}]},{"id":"dims-v2-corridor-1","title":"La navette et son relais","description":"Deux ateliers condensent les premiers échanges : préparer un passage réciproque, puis faire entrer et ressortir un auxiliaire.","grid":[".................",".................","........3........","4444444454444444.","488888883........","488888883........","488888883........","4888888888.......","483888883........","4888888858.......","4444444454444444.","........34444444.","........34444444.","........34444444.","........44444444.","........34444444.","........34444434.",".444444454444444.",".44444447........",".44444443........","................."],"cursors":[{"id":"2","color":"2","wall":["5"],"floor":["4","7"],"crate":["3"],"x":2,"y":19,"target":[15,3]},{"id":"6","color":"6","wall":["4"],"floor":["3","5"],"crate":["7"],"x":8,"y":19,"target":[8,4]},{"id":"9","color":"9","wall":["4","5"],"floor":["8","7"],"crate":["3"],"x":9,"y":9,"target":[9,7]}],"underlays":{"8,18":"3","14,16":"4","2,8":"8"}},{"id":"dims-01","title":"Cinq regards","description":"La disposition proposée : cinq curseurs, cinq façons de lire les couleurs.","grid":["11111111555555555","14444441558888885","14444341557788885","14444441588788885","11411411558558885","1141141..58558885","1141141333..58885","1.4.343333..58888","1.4....333....888","1.4.333333333.888","1.4.333333353.888","4.4.333333333.888","4.4...5333....888","4.474.3353..88888","4..7..5.777.88883","4.777777777.78783","4.777.5..77...7.3","45555155.77777773","4555511..77477773","4555555..77777773","44444444333333333"],"cursors":[{"id":"2","color":"2","wall":["1"],"floor":["4"],"crate":["3"],"x":2,"y":2,"target":[4,13]},{"id":"6","color":"6","wall":["5"],"floor":["8"],"crate":["7"],"x":14,"y":2,"target":[10,5]},{"id":"9","color":"9","wall":["4"],"floor":["5"],"crate":["1"],"x":2,"y":18,"target":[6,12]},{"id":"A","color":"A","wall":["3"],"floor":["7"],"crate":["4"],"x":14,"y":18,"target":[12,15]},{"id":"B","color":"B","wall":["8"],"floor":["3","7"],"crate":["5"],"x":8,"y":10,"target":[4,7]}]},{"id":"dims-v2-corridor-2","title":"Les ateliers en chaîne","description":"La chaîne complète réunit les deux anciens ateliers et leur extension : cinq curseurs se donnent accès, préparent les traversées et ménagent leur retour.","grid":[".................","........34444444.","........74444444.","4444444454444444.","4DDDDDDD5D.......","4D3DDDDD3........","4DDDDDDDDD.......","4DDDDDDD3........","44444444544444444",".......C5CCCCCCC4","........3CCCCC3C4",".......CCCCCCCCC4","........3CCCCCCC4","44444444544444444","4888888858.......","483888883........","4888888888.......","488888883........","4444444454444444.","........3........","................."],"cursors":[{"id":"2","color":"2","wall":["5"],"floor":["4","7"],"crate":["3"],"x":14,"y":1,"target":[15,18]},{"id":"6","color":"6","wall":["4","8","C","D"],"floor":["3","5"],"crate":["7"],"x":8,"y":1,"target":[8,17]},{"id":"B","color":"B","wall":["4","5"],"floor":["D","7"],"crate":["3"],"x":9,"y":4,"target":[9,6]},{"id":"A","color":"A","wall":["4","5"],"floor":["C","7"],"crate":["3"],"x":7,"y":9,"target":[7,11]},{"id":"9","color":"9","wall":["4","5"],"floor":["8","7"],"crate":["3"],"x":9,"y":14,"target":[9,16]}],"underlays":{"8,2":"3","2,5":"D","14,10":"C","2,15":"8"}},{"id":"dims-v2-room-2","title":"Les quatre appartements","description":"Quatre pièces irrégulières partagent leurs accès. Chacun prépare le passage du suivant avant de rejoindre sa destination.","grid":["11111111555555555","14444441553333355","14444444533333335","14434444533333335","14441444553353335","11441444533353335","11444444533333555","11444444444555555","11114444553333335","14484441553333735","74487777733333333","78888887733333773","78888488737773773","78887888777773773","78888788777773773","77888888777373773","77777777777773773","78888888777773773","78888888778773773","77888887737773773","77777777733333333"],"cursors":[{"id":"2","color":"2","wall":["1"],"floor":["4"],"crate":["3"],"x":2,"y":2,"target":[2,10]},{"id":"6","color":"6","wall":["5"],"floor":["3"],"crate":["7"],"x":14,"y":2,"target":[15,9]},{"id":"9","color":"9","wall":["3"],"floor":["7"],"crate":["8"],"x":15,"y":18,"target":[10,19]},{"id":"A","color":"A","wall":["7"],"floor":["8"],"crate":["4"],"x":2,"y":18,"target":[2,11]}]},{"id":"dims-v2-corridor-3","title":"Les quatre matières","description":"Le dernier atelier combine quatre couleurs de sols, de murs et de caisses. Chaque auxiliaire doit acheminer plusieurs matières avant de sortir.","grid":[".41E444454441E444",".......3888888384","........888888584",".......8888888184","........888888E84",".......8588888884","441E444454441E444","4C3CCCCCC........","4C5CCCCCC........","4C1CCCCCCC.......","4CECCCCCC........","4CCCCCCC5C.......","441E444454441E444","........DDDDDD3D4","........DDDDDD5D4",".......DDDDDDD1D4","........DDDDDDED4",".......D5DDDDDDD4",".41E444454441E444",".44444447........","........3........"],"cursors":[{"id":"2","color":"2","wall":["5"],"floor":["4","7","1","E"],"crate":["3"],"x":2,"y":19,"target":[1,0]},{"id":"6","color":"6","wall":["4","8","C","D"],"floor":["3","5","1","E"],"crate":["7"],"x":8,"y":20,"target":[7,1]},{"id":"B","color":"B","wall":["4","8"],"floor":["D","7"],"crate":["3","5","1","E"],"x":7,"y":17,"target":[7,15]},{"id":"A","color":"A","wall":["4","8"],"floor":["C","7"],"crate":["3","5","1","E"],"x":9,"y":11,"target":[9,9]},{"id":"9","color":"9","wall":["4","C"],"floor":["8","7"],"crate":["3","5","1","E"],"x":7,"y":5,"target":[7,3]}],"underlays":{"8,19":"3","14,13":"D","14,14":"D","14,15":"D","14,16":"D","2,7":"C","2,8":"C","2,9":"C","2,10":"C","14,1":"8","14,2":"8","14,3":"8","14,4":"8"}},{"id":"dims-v2-room-3","title":"La maison des passages","description":"Cinq chambres, une cour et une galerie extérieure. Préparer les traversées des autres avant de rejoindre sa propre destination.","grid":[".CCCCCC5555555555",".44444854C8888885","C44444454C8888885","C4444585488888885","C4C44C5848888CC85","C44C4C8848888C885","C4444C44CC8888885","C4444344335.CCC.5",".44C333C338C55555",".44C3334388855555","..CC3333388888885","CC77777733CC5C5CC","CC333C7733555555C","CC333C37C5555555C","C777777755555555C","C777777C5CC55C55C","C77CC777577C5CC5C","C777C77C577C5555C","C777777C55755555C",".777777C55555555.","...CCC...CC.CCC.."],"cursors":[{"id":"2","color":"2","wall":["C"],"floor":["4","5"],"crate":["8"],"x":2,"y":6,"target":[7,6]},{"id":"6","color":"6","wall":["C"],"floor":["8"],"crate":["5"],"x":14,"y":6,"target":[14,2]},{"id":"9","color":"9","wall":["C"],"floor":["5"],"crate":["7"],"x":14,"y":13,"target":[5,3]},{"id":"A","color":"A","wall":["C"],"floor":["7"],"crate":["3"],"x":2,"y":18,"target":[10,17]},{"id":"B","color":"B","wall":["C"],"floor":["3"],"crate":["4"],"x":8,"y":12,"target":[2,13]}]},{"id":"dims-07","title":"Les navettes imbriquées","description":"Quatre traversées doubles et un dernier passage à préparer pour le premier curseur.","grid":[".................","....8888D8888....","44844444444444...","4.888.......8888.","4.8............D.","C.D.555D55555..8.","48588888888888.8.","4.555.......5555.","4.5............E.","C.C.7777E7777..5.","45755555555555.5.","4.777.......7777.","4.7............E.","4.E.333313333..7.","47377777777777.7.","4.333.......3333.","4.3............1.","4.1.........3333.","4.3.........4333.","4...........3333.","4444444C444434444"],"cursors":[{"id":"2","color":"2","wall":["5","7","3","D"],"floor":["4","C"],"crate":["8","1"],"x":1,"y":2,"target":[16,20]},{"id":"6","color":"6","wall":["7","3"],"floor":["8","D"],"crate":["5","C"],"x":1,"y":6,"target":[15,6]},{"id":"9","color":"9","wall":["4","8"],"floor":["5","C","D","E"],"crate":["7","1"],"x":1,"y":10,"target":[15,10]},{"id":"A","color":"A","wall":["4","5"],"floor":["7","E"],"crate":["3","C"],"x":1,"y":14,"target":[15,14]},{"id":"B","color":"B","wall":["7","8","5","E"],"floor":["3","1"],"crate":["4","D"],"x":2,"y":18,"target":[15,18]}]},{"id":"dims-08","title":"L’entrepôt des cinq dimensions","description":"Des voies à dégager, huit couleurs de cargaison et un retour par les chambres de destination.","grid":[".................","...1.7E1........E",".EEEEEEE1EEEEEE3E",".3.......E......E",".........E......E",".......1.E......E","...EEE7EEE...EE4E",".....E..........E",".....E..........E",".....E...7......E",".....EEEEE8EEEE5E","...........E....E","...........E....E",".....8.....E....E",".EEECEEEEEEE.178E","...E............E","...E............E","...E............E","...EEEEEEEDEEE33E","...........E....E","...........EEEEEE"],"cursors":[{"id":"2","color":"2","wall":["7","8","C","D"],"floor":["E"],"crate":["1","3","4","5"],"x":1,"y":2,"target":[14,2]},{"id":"6","color":"6","wall":["3","4","8","D"],"floor":["E","1"],"crate":["7"],"x":3,"y":1,"target":[14,6]},{"id":"9","color":"9","wall":["1","3","4","C"],"floor":["E","7"],"crate":["8"],"x":5,"y":1,"target":[14,10]},{"id":"A","color":"A","wall":["3","4","5","D"],"floor":["E","1","7","8"],"crate":["C"],"x":7,"y":1,"target":[13,14]},{"id":"B","color":"B","wall":["1","4","7","C"],"floor":["E","3"],"crate":["D"],"x":1,"y":3,"target":[14,18]}]}];
+const canvas=document.getElementById('board');
+const context=canvas.getContext('2d',{alpha:false});
+context.imageSmoothingEnabled=false;
+const el=id=>document.getElementById(id);
+const focusBoard=()=>canvas.focus({preventScroll:true});
+const freshSeed=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0');}catch{return Math.floor(Math.random()*0xFFFFFFFF).toString(16).padStart(8,'0');}};
+let seed=freshSeed();
+let game=new DIMSGame(LEVELS,{seed});
+let lastObservation=game.observe();
+let animationSerial=0,busy=false,pending=null;
+let replay={schema:'dims.demo-replay.v1',version:'DIMS-02',seed,commands:[]};
+el('seed').value=seed;
+el('motion').checked=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+el('level-select').replaceChildren(...LEVELS.map((level,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=`${i+1}. ${level.title}`;return option;}));
+
+function draw(frame,palette){
+  const img=context.createImageData(64,64);
+  const colors=palette.map(hex=>[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]);
+  for(let y=0;y<64;y++)for(let x=0;x<64;x++){
+    const at=(y*64+x)*4,c=colors[frame[y][x]];img.data[at]=c[0];img.data[at+1]=c[1];img.data[at+2]=c[2];img.data[at+3]=255;
+  }
+  context.putImageData(img,0,0);
+}
+function fillSwatches(id,tokens,palette,colorMap){
+  el(id).replaceChildren(...tokens.map(token=>{const span=document.createElement('i');span.style.background=palette[tokenToIndex(token,colorMap)];return span;}));
+}
+function updateHUD(obs){
+  const level=LEVELS[obs.level-1],active=level.cursors.find(c=>c.id===obs.selectedId);
+  el('level-title').textContent=level.title;
+  el('level-count').textContent=`${obs.level} / ${obs.levelCount}`;
+  el('mode-badge').textContent=obs.mode==='practice'?'EXPLORATION':'CAMPAGNE';
+  el('progress-label').textContent=`${obs.levelsCompleted} / ${obs.levelCount}`;
+  const count=obs.levelActions[obs.level-1];
+  el('moves').textContent=`${count} action${count===1?'':'s'}`;
+  el('level-select').value=String(obs.level-1);
+  el('cursor-index').textContent=`${level.cursors.indexOf(active)+1} / ${level.cursors.length}`;
+  el('undo').disabled=!obs.canUndo;
+  document.querySelectorAll('[data-action],#cycle').forEach(button=>button.disabled=obs.state==='WIN');
+  el('cursor-list').replaceChildren(...level.cursors.map((cursor,i)=>{
+    const button=document.createElement('button'),square=document.createElement('i');
+    button.className='cursor-button';button.type='button';button.setAttribute('aria-pressed',String(cursor.id===obs.selectedId));
+    button.setAttribute('aria-label',`Sélectionner le curseur ${i+1}`);button.style.setProperty('--cursor-color',obs.palette[tokenToIndex(cursor.color,obs.colorMap)]);
+    const actor=game.current.actors.find(a=>a.id===cursor.id);
+    if(actor.x===cursor.target[0]&&actor.y===cursor.target[1]){button.classList.add('done');button.setAttribute('aria-label',`Curseur ${i+1}, sur sa cible`);}
+    button.disabled=obs.state==='WIN';button.append(square);
+    button.addEventListener('click',()=>{act(6,{x:6,y:2+i*9});focusBoard();});
+    return button;
+  }));
+  fillSwatches('wall-colors',active.wall,obs.palette,obs.colorMap);fillSwatches('floor-colors',active.floor,obs.palette,obs.colorMap);fillSwatches('crate-colors',active.crate,obs.palette,obs.colorMap);
+  el('win').hidden=obs.state!=='WIN';
+  if(obs.state==='WIN'){
+    el('win-title').textContent=obs.mode==='campaign'?`Les ${obs.levelCount} niveaux sont terminés`:'Niveau terminé';
+    el('win-detail').textContent=obs.mode==='campaign'?'Tous les curseurs ont rejoint leurs cibles. Tu peux annuler le dernier geste ou reprendre la campagne.':'Tous les curseurs de cette salle ont rejoint leurs cibles. Tu peux explorer un autre niveau ou reprendre la campagne.';
+  }
+  const event=obs.event;
+  el('status').textContent=event.blocked?'Passage bloqué.':event.advanced?'Niveau terminé. La salle suivante est prête.':event.kind==='undo'?'Dernière action annulée.':event.kind==='reset'?'Niveau recommencé.':event.kind==='palette'?'Palette changée.':event.kind==='practice'?'Exploration de ce niveau.':event.kind==='restart'?'Nouvelle campagne.':obs.state==='WIN'?'Tous les curseurs sont à destination.':'';
+}
+async function display(obs){
+  const ticket=++animationSerial;busy=true;lastObservation=obs;
+  const animated=el('motion').checked;
+  const frames=animated?obs.frames:[obs.frame],times=animated?obs.frameDurationsMs:[0];
+  for(let i=0;i<frames.length;i++){
+    if(ticket!==animationSerial)return;
+    draw(frames[i],obs.palette);
+    if(times[i]>0)await new Promise(resolve=>setTimeout(resolve,times[i]));
+  }
+  if(ticket!==animationSerial)return;
+  updateHUD(obs);busy=false;
+  if(pending){const queued=pending;pending=null;if(!obs.event.advanced&&obs.state!=='WIN')act(queued.action,queued.data);}
+}
+function act(action,data={}){
+  if(busy){if(!lastObservation.event.advanced&&lastObservation.state!=='WIN')pending={action,data};return;}
+  try{replay.commands.push({type:'action',action,...data});display(game.step(action,data));}
+  catch(error){el('status').textContent=`Erreur : ${error.message}`;busy=false;}
+}
+function control(type,arg){
+  pending=null;animationSerial++;busy=false;
+  try{
+    let obs;
+    if(type==='practice'){replay.commands.push({type,level:arg+1});obs=game.practice(arg);}
+    else if(type==='restart'){replay.commands.push({type});obs=game.reset({full:true});}
+    else if(type==='reset'){replay.commands.push({type});obs=game.reset();}
+    else if(type==='undo'){replay.commands.push({type:'action',action:7});obs=game.step(7);}
+    else if(type==='palette'){seed=arg;el('seed').value=seed;replay.commands.push({type,seed});obs=game.setSeed(seed);}
+    display(obs);focusBoard();
+  }catch(error){el('status').textContent=`Erreur : ${error.message}`;}
+}
+canvas.addEventListener('pointerdown',event=>{
+  if(event.button!==0)return;
+  const rect=canvas.getBoundingClientRect();
+  const x=Math.floor((event.clientX-rect.left)*64/rect.width),y=Math.floor((event.clientY-rect.top)*64/rect.height);
+  canvas.focus({preventScroll:true});act(6,{x,y});
+});
+document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{act(Number(button.dataset.action));focusBoard();}));
+el('cycle').addEventListener('click',()=>{act(5);focusBoard();});
+el('undo').addEventListener('click',()=>control('undo'));
+el('reset').addEventListener('click',()=>control('reset'));
+el('restart').addEventListener('click',()=>control('restart'));
+el('win-restart').addEventListener('click',()=>control('restart'));
+el('level-select').addEventListener('change',event=>control('practice',Number(event.target.value)));
+el('recolor').addEventListener('click',()=>control('palette',freshSeed()));
+el('apply-seed').addEventListener('click',()=>control('palette',el('seed').value.trim()||freshSeed()));
+el('seed').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();control('palette',el('seed').value.trim()||freshSeed());}});
+document.addEventListener('keydown',event=>{
+  if(event.target.matches('input,select,textarea')||event.altKey||event.metaKey)return;
+  const arrow={ArrowUp:1,ArrowDown:2,ArrowLeft:3,ArrowRight:4}[event.key];
+  if(arrow){event.preventDefault();act(arrow);return;}
+  if(event.code==='Space'){if(event.target.matches('button,summary'))return;event.preventDefault();act(5);return;}
+  if(event.key.toLowerCase()==='z'){event.preventDefault();control('undo');}
+  if(event.key.toLowerCase()==='r'&&!event.ctrlKey){event.preventDefault();control('reset');}
+});
+el('export').addEventListener('click',()=>{
+  const data={...replay,final:{level:lastObservation.level,mode:lastObservation.mode,state:lastObservation.state,levelsCompleted:lastObservation.levelsCompleted,totalActions:lastObservation.totalActions}};
+  const href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const anchor=document.createElement('a');anchor.href=href;anchor.download=`DIMS-parcours-${seed}.json`;anchor.click();setTimeout(()=>URL.revokeObjectURL(href),1000);
+  el('status').textContent='Parcours exporté pour retrouver cette partie.';
+});
+draw(lastObservation.frame,lastObservation.palette);updateHUD(lastObservation);
+
+})();
+</script>
+</body>
+</html>

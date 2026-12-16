@@ -38,6 +38,7 @@ Pour chaque nouveau jeu, fixer les règles ci-dessous dans sa fiche avant de con
 
 ## 4. Fiches de jeu
 
+- [Dimensions — DIMS](../src/games/dims/specification.md)
 - [Handle Interlock — HDL3](../src/games/hdl3/specification.md)
 - [Handle Labyrinth — HDL2](../src/games/hdl2/specification.md)
 - [Handle — HDLE](../src/games/hdle/specification.md)
