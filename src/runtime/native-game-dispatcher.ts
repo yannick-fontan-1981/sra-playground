@@ -23,6 +23,11 @@ export function createGameDispatcher(loadLegacy: () => Promise<GameBackend>, loa
         const code = request.code.trim().toUpperCase();
         let backend: GameBackend;
         switch (code) {
+          case 'DIM2': {
+            const { createDim2Backend } = await import('../games/dim2/backend.ts');
+            backend = createDim2Backend();
+            break;
+          }
           case 'DIMS': {
             const { createDimsBackend } = await import('../games/dims/backend.ts');
             backend = createDimsBackend();
