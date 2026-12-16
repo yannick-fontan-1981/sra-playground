@@ -2,6 +2,47 @@ import assert from 'node:assert/strict';
 import { createDimsBackend } from '../src/games/dims/backend.ts';
 import { createDim2Backend } from '../src/games/dim2/backend.ts';
 
+function motionWitness(issued, events) {
+  let previous;
+  return (state, next, i) => {
+    const t = issued[i],
+      focus = t.action === 'ACTION5';
+    const xs = [],
+      ys = [];
+    next.frame.forEach((row, y) =>
+      row.forEach((v, x) => {
+        if (state.frame[y][x] !== v) {
+          xs.push(x);
+          ys.push(y);
+        }
+      }),
+    );
+    const end = i === issued.length - 1;
+    // A push carries the focus AND the load across three adjacent tiles.
+    // The terminal board change and selection changes cannot witness it.
+    const span = (v) => Math.max(...v) - Math.min(...v) + 1;
+    const [width, length] = [span(xs), span(ys)].sort((a, b) => a - b);
+    const push = !focus && !end && width > 0 && length > 2 * width && length <= 3 * width;
+    if (t.outcome.reason === 'observed_contextual_substrate') assert.ok(push);
+    if (
+      push &&
+      previous?.action === t.action &&
+      previous.width === width &&
+      previous.horizontal === (span(xs) === length) &&
+      (previous.horizontal
+        ? Math.abs(Math.min(...xs) - previous.x) === width && Math.min(...ys) === previous.y
+        : Math.abs(Math.min(...ys) - previous.y) === width && Math.min(...xs) === previous.x)
+    ) {
+      const continuous = t.actionIndex > 0 && t.decisionRevision === issued[i - 1].decisionRevision;
+      events.push({ kind: 'consecutive load motion', first: i, last: i + 1, continuous });
+    }
+    previous = push
+      ? { action: t.action, x: Math.min(...xs), y: Math.min(...ys), width, horizontal: span(xs) === length }
+      : undefined;
+    return !!xs.length;
+  };
+}
+
 export function measureAssignedDelivery(issued, continued, level, tickets) {
   // C15 from L1. L4 formerly required 80/114 continued commands. Its
   // shorter route now requires 75/88 and 19 physically linked pushes.
@@ -28,25 +69,16 @@ export function replayAssignedDelivery(issued, level, tickets) {
   for (const t of tickets.filter((t) => t.level < level)) state = play(t);
   assert.equal(state.level, level);
   const events = [];
-  let previous;
+  const witness = motionWitness(issued, events);
   for (const [i, t] of issued.entries()) {
     assert.equal(t.resets, 0);
     assert.equal(state.levelsCompleted, level - 1);
     assert.match(t.action, /^ACTION[1-5]$/);
     const focus = t.action === 'ACTION5',
       next = play(t);
-    const xs = [],
-      ys = [];
-    next.frame.forEach((row, y) =>
-      row.forEach((v, x) => {
-        if (state.frame[y][x] !== v) {
-          xs.push(x);
-          ys.push(y);
-        }
-      }),
-    );
+    const changed = witness(state, next, i);
     const end = i === issued.length - 1;
-    const kind = focus ? 'switch' : !xs.length ? 'obstruction' : 'translation';
+    const kind = focus ? 'switch' : !changed ? 'obstruction' : 'translation';
     if (i === 0 && level > 1 && t.outcome?.reason === 'measure_prepared_return') {
       assert.equal(t.outcome.matched, null);
       assert.equal(kind, 'translation');
@@ -61,30 +93,9 @@ export function replayAssignedDelivery(issued, level, tickets) {
       } else assert.equal(t.outcome.reason, end ? 'official_boundary' : 'observed_contextual_' + kind);
     }
     if (focus) {
-      assert.ok(xs.length > 0);
+      assert.ok(changed);
       events.push({ kind: 'transfer control', first: i + 1, last: i + 1 });
     }
-    // A push carries the focus AND the load across three adjacent tiles.
-    // The terminal board change and selection changes cannot witness it.
-    const span = (v) => Math.max(...v) - Math.min(...v) + 1;
-    const [width, length] = [span(xs), span(ys)].sort((a, b) => a - b);
-    const push = !focus && !end && width > 0 && length > 2 * width && length <= 3 * width;
-    if (t.outcome.reason === 'observed_contextual_substrate') assert.ok(push);
-    if (
-      push &&
-      previous?.action === t.action &&
-      previous.width === width &&
-      previous.horizontal === (span(xs) === length) &&
-      (previous.horizontal
-        ? Math.abs(Math.min(...xs) - previous.x) === width && Math.min(...ys) === previous.y
-        : Math.abs(Math.min(...ys) - previous.y) === width && Math.min(...xs) === previous.x)
-    ) {
-      const continuous = t.actionIndex > 0 && t.decisionRevision === issued[i - 1].decisionRevision;
-      events.push({ kind: 'consecutive load motion', first: i, last: i + 1, continuous });
-    }
-    previous = push
-      ? { action: t.action, x: Math.min(...xs), y: Math.min(...ys), width, horizontal: span(xs) === length }
-      : undefined;
     state = next;
   }
   assert.ok(events.filter((t) => t.kind === 'transfer control').length >= (level === 1 ? 2 : 1));
@@ -101,7 +112,14 @@ export function replayAssignedDelivery(issued, level, tickets) {
 // Replay the issued controls against another live palette. The verifier has
 // no access to the planner, the board decoder or the level layout.
 export function measureContextRoles(issued, continued, level, tickets) {
-  assert.ok(level === 1 ? issued.length <= 34 && continued >= 23 : issued.length <= 107 && continued >= 81);
+  const [max, minimum, cycles, pairs] = [
+    [34, 23, 0, 0],
+    [107, 81, 4, 20],
+    [171, 142, 1, 28],
+    [198, 146, 27, 21],
+    [123, 104, 0, 25],
+  ][level - 1];
+  assert.ok(issued.length <= max && continued >= minimum, 'DIMS L' + level + ' lost continuity');
   const backend = createDimsBackend();
   let state = backend.dispatch({ type: 'load', code: 'DIMS', level: 1 });
   for (const t of tickets.filter((t) => t.level < level))
@@ -109,6 +127,7 @@ export function measureContextRoles(issued, continued, level, tickets) {
   assert.equal(state.level, level);
   let switches = 0;
   const events = [];
+  const witness = motionWitness(issued, events);
   for (const [i, t] of issued.entries()) {
     assert.equal(t.resets, 0);
     assert.ok(t.outcome?.matched);
@@ -124,7 +143,7 @@ export function measureContextRoles(issued, continued, level, tickets) {
     const actionId = Number(t.action.slice(6));
     const next = backend.dispatch({ type: 'action', actionId, data: {} });
     assert.equal(state.levelsCompleted, level - 1);
-    assert.notDeepEqual(next.frame, state.frame);
+    assert.ok(witness(state, next, i));
     if (actionId === 5) {
       switches++;
       const previous = issued[i - 1];
@@ -138,7 +157,8 @@ export function measureContextRoles(issued, continued, level, tickets) {
     state = next;
   }
   assert.ok(switches >= 1);
-  if (level === 2) assert.ok(events.length >= 4);
+  assert.ok(events.filter((e) => e.continuous).length >= pairs, 'DIMS L' + level + ' lost linked pushes');
+  assert.ok(events.filter((e) => e.kind === 'continued control cycle').length >= cycles);
   assert.equal(state.levelsCompleted, level);
   assert.equal(state.level, level + 1);
   return [
