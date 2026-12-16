@@ -29,6 +29,7 @@ export type RoleStudy = {
   path: Intent[];
   pushes: number[];
   selected?: string;
+  confirmedSwitches?: number[];
   stopped?: boolean;
   diagnosis?: AccessDiagnosis;
   blocked?: Record<string, number[]>;
@@ -47,7 +48,7 @@ export function retainControls(study: RoleStudy): RoleTransfer | undefined {
 }
 
 function forecast(b: Board, step: Step) {
-  if (step.change) return { ...b, active: 1 - b.active };
+  if (step.change) return { ...b, active: (b.active + 1) % b.positions.length };
   if (step.axis !== undefined) return advance(b, { actor: b.active, axis: step.axis });
 }
 function pose(p: RoleProposal, i: number) {
@@ -127,7 +128,12 @@ export function recordRole(
     board: result.board,
     ref: after.observation_ref,
     path: t.change ? study.path : t.probe ? [] : study.path.slice(1),
-    ...(t.change ? { selected: t.input } : {}),
+    ...(t.change
+      ? {
+          selected: t.input,
+          confirmedSwitches: [...new Set([...(study.confirmedSwitches ?? []), study.board.active])],
+        }
+      : {}),
     pushes: t.push ? [...new Set([...study.pushes, study.board.active])] : study.pushes,
     proofs:
       t.probe || t.change || t.push
@@ -177,13 +183,27 @@ export async function proposeRole(
   if (delivery) study = { ...study, diagnosis: delivery.diagnosis };
   if (!path?.length || execution?.signal?.aborted) return null;
   const probes = directions.filter((d) => !study!.controls[d]);
-  const changes = path.filter((s, i) => s.actor !== (path[i - 1]?.actor ?? b.active)).length;
+  const width = b.positions.length;
+  const changes = path.reduce(
+    (n, s, i) => n + ((s.actor - (path[i - 1]?.actor ?? b.active) + width) % width),
+    0,
+  );
   if (path.length + changes + probes.length > remaining) return null;
   const motions: Step[] = [];
   const untested = probes.filter((d) => !study!.blocked?.[d]);
   if (untested.length) motions.push({ input: untested[0]!, probe: true });
-  else if (path[0]!.actor !== b.active) motions.push({ input: study.selected ?? switches[0]!, change: true });
-  else
+  else if (path[0]!.actor !== b.active) {
+    // A validated cycle can cross intermediate actors. Never predict
+    // through an unmeasured edge. The native guard checks each focus.
+    let actor = b.active;
+    while (actor !== path[0]!.actor && motions.length < maximumCommittedActions) {
+      const known = study.confirmedSwitches?.includes(actor);
+      if (!known && motions.length) break;
+      motions.push({ input: study.selected ?? switches[0]!, change: true });
+      if (!known) break;
+      actor = (actor + 1) % width;
+    }
+  } else
     for (const intent of path.slice(0, maximumCommittedActions)) {
       if (intent.actor !== b.active) break;
       const input = directions.find((key) => study!.controls[key] === intent.axis);
@@ -227,7 +247,9 @@ export async function proposeRole(
       ? study.diagnosis?.kind === 'interference' && path[0]!.actor !== b.delivery.owner
         ? 'Clear the obstruction on the projected delivery route'
         : 'Deliver the material and reach the associated mark'
-      : 'Move a shared material to connect the other route';
+      : b.positions.length > 2
+        ? 'Use a shared surface while it is available'
+        : 'Move a shared material to connect the other route';
   const actions = motions.map((t) => ({ action_ref: t.input, data: {} }));
   return {
     status: 'proposed',
@@ -243,7 +265,7 @@ export async function proposeRole(
       resolutionExplanation: {
         why: label,
         expected: motions[i]!.change
-          ? 'Check whether the focus mark moves to the other token.'
+          ? 'Check whether the focus mark moves to the next token.'
           : motions[i]!.push
             ? 'Check the displaced material and the exposed surface.'
             : 'Compare the positions and verify the other token stays in place.',
@@ -258,7 +280,7 @@ export async function proposeRole(
     },
     sicSituationCard: {
       strategy,
-      need: 'Connect both routes to their respective marks',
+      need: 'Connect each route to its mark',
       mode,
       situation: label,
       evidence,

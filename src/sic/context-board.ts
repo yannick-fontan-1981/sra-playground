@@ -1,14 +1,23 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeRows, NativeExecution } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, relayAxes, type RelayState, type RelayModel } from './observed-relay-plan.ts';
+import { planMovingPassages } from './context-passages.ts';
 import { uniqueConnector } from './motion-subjects.ts';
-import { advanceDelivery, confirmsDelivery, readDelivery, type Delivery } from './context-delivery.ts';
+import {
+  advanceDelivery,
+  confirmsDelivery,
+  keyFor,
+  readDelivery,
+  type Delivery,
+} from './context-delivery.ts';
 
 type Material = {
   ink: number;
   floor: number;
   load: number;
   goal: number;
+  pass?: number;
+  order?: number;
   cue: 'key' | 'neighborhood' | 'both';
 };
 type Grid = { pitch: number; left: number; top: number; tip: number; roles: Material[] };
@@ -18,6 +27,7 @@ export type Board = {
   positions: number[];
   active: number;
   delivery?: Delivery;
+  under?: Record<number, number>;
 };
 export const directions = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'];
 type Piece = { x: number; y: number; ink: number; size: number; marked: boolean };
@@ -146,7 +156,10 @@ export function readBoard(rows: NativeRows): Board | undefined {
       }
       const goal = only(marks);
       if (goal === undefined) continue;
-      const key = colorKey(rows, squares, token),
+      const band = keyFor(rows, squares, token.ink, token.marked);
+      const key = band
+          ? { floor: band.floor, load: band.load, pass: band.peer, order: band.order }
+          : colorKey(rows, squares, token),
         local = surface(rows, grid, position, goal);
       if (key && local && (key.floor !== local.floor || key.load !== local.load)) {
         ambiguous = true;
@@ -172,14 +185,28 @@ export function readBoard(rows: NativeRows): Board | undefined {
     if (
       ambiguous ||
       active < 0 ||
-      positions.length !== 2 ||
+      positions.length < 2 ||
+      (positions.length > 2 &&
+        new Set(grid.roles.flatMap((r) => (r.order === undefined ? [] : [r.order]))).size !==
+          positions.length) ||
       new Set(grid.roles.map((r) => r.ink)).size !== positions.length
     )
       continue;
     if (!grid.roles.some((r, i) => grid.roles.some((s, j) => i !== j && s.floor === r.load))) continue;
+    if (positions.length > 2) {
+      const pairs = grid.roles
+        .map((r, i) => ({ r, n: positions[i]!, active: i === active }))
+        .sort((a, b) => a.r.order! - b.r.order!);
+      grid.roles = pairs.map((t) => t.r);
+      positions.splice(0, positions.length, ...pairs.map((t) => t.n));
+      active = pairs.findIndex((t) => t.active);
+    }
     for (const n of lattice(rows, grid)) {
       const color = inkAt(rows, grid, n);
-      if (color !== undefined && grid.roles.some((r) => color === r.floor || color === r.load))
+      if (
+        color !== undefined &&
+        grid.roles.some((r) => color === r.floor || color === r.load || color === r.pass)
+      )
         cells[n] = color;
     }
     grid.roles.forEach((r, i) => {
@@ -247,18 +274,26 @@ export function advance(b: Board, { actor, axis }: Intent): Board | undefined {
   if (b.positions.includes(target)) return;
   const cells = { ...b.cells },
     positions = b.positions.slice();
+  let under = b.under;
+  const walkable = (n: number) =>
+    cells[n] !== undefined && (cells[n] === role.floor || cells[n] === role.pass);
   if (cells[target] === role.load) {
-    if (cells[beyond] !== role.floor || positions.includes(beyond)) return;
-    cells[target] = role.floor;
+    if (!walkable(beyond) || positions.includes(beyond)) return;
+    if (role.pass !== undefined) {
+      under = { ...b.under, [beyond]: cells[beyond]! };
+      delete under[target];
+    }
+    cells[target] = b.under?.[target] ?? role.floor;
     cells[beyond] = role.load;
-  } else if (cells[target] !== role.floor) return;
+  } else if (!walkable(target)) return;
   positions[actor] = target;
-  return { ...b, cells, positions, active: actor };
+  return { ...b, cells, positions, active: actor, ...(under ? { under } : {}) };
 }
 
 // Try each ordering. A direct arrival is sufficient when both routes exist.
 // Otherwise require the producer to leave material at the missing connection.
 export async function connectRoles(b: Board, execution?: NativeExecution) {
+  if (b.grid.roles.length > 2) return planMovingPassages(b, advance, execution);
   const choices: Intent[][] = [];
   for (const [consumer, role] of b.grid.roles.entries()) {
     const producer = 1 - consumer,

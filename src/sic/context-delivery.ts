@@ -41,7 +41,7 @@ function matches(p: number[], background: number, mask: number[], ink: number) {
 
 // A two-band key relates a token, a movable material and the surfaces
 // that can be traversed. Infer its orientation, not its screen location.
-function keyFor(rows: NativeRows, pieces: Piece[], ink: number, marked: boolean) {
+export function keyFor(rows: NativeRows, pieces: Piece[], ink: number, marked: boolean) {
   const readings = [];
   for (const a of pieces.filter((p) => p.ink === ink && p.marked === marked && p.size % 2 === 0)) {
     const { size: q } = a;
@@ -70,7 +70,13 @@ function keyFor(rows: NativeRows, pieces: Piece[], ink: number, marked: boolean)
         });
         const [floor, peer] = stripes;
         if (floor !== undefined && peer !== undefined && new Set([floor, peer, ink, b.ink]).size === 4)
-          readings.push({ floor, peer, load: b.ink });
+          readings.push({
+            floor,
+            peer,
+            load: b.ink,
+            order: sign * (Math.abs(x) * a.y + Math.abs(y) * a.x),
+            axis: x ? sign : sign * 64,
+          });
       }
     }
   }
