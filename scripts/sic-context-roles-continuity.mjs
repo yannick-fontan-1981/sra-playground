@@ -65,28 +65,49 @@ export function measureAssignedDelivery(issued, continued, level, tickets) {
 
 // Replay the issued controls against another live palette. The verifier has
 // no access to the planner, the board decoder or the level layout.
-export function measureContextRoles(issued, continued) {
-  assert.ok(issued.length <= 34 && continued > 0);
+export function measureContextRoles(issued, continued, level, tickets) {
+  assert.ok(level === 1 ? issued.length <= 34 && continued > 0 : issued.length <= 107 && continued >= 60);
   const backend = createDimsBackend();
   let state = backend.dispatch({ type: 'load', code: 'DIMS', level: 1 });
+  for (const t of tickets.filter((t) => t.level < level))
+    state = backend.dispatch({ type: 'action', actionId: +t.action.slice(6), data: {} });
+  assert.equal(state.level, level);
   let switches = 0;
+  const events = [];
   for (const [i, t] of issued.entries()) {
     assert.equal(t.resets, 0);
     assert.ok(t.outcome?.matched);
     assert.equal(
       t.outcome.reason,
-      i === issued.length - 1 ? 'official_boundary' : 'observed_contextual_translation',
+      i === issued.length - 1
+        ? 'official_boundary'
+        : level > 1 && t.action === 'ACTION5'
+          ? 'observed_contextual_switch'
+          : 'observed_contextual_translation',
     );
     assert.match(t.action, /^ACTION[1-5]$/);
     const actionId = Number(t.action.slice(6));
     const next = backend.dispatch({ type: 'action', actionId, data: {} });
-    assert.equal(state.levelsCompleted, 0);
+    assert.equal(state.levelsCompleted, level - 1);
     assert.notDeepEqual(next.frame, state.frame);
-    if (actionId === 5) switches++;
+    if (actionId === 5) {
+      switches++;
+      const previous = issued[i - 1];
+      if (
+        t.actionIndex > 0 &&
+        previous?.action === t.action &&
+        previous.decisionRevision === t.decisionRevision
+      )
+        events.push({ kind: 'continued control cycle', first: i, last: i + 1 });
+    }
     state = next;
   }
   assert.ok(switches >= 1);
-  assert.equal(state.levelsCompleted, 1);
-  assert.equal(state.level, 2);
-  return [{ kind: 'verified contextual relay', first: 0, last: issued.length - 1, switches, continued }];
+  if (level === 2) assert.ok(events.length >= 4);
+  assert.equal(state.levelsCompleted, level);
+  assert.equal(state.level, level + 1);
+  return [
+    { kind: 'verified contextual relay', first: 0, last: issued.length - 1, switches, continued },
+    ...events,
+  ];
 }

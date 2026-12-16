@@ -2,14 +2,13 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 const [directory, ...selected] = process.argv.slice(2);
 if (!directory) throw Error('Expected an output directory and optionally game codes');
 const out = resolve(directory);
 const suite = new Map([
   ['SS12', 5],
-  ['DIMS', 1],
+  ['DIMS', 2],
   ['DIM2', 2],
   ['HDLE', 1],
   ['PRSM', 1],
@@ -18,12 +17,19 @@ const suite = new Map([
 const games = selected.length ? selected : [...suite.keys()];
 if (!games.every((game) => suite.has(game))) throw Error('Unknown test game');
 mkdirSync(out, { recursive: true });
+// Preserve the original short protocol. A second profile uses only
+// observed reader lengths, with the margins from sic-replay-budgets.
+const short = process.env.SIC_STUDY_SHORT === '1';
+const base = JSON.parse(readFileSync(new URL('../models/references.json', import.meta.url)));
+const extended = JSON.parse(readFileSync(new URL('reader-lengths.json', import.meta.url)));
+const references = join(out, 'replay-references.json');
+writeFileSync(references, JSON.stringify(short ? base : { ...base, ...extended }, null, 2) + '\n');
 const results = [];
 for (const code of games) {
   const output = join(out, 'native-' + code);
   const env = {
     ...process.env,
-    SIC_REPLAY_REFERENCES: fileURLToPath(new URL('../models/references.json', import.meta.url)),
+    SIC_REPLAY_REFERENCES: references,
   };
   execFileSync(
     process.execPath,
@@ -39,7 +45,13 @@ for (const code of games) {
   const report = {
     code,
     reason,
-    levels: levels.map(({ level, won, actions, prefixHash }) => ({ level, won, actions, prefixHash })),
+    levels: levels.map(({ level, won, actions, prefixHash, budget }) => ({
+      level,
+      won,
+      actions,
+      prefixHash,
+      budget,
+    })),
   };
   results.push(report);
 }

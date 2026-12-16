@@ -1,0 +1,226 @@
+{
+  "engine": "d946ce835",
+  "ui": {
+    "first": {
+      "game": "DIMS",
+      "mode": "sic",
+      "level": "1",
+      "state": "idle",
+      "message": "Ready to run from level 1.",
+      "actions": 0,
+      "completed": 0,
+      "button": "Solve All"
+    },
+    "end": {
+      "game": "DIMS",
+      "mode": "sic",
+      "level": "3",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 141,
+      "completed": 2,
+      "button": "Solve All"
+    }
+  },
+  "trials": {
+    "short": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "activeMs": 12154,
+        "prefixHash": "eb69f77572e90a6d6405faf6247c3684fb1ae92c9ccfcf9a6ba616d20888b4e0"
+      },
+      {
+        "level": 2,
+        "won": false,
+        "actions": 80,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "activeMs": 73135,
+        "prefixHash": "2e397532ff980176f02eb13b118e67f92d2b999849ff95e9b74e526f4a396f9b"
+      }
+    ],
+    "first": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "activeMs": 12977,
+        "prefixHash": "96c5f8b17612868e777cf2f23b10f7ccbd4dc2673258a4307c6dcf07d35ca8be"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 107,
+        "budget": {
+          "actions": 129,
+          "activeTimeMs": 217000,
+          "source": "C11 native SIC local d946ce835 DIMS L1+2",
+          "timeBasis": "estimated_from_actions"
+        },
+        "activeMs": 59537,
+        "prefixHash": "eedcfc790d790d2ea0fc1f145b42b50f1779254e46fd9f97974500e21fd11c9d"
+      },
+      {
+        "level": 3,
+        "won": false,
+        "actions": 80,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "activeMs": 85692,
+        "prefixHash": "b4753b3af022e7194309adde372e38c8e42deb2dc90c49226e15fd5ef09f20b2"
+      }
+    ],
+    "reflection": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "activeMs": 13250,
+        "prefixHash": "0e0f90d7c5483c5118c5972fff4addb8909ea0720dba26529f1a7b70217969aa"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 107,
+        "budget": {
+          "actions": 129,
+          "activeTimeMs": 217000,
+          "source": "C11 native SIC local d946ce835 DIMS L1+2",
+          "timeBasis": "estimated_from_actions"
+        },
+        "activeMs": 60758,
+        "prefixHash": "9b1ba2cae468b1a0871b95ab5b41a079d8944b55babc6f649952148230d78c80"
+      }
+    ],
+    "palette-controls": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 34,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        },
+        "activeMs": 12792,
+        "prefixHash": "79c9d8251a532e3d6749795402fa4f1afc7ce64360b937e9cf512f63305b16ed"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 107,
+        "budget": {
+          "actions": 129,
+          "activeTimeMs": 217000,
+          "source": "C11 native SIC local d946ce835 DIMS L1+2",
+          "timeBasis": "estimated_from_actions"
+        },
+        "activeMs": 59229,
+        "prefixHash": "668703980f852af01d47aaf88dc3521b1e05dcbaceb63535fe83eb8956595573"
+      }
+    ]
+  },
+  "measures": [
+    {
+      "game": "DIMS",
+      "level": 1,
+      "commands": 34,
+      "continued": 22,
+      "physical": "verified contextual relay 0-33",
+      "series": 3,
+      "longest": 15
+    },
+    {
+      "game": "DIMS",
+      "level": 2,
+      "commands": 107,
+      "continued": 60,
+      "physical": "verified contextual relay 0-106, continued control cycle 37-38, continued control cycle 64-65, continued control cycle 71-72, continued control cycle 77-78",
+      "series": 12,
+      "longest": 16
+    }
+  ],
+  "transfer": {
+    "directions": 4,
+    "revision": 35,
+    "actors": 3
+  },
+  "contrast": {
+    "cap": 129,
+    "commonPrefix": 77,
+    "before": {
+      "level": 2,
+      "won": false,
+      "actions": 129,
+      "reason": "level_action_budget",
+      "state": "NOT_FINISHED",
+      "compositionTrials": 0,
+      "changedTrials": 0,
+      "newScenes": 0,
+      "relational": 0,
+      "uniqueImages": 88,
+      "returns": 1,
+      "replayed": 0,
+      "controls": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pairs": 22,
+      "translated": 83,
+      "returnedPositions": 19,
+      "family": "sic_animation_contact"
+    },
+    "after": {
+      "level": 2,
+      "won": true,
+      "actions": 107,
+      "reason": "target_levels_completed",
+      "state": "NOT_FINISHED",
+      "compositionTrials": 0,
+      "changedTrials": 0,
+      "newScenes": 0,
+      "relational": 0,
+      "uniqueImages": 108,
+      "returns": 0,
+      "replayed": 0,
+      "controls": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "pairs": 14,
+      "translated": 103,
+      "returnedPositions": 13,
+      "family": "sic_verify_coupled_route"
+    },
+    "combinedSwitches": 4
+  }
+}
