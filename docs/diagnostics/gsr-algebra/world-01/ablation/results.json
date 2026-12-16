@@ -1,0 +1,134 @@
+{
+  "runs": {
+    "open": {
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "reason": "session_action_budget",
+      "trace": "0577d82b0aec3242fac54b0902127c1e1cb0b68441e574c63bdf16e3199ddd6a"
+    },
+    "final": {
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "reason": "target_levels_completed",
+      "trace": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+    },
+    "noCore": {
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "reason": "target_levels_completed",
+      "trace": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+    },
+    "oldPlus": {
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "reason": "target_levels_completed",
+      "trace": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+    },
+    "oldCost": {
+      "levels": 1,
+      "actions": 36,
+      "authority": 36,
+      "reason": "target_levels_completed",
+      "trace": "540a5a550cd16ad7e85a503715ff5050e4b7a53ab40df76c59e270de88208d1f"
+    },
+    "onlyCost": {
+      "levels": 1,
+      "actions": 36,
+      "authority": 36,
+      "reason": "target_levels_completed",
+      "trace": "540a5a550cd16ad7e85a503715ff5050e4b7a53ab40df76c59e270de88208d1f"
+    },
+    "noRisk": {
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "reason": "session_action_budget",
+      "trace": "a32b31596d4e12f4303b7fe4714b432e5c39c20b3fd115012ba300d62c6afdb2"
+    },
+    "noRank": {
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "reason": "session_action_budget",
+      "trace": "a6700dfeac6f416a98cdf1c1ed54b1950b882cb0556fbd32f34ff32d5648be12"
+    },
+    "oneGoal": {
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "reason": "session_action_budget",
+      "trace": "d192106df7496c958cd25744fcd3d9cf5c2b4ccef050490436776f2e985d3a6c"
+    },
+    "shortCost": {
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "reason": "session_action_budget",
+      "trace": "ebf2638c1b4236ceba7119272f6a571f5e80cbf3ec04fbbc600d3baaf1787282"
+    },
+    "oldPush": {
+      "levels": 1,
+      "actions": 40,
+      "authority": 40,
+      "reason": "target_levels_completed",
+      "trace": "e2cdea7fc93a76dcf092159d96e2bb9bd3564d5a8b5a1472541d0e98f7707ffe"
+    },
+    "oldMore": {
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "reason": "session_action_budget",
+      "trace": "0577d82b0aec3242fac54b0902127c1e1cb0b68441e574c63bdf16e3199ddd6a"
+    },
+    "oldMacros": {
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "reason": "session_action_budget",
+      "trace": "0577d82b0aec3242fac54b0902127c1e1cb0b68441e574c63bdf16e3199ddd6a"
+    },
+    "confirm40": {
+      "levels": 1,
+      "actions": 40,
+      "authority": 40,
+      "reason": "target_levels_completed",
+      "trace": "e2cdea7fc93a76dcf092159d96e2bb9bd3564d5a8b5a1472541d0e98f7707ffe"
+    }
+  },
+  "ui": [
+    {
+      "game": "SS18",
+      "mode": "sic",
+      "level": "2",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 36,
+      "completed": 1,
+      "button": "Solve All"
+    },
+    {
+      "game": "SS18",
+      "mode": "sic",
+      "level": "2",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 40,
+      "completed": 1,
+      "button": "Solve All"
+    },
+    {
+      "game": "SS18",
+      "mode": "sic",
+      "level": "2",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 41,
+      "completed": 1,
+      "button": "Solve All"
+    }
+  ]
+}
