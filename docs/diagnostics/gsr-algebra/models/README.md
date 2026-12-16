@@ -1,5 +1,7 @@
 # Modèles explicatifs concurrents · bilan M01 à M06
 
+[Tableau de progression des capacités et stratégie proposée](../PILOTAGE.md)
+
 16 décembre 2026 · Référence `fd0087142` · Première version `510811c81` · Priorité corrigée `afc73184d` · Projection `f4042d96f` · Ordre des simulations `1d3920ea4` · Mémoire de la sélection `ad7670a48`
 
 **Un nouveau niveau gagné.** [SS12, La Colonne en Marche](M06.md) passe de 0 crédit après 240 commandes à **1 crédit en 77 commandes**. Le lecteur local confirme le passage au niveau 2 après 27 plans. [Résultat affiché](ss12-resultat.png)
