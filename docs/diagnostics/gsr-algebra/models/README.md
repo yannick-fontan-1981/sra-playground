@@ -1,0 +1,52 @@
+# Modèles explicatifs concurrents · bilan des cinq lots
+
+16 décembre 2026 · Moteur de départ `fd0087142` · Moteur évalué `510811c81`
+
+**Sept rôles sur huit isolés, aucun niveau supplémentaire remporté.** À budget égal, sur trois grilles difficiles, SIC choisit désormais des manœuvres qui départagent les explications possibles. Cela améliore ce qu’il sait du monde. Il reste à démontrer qu’il sait s’en servir pour prendre de meilleures décisions jusqu’au but.
+
+## Ce qui a changé dans le moteur
+
+| Lot | Question traitée | Résultat et limite |
+|---|---|---|
+| [M01 · Audit](M01.md) | Avions-nous déjà des modèles concurrents ? | Oui. Sur 115 retours de mouvement de trois grilles, 41 convoquent plusieurs rôles, 19 conduisent à des prédictions distinctes et 11 de ces 19 laissent une seule possibilité. Sur cinq autres grilles en échec, le comparateur n’était jamais sollicité. |
+| [M02 · Lecture](M02.md) | Peut-on examiner une scène inconnue ? | Le lecteur de passages peut partir de la seule scène publique lorsqu’elle est lisible. Il n’importe alors aucune certitude sur les rôles. Une observation illisible laisse le doute ouvert. |
+| [M03 · Expérience](M03.md) | Peut-on aller chercher une situation où les lois divergent ? | Oui. Une préparation commune de quatre gestes au plus peut précéder un test. Le choix tient compte du coût, des acquis et du nombre minimal de rôles que le retour permet d’écarter. |
+| [M04 · Décision et révision](M04.md) | Que faire quand un essai ne suffit pas ou que toutes les lois se trompent ? | En laboratoire, une expérience partielle permet de continuer l’enquête. Reconstruire les hypothèses après contradiction apporte 32 réussites sur 1 152 essais à stratégie de déplacement identique. |
+| [M05 · Mémoire cachée](M05.md) | Et si le même geste produit parfois un effet différent ? | L’algèbre peut retrouver quel type d’événement incrémente un compteur, sa période et sa phase. Le choix automatique de ce modèle dans les jeux du catalogue reste à établir. |
+
+L’audit a orienté la suite vers la lecture des scènes et le choix des expériences. On a réutilisé le comparateur de rôles, la lecture des passages, les historiques périodiques, l’arbitrage des prédictions et le laboratoire de lois existants. Les nouveaux choix ne dépendent ni du code du jeu ni du numéro de niveau.
+
+## Ce que l’expérience change vraiment sur grille
+
+Même départ au niveau 1, mode SIC, plafond de 240 commandes. Dans le [contrôle](reader-only.json), on conserve le nouveau lecteur et on désactive uniquement la recherche de désaccord. Il isole **0 rôle sur 8**. [Avec la recherche](m03.json), le bilan devient le suivant.
+
+| Jeu | Ce que SIC déduit | Ce qui a été prédit ensuite | Niveau réussi |
+|---|---|---|---|
+| SS12 | Poussée au geste 5. Deux explications restent possibles pour l’autre acteur. | Pas de nouvelle vérification exploitable | Non |
+| SS17 | Traction au geste 4, poussée au 11, échange au 16 | 3/3 déplacements de l’acteur, compatibles aussi avec la marche | Non |
+| SS20 | Déplacement collectif au geste 2, traction au 4, poussée au 15 | 8/8 changements impliquant les objets | Non |
+
+Les [11 prévisions ultérieures](m03-later.json) ne couvrent que **deux** rôles. Identifier le dernier candidat d’une liste finie laisse toujours la possibilité qu’il manque la bonne loi dans la liste. Les cinq témoins SS13, SS15, SS18, HDLE et PRSM conservent exactement les mêmes suites de commandes et d’images qu’avant M01.
+
+**Exemple concret de limite sur SS17.** Une porte s’ouvre au contact d’une nouvelle plaque tandis qu’une première plaque est déjà occupée. Le nouveau contact suffit-il, ou faut-il maintenir les deux ? Les deux théories expliquent l’ouverture. Si le plan doit libérer la première plaque, il vaut la peine de les départager. Si le trajet peut maintenir les deux, cette expérience peut coûter des gestes sans rapprocher du but.
+
+## Où l’algèbre apporte un gain mesuré
+
+- **Lois puis labyrinthe.** Quand les commandes disponibles empêchent de tout découvrir en un geste, le laboratoire passe de 48 à 144 réussites sur 144 lois. Prendre le premier désaccord disponible donne les mêmes parcours. Ce résultat justifie les essais partiels, sans établir la supériorité du calcul de tout l’arbre de décisions.
+- **Essais qui déplacent aussi le joueur.** Sur les mêmes 144 lois et huit destinations, privilégier l’information réussit 720 fois, la distance 912 fois et la distance avec révision après contradiction 944 fois. Exiger un trajet garanti sous toutes les hypothèses, même avec révision, réussit 896 fois. La stratégie la plus simple avec révision reste en tête à égalité. [Mesures M04](m04.json)
+- **Compteurs cachés.** Sur une première série, la profondeur de sept gestes a été choisie après examen des échecs. On l’a ensuite figée pour cinq nouvelles séries portant sur les mêmes 165 mécanismes. Parmi 825 essais, 804 se résolvent directement et les 21 autres demandent au total 69 gestes. Sur 39 600 prévisions ultérieures, l’enquête obtient 39 600 réponses correctes contre 39 507 en masquant ses retours à gestes identiques. Le gain attribuable aux réponses de l’expérience est de **93 prévisions**. [Réplications M05](replications.json)
+- **Contrôle dans un vrai jeu.** Sur le signal d’énergie de RLAI, l’ancienne et la nouvelle méthode prédisent chacune 24 retours sur 24 après huit observations. Cette mesure directe du moteur de jeu ne valide aucun niveau.
+
+### Pourquoi cinq gestes qui ne disent rien peuvent être utiles
+
+Dans un essai de M05, trois lois prévoient une impulsion tous les six événements pertinents. Elles divergent sur les propriétés qui rendent un événement pertinent. Cinq gestes font avancer les trois compteurs ensemble, sans les départager. Le sixième ne fait avancer que le premier compteur. L’impulsion observée désigne la première loi. En cas de silence, un septième geste aurait séparé les deux autres. Le plan préparait les deux issues, six gestes ont suffi dans la partie observée.
+
+## Décision proposée pour la suite
+
+**Mesurer la valeur d’une expérience pour le plan en cours.** Comparer, sur les mêmes départs et avec les mêmes budgets, le lecteur seul, l’enquête actuelle puis l’enquête réservée aux doutes qui changent la faisabilité ou le coût d’un trajet. Garder les cinq témoins, compter d’abord les niveaux gagnés et perdus, puis les gestes jusqu’au but. Utiliser les prévisions confirmées pour comprendre les écarts. Un meilleur score d’identification seul ne suffira pas à déclarer la stratégie gagnante.
+
+## Vérifications
+
+- Compilation TypeScript réussie. Les bancs reproductibles M04 et M05 concordent avec les fichiers versionnés via `node docs/diagnostics/gsr-algebra/models/verify.mjs` sous Node 24. Les protocoles des parties natives figurent dans [M01](M01.md) et [M03](M03.md).
+- Sur la sélection étendue, 403 tests sur 406 passent. Les trois échecs portant sur la formulation des jauges F41 et A43 dans [ce fichier](../../../../tests/sic-periodic-profile-explanation.test.ts) étaient déjà reproductibles sur la base avant M01. Ils restent ouverts.
+- Le contrôle de continuité SIC et les parcours locaux complémentaires sont en cours. Cette branche de travail n’est ni intégrée à `main` ni publiée sur le site hébergé.
