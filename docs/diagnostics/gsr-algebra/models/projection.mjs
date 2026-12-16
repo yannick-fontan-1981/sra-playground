@@ -35,9 +35,9 @@ function at(ref) {
   assert.ok(position.has(ref));
   return position.get(ref);
 }
-function shared(other) {
+function shared(other, reference = tickets) {
   let n = 0;
-  while (n < Math.min(tickets.length, other.length) && ticket(tickets[n]) === ticket(other[n])) n++;
+  while (n < Math.min(reference.length, other.length) && ticket(reference[n]) === ticket(other[n])) n++;
   return n;
 }
 const result = {
@@ -79,7 +79,7 @@ for (const game of ['SS06', 'SS13', 'SS15', 'SS18', 'HDLE', 'PRSM', 'SS17', 'SS2
   };
 }
 result.interfaces = {};
-for (const variant of ['palette', 'reflection', 'palette-controls']) {
+for (const variant of ['palette', 'reflection', 'controls', 'palette-controls']) {
   const run = read(variants, variant, 'SS12');
   result.interfaces[variant] = {
     ...run.summary,
@@ -94,6 +94,15 @@ for (const variant of ['palette', 'reflection', 'palette-controls']) {
       (x) => x.kind === 'review' && x.projected && x.kept.includes('reflect'),
     ).length,
   };
+  if (variant.includes('controls')) {
+    const previous = read(variants, 'input-' + variant, 'SS12');
+    assert.equal(run.tickets[0].frame, previous.tickets[0].frame);
+    result.interfaces[variant].withoutAxisOrder = {
+      ...previous.summary,
+      commonPrefix: shared(previous.tickets, run.tickets),
+      simulationsRetained: previous.rows.filter((r) => r.kind === 'preview').length,
+    };
+  }
 }
 const after = join(follow, 'next-SS12');
 const total = load(after);
@@ -107,6 +116,22 @@ assert.equal(issued.length, total.authority);
 const next = issued.filter((t) => t.level === 2);
 const index = new Map(next.map((t, i) => [t.observationRef, i + 1]));
 const readings = events.filter((r) => r.kind === 'review' && index.has(r.before));
+assert.ok(next.every((t, i) => i === 0 || next[i - 1].after === t.frame));
+const seen = new Set([next[0].frame]);
+let lastNewFrame = 0;
+for (const [i, t] of next.entries()) {
+  if (!seen.has(t.after)) lastNewFrame = i + 1;
+  seen.add(t.after);
+}
+const tail = next.slice(next.findLastIndex((t) => t.actionRef !== 'ACTION6') + 1);
+const repeatedPair =
+  tail.length >= 4 &&
+  tail.length % 2 === 0 &&
+  ticket(tail[0]) !== ticket(tail[1]) &&
+  tail.every((t, i) => ticket(t) === ticket(tail[i % 2]));
+const pause = events.find((r) => r.kind === 'pause' && index.has(r.source));
+const choices = new Map(events.filter((r) => r.kind === 'choice').map((r) => [r.source, r]));
+const decisions = tail.map((t) => choices.get(t.observationRef));
 result.nextLevel = {
   fromLevel: 1,
   firstLevelIdentical: true,
@@ -116,6 +141,29 @@ result.nextLevel = {
   reason: total.reason,
   comparisons: readings.length,
   correct: readings.filter((r) => r.expected === r.actual).length,
+  frames: seen.size,
+  lastNewFrame,
+  clicks: next.filter((t) => t.actionRef === 'ACTION6').length,
+  finalClicks: tail.length,
+  finalClickFrames: new Set(tail.flatMap((t) => [t.frame, t.after])).size,
+  repeatedPairs: repeatedPair ? tail.length / 2 : 0,
+  ...(pause && {
+    motionPaused: {
+      command: index.get(pause.source),
+      proposed: pause.proposed,
+      inherited: pause.inherited,
+      reflectors: pause.reflectors,
+      gates: pause.gates,
+    },
+  }),
+  finalDecisions: {
+    observed: decisions.filter(Boolean).length,
+    selectionsForContact: decisions.filter(
+      (r) => r?.selected && r.contact && r.purpose === 'test_observed_object_interaction',
+    ).length,
+    repetitionAlreadyKnown: decisions.filter((r) => r?.attempted).length,
+    onlySelectionAvailable: decisions.filter((r) => r?.alternatives === 1 && r.selected).length,
+  },
   firstUseByRole: Object.fromEntries(
     [...new Set(readings.flatMap((r) => (r.offered.length === 1 ? [r.offered[0].model] : [])))].map((k) => [
       k,

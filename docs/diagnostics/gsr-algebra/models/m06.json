@@ -192,14 +192,39 @@
       "identicalActionSequence": false,
       "transfersObserved": 2
     },
+    "controls": {
+      "actions": 88,
+      "levels": 1,
+      "trace": "c80f2babd36b9e36e0d486037fdc2ac532fe6a30c6c499b86e6efc0ea89073f9",
+      "reason": "target_levels_completed",
+      "distinctFirstImage": false,
+      "identicalActionSequence": false,
+      "transfersObserved": 2,
+      "withoutAxisOrder": {
+        "actions": 240,
+        "levels": 0,
+        "trace": "cfa2f4d1bbb1f652884978498c9b6bd90812051e1397f3d7bd837b858ab30bbf",
+        "reason": "session_action_budget",
+        "commonPrefix": 9,
+        "simulationsRetained": 0
+      }
+    },
     "palette-controls": {
-      "actions": 240,
-      "levels": 0,
-      "trace": "9f0746112ebf74f8ef7400e84c83f0c88b2c501fa28233e0e93dd99f8244eea5",
-      "reason": "session_action_budget",
+      "actions": 88,
+      "levels": 1,
+      "trace": "ac14216f29aed831702bc6cffaaf37facdd31fd3465fd20840894b85306a2b38",
+      "reason": "target_levels_completed",
       "distinctFirstImage": true,
       "identicalActionSequence": false,
-      "transfersObserved": 0
+      "transfersObserved": 2,
+      "withoutAxisOrder": {
+        "actions": 240,
+        "levels": 0,
+        "trace": "9f0746112ebf74f8ef7400e84c83f0c88b2c501fa28233e0e93dd99f8244eea5",
+        "reason": "session_action_budget",
+        "commonPrefix": 9,
+        "simulationsRetained": 0
+      }
     }
   },
   "nextLevel": {
@@ -211,6 +236,25 @@
     "reason": "level_action_budget",
     "comparisons": 9,
     "correct": 9,
+    "frames": 47,
+    "lastNewFrame": 66,
+    "clicks": 188,
+    "finalClicks": 168,
+    "finalClickFrames": 2,
+    "repeatedPairs": 84,
+    "motionPaused": {
+      "command": 12,
+      "proposed": false,
+      "inherited": true,
+      "reflectors": 0,
+      "gates": 1
+    },
+    "finalDecisions": {
+      "observed": 168,
+      "selectionsForContact": 168,
+      "repetitionAlreadyKnown": 168,
+      "onlySelectionAvailable": 168
+    },
     "firstUseByRole": {
       "collective": 2,
       "push": 8

@@ -1,5 +1,5 @@
 {
-  "engine": "f4042d96f",
+  "engine": "1d3920ea4",
   "start": {
     "mode": "sic",
     "level": 1,
@@ -31,15 +31,15 @@
     },
     "SS17": {
       "firstSampleAtOrAfter240": {
-        "actions": 240,
+        "actions": 244,
         "completed": 0
       },
       "end": {
-        "actions": 600,
+        "actions": 588,
         "level": 1,
         "completed": 0,
         "state": "stopped",
-        "message": "V6 stopped: level_action_budget. Its acquired evidence is retained for inspection."
+        "message": "V6 stopped: level_active_time_budget. Its acquired evidence is retained for inspection."
       },
       "errors": 0
     },
@@ -49,7 +49,7 @@
         "completed": 0
       },
       "end": {
-        "actions": 391,
+        "actions": 378,
         "level": 1,
         "completed": 0,
         "state": "stopped",

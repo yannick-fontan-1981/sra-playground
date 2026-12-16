@@ -10,11 +10,41 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
   registerHooks({
     load(url, ctx, next) {
       const r = next(url, ctx);
+      const omit = process.env.M06_WITHOUT;
+      if (url.endsWith('/sic/observed-actor-composition.ts')) {
+        const pause = 'study.suspended=true;\n      }\n      if((!h.shape';
+        const decide = 'const steps=offer.steps.slice(0,Math.min(remaining,16));';
+        const src = String(r.source).replaceAll('\r\n', '\n');
+        if ([pause, decide].some((s) => src.split(s).length !== 2)) throw Error('Decision audit point moved');
+        r.source = src
+          .replace(
+            pause,
+            `globalThis.recordTheoryAudit('pause', {
+              source:o.observation_ref, inherited:!!study.inherited, proposed:!!sequence?.length,
+              reflectors:study.position.state.reflectors.length, gates:study.gates?.length ?? 0
+            });` + pause,
+          )
+          .replace(
+            decide,
+            `globalThis.recordTheoryAudit('choice', {
+              source:o.observation_ref, purpose:offer.kind, selected:offer.steps[0]?.select !== undefined,
+              contact:offer.steps.some(s=>s.contact !== undefined), method:offer.choiceSelection?.method,
+              attempted:!!repeated, alternatives:admissible.length,
+              distinct:new Set(admissible.map(c=>inputKey(c.steps[0].action))).size,
+              other:admissible.filter(c=>c.steps[0].select===undefined).length
+            });` + decide,
+          );
+      }
+      if (url.endsWith('/sic/projection-inquiry.ts') && omit === 'axis') {
+        const site = 'const hypothesis = { ...model, controls, trigger, requireExposedProjection: true };';
+        const src = String(r.source);
+        if (src.split(site).length !== 2) throw Error('Projection order ablation location has changed');
+        r.source = src.replace(site, site.replace(' controls,', ''));
+      }
       if (url.endsWith('/sic/motion-study.ts')) {
         const hook = 'const kept = decision.propose.keep;';
         let src = String(r.source);
-        const omit = process.env.M06_WITHOUT;
-        if (omit) {
+        if (omit && omit !== 'axis') {
           const variants = {
             preview: [
               'const plan = await planProjectionInquiry(',

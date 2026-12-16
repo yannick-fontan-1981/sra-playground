@@ -1,8 +1,10 @@
 # Modèles explicatifs concurrents · bilan M01 à M06
 
-16 décembre 2026 · Référence `fd0087142` · Première version `510811c81` · Priorité corrigée `afc73184d` · Projection `f4042d96f`
+16 décembre 2026 · Référence `fd0087142` · Première version `510811c81` · Priorité corrigée `afc73184d` · Projection `f4042d96f` · Ordre des simulations `1d3920ea4`
 
 **Un nouveau niveau gagné.** [SS12, La Colonne en Marche](M06.md) passe de 0 crédit après 240 commandes à **1 crédit en 77 commandes**. Le lecteur local confirme le passage au niveau 2 après 27 plans. [Résultat affiché](ss12-resultat.png)
+
+Avec les commandes permutées, la recherche initiale dépensait les 240 commandes sans gagner. Départager les chemins par la direction observée fait aboutir cette variante en 88 gestes. Elle sert de contrôle sur le même niveau.
 
 L’audit et les lots M02 à M05 ont d’abord isolé sept rôles sur huit, sans victoire supplémentaire. Le gain survient quand SIC peut préparer l’essai d’un effet encore hypothétique puis réviser sa prévision sans perdre les compétences acquises. En désactivant cette seule révision, les neuf premiers gestes et images restent identiques, puis le moteur échoue à nouveau en 240 commandes.
 
@@ -56,5 +58,5 @@ Dans un essai de M05, trois lois prévoient une impulsion tous les six événeme
 
 - Compilation TypeScript réussie. Les bancs reproductibles M04 et M05 concordent avec les fichiers versionnés via `node docs/diagnostics/gsr-algebra/models/verify.mjs` sous Node 24. Les protocoles des parties natives figurent dans [M01](M01.md) et [M03](M03.md).
 - Après la correction de priorité, les huit parcours M03, leurs prévisions ultérieures et le diagnostic des répétitions reproduisent exactement les données versionnées. Le contrôle en navigateur de SS06 affiche le niveau 2 après 36 commandes.
-- Sur la sélection étendue, 411 tests sur 414 passent. Les trois échecs portant sur la formulation des jauges F41 et A43 dans [ce fichier](../../../../tests/sic-periodic-profile-explanation.test.ts) étaient déjà reproductibles sur la base avant M01. Ils restent ouverts.
+- Sur la sélection étendue, 413 tests sur 416 passent. Les trois échecs portant sur la formulation des jauges F41 et A43 dans [ce fichier](../../../../tests/sic-periodic-profile-explanation.test.ts) étaient déjà reproductibles sur la base avant M01. Ils restent ouverts.
 - Les [neuf parcours locaux](interface.json) ont été vérifiés dans le navigateur. Le contrôle de continuité SIC a été étendu à SS12 et reste en cours. Cette branche de travail n’est ni intégrée à `main` ni publiée sur le site hébergé.
