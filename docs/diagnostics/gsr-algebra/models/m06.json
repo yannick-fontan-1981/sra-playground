@@ -236,12 +236,19 @@
     "reason": "level_action_budget",
     "comparisons": 9,
     "correct": 9,
-    "frames": 47,
-    "lastNewFrame": 66,
-    "clicks": 188,
-    "finalClicks": 168,
-    "finalClickFrames": 2,
-    "repeatedPairs": 84,
+    "trace": "a9505f920b0c573a9d233c467d874a5d6d6eb2a643a2229f012ca739b811b373",
+    "frames": 140,
+    "rejectedPreparations": 29,
+    "repeatedRejections": 2,
+    "changedMarkAfterSelection": 26,
+    "firstChangedMarkAfterSelection": 52,
+    "executedObjectTests": 30,
+    "testsChangingMark": 8,
+    "lastNewFrame": 210,
+    "clicks": 45,
+    "finalClicks": 0,
+    "finalClickFrames": 0,
+    "repeatedPairs": 0,
     "motionPaused": {
       "command": 12,
       "proposed": false,
@@ -250,14 +257,58 @@
       "gates": 1
     },
     "finalDecisions": {
-      "observed": 168,
-      "selectionsForContact": 168,
-      "repetitionAlreadyKnown": 168,
-      "onlySelectionAvailable": 168
+      "observed": 0,
+      "selectionsForContact": 0,
+      "repetitionAlreadyKnown": 0,
+      "onlySelectionAvailable": 0
     },
     "firstUseByRole": {
       "collective": 2,
       "push": 8
-    }
+    },
+    "withoutSetupMemory": {
+      "fromLevel": 1,
+      "firstLevelIdentical": true,
+      "totalCommands": 317,
+      "levelTwoCommands": 240,
+      "levelsWon": 1,
+      "reason": "level_action_budget",
+      "comparisons": 9,
+      "correct": 9,
+      "trace": "8c5d79ba27c5506241a0fad21a7c9cb2159f7a0c88435d7ef5d2c78018c56837",
+      "frames": 47,
+      "rejectedPreparations": 177,
+      "repeatedRejections": 174,
+      "changedMarkAfterSelection": 177,
+      "firstChangedMarkAfterSelection": 52,
+      "executedObjectTests": 10,
+      "testsChangingMark": 2,
+      "lastNewFrame": 66,
+      "clicks": 188,
+      "finalClicks": 168,
+      "finalClickFrames": 2,
+      "repeatedPairs": 84,
+      "motionPaused": {
+        "command": 12,
+        "proposed": false,
+        "inherited": true,
+        "reflectors": 0,
+        "gates": 1
+      },
+      "finalDecisions": {
+        "observed": 168,
+        "selectionsForContact": 168,
+        "repetitionAlreadyKnown": 168,
+        "onlySelectionAvailable": 168
+      },
+      "firstUseByRole": {
+        "collective": 2,
+        "push": 8
+      }
+    },
+    "commonPrefix": 69,
+    "objectTestsAfterPrefix": 20,
+    "objectTestsChangingMarkAfterPrefix": 6,
+    "objectTestsWithoutMemoryAfterPrefix": 0
   }
 }

@@ -1,6 +1,6 @@
 # Modèles explicatifs concurrents · bilan M01 à M06
 
-16 décembre 2026 · Référence `fd0087142` · Première version `510811c81` · Priorité corrigée `afc73184d` · Projection `f4042d96f` · Ordre des simulations `1d3920ea4`
+16 décembre 2026 · Référence `fd0087142` · Première version `510811c81` · Priorité corrigée `afc73184d` · Projection `f4042d96f` · Ordre des simulations `1d3920ea4` · Mémoire de la sélection `ad7670a48`
 
 **Un nouveau niveau gagné.** [SS12, La Colonne en Marche](M06.md) passe de 0 crédit après 240 commandes à **1 crédit en 77 commandes**. Le lecteur local confirme le passage au niveau 2 après 27 plans. [Résultat affiché](ss12-resultat.png)
 
@@ -52,11 +52,11 @@ Dans un essai de M05, trois lois prévoient une impulsion tous les six événeme
 
 ## Suite après M06
 
-**Comprendre quand une expérience modifie la faisabilité du trajet.** Sur SS12, l’ancien planificateur peut terminer le parcours si le nouveau mécanisme l’a suffisamment préparé. Au niveau 2, les deux rôles réutilisés donnent neuf prévisions exactes sans aboutir à une victoire. La prochaine mesure utile est le premier geste où deux plans fondés sur ces prédictions divergent, puis le crédit obtenu à budget égal.
+**Relier chaque expérience à une destination.** Sur SS12, l’ancien planificateur peut terminer le parcours quand la préparation est suffisante. Au niveau 2, réutiliser la mémoire d’une sélection infructueuse supprime les 84 allers-retours qui concluaient la partie. Vingt essais de contact deviennent possibles après la divergence. Six changent le motif observé. Aucun crédit supplémentaire. Il faut maintenant mesurer quels effets rendent réalisable un trajet jusque-là impossible.
 
 ## Vérifications
 
 - Compilation TypeScript réussie. Les bancs reproductibles M04 et M05 concordent avec les fichiers versionnés via `node docs/diagnostics/gsr-algebra/models/verify.mjs` sous Node 24. Les protocoles des parties natives figurent dans [M01](M01.md) et [M03](M03.md).
 - Après la correction de priorité, les huit parcours M03, leurs prévisions ultérieures et le diagnostic des répétitions reproduisent exactement les données versionnées. Le contrôle en navigateur de SS06 affiche le niveau 2 après 36 commandes.
-- Sur la sélection étendue, 413 tests sur 416 passent. Les trois échecs portant sur la formulation des jauges F41 et A43 dans [ce fichier](../../../../tests/sic-periodic-profile-explanation.test.ts) étaient déjà reproductibles sur la base avant M01. Ils restent ouverts.
+- Sur la sélection étendue, 444 tests sur 447 passent. Les trois échecs portant sur la formulation des jauges F41 et A43 dans [ce fichier](../../../../tests/sic-periodic-profile-explanation.test.ts) étaient déjà reproductibles sur la base avant M01. Ils restent ouverts. Le test d’annulation d’un déplacement utilise maintenant le contexte exigé par le moteur.
 - Les [neuf parcours locaux](interface.json) ont été vérifiés dans le navigateur. Le contrôle de continuité SIC a été étendu à SS12 et reste en cours. Cette branche de travail n’est ni intégrée à `main` ni publiée sur le site hébergé.

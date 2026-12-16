@@ -14,9 +14,31 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       if (url.endsWith('/sic/observed-actor-composition.ts')) {
         const pause = 'study.suspended=true;\n      }\n      if((!h.shape';
         const decide = 'const steps=offer.steps.slice(0,Math.min(remaining,16));';
+        const setup =
+          'if(actor.ink!==scene.active.ink&&h.guarded.includes(selectionSetupKey(o,test)))continue;';
+        const reject = 'h.guarded.push(selectionSetupKey(b,p.offer.test));';
+        const contact = "if(p.offer.kind==='test_observed_object_interaction'&&step.contact&&p.offer.test){";
         const src = String(r.source).replaceAll('\r\n', '\n');
-        if ([pause, decide].some((s) => src.split(s).length !== 2)) throw Error('Decision audit point moved');
+        if ([pause, decide, setup, reject, contact].some((s) => src.split(s).length !== 2))
+          throw Error('Decision audit point moved');
         r.source = src
+          .replace(setup, omit === 'setup' ? '' : setup)
+          .replace(
+            reject,
+            `globalThis.recordTheoryAudit('setupFailure', {
+              source:b.observation_ref, after:a.observation_ref, repeated:h.guarded.includes(selectionSetupKey(b,p.offer.test)),
+              reachedActor:after.active.ink === following.actor && after.active.cell === following.from,
+              changedMark:!!following.contact && following.tile!==undefined && tileKey(after.tiles.get(following.contact))!==following.tile
+            });` + reject,
+          )
+          .replace(
+            contact,
+            contact +
+              `globalThis.recordTheoryAudit('objectReturn', {
+              source:b.observation_ref, after:a.observation_ref,
+              changed:tileKey(before.tiles.get(step.contact))!==tileKey(after.tiles.get(step.contact))
+            });`,
+          )
           .replace(
             pause,
             `globalThis.recordTheoryAudit('pause', {
@@ -44,7 +66,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       if (url.endsWith('/sic/motion-study.ts')) {
         const hook = 'const kept = decision.propose.keep;';
         let src = String(r.source);
-        if (omit && omit !== 'axis') {
+        if (omit && omit !== 'axis' && omit !== 'setup') {
           const variants = {
             preview: [
               'const plan = await planProjectionInquiry(',
