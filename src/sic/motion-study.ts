@@ -34,6 +34,7 @@ import {
 import { prepareCrossing, type Crossing, type readOverlays } from './motion-bank.ts';
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
+import { goalContinuation } from './algebra/goal-continuations.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
 import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
@@ -126,6 +127,7 @@ export type MotionInstruction = {
   to: number;
 };
 export type MotionStudy = {
+  jointDestinations?: { route: RelayStep[] };
   handovers?: HandoverWatch[];
   gates?: MotionGate[];
   surfaceProof?: SurfaceProof;
@@ -311,7 +313,9 @@ export function startMotionStudy(
   const controls = axes.map((axis, i) => ({ axis, action: 'ACTION' + (i + 1) }));
   if (!controls.every((d) => o.available_action_refs.includes(d.action))) return;
   const source = o.observation_ref;
-  const result = motionExperiments(
+  const board = motionBoard(scene, shape);
+  if (!board || !o.available_action_refs.includes('ACTION6')) return;
+  const result = board.plain ? undefined : motionExperiments(
     scene,
     shape,
     { directions: controls, select: 'ACTION6', project: 'ACTION5' },
@@ -331,13 +335,12 @@ export function startMotionStudy(
     },
     remaining,
   );
-  if (!result?.choice) return;
-  const { actor, input, forecasts } = result.choice;
-  const { state, base, active, outlines } = motionBoard(scene, shape)!;
+  if (!board.plain && !result?.choice) return;
+  const { state, base, active, outlines } = board;
   const first = state.loads[0]!;
   const motif = scene.tiles.get(motionCell(first))!.pixels;
   const target = state.reflectors.length
-    ? projectRelayReflection({ ...base, trigger: input }, state, active)?.projected[0]
+    ? projectRelayReflection({ ...base, trigger: result!.choice!.input }, state, active)?.projected[0]
     : undefined;
   const m: MotionStudy = {
     shape,
@@ -361,7 +364,8 @@ export function startMotionStudy(
     verified: [],
     directions: [],
     rejected: [],
-    pending: { actor, input, forecasts },
+    ...(result?.choice ? {pending: {actor:result.choice.actor,input:result.choice.input,forecasts:result.choice.forecasts}}
+      : {jointDestinations:{route:[]}}),
   };
   const observed = readMotion(m, rows);
   if (observed && pose(observed) === pose(m.position)) return m;
@@ -514,6 +518,15 @@ export async function nextMotion(
     m,
     m.candidates.map((cs) => cs[0]!),
   );
+  if (m.jointDestinations) {
+    const goal=m.jointDestinations;
+    if (!goal.route.length) {
+      const solution=goalContinuation(model,state,active,m.candidates,remaining);
+      if (!solution) return;
+      goal.route=solution.steps;
+    }
+    return issueMotion(m,o,rows,remaining,model,goal.route);
+  }
   if (m.phase) {
     const test = phaseStep(m, model) ?? phaseProjection(m, model);
     if (test) return issueMotion(m, o, rows, remaining, model, [test]);
@@ -1117,6 +1130,12 @@ export function recordMotion(
     return;
   }
   const observed = pose(p);
+  if (m.jointDestinations && !s.selection) {
+    const planned=m.jointDestinations.route[0];
+    if (observed===s.expected && planned?.actor===s.actor && planned.action===s.input)
+      m.jointDestinations.route.shift();
+    else m.jointDestinations.route=[];
+  }
   if (s.selection) {
     if (observed !== s.expected) {
       m.suspended = true;

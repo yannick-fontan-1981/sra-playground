@@ -88,7 +88,9 @@ export function motionBoard(scene: MotionScene, shape: Geometry, controlledGates
       state.loads.push(n);
     } else if (t.plate) floor.add(n);
   }
-  if (!state.loads.length || (!controlledGates?.size && !water.size && !state.reflectors.length)) return;
+  if (!state.loads.length) return;
+  const plain = !controlledGates?.size && !water.size && !state.reflectors.length;
+  if (plain && (outlines.size || [...scene.tiles.values()].some(t=>t.plate))) return;
   state.loads.sort((a, b) => a - b);
   const base: RelayModel = {
     floor,
@@ -102,7 +104,7 @@ export function motionBoard(scene: MotionScene, shape: Geometry, controlledGates
     trigger: '',
     nearestReflection: true,
   };
-  return { state, active, base, outlines };
+  return { state, active, base, outlines, plain };
 }
 
 export function motionVariant(base: RelayModel, roles: readonly MotionModel[]): RelayModel {
