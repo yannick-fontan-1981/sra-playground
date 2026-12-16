@@ -6,8 +6,10 @@ import { diagnoseAccess } from './access-diagnosis.ts';
 
 export type Delivery = {
   ground: Record<number, number>;
+  covered: number[];
   sites: number[];
-  otherSites: number[];
+  targets: number[][];
+  arrivals: number[];
   owner: number;
   stamp: number;
 };
@@ -91,77 +93,104 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
     const tip = rows[cursor.y + (q >> 1)]![cursor.x + (q >> 1)]!;
     const key = keyFor(rows, pieces, cursor.ink, true);
     if (!key || tip === cursor.ink) continue;
-    const other = keyFor(rows, pieces, key.peer, false);
-    if (!other || other.peer !== cursor.ink || other.floor !== key.floor || other.load === key.load) continue;
     const grid: Board['grid'] = { pitch: q, tip, top: cursor.y % q, left: cursor.x % q, roles: [] };
-    const marks = [cursor.ink, key.peer];
     const map = new Map<number, number[]>();
     for (let y = 0; grid.top + (y + 1) * q <= rows.length; y++)
       for (let x = 0; grid.left + (x + 1) * q <= rows[0]!.length; x++)
         map.set(x + 64 * y, patch(rows, grid, x + 64 * y));
-    const positions: number[] = [],
-      goals: number[] = [],
-      sites: number[] = [],
-      otherSites: number[] = [],
-      loads: number[] = [];
-    let stamp: number | undefined;
-    const cells: Record<number, number> = {},
-      ground: Record<number, number> = {};
+    // Read actors independently of the destination. A surface named by a key
+    // might belong to another actor, to a movable piece or to neither.
+    const tokens = [];
     for (const [n, p] of map) {
-      if (all(p, p[0]!) && [key.floor, ...marks, key.load, other.load].includes(p[0]!)) {
-        cells[n] = p[0]!;
-        ground[n] = p[0] === other.load || p[0] === key.load ? key.floor : p[0]!;
-      } else if (
-        marks.some((ink) =>
-          p.every((v, i) =>
-            corners.includes(i) ? v === p[0] : v === (i === center && ink === cursor.ink ? tip : ink),
-          ),
-        ) &&
-        p[0] === key.floor
-      ) {
-        positions.push(n);
-        cells[n] = ground[n] = key.floor;
-      } else if (matches(p, tip, token, cursor.ink)) {
-        goals.push(n);
-        cells[n] = ground[n] = key.floor;
-      } else if (matches(p, key.load, cross, tip)) {
-        sites.push(n);
-        cells[n] = ground[n] = key.floor;
-      } else if (matches(p, other.load, cross, tip)) {
-        otherSites.push(n);
-        cells[n] = ground[n] = key.floor;
-      } else if (
-        p[0] === key.load &&
-        p[diagonals[0]!] !== key.load &&
-        matches(p, key.load, diagonals, p[diagonals[0]!]!)
-      ) {
-        stamp = p[diagonals[0]!]!;
-        cells[n] = key.load;
-        ground[n] = key.floor;
-        loads.push(n);
-      }
+      const ink = p[1]!;
+      if (ink === key.floor || ink === tip || p[0] !== key.floor) continue;
+      const active = p[center] === tip;
+      if (!p.every((v, i) => v === (corners.includes(i) ? key.floor : i === center && active ? tip : ink)))
+        continue;
+      const band = keyFor(rows, pieces, ink, active);
+      if (band && band.floor === key.floor && band.axis === key.axis)
+        tokens.push({ ...band, ink, n, active });
     }
+    const size = tokens.length;
     if (
-      positions.length !== 2 ||
-      goals.length !== 1 ||
-      !sites.length ||
-      sites.length > loads.length ||
-      otherSites.length > Object.values(cells).filter((v) => v === other.load).length ||
-      stamp === undefined
+      size < 2 ||
+      size > 6 ||
+      tokens.filter((t) => t.active).length !== 1 ||
+      new Set(tokens.map((t) => t.order)).size !== size ||
+      new Set(tokens.flatMap((t) => [t.ink, t.load])).size !== 2 * size
     )
       continue;
-    positions.sort((a, b) => Number(map.get(b)![center] === tip) - Number(map.get(a)![center] === tip));
-    if (map.get(positions[0]!)![center] !== tip || map.get(positions[1]!)![center] !== key.peer) continue;
-    grid.roles = [
-      { ink: cursor.ink, load: key.load, floor: key.floor, goal: goals[0]!, cue: 'key' },
-      { ink: key.peer, load: other.load, floor: key.floor, goal: positions[1]!, cue: 'key' },
-    ];
+    tokens.sort((a, b) => a.order - b.order);
+    const active = tokens.findIndex((t) => t.active);
+    if (tokens[active]!.ink !== cursor.ink) continue;
+    const positions = tokens.map((t) => t.n),
+      marks = tokens.map((t) => t.ink),
+      cargo = tokens.map((t) => t.load);
+    const sites = tokens.map(() => [] as number[]),
+      goals = tokens.map(() => [] as number[]);
+    const cells: Record<number, number> = {},
+      ground: Record<number, number> = {};
+    const stamps = new Set<number>();
+    for (const [n, p] of map) {
+      const ink = p[0]!,
+        bearing = marks.indexOf(ink),
+        load = cargo.indexOf(ink);
+      if (all(p, ink) && [key.floor, ...marks, ...cargo].includes(ink)) {
+        cells[n] = ink;
+        ground[n] = load < 0 ? ink : key.floor;
+      } else if (positions.includes(n)) {
+        cells[n] = ground[n] = key.floor;
+      } else if (bearing >= 0 && matches(p, tip, token, ink)) {
+        goals[bearing]!.push(n);
+        cells[n] = ground[n] = key.floor;
+      } else if (load >= 0 && matches(p, ink, cross, tip)) {
+        sites[load]!.push(n);
+        cells[n] = ground[n] = key.floor;
+      } else if (
+        ink === key.load &&
+        p[diagonals[0]!] !== ink &&
+        matches(p, ink, diagonals, p[diagonals[0]!]!)
+      ) {
+        stamps.add(p[diagonals[0]!]!);
+        cells[n] = ink;
+        ground[n] = key.floor;
+      }
+    }
+    const stamp = only([...stamps]);
+    if (
+      stamp === undefined ||
+      goals.some((g) => g.length > 1) ||
+      !sites.some((g) => g.length) ||
+      sites.some((g, i) => g.length > Object.values(cells).filter((v) => v === cargo[i]).length)
+    )
+      continue;
+    const arrivals = goals.flatMap((g, i) => (g.length ? [i] : []));
+    const owner = arrivals[0] ?? active;
+    grid.roles = tokens.map((t, i) => ({
+      ink: t.ink,
+      load: t.load,
+      floor: t.floor,
+      pass: t.peer,
+      order: t.order,
+      goal: goals[i]![0] ?? t.n,
+      cue: 'key',
+    }));
     const board = {
       grid,
       positions,
       cells,
-      active: 0,
-      delivery: { owner: 0, ground, sites, otherSites, stamp },
+      active,
+      delivery: {
+        owner,
+        ground,
+        sites: sites[owner]!,
+        targets: sites,
+        arrivals,
+        stamp,
+        covered: Object.keys(cells)
+          .map(Number)
+          .filter((n) => cargo.includes(cells[n]!)),
+      },
     };
     if (confirmsDelivery(board, rows)) found.push(board);
   }
@@ -169,15 +198,16 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
 }
 
 export function confirmsDelivery(b: Board, rows: NativeRows) {
-  const { sites, otherSites, owner, stamp } = b.delivery!,
+  const { targets, arrivals, stamp } = b.delivery!,
     { tip, pitch: q, roles } = b.grid;
   const { corners, center, cross, diagonals, token, filled } = glyph(q);
-  const main = roles[owner]!;
+  const floor = roles[0]!.floor;
   for (const [k, color] of Object.entries(b.cells)) {
     const n = Number(k),
       p = patch(rows, b.grid, n),
       actor = b.positions.indexOf(n),
-      material = sites.includes(n) ? main.load : otherSites.includes(n) ? roles[1 - owner]!.load : undefined;
+      material = roles[targets.findIndex((s) => s.includes(n))]?.load,
+      goal = roles[arrivals.find((i) => roles[i]!.goal === n) ?? -1];
     if (actor >= 0) {
       const ink = roles[actor]!.ink;
       if (
@@ -185,7 +215,7 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
           (v, i) =>
             v ===
             (corners.includes(i)
-              ? n === main.goal
+              ? goal
                 ? tip
                 : (material ?? color)
               : i === center && actor === b.active
@@ -194,10 +224,10 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
         )
       )
         return false;
-    } else if (material !== undefined && (color === main.floor || color === material)) {
+    } else if (material !== undefined && (color === floor || color === material)) {
       if (!matches(p, material, color === material ? filled : cross, tip)) return false;
-    } else if (n === main.goal && color === main.floor) {
-      if (!matches(p, tip, token, main.ink)) return false;
+    } else if (goal && color === floor) {
+      if (!matches(p, tip, token, goal.ink)) return false;
     } else if (color === roles[b.active]!.load) {
       if (!matches(p, color, diagonals, stamp)) return false;
     } else if (!all(p, color)) return false;
@@ -205,8 +235,39 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
   return true;
 }
 
+// Only an initial load can hide an unobserved material. Once uncovered,
+// its substrate is an observation, and a later disagreement is a refutation.
+export function exposeGround(before: Board, expected: Board, rows: NativeRows): Board | undefined {
+  const delivery = before.delivery;
+  if (!delivery || !expected.delivery || expected.active !== before.active) return;
+  const actor = expected.active,
+    n = expected.positions[actor]!,
+    role = expected.grid.roles[actor]!;
+  if (before.cells[n] !== role.load || !delivery.covered.includes(n) || n === before.positions[actor]) return;
+  const pixels = patch(rows, expected.grid, n);
+  const { corners } = glyph(expected.grid.pitch);
+  const surface = pixels[0];
+  if (
+    surface === undefined ||
+    !(surface === role.floor || surface === role.pass) ||
+    !corners.every((i) => pixels[i] === surface)
+  )
+    return;
+  const revised = {
+    ...expected,
+    cells: { ...expected.cells, [n]: surface },
+    delivery: {
+      ...expected.delivery,
+      ground: { ...expected.delivery.ground, [n]: surface },
+      covered: delivery.covered.filter((v) => v !== n),
+    },
+  };
+  return confirmsDelivery(revised, rows) ? revised : undefined;
+}
+
 const walkable = (b: Board, actor: number, n: number) =>
-  b.cells[n] === b.grid.roles[actor]!.floor || b.cells[n] === b.grid.roles[1 - actor]!.ink;
+  b.cells[n] === b.grid.roles[actor]!.floor ||
+  (b.cells[n] !== undefined && b.cells[n] === b.grid.roles[actor]!.pass);
 export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | undefined {
   const target = b.positions[actor]! + axis,
     beyond = target + axis;
@@ -225,7 +286,7 @@ export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | unde
 // Use the existing single-actor solver for both the delivery and its
 // preparation. The helper needs no personal goal to have a useful action.
 export async function planDelivery(b: Board, execution?: NativeExecution) {
-  const { sites, otherSites, owner } = b.delivery!,
+  const { targets: targetsByRole, arrivals, owner } = b.delivery!,
     helper = 1 - owner,
     roles = b.grid.roles;
   const pieces = (board: Board, index: number) =>
@@ -234,7 +295,9 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
       .filter((n) => board.cells[n] === roles[index]!.load);
   const occupied = (board: Board, index: number) => [board.positions[index]!, ...pieces(board, index)];
   const solve = async (board: Board, actor: number, relaxed: boolean, avoid?: number[]) => {
-    const foreign = occupied(board, 1 - actor);
+    const foreign = roles.flatMap((r, i) =>
+      i === actor ? [] : [board.positions[i]!, ...(r.load === roles[actor]!.pass ? [] : pieces(board, i))],
+    );
     const loads = pieces(board, actor);
     const floor = new Set(
       Object.keys(board.cells)
@@ -254,17 +317,17 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
       gates: [],
       arms: [],
       trigger: '',
-      goals: actor === owner ? [goal] : [],
+      goals: arrivals.includes(actor) ? [goal] : [],
       capacity: [1],
       controls: [relayAxes.map((axis) => ({ axis, action: String(axis) }))],
     };
-    const targets = actor === owner ? sites : otherSites;
+    const targets = targetsByRole[actor]!;
     const accept = (s: RelayState) =>
       avoid
         ? ![...s.actors, ...s.loads].some((n) => avoid.includes(n))
-        : (actor !== owner || s.actors[0] === goal) && targets.every((n) => s.loads.includes(n));
+        : (!arrivals.includes(actor) || s.actors[0] === goal) && targets.every((n) => s.loads.includes(n));
     if (accept(start)) return [];
-    const coupled = !avoid && (sites.length + otherSites.length > 1 || loads.length > targets.length);
+    const coupled = !avoid && (targetsByRole.flat().length > 1 || loads.length > targets.length);
     const estimate = coupled ? pushAssignment(targets.map((n) => pushDistances(floor, n))) : undefined;
     if (estimate && !estimate.admit(start)) return;
     const path = await findRelayPlan(model, start, {
@@ -290,21 +353,33 @@ export async function planDelivery(b: Board, execution?: NativeExecution) {
   };
   const complete = (end: Board | undefined) =>
     !!end &&
-    end.positions[owner] === roles[owner]!.goal &&
-    sites.every((n) => end.cells[n] === roles[owner]!.load) &&
-    otherSites.every((n) => end.cells[n] === roles[helper]!.load);
-  if (otherSites.length) {
-    // Bind each set to its own material and re-solve on the *result* of
-    // the preceding task. A later action must preserve the joint objective.
-    for (const first of [owner, helper]) {
-      const prefix = await solve(b, first, false);
-      const middle = prefix && run(prefix);
-      if (!prefix || !middle || execution?.signal?.aborted) continue;
-      const rest = await solve(middle, 1 - first, false);
-      if (rest && complete(run(rest, middle)))
-        return { diagnosis: { kind: 'direct' as const }, steps: [...prefix, ...rest] };
-    }
-    return { diagnosis: { kind: 'unresolved' as const, stage: 'replay' as const }, steps: undefined };
+    arrivals.every((i) => end.positions[i] === roles[i]!.goal) &&
+    targetsByRole.every((sites, i) => sites.every((n) => end.cells[n] === roles[i]!.load));
+  const participants = roles.flatMap((_, i) => (arrivals.includes(i) || targetsByRole[i]!.length ? [i] : []));
+  if (roles.length > 2 || participants.length > 1 || !arrivals.length) {
+    // Try the cyclic order first. Recompute applicability after each task,
+    // undo only the failing ordering and preserve the joint terminal test.
+    let attempts = 0;
+    const compose = async (state: Board, open: number[]): Promise<Intent[] | undefined> => {
+      if (!open.length) return complete(state) ? [] : undefined;
+      for (let gap = 0; gap < roles.length; gap++) {
+        const who = (state.active + gap) % roles.length;
+        if (!open.includes(who)) continue;
+        if (execution?.signal?.aborted || ++attempts > 32) return;
+        const prefix = await solve(state, who, false);
+        const middle = prefix && run(prefix, state);
+        if (!prefix || !middle) continue;
+        const rest = await compose(
+          middle,
+          open.filter((i) => i !== who),
+        );
+        if (rest) return [...prefix, ...rest];
+      }
+    };
+    const steps = await compose(b, participants);
+    return steps
+      ? { diagnosis: { kind: 'direct' as const }, steps }
+      : { diagnosis: { kind: 'unresolved' as const, stage: 'replay' as const }, steps: undefined };
   }
   const corridor = new Set<number>();
   return diagnoseAccess<Intent>({

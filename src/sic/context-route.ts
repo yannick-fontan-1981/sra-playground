@@ -18,6 +18,7 @@ import {
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { planDelivery } from './context-delivery.ts';
+import { exposeGround } from './context-delivery.ts';
 import type { AccessDiagnosis } from './access-diagnosis.ts';
 
 export type RoleStudy = {
@@ -72,11 +73,19 @@ export function readRole(p: RoleProposal, i: number, rows: NativeRows) {
   if (!b || !t) return;
   if (!t.probe) {
     const expected = forecast(b, t);
+    if (expected && t.push && b.delivery) {
+      const exposed = exposeGround(b, expected, rows);
+      if (exposed) {
+        const n = exposed.positions[b.active]!;
+        return { board: exposed, axis: t.axis, revised: exposed.cells[n] !== expected.cells[n] };
+      }
+    }
     if (expected && confirms(expected, rows)) return { board: expected, axis: t.axis };
     return;
   }
   const outcomes = relayAxes.flatMap((axis) => {
-    const moved = advance(b, { actor: b.active, axis });
+    const predicted = advance(b, { actor: b.active, axis });
+    const moved = predicted && (exposeGround(b, predicted, rows) ?? predicted);
     return moved && confirms(moved, rows) ? [{ board: moved, axis }] : [];
   });
   if (b.delivery && !outcomes.length && confirms(b, rows)) {
@@ -121,13 +130,19 @@ export function recordRole(
           [t.input]: result.blocked.filter((axis: number) => !Object.values(controls).includes(axis)),
         }
       : study.blocked;
+  let path = t.change ? study.path : t.probe ? [] : study.path.slice(1);
+  if ('revised' in result && result.revised) {
+    let cursor: Board | undefined = result.board;
+    for (const step of path) cursor = cursor && advance(cursor, step);
+    if (!cursor) path = [];
+  }
   return {
     ...study,
     controls,
     ...(blocked ? { blocked } : {}),
     board: result.board,
     ref: after.observation_ref,
-    path: t.change ? study.path : t.probe ? [] : study.path.slice(1),
+    path,
     ...(t.change
       ? {
           selected: t.input,

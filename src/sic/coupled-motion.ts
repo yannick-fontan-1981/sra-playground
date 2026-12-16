@@ -680,6 +680,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         const matched = !!outcome;
         return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
           reason: !outcome ? 'contextual_prediction_refuted' : 'blocked' in outcome ? 'observed_contextual_obstruction'
+            : 'revised' in outcome && outcome.revised ? 'observed_contextual_substrate'
             : (outcome.board.delivery || outcome.board.positions.length > 2) && proposal.motions[index]?.change ? 'observed_contextual_switch' : 'observed_contextual_translation' };
       }
       if (isPressure(proposal)) {
