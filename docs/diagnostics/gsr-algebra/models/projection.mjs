@@ -1,0 +1,81 @@
+// Summarize traces without publishing frames or individual commands.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+const [arms, controls, out] = process.argv.slice(2);
+assert.ok(arms && controls && out);
+const load = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const earlier = load(new URL('./m03.json', import.meta.url));
+const ticket = (t) => JSON.stringify([t.actionRef, t.data, t.frame, t.after, t.credits]);
+function read(dir, arm, game) {
+  const base = join(dir, arm + '-' + game);
+  const rows = readFileSync(base + '.audit', 'utf8')
+    .trim()
+    .split('\n')
+    .map(JSON.parse);
+  const report = load(base + '.json')[game],
+    tickets = rows.filter((r) => r.kind === 'ticket');
+  assert.equal(report.authority, tickets.length);
+  assert.equal(report.actions, tickets.length);
+  assert.equal(report.levels, tickets.at(-1).credits);
+  assert.equal(
+    report.trace,
+    createHash('sha256')
+      .update('[' + tickets.map(ticket).join(',') + ']')
+      .digest('hex'),
+  );
+  assert.ok(tickets.every((t) => t.level === 1));
+  const { actions, levels, trace, reason } = report;
+  return { summary: { actions, levels, trace, reason }, tickets, rows };
+}
+const { tickets, rows } = read(arms, 'full', 'SS12');
+const position = new Map(tickets.map((t, i) => [t.observationRef, i + 1]));
+function at(ref) {
+  assert.ok(position.has(ref));
+  return position.get(ref);
+}
+function shared(other) {
+  let n = 0;
+  while (n < Math.min(tickets.length, other.length) && ticket(tickets[n]) === ticket(other[n])) n++;
+  return n;
+}
+const result = {
+  game: 'SS12',
+  level: 1,
+  mode: 'sic',
+  budget: 240,
+  comparisons: {},
+  simulations: rows
+    .filter((r) => r.kind === 'preview')
+    .map((r) => ({
+      beforeCommand: at(r.source),
+      movements: r.steps,
+      includingSelections: r.cost,
+      transfers: r.projected,
+    })),
+  observations: rows
+    .filter((r) => r.kind === 'review' && (r.separate || r.pivot || r.projected || r.layers))
+    .map((r) => ({
+      command: at(r.before),
+      separateChange: r.separate,
+      loadsOnSupports: r.layers,
+      pivotMoved: r.pivot,
+      targets: r.projected,
+      forecastConfirmed: r.expected === r.actual,
+      compatible: r.kept,
+    })),
+  controls: {},
+};
+for (const arm of ['full', 'preview', 'repair', 'layer', 'pivot', 'roles']) {
+  const run = read(arms, arm, 'SS12');
+  result.comparisons[arm] = { ...run.summary, commonPrefixWithFull: shared(run.tickets) };
+}
+for (const game of ['SS06', 'SS13', 'SS15', 'SS18', 'HDLE', 'PRSM', 'SS17', 'SS20']) {
+  const { summary } = read(controls, 'full', game);
+  result.controls[game] = {
+    ...summary,
+    ...(earlier[game] ? { sameTraceAsM03: earlier[game].trace === summary.trace } : {}),
+  };
+}
+writeFileSync(out, JSON.stringify(result, null, 2) + '\n');

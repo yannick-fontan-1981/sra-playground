@@ -1,8 +1,10 @@
-# Modèles explicatifs concurrents · bilan des cinq lots
+# Modèles explicatifs concurrents · bilan M01 à M06
 
-16 décembre 2026 · Référence `fd0087142` · Première version `510811c81` · Priorité corrigée `afc73184d`
+16 décembre 2026 · Référence `fd0087142` · Première version `510811c81` · Priorité corrigée `afc73184d` · Projection `f4042d96f`
 
-**Sept rôles sur huit isolés, aucun niveau supplémentaire remporté.** À budget égal, sur trois grilles difficiles, SIC choisit désormais des manœuvres qui départagent les explications possibles. Cela améliore ce qu’il sait du monde. Il reste à démontrer qu’il sait s’en servir pour prendre de meilleures décisions jusqu’au but.
+**Un nouveau niveau gagné.** [SS12, La Colonne en Marche](M06.md), passe de 0 crédit après 240 commandes à **1 crédit en 77 commandes**. Le lecteur local confirme le passage au niveau 2 après 27 plans. [Résultat affiché](ss12-resultat.png)
+
+L’audit et les lots M02 à M05 ont d’abord isolé sept rôles sur huit, sans victoire supplémentaire. Le gain survient quand SIC peut préparer l’essai d’un effet encore hypothétique puis réviser sa prévision sans perdre les compétences acquises. En désactivant cette seule révision, les neuf premiers gestes et images restent identiques, puis le moteur échoue à nouveau en 240 commandes.
 
 ## Ce qui a changé dans le moteur
 
@@ -13,10 +15,11 @@
 | [M03 · Expérience](M03.md) | Peut-on aller chercher une situation où les lois divergent ? | Oui. Une préparation commune de quatre gestes au plus peut précéder un test. Le choix tient compte du coût, des acquis et du nombre minimal de rôles que le retour permet d’écarter. |
 | [M04 · Décision et révision](M04.md) | Que faire quand un essai ne suffit pas ou que toutes les lois se trompent ? | En laboratoire, une expérience partielle permet de continuer l’enquête. Reconstruire les hypothèses après contradiction apporte 32 réussites sur 1 152 essais à stratégie de déplacement identique. |
 | [M05 · Mémoire cachée](M05.md) | Et si le même geste produit parfois un effet différent ? | L’algèbre peut retrouver quel type d’événement incrémente un compteur, sa période et sa phase. Le choix automatique de ce modèle dans les jeux du catalogue reste à établir. |
+| [M06 · Projection](M06.md) | Comment tester un effet inconnu quand il faut d’abord se déplacer ? | Simuler une hypothèse de transfert, préparer ses conditions, puis vérifier le retour. SS12 L1 terminé en 77 gestes. |
 
 L’audit a orienté la suite vers la lecture des scènes et le choix des expériences. On a réutilisé le comparateur de rôles, la lecture des passages, les historiques périodiques, l’arbitrage des prédictions et le laboratoire de lois existants. Les nouveaux choix ne dépendent ni du code du jeu ni du numéro de niveau.
 
-## Ce que l’expérience change vraiment sur grille
+## État avant M06 · distinguer les rôles sur grille
 
 Même départ au niveau 1, mode SIC, plafond de 240 commandes. Dans le [contrôle](reader-only.json), on conserve le nouveau lecteur et on désactive uniquement la recherche de désaccord. Il isole **0 rôle sur 8**. [Avec la recherche](m03.json), le bilan devient le suivant.
 
@@ -45,7 +48,7 @@ Les [11 prévisions ultérieures](m03-later.json) ne couvrent que **deux** rôle
 
 Dans un essai de M05, trois lois prévoient une impulsion tous les six événements pertinents. Elles divergent sur les propriétés qui rendent un événement pertinent. Cinq gestes font avancer les trois compteurs ensemble, sans les départager. Le sixième ne fait avancer que le premier compteur. L’impulsion observée désigne la première loi. En cas de silence, un septième geste aurait séparé les deux autres. Le plan préparait les deux issues, six gestes ont suffi dans la partie observée.
 
-## Décision proposée pour la suite
+## Suite après M06
 
 **Mesurer la valeur d’une expérience pour le plan en cours.** Comparer, sur les mêmes départs et avec les mêmes budgets, le lecteur seul, l’enquête actuelle puis l’enquête réservée aux doutes qui changent la faisabilité ou le coût d’un trajet. Garder les cinq témoins, compter d’abord les niveaux gagnés et perdus, puis les gestes jusqu’au but. Utiliser les prévisions confirmées pour comprendre les écarts. Un meilleur score d’identification seul ne suffira pas à déclarer la stratégie gagnante.
 
