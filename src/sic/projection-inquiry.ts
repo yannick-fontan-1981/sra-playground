@@ -5,6 +5,7 @@ import { routeCost } from './motion-passage.ts';
 import { findRelayPlan, relayAxes, type RelayModel, type RelayState } from './observed-relay-plan.ts';
 import { diagonalAperture, outlinedAperture } from './visible-reflection.ts';
 import { weighted } from './pressure-hypotheses.ts';
+import { seatVisible } from './motion-allocation.ts';
 
 // A candidate trigger is permission to simulate, never evidence of a transfer.
 // Only the caller can issue a command, after reading the actual destination.
@@ -65,6 +66,9 @@ export function visiblePivot(m: MotionStudy, rows: NativeRows) {
   const candidates = m.floor.filter((n) => {
     const p = tile(m, rows, n);
     if (p.length !== pitch * pitch) return false;
+    const mirror = m.projectionInquiry?.mirror;
+    const gate = mirror && m.gates?.find(g => g.control === n);
+    if (mirror && gate && seatVisible(m, rows, {seat:n,mirror,rim:gate.rim})) return true;
     const arms = diagonalAperture(p, pitch, floor) ?? (old === n ? outlinedAperture(p, pitch, floor) : null);
     return arms?.map(([x, y]) => x + 64 * y).join() === m.arms[0]!.join();
   });

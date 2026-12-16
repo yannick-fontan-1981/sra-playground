@@ -44,7 +44,7 @@ import {
 } from './projection-inquiry.ts';
 import { motionContribution, type MotionScore } from './motion-contribution.ts';
 import { sameLayers, sharedCrossing } from './motion-beliefs.ts';
-import { regressCrossing, transmission } from './motion-regression.ts';
+import { regressCrossing, regressProjection, transmission } from './motion-regression.ts';
 import { reachableContrast, worthOpeningInquiry } from './motion-inquiry.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
@@ -148,12 +148,13 @@ export type MotionStudy = {
   regression?: string[];
   transmissions?: {actor:number; count:number; peer:boolean; source:string; after:string}[];
   sharedRoute?: RelayStep[];
-  projectionInquiry?: { trigger: string; source: string };
+  projectionInquiry?: { trigger: string; source: string; mirror?: number[] };
   shortened?: RelayStep[];
   jointDestinations?: { route: RelayStep[] };
   handovers?: HandoverWatch[];
   gates?: MotionGate[];
   surfaceProof?: SurfaceProof;
+  conversion?: import('./motion-surface.ts').Conversion;
   overlays?: ReturnType<typeof readOverlays>;
   crossing?: Crossing;
   mirrorProof?: MirrorProof;
@@ -297,7 +298,9 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
       supports: supports.sort(sort),
       reflectors: pivot === undefined ? m.position.state.reflectors : [pivot],
       ...(motifTrial ? { subjects: subjects.sort(sort) } : {}),
-      ...(m.position.state.seated !== undefined ? { seated: m.position.state.seated } : {}),
+      ...(m.projectionInquiry?.mirror
+        ? (pivot !== undefined && m.plates.includes(pivot) ? { seated:pivot } : {})
+        : m.position.state.seated !== undefined ? { seated: m.position.state.seated } : {}),
     },
   };
 }
@@ -725,11 +728,24 @@ export async function nextMotion(
     }
     if (!route?.length) {
       if (!m.phase && !m.rebound && !m.passage && !m.corner && !m.assignment && !m.projectionInquiry) {
-        const plan = await regressCrossing(m, model, remaining, execution);
+        const triggers = o.available_action_refs.filter(a=>a!=='ACTION6' && !m.controls.some(c=>c.action===a));
+        const trigger = triggers.length===1 ? triggers[0] : undefined;
+        const projected = trigger && m.surfaceReading && m.inherited
+          ? await regressProjection(m,{...model,trigger},remaining,execution) : undefined;
+        const plan = projected ?? await regressCrossing(m, model, remaining, execution);
         if (plan) {
+          const previousFloor=m.floor;
+          if(projected && trigger) {
+            m.projectionInquiry={source,trigger,mirror:tile(m,rows,state.reflectors[0]!)};
+            m.floor=[...model.floor];
+          }
           m.regression = plan.chain;
           const steps = issueShared(m, o, rows, remaining, model, plan.route);
           if (steps?.length) return steps;
+          if (projected) {
+            m.floor=previousFloor;
+            delete m.projectionInquiry;
+          }
           delete m.regression;
         }
       }
@@ -1470,7 +1486,8 @@ export function recordMotion(
     for (const site of m.surfaces ?? []) {
       if (p.state.actors.includes(site.cell) && !site.crossed) site.crossed = after;
     }
-  if (!m.suspended && s.targets.length && observed === s.expected) rememberSurface(m, s, p.state, rows, a);
+  if (!m.suspended && observed === s.expected && (s.targets.length ||
+      (s.sharedAfter && sameLayers(s.sharedAfter,p.state)))) rememberSurface(m, s, p.state, rows, a);
   if (!m.suspended && s.phaseTest && !recordPhase(m, s.phaseTest, s.actor, p.state, rows, a))
     m.suspended = true;
   if (!m.suspended && m.phase && (s.impulse || s.targets.length)) m.phase.refs.push(before, after);

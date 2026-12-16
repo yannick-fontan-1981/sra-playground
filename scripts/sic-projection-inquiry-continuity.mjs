@@ -5,6 +5,50 @@ import { SS12_LEVELS } from '../experiments/sinking-star-ss12/src/levels.ts';
 
 const same = (p, q) => p.x === q.x && p.y === q.y;
 
+export function measureInheritedSupport(issued) {
+  const world = compileLevel(SS12_LEVELS[2]);
+  let state = initialState(world);
+  const events = [],
+    carried = new Set(),
+    transferred = new Set();
+  const mark = (kind, i) => events.push({ kind, first: i + 1, last: i + 1 });
+  assert.ok(issued.length <= 68 && issued.every((t) => !t.resets), 'SS12 L3 lost its action budget');
+  assert.equal(state.supports.length, 1);
+  let opened = false,
+    shifted = false;
+  for (const [i, t] of issued.entries()) {
+    const { state: next, phases } = stepDetailed(world, state, Number(t.action.slice(6)), t.data);
+    if (t.outcome?.matched === false) assert.ok(t.sealed, 'SS12 L3 continued a refuted prediction');
+    assert.equal(next.supports.length, 1);
+    if (!opened && state.gateClosed.some((closed, k) => closed && !next.gateClosed[k])) {
+      opened = true;
+      mark('open passage', i);
+    }
+    if (!shifted && !same(state.supports[0], next.supports[0])) {
+      shifted = true;
+      mark('move existing support', i);
+    }
+    for (const [actor, h] of next.heroes.entries()) {
+      if (!carried.has(actor) && same(h.at, next.supports[0])) {
+        carried.add(actor);
+        mark('use support ' + actor, i);
+      }
+    }
+    for (const phase of phases)
+      if (phase.kind === 'reflect') {
+        for (const move of phase.moves.filter((m) => m.actor === 'hero')) {
+          const actor = state.heroes.findIndex((h) => same(h.at, move.from));
+          assert.ok(carried.has(actor) && t.outcome?.matched && same(next.heroes[actor].at, move.to));
+          transferred.add(actor);
+          mark('transfer actor ' + actor, i);
+        }
+      }
+    state = next;
+  }
+  assert.ok(opened && shifted && transferred.size === state.heroes.length && state.complete);
+  return events;
+}
+
 export function measureProjectionInquiry(issued, continued) {
   const world = compileLevel(SS12_LEVELS[0]);
   let state = initialState(world);

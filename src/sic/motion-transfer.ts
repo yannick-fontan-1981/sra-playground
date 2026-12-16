@@ -63,6 +63,8 @@ export function preserveMotion(
   }));
   if (new Set(members.map((r) => r.appearance)).size !== members.length) return;
   const mirrorProof = rememberMirror(m, b);
+  const surfaceProof = m.surfaceProof ?? (m.conversion && m.conversion.proof.concept?.confirmations.length
+    ? m.conversion.proof : undefined);
   return {
     geometry: {
       pitch: m.shape.pitch,
@@ -80,7 +82,7 @@ export function preserveMotion(
     directions: [...m.directions],
     boundary: a.observation_ref,
     ...(mirrorProof ? { mirrorProof } : {}),
-    ...(m.surfaceProof ? { surfaceProof: m.surfaceProof } : {}),
+    ...(surfaceProof ? { surfaceProof } : {}),
     ...(m.subjectMemory ? { subjects: m.subjectMemory } : {}),
   };
 }
@@ -341,7 +343,7 @@ function readControlledScene(
       state.subjects = [...cells].sort((a, b) => a - b);
     }
   }
-  const surfaceReading = memory?.surfaceProof && recoverSurfaces(memory.surfaceProof, scene, base, state, o);
+  const surfaceReading = memory?.surfaceProof && recoverSurfaces(memory.surfaceProof, scene, base, state, o, {motif,mask:shape.mask});
   const overlays =
     memory?.mirrorProof && memory.surfaceProof
       ? readOverlays(tiles, base, shape, o, memory.mirrorProof, memory.surfaceProof, relations)

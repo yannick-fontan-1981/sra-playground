@@ -26,12 +26,12 @@ const distance = (a: number, b: number) => Math.abs((a % 64) - (b % 64)) + Math.
 export function transmission(model: RelayModel, step: RelayStep) {
   const { actor, action, before, after } = step;
   const axis = model.controls[actor]?.find((c) => c.action === action)?.axis;
-  if (!axis || !model.capacity[actor] || before.reflectors.length || before.subjects?.length) return;
+  if (!axis || !model.capacity[actor] || before.subjects?.length) return;
   let count = 0,
     peer = false;
   for (
     let n = before.actors[actor]! + axis;
-    before.actors.includes(n) || before.loads.includes(n);
+    before.actors.includes(n) || before.loads.includes(n) || before.reflectors.includes(n);
     n += axis
   ) {
     count++;
@@ -50,6 +50,153 @@ export function transmission(model: RelayModel, step: RelayStep) {
 }
 
 export type RegressedPath = { chain: string[]; route: RelayStep[] };
+
+// Invert equal-span projection from an isolated destination component.
+// A geometrically possible launch still needs a complete forward witness.
+export async function regressProjection(
+  m: MotionStudy,
+  model: RelayModel,
+  remaining: number,
+  execution?: NativeExecution,
+) {
+  const { state, active } = m.position,
+    gate = m.gates?.[0],
+    arms = m.arms[0];
+  if (
+    !gate ||
+    m.gates?.length !== 1 ||
+    gate.group ||
+    gate.inverse ||
+    !arms ||
+    arms.length !== 2 ||
+    arms.some((d) => !relayAxes.includes(d)) ||
+    Math.abs(arms[0]!) === Math.abs(arms[1]!) ||
+    state.reflectors.length !== 1 ||
+    !state.supports.length ||
+    !state.loads.length ||
+    !model.goals.length ||
+    model.goals.length !== state.actors.length ||
+    !model.trigger ||
+    !m.candidates.every((cs, i) => cs.length === 1 && m.proofs[i]?.length) ||
+    !m.controls.every((c) => m.verified.includes(c.action))
+  )
+    return;
+  const target = component(model.floor, model.goals[0]!, gate.cell);
+  const near = component(model.floor, state.actors[0]!, gate.cell);
+  if (
+    !model.goals.every((n) => target.has(n)) ||
+    !state.actors.every((n) => near.has(n)) ||
+    !near.has(gate.control) ||
+    !near.has(state.reflectors[0]!) ||
+    target.has(gate.control)
+  )
+    return;
+  const launches = new Map<number, Set<number>>();
+  const ray = (n: number) => model.floor.has(n) || model.water.has(n);
+  for (const goal of target)
+    for (const axis of arms) {
+      const other = arms.find((d) => d !== axis);
+      if (!other) continue;
+      for (let pivot = goal - axis; ray(pivot); pivot -= axis) {
+        if (!near.has(pivot) || pivot === gate.control) continue;
+        const span = (goal - pivot) / axis,
+          origin = pivot + other * span;
+        if (!model.floor.has(origin) || target.has(origin) || near.has(origin)) continue;
+        let clear = true;
+        for (let j = 1; j < span; j++) if (!ray(pivot + j * other)) clear = false;
+        if (!clear) continue;
+        if (!launches.has(pivot)) launches.set(pivot, new Set());
+        launches.get(pivot)!.add(origin);
+      }
+    }
+  if (!launches.size) return;
+  const { control, cell } = gate;
+  const aligned = (p: RelayState) => launches.has(p.reflectors[0]!) && p.loads.includes(control);
+  const banks = new Map(
+    [...launches].map(([pivot, origins]) => [
+      pivot,
+      new Set([...origins].flatMap((n) => [...component(model.floor, n, cell)])),
+    ]),
+  );
+  const across = (p: RelayState) => aligned(p) && p.actors.every((n) => banks.get(p.reflectors[0]!)!.has(n));
+  const solved = (p: RelayState) => model.goals.every((n) => p.actors.includes(n));
+  const solution = backwardPlan(
+    aligned(state) ? ['aligned', 'held'] : [],
+    ['destinations'],
+    [
+      { id: 'align', needs: [], adds: ['aligned', 'held'] },
+      { id: 'cross', needs: ['held', 'aligned'], adds: ['access'] },
+      { id: 'project', needs: ['access', 'aligned'], adds: ['destinations'] },
+    ],
+    32,
+  );
+  if (solution?.status !== 'plan') return;
+  const route: RelayStep[] = [];
+  let pose = state,
+    current = active;
+  const actorsCost = (p: RelayState, cost: (n: number) => number) =>
+    p.actors.reduce((s, n) => s + cost(n), 0);
+  for (const {
+    operator: { id },
+  } of solution.chain) {
+    const pivot = pose.reflectors[0]!,
+      bank = banks.get(pivot),
+      origins = launches.get(pivot);
+    const objective =
+      id === 'align'
+        ? {
+            accept: aligned,
+            rank: (p: RelayState) =>
+              Math.min(...[...launches.keys()].map((n) => distance(n, p.reflectors[0]!))) * 10 +
+              Math.min(20, ...p.loads.map((n) => distance(n, control))) * 6 +
+              Math.min(...p.actors.map((n) => distance(n, p.reflectors[0]!))),
+          }
+        : id === 'cross'
+          ? {
+              accept: across,
+              rank: (p: RelayState) =>
+                actorsCost(p, (n) =>
+                  bank?.has(n)
+                    ? 0
+                    : near.has(n)
+                      ? 30 + distance(n, cell)
+                      : Math.min(...p.supports.map((c) => distance(n, c))) + 3,
+                ),
+            }
+          : {
+              accept: solved,
+              rank: (p: RelayState) =>
+                actorsCost(p, (n) =>
+                  target.has(n)
+                    ? Math.min(...model.goals.map((t) => distance(n, t)))
+                    : 20 + Math.min(...[...origins!].map((t) => distance(n, t))),
+                ),
+            };
+    const trial = {
+      ...model,
+      activeActor: current,
+      allowIntermediatePeerPush: true,
+      requireExposedProjection: true,
+      capacity: model.capacity.map((cap) =>
+        cap ? pose.actors.length + pose.loads.length + pose.reflectors.length : cap,
+      ),
+      ...(id === 'align' ? {} : { heldLoadControls: [control] }),
+    };
+    const path = await findRelayPlan(trial, pose, {
+      objective,
+      singleStep: true,
+      maxNodes: 12000,
+      signal: execution?.signal,
+      yieldControl: execution?.yieldControl ?? (async () => {}),
+    });
+    if (!path?.length || execution?.signal?.aborted) return;
+    route.push(...path);
+    if (routeCost(route, active) > remaining) return;
+    pose = path.at(-1)!.after;
+    current = path.at(-1)!.actor;
+  }
+  if (solved(pose)) return { route, chain: solution.chain.map((step) => step.operator.id) };
+}
 
 // A bottleneck is a candidate prerequisite, never a proof of impossibility.
 // Backward planning names the intermediate achievements. Realize each with

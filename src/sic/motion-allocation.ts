@@ -357,7 +357,7 @@ export function jointProjection(
     to: step.after.actors[active]!,
   };
 }
-export function seatVisible(m: MotionStudy, rows: NativeRows, pair: Pair) {
+export function seatVisible(m: MotionStudy, rows: NativeRows, pair: Pick<Pair,'seat'|'mirror'|'rim'>) {
   const { pitch: p } = m.shape;
   const pixels = tile(m, rows, pair.seat);
 
