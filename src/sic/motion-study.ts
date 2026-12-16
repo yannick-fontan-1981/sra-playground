@@ -35,6 +35,13 @@ import { prepareCrossing, type Crossing, type readOverlays } from './motion-bank
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { goalContinuation } from './algebra/goal-continuations.ts';
+import {
+  loadsOnSupports,
+  planProjectionInquiry,
+  separateReturn,
+  visiblePivot,
+  visibleTransferMark,
+} from './projection-inquiry.ts';
 import { motionContribution, type MotionScore } from './motion-contribution.ts';
 import { reachableContrast, worthOpeningInquiry } from './motion-inquiry.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
@@ -108,6 +115,7 @@ type Position = { active: number; state: RelayState };
 const pose = (p: Position) => motionOutcome(p.state, p.active);
 type Intent = { actor: number; input: string; forecasts: Forecast[] };
 export type MotionInstruction = {
+  expectedPivot?: number;
   contribution?: MotionScore;
   actor: number;
   input: string;
@@ -132,6 +140,7 @@ export type MotionInstruction = {
   to: number;
 };
 export type MotionStudy = {
+  projectionInquiry?: { trigger: string; source: string };
   shortened?: RelayStep[];
   jointDestinations?: { route: RelayStep[] };
   handovers?: HandoverWatch[];
@@ -200,10 +209,13 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
     supports: number[] = [];
   let active = -1,
     axis = 0;
+  const pivot = m.projectionInquiry ? visiblePivot(m, rows) : undefined;
+  if (m.projectionInquiry && pivot === undefined) return;
   const water = new Set(m.water);
   const motifTrial = m.passage?.subjects ?? m.rebound;
   const subjects: number[] = [];
   for (const n of [...m.floor, ...m.water]) {
+    if (n === pivot) continue;
     const plate =
       m.rebound && m.plates.includes(n)
         ? m.gates?.find((gate) => gate.group?.sites.includes(n) || gate.control === n)
@@ -245,6 +257,11 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
       } else if (v(mid) === motif[mid]) loads.push(n);
     }
   }
+  if (m.projectionInquiry) {
+    const missing =
+      m.position.state.loads.length + m.position.state.supports.length - loads.length - supports.length;
+    loads.push(...loadsOnSupports(m, rows, actors, supports, missing));
+  }
   if (
     active < 0 ||
     actors.includes(-1) ||
@@ -270,7 +287,7 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
       actors,
       loads: loads.sort(sort),
       supports: supports.sort(sort),
-      reflectors: m.position.state.reflectors,
+      reflectors: pivot === undefined ? m.position.state.reflectors : [pivot],
       ...(motifTrial ? { subjects: subjects.sort(sort) } : {}),
       ...(m.position.state.seated !== undefined ? { seated: m.position.state.seated } : {}),
     },
@@ -297,7 +314,10 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     controls,
     capacity: [],
     activeActor: m.position.active,
-    trigger: actor === undefined && m.reflection ? (m.corner?.trigger ?? 'ACTION5') : '',
+    trigger:
+      actor === undefined && m.reflection
+        ? (m.corner?.trigger ?? m.projectionInquiry?.trigger ?? 'ACTION5')
+        : '',
     nearestReflection: true,
     requireExposedProjection: !!m.occluded,
     refuted: new Set(m.rejected),
@@ -541,7 +561,15 @@ export async function nextMotion(
     m,
     m.candidates.map((cs) => cs[0]!),
   );
-  if (m.gates?.length && !m.inherited && !m.pending && !m.passage && !m.corner && !m.assignment) {
+  if (
+    m.gates?.length &&
+    !m.inherited &&
+    !m.projectionInquiry &&
+    !m.pending &&
+    !m.passage &&
+    !m.corner &&
+    !m.assignment
+  ) {
     const probe = reachableContrast({
       source,
       start: state,
@@ -654,6 +682,15 @@ export async function nextMotion(
         )
       : undefined;
     route = probe ?? (await search());
+    if (!route?.length) {
+      const plan = await planProjectionInquiry(m, model, o, remaining, execution);
+      if (plan) {
+        m.projectionInquiry = { source, trigger: plan.trigger };
+        // A moving reflector may uncover a cell the actor can occupy.
+        m.floor = [...new Set([...m.floor, ...state.reflectors])];
+        route = m.shortened = plan.route;
+      }
+    }
     const first = route?.[0];
     if (
       first?.projected.length &&
@@ -892,13 +929,18 @@ function issueMotion(
       ? m.assignment.pair.trigger
       : m.phase
         ? m.phase.mirror?.trigger
-        : (m.corner?.trigger ?? 'ACTION5');
+        : (m.corner?.trigger ?? m.projectionInquiry?.trigger ?? 'ACTION5');
     const reflected =
       input === projectionInput
         ? model
           ? projectRelayReflection({ ...model, trigger: input }, before, actor)
           : step
         : undefined;
+    if (reflected && !i && m.projectionInquiry && !m.reflection) {
+      const mark = visibleTransferMark(m, rows, reflected.projected);
+      if (mark === undefined) break;
+      m.contour = mark;
+    }
     if (input === projectionInput && (!reflected || i || !contours(m, rows, reflected.projected))) break;
     const reuse =
       reflected && m.projection?.replacement ? reuseProjection(m.projection, reflected, source) : undefined;
@@ -966,6 +1008,7 @@ function issueMotion(
     steps.push({
       actor,
       input,
+      ...(m.projectionInquiry && step ? { expectedPivot: step.after.reflectors[0] } : {}),
       ...(trial ? { trial } : {}),
       ...(pressure ? { pressure } : {}),
       ...(surfaceProbe ? { surfaceProbe } : {}),
@@ -993,6 +1036,7 @@ function issueMotion(
     if (
       uncertain ||
       !m.verified.includes(input) ||
+      (m.projectionInquiry && step && before.reflectors[0] !== step.after.reflectors[0]) ||
       changes.length ||
       m.surfaces?.some((s) => !s.crossed && step?.after.actors.includes(s.cell))
     )
@@ -1044,6 +1088,7 @@ export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRo
   const { p, test } = readReturn(m, s, rows);
   const matched =
     !!p &&
+    (s.expectedPivot === undefined || p.state.reflectors[0] === s.expectedPivot) &&
     (!s.corner || sameCorner(m, rows, s.corner.corner)) &&
     gateMatches(m, p.state, rows, test ?? testedPressure(s, pose(p))) &&
     (s.selection ? pose(p) === s.expected : s.forecasts.some((f) => f.outcome === pose(p)));
@@ -1203,6 +1248,7 @@ export function recordMotion(
     a.level_epoch !== b.level_epoch ||
     !p ||
     pose(m.position) !== s.before ||
+    (s.expectedPivot !== undefined && p.state.reflectors[0] !== s.expectedPivot) ||
     p.active !== s.actor
   ) {
     m.suspended = true;
@@ -1222,6 +1268,7 @@ export function recordMotion(
     return;
   }
   const observed = pose(p);
+  const independent = observed !== s.expected && separateReturn(m, s, p.state);
   if (m.shortened) {
     const planned = m.shortened[0];
     if (observed !== s.expected) delete m.shortened;
@@ -1331,6 +1378,7 @@ export function recordMotion(
       // invalidate independently observed effects elsewhere.
       if (
         !kept.length &&
+        !independent &&
         (observed !== s.before ||
           !m.inherited ||
           p.axis !== m.controls.find((d) => d.action === s.input)?.axis)
