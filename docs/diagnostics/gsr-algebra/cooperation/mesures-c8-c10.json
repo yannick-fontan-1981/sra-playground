@@ -1,0 +1,389 @@
+{
+  "normal": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 15,
+      "activeMs": 9836,
+      "prefixHash": "506a37c2057dca0d61bc60e502315402f3028ada21cfa144c75dd666b824dc93"
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 66,
+      "activeMs": 36512,
+      "prefixHash": "9e60923b6c71ecea5afd72c2338453ce316db8a6f0e1492e1dec878f08c6bd6a"
+    },
+    {
+      "level": 3,
+      "won": false,
+      "actions": 80,
+      "activeMs": 85883,
+      "prefixHash": "088b2ddbd632d56cada1d7be8c937f177515bd4267c3373d785995c003d9d789"
+    }
+  ],
+  "variants": {
+    "reflection": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 15,
+        "activeMs": 9800,
+        "prefixHash": "c31233373ffb2c7659222db0ce2f077b73af5703980d06433130fa2500b0b391"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 66,
+        "activeMs": 36649,
+        "prefixHash": "2111a15403422484bce0ac191a482cedc88d5f4b14a2287ea013e1a85b1adf7f"
+      }
+    ],
+    "palette-controls": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 16,
+        "activeMs": 9724,
+        "prefixHash": "1ffea55b22eb129b90df04beb91da805d2e00ad9ea18e1c4a9988ef5541cf5fe"
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 66,
+        "activeMs": 36542,
+        "prefixHash": "1a2f22572fbe4c670e349a8453023a93a2a9494d99658490e395eb0e9bf912eb"
+      }
+    ]
+  },
+  "verified": [
+    {
+      "game": "DIM2",
+      "level": 1,
+      "commands": 15,
+      "continued": 3,
+      "physical": "transfer control 5-5, transfer control 8-8, consecutive load motion 9-10",
+      "series": 1,
+      "longest": 4
+    },
+    {
+      "game": "DIM2",
+      "level": 2,
+      "commands": 66,
+      "continued": 34,
+      "physical": "prepared motion 1-1, consecutive load motion 5-6, consecutive load motion 6-7, consecutive load motion 7-8, consecutive load motion 11-12, consecutive load motion 12-13, consecutive load motion 13-14, consecutive load motion 15-16, consecutive load motion 32-33, consecutive load motion 33-34, consecutive load motion 34-35, consecutive load motion 35-36, consecutive load motion 36-37, consecutive load motion 37-38, consecutive load motion 41-42, consecutive load motion 42-43, consecutive load motion 43-44, transfer control 58-58, consecutive load motion 63-64, consecutive load motion 64-65",
+      "series": 6,
+      "longest": 16
+    }
+  ],
+  "ui": {
+    "first": {
+      "game": "DIM2",
+      "mode": "sic",
+      "level": "1",
+      "state": "idle",
+      "message": "Ready to run from level 1.",
+      "actions": 0,
+      "completed": 0,
+      "button": "Solve All"
+    },
+    "end": {
+      "game": "DIM2",
+      "mode": "sic",
+      "level": "3",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 81,
+      "completed": 2,
+      "button": "Solve All"
+    }
+  },
+  "origin": {
+    "code": "SS07",
+    "level": 8,
+    "actions": 52
+  },
+  "cases": [
+    {
+      "group": "bc7a473ab8fb2a16bea1f670ac229d6cb5249eff1d8582a1c15995b0653c7593",
+      "receipt": "af573a0b6f8002f8a743dc3728acf0a11892553d33a51cc1fadc2fdfbed5b897",
+      "role": "cover",
+      "facts": {
+        "transport": "push",
+        "end": "together",
+        "pushed": "crate",
+        "mustArrive": "crate",
+        "landing": "platform",
+        "mustCover": "platform",
+        "spare": false,
+        "multiple": true,
+        "palette": 12
+      },
+      "limit": 4096,
+      "attempts": [
+        {
+          "method": "count",
+          "expanded": 4096,
+          "length": null
+        },
+        {
+          "method": "assign",
+          "expanded": 41,
+          "length": 52
+        }
+      ]
+    }
+  ],
+  "initial": "ce9182328dfdd7b9c47ef3ebbe9dd4425a68a84cfc0f1642ced29f695d40d635",
+  "firstRef": "33b6d7ec07ef8bb3",
+  "arms": {
+    "generic": {
+      "result": {
+        "level": 2,
+        "won": true,
+        "actions": 66,
+        "activeMs": 31773,
+        "prefixHash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "queries": 2,
+      "first": {
+        "arm": "generic",
+        "loads": 2,
+        "sites": 2,
+        "method": "assign",
+        "recalled": 0
+      },
+      "next": {
+        "arm": "generic",
+        "loads": 2,
+        "sites": 1,
+        "method": "assign",
+        "recalled": 0
+      },
+      "inherited": {
+        "controls": 4,
+        "evidence": 12
+      }
+    },
+    "count": {
+      "result": {
+        "level": 2,
+        "won": false,
+        "actions": 80,
+        "activeMs": 85902,
+        "prefixHash": "02e3308af1b979258bd4135b84edc3f342bdd0284e708961f519a635884e4904"
+      },
+      "queries": 99,
+      "first": {
+        "arm": "count",
+        "loads": 2,
+        "sites": 2,
+        "method": "count",
+        "recalled": 0
+      },
+      "next": {
+        "arm": "count",
+        "loads": 2,
+        "sites": 1,
+        "method": "count",
+        "recalled": 0
+      },
+      "inherited": {
+        "controls": 4,
+        "evidence": 12
+      }
+    },
+    "appearance": {
+      "result": {
+        "level": 2,
+        "won": false,
+        "actions": 80,
+        "activeMs": 78535,
+        "prefixHash": "02e3308af1b979258bd4135b84edc3f342bdd0284e708961f519a635884e4904"
+      },
+      "queries": 99,
+      "first": {
+        "arm": "appearance",
+        "loads": 2,
+        "sites": 2,
+        "method": "count",
+        "recalled": 0,
+        "groups": 0,
+        "balance": 0
+      },
+      "next": {
+        "arm": "appearance",
+        "loads": 2,
+        "sites": 1,
+        "method": "count",
+        "recalled": 0,
+        "groups": 0,
+        "balance": 0
+      },
+      "inherited": {
+        "controls": 4,
+        "evidence": 12
+      }
+    },
+    "case": {
+      "result": {
+        "level": 2,
+        "won": true,
+        "actions": 66,
+        "activeMs": 31691,
+        "prefixHash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "queries": 2,
+      "first": {
+        "arm": "case",
+        "loads": 2,
+        "sites": 2,
+        "method": "assign",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "next": {
+        "arm": "case",
+        "loads": 2,
+        "sites": 1,
+        "method": "count",
+        "recalled": 0,
+        "groups": 0,
+        "balance": 0
+      },
+      "inherited": {
+        "controls": 4,
+        "evidence": 12
+      }
+    },
+    "schema": {
+      "result": {
+        "level": 2,
+        "won": true,
+        "actions": 66,
+        "activeMs": 31291,
+        "prefixHash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "queries": 2,
+      "first": {
+        "arm": "schema",
+        "loads": 2,
+        "sites": 2,
+        "method": "assign",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "next": {
+        "arm": "schema",
+        "loads": 2,
+        "sites": 1,
+        "method": "assign",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "inherited": {
+        "controls": 4,
+        "evidence": 12
+      }
+    },
+    "methods": {
+      "result": {
+        "level": 2,
+        "won": true,
+        "actions": 66,
+        "activeMs": 33211,
+        "prefixHash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "queries": 2,
+      "first": {
+        "arm": "methods",
+        "loads": 2,
+        "sites": 2,
+        "method": "assign",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "next": {
+        "arm": "methods",
+        "loads": 2,
+        "sites": 1,
+        "method": "assign",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "inherited": {
+        "controls": 4,
+        "evidence": 12
+      }
+    },
+    "combined": {
+      "result": {
+        "level": 2,
+        "won": true,
+        "actions": 66,
+        "activeMs": 33657,
+        "prefixHash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "queries": 2,
+      "first": {
+        "arm": "combined",
+        "loads": 2,
+        "sites": 2,
+        "method": "assign",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "next": {
+        "arm": "combined",
+        "loads": 2,
+        "sites": 1,
+        "method": "assign",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "inherited": {
+        "controls": 4,
+        "evidence": 12
+      }
+    },
+    "permuted": {
+      "result": {
+        "level": 2,
+        "won": false,
+        "actions": 80,
+        "activeMs": 78438,
+        "prefixHash": "02e3308af1b979258bd4135b84edc3f342bdd0284e708961f519a635884e4904"
+      },
+      "queries": 99,
+      "first": {
+        "arm": "permuted",
+        "loads": 2,
+        "sites": 2,
+        "method": "count",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "next": {
+        "arm": "permuted",
+        "loads": 2,
+        "sites": 1,
+        "method": "count",
+        "recalled": 1,
+        "groups": 1,
+        "balance": 1
+      },
+      "inherited": {
+        "controls": 4,
+        "evidence": 12
+      }
+    }
+  }
+}

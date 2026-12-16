@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { placementFacts, placementRecall, prefersAssignment } from '../src/sic/algebra/placement-recall.ts';
 import { methodMemory, type MethodCase } from '../src/sic/algebra/method-memory.ts';
 import { heldMethods } from '../docs/diagnostics/gsr-algebra/cooperation/held-methods.mjs';
 
@@ -78,4 +79,35 @@ test('no double-counted receipt, duplicate method or over-budget attempt', () =>
   assert.throws(() => methodMemory([sample, sample]));
   assert.throws(() => methodMemory([{ ...sample, limit: 10 }]));
   assert.throws(() => methodMemory([{ ...sample, attempts: [attempt, attempt] }]));
+});
+const source = { ...record, group: 'G', receipt: '1', facts: placementFacts(3, 3, 11, 'cargo', 'bridge') };
+test('rebind both roles, refuse a missing fact and an actor instead of a load', () => {
+  const probe = placementFacts(2, 2, 7, 'block', 'mark');
+  assert.equal(placementRecall([source], 'case', probe).method, 'assign');
+  assert.equal(placementRecall([source], 'case', placementFacts(2, 1, 7, 'block', 'mark')).method, 'count');
+  assert.equal(
+    placementRecall([source], 'schema', placementFacts(2, 1, 7, 'block', 'mark')).method,
+    'assign',
+  );
+  for (const facts of [
+    { ...probe, mustArrive: 'actor' },
+    { ...probe, end: 'separate' },
+    { ...probe, mustCover: 'unknown' },
+    {},
+  ]) {
+    assert.equal(placementRecall([source], 'schema', facts).method, 'count');
+    assert.equal(placementRecall([{ ...source, facts }], 'schema', probe).method, 'count');
+  }
+});
+test('failed attempts, missing comparators and conflicting sources do not justify promotion', () => {
+  const wrong = {
+    ...source,
+    group: 'H',
+    receipt: '2',
+    attempts: source.attempts.map((a) => ({ ...a, length: a.length === null ? 4 : null })),
+  };
+  assert.equal(prefersAssignment([{ ...source, attempts: [attempt] }]).balance, 0);
+  assert.equal(prefersAssignment([source, { ...source, receipt: '3' }, wrong]).balance, 0);
+  assert.equal(placementRecall([wrong], 'methods', source.facts).method, 'count');
+  assert.equal(placementRecall([], 'combined', source.facts).method, 'count');
 });

@@ -10,7 +10,7 @@ const out = resolve(directory);
 const suite = new Map([
   ['SS12', 5],
   ['DIMS', 1],
-  ['DIM2', 1],
+  ['DIM2', 2],
   ['HDLE', 1],
   ['PRSM', 1],
   ['SS18', 1],

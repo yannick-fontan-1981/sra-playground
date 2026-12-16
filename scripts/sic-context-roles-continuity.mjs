@@ -2,33 +2,64 @@ import assert from 'node:assert/strict';
 import { createDimsBackend } from '../src/games/dims/backend.ts';
 import { createDim2Backend } from '../src/games/dim2/backend.ts';
 
-export function measureAssignedDelivery(issued, continued) {
-  assert.ok(issued.length <= 15 && continued >= 3);
+export function measureAssignedDelivery(issued, continued, level, tickets) {
+  assert.ok(level === 1 ? issued.length <= 15 && continued >= 3 : issued.length <= 66 && continued >= 34);
   const backend = createDim2Backend();
   let state = backend.dispatch({ type: 'load', code: 'DIM2', level: 1 });
+  const play = (t) => backend.dispatch({ type: 'action', actionId: Number(t.action.slice(6)), data: {} });
+  for (const t of tickets.filter((t) => t.level < level)) state = play(t);
+  assert.equal(state.level, level);
   const events = [];
+  let previous;
   for (const [i, t] of issued.entries()) {
     assert.equal(t.resets, 0);
-    assert.equal(state.levelsCompleted, 0);
-    assert.ok(t.outcome?.matched);
+    assert.equal(state.levelsCompleted, level - 1);
     assert.match(t.action, /^ACTION[1-5]$/);
-    const actionId = Number(t.action.slice(6));
-    const next = backend.dispatch({ type: 'action', actionId, data: {} });
-    const equal = next.frame.every((row, y) => row.every((value, x) => state.frame[y][x] === value));
-    const kind = actionId === 5 ? 'switch' : equal ? 'obstruction' : 'translation';
-    assert.equal(
-      t.outcome.reason,
-      i === issued.length - 1 ? 'official_boundary' : 'observed_contextual_' + kind,
+    const focus = t.action === 'ACTION5',
+      next = play(t);
+    const xs = [],
+      ys = [];
+    next.frame.forEach((row, y) =>
+      row.forEach((v, x) => {
+        if (state.frame[y][x] !== v) {
+          xs.push(x);
+          ys.push(y);
+        }
+      }),
     );
-    if (actionId === 5) {
-      assert.ok(!equal);
+    const end = i === issued.length - 1;
+    const kind = focus ? 'switch' : !xs.length ? 'obstruction' : 'translation';
+    if (i === 0 && level > 1 && t.outcome?.reason === 'measure_prepared_return') {
+      assert.equal(t.outcome.matched, null);
+      assert.equal(kind, 'translation');
+      events.push({ kind: 'prepared motion', first: 1, last: 1 });
+    } else {
+      assert.ok(t.outcome?.matched);
+      assert.equal(t.outcome.reason, end ? 'official_boundary' : 'observed_contextual_' + kind);
+    }
+    if (focus) {
+      assert.ok(xs.length > 0);
       events.push({ kind: 'transfer control', first: i + 1, last: i + 1 });
     }
+    // A push carries the focus AND the load across three adjacent tiles.
+    // The terminal board change and selection changes cannot witness it.
+    const span = (v) => Math.max(...v) - Math.min(...v) + 1;
+    const [width, length] = [span(xs), span(ys)].sort((a, b) => a - b);
+    const push = !focus && !end && width > 0 && length > 2 * width && length <= 3 * width;
+    if (
+      push &&
+      previous?.action === t.action &&
+      Math.abs(Math.min(...xs) - previous.x) + Math.abs(Math.min(...ys) - previous.y) === width
+    ) {
+      events.push({ kind: 'consecutive load motion', first: i, last: i + 1 });
+    }
+    previous = push ? { action: t.action, x: Math.min(...xs), y: Math.min(...ys) } : undefined;
     state = next;
   }
-  assert.ok(events.length >= 2);
-  assert.equal(state.levelsCompleted, 1);
-  assert.equal(state.level, 2);
+  assert.ok(events.filter((t) => t.kind === 'transfer control').length >= (level === 1 ? 2 : 1));
+  if (level === 2) assert.ok(events.some((t) => t.kind === 'consecutive load motion'));
+  assert.equal(state.levelsCompleted, level);
+  assert.equal(state.level, level + 1);
   return events;
 }
 
