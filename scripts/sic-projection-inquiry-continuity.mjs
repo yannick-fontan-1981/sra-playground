@@ -5,6 +5,52 @@ import { SS12_LEVELS } from '../experiments/sinking-star-ss12/src/levels.ts';
 
 const same = (p, q) => p.x === q.x && p.y === q.y;
 
+export function measureReviewedRelease(issued) {
+  const world = compileLevel(SS12_LEVELS[3]);
+  let state = initialState(world);
+  const events = [],
+    moved = new Set();
+  const mark = (kind, i) => events.push({ kind, first: i + 1, last: i + 1 });
+  assert.ok(issued.length <= 51 && issued.every((t) => !t.resets), 'SS12 L4 lost its action budget');
+  let pushed = false,
+    released = false;
+  for (const [i, t] of issued.entries()) {
+    const { state: next, phases } = stepDetailed(world, state, Number(t.action.slice(6)), t.data);
+    if (t.outcome?.matched === false) assert.ok(t.sealed, 'SS12 L4 continued a refuted prediction');
+    for (const p of phases) {
+      if (p.kind === 'song')
+        for (const m of p.moves.filter((m) => m.actor === 'monster')) {
+          const index = state.monsters.findIndex((x) => same(x.at ?? x, m.from));
+          assert.ok(index >= 0);
+          if (!moved.has(index)) mark('move independent subject ' + index, i);
+          moved.add(index);
+        }
+      if (
+        p.kind === 'push' &&
+        p.moves.some((m) => m.actor === 'mirror') &&
+        p.moves.some((m) => m.actor === 'stone')
+      ) {
+        pushed = true;
+        mark('transmit to reflector and load', i);
+      }
+      if (p.kind === 'piston' && p.moves.some((m) => m.actor === 'stone')) {
+        assert.ok(
+          pushed &&
+            t.outcome?.matched &&
+            state.gateClosed.some((c, k) => c && !next.gateClosed[k]) &&
+            state.gateClosed.some((c, k) => !c && next.gateClosed[k]),
+          'Missing confirmed closure and opening',
+        );
+        released = true;
+        mark('release load and open downstream gate', i);
+      }
+    }
+    state = next;
+  }
+  assert.ok(moved.size >= 2 && released && state.complete, 'Incomplete SS12 L4 relay');
+  return events;
+}
+
 export function measureInheritedSupport(issued) {
   const world = compileLevel(SS12_LEVELS[2]);
   let state = initialState(world);

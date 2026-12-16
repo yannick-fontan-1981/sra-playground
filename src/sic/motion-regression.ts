@@ -26,7 +26,7 @@ const distance = (a: number, b: number) => Math.abs((a % 64) - (b % 64)) + Math.
 export function transmission(model: RelayModel, step: RelayStep) {
   const { actor, action, before, after } = step;
   const axis = model.controls[actor]?.find((c) => c.action === action)?.axis;
-  if (!axis || !model.capacity[actor] || before.subjects?.length) return;
+  if (!axis || !model.capacity[actor] || (before.subjects?.length && !model.trialSubjectMotion)) return;
   let count = 0,
     peer = false;
   for (

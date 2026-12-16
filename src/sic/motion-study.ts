@@ -45,6 +45,7 @@ import {
 import { motionContribution, type MotionScore } from './motion-contribution.ts';
 import { sameLayers, sharedCrossing } from './motion-beliefs.ts';
 import { regressCrossing, regressProjection, transmission } from './motion-regression.ts';
+import { watchUnbound, followUnbound, reconsider, ejection, type MotionReview } from './motion-review.ts';
 import { reachableContrast, worthOpeningInquiry } from './motion-inquiry.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
@@ -117,6 +118,7 @@ type Position = { active: number; state: RelayState };
 const pose = (p: Position) => motionOutcome(p.state, p.active);
 type Intent = { actor: number; input: string; forecasts: Forecast[] };
 export type MotionInstruction = {
+  discharge?: { cell:number; axis:number };
   transmission?: { count: number; peer: boolean };
   sharedAfter?: RelayState;
   sharedPrior?: RelayState;
@@ -145,6 +147,7 @@ export type MotionInstruction = {
   to: number;
 };
 export type MotionStudy = {
+  review?: MotionReview;
   regression?: string[];
   transmissions?: {actor:number; count:number; peer:boolean; source:string; after:string}[];
   sharedRoute?: RelayStep[];
@@ -218,8 +221,9 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
     supports: number[] = [];
   let active = -1,
     axis = 0;
-  const pivot = m.projectionInquiry ? visiblePivot(m, rows) : undefined;
-  if (m.projectionInquiry && pivot === undefined) return;
+  const tracking=m.projectionInquiry || (m.review?.source && m.rebound && m.arms.length);
+  const pivot = tracking ? visiblePivot(m, rows) : undefined;
+  if (tracking && pivot === undefined) return;
   const water = new Set(m.water);
   const motifTrial = m.passage?.subjects ?? m.rebound;
   const subjects: number[] = [];
@@ -573,6 +577,7 @@ export async function nextMotion(
     m,
     m.candidates.map((cs) => cs[0]!),
   );
+  watchUnbound(m,model,rows);
   if (
     m.gates?.length &&
     !m.inherited &&
@@ -728,6 +733,17 @@ export async function nextMotion(
     }
     if (!route?.length) {
       if (!m.phase && !m.rebound && !m.passage && !m.corner && !m.assignment && !m.projectionInquiry) {
+        const alternative=await reconsider(m,model,remaining,execution);
+        if(alternative){
+          const {origin,e,route}=alternative;
+          const bound:MotionStudy={...m,position:{active,state:origin},floor:[...new Set([...model.floor,...e.cells])],
+            rebound:{pixels:e.pixels,cells:e.cells,refs:e.refs},regression:['reconsider']};
+          const seen=readMotion(bound,rows);
+          if(seen && sameLayers(seen.state,origin) && seen.state.subjects?.join()===origin.subjects.join()){
+            const steps=issueShared(bound,o,rows,remaining,subjectModel(model,e.cells),route);
+            if(steps?.length){Object.assign(m,bound);return steps;}
+          }
+        }
         const triggers = o.available_action_refs.filter(a=>a!=='ACTION6' && !m.controls.some(c=>c.action===a));
         const trigger = triggers.length===1 ? triggers[0] : undefined;
         const projected = trigger && m.surfaceReading && m.inherited
@@ -1025,6 +1041,12 @@ function issueMotion(
       forecasts.push({ model: 'stationary', outcome: surfaceProbe.stationary });
     }
     if (m.pending && JSON.stringify(m.pending.forecasts) !== JSON.stringify(forecasts)) break;
+    const intervention=m.review?.intervention;
+    const discharge=intervention && step && ejection(step,intervention.cell,intervention.axis) ? intervention : undefined;
+    if(discharge && step){
+      if(i || forecasts.length!==1 || forecasts[0]!.outcome!==motionOutcome(before,actor))break;
+      forecasts.push({model:'ejection',outcome:motionOutcome(step.after,actor)});
+    }
     const extension = m.regression && model && step && !reflected && !surfaceProbe && forecasts.length === 1
       && forecasts[0]!.outcome !== motionOutcome(step.after, actor) ? transmission(model, step) : undefined;
     let transmissionTrial: typeof extension;
@@ -1051,17 +1073,20 @@ function issueMotion(
             .map((control) => ({ ...g, control })),
         )
       : [];
-    const change = changes[0];
-    if (changes.some((g) => g.group) && changes.some((g) => g.control !== change?.control)) break;
+    // Releasing the upstream control can activate a second site by
+    // displacing its load. Only the latter belongs to the pressure test.
+    const contacts = discharge ? changes.filter(g=>g.cell!==discharge.cell) : changes;
+    const change = contacts[0];
+    if (contacts.some((g) => g.group) && contacts.some((g) => g.control !== change?.control)) break;
     let pressure: PressureTest | undefined;
     if (change?.group && step) {
       if (i) break;
       const tests: PressureTest[] = [];
-      for (const g of changes) {
+      for (const g of contacts) {
         const t = g.group && pressureTest(g.group, g.cell, source, step);
         if (t) tests.push(t);
       }
-      if (tests.length !== changes.length) break;
+      if (tests.length !== contacts.length) break;
       pressure = tests[0]!;
       if (tests.length > 1) pressure.peers = tests.slice(1);
     }
@@ -1081,12 +1106,13 @@ function issueMotion(
     );
     if (release && (i || (changes.length !== 1 && !pressure))) break;
     const changeKind = m.rebound && step && subjectChange(step);
-    const trial = release && releaseTrial(m, release, input);
-    if (release && !trial) break;
+    const trial = release && !discharge && releaseTrial(m, release, input);
+    if (release && !trial && !discharge) break;
     steps.push({
       actor,
       input,
-      ...(m.projectionInquiry && step ? { expectedPivot: step.after.reflectors[0] } : {}),
+      ...((m.projectionInquiry || m.review?.source && m.rebound) && step ? { expectedPivot: step.after.reflectors[0] } : {}),
+      ...(discharge ? {discharge:{...discharge}} : {}),
       ...(trial ? { trial } : {}),
       ...(pressure ? { pressure } : {}),
       ...(transmissionTrial ? {transmission:transmissionTrial} : {}),
@@ -1418,6 +1444,18 @@ export function recordMotion(
     }
     const decision = reviseMotion(forecasts, before, after, later ? later.intermediate : observed);
     const kept = decision.propose.keep;
+    if(s.discharge && m.review){
+      const intervention=m.review.intervention;
+      if(!intervention || intervention.cell!==s.discharge.cell || intervention.axis!==s.discharge.axis ||
+          kept.length!==1 || kept[0]!=='ejection'||observed!==s.expected||!s.sharedAfter||!sameLayers(s.sharedAfter,p.state)){
+        m.review.stop='refuted';
+        delete m.sharedRoute;
+        delete m.regression;
+      }else{
+        intervention.source=after;
+        m.review.stop='verified';
+      }
+    }
     if (s.transmission && !later && observed === s.expected && s.sharedAfter &&
         sameLayers(s.sharedAfter, p.state) && kept.length === 1 && kept[0] === 'transmission') {
       m.transmissions = [...(m.transmissions ?? []), {actor:s.actor, ...s.transmission, source:before, after}];
@@ -1652,6 +1690,8 @@ export function recordMotion(
         delete m.passage;
     }
   }
+  if (m.review?.evidence && !m.rebound && !m.suspended && observed===s.expected)
+    followUnbound(m,modelFor(m,m.candidates.map(cs=>cs[0]!)),s,rows,after);
   m.position = { state: p.state, active: p.active };
   m.latest = after;
 }

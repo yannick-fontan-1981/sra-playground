@@ -2,6 +2,7 @@ import { explainJointCondition, type JointSample } from './inner-voice-joint-con
 import { jointAssignments } from './inner-voice-joint-assignments.ts';
 import { adjudicate } from './inner-voice-refutations.ts';
 import { expectationFor } from './expected-coherences.ts';
+import { usefulExperiment } from './inner-voice-information.ts';
 import { compareExperiments, type Forecast, type Context } from './inner-voice-rivals.ts';
 import { relaySingleSteps, type RelayState, type RelayModel, type RelayStep } from './observed-relay-plan.ts';
 
@@ -260,6 +261,15 @@ export function revisePressure(
   };
 }
 type Link = { cell: number; group?: PressureGroup };
+// A distinction at the end of the horizon cannot help. For local moves
+// reserve at least the optimistic distance to use the affected opening.
+// Nonlocal transport keeps only the one-command lower bound.
+export function accessAfterContact(model:RelayModel,p:RelayState,gate:number) {
+  if(model.trigger || model.arms.length || model.exchanges?.some(Boolean) || model.observedPistons)
+    return 1;
+  const bodies=[...p.actors,...p.loads,...p.reflectors,...(p.subjects??[])];
+  return Math.max(1,Math.min(...bodies.map(n=>Math.abs((n%64)-(gate%64))+Math.abs((n>>6)-(gate>>6)))));
+}
 // Look only a few commands ahead for an isolated change. Count actor
 // selection, stop at the first unknown return and re-evaluate on the image.
 export function pressureRoute(
@@ -303,6 +313,11 @@ export function pressureRoute(
         for (const target of outputs) {
           const forecasts = predictions(target.group!, state);
           if (new Set(forecasts.map((f) => f.outcome)).size <= 1) continue;
+          const use=usefulExperiment(ctx.stamp.observationRef, step.action, remaining, [{
+            id:'access/'+target.cell, cost:cost+accessAfterContact(model,state,target.cell),
+            feasible:null, forecasts:forecasts.map(f=>({model:f.model,effect:f.outcome})),
+          }]);
+          if(use==='no-use')continue;
           const command = steps.map((s) => s.actor + '/' + s.action).join('>');
           if (!options.has(target)) options.set(target, new Map());
           options.get(target)!.set(command, { cost, command, forecasts, steps });

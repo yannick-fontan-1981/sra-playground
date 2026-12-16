@@ -552,6 +552,7 @@ function unreachableDestinationGroup(model:RelayModel,start:RelayState):RelayDes
 }
 
 export async function findRelayPlan(model:RelayModel,start:RelayState,options:{maxNodes:number; emphasis?:number; yieldControl:()=>Promise<void>;signal?:AbortSignal;
+  allowExpansion?:()=>boolean;
   singleStep?:boolean; onExhausted?:()=>void; onUnreachableDestinations?:(deficit:RelayDestinationDeficit)=>void;
   objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean;allowsStep?:(step:RelayStep)=>boolean}}) {
   if (!options.objective && !model.cargoGoal && model.trialControl === undefined
@@ -570,6 +571,7 @@ export async function findRelayPlan(model:RelayModel,start:RelayState,options:{m
   const queue:Node[]=[{branch:{state:start,steps:[]},parent:null,cost:0,priority:rank(start)}];
   for(let read=0;queue.length&&read<options.maxNodes;read++){
     if(read%64===0){await options.yieldControl();if(options.signal?.aborted)return;}
+    if(options.allowExpansion && !options.allowExpansion())return;
     const node=dequeue(queue);
     const active=node.branch.steps.at(-1)?.actor??model.activeActor;
     if(node.cost!==seen.get(stateKey(node.branch.state,active)))continue;
