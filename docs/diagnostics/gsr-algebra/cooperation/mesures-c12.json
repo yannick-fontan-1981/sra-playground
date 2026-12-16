@@ -1,0 +1,298 @@
+{
+  "version": "8896828b4",
+  "series": {
+    "first": {
+      "levels": [
+        {
+          "level": 1,
+          "actions": 15,
+          "activeMs": 8155,
+          "won": true,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "e6885bad4e24eb8858193fb28c556d2ee32374f78efd58cad82e40e5fb574648"
+        },
+        {
+          "level": 2,
+          "actions": 66,
+          "activeMs": 30284,
+          "won": true,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "dc6d244d055070541b166e2fca64fbe2f3c494022b1a822ec3495039b9aeb417"
+        },
+        {
+          "level": 3,
+          "actions": 97,
+          "activeMs": 48748,
+          "won": true,
+          "budget": {
+            "actions": 117,
+            "activeTimeMs": 197000,
+            "source": "C12 native SIC local 8896828b4 DIM2 L1-3",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "7e6a8e1b32b86bb7f36a3bc22bcf6608cd29d5d54724b075ec8cb7b9b4916674"
+        },
+        {
+          "level": 4,
+          "actions": 114,
+          "activeMs": 64181,
+          "won": true,
+          "budget": {
+            "actions": 137,
+            "activeTimeMs": 231000,
+            "source": "C12 native SIC local 8896828b4 DIM2 L1-4",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "c546fc5db3c36296a80b2c238fc5bd14dbd91890b4d0a10743e24c8379a41bb0"
+        },
+        {
+          "level": 5,
+          "actions": 64,
+          "won": false,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        }
+      ],
+      "stop": "level_wall_time_budget"
+    },
+    "reflection": {
+      "levels": [
+        {
+          "level": 1,
+          "actions": 15,
+          "activeMs": 8150,
+          "won": true,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "c67650ca6c61a55b00c63c322de7a6273aee66a1438265fa1c367e6795bcf135"
+        },
+        {
+          "level": 2,
+          "actions": 66,
+          "activeMs": 29604,
+          "won": true,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "45e759c0caf3ab660724b680141b6e713caf596ca6a26e105f3402eeafbb6226"
+        },
+        {
+          "level": 3,
+          "actions": 97,
+          "activeMs": 47817,
+          "won": true,
+          "budget": {
+            "actions": 117,
+            "activeTimeMs": 197000,
+            "source": "C12 native SIC local 8896828b4 DIM2 L1-3",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "28f773a7c1d9007cff4faaa5f3837b437b0159d727caedfb8642628128082e39"
+        },
+        {
+          "level": 4,
+          "actions": 114,
+          "activeMs": 60763,
+          "won": true,
+          "budget": {
+            "actions": 137,
+            "activeTimeMs": 231000,
+            "source": "C12 native SIC local 8896828b4 DIM2 L1-4",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "44b8ba0a54627bcf7d8274f3267f112e1e8e9e1803179c47bb6328f24658120f"
+        },
+        {
+          "level": 5,
+          "actions": 64,
+          "won": false,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        }
+      ],
+      "stop": "level_wall_time_budget"
+    },
+    "palette-controls": {
+      "levels": [
+        {
+          "level": 1,
+          "actions": 16,
+          "activeMs": 8238,
+          "won": true,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "774e181839aaf6b1995276b59b146ed19363231929c584d517a31db2f310cfef"
+        },
+        {
+          "level": 2,
+          "actions": 66,
+          "activeMs": 29369,
+          "won": true,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "prefixHash": "2198eb06314822f770f18d4868ecaee5a8c879513d9fa7a98ef4509cfb7d5ba7"
+        },
+        {
+          "level": 3,
+          "actions": 97,
+          "activeMs": 48578,
+          "won": true,
+          "budget": {
+            "actions": 117,
+            "activeTimeMs": 197000,
+            "source": "C12 native SIC local 8896828b4 DIM2 L1-3",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "9dacd646aa2e68e9789561c676162f8402cdd8692aadcc0e1370c2afe2e4b98d"
+        },
+        {
+          "level": 4,
+          "actions": 114,
+          "activeMs": 63070,
+          "won": true,
+          "budget": {
+            "actions": 137,
+            "activeTimeMs": 231000,
+            "source": "C12 native SIC local 8896828b4 DIM2 L1-4",
+            "timeBasis": "estimated_from_actions"
+          },
+          "prefixHash": "f395f7ac22aa09279dc2facf4a39618d6e9cfbc0961b70c9599a4ddeba7a0f32"
+        },
+        {
+          "level": 5,
+          "actions": 55,
+          "won": false,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        }
+      ],
+      "stop": "level_wall_time_budget"
+    }
+  },
+  "adjustments": [
+    51
+  ],
+  "physical": [
+    {
+      "game": "DIM2",
+      "level": 1,
+      "commands": 15,
+      "continued": 3,
+      "physical": "transfer control 5-5, transfer control 8-8, consecutive load motion 9-10",
+      "series": 1,
+      "longest": 4
+    },
+    {
+      "game": "DIM2",
+      "level": 2,
+      "commands": 66,
+      "continued": 34,
+      "physical": "prepared motion 1-1, consecutive load motion 5-6, consecutive load motion 6-7, consecutive load motion 7-8, consecutive load motion 11-12, consecutive load motion 12-13, consecutive load motion 13-14, consecutive load motion 15-16, consecutive load motion 32-33, consecutive load motion 33-34, consecutive load motion 34-35, consecutive load motion 35-36, consecutive load motion 36-37, consecutive load motion 37-38, consecutive load motion 41-42, consecutive load motion 42-43, consecutive load motion 43-44, transfer control 58-58, consecutive load motion 63-64, consecutive load motion 64-65",
+      "series": 6,
+      "longest": 16
+    },
+    {
+      "game": "DIM2",
+      "level": 3,
+      "commands": 97,
+      "continued": 61,
+      "physical": "transfer control 1-1, consecutive load motion 2-3, consecutive load motion 6-7, consecutive load motion 7-8, consecutive load motion 8-9, consecutive load motion 9-10, consecutive load motion 10-11, transfer control 26-26, consecutive load motion 27-28, consecutive load motion 28-29, transfer control 34-34, consecutive load motion 37-38, consecutive load motion 38-39, revealed material 51-51, consecutive load motion 68-69, consecutive load motion 69-70, consecutive load motion 84-85, consecutive load motion 94-95, consecutive load motion 95-96",
+      "series": 12,
+      "longest": 11
+    },
+    {
+      "game": "DIM2",
+      "level": 4,
+      "commands": 114,
+      "continued": 80,
+      "physical": "consecutive load motion 1-2, consecutive load motion 2-3, consecutive load motion 3-4, consecutive load motion 16-17, consecutive load motion 20-21, consecutive load motion 21-22, consecutive load motion 22-23, consecutive load motion 23-24, consecutive load motion 24-25, consecutive load motion 25-26, transfer control 60-60, consecutive load motion 61-62, consecutive load motion 68-69, transfer control 92-92, consecutive load motion 109-110",
+      "series": 11,
+      "longest": 16
+    }
+  ],
+  "ui": {
+    "first": {
+      "game": "DIM2",
+      "mode": "sic",
+      "level": "1",
+      "state": "idle",
+      "message": "Ready to run from level 1.",
+      "actions": 0,
+      "completed": 0,
+      "button": "Solve All"
+    },
+    "checkpoints": [
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "2",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 15,
+        "completed": 1,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "3",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 81,
+        "completed": 2,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "4",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 178,
+        "completed": 3,
+        "button": "Solve All",
+        "ranSecond": true
+      },
+      {
+        "game": "DIM2",
+        "mode": "sic",
+        "level": "5",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 292,
+        "completed": 4,
+        "button": "Solve All"
+      }
+    ]
+  }
+}
