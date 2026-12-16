@@ -1,0 +1,237 @@
+{
+  "controls": {
+    "SS17": {
+      "before": {
+        "actions": 240,
+        "won": false,
+        "prefixHash": "5ec5f745e9253d0c4043d5b0ab82f2ab74e71deccacdfa6deef339171c86557f"
+      },
+      "observed": {
+        "actions": 240,
+        "won": false,
+        "prefixHash": "5ec5f745e9253d0c4043d5b0ab82f2ab74e71deccacdfa6deef339171c86557f"
+      },
+      "after": {
+        "actions": 201,
+        "won": true,
+        "prefixHash": "be3a94544d83771bfe6fd7de8c746a256cb90c868d3c8ad614fb77063491bff5"
+      },
+      "noMotionProposal": 21,
+      "roles": [
+        [
+          "exchange"
+        ],
+        [
+          "push"
+        ],
+        [
+          "pull"
+        ]
+      ],
+      "remainingGateLaws": [
+        2
+      ]
+    },
+    "SS12": {
+      "before": {
+        "actions": 77,
+        "won": true,
+        "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+      },
+      "observed": {
+        "actions": 77,
+        "won": true,
+        "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+      },
+      "after": {
+        "actions": 77,
+        "won": true,
+        "prefixHash": "6ce057041424b38279f5c99fc8e2407ba49476c6645b4bdac022073ed734be51"
+      }
+    },
+    "SS20": {
+      "before": {
+        "actions": 240,
+        "won": false,
+        "prefixHash": "522ed44b3559a32135134e1dadbfde184c3fc15f2aa8ada22a9893e1d6149da0"
+      },
+      "observed": {
+        "actions": 240,
+        "won": false,
+        "prefixHash": "522ed44b3559a32135134e1dadbfde184c3fc15f2aa8ada22a9893e1d6149da0"
+      },
+      "after": {
+        "actions": 240,
+        "won": false,
+        "prefixHash": "522ed44b3559a32135134e1dadbfde184c3fc15f2aa8ada22a9893e1d6149da0"
+      },
+      "noMotionProposal": 25,
+      "roles": [
+        [
+          "collective"
+        ],
+        [
+          "pull"
+        ],
+        [
+          "push"
+        ]
+      ],
+      "remainingGateLaws": [
+        2,
+        null,
+        null
+      ]
+    },
+    "SS18": {
+      "before": {
+        "actions": 41,
+        "won": true,
+        "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+      },
+      "observed": {
+        "actions": 41,
+        "won": true,
+        "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+      },
+      "after": {
+        "actions": 41,
+        "won": true,
+        "prefixHash": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+      }
+    },
+    "HDLE": {
+      "before": {
+        "actions": 82,
+        "won": true,
+        "prefixHash": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+      },
+      "observed": {
+        "actions": 82,
+        "won": true,
+        "prefixHash": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+      },
+      "after": {
+        "actions": 82,
+        "won": true,
+        "prefixHash": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+      }
+    },
+    "PRSM": {
+      "before": {
+        "actions": 4,
+        "won": true,
+        "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+      },
+      "observed": {
+        "actions": 4,
+        "won": true,
+        "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+      },
+      "after": {
+        "actions": 4,
+        "won": true,
+        "prefixHash": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+      }
+    }
+  },
+  "sharedPrefix": 20,
+  "events": [
+    {
+      "kind": "open under joint pressure",
+      "first": 20,
+      "last": 20
+    },
+    {
+      "kind": "create footing",
+      "first": 27,
+      "last": 27
+    },
+    {
+      "kind": "load on footing",
+      "first": 41,
+      "last": 41
+    },
+    {
+      "kind": "create footing",
+      "first": 42,
+      "last": 42
+    },
+    {
+      "kind": "replace actor by load",
+      "first": 66,
+      "last": 66
+    },
+    {
+      "kind": "create footing",
+      "first": 107,
+      "last": 107
+    }
+  ],
+  "continued": 157,
+  "decisions": 44,
+  "verifiedUI": {
+    "first": {
+      "game": "SS17",
+      "mode": "sic",
+      "level": "1",
+      "state": "idle",
+      "message": "Ready to run from level 1.",
+      "actions": 0,
+      "completed": 0,
+      "button": "Solve All"
+    },
+    "final": {
+      "game": "SS17",
+      "mode": "sic",
+      "level": "2",
+      "state": "paused",
+      "message": "Level completed.",
+      "actions": 201,
+      "completed": 1,
+      "button": "Solve All"
+    }
+  },
+  "variations": {
+    "palette-controls": {
+      "level": 1,
+      "actions": 202,
+      "won": true,
+      "prefixHash": "397d680c84396588fa772c1d59c31912f87e75accc3fc71e8fc7d4f5a1069a78"
+    },
+    "palette": {
+      "level": 1,
+      "actions": 201,
+      "won": true,
+      "prefixHash": "420364a9f5de8366d268e7b5f8779ff2a114b506425fd8bbd056a3661c9d3956"
+    },
+    "reflection": {
+      "level": 1,
+      "actions": 240,
+      "won": false,
+      "prefixHash": "bf96bd0e910d57c1f4832a340f929106cd34c5c6929be2f5c7da920674403832"
+    }
+  },
+  "second": {
+    "SS17": {
+      "level": 2,
+      "actions": 240,
+      "won": false,
+      "prefixHash": "b2518f94fcee8ce6414604d6b284b6adbcf952b582f9f1b385d5bdd74c0ca214"
+    },
+    "SS12": {
+      "level": 2,
+      "actions": 240,
+      "won": false,
+      "prefixHash": "89f96596dff91c4caa27a5431b9bc4f8cf27977c2cfc41dbe610e8192daa33ff"
+    }
+  },
+  "ss12BlockedAfter": 11,
+  "withoutReadingLayers": {
+    "level": 1,
+    "actions": 240,
+    "won": false,
+    "prefixHash": "c887789312db79cc1ddfd927a49338f4b96a98a4afcad54a0a0194b4bd5c445c",
+    "commonPrefix": 41
+  }
+}
