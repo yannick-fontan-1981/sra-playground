@@ -1,0 +1,238 @@
+{
+  "seq": 15,
+  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+  "planned": 31,
+  "retained": 27,
+  "removed": 4,
+  "conditionedOn": [
+    "exchange",
+    "collective"
+  ],
+  "choices": [
+    {
+      "input": "0/ACTION1",
+      "score": -1,
+      "gained": [],
+      "lost": [],
+      "satisfied": [
+        "836",
+        "900"
+      ],
+      "broken": [],
+      "saved": -1,
+      "links": [
+        "C14"
+      ]
+    },
+    {
+      "input": "0/ACTION2",
+      "score": -1,
+      "gained": [],
+      "lost": [],
+      "satisfied": [
+        "836",
+        "900"
+      ],
+      "broken": [],
+      "saved": -1,
+      "links": [
+        "C14"
+      ]
+    },
+    {
+      "input": "0/ACTION3",
+      "score": -425,
+      "gained": [],
+      "lost": [
+        "836",
+        "900"
+      ],
+      "satisfied": [],
+      "broken": [],
+      "saved": 29,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "input": "0/ACTION4",
+      "score": -1,
+      "gained": [],
+      "lost": [],
+      "satisfied": [
+        "836",
+        "900"
+      ],
+      "broken": [],
+      "saved": -1,
+      "links": [
+        "C14"
+      ]
+    },
+    {
+      "input": "1/ACTION1",
+      "score": -436,
+      "gained": [],
+      "lost": [
+        "836",
+        "900"
+      ],
+      "satisfied": [],
+      "broken": [],
+      "saved": 18,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "input": "1/ACTION4",
+      "score": -444,
+      "gained": [],
+      "lost": [
+        "836",
+        "900"
+      ],
+      "satisfied": [],
+      "broken": [],
+      "saved": 10,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "input": "omit/1",
+      "score": 0,
+      "gained": [],
+      "lost": [],
+      "satisfied": [
+        "836",
+        "900"
+      ],
+      "broken": [],
+      "saved": 0,
+      "links": [
+        "C14"
+      ]
+    },
+    {
+      "input": "omit/2",
+      "score": 1,
+      "gained": [],
+      "lost": [],
+      "satisfied": [
+        "836",
+        "900"
+      ],
+      "broken": [],
+      "saved": 1,
+      "links": [
+        "C14"
+      ]
+    },
+    {
+      "input": "omit/3",
+      "score": 2,
+      "gained": [],
+      "lost": [],
+      "satisfied": [
+        "836",
+        "900"
+      ],
+      "broken": [],
+      "saved": 2,
+      "links": [
+        "C14"
+      ]
+    },
+    {
+      "input": "omit/4",
+      "score": 3,
+      "gained": [],
+      "lost": [],
+      "satisfied": [
+        "836",
+        "900"
+      ],
+      "broken": [],
+      "saved": 3,
+      "links": [
+        "C14"
+      ]
+    },
+    {
+      "input": "omit/28",
+      "score": -425,
+      "gained": [],
+      "lost": [
+        "836",
+        "900"
+      ],
+      "satisfied": [],
+      "broken": [],
+      "saved": 29,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    }
+  ],
+  "selected": "omit/4",
+  "ticket": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:native:15",
+  "old": [
+    [
+      "ACTION2",
+      {}
+    ],
+    [
+      "ACTION2",
+      {}
+    ],
+    [
+      "ACTION2",
+      {}
+    ],
+    [
+      "ACTION2",
+      {}
+    ],
+    [
+      "ACTION6",
+      {
+        "x": 9,
+        "y": 27
+      }
+    ]
+  ],
+  "on": [
+    [
+      "ACTION6",
+      {
+        "x": 9,
+        "y": 27
+      }
+    ],
+    [
+      "ACTION4",
+      {}
+    ],
+    [
+      "ACTION4",
+      {}
+    ],
+    [
+      "ACTION4",
+      {}
+    ],
+    [
+      "ACTION4",
+      {}
+    ]
+  ]
+}

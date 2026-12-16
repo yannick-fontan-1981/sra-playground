@@ -1,4 +1,5 @@
 import type { NativeRows, NativeObservation } from '../logos-engine/v6-native-types.ts';
+import { jointObjective, contributions, prefer, type Outcome } from './algebra/causal-contribution.ts';
 import type { HandleFact, HandlePolicy } from '../logos-engine/v6-handle.ts';
 import {
   axes,
@@ -89,6 +90,7 @@ export type HandleStudy = {
   suspended?: true;
 };
 export type HandleStep = {
+  contribution?: { source: string; selected: string; choices: NonNullable<ReturnType<typeof contributions>> };
   coupled?: number[];
   orientation?: import('./inner-voice-reorientation.ts').OrientationTrial;
   fit?: import('./inner-voice-fit.ts').FitTest;
@@ -327,6 +329,57 @@ const read = (m: HandleStudy, rows: NativeRows, ref: string, policy: HandlePolic
     m.marks.map((t) => t.pattern),
     m.attached,
   );
+// Compare the result of a complete delivery plus its best attainable
+// successor to withholding the proposed compound action. A crew setup
+// is an experiment, not a delivery; keep the ordinary arbitration there.
+function rankDeliveries(m: HandleStudy, o: NativeObservation, options: HandleStep[][], remaining: number) {
+  if (
+    !options.length ||
+    options.length > 24 ||
+    m.goals.length < 2 ||
+    m.pose.bodies.some((_, i) => crewNeeded(m, i) > 1)
+  )
+    return;
+  const source = o.observation_ref,
+    criteria = m.goals.map((g) => String(g.at));
+  const goal = jointObjective(source, criteria);
+  if (!goal) return;
+  const read = (p: Pose, cost: number): Outcome => ({
+    source,
+    cost,
+    values: Object.fromEntries(
+      m.goals.map((g) => [String(g.at), p.bodies.some((n, i) => n === g.at && g.ink === m.colors[i])]),
+    ),
+  });
+  const before = read(m.pose, 0);
+  const offers = options.map((path, i) => {
+    const pose = path.at(-1)!.after;
+    let best: HandleStep[] | undefined;
+    for (let j = 0; j < pose.bodies.length; j++) {
+      if (solved(m, pose, j)) continue;
+      for (const actor of pose.actors.keys()) {
+        const change = Number(pose.active !== actor);
+        if (change && !o.available_action_refs.includes('ACTION6')) continue;
+        const suffix = route({ ...m, pose }, actor, j, remaining - path.length - change);
+        if (!suffix || !suffix.every((s) => o.available_action_refs.includes(s.input))) continue;
+        const n = suffix.length + change;
+        if (!best || n < best.length + Number(best[0]!.actor !== pose.active)) best = suffix;
+      }
+    }
+    const applied = best
+      ? read(best.at(-1)!.after, path.length + best.length + Number(best[0]!.actor !== pose.active))
+      : read(pose, path.length);
+    return { input: i + '/' + path[0]!.actor + '/' + path[0]!.input, applied, withheld: before };
+  });
+  const choices = contributions(goal, before, offers, remaining);
+  if (!choices) return;
+  const selected = prefer(choices, () => true);
+  if (!selected) return;
+  const best = choices.indexOf(selected);
+  const chosen = options[best]!;
+  chosen[0]!.contribution = { source, selected: choices[best]!.input, choices };
+  return chosen;
+}
 export function nextHandles(
   m: HandleStudy,
   rows: NativeRows,
@@ -431,7 +484,7 @@ export function nextHandles(
       options.push(steps);
     }
   }
-  const path = options.sort((a, b) => a.length - b.length)[0];
+  const path = rankDeliveries(m, o, options, remaining) ?? options.sort((a, b) => a.length - b.length)[0];
   if (!path) return;
   const plan: HandleStep[] = [];
   for (const step of path.slice(0, Math.min(16, remaining))) {

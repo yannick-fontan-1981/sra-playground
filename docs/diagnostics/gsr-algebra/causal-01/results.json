@@ -1,0 +1,304 @@
+{
+  "SS15": {
+    "old": {
+      "levels": 1,
+      "actions": 45,
+      "authority": 45,
+      "reason": "target_levels_completed",
+      "sha256": "ff0b67f341c145af02f50d4242cdd991d0c8d21564b2f71fcacb901b3d670d4d"
+    },
+    "priority": {
+      "levels": 1,
+      "actions": 45,
+      "authority": 45,
+      "reason": "target_levels_completed",
+      "sha256": "ff0b67f341c145af02f50d4242cdd991d0c8d21564b2f71fcacb901b3d670d4d"
+    },
+    "ref": {
+      "levels": 1,
+      "actions": 45,
+      "authority": 45,
+      "reason": "target_levels_completed",
+      "sha256": "ff0b67f341c145af02f50d4242cdd991d0c8d21564b2f71fcacb901b3d670d4d"
+    },
+    "cheap": {
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "reason": "target_levels_completed",
+      "sha256": "27fd29783c772e5e08bfc54dd9fa58e1588d31faa8600183f22726e33fbe39e5"
+    },
+    "on": {
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "reason": "target_levels_completed",
+      "sha256": "27fd29783c772e5e08bfc54dd9fa58e1588d31faa8600183f22726e33fbe39e5",
+      "proposals": 13,
+      "distinctObservations": 13
+    },
+    "ui": {
+      "first": {
+        "game": "SS15",
+        "mode": "sic",
+        "level": "1",
+        "state": "idle",
+        "message": "Ready to run from level 1.",
+        "actions": 0,
+        "completed": 0,
+        "button": "Solve All"
+      },
+      "end": {
+        "game": "SS15",
+        "mode": "sic",
+        "level": "2",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 41,
+        "completed": 1,
+        "button": "Solve All"
+      },
+      "errors": []
+    }
+  },
+  "SS13": {
+    "old": {
+      "levels": 1,
+      "actions": 49,
+      "authority": 49,
+      "reason": "target_levels_completed",
+      "sha256": "2528e74ef9d1b4501b5a90ca83be09daab81c9c530f726eeb40556f304b6861f"
+    },
+    "priority": {
+      "levels": 1,
+      "actions": 49,
+      "authority": 49,
+      "reason": "target_levels_completed",
+      "sha256": "2528e74ef9d1b4501b5a90ca83be09daab81c9c530f726eeb40556f304b6861f"
+    },
+    "ref": {
+      "levels": 1,
+      "actions": 49,
+      "authority": 49,
+      "reason": "target_levels_completed",
+      "sha256": "2528e74ef9d1b4501b5a90ca83be09daab81c9c530f726eeb40556f304b6861f"
+    },
+    "cheap": {
+      "levels": 1,
+      "actions": 49,
+      "authority": 49,
+      "reason": "target_levels_completed",
+      "sha256": "a0e430cd951c5ae391679e44e34c8fffb1e6bc45583b628a7c1a4f1f63a2545f"
+    },
+    "on": {
+      "levels": 1,
+      "actions": 49,
+      "authority": 49,
+      "reason": "target_levels_completed",
+      "sha256": "a0e430cd951c5ae391679e44e34c8fffb1e6bc45583b628a7c1a4f1f63a2545f",
+      "proposals": 21,
+      "distinctObservations": 21
+    },
+    "ui": {
+      "first": {
+        "game": "SS13",
+        "mode": "sic",
+        "level": "1",
+        "state": "idle",
+        "message": "Ready to run from level 1.",
+        "actions": 0,
+        "completed": 0,
+        "button": "Solve All"
+      },
+      "end": {
+        "game": "SS13",
+        "mode": "sic",
+        "level": "2",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 49,
+        "completed": 1,
+        "button": "Solve All"
+      },
+      "errors": []
+    }
+  },
+  "SS18": {
+    "old": {
+      "levels": 0,
+      "actions": 240,
+      "authority": 240,
+      "reason": "session_action_budget",
+      "sha256": "85c34c5f293569cc461fce98ab260c65b32b5cb22e92e64c15461f22158ea1bf"
+    },
+    "priority": {
+      "levels": 1,
+      "actions": 40,
+      "authority": 40,
+      "reason": "target_levels_completed",
+      "sha256": "fdffa44c56ac12801fecf2b023e4711d14a08f3682d3213204f2fca18c6c4bd3"
+    },
+    "ref": {
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "reason": "target_levels_completed",
+      "sha256": "778b61daf90f5ce8c7eef3694b8d01d95ca40501a279c2bdf7963beb6da80846"
+    },
+    "cheap": {
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "reason": "target_levels_completed",
+      "sha256": "778b61daf90f5ce8c7eef3694b8d01d95ca40501a279c2bdf7963beb6da80846"
+    },
+    "on": {
+      "levels": 1,
+      "actions": 41,
+      "authority": 41,
+      "reason": "target_levels_completed",
+      "sha256": "778b61daf90f5ce8c7eef3694b8d01d95ca40501a279c2bdf7963beb6da80846",
+      "proposals": 19,
+      "distinctObservations": 19
+    },
+    "ui": {
+      "first": {
+        "game": "SS18",
+        "mode": "sic",
+        "level": "1",
+        "state": "idle",
+        "message": "Ready to run from level 1.",
+        "actions": 0,
+        "completed": 0,
+        "button": "Solve All"
+      },
+      "end": {
+        "game": "SS18",
+        "mode": "sic",
+        "level": "2",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 41,
+        "completed": 1,
+        "button": "Solve All"
+      },
+      "errors": []
+    }
+  },
+  "SS07": {
+    "old": {
+      "levels": 1,
+      "actions": 54,
+      "authority": 54,
+      "reason": "target_levels_completed",
+      "sha256": "0a3af583ca1d14876821f60edfb850b4e0c102664f166c2e06f1fbc6d8a248a9"
+    },
+    "priority": {
+      "levels": 1,
+      "actions": 54,
+      "authority": 54,
+      "reason": "target_levels_completed",
+      "sha256": "0a3af583ca1d14876821f60edfb850b4e0c102664f166c2e06f1fbc6d8a248a9"
+    },
+    "ref": {
+      "levels": 1,
+      "actions": 54,
+      "authority": 54,
+      "reason": "target_levels_completed",
+      "sha256": "0a3af583ca1d14876821f60edfb850b4e0c102664f166c2e06f1fbc6d8a248a9"
+    },
+    "cheap": {
+      "levels": 1,
+      "actions": 54,
+      "authority": 54,
+      "reason": "target_levels_completed",
+      "sha256": "0a3af583ca1d14876821f60edfb850b4e0c102664f166c2e06f1fbc6d8a248a9"
+    },
+    "on": {
+      "levels": 1,
+      "actions": 54,
+      "authority": 54,
+      "reason": "target_levels_completed",
+      "sha256": "0a3af583ca1d14876821f60edfb850b4e0c102664f166c2e06f1fbc6d8a248a9",
+      "proposals": 0,
+      "distinctObservations": 0
+    }
+  },
+  "HDLE": {
+    "old": {
+      "levels": 1,
+      "actions": 82,
+      "authority": 82,
+      "reason": "target_levels_completed",
+      "sha256": "0989be8a2b8b525befba8c1aa58f338960734a36236a536ab512d35a7d51b86c"
+    },
+    "on": {
+      "levels": 1,
+      "actions": 82,
+      "authority": 82,
+      "reason": "target_levels_completed",
+      "sha256": "0989be8a2b8b525befba8c1aa58f338960734a36236a536ab512d35a7d51b86c",
+      "proposals": 2,
+      "distinctObservations": 2
+    },
+    "ui": {
+      "first": {
+        "game": "HDLE",
+        "mode": "sic",
+        "level": "1",
+        "state": "idle",
+        "message": "Ready to run from level 1.",
+        "actions": 0,
+        "completed": 0,
+        "button": "Solve All"
+      },
+      "end": {
+        "game": "HDLE",
+        "mode": "sic",
+        "level": "2",
+        "state": "paused",
+        "message": "Level completed.",
+        "actions": 82,
+        "completed": 1,
+        "button": "Solve All"
+      },
+      "errors": []
+    }
+  },
+  "HDL3": {
+    "old": {
+      "levels": 1,
+      "actions": 29,
+      "authority": 29,
+      "reason": "target_levels_completed",
+      "sha256": "932e628b928f66778ff539c9a57764445df05d01e415c6e5adb4753d99270343"
+    },
+    "on": {
+      "levels": 1,
+      "actions": 29,
+      "authority": 29,
+      "reason": "target_levels_completed",
+      "sha256": "932e628b928f66778ff539c9a57764445df05d01e415c6e5adb4753d99270343",
+      "proposals": 0,
+      "distinctObservations": 0
+    }
+  },
+  "PRSM": {
+    "old": {
+      "levels": 1,
+      "actions": 4,
+      "authority": 4,
+      "reason": "target_levels_completed",
+      "sha256": "539601756c8ef8e4188453593d0032820b995f2327605ad5a9fe7a0208fb9cc6"
+    },
+    "on": {
+      "levels": 1,
+      "actions": 4,
+      "authority": 4,
+      "reason": "target_levels_completed",
+      "sha256": "539601756c8ef8e4188453593d0032820b995f2327605ad5a9fe7a0208fb9cc6",
+      "proposals": 0,
+      "distinctObservations": 0
+    }
+  }
+}

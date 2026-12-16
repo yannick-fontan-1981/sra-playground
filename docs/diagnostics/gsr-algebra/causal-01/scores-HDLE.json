@@ -1,0 +1,164 @@
+{
+  "seq": 1,
+  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:025d152afe34a219",
+  "selected": "2/1/ACTION6",
+  "choices": [
+    {
+      "input": "0/0/ACTION4",
+      "score": 466,
+      "gained": [
+        "448",
+        "457"
+      ],
+      "lost": [],
+      "satisfied": [
+        "448",
+        "457"
+      ],
+      "broken": [],
+      "saved": -16,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "input": "1/0/ACTION4",
+      "score": 459,
+      "gained": [
+        "448",
+        "457"
+      ],
+      "lost": [],
+      "satisfied": [
+        "448",
+        "457"
+      ],
+      "broken": [],
+      "saved": -23,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "input": "2/1/ACTION6",
+      "score": 470,
+      "gained": [
+        "448",
+        "457"
+      ],
+      "lost": [],
+      "satisfied": [
+        "448",
+        "457"
+      ],
+      "broken": [],
+      "saved": -12,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "input": "3/0/ACTION4",
+      "score": 466,
+      "gained": [
+        "448",
+        "457"
+      ],
+      "lost": [],
+      "satisfied": [
+        "448",
+        "457"
+      ],
+      "broken": [],
+      "saved": -16,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    },
+    {
+      "input": "4/0/ACTION4",
+      "score": 458,
+      "gained": [
+        "457",
+        "649"
+      ],
+      "lost": [],
+      "satisfied": [
+        "457",
+        "649"
+      ],
+      "broken": [],
+      "saved": -24,
+      "links": [
+        "C14",
+        "C21",
+        "C28"
+      ]
+    }
+  ],
+  "ticket": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:native:1",
+  "old": [
+    [
+      "ACTION6",
+      {
+        "x": 49,
+        "y": 23
+      }
+    ],
+    [
+      "ACTION2",
+      {}
+    ],
+    [
+      "ACTION6",
+      {
+        "x": 4,
+        "y": 18
+      }
+    ],
+    [
+      "ACTION4",
+      {}
+    ],
+    [
+      "ACTION4",
+      {}
+    ]
+  ],
+  "on": [
+    [
+      "ACTION6",
+      {
+        "x": 49,
+        "y": 23
+      }
+    ],
+    [
+      "ACTION2",
+      {}
+    ],
+    [
+      "ACTION6",
+      {
+        "x": 4,
+        "y": 18
+      }
+    ],
+    [
+      "ACTION4",
+      {}
+    ],
+    [
+      "ACTION4",
+      {}
+    ]
+  ]
+}

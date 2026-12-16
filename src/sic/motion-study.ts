@@ -35,6 +35,7 @@ import { prepareCrossing, type Crossing, type readOverlays } from './motion-bank
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { goalContinuation } from './algebra/goal-continuations.ts';
+import { motionContribution, type MotionScore } from './motion-contribution.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
 import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
@@ -104,6 +105,7 @@ type Position = { active: number; state: RelayState };
 const pose = (p: Position) => motionOutcome(p.state, p.active);
 type Intent = { actor: number; input: string; forecasts: Forecast[] };
 export type MotionInstruction = {
+  contribution?: MotionScore;
   actor: number;
   input: string;
   before: string;
@@ -127,6 +129,7 @@ export type MotionInstruction = {
   to: number;
 };
 export type MotionStudy = {
+  shortened?: RelayStep[];
   jointDestinations?: { route: RelayStep[] };
   handovers?: HandoverWatch[];
   gates?: MotionGate[];
@@ -530,7 +533,12 @@ export async function nextMotion(
       if (!solution) return;
       goal.route = solution.steps;
     }
-    return issueMotion(m, o, rows, remaining, model, goal.route);
+    return rankedMotion(m, o, rows, remaining, model, goal.route);
+  }
+  if (m.shortened?.length) {
+    const prefix = rankedMotion(m, o, rows, remaining, model, m.shortened);
+    if (prefix?.length) return prefix;
+    delete m.shortened;
   }
   if (m.phase) {
     const test = phaseStep(m, model) ?? phaseProjection(m, model);
@@ -645,7 +653,46 @@ export async function nextMotion(
       return attempt ? [attempt] : undefined;
     }
   }
+  if (
+    route?.length &&
+    !m.pending &&
+    !m.phase &&
+    !m.rebound &&
+    !m.assignment &&
+    !m.corner &&
+    !m.passage &&
+    !m.crossing
+  )
+    return rankedMotion(m, o, rows, remaining, model, route);
   return issueMotion(m, o, rows, remaining, model, route);
+}
+
+function rankedMotion(
+  m: MotionStudy,
+  o: NativeObservation,
+  rows: NativeRows,
+  remaining: number,
+  model: RelayModel,
+  route: RelayStep[],
+) {
+  const result = motionContribution(
+    o.observation_ref,
+    model,
+    m.position.state,
+    m.position.active,
+    m.candidates,
+    route,
+    remaining,
+  );
+  if (!result) return issueMotion(m, o, rows, remaining, model, route);
+  const steps = issueMotion(m, o, rows, remaining, model, result.route);
+  if (!steps?.length) return issueMotion(m, o, rows, remaining, model, route);
+  steps[0]!.contribution = result.score;
+  if (result.score.retained < result.score.planned) {
+    if (m.jointDestinations) m.jointDestinations.route = result.route;
+    else m.shortened = result.route;
+  }
+  return steps;
 }
 
 // Reuse the measured interface across planning strategies. A receipt only
@@ -1135,6 +1182,14 @@ export function recordMotion(
     return;
   }
   const observed = pose(p);
+  if (m.shortened) {
+    const planned = m.shortened[0];
+    if (observed !== s.expected) delete m.shortened;
+    else if (!s.selection) {
+      if (planned?.actor === s.actor && planned.action === s.input) m.shortened.shift();
+      else delete m.shortened;
+    }
+  }
   if (m.jointDestinations && !s.selection) {
     const planned = m.jointDestinations.route[0];
     if (observed === s.expected && planned?.actor === s.actor && planned.action === s.input)
