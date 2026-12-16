@@ -1,0 +1,219 @@
+{
+  "budget": 1,
+  "ambiguous": [
+    {
+      "index": 22,
+      "period": 3,
+      "alternatives": 2,
+      "decisions": [
+        {
+          "input": "reordered-0",
+          "contrast": true,
+          "pulse": false,
+          "survivors": 1
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "period": 4,
+      "alternatives": 2,
+      "decisions": [
+        {
+          "input": "reordered-3",
+          "contrast": true,
+          "pulse": false,
+          "survivors": 1
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "period": 6,
+      "alternatives": 4,
+      "decisions": [
+        {
+          "status": "no-plan"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "period": 6,
+      "alternatives": 2,
+      "decisions": [
+        {
+          "status": "no-plan"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "period": 6,
+      "alternatives": 3,
+      "decisions": [
+        {
+          "status": "no-plan"
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "0": {
+      "worlds": 5,
+      "exact": 5,
+      "ambiguous": 0,
+      "resolved": 0,
+      "queries": 0,
+      "planned": 5,
+      "confirmed": 5,
+      "global": {
+        "total": 240,
+        "correct": 240,
+        "unknown": 0,
+        "positives": 70,
+        "hits": 70,
+        "falsePositives": 0
+      },
+      "visible": {
+        "total": 240,
+        "correct": 171,
+        "unknown": 0,
+        "positives": 70,
+        "hits": 14,
+        "falsePositives": 13
+      },
+      "gated": {
+        "total": 240,
+        "correct": 240,
+        "unknown": 0,
+        "positives": 70,
+        "hits": 70,
+        "falsePositives": 0
+      },
+      "masked": {
+        "total": 240,
+        "correct": 240,
+        "unknown": 0,
+        "positives": 70,
+        "hits": 70,
+        "falsePositives": 0
+      },
+      "afterExperiment": {
+        "total": 240,
+        "correct": 240,
+        "unknown": 0,
+        "positives": 70,
+        "hits": 70,
+        "falsePositives": 0
+      }
+    },
+    "1": {
+      "worlds": 40,
+      "exact": 40,
+      "ambiguous": 0,
+      "resolved": 0,
+      "queries": 0,
+      "planned": 40,
+      "confirmed": 40,
+      "global": {
+        "total": 1920,
+        "correct": 0,
+        "unknown": 1920,
+        "positives": 277,
+        "hits": 0,
+        "falsePositives": 0
+      },
+      "visible": {
+        "total": 1920,
+        "correct": 1625,
+        "unknown": 0,
+        "positives": 277,
+        "hits": 42,
+        "falsePositives": 60
+      },
+      "gated": {
+        "total": 1920,
+        "correct": 1920,
+        "unknown": 0,
+        "positives": 277,
+        "hits": 277,
+        "falsePositives": 0
+      },
+      "masked": {
+        "total": 1920,
+        "correct": 1920,
+        "unknown": 0,
+        "positives": 277,
+        "hits": 277,
+        "falsePositives": 0
+      },
+      "afterExperiment": {
+        "total": 1920,
+        "correct": 1920,
+        "unknown": 0,
+        "positives": 277,
+        "hits": 277,
+        "falsePositives": 0
+      }
+    },
+    "2": {
+      "worlds": 120,
+      "exact": 115,
+      "ambiguous": 5,
+      "resolved": 2,
+      "queries": 2,
+      "planned": 120,
+      "confirmed": 120,
+      "global": {
+        "total": 5760,
+        "correct": 0,
+        "unknown": 5760,
+        "positives": 416,
+        "hits": 0,
+        "falsePositives": 0
+      },
+      "visible": {
+        "total": 5760,
+        "correct": 5340,
+        "unknown": 0,
+        "positives": 416,
+        "hits": 76,
+        "falsePositives": 80
+      },
+      "gated": {
+        "total": 5760,
+        "correct": 5737,
+        "unknown": 23,
+        "positives": 416,
+        "hits": 406,
+        "falsePositives": 0
+      },
+      "masked": {
+        "total": 5760,
+        "correct": 5733,
+        "unknown": 27,
+        "positives": 416,
+        "hits": 404,
+        "falsePositives": 0
+      },
+      "afterExperiment": {
+        "total": 5760,
+        "correct": 5745,
+        "unknown": 15,
+        "positives": 416,
+        "hits": 410,
+        "falsePositives": 0
+      }
+    }
+  },
+  "native": {
+    "code": "RLAI",
+    "level": 1,
+    "training": 8,
+    "heldOut": 24,
+    "correct": 24,
+    "global": 24,
+    "credits": 0
+  }
+}
