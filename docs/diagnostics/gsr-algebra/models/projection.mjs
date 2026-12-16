@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-const [arms, controls, out] = process.argv.slice(2);
+const [arms, controls, out, variants = arms, follow = arms] = process.argv.slice(2);
 assert.ok(arms && controls && out);
 const load = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const earlier = load(new URL('./m03.json', import.meta.url));
@@ -78,4 +78,49 @@ for (const game of ['SS06', 'SS13', 'SS15', 'SS18', 'HDLE', 'PRSM', 'SS17', 'SS2
     ...(earlier[game] ? { sameTraceAsM03: earlier[game].trace === summary.trace } : {}),
   };
 }
+result.interfaces = {};
+for (const variant of ['palette', 'reflection', 'palette-controls']) {
+  const run = read(variants, variant, 'SS12');
+  result.interfaces[variant] = {
+    ...run.summary,
+    distinctFirstImage: run.tickets[0].frame !== tickets[0].frame,
+    identicalActionSequence:
+      run.tickets.length === tickets.length &&
+      run.tickets.every(
+        (t, i) =>
+          t.actionRef === tickets[i].actionRef && JSON.stringify(t.data) === JSON.stringify(tickets[i].data),
+      ),
+    transfersObserved: run.rows.filter(
+      (x) => x.kind === 'review' && x.projected && x.kept.includes('reflect'),
+    ).length,
+  };
+}
+const after = join(follow, 'next-SS12');
+const total = load(after);
+const events = readFileSync(after + '.audit', 'utf8')
+  .trim()
+  .split('\n')
+  .map(JSON.parse);
+const issued = events.filter((r) => r.kind === 'ticket');
+assert.equal(shared(issued), tickets.length);
+assert.equal(issued.length, total.authority);
+const next = issued.filter((t) => t.level === 2);
+const index = new Map(next.map((t, i) => [t.observationRef, i + 1]));
+const readings = events.filter((r) => r.kind === 'review' && index.has(r.before));
+result.nextLevel = {
+  fromLevel: 1,
+  firstLevelIdentical: true,
+  totalCommands: total.actions,
+  levelTwoCommands: next.length,
+  levelsWon: total.levels,
+  reason: total.reason,
+  comparisons: readings.length,
+  correct: readings.filter((r) => r.expected === r.actual).length,
+  firstUseByRole: Object.fromEntries(
+    [...new Set(readings.flatMap((r) => (r.offered.length === 1 ? [r.offered[0].model] : [])))].map((k) => [
+      k,
+      index.get(readings.find((r) => r.offered.length === 1 && r.offered[0].model === k).before),
+    ]),
+  ),
+};
 writeFileSync(out, JSON.stringify(result, null, 2) + '\n');

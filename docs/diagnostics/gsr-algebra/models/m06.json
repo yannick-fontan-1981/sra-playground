@@ -1,0 +1,219 @@
+{
+  "game": "SS12",
+  "level": 1,
+  "mode": "sic",
+  "budget": 240,
+  "comparisons": {
+    "full": {
+      "actions": 77,
+      "levels": 1,
+      "trace": "55a59bdf45ada91717647f30ece653ce005e24cb426fb86d017c1ef5cb1a07ca",
+      "reason": "target_levels_completed",
+      "commonPrefixWithFull": 77
+    },
+    "preview": {
+      "actions": 240,
+      "levels": 0,
+      "trace": "4a7594895dc40e48473fc98ebc8591f1398124712e6173f852181afab0739ad4",
+      "reason": "session_action_budget",
+      "commonPrefixWithFull": 7
+    },
+    "repair": {
+      "actions": 240,
+      "levels": 0,
+      "trace": "2b457390fd85cf5898d2bffad11bb1e3423aa1563dfb92a367cef6da6fab16ba",
+      "reason": "session_action_budget",
+      "commonPrefixWithFull": 9
+    },
+    "layer": {
+      "actions": 240,
+      "levels": 0,
+      "trace": "8acc2088c33c21d3d57cb1a976c93e60cfe5a03e7105c1f0955abbb48dd88122",
+      "reason": "session_action_budget",
+      "commonPrefixWithFull": 41
+    },
+    "pivot": {
+      "actions": 76,
+      "levels": 1,
+      "trace": "6c4f07231e42e0e911a66b72c8302d81d8f0adeb2d7f3a0404928ca3d2e08d61",
+      "reason": "target_levels_completed",
+      "commonPrefixWithFull": 58
+    },
+    "roles": {
+      "actions": 240,
+      "levels": 0,
+      "trace": "3548bc46a343fd17977b9a158b72725f24f884cbcbb894d05d979c9c83f80e57",
+      "reason": "session_action_budget",
+      "commonPrefixWithFull": 0
+    }
+  },
+  "simulations": [
+    {
+      "beforeCommand": 8,
+      "movements": 68,
+      "includingSelections": 75,
+      "transfers": 2
+    },
+    {
+      "beforeCommand": 10,
+      "movements": 63,
+      "includingSelections": 68,
+      "transfers": 2
+    }
+  ],
+  "observations": [
+    {
+      "command": 9,
+      "separateChange": true,
+      "loadsOnSupports": 0,
+      "pivotMoved": false,
+      "targets": 0,
+      "forecastConfirmed": false,
+      "compatible": []
+    },
+    {
+      "command": 40,
+      "separateChange": false,
+      "loadsOnSupports": 1,
+      "pivotMoved": false,
+      "targets": 0,
+      "forecastConfirmed": true,
+      "compatible": [
+        "push"
+      ]
+    },
+    {
+      "command": 57,
+      "separateChange": false,
+      "loadsOnSupports": 0,
+      "pivotMoved": true,
+      "targets": 0,
+      "forecastConfirmed": true,
+      "compatible": [
+        "push"
+      ]
+    },
+    {
+      "command": 60,
+      "separateChange": false,
+      "loadsOnSupports": 0,
+      "pivotMoved": false,
+      "targets": 1,
+      "forecastConfirmed": true,
+      "compatible": [
+        "reflect"
+      ]
+    },
+    {
+      "command": 73,
+      "separateChange": false,
+      "loadsOnSupports": 0,
+      "pivotMoved": false,
+      "targets": 1,
+      "forecastConfirmed": true,
+      "compatible": [
+        "reflect"
+      ]
+    }
+  ],
+  "controls": {
+    "SS06": {
+      "actions": 36,
+      "levels": 1,
+      "trace": "ac549b02ed6d70fc288c189962df1f9977d1cd01011ba74a8d24e85eee4df158",
+      "reason": "target_levels_completed"
+    },
+    "SS13": {
+      "actions": 49,
+      "levels": 1,
+      "trace": "787fc6ba65b4d5f591b1a14e90fb8bdf00a1b0d00d5581c00bc1a68304d6f981",
+      "reason": "target_levels_completed",
+      "sameTraceAsM03": true
+    },
+    "SS15": {
+      "actions": 41,
+      "levels": 1,
+      "trace": "00ae80166c0359ffd6e10c39ca527350a84a5665c09cdb97236dda6af2a6e7cf",
+      "reason": "target_levels_completed",
+      "sameTraceAsM03": true
+    },
+    "SS18": {
+      "actions": 41,
+      "levels": 1,
+      "trace": "808b2260bd8b98e7180ac535d7e8c2a34bf58418660bc51bcfaaaa05efb12d7e",
+      "reason": "target_levels_completed",
+      "sameTraceAsM03": true
+    },
+    "HDLE": {
+      "actions": 82,
+      "levels": 1,
+      "trace": "1f4518a92f85dca1fab152458a4fa9c1b4e97f7b85a65e834471ddeb6298700b",
+      "reason": "target_levels_completed",
+      "sameTraceAsM03": true
+    },
+    "PRSM": {
+      "actions": 4,
+      "levels": 1,
+      "trace": "ce0301c6b1b8211c894818fc9adfa74adffdc9011aba306aaffd7452ba1a71c0",
+      "reason": "target_levels_completed",
+      "sameTraceAsM03": true
+    },
+    "SS17": {
+      "actions": 240,
+      "levels": 0,
+      "trace": "86148964461571608b337d399338e422fc5c0c2f3c55728112462df41e09f5cc",
+      "reason": "session_action_budget",
+      "sameTraceAsM03": true
+    },
+    "SS20": {
+      "actions": 240,
+      "levels": 0,
+      "trace": "e609acd1fb9d2a50c873ef069f5655a4ddfa30747836aadbb5b8b0a86d72ac21",
+      "reason": "session_action_budget",
+      "sameTraceAsM03": true
+    }
+  },
+  "interfaces": {
+    "palette": {
+      "actions": 77,
+      "levels": 1,
+      "trace": "666e78e7390db779fd3999c30b5e05c85aad1f3625bb5749c84f275b131ac4f9",
+      "reason": "target_levels_completed",
+      "distinctFirstImage": true,
+      "identicalActionSequence": true,
+      "transfersObserved": 2
+    },
+    "reflection": {
+      "actions": 77,
+      "levels": 1,
+      "trace": "32e1891cba0e759ff3f8d23858e203b85d8626bf3bbaefdc74e5320206a9f556",
+      "reason": "target_levels_completed",
+      "distinctFirstImage": true,
+      "identicalActionSequence": false,
+      "transfersObserved": 2
+    },
+    "palette-controls": {
+      "actions": 240,
+      "levels": 0,
+      "trace": "9f0746112ebf74f8ef7400e84c83f0c88b2c501fa28233e0e93dd99f8244eea5",
+      "reason": "session_action_budget",
+      "distinctFirstImage": true,
+      "identicalActionSequence": false,
+      "transfersObserved": 0
+    }
+  },
+  "nextLevel": {
+    "fromLevel": 1,
+    "firstLevelIdentical": true,
+    "totalCommands": 317,
+    "levelTwoCommands": 240,
+    "levelsWon": 1,
+    "reason": "level_action_budget",
+    "comparisons": 9,
+    "correct": 9,
+    "firstUseByRole": {
+      "collective": 2,
+      "push": 8
+    }
+  }
+}

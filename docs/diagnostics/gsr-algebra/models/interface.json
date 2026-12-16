@@ -1,0 +1,111 @@
+{
+  "engine": "f4042d96f",
+  "start": {
+    "mode": "sic",
+    "level": 1,
+    "actions": 0,
+    "completed": 0,
+    "control": "agent-run"
+  },
+  "url": "http://127.0.0.1:4186/?game={code}&level=1#playground",
+  "games": {
+    "SS06": {
+      "end": {
+        "actions": 36,
+        "level": 2,
+        "completed": 1,
+        "state": "paused",
+        "message": "Level completed."
+      },
+      "errors": 0
+    },
+    "SS12": {
+      "end": {
+        "actions": 77,
+        "level": 2,
+        "completed": 1,
+        "state": "paused",
+        "message": "Level completed."
+      },
+      "errors": 0
+    },
+    "SS17": {
+      "firstSampleAtOrAfter240": {
+        "actions": 240,
+        "completed": 0
+      },
+      "end": {
+        "actions": 600,
+        "level": 1,
+        "completed": 0,
+        "state": "stopped",
+        "message": "V6 stopped: level_action_budget. Its acquired evidence is retained for inspection."
+      },
+      "errors": 0
+    },
+    "SS20": {
+      "firstSampleAtOrAfter240": {
+        "actions": 241,
+        "completed": 0
+      },
+      "end": {
+        "actions": 391,
+        "level": 1,
+        "completed": 0,
+        "state": "stopped",
+        "message": "V6 stopped: level_active_time_budget. Its acquired evidence is retained for inspection."
+      },
+      "errors": 0
+    },
+    "SS13": {
+      "end": {
+        "actions": 49,
+        "level": 2,
+        "completed": 1,
+        "state": "paused",
+        "message": "Level completed."
+      },
+      "errors": 0
+    },
+    "SS15": {
+      "end": {
+        "actions": 41,
+        "level": 2,
+        "completed": 1,
+        "state": "paused",
+        "message": "Level completed."
+      },
+      "errors": 0
+    },
+    "SS18": {
+      "end": {
+        "actions": 41,
+        "level": 2,
+        "completed": 1,
+        "state": "paused",
+        "message": "Level completed."
+      },
+      "errors": 0
+    },
+    "HDLE": {
+      "end": {
+        "actions": 82,
+        "level": 2,
+        "completed": 1,
+        "state": "paused",
+        "message": "Level completed."
+      },
+      "errors": 0
+    },
+    "PRSM": {
+      "end": {
+        "actions": 4,
+        "level": 2,
+        "completed": 1,
+        "state": "paused",
+        "message": "Level completed."
+      },
+      "errors": 0
+    }
+  }
+}
