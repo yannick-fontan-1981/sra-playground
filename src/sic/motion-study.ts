@@ -44,6 +44,7 @@ import {
 } from './projection-inquiry.ts';
 import { motionContribution, type MotionScore } from './motion-contribution.ts';
 import { sameLayers, sharedCrossing } from './motion-beliefs.ts';
+import { regressCrossing, transmission } from './motion-regression.ts';
 import { reachableContrast, worthOpeningInquiry } from './motion-inquiry.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
 import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
@@ -116,7 +117,9 @@ type Position = { active: number; state: RelayState };
 const pose = (p: Position) => motionOutcome(p.state, p.active);
 type Intent = { actor: number; input: string; forecasts: Forecast[] };
 export type MotionInstruction = {
+  transmission?: { count: number; peer: boolean };
   sharedAfter?: RelayState;
+  sharedPrior?: RelayState;
   expectedPivot?: number;
   contribution?: MotionScore;
   actor: number;
@@ -142,6 +145,8 @@ export type MotionInstruction = {
   to: number;
 };
 export type MotionStudy = {
+  regression?: string[];
+  transmissions?: {actor:number; count:number; peer:boolean; source:string; after:string}[];
   sharedRoute?: RelayStep[];
   projectionInquiry?: { trigger: string; source: string };
   shortened?: RelayStep[];
@@ -423,7 +428,8 @@ const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
       m.shape.mask.filter((k) => pixel(rows, m.shape, n, k) === m.contour).length >= m.shape.mask.length - 1,
   );
 export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
-  const p = readMotion(m, rows);
+  const p = readMotion(priorLayers(m, s), rows);
+  if (s.sharedPrior && (!p || !sameLayers(s.sharedPrior, p.state))) return false;
   if (
     s.surfaceProbe &&
     (s.surfaceProbe.source !== m.latest || !m.surfaceReading?.pending.includes(s.surfaceProbe.from))
@@ -597,6 +603,12 @@ export async function nextMotion(
       if (steps?.length) return steps;
     }
   }
+  if (m.regression && m.sharedRoute?.length) {
+    const steps = issueShared(m, o, rows, remaining, model, m.sharedRoute);
+    if (steps?.length) return steps;
+    delete m.sharedRoute;
+    delete m.regression;
+  }
   if (m.jointDestinations) {
     const goal = m.jointDestinations;
     if (!goal.route.length) {
@@ -656,15 +668,8 @@ export async function nextMotion(
   if (!m.pending) {
     if (!m.phase && !m.rebound && !m.passage && !m.corner && !m.assignment && !m.projectionInquiry && !m.inherited) {
       const plan = m.sharedRoute ?? (await sharedCrossing(m, model, remaining, execution));
-      if (plan?.length && sameLayers(plan[0]!.before, state) && routeCost(plan, active) <= remaining) {
-        const steps = issueMotion(m, o, rows, remaining, model, plan);
-        if (steps?.length) {
-          m.sharedRoute = plan;
-          for (const [index, step] of steps.entries())
-            step.sharedAfter = step.selection ? state : plan[index]!.after;
-          return steps;
-        }
-      }
+      const steps = plan && issueShared(m, o, rows, remaining, model, plan);
+      if (steps?.length) return steps;
       delete m.sharedRoute;
     }
     const search = () =>
@@ -719,6 +724,15 @@ export async function nextMotion(
       route = await search();
     }
     if (!route?.length) {
+      if (!m.phase && !m.rebound && !m.passage && !m.corner && !m.assignment && !m.projectionInquiry) {
+        const plan = await regressCrossing(m, model, remaining, execution);
+        if (plan) {
+          m.regression = plan.chain;
+          const steps = issueShared(m, o, rows, remaining, model, plan.route);
+          if (steps?.length) return steps;
+          delete m.regression;
+        }
+      }
       const probeContact = contactRoute(m, o, rows, model, remaining);
       if (probeContact) {
         const { route: steps, trial } = probeContact;
@@ -906,6 +920,26 @@ export function relayProjectionTrial(
     return;
   return issueMotion(m, o, rows, remaining, undefined, [step]);
 }
+function issueShared(m: MotionStudy, o: NativeObservation, rows: NativeRows, remaining: number, model: RelayModel, plan: RelayStep[]) {
+  const {state, active} = m.position;
+  if (!plan.length || !sameLayers(plan[0]!.before, state) || routeCost(plan, active) > remaining) return;
+  const steps = issueMotion(m, o, rows, remaining, model, plan);
+  if (!steps?.length) return;
+  m.sharedRoute = plan;
+  for (const [index, step] of steps.entries()) {
+    step.sharedAfter = step.selection ? state : plan[index]!.after;
+    if (index && m.regression) step.sharedPrior = steps[index - 1]!.sharedAfter;
+  }
+  return steps;
+}
+// Only a later instruction inside the same native prefix can carry this
+// witness. Admission requires the preceding return to have matched in full.
+// A newly exposed support can be hidden again before recordMotion runs.
+function priorLayers(m: MotionStudy, s: MotionInstruction) {
+  return s.sharedPrior && m.regression
+    ? { ...m, position: { ...m.position, state: s.sharedPrior } }
+    : m;
+}
 function issueMotion(
   m: MotionStudy,
   o: NativeObservation,
@@ -975,6 +1009,18 @@ function issueMotion(
       forecasts.push({ model: 'stationary', outcome: surfaceProbe.stationary });
     }
     if (m.pending && JSON.stringify(m.pending.forecasts) !== JSON.stringify(forecasts)) break;
+    const extension = m.regression && model && step && !reflected && !surfaceProbe && forecasts.length === 1
+      && forecasts[0]!.outcome !== motionOutcome(step.after, actor) ? transmission(model, step) : undefined;
+    let transmissionTrial: typeof extension;
+    if (extension) {
+      const known = m.transmissions?.some(t => t.actor === actor && t.peer === extension.peer && t.count >= extension.count);
+      const prediction = {model:'transmission', outcome:motionOutcome(step!.after, actor)};
+      if (known) forecasts.splice(0, 1, prediction);
+      else {
+        forecasts.push(prediction);
+        transmissionTrial = extension;
+      }
+    }
     const uncertain = new Set(forecasts.map((f) => f.outcome)).size > 1;
     // Never open a question on a frame that is only predicted by an earlier leg.
     if (uncertain && (i || !distinguish(source, input, forecasts))) break;
@@ -1027,6 +1073,7 @@ function issueMotion(
       ...(m.projectionInquiry && step ? { expectedPivot: step.after.reflectors[0] } : {}),
       ...(trial ? { trial } : {}),
       ...(pressure ? { pressure } : {}),
+      ...(transmissionTrial ? {transmission:transmissionTrial} : {}),
       ...(surfaceProbe ? { surfaceProbe } : {}),
       ...(probe ? { phaseTest: probe } : {}),
       ...(impulse ? { impulse: step!.after.reflectors[0]! } : {}),
@@ -1101,7 +1148,7 @@ function readReturn(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
 }
 export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows, won: boolean) {
   if (won) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
-  const { p, test } = readReturn(m, s, rows);
+  const { p, test } = readReturn(priorLayers(m, s), s, rows);
   const matched =
     !!p &&
     (!s.sharedAfter || sameLayers(s.sharedAfter, p.state)) &&
@@ -1294,6 +1341,7 @@ export function recordMotion(
       m.sharedRoute.shift();
       if (!m.sharedRoute.length) delete m.sharedRoute;
     }
+    if (!m.sharedRoute) delete m.regression;
   }
   const independent = observed !== s.expected && separateReturn(m, s, p.state);
   if (m.shortened) {
@@ -1354,6 +1402,11 @@ export function recordMotion(
     }
     const decision = reviseMotion(forecasts, before, after, later ? later.intermediate : observed);
     const kept = decision.propose.keep;
+    if (s.transmission && !later && observed === s.expected && s.sharedAfter &&
+        sameLayers(s.sharedAfter, p.state) && kept.length === 1 && kept[0] === 'transmission') {
+      m.transmissions = [...(m.transmissions ?? []), {actor:s.actor, ...s.transmission, source:before, after}];
+      m.proofs[s.actor]!.push(after);
+    }
     if (s.surfaceProbe) {
       const probe = s.surfaceProbe,
         r = m.surfaceReading;

@@ -45,3 +45,55 @@ export function measureProjectionInquiry(issued, continued) {
   assert.ok(state.complete, 'SS12 physical result does not match the level credit');
   return events;
 }
+
+export function measureRegressedCrossing(issued, continued) {
+  const world = compileLevel(SS12_LEVELS[1]);
+  let state = initialState(world);
+  const events = [];
+  const mark = (kind, i) => events.push({ kind, first: i + 1, last: i + 1 });
+  let opened = false,
+    peer = false,
+    transmitted = false,
+    stacked = false;
+  assert.ok(issued.length <= 47 && issued.every((t) => !t.resets), 'SS12 L2 lost its action budget');
+  assert.ok(47 * continued >= 31 * issued.length, 'SS12 L2 lost its executed preparation');
+  for (const [i, t] of issued.entries()) {
+    const step = stepDetailed(world, state, Number(t.action.slice(6)), t.data);
+    const next = step.state;
+    if (t.outcome?.matched === false) assert.ok(t.sealed, 'SS12 L2 continued a refuted prediction');
+    if (state.gateClosed.some((closed, k) => closed && !next.gateClosed[k])) {
+      mark('open under pressure', i);
+      opened = true;
+    }
+    if (opened)
+      assert.ok(
+        next.gateClosed.every((closed) => !closed),
+        'Lost the opening',
+      );
+    for (const p of step.phases) {
+      if (p.kind !== 'push' || p.moves.filter((m) => m.actor === 'hero').length < 2) continue;
+      if (!peer && opened) {
+        mark('push another actor', i);
+        peer = true;
+      }
+      if (
+        p.moves.filter((m) => m.actor === 'stone').length >= 3 &&
+        next.supports.length > state.supports.length
+      ) {
+        mark('transmit to a line of loads', i);
+        transmitted = true;
+      }
+    }
+    if (!stacked && next.stones.some((p) => next.supports.some((q) => same(p, q)))) {
+      stacked = true;
+      mark('load on earlier footing', i);
+    }
+    if (next.supports.length > state.supports.length) mark('create footing', i);
+    state = next;
+  }
+  assert.ok(
+    peer && transmitted && stacked && state.supports.length >= 3 && state.complete,
+    'Incomplete physical relay',
+  );
+  return events;
+}
