@@ -1,0 +1,202 @@
+{
+  "past": {
+    "prefix": "ce9182328dfdd7b9c47ef3ebbe9dd4425a68a84cfc0f1642ced29f695d40d635",
+    "budget": {
+      "actions": 80,
+      "activeTimeMs": 90000,
+      "source": "no_level_reference"
+    },
+    "receipt": "0d0d006007c777263ea7fc04b8d23147ba146e6e0f91be2e8b79932ed9664203",
+    "comparison": {
+      "generic": {
+        "method": "assign",
+        "recalled": 0,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "count": {
+        "method": "count",
+        "recalled": 0,
+        "won": false,
+        "actions": 80,
+        "hash": "02e3308af1b979258bd4135b84edc3f342bdd0284e708961f519a635884e4904"
+      },
+      "appearance": {
+        "method": "count",
+        "recalled": 0,
+        "won": false,
+        "actions": 80,
+        "hash": "02e3308af1b979258bd4135b84edc3f342bdd0284e708961f519a635884e4904"
+      },
+      "case": {
+        "method": "assign",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "schema": {
+        "method": "assign",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "methods": {
+        "method": "assign",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "combined": {
+        "method": "assign",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "permuted": {
+        "method": "count",
+        "recalled": 1,
+        "won": false,
+        "actions": 80,
+        "hash": "02e3308af1b979258bd4135b84edc3f342bdd0284e708961f519a635884e4904"
+      }
+    },
+    "overCount": {
+      "credits": 1,
+      "saved": null,
+      "samePath": false
+    },
+    "overGeneric": {
+      "credits": 0,
+      "saved": 0,
+      "samePath": true
+    }
+  },
+  "current": {
+    "prefix": "ce9182328dfdd7b9c47ef3ebbe9dd4425a68a84cfc0f1642ced29f695d40d635",
+    "budget": {
+      "actions": 80,
+      "activeTimeMs": 90000,
+      "source": "no_level_reference"
+    },
+    "receipt": "0d0d006007c777263ea7fc04b8d23147ba146e6e0f91be2e8b79932ed9664203",
+    "comparison": {
+      "generic": {
+        "method": "assign",
+        "recalled": 0,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "count": {
+        "method": "count",
+        "recalled": 0,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "appearance": {
+        "method": "count",
+        "recalled": 0,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "case": {
+        "method": "assign",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "schema": {
+        "method": "assign",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "methods": {
+        "method": "assign",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "combined": {
+        "method": "assign",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      },
+      "permuted": {
+        "method": "count",
+        "recalled": 1,
+        "won": true,
+        "actions": 66,
+        "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b"
+      }
+    },
+    "overCount": {
+      "credits": 0,
+      "saved": 0,
+      "samePath": true
+    },
+    "overGeneric": {
+      "credits": 0,
+      "saved": 0,
+      "samePath": true
+    }
+  },
+  "runs": [
+    {
+      "code": "HDLE",
+      "won": true,
+      "actions": 82,
+      "prefix": "25519641a7afbfa6a8c74c40bcb69d948d3449d88721ee67dd2ece7f79535077"
+    },
+    {
+      "code": "PRSM",
+      "won": true,
+      "actions": 4,
+      "prefix": "c425b6a9b7f3dac572c3ebc81c291bab371906e342f6c96aab561914d39f4e4f"
+    },
+    {
+      "code": "SS18",
+      "won": true,
+      "actions": 41,
+      "prefix": "b2161d2876224777ba64ada49722fe7b5b4dc3cee95718c1dc8e9b823a38c9af"
+    }
+  ],
+  "test": {
+    "code": "DIM3",
+    "won": false,
+    "actions": 80,
+    "reason": "session_action_budget",
+    "series": 0,
+    "labels": [
+      [
+        "sic_public_input_exploration",
+        40
+      ],
+      [
+        "sic_recheck_directional_controls",
+        18
+      ],
+      [
+        "sic_test_prepared_effects",
+        15
+      ],
+      [
+        "sic_test_observed_compositions",
+        7
+      ]
+    ],
+    "prefix": "2ae41063f52c5cdeea5b7529719ba78646ef2baa92932b83e72eb9ea1c26b289"
+  }
+}

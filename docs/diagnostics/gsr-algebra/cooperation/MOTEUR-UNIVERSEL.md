@@ -1,6 +1,6 @@
 # GSA · Un moteur symbolique général, composable et vérifiable
 
-**Plan proposé le 16 décembre 2026 · U0 à U9 · exécution en pause.** Ce document remplace l’ordre de priorité des lots C. Les résultats acquis restent des références. C19 et C20 sont suspendus. Un prototype peut être repris pour éprouver une opération générale. Aucune victoire particulière ne conditionne la suite.
+**Plan du 16 décembre 2026 · U0 à U9 · [bilans et preuves](universal/README.md).** Ce document remplace l’ordre de priorité des lots C. Les résultats acquis restent des références. C19 et C20 sont suspendus. Un prototype peut être repris pour éprouver une opération générale. Aucune victoire particulière ne conditionne la suite.
 
 ## Le résultat que l’on cherche
 

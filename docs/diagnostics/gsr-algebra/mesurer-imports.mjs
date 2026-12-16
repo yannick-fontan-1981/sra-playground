@@ -26,7 +26,7 @@ function imports(file, ref, modified) {
   return cache.get(key);
 }
 
-function measure(revision) {
+export function measure(revision, includeFiles = false) {
   const ref = git('rev-parse', '--verify', '--end-of-options', revision + '^{commit}').trim();
   const files = new Set(git('ls-tree', '-r', '--name-only', '-z', ref, '--', 'src').split('\0'));
   const modified = new Set(git('diff', '--no-renames', '--name-only', '-z', ref, '--', 'src').split('\0'));
@@ -50,9 +50,11 @@ function measure(revision) {
     direct: list((f) => direct.has(f)),
     indirect: list((f) => reached.has(f) && !direct.has(f)),
     noPath: list((f) => !reached.has(f)),
+    ...(includeFiles ? { reached: [...reached].sort() } : {}),
   };
 }
 
-for (const ref of process.argv.length > 2 ? process.argv.slice(2) : ['HEAD']) {
-  console.log(JSON.stringify(measure(ref)));
-}
+if (import.meta.main)
+  for (const ref of process.argv.length > 2 ? process.argv.slice(2) : ['HEAD']) {
+    console.log(JSON.stringify(measure(ref)));
+  }
