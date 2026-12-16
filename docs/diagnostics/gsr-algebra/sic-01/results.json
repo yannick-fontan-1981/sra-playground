@@ -1,0 +1,844 @@
+{
+  "commit": "35b193ad9efae49ad2121de7f3195868f2561194",
+  "playable": 131,
+  "seconds": 9878,
+  "elapsed": 2012,
+  "peak": 7,
+  "totals": {
+    "A": 29,
+    "B": 29,
+    "gain": 0,
+    "actions": 10946,
+    "interventions": 121,
+    "matches": 46,
+    "contradictions": 7
+  },
+  "rows": [
+    {
+      "code": "HDL2",
+      "name": "Handle Labyrinth",
+      "levels": 8,
+      "A": {
+        "levels": 7,
+        "reason": "level_wall_time_budget",
+        "actions": 356,
+        "logged": 355,
+        "cap": 80,
+        "ms": 90000,
+        "perLevel": [
+          48,
+          41,
+          8,
+          50,
+          55,
+          45,
+          43,
+          66
+        ],
+        "completedHash": "e3a6456f24aa8781a61299fdbfd604de0b31c9aee3e55dc3d3551e6fccd88b11",
+        "publicHash": "712715ae7199cd36a14795c97cc56dd96de3595ecef797742394a5687ff9537a",
+        "seconds": 259
+      },
+      "B": {
+        "levels": 7,
+        "reason": "level_wall_time_budget",
+        "actions": 365,
+        "logged": 364,
+        "cap": 80,
+        "ms": 90000,
+        "perLevel": [
+          48,
+          41,
+          8,
+          50,
+          55,
+          45,
+          43,
+          75
+        ],
+        "completedHash": "e3a6456f24aa8781a61299fdbfd604de0b31c9aee3e55dc3d3551e6fccd88b11",
+        "publicHash": "f1770375188b4d6441102b7d5ef850fdad144fba62815d6b90fe9a22d41096bf",
+        "seconds": 275,
+        "experiment": {
+          "tickets": 2,
+          "from": 8,
+          "stop": "unreadable",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 2,
+          "contacts": 0
+        }
+      },
+      "until": 290,
+      "firstDifference": 293,
+      "gain": 0
+    },
+    {
+      "code": "HDL3",
+      "name": "Handle Interlock",
+      "levels": 8,
+      "A": {
+        "levels": 3,
+        "reason": "level_action_budget",
+        "actions": 210,
+        "logged": 210,
+        "cap": 80,
+        "ms": 90000,
+        "perLevel": [
+          29,
+          49,
+          52,
+          80
+        ],
+        "completedHash": "f4fc0af10e2ce490b2c016398696bb6cb9c22dbaca9d6aab080f8b8b85edd2f9",
+        "trace": "5d890bce1746f541b81a104a2f7969d41ebd542c6260d4971c59dd71192e28ac",
+        "publicHash": "f7aa8de63f88c5cc0c145ea81d7d994195822abba9dab34ee8ae2b029e12cc94",
+        "seconds": 106
+      },
+      "B": {
+        "levels": 3,
+        "reason": "level_wall_time_budget",
+        "actions": 181,
+        "logged": 181,
+        "cap": 80,
+        "ms": 90000,
+        "perLevel": [
+          29,
+          49,
+          52,
+          51
+        ],
+        "completedHash": "f4fc0af10e2ce490b2c016398696bb6cb9c22dbaca9d6aab080f8b8b85edd2f9",
+        "publicHash": "ddf9dac758342c41e917ed4356dccbc218ee8463c5ae13f2f331c1f55413cc7f",
+        "seconds": 187,
+        "experiment": {
+          "tickets": 13,
+          "from": 4,
+          "stop": "guard",
+          "matched": 8,
+          "contradicted": 1,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 130,
+      "firstDifference": 131,
+      "gain": 0
+    },
+    {
+      "code": "HDLE",
+      "name": "Handle",
+      "levels": 8,
+      "A": {
+        "levels": 5,
+        "reason": "level_action_budget",
+        "actions": 644,
+        "logged": 644,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          82,
+          56,
+          70,
+          65,
+          131,
+          240
+        ],
+        "completedHash": "d197854ad9b0a60607c99aa925e8b6e869ec2a6000a8e1e1e92b19187ff105e6",
+        "trace": "1a340ad5961ad3a981a082ffc3fef205ade8d24c76b0abf2f6417d4f3ec35c50",
+        "publicHash": "c303ee4f3ec2cf3983dd956ae808ba7de8b821e79c61b5e7c83199ff6cfb8d73",
+        "seconds": 474
+      },
+      "B": {
+        "levels": 5,
+        "reason": "level_action_budget",
+        "actions": 644,
+        "logged": 644,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          82,
+          56,
+          70,
+          65,
+          131,
+          240
+        ],
+        "completedHash": "d197854ad9b0a60607c99aa925e8b6e869ec2a6000a8e1e1e92b19187ff105e6",
+        "trace": "c9d6b45527def625a283fdc415d08325b2e599cab73b1626973fe1d6be06fdff",
+        "publicHash": "ba563a3aa40eab6803f6ae750fbfb5d091b7e9a8c6c7372f8efb31be2788a422",
+        "seconds": 606,
+        "experiment": {
+          "tickets": 24,
+          "from": 6,
+          "stop": "unreadable",
+          "matched": 16,
+          "contradicted": 3,
+          "probes": 4,
+          "contacts": 3
+        }
+      },
+      "until": 404,
+      "firstDifference": 405,
+      "gain": 0
+    },
+    {
+      "code": "SS12",
+      "name": "La Colonne en Marche",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "322aac16ee178ea61e9aba575d83ca02b45e954dcfcbf1b8359d19d02af76320",
+        "publicHash": "19dafa5fcb85c337897af071ea58cf75b76e734e32c42c3a5109171bee431238",
+        "seconds": 185
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "81a3a53369594ff4e27640b006dacc7ec3b9bd78f2e50eee17fc63ac11e3b4c6",
+        "publicHash": "0076fc87e2607b1b1dc8e33ba528eb09f7a95d79892a748c70c9a4d505da68a6",
+        "seconds": 320,
+        "experiment": {
+          "tickets": 10,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 10,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 2,
+      "gain": 0
+    },
+    {
+      "code": "SS13",
+      "name": "L’Ancre Verte",
+      "levels": 8,
+      "A": {
+        "levels": 5,
+        "reason": "level_action_budget",
+        "actions": 558,
+        "logged": 558,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          49,
+          115,
+          84,
+          32,
+          38,
+          240
+        ],
+        "completedHash": "ba88780482713cacf2a5ff0847c37af85914d246216a9c02681a7d8850d9ae67",
+        "trace": "1d39cbec1208f288918dbf2fcb15baaacdded9c5b4bd53f73d32520d4d9fa804",
+        "publicHash": "f417e04380a1cb54d5a281e0f47c8f2f3f5d7621ab862b5799b0770272372f6d",
+        "seconds": 382
+      },
+      "B": {
+        "levels": 5,
+        "reason": "level_action_budget",
+        "actions": 558,
+        "logged": 558,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          49,
+          115,
+          84,
+          32,
+          38,
+          240
+        ],
+        "completedHash": "ba88780482713cacf2a5ff0847c37af85914d246216a9c02681a7d8850d9ae67",
+        "trace": "cd4782e2bcbdeede2521fc05f490aca57491f67098f1044dc238f9509419bc48",
+        "publicHash": "7e9ad5ae60dd7146b2a6f592a0508cce50a2ee6861c11f8237b0418d5fa6e8a7",
+        "seconds": 396,
+        "experiment": {
+          "tickets": 5,
+          "from": 6,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 5,
+          "contacts": 0
+        }
+      },
+      "until": 318,
+      "firstDifference": 319,
+      "gain": 0
+    },
+    {
+      "code": "SS14",
+      "name": "La Traction Harmonique",
+      "levels": 8,
+      "A": {
+        "levels": 1,
+        "reason": "level_action_budget",
+        "actions": 428,
+        "logged": 428,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          188,
+          240
+        ],
+        "completedHash": "269c7a24fc0ebef9ee59ceb8acd25e6a2c5fe9429596c02a963df5b883a225df",
+        "trace": "f64e14fd1ff24faa73eaf574b964e2ae81b09c298cb43a2e9d65ac9289285618",
+        "publicHash": "8a4682a931e641b8b41df55a8ed7546b7811d949698a332d56df0ac6ae1f5e1d",
+        "seconds": 419
+      },
+      "B": {
+        "levels": 1,
+        "reason": "level_action_budget",
+        "actions": 428,
+        "logged": 428,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          188,
+          240
+        ],
+        "completedHash": "269c7a24fc0ebef9ee59ceb8acd25e6a2c5fe9429596c02a963df5b883a225df",
+        "trace": "77fa7e1ccdf82208c6d9508d27fe18640732783cb19a47714ae82723cc02e08e",
+        "publicHash": "61a2e015b4649a38a3357e7b604bf1a80c818ec8ee7e163a15ba67c4181bc8c2",
+        "seconds": 501,
+        "experiment": {
+          "tickets": 5,
+          "from": 2,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 5,
+          "contacts": 0
+        }
+      },
+      "until": 188,
+      "firstDifference": 189,
+      "gain": 0
+    },
+    {
+      "code": "SS15",
+      "name": "Les Accords Transposés",
+      "levels": 8,
+      "A": {
+        "levels": 8,
+        "reason": "target_levels_completed",
+        "actions": 661,
+        "logged": 661,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          45,
+          31,
+          68,
+          155,
+          53,
+          58,
+          122,
+          129
+        ],
+        "completedHash": "c6414f58350c6e8eaac77639c0a6879c9b6173a9190ef7093be75fe3455cdf74",
+        "trace": "c6414f58350c6e8eaac77639c0a6879c9b6173a9190ef7093be75fe3455cdf74",
+        "publicHash": "bd2663d7a65fcaaf4c79c633725d710e7e1e268908af94a28aaa46bf134340b6",
+        "seconds": 525
+      },
+      "B": {
+        "levels": 8,
+        "reason": "target_levels_completed",
+        "actions": 661,
+        "logged": 661,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          45,
+          31,
+          68,
+          155,
+          53,
+          58,
+          122,
+          129
+        ],
+        "completedHash": "c6414f58350c6e8eaac77639c0a6879c9b6173a9190ef7093be75fe3455cdf74",
+        "trace": "c6414f58350c6e8eaac77639c0a6879c9b6173a9190ef7093be75fe3455cdf74",
+        "publicHash": "bd2663d7a65fcaaf4c79c633725d710e7e1e268908af94a28aaa46bf134340b6",
+        "seconds": 586,
+        "experiment": {
+          "tickets": 0,
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 0,
+          "contacts": 0
+        }
+      },
+      "until": 661,
+      "firstDifference": null,
+      "gain": 0
+    },
+    {
+      "code": "SS16",
+      "name": "Les Ponts Engloutis",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "bdd9ecdbf193450fadea482d28e675a07298278c9fdf3136d1d6cc0f769ffeaa",
+        "publicHash": "5e8b33d81910b3b31d10e34d88c71f28e12bf6ebd95dbc8682471b459bbce894",
+        "seconds": 182
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "b3c07229701e516a46f7077c9af4e6a0df37f038acff0a971cef83ca2dbfb1fb",
+        "publicHash": "dc33069faefd43146e86f0b3925145dad09cfe8b05305ea3ae6892e619865310",
+        "seconds": 172,
+        "experiment": {
+          "tickets": 4,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 5,
+      "gain": 0
+    },
+    {
+      "code": "SS17",
+      "name": "La Forteresse Rose",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "49aab102f5bdd00b512c5bd75ddce435de22bf94dbf313d347e2dd6d18c6a790",
+        "publicHash": "be759cfe16583aebf32c1c0d6da1f0c4c1938b6ea27d808aa9c265a51312dc6a",
+        "seconds": 194
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "27bc0496586d5073981169a6999172d8a43765e4c8ada1b0c0c94a0ee97ac4db",
+        "publicHash": "f713d31f43957d99cd598fc37fb192f6470de22a58335253c41f647f79576598",
+        "seconds": 167,
+        "experiment": {
+          "tickets": 4,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 5,
+      "gain": 0
+    },
+    {
+      "code": "SS18",
+      "name": "La Galerie Résonante",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "fb6e1f220edb19ebff5625939fc69d9df9baad34a184c94941bd88fbadb16145",
+        "publicHash": "36b17006227d1b043ba72e4366f4d4c388817e88fb9e579054e3ed5d53c362ea",
+        "seconds": 199
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "4c4fb5c3d576fad6425fdbd0a560eeea7218d70eadce0fe8ecf2649724ce62bb",
+        "publicHash": "42bd3a3c42a42775b7bbb528eea0c1bbb649ed6a8dedc528d9fd6bfc77d31788",
+        "seconds": 126,
+        "experiment": {
+          "tickets": 30,
+          "from": 1,
+          "stop": "guard",
+          "matched": 22,
+          "contradicted": 3,
+          "probes": 5,
+          "contacts": 6
+        }
+      },
+      "until": 0,
+      "firstDifference": 5,
+      "gain": 0
+    },
+    {
+      "code": "SS19",
+      "name": "Les Gardiens Noirs",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "5c6573274fd090068a575aca7acfcb7419bcc6f4950d528505e027e6dc228f0d",
+        "publicHash": "5be630d3c98ecf20fa63bb0a0a61632f6893d814b850bb05b0c184e4b34e809d",
+        "seconds": 266
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "5c6573274fd090068a575aca7acfcb7419bcc6f4950d528505e027e6dc228f0d",
+        "publicHash": "5be630d3c98ecf20fa63bb0a0a61632f6893d814b850bb05b0c184e4b34e809d",
+        "seconds": 139,
+        "experiment": {
+          "tickets": 0,
+          "stop": "no-target",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 0,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": null,
+      "gain": 0
+    },
+    {
+      "code": "SS20",
+      "name": "Le Relais des Îles",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "2a86fc628bf5cdc40eb76b6c0fce769a752896293ac5c0f2b4785bd4c6126679",
+        "publicHash": "729cd522f6d4af853b71f5898dcf5e3266f12592e1921b0468ab78bc52d2b041",
+        "seconds": 283
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "fd27bd9fc14881b88b55f0fdbe79fbc00adab08bbbe9aae4889a2bff5e24c7b7",
+        "publicHash": "50a1553c2d06385eec17b64fb8a832c255e99509d4a3e0a3cdf6a187a25fc892",
+        "seconds": 130,
+        "experiment": {
+          "tickets": 4,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 5,
+      "gain": 0
+    },
+    {
+      "code": "SS21",
+      "name": "Les Quatre Destinations",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_wall_time_budget",
+        "actions": 212,
+        "logged": 212,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          212
+        ],
+        "publicHash": "f7cba051f7786f3b54835afcf48ad45116de7cac7c47ad12ea28bbb38b788d89",
+        "seconds": 433
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "9fb62caf0da5511caca8a41a49a9fe1ae81eced3f36d3b76362e4e6bd6e3f6f6",
+        "publicHash": "7e56500e7a581a03b69c17e8c8eae84226d5d87086e51772436cded0d53d5f92",
+        "seconds": 383,
+        "experiment": {
+          "tickets": 4,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 5,
+      "gain": 0
+    },
+    {
+      "code": "SS22",
+      "name": "Les Cortèges Mécaniques",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "cc4bc8e778838c72d5a3b3fbe09a01a0e2ba48b4993f1443674fe5ec0bc8ed93",
+        "publicHash": "6d4b1d7df340fc80af8e1557810047ea3f4c6de54e788b00c2a64dc8b6de196c",
+        "seconds": 371
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "020ae4c432329f48b940960d912af9655ae1bf6c7f2445efa336aef492ea077e",
+        "publicHash": "e1fe4391701632c660901b63583481b45db7852c0d1a80d84d5b63c6944ffb12",
+        "seconds": 253,
+        "experiment": {
+          "tickets": 4,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 3,
+      "gain": 0
+    },
+    {
+      "code": "SS23",
+      "name": "Les Chambres de Résonance",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "c79c2bf041dd626e7d3a44708b0f9cc5d262bf45057a1259f65035ab3a2fc571",
+        "publicHash": "8cbba093ed8ed302da76de9bfd366aa3788725ae7e1687f1913f58206b6f496c",
+        "seconds": 218
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "19776feb1c9f937e1cd1546039b66e73be03881b87e7f3c774254ac8572b2a27",
+        "publicHash": "ae91da029caee77b554d719c4e659f38a82b37f76b9cbf7f60a2e522f7f72eaa",
+        "seconds": 151,
+        "experiment": {
+          "tickets": 4,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 5,
+      "gain": 0
+    },
+    {
+      "code": "SS24",
+      "name": "Les Voies de Traverse",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "c43724b87c37c8eddd722d00c29ccafbfef155ec530911650d03496abfdc1360",
+        "publicHash": "7ec1463af58330d9986f16e366a006075efd4fdcea78bac7abc8a1c850d2de52",
+        "seconds": 325
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "dea75e3135a3fdaef02fcacc135b49f66764b6f8570050ae821a68d1fcf5bd10",
+        "publicHash": "26d065ff581094a710b2c42af6d090f6dfe974d1a7d3612b436f7c0d188340a7",
+        "seconds": 242,
+        "experiment": {
+          "tickets": 4,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 3,
+      "gain": 0
+    },
+    {
+      "code": "SS25",
+      "name": "Les Derniers Équilibres",
+      "levels": 8,
+      "A": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "00425240582d1e4ea66c150bf6748c1389d04a7f0b6dadbea59a25f8efd70e65",
+        "publicHash": "8fe8e1400be074f502b1e53ab5930789e1376653973cd84b84ebcd9671c01ae0",
+        "seconds": 238
+      },
+      "B": {
+        "levels": 0,
+        "reason": "level_action_budget",
+        "actions": 240,
+        "logged": 240,
+        "cap": 240,
+        "ms": 426000,
+        "perLevel": [
+          240
+        ],
+        "trace": "55bbaf1b42444b3bd1f8fb65c2ed9422b76f7f9517593bca14afe3d14b4f0e8a",
+        "publicHash": "1e3285561214d5b41948f053ef91669ede3c278789fdca9429ac158dfeb98db9",
+        "seconds": 184,
+        "experiment": {
+          "tickets": 4,
+          "from": 1,
+          "stop": "no-route",
+          "matched": 0,
+          "contradicted": 0,
+          "probes": 4,
+          "contacts": 0
+        }
+      },
+      "until": 0,
+      "firstDifference": 3,
+      "gain": 0
+    }
+  ]
+}
