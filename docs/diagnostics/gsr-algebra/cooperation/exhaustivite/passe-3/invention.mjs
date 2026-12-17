@@ -12,7 +12,7 @@ const candidates = words(bits,4).map(d=>d.join(''))
 
 // Ensemble des fonctions engendrées sans constante implicite. Chaque entrée
 // garde deux prédécesseurs déjà construits, ce qui fournit une preuve finie.
-function closure(arity, basis) {
+export function closure(arity, basis) {
   const inputs = words(bits,arity)
   const nodes = new Map()
   for (let i=0;i<arity;i++) nodes.set(table(inputs,x=>x[i]),{variable:i})
