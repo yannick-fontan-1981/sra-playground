@@ -13,6 +13,13 @@ const signal=(code:string,name:string,description:string):PlaygroundEntry=>({
 });
 export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [
   {
+    code: 'DIM5', id: 'dim5-v1', name: 'Dimensions V', group: 'experimental',
+    family: 'dimensions', levels: 6, availability: 'playable',
+    description: 'Six compact Sokoban puzzles with traction, balanced exclusive floors and linked exchange gates.',
+    sourcePath: 'src/games/dim5/backend.ts',
+    sourceUrl: SOURCE_REPOSITORY + '/blob/main/src/games/dim5/backend.ts',
+  },
+  {
     code: 'DIM4', id: 'dim4-v2', name: 'Dimensions IV', group: 'experimental',
     family: 'dimensions', levels: 6, availability: 'playable',
     description: 'Six dense Sokoban puzzles with balanced exclusive floors and interlocking supports.',
