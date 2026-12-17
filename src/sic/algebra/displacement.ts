@@ -2,7 +2,7 @@
 // disjoint footprint, a uniform reveal and no unexplained changed pixels.
 // A plausible move is a conjecture, including on a familiar surface.
 import type { NativeRows, Pixel } from '../../logos-engine/v6-native-observer.ts';
-import { trackingLimits } from './grid-tracking.ts';
+import { trackingLimits, gridTracking } from './grid-tracking.ts';
 import { fact } from './inference.ts';
 import { relationalMemory, type Episode } from './analogy.ts';
 
@@ -65,6 +65,65 @@ export function inferDisplacement(a: NativeRows, b: NativeRows, input: string, r
         options.set(key, { input, receipt, offset: [dx || 0, dy || 0], patch, revealed });
     }
   if (options.size === 1) return [...options.values()][0]!;
+}
+
+// A new command may rotate a mark within an otherwise rigid outline.
+// The existing tracker must agree on a unique moving object. Require an
+// exact quarter-turn correspondence and reject unexplained scene changes.
+export function inferTurn(
+  a: NativeRows,
+  b: NativeRows,
+  input: string,
+  receipt: string,
+): Displacement | undefined {
+  if (
+    !input ||
+    !receipt ||
+    !a.length ||
+    a.length !== b.length ||
+    a.some((r, y) => r.length !== a[0]?.length || r.length !== b[y]?.length)
+  )
+    return;
+  const observer = gridTracking(),
+    old = observer.locate(a),
+    now = observer.locate(b);
+  const id = observer.focus(old, now);
+  if (!id) return;
+  const [x, y, r, d] = old.get(id)!,
+    [u, v, p, q] = now.get(id)!;
+  const span = r - x;
+  if (span < 1 || span !== d - y || span !== p - u || span !== q - v || !(p < x || u > r || q < y || v > d))
+    return;
+  const patch: Array<Patch & { under: number }> = [],
+    source = new Map<string, number>();
+  let revealed: number | undefined;
+  for (const [j, row] of a.entries())
+    for (const [i, value] of row.entries()) {
+      const after = b[j]![i]!;
+      if (value === after) continue;
+      if (i >= x && i <= r && j >= y && j <= d) {
+        revealed ??= after;
+        if (revealed !== after) return;
+        source.set([i - x, j - y].join(), value);
+      } else if (i >= u && i <= p && j >= v && j <= q) patch.push({ x: i, y: j, value: after, under: value });
+      else return;
+    }
+  if (
+    !patch.length ||
+    patch.length !== source.size ||
+    revealed === undefined ||
+    patch.length > trackingLimits.maxArea
+  )
+    return;
+  for (let turn = 1; turn <= 3; turn++) {
+    const consistent = patch.every((t) => {
+      let i = t.x - u,
+        j = t.y - v;
+      for (let k = 0; k < turn; k++) [i, j] = [j, span - i];
+      return source.get([i, j].join()) === t.value;
+    });
+    if (consistent) return { patch, input, receipt, offset: [u - x, v - y], revealed };
+  }
 }
 
 // Keep the readout local. Never copy a pixel or command from another game.

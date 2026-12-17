@@ -76,6 +76,10 @@ function* search<S, C>(start: S, view: SearchView<S, C>, limits: Limits) {
   return report(trimmed || overBudget ? 'truncated' : 'unknown');
 }
 
+// Keep the same agenda across voluntary pauses. The returned iterator
+// belongs to one immutable problem and cannot be reused after a receipt.
+export { search as suffixFrontier };
+
 export function viableSuffix<S, C>(start: S, view: SearchView<S, C>, limits: Limits) {
   const agenda = search(start, view, limits);
   let item = agenda.next();

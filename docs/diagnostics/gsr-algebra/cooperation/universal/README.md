@@ -180,3 +180,22 @@ Les 20 questions Y et Z ont une première épreuve. [Perspectives et coordinatio
 Le même travail reprend le produit cartésien de Logos, la recherche d’affectations conjointes, l’unification, la régression, les automates et la contribution causale. Le solveur fini retire les valeurs sans support avant la recherche. Sur trois acteurs contraints aux deux mêmes cibles, il distingue un noyau irréductible et une relaxation de coût minimal. La compilation des affectations interdites ne réalise pas un apprentissage général de clauses. L’optimisation d’affectation couvre le cas unitaire du flot.
 
 Le dernier lot reprend les entrées sans épreuve et sépare couverture du registre, mécanismes disponibles et influence constatée dans le joueur.
+
+## U9 · Qualification croisée
+
+Le répertoire a désormais au moins un exercice par question. Une ligne peut porter sur un seul aspect de son exemple, parfois dans un domaine fini fourni à l’avance. Les essais partagés n’indiquent ni 267 fonctions distinctes, ni 267 capacités maîtrisées. Le premier passage complet comptait 83 épreuves et 218 lignes avec un seul axe positif. La reprise a resserré les rattachements, notamment sur les boucles, les rôles et le changement de loi. Le bilan par question est calculé à partir des tests rejoués.
+
+Les ajouts mobilisent le suivi 06B, le noyau Logos, les règles rétractables, les hypothèses, les observations temporelles et les plans. Trois exemples de limites sont importants. La filiation des groupes suppose des identifiants d’éléments conservés. L’induction récursive cherche une règle initiale et une extension binaire. Les interventions causales portent sur des équations finies acycliques déclarées. Le contrôle d’une procédure hiérarchique vérifie ses effets avec ses instructions primitives. Une promesse ne devient jamais un fait. Le générateur de recherche existant est exposé pour conserver la frontière en cas de pause, sans changement d’arbitrage du joueur.
+
+### Transférer une suite après un virage
+
+[Mesures de simulation et de rejeu](U9-rollouts.json). Relancer `node docs/diagnostics/gsr-algebra/cooperation/universal/rollouts.mjs resultat.json`. Les sept jeux SS réservés reçoivent les 36 préfixes de trois commandes ayant deux changements de direction. On déduplique les images et la dernière commande par jeu. Sur 234 situations distinctes, une répétition sans effet apparaît dans 220 cas à l’horizon étudié. Le moteur voit les deux dernières images. Il doit prédire la suite et s’arrêter avant la première commande sans effet. Une commande supplémentaire du contrôleur mesure l’arrêt. Le plan est gelé avant d’obtenir ces réponses. On ne compte pas les observations de contrôle comme des choix natifs du moteur.
+
+| Variante | Arrêts exacts | Trop tôt | Images contredites | Sans décision | Plafond |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sans suivi des rotations | 0 | 0 | 0 | 234 | 0 |
+| Calibration sur le jeu cible seul, 32 commandes | 104 | 4 | 7 | 107 | 12 |
+| Mémoire externe sans la famille cible | 122 | 5 | 7 | 88 | 12 |
+| Priorité géométrique fixe | 125 | 11 | 7 | 79 | 12 |
+
+Le repère de direction changeait de position au virage. Le suivi 06B retrouve l’enveloppe. On impose une rotation exacte et on refuse tout changement résiduel inexpliqué dans les deux premières images. La mémoire externe livre 18 arrêts exacts de plus que la calibration locale et trois de moins que la règle géométrique. Elle est aussi plus prudente. Les trois variantes proposent les mêmes 360 gestes vérifiés jusqu’à une éventuelle réfutation, dont 353 concordent au pixel près. Le contrôle par transposition et changement de palette conserve les comptes. Les 36 situations SS05 restent sans réponse. Les sept réfutations SS08 comportent une modification distante de 13 pixels. C’est le prochain symptôme à expliquer. Ces scores portent sur la prévision et l’arrêt dans un protocole local. Aucun niveau officiel supplémentaire n’est crédité.

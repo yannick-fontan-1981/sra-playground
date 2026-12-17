@@ -124,16 +124,20 @@ export function run(probe) {
             : 'no',
         ),
       });
-      const { machine } = discoverBehavior(['a', 'b'], (w) => {
-        assert.ok(w.length < 8);
-        return teacher(w);
-      }, {
-        states: 12,
-        depth: 5,
-        experiments: 300,
-        actions: 3500,
-        work: 20000,
-      });
+      const { machine } = discoverBehavior(
+        ['a', 'b'],
+        (w) => {
+          assert.ok(w.length < 8);
+          return teacher(w);
+        },
+        {
+          states: 12,
+          depth: 5,
+          experiments: 300,
+          actions: 3500,
+          work: 20000,
+        },
+      );
       assert.ok(machine);
       const asked = i;
       for (let n = 0; n < 256; n++) {
@@ -167,7 +171,7 @@ export function run(probe) {
     },
   );
   probe(
-    'Z10 J01 J06 R02 S01',
+    'Z10 I05 J01 J06 R02 S01',
     'Learn from terminal rewards with no intermediate signal and isolate the distant preparation',
     () => {
       let i = 0;

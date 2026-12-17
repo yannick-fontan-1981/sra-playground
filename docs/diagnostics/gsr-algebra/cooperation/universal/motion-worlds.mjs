@@ -25,7 +25,7 @@ const families = {
 const catalogue = Object.fromEntries(
   Object.entries(families).flatMap(([family, games]) => games.map((game) => [game, { game, family }])),
 );
-const reserve = new Set(['SS02', 'SS03', 'SS05', 'SS06', 'SS08', 'SS09', 'SS10']);
+export const reserve = new Set(['SS02', 'SS03', 'SS05', 'SS06', 'SS08', 'SS09', 'SS10']);
 export async function trajectories(code, paths) {
   const rows = [];
   const game = createGameDispatcher();
@@ -128,6 +128,44 @@ function count(r, frame, { scene, after }) {
   r.exact++;
   if (!sameImage(scene.b, after)) r.motion++;
 }
+function fitBank(included, records) {
+  const donors = included.flatMap(({ origin, group }) =>
+    records[origin.source].flatMap((t) =>
+      t.scene ? observeContinuation(t.scene, t.after, group, t.receipt) : [],
+    ),
+  );
+  const training = included.flatMap(({ origin }) =>
+    records[origin.source]
+      .filter((t) => t.scene?.exposure === 'same')
+      .map((t) => ({
+        sample: t.query,
+        source: t.scene.premises[0].sources[0],
+        input: t.scene.role.input,
+        after: t.receipt,
+        value: JSON.stringify(t.query.sites.map(([x, y]) => t.after[y][x])),
+        provenance: 'observation',
+      })),
+  );
+  const field = learnField(training, 2, 100000);
+
+  return { memory: recallContinuation(donors), field, select: route(included, records) };
+}
+// The reserved cross-family cohort is removed before any source reset.
+export async function fitOutside(target) {
+  const origins = Object.keys(catalogue)
+    .filter((k) => !reserve.has(k))
+    .map((source) => ({ source, id: digest(source) }));
+  const { included } = heldSources({ catalogue, target, origins });
+  const records = {};
+  for (const {
+    origin: { source },
+  } of included)
+    records[source] = await trajectories(
+      source,
+      Array.from({ length: 4 }, (_, i) => Array(8).fill(i + 1)),
+    );
+  return fitBank(included, records);
+}
 export async function study(paths = Array.from({ length: 4 }, (_, i) => Array(8).fill(i + 1))) {
   const ids = Object.keys(catalogue);
   const origins = ids.filter((k) => !reserve.has(k)).map((source) => ({ source, id: digest(source) }));
@@ -143,25 +181,7 @@ export async function study(paths = Array.from({ length: 4 }, (_, i) => Array(8)
     );
     const bank = digest(included.map((x) => x.group));
     if (!banks.has(bank)) {
-      const donors = included.flatMap(({ origin, group }) =>
-        records[origin.source].flatMap((t) =>
-          t.scene ? observeContinuation(t.scene, t.after, group, t.receipt) : [],
-        ),
-      );
-      const training = included.flatMap(({ origin }) =>
-        records[origin.source]
-          .filter((t) => t.scene?.exposure === 'same')
-          .map((t) => ({
-            sample: t.query,
-            source: t.scene.premises[0].sources[0],
-            input: t.scene.role.input,
-            after: t.receipt,
-            value: JSON.stringify(t.query.sites.map(([x, y]) => t.after[y][x])),
-            provenance: 'observation',
-          })),
-      );
-      const field = learnField(training, 2, 100000);
-      banks.set(bank, { memory: recallContinuation(donors), field, select: route(included, records) });
+      banks.set(bank, fitBank(included, records));
     }
     const { memory, field, select } = banks.get(bank);
     const methods = Object.fromEntries(

@@ -73,7 +73,7 @@ export function run(probe) {
     'simulation',
   );
   probe(
-    'J01 J06 J07 R02 S01 S02 P02 P04',
+    'J01 J06 J07 T07 R02 S01 S02 P02 P04',
     'Re-plan with a learned four-cycle and score each command relative to a fixed continuation',
     () => {
       const world = blackBox();
@@ -107,7 +107,7 @@ export function run(probe) {
     'simulation',
   );
   probe(
-    'J07 P04 K02 S02',
+    'J07 T07 P04 K02 S02',
     'Two redundant preparations, one public outcome and a missing counterfactual',
     () => {
       const f = (word) =>

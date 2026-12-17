@@ -20,7 +20,7 @@ export function blackBox() {
 }
 export function run(probe) {
   probe(
-    'N02 N04 N07 N08 N09 U01 U05 U06 U08 V01 V07 V08 I02 I03 I08 G09 L04 M10',
+    'N02 N07 N08 U01 U05 U08 V01 V07 V08 I02 I03 I08 G09 L04 M10',
     'Invent a state variable for an unannounced four-cycle, refine by counterexample and test all six pairs',
     () => {
       const oracle = blackBox();
@@ -92,7 +92,7 @@ export function run(probe) {
     'simulation',
   );
   probe(
-    'I06 N05 N06 V04 V06 V08 O10 D07',
+    'I06 V06 V08 O10 D07',
     'Discover selector and local memories with opaque labels; reject cross-talk',
     () => {
       const samples = [];

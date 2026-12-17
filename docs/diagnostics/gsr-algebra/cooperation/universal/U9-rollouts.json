@@ -1,0 +1,1012 @@
+{
+  "base": {
+    "data": [
+      {
+        "code": "SS02",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 33,
+        "models": {
+          "borrowed": {
+            "exactStops": 31,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 91,
+            "matched": 91
+          },
+          "fixed": {
+            "exactStops": 31,
+            "premature": 3,
+            "refuted": 0,
+            "unknown": 2,
+            "budget": 0,
+            "gestures": 91,
+            "matched": 91
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 34,
+            "unknown": 2,
+            "budget": 0,
+            "gestures": 125,
+            "matched": 91
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 31,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 91,
+            "matched": 91
+          }
+        },
+        "rivals": [
+          {
+            "i": 0,
+            "receipt": "3c849d57906316a1d81217cc55bceccc08cb5e9b922169a32795c93597a5a017",
+            "contact": 4
+          },
+          {
+            "i": 1,
+            "receipt": "0408e29c2321700dd66d2afcda7f10411622f75bc819ab1f2c90ae7ba0ce6718",
+            "contact": 1
+          }
+        ]
+      },
+      {
+        "code": "SS03",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 29,
+        "models": {
+          "borrowed": {
+            "exactStops": 18,
+            "premature": 1,
+            "refuted": 0,
+            "unknown": 11,
+            "budget": 6,
+            "gestures": 78,
+            "matched": 78
+          },
+          "fixed": {
+            "exactStops": 18,
+            "premature": 1,
+            "refuted": 0,
+            "unknown": 11,
+            "budget": 6,
+            "gestures": 78,
+            "matched": 78
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 19,
+            "unknown": 11,
+            "budget": 6,
+            "gestures": 97,
+            "matched": 78
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 30,
+            "budget": 6,
+            "gestures": 78,
+            "matched": 78
+          }
+        },
+        "rivals": [
+          {
+            "i": 3,
+            "receipt": "2666548581a51767ba5b56ddf02602f0cb42333ceeef8ebed271c1b020a6252d",
+            "contact": 2
+          },
+          {
+            "i": 4,
+            "receipt": "aab45414243313c719a48ee4088a34960a8c45f23822f10f29f926ddf3aeb7be",
+            "contact": 3
+          }
+        ]
+      },
+      {
+        "code": "SS05",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 36,
+        "models": {
+          "borrowed": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "fixed": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          }
+        },
+        "rivals": []
+      },
+      {
+        "code": "SS06",
+        "inputs": 36,
+        "distinct": 18,
+        "moved": 18,
+        "ends": 18,
+        "models": {
+          "borrowed": {
+            "exactStops": 8,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 0,
+            "gestures": 8,
+            "matched": 8
+          },
+          "fixed": {
+            "exactStops": 8,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 0,
+            "gestures": 8,
+            "matched": 8
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 8,
+            "unknown": 10,
+            "budget": 0,
+            "gestures": 16,
+            "matched": 8
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 18,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 8,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 0,
+            "gestures": 8,
+            "matched": 8
+          }
+        },
+        "rivals": [
+          {
+            "i": 4,
+            "receipt": "a6cf95e4adc238f2ade9cf7271e2d5f7fdfd8530c171763b4a018b9bdd12a41d",
+            "contact": 2
+          },
+          {
+            "i": 7,
+            "receipt": "157547e1a797b036f6ff2243e7d7019db6c0621cc211ed23890f4fb361d7e1e9",
+            "contact": 2
+          }
+        ]
+      },
+      {
+        "code": "SS08",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 36,
+        "models": {
+          "borrowed": {
+            "exactStops": 24,
+            "premature": 0,
+            "refuted": 7,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 50,
+            "matched": 43
+          },
+          "fixed": {
+            "exactStops": 24,
+            "premature": 0,
+            "refuted": 7,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 50,
+            "matched": 43
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 31,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 74,
+            "matched": 43
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 24,
+            "premature": 0,
+            "refuted": 7,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 50,
+            "matched": 43
+          }
+        },
+        "rivals": [
+          {
+            "i": 0,
+            "receipt": "361c002ca0c2b78d14760228c9ccdbd6fa418d0a2f7635b016ede3c4e4887179",
+            "contact": 3
+          },
+          {
+            "i": 3,
+            "receipt": "a0d21392df14d678668cc30c4db741a446791111f133ac99c4cff889278084b1",
+            "contact": 2
+          }
+        ]
+      },
+      {
+        "code": "SS09",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 36,
+        "models": {
+          "borrowed": {
+            "exactStops": 19,
+            "premature": 4,
+            "refuted": 0,
+            "unknown": 11,
+            "budget": 2,
+            "gestures": 57,
+            "matched": 57
+          },
+          "fixed": {
+            "exactStops": 19,
+            "premature": 7,
+            "refuted": 0,
+            "unknown": 8,
+            "budget": 2,
+            "gestures": 57,
+            "matched": 57
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 26,
+            "unknown": 8,
+            "budget": 2,
+            "gestures": 83,
+            "matched": 57
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 19,
+            "premature": 4,
+            "refuted": 0,
+            "unknown": 11,
+            "budget": 2,
+            "gestures": 57,
+            "matched": 57
+          }
+        },
+        "rivals": [
+          {
+            "i": 0,
+            "receipt": "00ca3d5e1f415cbf67842788a4c543dcd57c901998627819eeb4716710aa0aca",
+            "contact": 5
+          },
+          {
+            "i": 2,
+            "receipt": "e4a44946fd7aabf090b32ade0544cd9e8b50ecf371f848839e4c117e301f6554",
+            "contact": 3
+          }
+        ]
+      },
+      {
+        "code": "SS10",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 32,
+        "models": {
+          "borrowed": {
+            "exactStops": 22,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 4,
+            "gestures": 76,
+            "matched": 76
+          },
+          "fixed": {
+            "exactStops": 25,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 7,
+            "budget": 4,
+            "gestures": 76,
+            "matched": 76
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 25,
+            "unknown": 7,
+            "budget": 4,
+            "gestures": 101,
+            "matched": 76
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 22,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 4,
+            "gestures": 76,
+            "matched": 76
+          }
+        },
+        "rivals": [
+          {
+            "i": 1,
+            "receipt": "23fd31e0bc1567d6dae174505a14e5e036c95f59348a3875eadf0746dcbf208e",
+            "contact": 1
+          },
+          {
+            "i": 2,
+            "receipt": "45cbc1c1d16de14f8049bd4f4d08fadf1b48b819841d9bef6f2496c2b4404f8f",
+            "contact": 3
+          }
+        ]
+      }
+    ],
+    "distinct": 234,
+    "moved": 234,
+    "ends": 220,
+    "models": {
+      "borrowed": {
+        "exactStops": 122,
+        "premature": 5,
+        "refuted": 7,
+        "unknown": 88,
+        "budget": 12,
+        "gestures": 360,
+        "matched": 353
+      },
+      "fixed": {
+        "exactStops": 125,
+        "premature": 11,
+        "refuted": 7,
+        "unknown": 79,
+        "budget": 12,
+        "gestures": 360,
+        "matched": 353
+      },
+      "momentum": {
+        "exactStops": 0,
+        "premature": 0,
+        "refuted": 143,
+        "unknown": 79,
+        "budget": 12,
+        "gestures": 496,
+        "matched": 353
+      },
+      "withoutTurn": {
+        "exactStops": 0,
+        "premature": 0,
+        "refuted": 0,
+        "unknown": 234,
+        "budget": 0,
+        "gestures": 0,
+        "matched": 0
+      },
+      "local": {
+        "exactStops": 104,
+        "premature": 4,
+        "refuted": 7,
+        "unknown": 107,
+        "budget": 12,
+        "gestures": 360,
+        "matched": 353
+      }
+    }
+  },
+  "changed": {
+    "data": [
+      {
+        "code": "SS02",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 33,
+        "models": {
+          "borrowed": {
+            "exactStops": 31,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 91,
+            "matched": 91
+          },
+          "fixed": {
+            "exactStops": 31,
+            "premature": 3,
+            "refuted": 0,
+            "unknown": 2,
+            "budget": 0,
+            "gestures": 91,
+            "matched": 91
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 34,
+            "unknown": 2,
+            "budget": 0,
+            "gestures": 125,
+            "matched": 91
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 31,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 91,
+            "matched": 91
+          }
+        },
+        "rivals": [
+          {
+            "i": 0,
+            "receipt": "cabe52fb6bdda504f76ef4ccbffd706f3d3e11497374c60b4c6fe596ee7b752b",
+            "contact": 4
+          },
+          {
+            "i": 1,
+            "receipt": "fe96f6d2f03505b692ae84a3997acf7c3feb0b1423e86d40f5da6b9db0083e38",
+            "contact": 1
+          }
+        ]
+      },
+      {
+        "code": "SS03",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 29,
+        "models": {
+          "borrowed": {
+            "exactStops": 18,
+            "premature": 1,
+            "refuted": 0,
+            "unknown": 11,
+            "budget": 6,
+            "gestures": 78,
+            "matched": 78
+          },
+          "fixed": {
+            "exactStops": 18,
+            "premature": 1,
+            "refuted": 0,
+            "unknown": 11,
+            "budget": 6,
+            "gestures": 78,
+            "matched": 78
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 19,
+            "unknown": 11,
+            "budget": 6,
+            "gestures": 97,
+            "matched": 78
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 30,
+            "budget": 6,
+            "gestures": 78,
+            "matched": 78
+          }
+        },
+        "rivals": [
+          {
+            "i": 3,
+            "receipt": "f4dbcc5695ef3fa8d70bbbf1350175dab1cf2a642a6186b96ac4a7b42dc5cc37",
+            "contact": 2
+          },
+          {
+            "i": 4,
+            "receipt": "6f2bf11509c2f42d6306cfedb7d2565f7aad33d779d565fea7107bf9dd3968e7",
+            "contact": 3
+          }
+        ]
+      },
+      {
+        "code": "SS05",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 36,
+        "models": {
+          "borrowed": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "fixed": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          }
+        },
+        "rivals": []
+      },
+      {
+        "code": "SS06",
+        "inputs": 36,
+        "distinct": 18,
+        "moved": 18,
+        "ends": 18,
+        "models": {
+          "borrowed": {
+            "exactStops": 8,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 0,
+            "gestures": 8,
+            "matched": 8
+          },
+          "fixed": {
+            "exactStops": 8,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 0,
+            "gestures": 8,
+            "matched": 8
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 8,
+            "unknown": 10,
+            "budget": 0,
+            "gestures": 16,
+            "matched": 8
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 18,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 8,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 0,
+            "gestures": 8,
+            "matched": 8
+          }
+        },
+        "rivals": [
+          {
+            "i": 4,
+            "receipt": "8e42845651c03a81026ce89a92e1d776f280ad8882adff4ac1ae0df9b67f5a19",
+            "contact": 2
+          },
+          {
+            "i": 7,
+            "receipt": "75ad9c7c9d0e75eaa9cc4a6c862e10646db9c994cd58400d2957ce992b85c361",
+            "contact": 2
+          }
+        ]
+      },
+      {
+        "code": "SS08",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 36,
+        "models": {
+          "borrowed": {
+            "exactStops": 24,
+            "premature": 0,
+            "refuted": 7,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 50,
+            "matched": 43
+          },
+          "fixed": {
+            "exactStops": 24,
+            "premature": 0,
+            "refuted": 7,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 50,
+            "matched": 43
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 31,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 74,
+            "matched": 43
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 24,
+            "premature": 0,
+            "refuted": 7,
+            "unknown": 5,
+            "budget": 0,
+            "gestures": 50,
+            "matched": 43
+          }
+        },
+        "rivals": [
+          {
+            "i": 0,
+            "receipt": "d7b35fc7a1684dcaa724b14009b71dc01f7f46ab166c84a8734de614756aaaf9",
+            "contact": 3
+          },
+          {
+            "i": 3,
+            "receipt": "52babf08f2491d40bdd711d61974ca2f6c3f5f0415d3fe3b33b79d8fa83fcd6e",
+            "contact": 2
+          }
+        ]
+      },
+      {
+        "code": "SS09",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 36,
+        "models": {
+          "borrowed": {
+            "exactStops": 19,
+            "premature": 4,
+            "refuted": 0,
+            "unknown": 11,
+            "budget": 2,
+            "gestures": 57,
+            "matched": 57
+          },
+          "fixed": {
+            "exactStops": 19,
+            "premature": 7,
+            "refuted": 0,
+            "unknown": 8,
+            "budget": 2,
+            "gestures": 57,
+            "matched": 57
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 26,
+            "unknown": 8,
+            "budget": 2,
+            "gestures": 83,
+            "matched": 57
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 19,
+            "premature": 4,
+            "refuted": 0,
+            "unknown": 11,
+            "budget": 2,
+            "gestures": 57,
+            "matched": 57
+          }
+        },
+        "rivals": [
+          {
+            "i": 0,
+            "receipt": "01e594d6b7f82a3a5a73984ce86de82b96da7e8e7c35463a460d6d687ee839b6",
+            "contact": 5
+          },
+          {
+            "i": 2,
+            "receipt": "4a2e9e6480b2d34d340c8ebbd78819d01204cdd816af07cc7c365de90f2a7b22",
+            "contact": 3
+          }
+        ]
+      },
+      {
+        "code": "SS10",
+        "inputs": 36,
+        "distinct": 36,
+        "moved": 36,
+        "ends": 32,
+        "models": {
+          "borrowed": {
+            "exactStops": 22,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 4,
+            "gestures": 76,
+            "matched": 76
+          },
+          "fixed": {
+            "exactStops": 25,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 7,
+            "budget": 4,
+            "gestures": 76,
+            "matched": 76
+          },
+          "momentum": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 25,
+            "unknown": 7,
+            "budget": 4,
+            "gestures": 101,
+            "matched": 76
+          },
+          "withoutTurn": {
+            "exactStops": 0,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 36,
+            "budget": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "local": {
+            "exactStops": 22,
+            "premature": 0,
+            "refuted": 0,
+            "unknown": 10,
+            "budget": 4,
+            "gestures": 76,
+            "matched": 76
+          }
+        },
+        "rivals": [
+          {
+            "i": 1,
+            "receipt": "7ecb8d75508aedc602b8263f4439079b9a3543b904f0c664001b28655bdc6832",
+            "contact": 1
+          },
+          {
+            "i": 2,
+            "receipt": "fbc8bb08b0c62dc57323e2b89dc76c7f25b366adc7ad2e3e20f95cd949cd3ce0",
+            "contact": 3
+          }
+        ]
+      }
+    ],
+    "distinct": 234,
+    "moved": 234,
+    "ends": 220,
+    "models": {
+      "borrowed": {
+        "exactStops": 122,
+        "premature": 5,
+        "refuted": 7,
+        "unknown": 88,
+        "budget": 12,
+        "gestures": 360,
+        "matched": 353
+      },
+      "fixed": {
+        "exactStops": 125,
+        "premature": 11,
+        "refuted": 7,
+        "unknown": 79,
+        "budget": 12,
+        "gestures": 360,
+        "matched": 353
+      },
+      "momentum": {
+        "exactStops": 0,
+        "premature": 0,
+        "refuted": 143,
+        "unknown": 79,
+        "budget": 12,
+        "gestures": 496,
+        "matched": 353
+      },
+      "withoutTurn": {
+        "exactStops": 0,
+        "premature": 0,
+        "refuted": 0,
+        "unknown": 234,
+        "budget": 0,
+        "gestures": 0,
+        "matched": 0
+      },
+      "local": {
+        "exactStops": 104,
+        "premature": 4,
+        "refuted": 7,
+        "unknown": 107,
+        "budget": 12,
+        "gestures": 360,
+        "matched": 353
+      }
+    }
+  }
+}
