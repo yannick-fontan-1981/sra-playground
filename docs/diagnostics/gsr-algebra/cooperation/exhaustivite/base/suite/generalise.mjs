@@ -1,7 +1,7 @@
 // B108. Anti-unification de deux termes clos. Une paire ordonnée de
 // sous-termes désigne la même variable à toutes ses occurrences.
 import {program} from './strates.mjs'
-import {positions,different} from './termes.mjs'
+import {positions,different,slots} from './termes.mjs'
 
 const solve=program([[
   'Similar x y,Fun x f,Fun y f',
@@ -26,15 +26,8 @@ const solve=program([[
 export function generalize(left,right){
   const {Fun,Var,Bind,Edge,Root,Next}=positions(left,right)
   if(Var.length||Bind.length)throw Error('termes clos requis')
-  const Leaf=[],Start=[],End=[],After=[]
-  for(const [i,label] of Fun){
-    const [,n]=JSON.parse(label)
-    if(!n){Leaf.push([i]);continue}
-    Start.push([i,0]);End.push([i,n-1])
-    for(let j=1;j<n;j++)After.push([i,j-1,j])
-  }
   const root=Root.map(r=>r[1])
-  const p=solve({Fun,Edge,Next,Leaf,Start,After,End,First:[[0]],RootPair:[root],
+  const p=solve({Fun,Edge,Next,...slots(Fun),First:[[0]],RootPair:[root],
     Different:different(Fun.map(r=>r[1]))})
   return {root,keep:p('Keep'),children:p('Child'),holes:p('Hole')}
 }

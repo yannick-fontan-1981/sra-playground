@@ -28,6 +28,19 @@ export function positions(...terms){
   return {Node,Fun,Var,Bind,Edge,Root,Next}
 }
 
+// Positions ordonnées des arguments, y compris le corps d'un lieur.
+export function slots(Fun,Bind=[]){
+  const Leaf=[],Start=[],End=[],After=[]
+  for(const [i,label] of Fun){
+    const [,n]=JSON.parse(label)
+    if(!n){Leaf.push([i]);continue}
+    Start.push([i,0]);End.push([i,n-1])
+    for(let j=1;j<n;j++)After.push([i,j-1,j])
+  }
+  for(const [i] of Bind){Start.push([i,0]);End.push([i,0])}
+  return {Leaf,Start,End,After}
+}
+
 const unify=program([[
   'Eq x x,Node x',
   'Eq x y,Pair x y',
