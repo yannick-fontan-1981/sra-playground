@@ -1,0 +1,200 @@
+{
+  "scope": "GI01 B119-B124: local correctness verification, not full catalogue reduction or performance comparison",
+  "clientDate": "2026-12-17",
+  "repository": "yannick-fontan-1981/sra-playground",
+  "branch": "feat/gsa-world-models",
+  "verifiedInputCommit": "b807736559edbd17fa692afabec1f43350bd4593",
+  "node": "v24.24.0",
+  "sourceSha256": {
+    "gi01.mjs": "56e0fb31975776afcae4821f146f22a61115cb29a7f1937f32f6fc53bf960d22",
+    "gi01-recherche.mjs": "a4760c4c1b125a5d5ae997f6f10dae17e59363363a9884980f05667044c571c6",
+    "controle-gi01.mjs": "7ce9c1d0044189cf028d5e7021eb4ff84a893267bfb5d1f051cb0cf69241d062",
+    "controle-gi01-recherche.mjs": "22438c149d5fc2c81791ce599542fdabfb1c0310f1b4b567adf1c02074493ae7",
+    "gi01-matrice.json": "9bd33e7098a977f8a9b6ec01787f0bd27ac0dcc8d87728da35dd86051251d919",
+    "strates.mjs": "6b21ca69c1f8b6635aadcecb8e11987513f86c52f74c53b968ce70520e0b5d57"
+  },
+  "runs": [
+    {
+      "command": "node controle-gi01.mjs",
+      "exitCode": 0,
+      "wallSecondsMeasured": 12.407482,
+      "stdout": "{\n  \"scope\": \"GI01 B119–B124; tests are not full catalogue reductions\",\n  \"tests\": {\n    \"circuits\": {\n      \"functions\": 31,\n      \"byVariables\": {\n        \"0\": 2,\n        \"1\": 3,\n        \"2\": 6,\n        \"3\": 20\n      },\n      \"calls\": 400,\n      \"queries\": 192,\n      \"renamings\": 137,\n      \"budgetCuts\": 69,\n      \"invalidInputs\": 5,\n      \"minimumCardinalityCounterexample\": true\n    },\n    \"determinants\": {\n      \"cases\": 5054,\n      \"scopes\": [\n        {\n          \"rows\": 0,\n          \"attributes\": 0,\n          \"cases\": 1\n        },\n        {\n          \"rows\": 0,\n          \"attributes\": 1,\n          \"cases\": 1\n        },\n        {\n          \"rows\": 0,\n          \"attributes\": 2,\n          \"cases\": 1\n        },\n        {\n          \"rows\": 0,\n          \"attributes\": 3,\n          \"cases\": 1\n        },\n        {\n          \"rows\": 1,\n          \"attributes\": 0,\n          \"cases\": 2\n        },\n        {\n          \"rows\": 1,\n          \"attributes\": 1,\n          \"cases\": 4\n        },\n        {\n          \"rows\": 1,\n          \"attributes\": 2,\n          \"cases\": 8\n        },\n        {\n          \"rows\": 1,\n          \"attributes\": 3,\n          \"cases\": 16\n        },\n        {\n          \"rows\": 2,\n          \"attributes\": 0,\n          \"cases\": 4\n        },\n        {\n          \"rows\": 2,\n          \"attributes\": 1,\n          \"cases\": 16\n        },\n        {\n          \"rows\": 2,\n          \"attributes\": 2,\n          \"cases\": 64\n        },\n        {\n          \"rows\": 2,\n          \"attributes\": 3,\n          \"cases\": 256\n        },\n        {\n          \"rows\": 3,\n          \"attributes\": 0,\n          \"cases\": 8\n        },\n        {\n          \"rows\": 3,\n          \"attributes\": 1,\n          \"cases\": 64\n        },\n        {\n          \"rows\": 3,\n          \"attributes\": 2,\n          \"cases\": 512\n        },\n        {\n          \"rows\": 3,\n          \"attributes\": 3,\n          \"cases\": 4096\n        }\n      ],\n      \"familyMemberships\": 37477,\n      \"inconsistent\": 960,\n      \"budgetCuts\": 3,\n      \"invalidInputs\": 4,\n      \"exhaustive\": \"Every binary table with 0..3 rows and 0..3 attributes, every binary target column, every subset for compact-family semantics\"\n    },\n    \"stable\": {\n      \"exhaustiveThroughSize2\": 18,\n      \"size3FixedSideProfiles\": 648,\n      \"independentRenamings\": 36,\n      \"size4Examples\": 48,\n      \"budgetCuts\": 2,\n      \"invalidInputs\": 3,\n      \"size3Scope\": \"All 216 strict profiles on the receiving side, for each of three fixed proposer profiles; not the full size-3 product\"\n    },\n    \"limits\": {\n      \"positiveRuleLines\": 83,\n      \"reachabilityGraphs\": 16,\n      \"nestedPairs\": 81,\n      \"sparseComplementCounterexample\": true,\n      \"interruptedGrowthBudgets\": 9,\n      \"finiteGrowthBoundary\": true,\n      \"anonymousChoiceCounterexample\": true,\n      \"jointCompatibilityCounterexample\": true,\n      \"nonmonotoneMinimalityCounterexample\": true,\n      \"preferredExtensionCounterexample\": true,\n      \"coarsestPartitionCounterexample\": true,\n      \"contranominalSubsets\": 511,\n      \"proofStatus\": \"Finite witnesses support but do not replace B123 proofs\"\n    },\n    \"catalogue\": {\n      \"contracts\": 46,\n      \"decision\": 2,\n      \"family\": 5,\n      \"relation\": 5,\n      \"witness\": 34,\n      \"fullCataloguePromotions\": 0,\n      \"sources\": [\n        \"INDEX-B104.md#GI01\",\n        \"sorties.txt\",\n        \"gi01-matrice.json\"\n      ]\n    }\n  },\n  \"milliseconds\": {\n    \"circuits\": 253.572,\n    \"determinants\": 10279.413,\n    \"stable\": 1763.27,\n    \"limits\": 4.018,\n    \"catalogue\": 2.075\n  }\n}\n",
+      "stderr": "",
+      "result": {
+        "scope": "GI01 B119–B124; tests are not full catalogue reductions",
+        "tests": {
+          "circuits": {
+            "functions": 31,
+            "byVariables": {
+              "0": 2,
+              "1": 3,
+              "2": 6,
+              "3": 20
+            },
+            "calls": 400,
+            "queries": 192,
+            "renamings": 137,
+            "budgetCuts": 69,
+            "invalidInputs": 5,
+            "minimumCardinalityCounterexample": true
+          },
+          "determinants": {
+            "cases": 5054,
+            "scopes": [
+              {
+                "rows": 0,
+                "attributes": 0,
+                "cases": 1
+              },
+              {
+                "rows": 0,
+                "attributes": 1,
+                "cases": 1
+              },
+              {
+                "rows": 0,
+                "attributes": 2,
+                "cases": 1
+              },
+              {
+                "rows": 0,
+                "attributes": 3,
+                "cases": 1
+              },
+              {
+                "rows": 1,
+                "attributes": 0,
+                "cases": 2
+              },
+              {
+                "rows": 1,
+                "attributes": 1,
+                "cases": 4
+              },
+              {
+                "rows": 1,
+                "attributes": 2,
+                "cases": 8
+              },
+              {
+                "rows": 1,
+                "attributes": 3,
+                "cases": 16
+              },
+              {
+                "rows": 2,
+                "attributes": 0,
+                "cases": 4
+              },
+              {
+                "rows": 2,
+                "attributes": 1,
+                "cases": 16
+              },
+              {
+                "rows": 2,
+                "attributes": 2,
+                "cases": 64
+              },
+              {
+                "rows": 2,
+                "attributes": 3,
+                "cases": 256
+              },
+              {
+                "rows": 3,
+                "attributes": 0,
+                "cases": 8
+              },
+              {
+                "rows": 3,
+                "attributes": 1,
+                "cases": 64
+              },
+              {
+                "rows": 3,
+                "attributes": 2,
+                "cases": 512
+              },
+              {
+                "rows": 3,
+                "attributes": 3,
+                "cases": 4096
+              }
+            ],
+            "familyMemberships": 37477,
+            "inconsistent": 960,
+            "budgetCuts": 3,
+            "invalidInputs": 4,
+            "exhaustive": "Every binary table with 0..3 rows and 0..3 attributes, every binary target column, every subset for compact-family semantics"
+          },
+          "stable": {
+            "exhaustiveThroughSize2": 18,
+            "size3FixedSideProfiles": 648,
+            "independentRenamings": 36,
+            "size4Examples": 48,
+            "budgetCuts": 2,
+            "invalidInputs": 3,
+            "size3Scope": "All 216 strict profiles on the receiving side, for each of three fixed proposer profiles; not the full size-3 product"
+          },
+          "limits": {
+            "positiveRuleLines": 83,
+            "reachabilityGraphs": 16,
+            "nestedPairs": 81,
+            "sparseComplementCounterexample": true,
+            "interruptedGrowthBudgets": 9,
+            "finiteGrowthBoundary": true,
+            "anonymousChoiceCounterexample": true,
+            "jointCompatibilityCounterexample": true,
+            "nonmonotoneMinimalityCounterexample": true,
+            "preferredExtensionCounterexample": true,
+            "coarsestPartitionCounterexample": true,
+            "contranominalSubsets": 511,
+            "proofStatus": "Finite witnesses support but do not replace B123 proofs"
+          },
+          "catalogue": {
+            "contracts": 46,
+            "decision": 2,
+            "family": 5,
+            "relation": 5,
+            "witness": 34,
+            "fullCataloguePromotions": 0,
+            "sources": [
+              "INDEX-B104.md#GI01",
+              "sorties.txt",
+              "gi01-matrice.json"
+            ]
+          }
+        },
+        "milliseconds": {
+          "circuits": 253.572,
+          "determinants": 10279.413,
+          "stable": 1763.27,
+          "limits": 4.018,
+          "catalogue": 2.075
+        }
+      }
+    },
+    {
+      "command": "node controle-gi01-recherche.mjs",
+      "exitCode": 0,
+      "wallSecondsMeasured": 6.550182,
+      "stdout": "{\n  \"suite\": \"gi01-recherche\",\n  \"functions\": 278,\n  \"queries\": 5356,\n  \"unknowns\": 1096,\n  \"partialFamilies\": 1574,\n  \"negativeCertificates\": 16,\n  \"renaming\": 1,\n  \"largeFamily\": 256,\n  \"invalid\": 9\n}\n",
+      "stderr": "",
+      "result": {
+        "suite": "gi01-recherche",
+        "functions": 278,
+        "queries": 5356,
+        "unknowns": 1096,
+        "partialFamilies": 1574,
+        "negativeCertificates": 16,
+        "renaming": 1,
+        "largeFamily": 256,
+        "invalid": 9
+      }
+    }
+  ],
+  "productionModified": false,
+  "gameCampaigns": false,
+  "deployment": false
+}

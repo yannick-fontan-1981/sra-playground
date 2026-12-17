@@ -1,0 +1,2036 @@
+{
+  "schemaVersion": "1.0.0",
+  "lot": "B119–B124",
+  "catalogueSize": 443,
+  "sourceCommit": "b807736559edbd17fa692afabec1f43350bd4593",
+  "statusPolicy": {
+    "fullCatalogueReduction": "Promotion réservée à un contrat intégral démontré; un audit ou un sous-problème testé ne suffit pas.",
+    "newSubcontracts": "Rattachements aux quatre constructions formelles démontrées et testées. Distinguer fragment directement exécuté et application conditionnelle dont le circuit reste à construire. Aucun rattachement ne promeut la capacité entière.",
+    "globalCounters": {
+      "uniformTranslationsPreviouslyEstablished": 47,
+      "remainingIntegralContracts": 396
+    },
+    "countingRule": "Ne jamais compter les 46 audits comme 46 réductions partielles exécutées."
+  },
+  "verifiedCounts": {
+    "contracts": 46,
+    "witness": 34,
+    "family": 5,
+    "decision": 2,
+    "relation": 5,
+    "commonMathematicalConstructions": 4,
+    "catalogueContractsWithNewAttachments": 9,
+    "directlyExercisedNarrowFragments": 5,
+    "conditionalApplicationsRequiringPredicateEncoding": 4,
+    "integralCataloguePromotions": 0,
+    "uniformTranslationsPreviouslyEstablished": 47,
+    "remainingIntegralContracts": 396
+  },
+  "sourceManifest": [
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/INDEX-B104.md",
+      "sha256": "7ad60a1f4f71872658d4a5290b3994f8670d0853aeca72e81620e28cf049a4cf"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/INDEX-B72.md",
+      "sha256": "989a061a8439a209461ebb34e46e1a1ecc8de7e661369e84c0e765eef946b889"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/voies.txt",
+      "sha256": "6bad88ec31c0ba880d9d069a94531e7fbe34ad1676daba66bfb6f11764a3b59e"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/OPERATIONS.md",
+      "sha256": "ca36a34da38bdea88e918ac327bf4e6ebcf5be51a939a16be97b2bbe3522f51e"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+      "sha256": "15a12d90fd0a351a159ac9d1f6e9c72900e42d4b695724b92175a5d09a847482"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E2.md",
+      "sha256": "8c28712669ea735903779ecf1aa24eb4db478564450a30e62074794876334635"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E3.md",
+      "sha256": "e9b5a9c18c4fcef2a73175442fb3947dfaff2772387311c8a83afa23d61e6a0a"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E4.md",
+      "sha256": "0d9b84879145cf84f918961dec2de3b670a3d1923a5d2092295fb7544cc455f0"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E8.md",
+      "sha256": "30509d54aa1d1b5d6194ba02a3c8e4fc79068bca21b886de48c3f746b7a71efb"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/passe-2/E14.md",
+      "sha256": "247262d67b3d4f948aaf0e3d9cee6479510219134bc0a438ea60d846c1c974d7"
+    },
+    {
+      "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/passe-3/E25.md",
+      "sha256": "933f23e8643f503b7e46031088de610cabcc19b8ab9a8418bfd54347f309d865"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "B05",
+      "title": "Comparer bord, centre et parties",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-b",
+        "catalogueRow": "| B05 | Comparer bord, centre et parties | [Appui](../../../../src/sic/algebra/relational-concept.ts) | Isoler la partie stable malgré un changement du centre. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "aligne",
+          "joint",
+          "moins"
+        ],
+        "conditionB3": "Rechercher l’alignement avant la comparaison des parties.",
+        "outputB72": "Alignement et comparaison des parties",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "alignment",
+      "currentEnumeration": "Applications entre positions ou parties avant comparaison des attributs.",
+      "inputContract": "Deux structures finies déjà segmentées, parties et relations pertinentes déclarées, transformations admissibles et prédicats de comparaison.",
+      "outputContract": "Un alignement admissible accompagné de la relation des parties stables ou différentes; aucun verdict de stabilité avant alignement.",
+      "compactAlternative": "Conserver le graphe des compatibilités et les contraintes de structure; lister les parties comparées après un témoin.",
+      "hostBoundary": "Segmenter une image, inventer les transformations ou résoudre l’alignement dans le décodeur constituerait du calcul supplémentaire.",
+      "remainingProof": "Réduire la génération et la vérification des alignements pour les contraintes effectivement admises, puis le complément utilisé par moins.",
+      "counterexample": "Deux centres différents et le même bord peuvent coexister avec un mauvais alignement qui fabrique une différence de bord.",
+      "priorReductions": [
+        "B73: couplage sans contraintes structurelles"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "C01",
+      "title": "Associer deux observations",
+      "outputClass": "family",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-c",
+        "catalogueRow": "| C01 | Associer deux observations | [Labo](../../../../src/sic/algebra/grid-tracking.ts) | Faire traverser deux pièces indiscernables. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "compatible",
+          "ordre"
+        ],
+        "conditionB3": "Apparier les observations et conserver les ex æquo. Autoriser des arrivées et disparitions.",
+        "outputB72": "Appariements ex æquo avec entrées et sorties",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "matching",
+      "currentEnumeration": "Appariements entre deux observations, y compris arrivées/disparitions, puis sélection de tous les ex æquo selon un ordre.",
+      "inputContract": "Observations finies, compatibilités et événements d’entrée/sortie admissibles, ordre de préférence explicite et vérifiable.",
+      "outputContract": "La famille exacte des appariements optimaux admis avec entrées/sorties; pas une attribution arbitraire ni seulement les arêtes séparément possibles.",
+      "compactAlternative": "Variables d’affectation et contrainte globale d’injection; conserver l’ordre et sa condition d’optimalité. B115 représente les injections complètes dans son fragment.",
+      "hostBoundary": "Un score de mouvement, une liste pré-calculée d’optima ou une transformation en problème pondéré restent des opérations à déclarer.",
+      "remainingProof": "Étendre la preuve du couplage à la sémantique des événements et de l’ordre; distinguer family-membership, extraction et restitution explicite.",
+      "counterexample": "Deux pièces indiscernables qui se croisent admettent deux identités. Une famille des seules arêtes permettrait aussi deux origines sur une même cible.",
+      "priorReductions": [
+        "B73",
+        "B115"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "C02",
+      "title": "Occultation et réapparition",
+      "outputClass": "family",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-c",
+        "catalogueRow": "| C02 | Occultation et réapparition | [Labo](../../../../src/sic/algebra/grid-permanence.ts) | Retrouver une pièce derrière un obstacle. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "simule",
+          "compatible"
+        ],
+        "conditionB3": "Conserver les trajectoires masquées compatibles.",
+        "outputB72": "Trajectoires compatibles avec le masque",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "tree-constraints",
+      "currentEnumeration": "Mots d’actions ou trajectoires latentes compatibles avec les masques observés.",
+      "inputContract": "Horizon fini explicite, états ou positions admissibles, transitions et relation de visibilité; obligations d’identité et de collision précisées.",
+      "outputContract": "Toutes les trajectoires compatibles, éventuellement sous représentation partagée avec interprétation exacte.",
+      "compactAlternative": "DAG temporel ou contraintes en chaîne si un seul état sépare passé et futur; arbre seulement si les branches n’ont aucune variable commune non portée par le séparateur.",
+      "hostBoundary": "Construire les états latents, les transitions ou un séparateur contenant toutes les interactions ne doit pas être caché dans la préparation.",
+      "remainingProof": "Prouver suffisance de l’état et indépendance conditionnelle; traiter les collisions ou couplages entre objets qui détruisent la factorisation.",
+      "counterexample": "Trois variables binaires contraintes différentes deux à deux ont des supports par paire non vides mais aucune trajectoire globale.",
+      "priorReductions": [
+        "B74"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "C03",
+      "title": "Transformation et saut discontinu",
+      "outputClass": "decision",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-c",
+        "catalogueRow": "| C03 | Transformation et saut discontinu | [Labo](../../../../src/sic/algebra/grid-permanence.ts) | Changer l’apparence puis téléporter la pièce. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "aligne",
+          "simule"
+        ],
+        "conditionB3": "Distinguer transformation et remplacement.",
+        "outputB72": "Transformation ou remplacement, ambiguïté admise",
+        "enumerationViaB72": "affecte, simule"
+      },
+      "constructionFamily": "identifiability",
+      "currentEnumeration": "Alignements et trajectoires portant les étiquettes transformation, saut ou remplacement.",
+      "inputContract": "Classe de mécanismes admis, observations finies, transitions et sémantique de l’identité; aucune information privilégiée sur le mécanisme réel.",
+      "outputContract": "Transformation ou remplacement seulement si toutes les explications restantes s’accordent; sinon ambiguïté, avec deux témoins si disponibles.",
+      "compactAlternative": "Tester l’existence d’un témoin dans chaque classe explicative plutôt que restituer toute la famille.",
+      "hostBoundary": "L’étiquette du mécanisme caché ou une préférence arbitraire n’est pas un certificat d’identification.",
+      "remainingProof": "Construire les deux tests d’existence et leurs refus complets sous le contrat retenu; distinguer ambiguïté sémantique et interruption.",
+      "counterexample": "Une pièce changeant d’apparence et une disparition suivie d’apparition donnent exactement les mêmes observations autorisées.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "C04",
+      "title": "Ambiguïté d’identité",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-c",
+        "catalogueRow": "| C04 | Ambiguïté d’identité | [Labo](../../../../src/sic/algebra/grid-tracking.ts) | Refuser une attribution arbitraire si deux restent possibles. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "affecte",
+          "contre"
+        ],
+        "conditionB3": "Exhiber deux attributions admissibles.",
+        "outputB72": "Deux attributions distinctes pour une même observation",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "matching",
+      "currentEnumeration": "Affectations admissibles jusqu’à trouver deux attributions distinctes.",
+      "inputContract": "Origines, cibles et contraintes d’affectation; préciser injection complète, partielle, bijection et contraintes conjointes.",
+      "outputContract": "Deux graphes d’affectation valides et distincts pour la même observation; absence d’ambiguïté seulement après contrôle complet.",
+      "compactAlternative": "Un couplage initial puis une chaîne alternée ou un cycle produit un second témoin dans le fragment binaire injectif.",
+      "hostBoundary": "Le choix du premier couplage et la recherche de différence ne sont pas gratuits; B73 les calcule dans son fragment.",
+      "remainingProof": "Étendre aux autres contraintes, aux événements d’identité et aux familles incomplètement observées.",
+      "counterexample": "Deux arêtes possibles pour un acteur ne sont pas deux solutions si la seconde bloque nécessairement un autre acteur.",
+      "priorReductions": [
+        "B73",
+        "B115"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "C08",
+      "title": "Persistance de propriétés cachées",
+      "outputClass": "relation",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-c",
+        "catalogueRow": "| C08 | Persistance de propriétés cachées | À vérifier | Retrouver la charge interne après échange d’apparence. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "compatible",
+          "simule"
+        ],
+        "conditionB3": "Prédire après permutation des apparences.",
+        "outputB72": "Propriétés prédites après permutation",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "relational",
+      "currentEnumeration": "Simulations compatibles après permutation des apparences.",
+      "inputContract": "Identités ou famille d’identités admissibles, propriétés initiales documentées, transitions de propriétés et permutation observée.",
+      "outputContract": "Relation des propriétés prédites, avec distinction entre possible et certaine lorsque plusieurs identités restent compatibles.",
+      "compactAlternative": "Transport relationnel sous un appariement établi; quantification sur la famille si l’appariement reste ambigu.",
+      "hostBoundary": "Fournir l’appariement vrai ou la propriété latente réelle au lieu des connaissances disponibles rendrait la réduction circulaire.",
+      "remainingProof": "Réduire le calcul des identités et l’agrégation des prédictions possibles/certaines, pas seulement une jointure sous appariement fourni.",
+      "counterexample": "Deux pièces d’apparence égale, une chargée et l’autre non, peuvent s’échanger sans observation discriminante.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "F06",
+      "title": "Ensembles minimaux incompatibles",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-f",
+        "catalogueRow": "| F06 | Ensembles minimaux incompatibles | À vérifier | Isoler le plus petit conflit entre règles et observations. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "sous",
+          "contre"
+        ],
+        "conditionB3": "Conflit minimal par inclusion.",
+        "outputB72": "Conflit minimal, préciser inclusion ou cardinalité",
+        "enumerationViaB72": "sous"
+      },
+      "constructionFamily": "subset-certificates",
+      "currentEnumeration": "Sous-ensembles d’une base qui sont incompatibles, puis élimination de sur-ensembles.",
+      "inputContract": "Base finie, sémantique d’incompatibilité et vérificateur effectif déclarés. B3 vise minimalité par inclusion; la taille minimum est un contrat distinct.",
+      "outputContract": "Un ensemble incompatible dont aucun sous-ensemble strict n’est incompatible, ou un minimum de cardinalité seulement si explicitement demandé.",
+      "compactAlternative": "Suppression progressive avec certificats sous une propriété d’incompatibilité croissante; sinon recherche complète du contrat non monotone.",
+      "hostBoundary": "Un appel SAT, un test sémantique externe ou l’ordre de suppression ne constitue pas une réduction E07.",
+      "remainingProof": "Réduire le vérificateur, prouver la monotonie utilisée et le maintien du conflit; certifier la minimalité demandée.",
+      "counterexample": "Les conflits minimaux {a,b} et {c,d,e} montrent qu’un résultat minimal par inclusion peut ne pas être de taille minimum.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-MIN",
+            "relationToCatalogue": "conditional-application",
+            "additionalAssumptions": "Le prédicat « ce sous-ensemble de prémisses est incompatible » est croissant et fourni par un circuit monotone correct.",
+            "coverage": "Un conflit minimal par inclusion dans ce prédicat; aucune réduction automatique de la théorie ni minimum de cardinalité.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G02",
+      "title": "Sélection, projection et regroupement",
+      "outputClass": "relation",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-g",
+        "catalogueRow": "| G02 | Sélection, projection et regroupement | [Appui](../../../../src/sic/algebra/relations.ts) | Grouper les cibles par compatibilité. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "filtre",
+          "existe",
+          "temoins"
+        ],
+        "conditionB3": "Conserver les clés de groupe après projection.",
+        "outputB72": "Clés distinctes après projection",
+        "enumerationViaB72": "temoins"
+      },
+      "constructionFamily": "relational",
+      "currentEnumeration": "Tuples libres satisfaisant une formule, puis projection et dédoublement des clés.",
+      "inputContract": "Relation finie à schéma fixé, colonnes de clé déclarées et prédicat de sélection donné sous forme de règles autorisées.",
+      "outputContract": "Relation projetée de clés distinctes et, si demandé, appartenance des lignes aux clés; aucun agrégat numérique implicite.",
+      "compactAlternative": "Une tête de règle sur les seules colonnes de clé réalise directement la projection en sémantique d’ensembles.",
+      "hostBoundary": "Une clé fraîche par groupe, un tri, un comptage de multiplicité ou un prédicat opaque sont des services distincts.",
+      "remainingProof": "Fixer la sémantique ensembles/multiensembles et la forme du filtre; traiter les clés sans création de noms arbitraires.",
+      "counterexample": "Projeter deux lignes de même clé ne doit pas produire deux groupes; projeter la clé trop tôt fusionne des groupes distincts.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "H03",
+      "title": "Chemins avec obstacles mobiles",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-h",
+        "catalogueRow": "| H03 | Chemins avec obstacles mobiles | [Appui](../../../../src/sic/observed-relay-plan.ts) | Réévaluer le chemin après une poussée. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "plan"
+        ],
+        "conditionB3": "Actualiser les obstacles à chaque transition.",
+        "outputB72": "Chemin valide à travers les changements",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "planning",
+      "currentEnumeration": "Plans bornés dans les états qui incluent les obstacles mobiles.",
+      "inputContract": "État suffisant, transition des obstacles, commandes, but et horizon; les tables peuvent être explicites ou succinctes, ce qui change le coût.",
+      "outputContract": "Un chemin dont chaque transition respecte l’état courant des obstacles, avec états intermédiaires vérifiables.",
+      "compactAlternative": "Accessibilité sur graphe d’états datés et extraction d’une preuve-chemin; le graphe ne peut être remplacé par une grille statique si les obstacles changent.",
+      "hostBoundary": "Produire tous les états composés ou simuler une transition dans l’hôte est une partie du calcul à réduire.",
+      "remainingProof": "Construire le graphe ou le successeur depuis les règles, puis produire un témoin et une borne sans confondre budget et impossibilité.",
+      "counterexample": "Un passage libre avant une poussée peut être occupé ensuite; un chemin géométrique statique donne alors un faux témoin.",
+      "priorReductions": [
+        "B106: accessibilité sur graphe fourni",
+        "B116: dérivations bornées"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "H08",
+      "title": "Action de groupe et réduction par symétrie",
+      "outputClass": "relation",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-h",
+        "catalogueRow": "| H08 | Action de groupe et réduction par symétrie | À vérifier | Explorer une seule branche pour des états prouvés équivalents. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "aligne",
+          "quotient"
+        ],
+        "conditionB3": "Préserver buts et transitions sous l’action du groupe.",
+        "outputB72": "Classes de symétrie et transitions préservées",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "relational",
+      "currentEnumeration": "Applications candidates alignant états et structures, avant quotient par symétrie.",
+      "inputContract": "Graphe d’états, buts et transitions; action d’un groupe fournie ou générateurs à vérifier, avec domaine et convention d’équivalence.",
+      "outputContract": "Classes d’orbites et transitions du quotient, accompagnées de la préservation des buts et comportements pertinents.",
+      "compactAlternative": "Fermeture des générateurs de l’action sur les états et relation d’orbite; une représentation par représentants nécessite un ordre ou une autre convention.",
+      "hostBoundary": "Découvrir tous les automorphismes, prouver l’équivariance et fabriquer un représentant canonique ne sont pas des lectures.",
+      "remainingProof": "Séparer vérification d’une action fournie, calcul de ses orbites et découverte de symétries; prouver le relèvement des plans du quotient.",
+      "counterexample": "Deux états visuellement symétriques dont un seul porte le but ne peuvent pas être fusionnés pour la planification.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "H09",
+      "title": "Isomorphisme et motifs de graphes",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-h",
+        "catalogueRow": "| H09 | Isomorphisme et motifs de graphes | À vérifier | Reconnaître le même réseau sous permutation de ses nœuds. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "aligne"
+        ],
+        "conditionB3": "Bijection et préservation dans les deux sens.",
+        "outputB72": "Isomorphisme ou motif avec correspondance",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "alignment",
+      "currentEnumeration": "Applications injectives ou bijectives entre sommets et tests de préservation.",
+      "inputContract": "Deux graphes finis et signature de relations pertinente; distinguer isomorphisme total, sous-graphe induit et simple motif.",
+      "outputContract": "Une correspondance avec les garanties du contrat; l’isomorphisme exige bijection et préservation/réflexion des relations.",
+      "compactAlternative": "Contraintes de domaine, toutes-différentes et contraintes relationnelles; familles partagées possibles sans résoudre gratuitement leur satisfiabilité.",
+      "hostBoundary": "Un ordre canonique de sommets, la génération de permutations ou un solveur de graphe doivent être comptés.",
+      "remainingProof": "Réduire construction et vérification d’une application arbitraire; le couplage binaire seul ignore les relations entre paires.",
+      "counterexample": "Deux graphes de mêmes degrés peuvent ne pas être isomorphes; un homomorphisme peut fusionner deux sommets.",
+      "priorReductions": [
+        "B73: seulement compatibilités par paire"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "K04",
+      "title": "Décision conditionnelle au résultat",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-k",
+        "catalogueRow": "| K04 | Décision conditionnelle au résultat | [Appui](../../../../src/sic/algebra/experiment.ts) | Changer de plan selon l’observation obtenue. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "politique"
+        ],
+        "conditionB3": "Brancher seulement sur les réponses accessibles.",
+        "outputB72": "Politique sur observations réalisables",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "contingent-policy",
+      "currentEnumeration": "Arbres d’actions avec embranchements selon les résultats.",
+      "inputContract": "États initiaux possibles, commandes, résultats observables, transitions, but et horizon; information disponible à chaque décision.",
+      "outputContract": "Une politique qui choisit la même commande pour des histoires observables identiques et réussit sur chaque réponse admissible.",
+      "compactAlternative": "DAG de croyances ou certificats par paires dans le domaine B76; le partage doit conserver l’information accessible.",
+      "hostBoundary": "Choisir une action différente selon l’état caché, ou ne présenter que les réponses favorables, fournit un oracle.",
+      "remainingProof": "Construire les croyances ou prouver un certificat suffisant; l’échec des certificats B76 ne clôt pas le problème.",
+      "counterexample": "Chaque monde a un plan mais les mondes indiscernables demandent des premières actions incompatibles.",
+      "priorReductions": [
+        "B71",
+        "B76: certificats partiels"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "L03",
+      "title": "Abduction de prémisses manquantes",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-l",
+        "catalogueRow": "| L03 | Abduction de prémisses manquantes | À vérifier | Expliquer une ouverture par une commande cachée plausible. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "diagnostic"
+        ],
+        "conditionB3": "Ajouter des prémisses autorisées sans conclure à leur vérité.",
+        "outputB72": "Prémisses admissibles expliquant le fait",
+        "enumerationViaB72": "sous"
+      },
+      "constructionFamily": "subset-certificates",
+      "currentEnumeration": "Sous-ensembles de prémisses autorisées qui rendent un fait explicable.",
+      "inputContract": "Théorie, observation, ensemble d’abductibles autorisés, notion d’explication et contraintes de cohérence.",
+      "outputContract": "Un ensemble d’hypothèses admissibles expliquant l’observation; elles restent hypothèses, et la minimalité éventuelle est spécifiée.",
+      "compactAlternative": "Graphe AND/OR des preuves ou solveur de contraintes qui partage les sous-buts; plusieurs solutions peuvent être incomparables.",
+      "hostBoundary": "Un moteur de conséquence ou une sélection des abductibles pertinente à l’exemple est du calcul ou une hypothèse d’entrée.",
+      "remainingProof": "Réduire le fragment logique, la compatibilité et le critère d’explication; justifier toute réduction de la recherche.",
+      "counterexample": "Deux causes indépendantes expliquent une ouverture; produire la première ne prouve pas qu’elle a réellement agi.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-MIN",
+            "relationToCatalogue": "conditional-application",
+            "additionalAssumptions": "Le prédicat complet d’explication acceptable sur les abductibles est croissant et fourni en circuit monotone; les exigences de cohérence ne doivent pas invalider cette hypothèse.",
+            "coverage": "Un ensemble minimal d’abductibles satisfaisant ce prédicat; pas de validation de leur vérité ni de construction du circuit pour l’abduction générale.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L05",
+      "title": "Diagnostic par ensembles minimaux de défauts",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-l",
+        "catalogueRow": "| L05 | Diagnostic par ensembles minimaux de défauts | À vérifier | Expliquer trois anomalies par la même hypothèse défaillante. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "diagnostic"
+        ],
+        "conditionB3": "Trouver les retraits expliquant plusieurs anomalies.",
+        "outputB72": "Diagnostic minimal commun aux anomalies",
+        "enumerationViaB72": "sous"
+      },
+      "constructionFamily": "subset-certificates",
+      "currentEnumeration": "Ensembles de prémisses ou composants à retirer pour restaurer la compatibilité des anomalies.",
+      "inputContract": "Modèle diagnostique, observations conjointes, composants révisables et sémantique de défaut; contrat de minimalité.",
+      "outputContract": "Un diagnostic minimal commun à toutes les anomalies, avec certificat de compatibilité après retrait.",
+      "compactAlternative": "Transversaux de conflits et partage des contraintes, sous preuve que les conflits représentent exhaustivement les réparations.",
+      "hostBoundary": "Calculer les conflits ou consulter un oracle de cohérence est à réduire; une liste donnée des diagnostics déplacerait la question.",
+      "remainingProof": "Relier formellement conflits et diagnostics, puis construire et vérifier un ensemble minimal; les défauts multiples restent permis.",
+      "counterexample": "Réparer séparément chaque anomalie peut donner trois défauts alors qu’un même défaut explique les trois.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-MIN",
+            "relationToCatalogue": "conditional-application",
+            "additionalAssumptions": "Les retraits satisfaisant le diagnostic forment un prédicat croissant fourni en circuit monotone; cela doit être prouvé pour le modèle de défaut retenu.",
+            "coverage": "Un diagnostic minimal par inclusion du prédicat encodé; le calcul de compatibilité et les modèles non monotones restent ouverts.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L08",
+      "title": "Prédictions nouvelles d’une explication",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-l",
+        "catalogueRow": "| L08 | Prédictions nouvelles d’une explication | À vérifier | Refuser une explication qui ne fait que renommer le résultat. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "contre",
+          "simule"
+        ],
+        "conditionB3": "Prédiction discriminante avant consultation du retour.",
+        "outputB72": "Prédiction discriminante consignée",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "planning",
+      "currentEnumeration": "Continuations simulées jusqu’à trouver une divergence prédite entre explications.",
+      "inputContract": "Explications candidates, transitions/prédictions, expériences accessibles et observations déjà consultées.",
+      "outputContract": "Une expérience ou continuation avec prédictions incompatibles consignées avant le retour réel.",
+      "compactAlternative": "Produit de deux modèles et accessibilité d’une paire de lectures distinctes; conserver la trace témoin.",
+      "hostBoundary": "Le résultat de l’expérience, sa faisabilité physique ou les prédictions doivent avoir une provenance distincte; aucun retour futur caché.",
+      "remainingProof": "Réduire la recherche de la continuation dans le modèle choisi et l’accessibilité de l’intervention; préserver la temporalité de la prédiction.",
+      "counterexample": "Une explication qui copie le résultat déjà vu ne produit aucune prédiction nouvelle; deux modèles peuvent rester observationnellement équivalents.",
+      "priorReductions": [
+        "B66/B76: séparabilité sur tables déterministes"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "M01",
+      "title": "Déterminants et conditions suffisantes observées",
+      "outputClass": "family",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-m",
+        "catalogueRow": "| M01 | Déterminants et conditions suffisantes observées | [Appui](../../../../src/sic/algebra/conditions.ts) | Écarter un candidat contredit dans les exemples. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "compatible",
+          "contre"
+        ],
+        "conditionB3": "Énumérer les déterminants dans les attributs admis.",
+        "outputB72": "Déterminants admis sans contre-exemple observé",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "family-constraints",
+      "currentEnumeration": "Sous-ensembles d’attributs candidats, filtrés par absence de contre-exemple observé.",
+      "inputContract": "Table finie d’exemples avec attributs admis et cible; préciser déterminant fonctionnel ou condition suffisante, traitement des inconnus et minimalité.",
+      "outputContract": "Famille exacte des déterminants ou conditions admis sur ces exemples; aucune validité universelle sur observations futures.",
+      "compactAlternative": "Conjonctions de contraintes de séparation de lignes; hypergraphe de différences pour les déterminants et bornes B114 pour certaines conjonctions.",
+      "hostBoundary": "Créer les attributs, mesurer leur valeur, décider l’absence depuis une table incomplète ou choisir des déterminants minimaux reste explicite.",
+      "remainingProof": "Donner la sémantique choisie, produire les contraintes dans E07 et distinguer satisfaisabilité, minimalité, extraction et restitution de toute la famille.",
+      "counterexample": "Une condition compatible avec tous les exemples peut échouer sur une ligne non observée; un produit des choix supportés peut admettre un faux déterminant.",
+      "priorReductions": [
+        "B114: conjonctions sur tests binaires complets"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-DET",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Déterminance fonctionnelle d’une cible binaire sur une table binaire complète, attributs donnés.",
+            "coverage": "Famille exacte de déterminants sous forme de clauses, test d’appartenance et un témoin minimal; toutes les conditions suffisantes et la généralisation restent hors contrat.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N04",
+      "title": "Division et fusion de catégories",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-n",
+        "catalogueRow": "| N04 | Division et fusion de catégories | À vérifier | Séparer trois objets en deux rôles puis vérifier la partition. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "quotient",
+          "contre"
+        ],
+        "conditionB3": "Explorer les partitions d’un ensemble fini et isoler les séparations utiles.",
+        "outputB72": "Partition qui réalise les séparations utiles",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "partitions",
+      "currentEnumeration": "Partitions d’un ensemble fini, filtrées par séparations et fusion admissibles.",
+      "inputContract": "Éléments, contraintes de même-classe/différence et critère de séparation utile; critères d’effets à déclarer.",
+      "outputContract": "Une partition qui satisfait les contraintes; minimalité ou préférence seulement selon un ordre explicitement demandé.",
+      "compactAlternative": "Relations d’équivalence avec contraintes, ou raffinement d’une partition initiale quand le critère est stable par raffinement.",
+      "hostBoundary": "Choisir les propriétés utiles ou les partitions candidates à partir de la solution représente une hypothèse cachée.",
+      "remainingProof": "Prouver fermeture du critère sous le raffinement utilisé et construire un témoin sans oublier les contraintes globales.",
+      "counterexample": "Les exigences a~b, b~c et a≁c sont conjointement impossibles malgré des choix locaux non vides.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "N05",
+      "title": "Catégorie fonctionnelle indépendante de la forme",
+      "outputClass": "relation",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-n",
+        "catalogueRow": "| N05 | Catégorie fonctionnelle indépendante de la forme | À vérifier | Reconnaître une clé par son effet malgré un nouveau dessin. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "quotient",
+          "simule"
+        ],
+        "conditionB3": "Conserver l’équivalence des effets.",
+        "outputB72": "Classes préservant les effets",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "relational",
+      "currentEnumeration": "Simulations des effets pour comparer les objets indépendamment de leur apparence.",
+      "inputContract": "Commandes et contextes de comparaison, relation complète d’effets ou observations explicitement partielles; équivalence d’effets définie.",
+      "outputContract": "Relation des catégories fonctionnelles, avec statut conditionnel si l’équivalence n’est établie que sur le domaine testé.",
+      "compactAlternative": "Comparer les signatures relationnelles d’effets sur le domaine donné, ou calculer une bisimulation quand les continuations comptent.",
+      "hostBoundary": "La segmentation des objets, les effets non observés et l’ordre des contextes ne peuvent être inférés gratuitement.",
+      "remainingProof": "Réduire la comparaison universelle et, selon le contrat, l’acquisition des effets ou la relation comportementale.",
+      "counterexample": "Deux clés ouvrent la même porte mais l’une se détruit et l’autre persiste; l’effet immédiat ne garantit pas équivalence des futurs.",
+      "priorReductions": [
+        "B106: bisimulation sous tables fournies"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "O03",
+      "title": "Réinstancier un rôle connu",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-o",
+        "catalogueRow": "| O03 | Réinstancier un rôle connu | [Appui](../../../../src/sic/motion-transfer.ts) | Reconnaître une nouvelle instance avec des preuves locales. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "aligne",
+          "compatible"
+        ],
+        "conditionB3": "Valider les nouveaux témoins locaux.",
+        "outputB72": "Instanciation validée sur place",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "alignment",
+      "currentEnumeration": "Affectations entre rôles mémorisés et nouvelles instances, puis validation locale.",
+      "inputContract": "Structure de rôle, gardes et preuves mémorisées, observations actuelles, interfaces de commande et obligations à vérifier.",
+      "outputContract": "Une réinstanciation accompagnée de témoins locaux suffisants pour ses gardes; pas une identité de rôle décidée par apparence seule.",
+      "compactAlternative": "Contraintes de correspondance et réutilisation de témoins locaux; couplage ou arbre uniquement si les dépendances ont ces formes.",
+      "hostBoundary": "Le choix du souvenir, des relations pertinentes et des prédicats de validation doit être expliqué, pas fourni par le résultat attendu.",
+      "remainingProof": "Relier les observations au rôle et préserver les conditions de validité lors du transport.",
+      "counterexample": "Même dessin, effet opposé: une correspondance visuelle réussie ne justifie pas le rôle.",
+      "priorReductions": [
+        "B73",
+        "B74: sous-contrats"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "O05",
+      "title": "Aligner des structures de tailles différentes",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-o",
+        "catalogueRow": "| O05 | Aligner des structures de tailles différentes | À vérifier | Ignorer un acteur supplémentaire si sa présence ne change pas la loi. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "aligne",
+          "moins"
+        ],
+        "conditionB3": "Tester les obligations des éléments laissés libres.",
+        "outputB72": "Alignement partiel et obligations résiduelles",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "alignment",
+      "currentEnumeration": "Affectations partielles entre structures de tailles différentes, avec contrôle des éléments non alignés.",
+      "inputContract": "Deux structures, obligations de couverture, éléments facultatifs autorisés et relations pertinentes.",
+      "outputContract": "Alignement partiel valide et liste typée des obligations satisfaites, libres ou non couvertes.",
+      "compactAlternative": "Injection entre rôles obligatoires et réalisateurs; représenter séparément les rôles facultatifs, sans gommer les dépendances relationnelles.",
+      "hostBoundary": "Déclarer un élément décoratif parce qu’il gêne l’alignement constitue une modification du contrat, pas une réduction.",
+      "remainingProof": "Justifier le caractère libre des éléments laissés hors correspondance; les obligations ne peuvent être décidées par cardinalité seule.",
+      "counterexample": "Un acteur supplémentaire peut être inoffensif, mais une porte supplémentaire requise ne l’est pas.",
+      "priorReductions": [
+        "B73: injection sans autres contraintes"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "O06",
+      "title": "Analogie de structures relationnelles",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-o",
+        "catalogueRow": "| O06 | Analogie de structures relationnelles | À vérifier | Associer une vanne à une clé par fonction et non par couleur. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "aligne"
+        ],
+        "conditionB3": "Préserver relations et relations d’ordre supérieur pertinentes.",
+        "outputB72": "Correspondance préservant les relations pertinentes",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "alignment",
+      "currentEnumeration": "Applications préservant les relations et relations d’ordre supérieur retenues.",
+      "inputContract": "Structures de rôles, relations pertinentes réifiées si nécessaire, contexte et hypothèses de transport.",
+      "outputContract": "Une analogie structurelle avec correspondance et garanties limitées aux relations réellement préservées.",
+      "compactAlternative": "Contraintes partagées ou CSP en arbre si le graphe des dépendances satisfait la séparation requise.",
+      "hostBoundary": "Choisir les relations pertinentes, réifier leurs arguments ou convertir une relation d’ordre supérieur peut cacher la difficulté.",
+      "remainingProof": "Justifier chaque représentation et la suffisance de la correspondance pour les prédictions transférées.",
+      "counterexample": "Deux paires ont la même relation locale mais partagent une ressource unique; des analogies locales ne se composent pas.",
+      "priorReductions": [
+        "B74"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "P01",
+      "title": "Déclencher une cohérence sur des faits reliés",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-p",
+        "catalogueRow": "| P01 | Déclencher une cohérence sur des faits reliés | [Appui](../../../../src/sic/algebra/coherence-operations.ts) | Conserver les témoins d’un appariement possible. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "joint",
+          "affecte"
+        ],
+        "conditionB3": "Une égalité d’effectifs ne garantit pas le couplage.",
+        "outputB72": "Cohérence avec témoins reliés",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "matching",
+      "currentEnumeration": "Affectations de témoins à des obligations de cohérence, après jointure des faits reliés.",
+      "inputContract": "Rôles requis, candidats, compatibilités et contraintes de partage des témoins.",
+      "outputContract": "Un ensemble de témoins reliés satisfaisant la cohérence, ou un déficit relatif au contrat fermé.",
+      "compactAlternative": "Couplage maximum et certificat de déficit de Hall dans le cas d’obligations unitaires injectives.",
+      "hostBoundary": "Les rôles requis et la relation de compatibilité ne doivent pas être inventés après consultation de la solution.",
+      "remainingProof": "Justifier l’activation de la cohérence et ses obligations; le couplage ne prouve que leur réalisabilité sous les données fournies.",
+      "counterexample": "Trois rôles ont collectivement deux seuls réalisateurs malgré des nombres totaux égaux.",
+      "priorReductions": [
+        "B73"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "P09",
+      "title": "Détecter un objectif de substitution trompeur",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-p",
+        "catalogueRow": "| P09 | Détecter un objectif de substitution trompeur | À vérifier | Une jauge augmente sans crédit officiel. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "contre",
+          "plan"
+        ],
+        "conditionB3": "Construire les plans témoins puis comparer score et verdict.",
+        "outputB72": "Plans révélant un conflit entre score et verdict",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "planning",
+      "currentEnumeration": "Plans bornés puis comparaison de leurs scores auxiliaires et verdicts terminaux.",
+      "inputContract": "Dynamique, état initial, but officiel et métrique auxiliaire distincte; horizon et observations accessibles.",
+      "outputContract": "Un ou plusieurs plans témoins démontrant la divergence entre score et objectif, avec leurs retours.",
+      "compactAlternative": "Accessibilité d’un état où le proxy est favorable et le but absent, ou produit de deux plans si la propriété compare des améliorations.",
+      "hostBoundary": "Le score, le verdict officiel et la dynamique doivent être entrées documentées; aucun verdict récupéré d’un oracle caché.",
+      "remainingProof": "Fixer la forme précise de tromperie, réduire la recherche et distinguer un contre-exemple du comportement général du proxy.",
+      "counterexample": "Une jauge augmente puis le système atteint une impasse sans crédit; l’amélioration de jauge ne certifie pas le progrès.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "Q02",
+      "title": "Affecter des acteurs à des cibles",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-q",
+        "catalogueRow": "| Q02 | Affecter des acteurs à des cibles | [Appui](../../../../src/sic/observed-actor-composition.ts) | Explorer une autre permutation lorsque la première bloque. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "affecte"
+        ],
+        "conditionB3": "Injection ou bijection selon l’obligation.",
+        "outputB72": "Injection ou bijection réalisable",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "matching",
+      "currentEnumeration": "Graphes d’affectations injectives ou bijectives satisfaisant la compatibilité.",
+      "inputContract": "Acteurs et cibles finis, domaines, obligations de totalité/injection/bijection et contraintes jointes éventuelles.",
+      "outputContract": "Une affectation réalisable avec certificat; aucune optimisation de coût si le contrat ne la demande.",
+      "compactAlternative": "Chemins augmentants de B73 lorsque les contraintes sont exactement binaires par paire plus injection.",
+      "hostBoundary": "La disponibilité d’un trajet couplé ou une contrainte entre deux affectations ne peut pas être absorbée silencieusement dans une arête.",
+      "remainingProof": "Identifier si le contrat complet se réduit réellement à un couplage, sinon réduire les contraintes restantes.",
+      "counterexample": "Deux acteurs ont chacun une route vers leur cible, mais ne peuvent traverser simultanément le passage partagé.",
+      "priorReductions": [
+        "B73",
+        "B115"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "Q06",
+      "title": "Satisfaction booléenne et apprentissage de conflits",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-q",
+        "catalogueRow": "| Q06 | Satisfaction booléenne et apprentissage de conflits | À vérifier | Mémoriser une combinaison impossible sans interdire ses sous-ensembles. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "sous",
+          "compatible"
+        ],
+        "conditionB3": "Conserver le conflit comme restriction des prochains essais.",
+        "outputB72": "Affectation ou conflit réutilisable",
+        "enumerationViaB72": "Direct, sous"
+      },
+      "constructionFamily": "subset-certificates",
+      "currentEnumeration": "Affectations booléennes, puis sous-ensembles d’hypothèses responsables d’un conflit.",
+      "inputContract": "Variables, contraintes et état des hypothèses de recherche; forme des clauses et règles de déduction autorisées.",
+      "outputContract": "Une affectation satisfaisante ou un conflit certifié réutilisable; toute clause apprise est conséquence des contraintes dans sa portée.",
+      "compactAlternative": "Contraintes, implications et clauses de conflit partagées; aucune promesse de recherche polynomialement bornée pour le contrat arbitraire.",
+      "hostBoundary": "Un SAT-solver JavaScript, un oracle de propagation ou des candidats précalculés restent à réduire.",
+      "remainingProof": "Réduire propagation, décision, retour sur erreur et preuve des clauses apprises; borner la recherche et distinguer UNKNOWN/UNSAT.",
+      "counterexample": "Le conflit {x,y} interdit x∧y et non x seul ni y seul; une coupure de budget ne produit pas UNSAT.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-SEARCH",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Contraintes booléennes déjà données sous forme de circuit fini et variables explicites.",
+            "coverage": "Satisfiabilité, témoin, refus après recherche achevée; l’apprentissage et la réutilisation de conflits ne sont pas implémentés.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "title": "Coordination entre acteurs dépendants",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-r",
+        "catalogueRow": "| R03 | Coordination entre acteurs dépendants | [Appui](../../../../src/sic/context-board.ts) | Préparer le trajet de B avant l’arrivée de A. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "plan",
+          "joint"
+        ],
+        "conditionB3": "Trajectoires couplées et ressources communes.",
+        "outputB72": "Trajectoires coordonnées",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "planning",
+      "currentEnumeration": "Plans sur états composés des acteurs et ressources communes.",
+      "inputContract": "États locaux, ressources, transitions conjointes, but et horizon; coordination et droits d’action déclarés.",
+      "outputContract": "Trajectoires compatibles qui conservent toutes les contraintes communes à chaque étape.",
+      "compactAlternative": "Graphe d’états composé ou factorisation dont les séparateurs transportent les ressources partagées.",
+      "hostBoundary": "Former le produit complet des états ou résoudre les conflits de ressources dans l’hôte est du calcul.",
+      "remainingProof": "Prouver que la représentation conserve tous les couplages; construire les états atteignables et un témoin conjoint.",
+      "counterexample": "Deux plans valides isolément utilisent le même support au même instant.",
+      "priorReductions": [
+        "B74: seulement séparateurs suffisants"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "R04",
+      "title": "Arbre de plans conditionnels",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-r",
+        "catalogueRow": "| R04 | Arbre de plans conditionnels | [Labo](../../../../src/sic/algebra/contingent.ts) | Trouver une branche viable pour chaque réponse admise. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "politique"
+        ],
+        "conditionB3": "Une branche par réponse possible sur l’horizon.",
+        "outputB72": "Une politique couvrant les réponses possibles",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "contingent-policy",
+      "currentEnumeration": "Arbres de plans avec une branche par réponse accessible sur l’horizon.",
+      "inputContract": "Modèle des actions/observations, états initiaux, horizon et but; notion de réussite sur toutes les branches.",
+      "outputContract": "Une politique réalisable sur observations couvrant toutes les réponses possibles et respectant l’horizon.",
+      "compactAlternative": "DAG de sous-problèmes identiques avec séparation temporelle et informationnelle explicite.",
+      "hostBoundary": "Compresser deux histoires qui ont la même image mais des connaissances différentes peut effacer la décision utile.",
+      "remainingProof": "Réduire la construction et le partage des croyances; prouver couverture, non-anticipation et terminaison.",
+      "counterexample": "Un arbre omettant la réponse défavorable ressemble à un plan gagnant mais ne satisfait pas le contrat.",
+      "priorReductions": [
+        "B71",
+        "B76: décision sans arbre complet dans certains cas"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "R06",
+      "title": "Planification partiellement ordonnée",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-r",
+        "catalogueRow": "| R06 | Planification partiellement ordonnée | À vérifier | Résoudre une menace entre deux sous-plans. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "compatible"
+        ],
+        "conditionB3": "Chercher un ordre partiel sans menace.",
+        "outputB72": "Ordre partiel sans menace",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "partial-order",
+      "currentEnumeration": "Ordres partiels et liens causaux entre actions, puis élimination des menaces.",
+      "inputContract": "Actions à préconditions/effets, occurrences, but, bornes éventuelles et relations d’ordre admises.",
+      "outputContract": "Un plan partiellement ordonné réalisable avec protection des liens causaux selon la sémantique choisie.",
+      "compactAlternative": "DAG d’ordre et contraintes de précédence/disjonctions; ne pas lister toutes ses linéarisations si le certificat les couvre.",
+      "hostBoundary": "Trouver un ordre sans cycle, résoudre les menaces ou vérifier toutes les linéarisations n’est pas un simple affichage.",
+      "remainingProof": "Préciser une ou toutes les linéarisations admissibles, réduire résolution des menaces et contrôle du plan.",
+      "counterexample": "Une action concurrente supprime la condition entre son producteur et son consommateur malgré un ordre local cohérent.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "S07",
+      "title": "Simulation abstraite puis raffinement",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-s",
+        "catalogueRow": "| S07 | Simulation abstraite puis raffinement | À vérifier | Vérifier concrètement un plan abstrait et corriger le fragment impossible. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "quotient",
+          "simule",
+          "contre"
+        ],
+        "conditionB3": "Chercher un chemin concret avant de raffiner.",
+        "outputB72": "Chemin concret ou témoin de raffinement",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "planning",
+      "currentEnumeration": "Plans abstraits et tentatives de concrétisation, puis contre-exemples guidant le raffinement.",
+      "inputContract": "Modèle concret effectif, abstraction et relation de concrétisation, but et famille de raffinements admis.",
+      "outputContract": "Un chemin concret validé ou une cause précise d’échec de concrétisation et un raffinement autorisé.",
+      "compactAlternative": "Chemin abstrait avec contraintes de compatibilité des états concrets successifs; partage de préfixes.",
+      "hostBoundary": "Le test concret et le choix de prédicats de raffinement doivent être dans le calcul ou explicitement fournis.",
+      "remainingProof": "Prouver la validité de l’abstraction, réduire recherche concrète et construction du raffinement, et borner les itérations si arrêt exigé.",
+      "counterexample": "Chaque arc abstrait possède un témoin concret, mais les témoins consécutifs exigent deux états intermédiaires incompatibles.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "S10",
+      "title": "Recherche locale et retour sur erreur",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-s",
+        "catalogueRow": "| S10 | Recherche locale et retour sur erreur | À vérifier | Sortir d’un optimum local par un détour mesuré. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "plan",
+          "ordre"
+        ],
+        "conditionB3": "Voisinage et règle de sortie locale.",
+        "outputB72": "Solution locale avec règle de sortie",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "planning",
+      "currentEnumeration": "Plans dans le voisinage des candidats et règle de sortie d’un minimum local.",
+      "inputContract": "Espace fini ou borne, voisinage, score, critère d’arrêt, mouvements autorisés et budget de retour.",
+      "outputContract": "Solution locale et trace satisfaisant la règle de sortie; aucune optimalité globale non demandée.",
+      "compactAlternative": "Graphe des mouvements admissibles avec preuves de score; conserver les états visités ou une stratégie terminante.",
+      "hostBoundary": "Un score opaque, un générateur de voisinage ou une sortie de plateau prescrite par la réponse restent des services.",
+      "remainingProof": "Formaliser le contrat de progrès et d’arrêt; distinguer solution locale, détour autorisé et preuve de meilleur global.",
+      "counterexample": "Un plateau peut contenir un cycle; toujours prendre un voisin de même score ne garantit pas la terminaison.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "V06",
+      "title": "Sous-modèles locaux et traduction",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-v",
+        "catalogueRow": "| V06 | Sous-modèles locaux et traduction | À vérifier | Combiner un modèle spatial et un circuit logique partageant un objet. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "morphisme",
+          "joint"
+        ],
+        "conditionB3": "Contrôler l’interface entre sous-modèles, sans supposer une bijection.",
+        "outputB72": "Homomorphisme respectant l’interface",
+        "enumerationViaB72": "morphisme"
+      },
+      "constructionFamily": "alignment",
+      "currentEnumeration": "Applications entre sous-modèles respectant leurs interfaces communes.",
+      "inputContract": "Deux signatures, modèles locaux, objets d’interface et relations devant être préservées; injection non présumée.",
+      "outputContract": "Un homomorphisme ou raccordement admissible avec accord des traductions sur les objets partagés.",
+      "compactAlternative": "Contraintes d’interface et factorisation en arbre si les séparateurs portent toute l’information commune.",
+      "hostBoundary": "Choisir une traduction, fabriquer l’interface ou supposer les théories locales compatibles ne peut être gratuit.",
+      "remainingProof": "Réduire les applications et tester les compositions; une preuve locale de chaque module ne garantit pas le raccord.",
+      "counterexample": "Le producteur garantit x≤3 mais le consommateur requiert x≤2; deux modèles locaux valides peuvent être incompatibles.",
+      "priorReductions": [
+        "B74: interfaces en arbre"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "V08",
+      "title": "Choisir la granularité utile",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-v",
+        "catalogueRow": "| V08 | Choisir la granularité utile | À vérifier | Raffiner les détails seulement là où une prévision échoue. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "quotient",
+          "contre"
+        ],
+        "conditionB3": "Chercher une granularité parmi les partitions admissibles.",
+        "outputB72": "Partition à la granularité retenue",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "partitions",
+      "currentEnumeration": "Partitions admissibles et comparaison de leurs erreurs/prédictions.",
+      "inputContract": "Observations, transitions ou prédictions, partitions candidates ou grammaire de raffinement, critère d’utilité.",
+      "outputContract": "Partition retenue avec preuve des propriétés exigées; éventuelle optimalité relative à la famille déclarée.",
+      "compactAlternative": "Raffinement d’équivalence par contre-exemples si le critère possède une fermeture et un ordre appropriés.",
+      "hostBoundary": "Mesurer l’utilité ou générer une partition à partir du futur n’est pas une simple convention de représentation.",
+      "remainingProof": "Justifier l’ordre de préférence, la famille et la terminaison; conserver les distinctions encore utiles.",
+      "counterexample": "Deux états identiques visuellement prédisent des continuations différentes; les fusionner prématurément rend la dynamique fausse.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "X07",
+      "title": "Contre-exemple minimal et tests métamorphiques",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-x",
+        "catalogueRow": "| X07 | Contre-exemple minimal et tests métamorphiques | À vérifier | Réduire un échec en conservant le facteur qui le cause. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "sous",
+          "contre"
+        ],
+        "conditionB3": "Réduire l’entrée en préservant le défaut.",
+        "outputB72": "Contre-exemple réduit préservant le défaut",
+        "enumerationViaB72": "sous"
+      },
+      "constructionFamily": "subset-certificates",
+      "currentEnumeration": "Sous-entrées candidates qui conservent un échec ou une violation métamorphique.",
+      "inputContract": "Entrée fautive, opérations de réduction autorisées, prédicat d’échec reproductible et relation métamorphique valide.",
+      "outputContract": "Un contre-exemple réduit avec certificat du défaut; préciser minimal par suppression, inclusion ou taille.",
+      "compactAlternative": "Réduction guidée par un prédicat, sous garantie de monotonie si l’on veut conclure une minimalité par inclusion à partir de tests locaux.",
+      "hostBoundary": "Le système testé est un oracle externe si son code n’est pas réduit; sa durée et son indétermination doivent être comptées.",
+      "remainingProof": "Prouver la minimalité exacte visée et la validité de chaque réduction; une seule passe n’est pas complète pour un défaut non monotone.",
+      "counterexample": "Le défaut disparaît après toute suppression unique mais revient après deux suppressions; 1-minimal ne signifie pas inclusion-minimal.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-MIN",
+            "relationToCatalogue": "conditional-application",
+            "additionalAssumptions": "Le défaut est croissant sur les sous-ensembles sélectionnés et son circuit monotone complet est fourni.",
+            "coverage": "Un témoin minimal par inclusion pour ce défaut; aucune garantie pour un oracle de test opaque ou un défaut non monotone.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Y01",
+      "title": "Coordonner des acteurs contrôlés par un décideur",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-y",
+        "catalogueRow": "| Y01 | Coordonner des acteurs contrôlés par un décideur | [Appui](../../../../src/sic/context-board.ts) | Faire préparer le chemin d’un autre acteur. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "plan",
+          "joint"
+        ],
+        "conditionB3": "Actions compatibles sous décision commune.",
+        "outputB72": "Plan commun compatible",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "planning",
+      "currentEnumeration": "Plans conjoints de plusieurs acteurs commandés par le même décideur.",
+      "inputContract": "État partagé disponible, commandes communes, contraintes de ressources et but; simultanéité ou alternance explicitée.",
+      "outputContract": "Un plan commun compatible à toutes les étapes.",
+      "compactAlternative": "Produit synchronisé ou factorisation valide par ressources; partage des sous-plans indépendants certifiés.",
+      "hostBoundary": "Fusionner les informations de plusieurs acteurs n’est permis que parce que le contrat les donne au décideur central.",
+      "remainingProof": "Réduire génération des actions conjointes et gestion des ressources; ne pas transférer la preuve directement à Y06.",
+      "counterexample": "Des commandes individuellement légales peuvent être conjointement incompatibles sur une même ressource.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "Y02",
+      "title": "Reconnaissance de plans et d’intentions",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-y",
+        "catalogueRow": "| Y02 | Reconnaissance de plans et d’intentions | Extension | Inférer quel but explique le trajet observé. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "simule",
+          "compatible"
+        ],
+        "conditionB3": "Inférer un but plausible depuis une trace.",
+        "outputB72": "But plausible et plan explicatif",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "planning",
+      "currentEnumeration": "Plans bornés compatibles avec la trace et buts candidats.",
+      "inputContract": "Trace observée, modèles d’action, buts candidats et hypothèse de choix de l’acteur; observation partielle précisée.",
+      "outputContract": "Un but plausible et un plan explicatif; garder les autres buts compatibles si aucune preuve ne les exclut.",
+      "compactAlternative": "Produit d’un automate de traces avec le modèle d’action et annotation des buts accessibles.",
+      "hostBoundary": "La rationalité, le coût ou la préférence de l’acteur ne sont pas déduits du seul fait que sa trace atteint un but.",
+      "remainingProof": "Réduire la recherche et préciser les hypothèses d’intention; distinguer plausibilité et identification unique.",
+      "counterexample": "Le même préfixe mène à deux buts différents; aucun raisonnement interne ne choisit l’intention réelle sans information supplémentaire.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "Y06",
+      "title": "Décision collective et communication",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-y",
+        "catalogueRow": "| Y06 | Décision collective et communication | Extension | Coordonner deux agents aux observations différentes. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "politique",
+          "joint"
+        ],
+        "conditionB3": "Partager seulement les informations transmissibles.",
+        "outputB72": "Politique avec communication admise",
+        "enumerationViaB72": "simule"
+      },
+      "constructionFamily": "contingent-policy",
+      "currentEnumeration": "Politiques locales et messages autorisés, sous contraintes de coordination.",
+      "inputContract": "Informations de chaque agent, canaux, délais, droits de communiquer, actions, transitions et horizon.",
+      "outputContract": "Une politique collective réalisable à partir des histoires locales et des messages effectivement reçus.",
+      "compactAlternative": "Arbre de protocole partagé seulement entre états d’information équivalents; factorisation locale sous preuve.",
+      "hostBoundary": "Réunir d’emblée toutes les observations au solveur puis donner ses choix aux agents ajoute un canal non autorisé.",
+      "remainingProof": "Réduire les contraintes de connaissance et de communication; prouver non-anticipation locale et couvrir les retards admis.",
+      "counterexample": "Deux agents doivent prendre la même décision sans communication alors que seule l’information privée de l’un départage les choix.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "Z11",
+      "title": "Raisonnement par modèles et génération de mondes",
+      "outputClass": "family",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-z",
+        "catalogueRow": "| Z11 | Raisonnement par modèles et génération de mondes | Extension | Construire un petit univers qui sépare deux théories. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "compatible"
+        ],
+        "conditionB3": "Énumérer les modèles dans une taille bornée.",
+        "outputB72": "Modèles bornés demandés par la voie B3",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "family-constraints",
+      "currentEnumeration": "Toutes les interprétations sur les domaines dont la taille respecte la borne.",
+      "inputContract": "Signature et théorie finies effectives, borne de taille, choix modèles étiquetés ou quotient par isomorphisme.",
+      "outputContract": "La famille complète des modèles bornés demandés; un seul modèle séparateur est un autre contrat.",
+      "compactAlternative": "Contraintes sur les tables d’interprétation avec sémantique d’appartenance; une formule compacte ne fournit pas gratuitement un modèle ni le quotient.",
+      "hostBoundary": "Évaluer les axiomes, canoniser les modèles ou chercher le premier modèle dans le décodeur conserve la difficulté.",
+      "remainingProof": "Réduire vérification de la théorie et génération complète; traiter domaines vides, bornes, symétries et interruption.",
+      "counterexample": "n atomes propositionnels indépendants donnent 2^n modèles; un identifiant distinct par modèle exige une sortie exponentielle.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-SEARCH",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Modèles propositionnels sur un nombre fini fixé de variables, contrainte en circuit fourni.",
+            "coverage": "Famille explicite complète des valuations satisfaisantes à budget suffisant; modèles relationnels arbitraires et quotient par isomorphisme non couverts.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AA06",
+      "title": "Alignement injectif avec rôles libres",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/INVENTAIRE.md",
+        "catalogueAnchor": "famille-aa",
+        "catalogueRow": "| AA06 | Alignement injectif avec rôles libres | À vérifier | Accepter un décor supplémentaire, refuser une obligation sans acteur. |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "aligne",
+          "injectif"
+        ],
+        "conditionB3": "Autoriser les rôles libres justifiés.",
+        "outputB72": "Alignement injectif et rôles libres",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "alignment",
+      "currentEnumeration": "Alignements injectifs avec certaines positions sans image autorisée.",
+      "inputContract": "Rôles obligatoires/facultatifs, instances, compatibilités et obligations des positions libres.",
+      "outputContract": "Injection sur tous les rôles exigés avec justification des rôles libres et respect des contraintes relationnelles.",
+      "compactAlternative": "Couplage sur rôles obligatoires, puis contrôle des rôles libres; conserver les contraintes globales si elles existent.",
+      "hostBoundary": "Déclarer libre un rôle non satisfait a posteriori transforme le problème.",
+      "remainingProof": "Réduire les contraintes d’alignement et établir indépendamment les permissions de laisser un rôle libre.",
+      "counterexample": "Un décor supplémentaire peut être ignoré; une cible obligatoire sans acteur doit provoquer un déficit.",
+      "priorReductions": [
+        "B73"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "E2-01",
+      "title": "Satisfiabilité d’une classe",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E2.md",
+        "catalogueAnchor": null,
+        "catalogueRow": "| E2-01 | N | Satisfiabilité d’une classe | A07 E04 | Déclarer A et B disjointes puis définir C comme leur intersection. C est nécessairement vide, la théorie reste cohérente tant qu’on n’impose aucun C. | LIT01 |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "compatible",
+          "existe"
+        ],
+        "conditionB3": "Chercher une interprétation avec témoin, sous borne de taille.",
+        "outputB72": "Modèle témoin sous borne",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "subset-certificates",
+      "currentEnumeration": "Interprétations bornées avec un témoin dans la classe visée.",
+      "inputContract": "Théorie effective, signature, borne finie de domaine, classe et exigence d’un individu de cette classe.",
+      "outputContract": "Un modèle borné de la théorie avec témoin de classe; distinguer théorie cohérente et classe satisfiable.",
+      "compactAlternative": "Contraintes de table et certificat de modèle; propagation peut suffire dans un fragment sans rendre toutes les théories faciles.",
+      "hostBoundary": "L’évaluation de formules, la génération d’interprétations et le choix de la borne sont des opérations ou hypothèses.",
+      "remainingProof": "Fixer et réduire le fragment logique et la borne; un refus borné ne démontre pas l’absence de modèle de toute taille.",
+      "counterexample": "A et B disjointes rendent A∩B vide sans rendre la théorie inconsistante tant qu’aucun élément de cette classe n’est imposé.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-SEARCH",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Fragment propositionnel: théorie et exigence du témoin de classe encodées conjointement dans le circuit fourni.",
+            "coverage": "Une valuation témoin du circuit; aucune compilation générale des classes et quantificateurs vers ce circuit ni conclusion sur modèles de toute taille.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E3-03",
+      "title": "Fermeture d’un ensemble d’attributs",
+      "outputClass": "relation",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E3.md",
+        "catalogueAnchor": null,
+        "catalogueRow": "| E3-03 | N | Fermeture d’un ensemble d’attributs | M01 N03 | Sur les lignes ab, abc, c, les lignes contenant a ont exactement a,b en commun. Fermer a en ab et vérifier que refermer ne change rien. | LIT05 |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "concept"
+        ],
+        "conditionB3": "Intersection des attributs des témoins.",
+        "outputB72": "Fermeture d’un ensemble d’attributs",
+        "enumerationViaB72": "temoins"
+      },
+      "constructionFamily": "relational",
+      "currentEnumeration": "Tuples d’objets satisfaisant la graine puis intersection de leurs attributs.",
+      "inputContract": "Contexte formel fini à incidence totale et exclusive, objets/attributs ordonnés et graine; cas vides à spécifier.",
+      "outputContract": "Fermeture A″ de la graine avec appartenance et non-appartenance; idempotence, extensivité et monotonie.",
+      "compactAlternative": "Double parcours positif de B75: objets contenant la graine puis attributs communs. Aucune liste de toutes les graines nécessaire.",
+      "hostBoundary": "Construire les deux polarités depuis une table ouverte serait un test d’absence caché; le contrat B75 les reçoit.",
+      "remainingProof": "Étendre les cas limites hors contrat B75 si demandés; ne pas assimiler fermeture isolée et treillis de tous les fermés.",
+      "counterexample": "Si aucun objet ne possède la graine, sa fermeture contient tous les attributs par universelle vide.",
+      "priorReductions": [
+        "B75: réduction E07 conditionnelle déjà établie"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "E3-04",
+      "title": "Treillis de concepts formels",
+      "outputClass": "family",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E3.md",
+        "catalogueAnchor": null,
+        "catalogueRow": "| E3-04 | N | Treillis de concepts formels | N04 A07 | Sur les objets ab, a, b et aucun attribut, construire les quatre concepts fermés. a et b sont incomparables et admettent un descendant commun. Un arbre perd une inclusion. | LIT05 |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "concept",
+          "ordre"
+        ],
+        "conditionB3": "Organiser les concepts fermés par inclusion.",
+        "outputB72": "Concepts fermés avec leur ordre",
+        "enumerationViaB72": "temoins"
+      },
+      "constructionFamily": "family-constraints",
+      "currentEnumeration": "Toutes les graines ou tous les concepts fermés, puis leur ordre d’inclusion.",
+      "inputContract": "Contexte formel fini complet; préciser restitution explicite ou représentation compacte avec opérations promises.",
+      "outputContract": "Tous les concepts (extension,intension) avec leur ordre; un arbre ou une seule fermeture ne suffit pas.",
+      "compactAlternative": "Contexte et opérateur de fermeture représentent implicitement le treillis; chaque service d’extraction, d’inclusion ou d’énumération reste à qualifier.",
+      "hostBoundary": "Réutiliser l’entrée comme sortie compacte peut être exact mais ne réduit aucun service non déjà exécuté; un décodeur d’énumération doit être compté.",
+      "remainingProof": "Définir les services promis par la représentation; conserver la preuve B75 E07+S pour sortie explicite et ses limites de croissance.",
+      "counterexample": "Contexte n×n vrai hors diagonale: 2^n concepts. La sortie explicitement individualisée ne tient pas dans une arité fixe sur le domaine initial.",
+      "priorReductions": [
+        "B75: E07+S, restitution explicite"
+      ],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "E4-02",
+      "title": "Acceptation sceptique et crédule",
+      "outputClass": "decision",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E4.md",
+        "catalogueAnchor": null,
+        "catalogueRow": "| E4-02 | N | Acceptation sceptique et crédule | F07 F08 | Deux arguments s’attaquent mutuellement. Sous sémantique préférée, chacun appartient à une extension, aucun aux deux. Une conclusion indépendante reste commune. | LIT08 LIT10 |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "tous",
+          "existe"
+        ],
+        "conditionB3": "Comparer les extensions maximales admissibles.",
+        "outputB72": "Acceptation dans une extension ou dans toutes",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "argumentation",
+      "currentEnumeration": "Ensembles admissibles puis extensions maximales par inclusion et comparaison des appartenances.",
+      "inputContract": "Graphe fini d’attaques exhaustif, sémantique préférée fixée et argument interrogé.",
+      "outputContract": "Acceptation crédule si présent dans au moins une extension préférée; sceptique si présent dans toutes.",
+      "compactAlternative": "Certificats de défense et contraintes; la crédule peut exploiter un admissible contenant l’argument, tandis que le sceptique requiert un contrôle universel pertinent.",
+      "hostBoundary": "Fournir les extensions maximales ou décider la maximalité dans l’hôte ne réduit pas le contrat.",
+      "remainingProof": "Réduire admissibilité, maximalité et les deux quantificateurs; un seul admissible qui omet un argument ne réfute pas nécessairement son acceptation sceptique.",
+      "counterexample": "Deux attaques réciproques donnent deux extensions: chaque argument est crédule mais aucun sceptique.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "E8-08",
+      "title": "Stabilité d’une affectation",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/E8.md",
+        "catalogueAnchor": null,
+        "catalogueRow": "| E8-08 | N | Stabilité d’une affectation | Q02 Q08 Y07 | Deux paires sont affectées. Deux partenaires de paires différentes se préfèrent mutuellement à leur affectation actuelle. Même un optimum de coût donné peut admettre cette paire bloquante. | — |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "affecte",
+          "contre"
+        ],
+        "conditionB3": "Exclure une paire bloquante selon ses préférences.",
+        "outputB72": "Affectation sans paire bloquante",
+        "enumerationViaB72": "affecte"
+      },
+      "constructionFamily": "matching-preferences",
+      "currentEnumeration": "Affectations puis détection de paires bloquantes selon les préférences.",
+      "inputContract": "Deux populations ou modèle de partenaires déclaré, préférences avec convention de liens/incomplétude, capacités et définition du blocage.",
+      "outputContract": "Une affectation stable sous cette définition, ou un verdict d’absence seulement pour un contrat où il est démontré.",
+      "compactAlternative": "Propositions et refus certifiés pour mariage strict biparti; une preuve de ce fragment ne couvre pas colocataires, égalités ou stabilité forte.",
+      "hostBoundary": "Le tri des préférences et l’exécution de propositions dans l’hôte restent des calculs à réduire.",
+      "remainingProof": "Fixer le modèle puis réduire une construction directe; distinguer stabilité, cardinalité et coût optimal.",
+      "counterexample": "Un couplage de coût minimal peut contenir une paire dont les deux membres se préfèrent à leurs partenaires.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": [
+          {
+            "construction": "GI01-STABLE",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Mariage biparti équilibré, ordres stricts totaux complets et capacité 1.",
+            "coverage": "Une affectation stable optimale pour les proposeurs; aucune famille de tous les stables ni autre variante de stabilité.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
+      }
+    },
+    {
+      "id": "E14-05",
+      "title": "Linéarisabilité d’une histoire",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/passe-2/E14.md",
+        "catalogueAnchor": null,
+        "catalogueRow": "| E14-05 | N | Linéarisabilité d’une histoire | I07 X06 | Registre initial 0. Une écriture de 1 finit avant l’appel de lecture sur un autre processus. Lire 0 contredit la linéarisabilité même si une sérialisation respectant seulement les ordres locaux l’admet. Si les appels se chevauchent, lire 0 peut convenir. | D3 |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "compatible",
+          "simule"
+        ],
+        "conditionB3": "Ordre séquentiel compatible avec les temps réels.",
+        "outputB72": "Ordre séquentiel témoin",
+        "enumerationViaB72": "Direct, simule"
+      },
+      "constructionFamily": "linearization",
+      "currentEnumeration": "Ordres séquentiels des opérations, suivis de la simulation de la spécification.",
+      "inputContract": "Histoire finie d’appels/retours, ordre réel, spécification séquentielle effective et traitement déclaré des opérations en cours.",
+      "outputContract": "Une linéarisation admise avec valeurs de retour exactes et ordre réel respecté.",
+      "compactAlternative": "DAG de précédence plus contraintes d’état/retour; partager les préfixes dont l’état et les opérations restantes coïncident.",
+      "hostBoundary": "Énumérer les tris topologiques ou simuler la spécification dans l’hôte ne constitue pas une réduction E07.",
+      "remainingProof": "Réduire la construction d’un ordre et sa simulation; étudier séparément les spécifications particulières.",
+      "counterexample": "Une lecture retourne 0 après qu’une écriture de1 a terminé: la sérialisation par seuls ordres locaux peut accepter à tort.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "E25-02",
+      "title": "Inventer un opérateur en fonction d’un contrat",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/passe-3/E25.md",
+        "catalogueAnchor": null,
+        "catalogueRow": "| E25-02 | N | Inventer un opérateur en fonction d’un contrat | U05 E7-02 E25-01 | Chercher une opération binaire sur deux symboles avec 0 neutre, chaque valeur son propre inverse et fermeture. Les quatre cases de la table sont forcées. La découvrir sans donner son nom et vérifier que les projections seules ne pouvaient l’exprimer. | ID |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "compatible"
+        ],
+        "conditionB3": "Filtrer les tables par un contrat algébrique.",
+        "outputB72": "Opérateur vérifié sur le contrat",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "family-constraints",
+      "currentEnumeration": "Tables d’opérations finies filtrées par le contrat algébrique.",
+      "inputContract": "Domaine fini, arité, tables ou grammaire candidates, identités/contraintes et base des opérateurs déjà disponibles.",
+      "outputContract": "Une table d’opération satisfaisant tout le contrat; si nouveauté exigée, preuve de non-expressibilité dans la base antérieure au cadre fixé.",
+      "compactAlternative": "Variables par case et propagation des identités; le cas à deux symboles peut avoir toutes ses cases forcées.",
+      "hostBoundary": "Donner la table cible, son nom, ou une bibliothèque qui résout les équations retire la question d’invention.",
+      "remainingProof": "Réduire satisfaction et génération des cases, et séparer cette recherche de la preuve de nouveauté expressive.",
+      "counterexample": "Sur{0,1}, neutre0 et chaque élément auto-inverse forcent une table; les projections seules ne réalisent pas cette opération.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    },
+    {
+      "id": "E25-04",
+      "title": "Inventer une distinction qui répare une composition",
+      "outputClass": "witness",
+      "source": {
+        "commit": "b807736559edbd17fa692afabec1f43350bd4593",
+        "cataloguePath": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/passe-3/E25.md",
+        "catalogueAnchor": null,
+        "catalogueRow": "| E25-04 | N | Inventer une distinction qui répare une composition | N04 N08 E20-02 | Deux chemins ont les mêmes étiquettes mais des suites incompatibles. Chercher un raffinement du symbole qui rend les continuations prévisibles. Vérifier que toute partition plus grossière admise garde un contre-exemple. Déclarer les attributs candidats fournis. | IA |",
+        "group": "GI01",
+        "services": [
+          "liste"
+        ],
+        "externalContributions": [],
+        "directOperations": [
+          "liste",
+          "quotient",
+          "ordre",
+          "contre"
+        ],
+        "conditionB3": "Énumérer les partitions avant de retenir la moins fine admissible.",
+        "outputB72": "Partition admissible la moins fine",
+        "enumerationViaB72": "Direct"
+      },
+      "constructionFamily": "partitions",
+      "currentEnumeration": "Partitions qui rendent les compositions/continuations compatibles, puis sélection des moins fines.",
+      "inputContract": "Observations ou transitions, partition initiale, attributs candidats, composition et ordre de raffinement admissibles.",
+      "outputContract": "Une partition admissible la moins fine si elle existe; sinon ensemble des minima incomparables ou constat de non-unicité selon contrat.",
+      "compactAlternative": "Raffinement par signatures ou relation d’équivalence stable dans un fragment à coarsest quotient prouvé.",
+      "hostBoundary": "Choisir des attributs en regardant la cause cachée ou résoudre l’optimalité des partitions dans le décodeur n’est pas permis.",
+      "remainingProof": "Prouver existence/unicité de la moins fine sous les contraintes admises, réduire le raffinement et vérifier la minimalité.",
+      "counterexample": "Deux raffinements minimaux incomparables peuvent satisfaire des contraintes arbitraires; sélectionner le premier ne prouve pas une moins-fine unique.",
+      "priorReductions": [],
+      "result": {
+        "fullCatalogueReduction": false,
+        "status": "hypothese-ouverte",
+        "auditComplete": true,
+        "newSubcontracts": []
+      }
+    }
+  ],
+  "sharedConstructions": [
+    {
+      "id": "GI01-MIN",
+      "name": "MinimalWitness sur circuit monotone",
+      "entrypoint": "gi01.mjs:minimalWitness",
+      "generators": [
+        "E07"
+      ],
+      "formalStatus": "reduction-conditionnelle-demontree",
+      "contract": "Circuit DAG monotone donné, variables finies ordonnées; décider sa satisfiabilité et produire un support minimal par inclusion, sans exigence de cardinalité minimum.",
+      "proof": "B120-B122.md",
+      "tests": "controle-gi01.mjs --only circuits",
+      "verifiedExecution": {
+        "exitCode": 0,
+        "functions": 31,
+        "calls": 400,
+        "variables": "0..3; toutes les fonctions monotones et tous les ordres de suppression"
+      },
+      "boundary": "Construire depuis un contrat de domaine un circuit monotone de taille contrôlée n’est pas démontré par le minimiseur."
+    },
+    {
+      "id": "GI01-DET",
+      "name": "Famille compacte de déterminants observés et témoin minimal",
+      "entrypoint": "gi01.mjs:determinants",
+      "generators": [
+        "E07"
+      ],
+      "formalStatus": "reduction-conditionnelle-demontree",
+      "contract": "Table binaire complète et colonne cible binaire; famille exacte des sous-ensembles d’attributs qui déterminent la cible sur les lignes observées, sous forme de contraintes de transversal; extraction d’un déterminant minimal par inclusion.",
+      "proof": "B120-B122.md",
+      "tests": "controle-gi01.mjs --only determinants",
+      "verifiedExecution": {
+        "exitCode": 0,
+        "tablesAndTargets": 5054,
+        "familyMemberships": 37477,
+        "inconsistentTables": 960,
+        "scope": "Toutes les tables binaires de 0 à 3 lignes et de 0 à 3 attributs, toutes les colonnes cibles et tous les sous-ensembles pour la sémantique de famille"
+      },
+      "boundary": "Ni acquisition des attributs, ni généralisation au monde, ni énumération de tous les déterminants minimaux, ni minimum de cardinalité."
+    },
+    {
+      "id": "GI01-STABLE",
+      "name": "Affectation stable à préférences strictes complètes",
+      "entrypoint": "gi01.mjs:stableMatching",
+      "generators": [
+        "E07"
+      ],
+      "formalStatus": "reduction-conditionnelle-demontree",
+      "contract": "Deux populations de même taille, préférences strictes totales complètes; produire une affectation stable optimale pour les proposeurs.",
+      "proof": "B120-B122.md",
+      "tests": "controle-gi01.mjs --only stable",
+      "verifiedExecution": {
+        "exitCode": 0,
+        "exhaustiveThroughSize2": 18,
+        "size3FixedSideProfiles": 648,
+        "independentRenamings": 36,
+        "size4Examples": 48,
+        "scope": "Exhaustif jusqu’à la taille 2 ; 216 profils receveurs pour chacun de 3 profils proposeurs fixés à la taille 3 ; contrôles supplémentaires à la taille 4"
+      },
+      "boundary": "Égalités, listes incomplètes, populations déséquilibrées, capacités et colocataires sont hors contrat."
+    },
+    {
+      "id": "GI01-SEARCH",
+      "name": "Recherche exhaustive bornée sur circuit booléen",
+      "entrypoint": "gi01-recherche.mjs:booleanSearch",
+      "generators": [
+        "E07",
+        "S"
+      ],
+      "formalStatus": "reduction-conditionnelle-demontree",
+      "contract": "Circuit booléen fini ET/OU/NON et variables ordonnées; générer les valuations, décider l’existence, produire un témoin ou toute la famille explicite avec certificat de fin; budget distinct du verdict négatif.",
+      "proof": "B123-RECHERCHE.md",
+      "tests": "controle-gi01-recherche.mjs",
+      "verifiedExecution": {
+        "exitCode": 0,
+        "functions": 278,
+        "queriesAcrossModesAndBudgets": 5356,
+        "unknown": 1096,
+        "partialFamilies": 1574,
+        "repeatedNegativeCertificates": 16,
+        "eightVariableModels": 256,
+        "invalidInputs": 9
+      },
+      "boundary": "Le circuit est fourni; sa traduction depuis une théorie relationnelle, une ontologie ou une spécification arbitraire demeure à réduire. L’exhaustivité finie ne démontre pas la nécessité de S pour une décision ou un seul témoin."
+    }
+  ]
+}
