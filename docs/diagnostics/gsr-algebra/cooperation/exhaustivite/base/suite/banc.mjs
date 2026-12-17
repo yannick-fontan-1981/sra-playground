@@ -30,5 +30,5 @@ export function t(id,mask,question,run){
   assert.equal(actual,mask,id+' '+question)
   const data=pairs.map(([a,b],i)=>({data:{a,b},answer:results[i]}))
   const result=identify(data,['a','b'])
-  rows.set(id,{mask,actual,question,results,result})
+  rows.set(id,{run,mask,actual,question,results,result})
 }

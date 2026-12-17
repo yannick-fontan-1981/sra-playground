@@ -117,3 +117,4 @@ const md=lines.join('\n')+'\n'
 if(process.argv.includes('--ecrire'))writeFileSync(path('CAS.md'),md)
 assert.equal(read('CAS.md'),md)
 console.log({cases:rows.size,checks,extra:extra.length,counts,complete:full.length,minimal:minimal.length})
+export {trees,rows as localCases}

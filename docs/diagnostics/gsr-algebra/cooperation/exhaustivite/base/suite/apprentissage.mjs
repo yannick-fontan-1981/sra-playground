@@ -68,8 +68,8 @@ export function follow(model,state,word) {
 }
 // Audit additionnel depuis le départ. Même budget pour chaque univers.
 // Un contre-exemple fournit de nouveaux suffixes sans demander sa cause au juge.
-export function audit(peek,model,depth) {
-  const probes=vocabulary(depth)
+export function audit(peek,model,depth,additional=[]) {
+  const probes=[...vocabulary(depth),...additional]
   const corrections=[]
   for(;;) {
     const w=probes.find(t=>peek(t)!==model.observations[follow(model,0,t)])
