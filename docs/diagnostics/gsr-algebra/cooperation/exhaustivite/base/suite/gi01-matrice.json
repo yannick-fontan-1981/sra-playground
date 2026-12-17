@@ -41,6 +41,14 @@
     ],
     "countingRule": "Ces six rattachements restent conditionnels. Ils ne modifient ni les 47 traductions ni les 396 contrats intégraux. Les 5054 fermetures de contexte ne sont pas les 5054 tables de déterminants."
   },
+  "boundaryFollowUp": {
+    "lot": "B131–B132",
+    "fragments": [
+      {"id": "Q02", "contract": "guarded-binary-injection-including-empty", "status": "partielle-conditionnelle"},
+      {"id": "L03", "contract": "positive-horn-explanation", "status": "partielle-conditionnelle"}
+    ],
+    "integralCataloguePromotions": 0
+  },
   "sourceManifest": [
     {
       "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/INDEX-B104.md",
@@ -624,6 +632,13 @@
             "construction": "GI01-MIN",
             "relationToCatalogue": "conditional-application",
             "additionalAssumptions": "Le prédicat complet d’explication acceptable sur les abductibles est croissant et fourni en circuit monotone; les exigences de cohérence ne doivent pas invalider cette hypothèse.",
+            "coverage": "Cas général toujours conditionnel à la construction du prédicat.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          },
+          {
+            "construction": "B132-HORN",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "B132, théorie de Horn définie finie sans contrainte négative, faits de fond et prémisses autorisées hors but. Croissance prouvée avant construction du circuit B128.",
             "coverage": "Un ensemble minimal d’abductibles satisfaisant ce prédicat; pas de validation de leur vérité ni de construction du circuit pour l’abduction générale.",
             "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
           }

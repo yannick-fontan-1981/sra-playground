@@ -70,3 +70,18 @@ export function minimalConflict(theory, options = {}) {
 export function minimalRetraction(theory, options = {}) {
   return solve(retractionCircuit(theory), options)
 }
+
+// B132. Schéma fermé de Horn défini. Le but n’est ni une observation de
+// fond ni une prémisse disponible. Une contrainte ignorée casserait la preuve.
+export function minimalExplanation(spec, options = {}) {
+  const only = (record, fields) => record && typeof record === 'object' &&
+    Object.keys(record).every(key => fields.includes(key))
+  if (!only(options, ['candidate', 'maxSteps']) ||
+      !only(spec, ['propositions', 'goal', 'observations', 'assumptions', 'rules']) ||
+      !Array.isArray(spec.rules) || !Array.isArray(spec.observations) || !Array.isArray(spec.assumptions) ||
+      spec.rules.some(rule => !only(rule, ['body', 'head']))) throw Error('hors fragment L03 positif')
+  const {propositions, goal, observations, assumptions, rules} = spec
+  if (observations.includes(goal) || assumptions.includes(goal)) throw Error('but déjà fourni')
+  const built = derivationCircuit({propositions, bot: goal, observations, assumptions, rules})
+  return solve({...built, contract: 'positive-horn-explanation'}, options)
+}
