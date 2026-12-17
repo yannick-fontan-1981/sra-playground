@@ -80,7 +80,7 @@ export async function ledger() {
     .filter((f) => f.endsWith('.probe.mjs'))
     .sort()) {
     const mod = await import('./' + file);
-    await mod.run((ids, name, check, axis = 'correctness', scope = 'isolated') => {
+    const probe = (ids, name, check, axis = 'correctness', scope = 'isolated', verdict) => {
       assert.ok(axes.includes(axis) && typeof check === 'function' && name);
       assert.ok(['isolated', 'control', 'simulation', 'native'].includes(scope));
       assert.ok(!exercised.has(name), name);
@@ -90,7 +90,9 @@ export async function ledger() {
       try {
         const result = check();
         assert.ok(!(result instanceof Promise), 'Use synchronous probes');
-        observation = { state: 'positive', result };
+        const state = verdict ? verdict(result) : 'positive';
+        assert.ok(states.slice(0, 3).includes(state), state);
+        observation = { state, result };
       } catch (e) {
         observation = { state: 'negative', error: String(e).slice(0, 350) };
       }
@@ -99,7 +101,8 @@ export async function ledger() {
         assert.ok(byId.has(id), id);
         byId.get(id).observations.push(ref);
       }
-    });
+    };
+    await mod.run(probe);
   }
   for (const row of rows) {
     row.axes = Object.fromEntries(
@@ -150,7 +153,7 @@ if (import.meta.main) {
   const result = await ledger();
   const out = process.argv[2];
   if (out) writeFileSync(out, JSON.stringify(result, null, 2) + '\n');
-  const failures = result.probes.filter((p) => p.state === 'negative');
+  const failures = result.probes.filter((p) => p.error);
   console.log(
     JSON.stringify({
       reference: result.reference.slice(0, 9),

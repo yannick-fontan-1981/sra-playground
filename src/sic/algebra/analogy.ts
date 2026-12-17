@@ -16,6 +16,7 @@ type Template = {
   body: Atom[];
   outcome: Atom;
   distinct: string[];
+  role: (e: Evidence) => Atom;
 };
 export type Analogy = {
   predicate: string;
@@ -29,7 +30,7 @@ export type Analogy = {
 // Predicate names and argument names are the common vocabulary. All role
 // values are local to an episode. No source identifier is a target value.
 // An outcome without a witness in the premises cannot be projected.
-function abstract(entry: Episode): Template {
+export function abstractEpisode(entry: Episode): Template {
   const names = new Map<Scalar, string>();
   const encode = (e: Evidence, learn: boolean): Atom => {
     const pattern: Record<string, Term> = Object.create(null);
@@ -49,6 +50,7 @@ function abstract(entry: Episode): Template {
     body,
     outcome: encode(entry.result, false),
     distinct: [...names.values()],
+    role: (e) => encode(e, false),
   };
 }
 type Vote = { template: Template; witness: Witness };
@@ -111,7 +113,7 @@ export function relationalMemory(episodes: readonly Episode[]) {
     )
       throw new TypeError('Expected distinct witnessed results');
     seen.add(entry.receipt);
-    const template = abstract(entry),
+    const template = abstractEpisode(entry),
       key = template.outcome.predicate;
     const bucket = index.get(key) ?? [];
     bucket.push(template);

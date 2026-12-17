@@ -120,3 +120,40 @@ Les deux cas faisables sans proposition viennent de DIM2. 496 demandes sont impo
 Dans le cycle appris, les scores du parcours avec une lecture de trop sont −1, +5, +5, +5, +5. L’omission et le remplacement gardent le même préfixe. L’interaction de deux gestes vaut la somme de leurs contributions individuelles moins la contribution de leur retrait simultané, soit +6 pour deux préparations conjointes et −4 pour deux préparations substituables dans l’autre exercice. Une réponse absente laisse le score inconnu.
 
 **Registre après ces essais** · 151 lignes ont au moins un aspect exercé contre 138 avant les essais de séquences. 116 restent sans essai. 32 contrôles passent. La planification par automates reste au laboratoire. L’étape suivante va diagnostiquer les échecs de modèle, éprouver l’analogie entre univers et mesurer qui décide réellement.
+
+## U7 · Comparer les explications et transférer une prévision
+
+**178 questions avec au moins une observation sur 267**, soit 27 de plus après U6. Les 30 lignes O, AA, AB et les huit lignes V ont toutes un premier exercice. Les neuf lignes W également. Ces exercices mélangent simulation, tests isolés et contrôles sur jeux publics. Ils ne valident pas une capacité dans toutes les situations. Sur l’axe de l’influence, 15 lignes ont un résultat positif, deux sont indécises et 250 sont encore sans essai. Un test partagé n’est pas une réplication.
+
+### Ce que le moteur a retrouvé lui-même
+
+L’hypothèse initiale de remplissage uniforme échoue sur HDL3 et SS16. Entre les deux observations un objet recouvre une région puis la libère. Les pixels de cette région ne sont pas tous identiques. On a d’abord proposé deux versions au moteur, l’une qui peint uniformément et l’autre qui restitue les valeurs recouvertes. La confrontation aux retours et la reprise du préfixe font changer de version dans les deux cas.
+
+Pour réduire la part fournie à la main, on cherche ensuite d’où lire chaque valeur à reconstruire. Sur les deux dernières images et neuf décalages par image, le moteur n’en garde qu’un, pour chacune des trois familles exclues à tour de rôle. Si le dernier instant visible est t et le site libéré x, il prédit la valeur observée en x à t−1. Les rôles, les commandes et les couleurs ne sont pas transférés tels quels. La recherche est limitée à des copies dans un repère attaché au mouvement. La traduction de pixels, le repère et la lecture des surfaces restent fournis. Les essais n’établissent ni une loi générale d’occultation ni l’invention autonome du langage.
+
+### Le bénéfice du souvenir
+
+[Relevé des 24 jeux](U7.json) à reproduire par `node docs/diagnostics/gsr-algebra/cooperation/universal/motion-worlds.mjs resultat.json`. Dans chaque jeu, effectuer quatre expériences depuis L1. Chacune répète huit fois une commande. Les rôles sont appris uniquement sur les différences d’images. L’évaluateur exclut les autres sources de la famille cible avant la construction de la mémoire. Les sept jeux réservés SS02, SS03, SS05, SS06, SS08, SS09 et SS10 ne servent jamais de donneurs. Ils appartiennent à une seule famille. Ces jeux du projet ne sont pas une évaluation externe aveugle.
+
+| Prévision de l’image entière | Développement, exactes / erreurs | Sept réservés, exactes / erreurs |
+| --- | ---: | ---: |
+| Image inchangée | 32 / 50 | 12 / 30 |
+| Répéter le mouvement en restaurant la région | 45 / 36 | 29 / 13 |
+| Rappel dans la seule trajectoire courante | 24 / 0 | 20 / 0 |
+| Rappel des trajectoires antérieures du même jeu comprises | 48 / 0 | 30 / 0 |
+| Souvenirs des autres familles, sans jeu cible | 73 / 0 | 41 / 0 |
+| Autres familles et origine du champ apprise | 73 / 0 | 41 / 0 |
+| Choix par comparaison de méthodes sur les donneurs | 73 / 0 | 41 / 0 |
+| Règle fixe, poursuivre sur sol identique, sinon rester | 76 / 6 | 41 / 1 |
+
+Les dénominateurs sont indispensables. Sur 476 fenêtres de développement et 196 réservées, 310 et 108 n’ont aucun mouvement initial. Une translation non ambiguë est identifiée dans 82 des 166 changements et 42 des 88 changements respectivement. Le reste ne donne lieu à aucune prévision dans ce test. Parmi les 41 succès réservés du rappel externe, 29 sont de vrais déplacements. Sur SS05, aucun mouvement n’est reconnu. Le rappel apporte onze réponses exactes de plus que l’historique local étendu. La règle fixe avec restauration fait aussi bien en nombre de succès réservés et commet une erreur de plus. Hors réserve elle obtient trois réponses exactes supplémentaires et fait six erreurs. Les résultats du rappel dépendent de son abstention en cas de conflit. Aucun gain de niveau n’est attribué à ce test.
+
+La comparaison de méthodes associe chaque tentative à son témoin sur le même préfixe. La fréquence de succès lissée sur les donneurs vaut en moyenne 94,4 % sur les 41 prévisions réservées, contre 100 % observés, score de Brier 0,0033. Ce petit échantillon corrélé ne permet pas de conclure à une bonne calibration. Les 18 lectures ont été imaginées après l’échec sur deux jeux de développement. La règle apprise est évaluée par exclusion des familles, pas comme une découverte prospective indépendante.
+
+### Réparer et arbitrer
+
+Un test de composition récupère un passage et l’activation d’un dispositif dans deux souvenirs différents. Il remplace le lien direct interdit par deux liaisons locales. Enlever un des deux souvenirs ou contredire le mécanisme d’activation retire le plan. Il faut encore fournir les faits qui interagissent et les exigences inchangées. La proposition reste à confronter au monde.
+
+La révision ne compte qu’une fois chaque retour observé. On injecte séparément une confusion de deux objets et une inversion de mouvement. En réévaluant le même préfixe avec une variante par mécanisme, on récupère le suivi dans le premier cas et la loi dans le second. Quand toutes les variantes échouent, le résultat est hors modèle. La localisation dépend des variantes disponibles. Sur une autre épreuve, le moteur conserve une explication minoritaire, choisit le test discriminant le moins coûteux, économise une commande pour conclure ou agit immédiatement en cas d’accord.
+
+Le registre rejoue les comparaisons de jeux dans `measured.probe.mjs`. Il conserve les égalités comme résultats indécis, indépendamment du bon fonctionnement du test. Suite retenue pour U8 et U9, traiter les limites du domaine et reprendre les lacunes avant qualification.
