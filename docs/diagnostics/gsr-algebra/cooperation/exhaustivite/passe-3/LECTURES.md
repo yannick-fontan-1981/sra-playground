@@ -1,6 +1,6 @@
 # Lectures de la troisième passe
 
-Les 57 repères sont des points d’entrée scientifiques et techniques. Ils éclairent les notions associées aux cas. Les exemples et décisions de classement sont propres à cet audit. Les résultats de recherche récents et les prépublications servent à repérer des questions, pas à déclarer une capacité acquise. Le tiret dans une fiche indique un cas construit sans référence supplémentaire.
+Les 62 repères sont des points d’entrée scientifiques et techniques. Ils éclairent les notions associées aux cas. Les exemples et décisions de classement sont propres à cet audit. Les résultats de recherche récents et les prépublications servent à repérer des questions, pas à déclarer une capacité acquise. Le tiret dans une fiche indique un cas construit sans référence supplémentaire.
 
 | Repère | Sujet et lien direct |
 |---|---|
@@ -61,3 +61,8 @@ Les 57 repères sont des points d’entrée scientifiques et techniques. Ils éc
 | IG | [Découverte de bibliothèques de tactiques](https://arxiv.org/abs/2503.24036) |
 | IH | [Propriétés préservées par combinaison de logiques](https://plato.stanford.edu/archives/spr2023/entries/logic-combining/) |
 | II | [Probabilité conditionnelle](https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/b200b6217af1cd5dbea8c659ebbf046a_MIT6_041F10_L03.pdf) |
+| LJ | [Pronoms indonésiens en contexte](https://ejournal.uinmadura.ac.id/index.php/okara/article/download/12491/3934/) |
+| LL | [Lexique portugais, atualmente](https://dictionary.cambridge.org/pt/dicionario/portugues-ingles/atualmente) |
+| DJ | [Contributions marginales selon Shapley](https://plato.stanford.edu/entries/economic-justice/) |
+| DK | [Modèles d’opinion à confiance bornée](https://arxiv.org/abs/2303.07563) |
+| DL | [Propagation par seuils](https://www.cs.cornell.edu/~eva/diffuse.pdf) |
