@@ -88,6 +88,8 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B103 à B106 · Consolidation](B103-B106.md). [Base candidate](B103.md), [31 groupes pour 396 contrats](INDEX-B104.md), points fixes extrêmes et graphes.
 
+- [B107 à B112 · Réduction des neuf contrats de termes](B107-B112.md). Unification, portée, oubli, règles citées et coût du dépliage.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -167,6 +169,11 @@ node controle-separateurs.mjs
 node controle-variables.mjs
 node consolidation.mjs
 node controle-extremes.mjs
+# Node 24 pour la comparaison avec Logos en TypeScript
+node controle-termes.mjs
+node controle-portee.mjs
+node controle-citations.mjs
+node controle-depliage.mjs
 ~~~
 
 Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese, bilan27, audit71, audit-listes et audit-expressions, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.

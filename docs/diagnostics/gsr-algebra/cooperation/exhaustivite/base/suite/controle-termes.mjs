@@ -2,17 +2,19 @@
 import assert from 'node:assert/strict'
 import {unify} from '../../../../../../../src/logos-engine/kernel.ts'
 import {unifyTerms} from './termes.mjs'
-import {generalize,pattern} from './generalise.mjs'
+import {generalize,pattern,matchClosed} from './generalise.mjs'
 
 const x={variable:'x'},y={variable:'y'}
 const f=a=>['f',a],pair=(a,b)=>['R',a,b]
 function terms(xs){return [...xs,...xs.map(f),...xs.flatMap(a=>xs.map(b=>pair(a,b)))]}
+const ground=t=>typeof t==='string'||(Array.isArray(t)&&t.slice(1).every(ground))
 let cases=0,matched=0,cycles=0
 const domain=[...terms(['a','b',x,y]),pair(x,f(x)),pair(f(y),y),['R',x],['R',x,y,x]]
 for(const a of domain)for(const b of domain){
   const answer=unifyTerms(a,b)
   assert.equal(answer.matched,unify(a,b).matched)
   cases++
+  if(ground(b))assert.equal(matchClosed(a,b).matched,answer.matched)
   if(answer.cycles.length)cycles++
   if(!answer.matched){
     assert(answer.cycles.length||answer.conflicts.length)
@@ -56,13 +58,18 @@ for(const a of closed)for(const b of closed){
     return env.get(k)===v
   }
   for(const t of closed){
-    assert.equal(unifyTerms(template,t).matched,instance(a,b,t,new Map()))
+    const expected=instance(a,b,t,new Map())
+    assert.equal(unifyTerms(template,t).matched,expected)
+    assert.equal(matchClosed(template,t).matched,expected)
     replays++
   }
 }
 const role=pattern(generalize(pair(f('a'),f('a')),pair('b','b')))
 assert(unifyTerms(role,pair('new','new')).matched)
 assert(!unifyTerms(role,pair('new','other')).matched)
+assert.throws(()=>matchClosed(x,f(y)),/close/)
+assert(matchClosed(pair(x,x),pair(f('a'),f('a'))).matched)
+assert(!matchClosed(pair(x,x),pair(f('a'),f('b'))).matched)
 assert(unifyTerms(pattern(generalize(pair('a','b'),pair('b','a'))),pair('c','d')).matched)
 assert.throws(()=>generalize(x,'a'),/clos/)
 console.log({cases,matched,cycles,templates,replays})
