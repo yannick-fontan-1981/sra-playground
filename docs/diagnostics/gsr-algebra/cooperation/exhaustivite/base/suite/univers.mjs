@@ -3,9 +3,9 @@
 // 0 et 1 dans un ordre variable et des symboles opaques pour les observations.
 import assert from 'node:assert/strict'
 export const families=['cycle2','cycle3','cycle4','miroir4','miroir6']
-const sizes={cycle2:1,cycle3:2,cycle4:3,miroir4:2,miroir6:3}
+const sizes={cycle2:1,cycle3:2,cycle4:3,miroir4:2,miroir6:3,cycle5:4,cycle6:5,miroir8:4,miroir10:5}
 const mod=(x,n)=>((x%n)+n)%n
-export function universe(family,p,shape,swap=0,variant='standard') {
+export function universe(family,p,shape,swap=0,variant='standard',width=1) {
   const q=shape==='anneau'?1:p
   const maps=Array.from({length:sizes[family]},(_,j)=>{
     const step=j+1
@@ -19,6 +19,14 @@ export function universe(family,p,shape,swap=0,variant='standard') {
   const modes=maps.map(o=>o.f)
   if(family.startsWith('miroir')) modes.push(...maps.map(o=>o.inv))
   else modes.push(point=>maps.reduceRight((state,m)=>m.inv(state),point))
+  if(variant==='demi'){
+    assert.equal(p%2,0)
+    const last=modes.at(-1)
+    modes[modes.length-1]=point=>{
+      const [u,v]=last(point)
+      return [mod(u+p/2,p),v]
+    }
+  }
   if(variant==='court'){
     modes.length=0
     for(const step of [1,2,3])modes.push(([u,v])=>[mod(u+step,p),v])
@@ -33,6 +41,11 @@ export function universe(family,p,shape,swap=0,variant='standard') {
       const [u,v]=old(point)
       return [u,mod(v+Number(point[0]===p-2),q)]
     }
+  }
+  if(width>1){
+    const groups=modes.flatMap(f=>Array(width).fill(f))
+    if(variant==='irregulier')groups.pop()
+    modes.splice(0,modes.length,...groups)
   }
   const d=modes.length
   const encode=(u,v,phase)=>(u+v*p)*d+phase

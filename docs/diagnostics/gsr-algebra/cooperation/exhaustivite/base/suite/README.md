@@ -13,6 +13,11 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 | [B10 · Analogie](RESULTATS.md) | Le rappel donne un bon ordre d’essai sur 20 cibles apparentées. Une règle ajustée au banc l’égale. | Le bénéfice chute quand la famille est retirée. Le coût initial dépasse le gain. |
 | [B11 · Retrait de prédicats](B11.md) | Les 47 requêtes sont exécutées dans le noyau. [129 dépendances ont un témoin](TEMOINS.md), 123 sous une hypothèse de réécriture. | L’acquisition des tables et leur minimalité sous d’autres représentations. |
 
+### Passage de la mémorisation à la génération
+
+- [B12–B13 · Apprendre et composer des règles](B12-B13.md). Quatre souvenirs sur cinq reconstruits après retrait. [Sur 30 univers synthétiques](TRANSFERT.md), la recherche avec vérification finale trouve 22 inverses minimaux et établit 8 absences dans la borne.
+- [B14 · Preuve de minimalité relative](B14.md). Deux constructeurs nécessaires et suffisants dans la classe relationnelle étudiée. Sur 32 768 lieurs binaires, 8 192 suffisent avec l’égalité. [Portée sur les 443 questions](PORTEE.md), par combinaison de ressources.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -20,10 +25,9 @@ node reductions.mjs --bilan
 node information.mjs --bilan
 node rapport.mjs
 node retraits.mjs
+node mesures.mjs
+node minimalite.mjs
+node portee.mjs
 ~~~
 
-Les trois dernières commandes contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
-
-### Prochaine question
-
-Une mémoire de mots retrouve surtout ce qu’elle a déjà vu. Pour tester le transfert d’une **règle de construction**, masquer entièrement une famille ou une longueur de cycle, inférer un schéma paramétré sur les seules sources, puis le confronter à des cas qui brisent ses hypothèses. Séparer le coût de découverte, celui de la proposition et celui du contrôle. Le test décisif est de produire une procédure absente de la mémoire et de savoir la rejeter quand elle échoue.
+Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
