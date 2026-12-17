@@ -8,14 +8,20 @@ const key=JSON.stringify
 export function cardinalTable(arity=1){
   if(arity!==1&&arity!==2)throw RangeError('arité de comptage')
   const table=new Map()
+  // Un contexte est clos en un seul dépôt. Libérer ensuite les témoins.
   function insert(rows,side=0){
+    const fresh=new Map()
     for(const row of rows){
       const k=side+key(row.slice(0,-arity))
-      if(!table.has(k))table.set(k,new Set())
-      table.get(k).add(arity===1?row.at(-1):key(row.slice(-arity)))
+      if(!fresh.has(k))fresh.set(k,new Set())
+      fresh.get(k).add(arity===1?row.at(-1):key(row.slice(-arity)))
+    }
+    for(const [k,values] of fresh){
+      if(table.has(k))throw Error('contexte déjà clos')
+      table.set(k,values.size)
     }
   }
-  const size=(row,side)=>table.get(side+key(row))?.size??0
+  const size=(row,side)=>table.get(side+key(row))??0
   return {insert,le:(i,j,side=0)=>size(i,0)<=size(j,side)}
 }
 export function comparison(left,right=left,arity=1){

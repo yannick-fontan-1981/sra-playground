@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import {maximum} from './appariement.mjs'
 import {language} from './representations.mjs'
+import {priorities,units} from './priorites.mjs'
 import {range} from './reductions.mjs'
 
-export function planner({n,flags}){
+export function planner({n,flags},sort=priorities()){
   const A=range(n),all=(1n<<BigInt(n*n))-1n
   const cells=flags.map((_,i)=>[Math.floor(i/n),i%n])
   const cache=new Map()
@@ -15,6 +16,12 @@ export function planner({n,flags}){
   const common=h=>h.reduce((a,b)=>a&b)
   const union=h=>h.reduce((a,b)=>a|b)
   const gap=h=>size(union(h))-size(common(h))
+  const values=new Map()
+  function amount(h){
+    const upper=union(h),lower=common(h),key=upper+'/'+lower
+    if(!values.has(key))values.set(key,units(A,max(upper).matching,max(lower).matching))
+    return values.get(key)
+  }
   function witness(m){return max(m).matching.map(([i,j])=>i*n+j)}
   function rectangle(m){
     const {left,right}=max(m)
@@ -34,14 +41,22 @@ export function planner({n,flags}){
     if(!h.length)return verify('possible',witness(all^no))
     if(size(common(h))===n)return verify('commun',witness(common(h)))
     if(size(union(h))<n)return verify('obstacle',rectangle(union(h)))
-    const before=gap(h),scores=[]
+    const candidates=[],parts=new Map()
     for(const [i,f] of flags.entries()){
       const a=h.filter(m=>m&f),b=h.filter(m=>!(m&f))
       if(!a.length||!b.length)continue
-      const gain=policy==='balance'?0:before*h.length-a.length*gap(a)-b.length*gap(b)
-      scores.push({i,reason:'séparer',score:gain/h.length,balance:a.length*b.length})
+      const va=policy==='balance'?null:amount(a),vb=policy==='balance'?null:amount(b)
+      candidates.push({i,a:a.map(String),b:b.map(String),va,vb})
+      parts.set(i,{a,b})
     }
-    return scores.sort((a,b)=>b.score-a.score||b.balance-a.balance||a.i-b.i)
+    const ids=sort(candidates,policy==='balance')
+    // Restitution numérique B30 après décision, jamais lue par le tri.
+    const before=gap(h)
+    return ids.map(i=>{
+      const {a,b}=parts.get(i)
+      const gain=policy==='balance'?0:before*h.length-a.length*gap(a)-b.length*gap(b)
+      return {i,reason:'séparer',score:gain/h.length,balance:a.length*b.length}
+    })
   }
   return {rank,decide}
 }

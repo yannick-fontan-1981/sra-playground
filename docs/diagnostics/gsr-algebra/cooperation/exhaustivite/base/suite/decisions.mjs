@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {memory,truth} from './projections.mjs'
 import {scene,laws} from './grilles.mjs'
 import {represent} from './representations.mjs'
+import {priorities} from './priorites.mjs'
 import {planner,solve} from './contacts.mjs'
 
 function check({proof,ok},n,observed){
@@ -30,12 +31,19 @@ function minimum(n,table,ok){
   }
   return best
 }
-const stats=[]
+const stats=[],symbolic=priorities()
+function sort(rows,balanceOnly){
+  const ids=symbolic(rows,balanceOnly)
+  assert.deepEqual(new Set(ids),new Set(rows.map(r=>r.i)))
+  assert.equal(ids.length,rows.length)
+  return ids
+}
+let rankings=0,candidates=0
 let sample
 for(const seed of [100,213,581,1207])for(const kind of ['stable','isolé','déficit','rupture','exception']){
   for(const law of laws)for(const n of [7,8,9]){
     const {view,table}=scene(law,n,seed+n,kind)
-    const rep=represent(view),plan=planner(rep)
+    const rep=represent(view),plan=planner(rep,sort)
     function test(rules,policy){
       const observed=new Map()
       const result=solve(rep,plan,i=>{
@@ -43,6 +51,12 @@ for(const seed of [100,213,581,1207])for(const kind of ['stable','isolé','défi
         observed.set(i,table[i])
         return table[i]
       },rules,scores=>{
+        if(scores[0].reason==='séparer'){
+          const reference=[...scores].sort((a,b)=>b.score-a.score||b.balance-a.balance||a.i-b.i)
+          assert.deepEqual(scores,reference)
+          rankings++
+          candidates+=scores.length
+        }
         if(!sample&&scores[0].score>0)sample={kind,law,n,top:scores[0],last:scores.at(-1)}
       },policy)
       assert.equal(observed.size,result.queries)
@@ -69,5 +83,6 @@ for(const kind of groups){
   console.log(kind,...totals,...[-1,0,1].map(k=>rows.filter(r=>Math.sign(r.cold-r.balanced)===k).length),...[-1,0,1].map(k=>rows.filter(r=>Math.sign(r.warm-r.cold)===k).length))
 }
 assert(sample)
-console.log(sample)
+assert.deepEqual([rankings,candidates],[2112,98909])
+console.log(sample,{rankings,candidates})
 if(process.argv.includes('--detail'))console.table(stats)
