@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {identify} from './information.mjs'
 import {least} from '../noyau.mjs'
 
-export function diagnose(initial,answers,tests){
+export function beliefs(initial,answers,tests){
   const key=xs=>[...new Set(xs)].sort((a,b)=>a-b).join(',')
   assert(initial.length)
   const nodes=new Map()
@@ -20,10 +20,14 @@ export function diagnose(initial,answers,tests){
     return id
   }
   const root=add(initial)
-  for(const {states,ready,choices} of nodes.values()){
-    if(ready)continue
-    for(const [name,table] of Object.entries(tests)){
+  const commands=Object.entries(tests)
+  function* expand(id){
+    const {states,ready,choices}=nodes.get(id)
+    if(ready)return
+    for(let i=0,j=0;i<commands.length;i++){
+      const [name,table]=commands[i]
       if(!states.every(s=>table[s]!=null))continue
+      if(j<choices.length){yield choices[j++];continue}
       const branches=new Map()
       for(const s of states){
         const [symbol,t]=table[s]
@@ -32,8 +36,15 @@ export function diagnose(initial,answers,tests){
         branches.get(symbol).push(t)
       }
       choices.push({name,edges:[...branches].map(([v,xs])=>[v,add(xs)])})
+      yield choices[j++]
     }
   }
+  return {root,nodes,expand}
+}
+
+export function diagnose(initial,answers,tests){
+  const {root,nodes,expand}=beliefs(initial,answers,tests)
+  for(const id of nodes.keys())Array.from(expand(id))
   const policy=new Map()
   let rank=0
   const winners=least([...nodes.keys()],known=>{

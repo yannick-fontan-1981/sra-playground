@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict'
 import {diagnose} from './interfaces.mjs'
 import {execute,verify} from './continu.mjs'
+import {ids,answers,table} from './banc-continu.mjs'
 import {range} from './reductions.mjs'
 
-const ids=range(3),answers=[...ids,...ids]
-function table(mask,keep){
-  return [...ids.map(i=>[(mask>>i)&1,((keep>>i)&1)?i:i+3]),...ids.map(i=>['fin',i+3])]
-}
 function check(plan){
   const verdict=verify(plan)
   assert.deepEqual(new Set(verdict('Win').flat()),new Set(plan.policy.keys()))
