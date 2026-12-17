@@ -68,6 +68,10 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B67 à B71 · Bilan de minimalité](B67-B71.md). [Valeur des gestes](B67-B69.md), [mémoire sans borne connue](B70.md), génération des croyances, traduction positive et [audit des 443 voies](INDEX-B71.md).
 
+### Éviter les énumérations inutiles
+
+- [B72 à B76 · Résultats et limites](B72-B76.md). [Sorties des 136 voies](INDEX-B72.md), couplage, solutions en arbre, concepts fermés et diagnostic par paires.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -123,6 +127,11 @@ node controle-valeur.mjs
 node controle-revision.mjs
 node controle-file.mjs
 node audit71.mjs
+node audit-listes.mjs
+node controle-couplage.mjs
+node controle-arbre.mjs
+node controle-concepts.mjs
+node controle-paires.mjs
 ~~~
 
-Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese, bilan27 et audit71, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
+Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese, bilan27, audit71 et audit-listes, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.

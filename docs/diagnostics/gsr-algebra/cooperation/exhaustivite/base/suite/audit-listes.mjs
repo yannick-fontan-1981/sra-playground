@@ -29,6 +29,8 @@ for(const r of expected){
   for(const op of terms)uses[op]=(uses[op]??0)+1
   lines.push('| '+[link.replace('](../','](../../'),name,labels[type],goal,terms.join(', ')].join(' | ')+' |')
 }
+assert.deepEqual(counts,{T:93,D:9,F:8,R:18,V:8})
+assert.deepEqual(uses,{cherche:33,affecte:29,Direct:16,simule:45,sous:16,temoins:3,morphisme:2,engendre:3})
 const text=lines.join('\n')+'\n'
 if(process.argv.includes('--ecrire'))writeFileSync(new URL('INDEX-B72.md',import.meta.url),text)
 assert.equal(read('INDEX-B72.md'),text)
