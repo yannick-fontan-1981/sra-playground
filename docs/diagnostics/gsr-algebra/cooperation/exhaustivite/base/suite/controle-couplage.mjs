@@ -27,15 +27,23 @@ function check(n,m,edge,expected){
 // Juge par parcours des affectations partielles sur les petits graphes.
 for(const n of [1,2,3])for(const m of [1,2,3])for(let mask=0;mask<2**(n*m);mask++){
   const edge=(x,y)=>!!(mask&(1<<(x*m+y)))
+  const support=new Set(),path=[]
   let complete=0
   function best(x,taken,assigned=0){
-    if(x===n){if(assigned===n)complete++;return 0}
+    if(x===n){
+      if(assigned===n){complete++;for(const arc of path)support.add(arc)}
+      return 0
+    }
     let size=best(x+1,taken,assigned)
-    for(let y=0;y<m;y++)if(!(taken&(1<<y))&&edge(x,y))
+    for(let y=0;y<m;y++)if(!(taken&(1<<y))&&edge(x,y)){
+      path.push(x*m+y)
       size=Math.max(size,1+best(x+1,taken|(1<<y),assigned+1))
+      path.pop()
+    }
     return size
   }
   const r=check(n,m,edge,best(0,0))
+  assert.deepEqual(new Set(r('Support').map(([x,y])=>x*m+y)),support)
   assert.equal(r('Ambiguous').length,Number(complete>1))
   if(complete>1){
     ambiguous++

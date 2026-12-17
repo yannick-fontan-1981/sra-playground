@@ -65,7 +65,15 @@ const solve=program([[
   'Path x w,Path x z,Exchange z w',
   'Change x y,Injection,Edge x y,Vacant q y,LastX q',
   'Change x y,Injection,Exchange x z,Path z x,Pair z y',
-  'Ambiguous,Change x y'
+  'Ambiguous,Change x y',
+
+  // B115. Toutes les arêtes appartenant à au moins une injection.
+  // Un déplacement peut aussi amorcer une chaîne vers une place libre.
+  'Exit x,Edge x y,Vacant q y,LastX q',
+  'Exit x,Exchange x z,Exit z',
+  'Support x y,Injection,Pair x y',
+  'Support x y,Change x y',
+  'Support x y,Injection,Exchange x z,Exit z,Pair z y'
 ]])
 
 export function matching(actors,targets,allowed){
