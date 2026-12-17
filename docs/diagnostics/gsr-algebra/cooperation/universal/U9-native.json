@@ -1,0 +1,151 @@
+[
+  {
+    "ids": "C02 C08 S02",
+    "name": "Reobserve a covered agent on separation and match every native action outcome through three official boundaries",
+    "axis": "correctness",
+    "scope": "native",
+    "result": {
+      "source": "861d4a933092f655ea0adcc438cc2599e93120da",
+      "hash": "3f761aa12e6538ce2eade02187a8779e780b379f452886bb1613b9f5dc424088",
+      "crossings": [
+        3,
+        5,
+        4
+      ],
+      "commands": [
+        15,
+        44,
+        50
+      ],
+      "continued": [
+        3,
+        16,
+        37
+      ]
+    },
+    "state": "positive"
+  },
+  {
+    "ids": "R03 C05",
+    "name": "SIC spontaneously selects coupled routes again after both level changes, with observed shared supports",
+    "axis": "autonomy",
+    "scope": "native",
+    "result": {
+      "source": "861d4a933092f655ea0adcc438cc2599e93120da",
+      "crossings": [
+        3,
+        5,
+        4
+      ],
+      "digest": "d045c68ca0e290b3420034433b0f5e2adfed7468a673eb008ef11c3927ef77c9",
+      "commands": [
+        15,
+        44,
+        50
+      ],
+      "continued": 56
+    },
+    "state": "positive"
+  },
+  {
+    "ids": "B03 C05 R03",
+    "name": "Reflect the public interface or recode both displayed palette and commands without changing SIC",
+    "axis": "robustness",
+    "scope": "native",
+    "result": {
+      "source": "861d4a933092f655ea0adcc438cc2599e93120da",
+      "publicRuns": {
+        "base": {
+          "digest": "d045c68ca0e290b3420034433b0f5e2adfed7468a673eb008ef11c3927ef77c9",
+          "commands": [
+            15,
+            44,
+            50
+          ],
+          "continued": 56
+        },
+        "reflection": {
+          "digest": "ce1e3e5970ac8446fed0cd9e512e9c801a783d32b7bf347dbc56d6aeefeafa2c",
+          "commands": [
+            15,
+            44,
+            50
+          ],
+          "continued": 56
+        },
+        "palette-controls": {
+          "digest": "e4956d781ea200e92a8c5455c6c19b15dc14b84f053905f3bba79a4a48966b7d",
+          "commands": [
+            17,
+            40,
+            50
+          ],
+          "continued": 57
+        }
+      }
+    },
+    "state": "positive"
+  },
+  {
+    "ids": "J03 R03",
+    "name": "Remove access to the occupied site on the same public board under equal budgets and locate the first divergent decision",
+    "axis": "influence",
+    "scope": "native",
+    "result": {
+      "source": "861d4a933092f655ea0adcc438cc2599e93120da",
+      "digest": "dbb07c6224a8d4831596969b3de74d8ce706603c274b1d1370668d50630e03f0",
+      "start": "51a5bd258fdbdcf4678e3e9d0c626866e50e06f5325d8d374816d3e6ee64796f",
+      "split": 4,
+      "prefix": [
+        {
+          "action": null,
+          "frame": "e36879136967ad265dccd825b290ea5a05afca8cd49339dc0bf1069024ef58cb",
+          "state": "NOT_FINISHED",
+          "credits": 0,
+          "level": 1
+        },
+        {
+          "action": 1,
+          "frame": "e36879136967ad265dccd825b290ea5a05afca8cd49339dc0bf1069024ef58cb",
+          "state": "NOT_FINISHED",
+          "credits": 0,
+          "level": 1
+        },
+        {
+          "action": 2,
+          "frame": "97e09784ca8c9b60fa2a010b2b349063c5082ead9618ee0f00b3cb80f6dda661",
+          "state": "NOT_FINISHED",
+          "credits": 0,
+          "level": 1
+        },
+        {
+          "action": 3,
+          "frame": "dca4805b9e019120c9720c6c491872c573fdcdff9f818a236020e362c6c3b656",
+          "state": "NOT_FINISHED",
+          "credits": 0,
+          "level": 1
+        }
+      ],
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "ordinary": {
+        "won": true,
+        "commands": 15,
+        "choice": 4,
+        "continued": 3,
+        "activeMs": 9940
+      },
+      "withdraw": {
+        "won": false,
+        "commands": 80,
+        "choice": 5,
+        "continued": 0,
+        "activeMs": 76595
+      }
+    },
+    "state": "positive"
+  }
+]
