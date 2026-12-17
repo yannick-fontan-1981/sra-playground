@@ -56,6 +56,10 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B50 à B55 · Bilan pour les 443 capacités](B50-B55.md). Interventions, bornes de fiabilité, indépendance conjointe et critère des influences communes.
 
+### Effets non monotones
+
+- [B56 à B60 · Bilan pour les 443 capacités](B56-B60.md). Contextes minimaux, interactions booléennes, indépendance universelle et séparation des tables complètes et partielles.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -100,6 +104,9 @@ node controle-provenance.mjs
 node controle-origines.mjs
 node controle-independance.mjs
 node controle-influences.mjs
+node controle-contextes.mjs
+node controle-interactions.mjs
+node controle-produits.mjs
 ~~~
 
 Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese et bilan27, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.

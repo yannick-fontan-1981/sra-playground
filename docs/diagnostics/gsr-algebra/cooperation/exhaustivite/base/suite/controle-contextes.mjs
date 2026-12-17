@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {range,truth} from './reductions.mjs'
 import {investigate,lattice} from './provenance.mjs'
-import {contexts} from './contextes.mjs'
+import {contexts,positiveContexts} from './contextes.mjs'
 import {structural} from './influences.mjs'
 
 const grid=lattice(3),masks=range(8)
@@ -36,6 +36,7 @@ for(const t of range(256)){
   }
   const actual=contexts(grid,full)
   assert.deepEqual(actual.sort(),expected.sort())
+  assert.deepEqual(positiveContexts(grid,full).sort(),expected)
   primes+=actual.length
   const pair=p=>bit(t,p)?['a']:[]
   const report=investigate(grid,['a','b'],pair)
@@ -49,6 +50,9 @@ assert.equal(partial.status,'ambigu')
 assert.equal(structural(grid,partial,['x','y'],{product:true,fullSupport:true}).status,'inconnu')
 // Un seul contraste observé ne libère aucun des deux autres bits.
 const local=investigate(grid,['x'],q=>q&1?['x']:[],{budget:2,goal:'model'})
+assert.throws(()=>positiveContexts(grid,local),/complète/)
+const extended=investigate(grid,['x'],q=>q&1?['x']:[],{goal:'model'})
+assert.deepEqual(positiveContexts(grid,extended),[['x',0,'+',0,6]])
 assert.deepEqual(contexts(grid,local),[['x',0,'+',0,0]])
 assert.equal(investigate(lattice(0),['e'],()=>[],{goal:'model'}).queries.length,1)
 console.log({oldWrong,oldConflict,primes,reversals,queries})
