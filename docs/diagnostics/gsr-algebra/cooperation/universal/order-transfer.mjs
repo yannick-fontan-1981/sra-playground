@@ -20,7 +20,7 @@ const extended = [
   'unequal',
   'size',
 ];
-const broad = {
+export const broad = {
   local: extended,
   controlled: [...extended, 'cases', 'methods', 'joint'],
   shuffled: [...extended, 'permuted'],

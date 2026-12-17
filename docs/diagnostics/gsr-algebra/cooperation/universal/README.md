@@ -249,3 +249,26 @@ Le recouvrement est le rapport entre la taille de l’intersection et celle de l
 Avec trois stratégies locales, 59 réussites sur 90. Le rappel contrôlé atteint 61, le rappel permuté 59. Sur quatre choix modifiés, un choix supplémentaire réussit dans GABA grâce à la comparaison des méthodes et un dans LKEY grâce au rappel de cas. Sur douze ordres des commandes, y compris celui d’origine, seuls deux montrent un avantage. Avec les huit règles locales et leur sélection sur validation, le contrôle sans mémoire obtient 69 sur 90 dans l’ordre d’origine et entre 62 et 70 sur les douze ordres. Ajouter la mémoire réelle ou permutée donne exactement les mêmes scores dans chaque ordre. Ces permutations partagent les mêmes observations. Elles ne constituent pas douze études indépendantes.
 
 **Verdict.** Le recours à un souvenir est maintenant conditionné par un test dans la cible. L’avantage de l’analogie sur une politique locale solide reste à démontrer. Ce protocole utilise le moteur dans un banc expérimental. Il ne change pas l’arbitrage du joueur SIC. La prochaine comparaison devra également réduire le coût de calibration, en sélectionnant une seule expérience qui sépare les méthodes. Rejouer `order-worlds.mjs` puis `order-transfer.mjs` avec Node 24 et un chemin de sortie JSON par commande. Activer `GSA_DEEP=1` pour inclure le second essai dans le registre.
+
+### Réduire les expériences nécessaires à la décision
+
+[Résultats des interventions](U9-order-inquiry.json) · [Choix des questions](../../../../../src/sic/algebra/verified-choice.ts) · [Rejeu indépendant](order-inquiry.mjs).
+
+Une méthode désigne une paire $p$ dont l’ordre devrait compter et une paire $q$ dont l’ordre devrait être indifférent. Notons $z(p)=1$ si les deux ordres donnent des images différentes et $0$ sinon. Son nombre de bonnes réponses aux deux questions vaut
+
+$$s = z(p) + 1 - z(q).$$
+
+Pour comparer deux méthodes, on soustrait les deux expressions **avant** d’encadrer les termes inconnus entre 0 et 1. Toute question commune de même signe disparaît. Une méthode est écartée dès que sa meilleure différence possible ne lui permet plus de gagner, avec la même règle de priorité en cas d’égalité. La première politique interroge la paire dont le coefficient cumulé est le plus élevé parmi les comparaisons encore ouvertes. La seconde réutilise le planificateur conditionnel quand cinq bits ou moins restent indéterminés. Elle envisage au plus 32 mondes et minimise le nombre maximal d’expériences restantes. Si le calcul ne rentre pas dans le budget, l’agent revient à la première politique sans annoncer de garantie.
+
+Sur **21 des 22 jeux**, l’agent interroge uniquement les paires retenues. Une session indépendante examine ensuite toutes les paires. Les empreintes de la scène initiale et de chaque réponse commune doivent coïncider. GRAV présente des réponses incomplètes. Les comptes suivants l’excluent.
+
+| Méthode de calibration | Paires vérifiées | Commandes, préparation comprise |
+| --- | ---: | ---: |
+| Toutes les paires disponibles | 236 | 1 051 |
+| Union des seules propositions locales et rappelées | 63 | 359 par calcul |
+| Comparaison des marges restantes | 45 | 287 |
+| Plan conditionnel lorsque le budget le permet | 40 | 267 |
+
+Chaque paire coûte quatre commandes. Les observations isolées de préparation en coûtent 107 en tout. Le chiffre de 267 commandes est une coïncidence avec la taille du répertoire. Les deux politiques adaptatives retrouvent le choix de l’examen exhaustif dans les 21 cas. La planification économise encore une comparaison dans chacun de SNAR, ETAG, SK48, WEAV et SIGN. Six choix exigent au plus une comparaison. Dans SB26, LF52 et DC22, il suffit déjà d’observer que les propositions sont équivalentes.
+
+Le gain concerne **le coût de choisir entre des méthodes données**. La méthode ainsi retenue peut échouer sur un état futur. Les variantes avec et sans mémoire conservent ici le même gagnant. Un test séparé compare la règle d’élimination au résultat exhaustif sur les 5 832 configurations de trois candidats, trois questions binaires et toutes leurs réponses. Pour reproduire la mesure sur jeux, lancer `node docs/diagnostics/gsr-algebra/cooperation/universal/order-inquiry.mjs resultat.json`.

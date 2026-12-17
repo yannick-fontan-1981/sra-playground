@@ -3,6 +3,7 @@ import { chooseOrder, compareEffects, orderMemory } from '../../../../../src/sic
 import { verifiedChoice } from '../../../../../src/sic/algebra/verified-choice.ts';
 import { orderWorlds } from './order-worlds.mjs';
 import { transfer } from './order-transfer.mjs';
+import { inquiries } from './order-inquiry.mjs';
 const scene = (k) =>
   compareEffects(
     [[4, 4]],
@@ -122,5 +123,30 @@ export async function run(probe) {
       const signs = new Set(t.sensitivity.map(([a, b, c]) => grade(b, Math.max(a, c))));
       return signs.size === 1 ? [...signs][0] : 'inconclusive';
     },
+  );
+  const active = await inquiries();
+  probe(
+    'T01 T04 W02',
+    'Stop the inquiry once no possible reply can change the method, then independently verify the choice by exhaustive trials',
+    () => {
+      const { games, all, controlled, planned } = active.total;
+      assert.ok(games > 1 && planned.proposed < all);
+      assert.ok(active.rows.every((t) => t.unavailable || t.planned.selected === t.controlled.selected));
+      return { games, all, controlled, planned };
+    },
+    'influence',
+    'control',
+    (r) => grade(r.planned.proposed, r.planned.asked),
+  );
+  probe(
+    'T06',
+    'Replace the greedy comparison by a contingent plan on the same public inputs when the alternative space fits',
+    () => {
+      assert.ok(active.rows.some((t) => t.planned?.trace.some((s) => s.worst)));
+      return active.total;
+    },
+    'influence',
+    'control',
+    (t) => grade(t.controlled.asked, t.planned.asked),
   );
 }

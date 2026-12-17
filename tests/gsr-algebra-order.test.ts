@@ -1,7 +1,73 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { compareEffects, orderMemory, chooseOrder } from '../src/sic/algebra/order-memory.ts';
-import { verifiedChoice } from '../src/sic/algebra/verified-choice.ts';
+import { nextComparison, planComparison, verifiedChoice } from '../src/sic/algebra/verified-choice.ts';
+test('Every one of the 5,832 small contests settles on the exhaustive winner with stable ties', () => {
+  const pairs = ['p', 'q', 'r'];
+  const forms = pairs.flatMap((forChange) => pairs.map((forEquality) => ({ forChange, forEquality })));
+  let tried = 0,
+    shorter = 0;
+  for (const a of forms)
+    for (const b of forms)
+      for (const c of forms)
+        for (let mask = 0; mask < 8; mask++) {
+          const all = new Map(pairs.map((p, i) => [p, !!(mask & (1 << i))]));
+          const bids = [a, b, c].map((t, i) => ({ ...t, method: 'm' + i }));
+          const marks = bids.map((t) => Number(all.get(t.forChange)) + Number(!all.get(t.forEquality)));
+          const expected = bids[marks.indexOf(Math.max(...marks))]!.method;
+          const facts = new Map<string, boolean>();
+          for (;;) {
+            const q = nextComparison(bids, facts, 3);
+            assert.ok(q);
+            if (q.status === 'settled') {
+              assert.equal(q.method, expected);
+              tried++;
+              shorter += Number(facts.size < 3);
+              break;
+            }
+            assert.equal(q.status, 'test');
+            assert.ok(!facts.has(q.pair) && all.has(q.pair));
+            facts.set(q.pair, all.get(q.pair)!);
+          }
+        }
+  assert.equal(tried, 5832);
+  assert.ok(shorter > 0);
+  const tied = ['old', 'new'].map((method) => ({ method, forChange: 'x', forEquality: 'x' }));
+  assert.equal(nextComparison(tied, new Map(), 1)?.status, 'settled');
+  assert.equal(nextComparison(tied, new Map(), 0)?.status, 'incomplete');
+  assert.equal(nextComparison([...tied, tied[0]!], new Map(), 8), undefined);
+});
+test('The contingent policy can certify its horizon without seeing the future', () => {
+  const bids = [
+    { method: 'first', forChange: 'x', forEquality: 'y' },
+    { method: 'second', forChange: 'y', forEquality: 'z' },
+    { method: 'third', forChange: 'z', forEquality: 'x' },
+  ];
+  let observed = 0;
+  const first = planComparison(bids, new Map(), 1024);
+  assert.ok(first?.status === 'test' && 'worst' in first);
+  for (let mask = 0; mask < 8; mask++) {
+    const values = new Map(['x', 'y', 'z'].map((x, i) => [x, !!(mask & (1 << i))]));
+    const facts = new Map<string, boolean>();
+    for (;;) {
+      const proposal = planComparison(bids, facts, 1024);
+      assert.ok(proposal);
+      if (proposal.status === 'settled') {
+        const full = nextComparison(bids, values, 1024);
+        assert.ok(full?.status === 'settled');
+        assert.equal(proposal.method, full.method);
+        observed = Math.max(observed, facts.size);
+        break;
+      }
+      assert.equal(proposal.status, 'test');
+      assert.ok(!facts.has(proposal.pair) && values.has(proposal.pair));
+      facts.set(proposal.pair, values.get(proposal.pair)!);
+    }
+  }
+  assert.equal(observed, first.worst);
+  const tiny = planComparison(bids, new Map(), 4);
+  assert.ok(tiny?.status === 'test' && tiny.work <= 4 && !('worst' in tiny));
+});
 function scene(prefix: string) {
   const options = compareEffects(
     [[1, 1, 1]],

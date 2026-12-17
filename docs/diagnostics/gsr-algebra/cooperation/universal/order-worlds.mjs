@@ -83,7 +83,7 @@ function controls(first) {
 }
 
 let legacy;
-export async function survey(code, choose, transform = false, calibrate) {
+export async function survey(code, choose, transform = false, calibrate, initial) {
   const game = createGameDispatcher(async () => (legacy ??= await sourceBackend(process.cwd()))),
     load = { type: 'load', code, level: 1 };
   const first = await game.dispatch(load);
@@ -106,7 +106,7 @@ export async function survey(code, choose, transform = false, calibrate) {
   };
   const starts = new Set(),
     rows = [];
-  for (const prefix of [[], ...order.map((i) => [i])]) {
+  for (const prefix of initial ? [[]] : [[], ...order.map((i) => [i])]) {
     const start = await run(prefix);
     if (!start || starts.has(hash(start))) continue;
     starts.add(hash(start));
@@ -125,18 +125,27 @@ export async function survey(code, choose, transform = false, calibrate) {
     // outcome of either ordering on this target until all arms are frozen.
     const plans = choose(options, prefix.length),
       pairs = new Map();
-    for (const t of options) {
+    const ask = async (id) => {
+      const t = options.find((t) => key(t) === id);
+      assert.ok(t && !pairs.has(id));
       const a = tokens.indexOf(t.left),
         b = tokens.indexOf(t.right);
       const ab = await run([...prefix, a, b]),
         ba = await run([...prefix, b, a]);
-      if (!ab || !ba) continue;
+      if (!ab || !ba) return;
       pairs.set(key(t), {
         order: t,
         differs: !sameImage(ab, ba),
         receipt: hash([source, t.left, t.right, ab, ba]),
       });
+      return pairs.get(id).differs;
+    };
+    if (initial) {
+      await initial(plans, ask);
+      rows.push({ source, plans, pairs });
+      continue;
     }
+    for (const t of options) await ask(key(t));
     if (pairs.size !== options.length) {
       skipped++;
       continue;
