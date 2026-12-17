@@ -1,0 +1,18 @@
+[
+  {
+    "code": "DIM4",
+    "reason": "level_wall_time_budget",
+    "levels": [
+      {
+        "level": 1,
+        "won": false,
+        "actions": 50,
+        "budget": {
+          "actions": 80,
+          "activeTimeMs": 90000,
+          "source": "no_level_reference"
+        }
+      }
+    ]
+  }
+]

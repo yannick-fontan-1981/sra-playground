@@ -1,0 +1,178 @@
+{
+  "start": {
+    "code": "DIM4",
+    "level": 1,
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "prediction": {
+    "code": "DIM4",
+    "test": 9,
+    "heldOut": 489,
+    "split": {
+      "hypotheses": [
+        {
+          "selector": "5",
+          "parts": 2,
+          "entries": 17
+        }
+      ],
+      "errors": 0,
+      "missing": 2,
+      "work": 3094
+    },
+    "longer": {
+      "length": 11,
+      "heldOut": 2038,
+      "misses": 35,
+      "wrong": 0,
+      "ordinary": [
+        232,
+        0
+      ]
+    },
+    "models": [
+      {
+        "depth": 5,
+        "status": "consistent",
+        "testedDepth": 5,
+        "revisions": [
+          {
+            "before": 2,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "5",
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 407,
+        "experiments": 83,
+        "work": 522,
+        "states": 5,
+        "wrong": 15,
+        "missed": 16,
+        "flat": 400
+      },
+      {
+        "depth": 7,
+        "status": "consistent",
+        "testedDepth": 7,
+        "revisions": [
+          {
+            "before": 2,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "5",
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          },
+          {
+            "before": 5,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "5",
+              "2",
+              "2",
+              "5",
+              "5",
+              "2",
+              "2"
+            ]
+          },
+          {
+            "before": 6,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "5",
+              "2",
+              "5",
+              "5",
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 2247,
+        "experiments": 330,
+        "work": 2892,
+        "states": 7,
+        "wrong": 0,
+        "missed": 0,
+        "flat": 400
+      }
+    ]
+  },
+  "sensors": [
+    {
+      "code": "DIM4",
+      "records": 28,
+      "eligible": 5,
+      "disagreement": 4,
+      "reads": 4,
+      "isolated": 5,
+      "outside": 0,
+      "confirmed": 5,
+      "rest": 2,
+      "transfer": 4,
+      "issued": 4
+    },
+    {
+      "code": "DIM3",
+      "records": 28,
+      "eligible": 5,
+      "disagreement": 5,
+      "reads": 5,
+      "isolated": 5,
+      "outside": 0,
+      "confirmed": 5,
+      "rest": 2,
+      "transfer": 5,
+      "issued": 5
+    },
+    {
+      "code": "HDLE",
+      "records": 28,
+      "eligible": 8,
+      "disagreement": 7,
+      "reads": 7,
+      "isolated": 8,
+      "outside": 1,
+      "confirmed": 7,
+      "rest": 2,
+      "transfer": 5,
+      "issued": 5
+    },
+    {
+      "code": "SS12",
+      "records": 28,
+      "eligible": 4,
+      "disagreement": 4,
+      "reads": 4,
+      "isolated": 4,
+      "outside": 0,
+      "confirmed": 4,
+      "rest": 3,
+      "transfer": 4,
+      "issued": 4
+    }
+  ]
+}
