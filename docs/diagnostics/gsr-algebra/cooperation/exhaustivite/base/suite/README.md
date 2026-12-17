@@ -76,6 +76,10 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B77 à B81 · Bilan](B77-B81.md). Classes d’expressions révisables, [test par paires et majorité](B79-B80.md), [audit des 33 voies](INDEX-B81.md).
 
+### Contexte et mémoire
+
+- [B82 à B86 · Bilan des neuf voies](B82-B86.md). [Mémoire minimale et ambiguïtés](B82-B83.md), substitution de procédures, ruptures de loi et segmentation active.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -140,6 +144,10 @@ node controle-expressions.mjs
 node controle-raffinement.mjs
 node controle-majorite.mjs
 node audit-expressions.mjs
+node controle-histoires.mjs
+node controle-contextuel.mjs
+node controle-regimes.mjs
+node controle-contextes-grille.mjs
 ~~~
 
 Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese, bilan27, audit71, audit-listes et audit-expressions, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
