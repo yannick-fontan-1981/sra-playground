@@ -102,6 +102,7 @@ for (const columns of range(3)) for (const values of [1, 2]) {
     }
   }
 }
+assert.equal(relation.cases, 6811)
 const split = relateTables({
   columnCount: 1, valueCount: 1, sourceCount: 2,
   rows: [{cells: [0], sources: [0]}, {cells: [0], sources: [1]}],

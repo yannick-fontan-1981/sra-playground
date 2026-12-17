@@ -98,7 +98,7 @@
   ],
   "distinctions": [
     "Les 5054 fermetures de contexte et les 5054 tables de déterminants sont deux familles.",
-    "Les 6811 appels du juge G02 répètent la clé vide lorsque le nombre de colonnes est inférieur à 2. Les 6741 appels E07 ne la répètent pas.",
+    "Les 6811 cas du juge G02 répètent la clé vide lorsque le nombre de colonnes est inférieur à 2. Les 6741 cas E07 ne la répètent pas.",
     "Les 13 injections de Q02 sont une somme de témoins sur 26 matrices, pas 13 capacités.",
     "Les 5356 requêtes booléennes et les 648 profils de taille 3 gardent le sens fixé en B124."
   ]

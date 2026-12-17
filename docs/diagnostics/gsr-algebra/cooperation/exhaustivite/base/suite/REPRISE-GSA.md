@@ -69,7 +69,7 @@ La reprise enregistrée utilise Node v20.15.0. Les compteurs GI01 coïncident av
 - Une population vide a une injection mathématique que B73 refuse. Ne pas élargir B73 en silence.
 - Un optimum de coût peut être instable.
 - Les 5 054 fermetures de contexte ne sont pas les 5 054 tables de déterminants.
-- Les 6 811 appels du juge G02 et les 6 741 appels E07 sont deux familles.
+- Les 6 811 cas du juge G02 et les 6 741 cas E07 sont deux familles.
 - Une représentation compacte n’est pas la liste de ses éléments.
 - GI03 porte sur l’information disponible dans une trace. Cette information ne se fabrique pas dans le décodeur.
 
@@ -114,7 +114,7 @@ F06 et L05 par un circuit de Horn puis GI01-MIN.
 Aucune promotion intégrale. L03 et X07 n'ont pas de prédicat construit.
 
 Les 5054 fermetures de contexte ne sont pas les 5054 tables de déterminants.
-Les 6811 appels du juge G02 et les 6741 appels E07 sont deux familles.
+Les 6811 cas du juge G02 et les 6741 cas E07 sont deux familles.
 Les 13 injections Q02 sont une somme de témoins sur 26 matrices.
 Les 5356 requêtes booléennes ne sont pas 5356 capacités.
 Les 648 profils stables de taille 3 ne sont pas tous les profils.

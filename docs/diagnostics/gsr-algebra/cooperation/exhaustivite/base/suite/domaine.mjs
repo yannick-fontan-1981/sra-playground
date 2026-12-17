@@ -246,10 +246,12 @@ export function relate(spec) {
   if (spec.pattern.length !== columns) fail('motif hors schéma')
   if (spec.names !== undefined) {
     if (!Array.isArray(spec.names) || spec.names.length !== columns) fail('noms hors schéma')
+    if (spec.names.length === 1 && typeof spec.names[0] !== 'string') fail('noms de colonnes requis')
     for (let index = 1; index < spec.names.length; index++) if (compareUnicode(spec.names[index - 1], spec.names[index]) >= 0) fail('ordre Unicode strict requis')
   }
   const variables = [...new Set(spec.pattern.filter(item => item && item.kind === 'var').map(item => item.code))].sort((left, right) => left - right)
   if (variables.some(variable => !integer(variable))) fail('variable illisible')
+  if (variables.some(variable => variable >= 32)) fail('variable hors fragment plat')
   const keyColumns = [...new Set(spec.keys)].sort((left, right) => left - right)
   if (spec.keys.some(key => !integer(key) || key >= columns) || keyColumns.some(key => !integer(key))) fail('clé hors schéma')
   const present = []

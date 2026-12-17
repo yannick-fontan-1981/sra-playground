@@ -90,6 +90,8 @@ for (const columns of range(3)) for (const values of [1, 2]) {
     relation.cases++
   }
 }
+relation.catalogueCases = relation.cases
+assert.equal(relation.catalogueCases, 6732)
 const subsets = [[0], [1], [0, 1]]
 for (const left of subsets) for (const right of subsets) {
   const spec = {
@@ -104,6 +106,17 @@ for (const left of subsets) for (const right of subsets) {
   assert.deepEqual(derived.groups, judged.groups)
   relation.cases++
   relation.sourceSplits++
+}
+assert.equal(relation.sourceSplits, 9)
+assert.equal(relation.cases, 6741)
+// Contrôles de frontière hors du décompte des cas de la grille.
+const single = {columnCount: 1, valueCount: 2, sourceCount: 1,
+  rows: [{cells: [0], sources: [0]}], keys: [], names: ['x']}
+for (const query of [relateTables, relate]) {
+  const at = (code, names = single.names) => query({...single, names, pattern: [{kind: 'var', code}]})
+  assert.equal(at(31).selected.length, 1)
+  assert.throws(() => at(32), /variable hors fragment plat/)
+  assert.throws(() => at(0, [false]), /noms de colonnes requis/)
 }
 const twoVariables = {
   columnCount: 2, valueCount: 2, sourceCount: 1,

@@ -21,6 +21,7 @@ export function compareUnicode(left, right) {
 function namesAreCanonical(names, columnCount) {
   if (names === undefined) return { checked: false, comparisons: 0 }
   if (!Array.isArray(names) || names.length !== columnCount) fail('noms hors schéma')
+  if (names.length === 1 && typeof names[0] !== 'string') fail('noms de colonnes requis')
   for (let index = 1; index < names.length; index++) {
     if (compareUnicode(names[index - 1], names[index]) >= 0) fail('ordre Unicode strict requis')
   }
