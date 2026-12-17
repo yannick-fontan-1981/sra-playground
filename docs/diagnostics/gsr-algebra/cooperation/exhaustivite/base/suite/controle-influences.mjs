@@ -25,12 +25,12 @@ let early=0,independent=0,pairs=0
 for(const x of truth)for(const y of truth){
   const rows=tests.map(q=>[bit(x,q),bit(y,q)])
   const probe=q=>events.filter((_,i)=>rows[q][i])
-  const full=investigate(grid,events,probe,{goal:'model'})
+  const full=investigate(grid,events,probe,{monotone:true,goal:'model'})
   const expected=status(rows)
   assert.equal(structural(grid,full,events).status,'inconnu')
   assert.equal(structural(grid,full,events,contract).status,expected)
   assert.equal(weighted(rows),expected)
-  const part=investigate(grid,events,probe,{budget:3,goal:'model'})
+  const part=investigate(grid,events,probe,{monotone:true,budget:3,goal:'model'})
   const answer=structural(grid,part,events,contract)
   if(answer.status!=='inconnu'){
     assert.equal(answer.status,expected)
@@ -49,7 +49,7 @@ assert.equal(status([[1,1],[1,1]]),'factorisée')
 for(const shared of [false,true]){
   const names=['a','b','c']
   const rows=tests.map(q=>[bit(q,0),bit(q,1),shared?bit(q,0)&bit(q,2):bit(q,2)])
-  const r=investigate(grid,names,q=>names.filter((_,i)=>rows[q][i]),{goal:'model'})
+  const r=investigate(grid,names,q=>names.filter((_,i)=>rows[q][i]),{monotone:true,goal:'model'})
   const expected=independence({contexts:[0],fields:[0,1,2],rows:rows.map((x,i)=>[0,i,x])})
   assert.equal(structural(grid,r,names,contract).status,expected.status.get(0))
 }

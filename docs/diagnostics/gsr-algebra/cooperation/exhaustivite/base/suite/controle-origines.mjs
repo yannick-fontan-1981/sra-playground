@@ -32,7 +32,7 @@ let cases=0,checks=0,counts=[]
 for(const r of [1,2,3,4])for(const flip of [false,true]){
   const {view,probe,parents}=hide(r,flip)
   const questions=[[0,1],[0,2],[3,4],[0,5],[1,1]]
-  const out=recover(grid,view,probe,questions)
+  const out=recover(grid,view,probe,questions,{monotone:true})
   assert.equal(out.status,'certifié')
   const equal=new Set(out.facts('Same').map(row=>row.join('/')))
   for(const [x,t] of parents)for(const [y,u] of parents){
@@ -63,6 +63,17 @@ for(const r of [1,2,3,4])for(const flip of [false,true]){
     }
     assert.deepEqual(counted(false),[4,8])
     assert.deepEqual(counted(true),[16,20])
+    // B56. Une commande inverse toutes les présences dans certains contextes.
+    // L'inversion commune préserve exactement les classes cachées.
+    const inverted=q=>{
+      const active=new Set(probe(q))
+      return q&1?[...parents.keys()].filter(e=>!active.has(e)):[...active]
+    }
+    const general=recover(grid,view,inverted,questions)
+    assert.deepEqual(general.decisions,out.decisions)
+    assert.deepEqual(general.weights,out.weights)
+    assert.equal(general.queries.length,16)
+    assert(general.facts('Reversal').length)
     assert.equal(ab.byMessage,'LT')
     assert.equal(recover(grid,view,probe,questions,{budget:0}).status,'ambigu')
   }

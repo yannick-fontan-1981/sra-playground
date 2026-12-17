@@ -10,7 +10,7 @@ const overlap=program([[
 
 export function structural(grid,report,events,{product=false,fullSupport=false}={}){
   if(report.status==='contradiction')return {status:'réfuté'}
-  if(!product||!fullSupport)return {status:'inconnu'}
+  if(report.monotone!==true||!product||!fullSupport)return {status:'inconnu'}
   const f=report.facts
   const included=new Set(f('Event').flat())
   if(events.length<2||events.some(e=>!included.has(e)))throw Error('événement manquant')
