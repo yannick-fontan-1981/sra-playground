@@ -94,6 +94,7 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B119 à B124 · Consolidation des 46 contrats GI01](B124.md). [Audit et matrice](B119.md), trois constructions uniformes avec [E07 seul](B120-B122.md), une [recherche booléenne E07 + S](B123-RECHERCHE.md) et les [limites relatives](B123.md). Quatre contrats formels démontrés, cinq fragments directement exercés et quatre applications conditionnelles ; aucune promotion automatique des 47 traductions historiques.
 
+- [B131 · Garde Q02 et populations vides](B131.md), [B132 · Preuve et circuit L03](B132.md), [B133 · Vingt projections GI03 et préfixes](B133.md). [Bilan et prompt de reprise](REPRISE-GSA.md).
 - [B125 à B130 · Contrats de domaine après GI01](B130.md). [Contrats G02 et E3-03](B125.md), [réductions E07](B126.md), [obligations Q02 et E8-08](B127.md), [prédicat de Horn](B128.md) et [composition avec GI01-MIN](B129.md). Six fragments conditionnels ; les compteurs 47 et 396 restent en place. [Transmission et prochaine priorité](REPRISE-GSA.md).
 
 ### Reproduire dans ce dossier
@@ -189,6 +190,11 @@ node controle-domaine-contrat.mjs
 node controle-domaine.mjs
 node controle-affectation.mjs
 node controle-predicat.mjs
+node controle-abduction.mjs
+node controle-gi03.mjs
+node controle-prefixe.mjs
+# Avec Node 24, comparaison supplémentaire aux lecteurs TypeScript
+node controle-prefixe.mjs --sic
 ~~~
 
 Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese, bilan27, audit71, audit-listes et audit-expressions, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.

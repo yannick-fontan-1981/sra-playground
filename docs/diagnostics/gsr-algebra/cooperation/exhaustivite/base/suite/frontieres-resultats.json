@@ -1,0 +1,281 @@
+{
+  "scope": "B131–B133 et correction G02. Extraits des contrôles, empreintes SHA-256 des sources principales au format Git LF.",
+  "branch": "feat/gsa-world-models",
+  "testedCommit": "fddd4be19b14ef4b1a360b0bf1853c9724221699",
+  "sourceSha256": {
+    "../../../../../../../src/sic/algebra/context.ts": "8fd60b77faf58e08ec94b2f5a3b64acc7a5911cdb61fbcfba81235e2145c1a07",
+    "../../../../../../../src/sic/algebra/contrasts.ts": "37d85d7ab4249199e794a227c858466bdf1b12f02a31eb858c941f3a34d76f60",
+    "../../../../../../../src/sic/algebra/episodes.ts": "72c124f4865af49c596c62d7a79fa0e1afe4ebc50460d5dba8d54125ce0743b4",
+    "B125.md": "421ac5d4656d2b3448a0b4328067c328977a955d1303d752caa76c99fb0be241",
+    "B126.md": "ac94714488673da920d933cb7486ffb512f8c5d1d6b1f434b9a36cc586d1d6c7",
+    "B130.md": "9ced591cc3c4746da49fb64f7d1f5f24be84afc01ade184af7f94e4de4615061",
+    "B131.md": "79cdcd985dfc5dca71a0dafc84814137e362d670e4e38a5c7139030a1ac13fb2",
+    "B132.md": "e867d2b7b73f52d60d7cb61be5c8ab8f2367a5ef2480be726f639732b29d9b36",
+    "B133.md": "657a629977c5f5706a27d7a973575fa75de4536c7caef258bb81353e37849895",
+    "INDEX-B104.md": "7ad60a1f4f71872658d4a5290b3994f8670d0853aeca72e81620e28cf049a4cf",
+    "affectation.mjs": "d528cd9e1682e07d430f8b792fd546f3221635f6472ed700af9a3d125f3d2219",
+    "consolidation.mjs": "86ddc1be91fdee8e13a86cc84108efc855299a5b222de2e51997274f794dde95",
+    "controle-abduction.mjs": "ecc5ac3be7be946b2f41a7d45449260ac8c8966fce7a0812eadaa836267c249a",
+    "controle-affectation.mjs": "a3ed7174a10661a50bc96978d4dd70bb8732524bec2ccd4aa5225e0eb2e23b12",
+    "controle-domaine-contrat.mjs": "74cbfdaf5f4e5f6bbf750835d73a0b510e88dcae8e419a5730b6f4a9a6d8757a",
+    "controle-domaine.mjs": "4976b7a1c79fe815bb5183e1aa167ecc9d0b3afc51a49747a666d1a55e91d0da",
+    "controle-gi01-recherche.mjs": "22438c149d5fc2c81791ce599542fdabfb1c0310f1b4b567adf1c02074493ae7",
+    "controle-gi01.mjs": "7ce9c1d0044189cf028d5e7021eb4ff84a893267bfb5d1f051cb0cf69241d062",
+    "controle-gi03.mjs": "4f79f97cb4a74ac09cd9e108737656567ff6fb63b7fb22c9d9fbef19cf67d926",
+    "controle-predicat.mjs": "cf9d3f55427baa3c528011f412bab338df3df8c749916beee2ae0d165cdf1383",
+    "controle-prefixe.mjs": "f39f5ac95dc5ec18bb5d9fea49d2cf0c473acf37ed49284b1a60357db63f4c0d",
+    "couplage.mjs": "a85caa8449e7f2d3924c084a099e5b4b86d54c52910a275e1f63a574ddf20b2e",
+    "domaine-contrat.mjs": "808dd28f2776b25605f6b745a3c26ee2dd843a708556add7dcbfa97cbf812a2e",
+    "domaine-resultats.json": "18216a8897277315bb8f8f8357f9bb6ea34ac0495fe1c52ebd57f9702a0a0f9c",
+    "domaine.mjs": "666fbf7ecf9fa806fe3d4cfe8c91c40cf68526dac0acd52736486a6f25712de2",
+    "gi01-matrice.json": "c210c6d914f6ab50e5fe29329f740c0548f675fdcd03f1aced1e533a8d9ab633",
+    "gi01.mjs": "56e0fb31975776afcae4821f146f22a61115cb29a7f1937f32f6fc53bf960d22",
+    "predicat-horn.mjs": "4448ca11e682b7c6c5a6ec419d7cdf6940b600687cdbc28ea9781f7539d06e15",
+    "prefixe.mjs": "b74c9428a055b7fe927da1ab4ed62c3dfb1e39af61797ce8f6cb60a945b1dc03",
+    "strates.mjs": "6b21ca69c1f8b6635aadcecb8e11987513f86c52f74c53b968ce70520e0b5d57",
+    "trajectoire.mjs": "2d17c2c5284c20781b4bfe72c9d0c13076b01104641494de16a39d280f784d00"
+  },
+  "runs": [
+    {
+      "command": "node consolidation.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "questions": 443,
+        "translated": 47,
+        "remaining": 396,
+        "groups": 31,
+        "profiles": 69
+      }
+    },
+    {
+      "command": "node controle-gi01.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "circuits": {
+          "functions": 31,
+          "byVariables": {
+            "0": 2,
+            "1": 3,
+            "2": 6,
+            "3": 20
+          },
+          "calls": 400,
+          "queries": 192,
+          "renamings": 137,
+          "budgetCuts": 69,
+          "invalidInputs": 5,
+          "minimumCardinalityCounterexample": true
+        },
+        "determinants": {
+          "cases": 5054,
+          "familyMemberships": 37477,
+          "inconsistent": 960,
+          "budgetCuts": 3,
+          "invalidInputs": 4,
+          "exhaustive": "Every binary table with 0..3 rows and 0..3 attributes, every binary target column, every subset for compact-family semantics"
+        },
+        "stable": {
+          "exhaustiveThroughSize2": 18,
+          "size3FixedSideProfiles": 648,
+          "independentRenamings": 36,
+          "size4Examples": 48,
+          "budgetCuts": 2,
+          "invalidInputs": 3,
+          "size3Scope": "All 216 strict profiles on the receiving side, for each of three fixed proposer profiles; not the full size-3 product"
+        },
+        "limits": {
+          "positiveRuleLines": 83,
+          "reachabilityGraphs": 16,
+          "nestedPairs": 81,
+          "sparseComplementCounterexample": true,
+          "interruptedGrowthBudgets": 9,
+          "finiteGrowthBoundary": true,
+          "anonymousChoiceCounterexample": true,
+          "jointCompatibilityCounterexample": true,
+          "nonmonotoneMinimalityCounterexample": true,
+          "preferredExtensionCounterexample": true,
+          "coarsestPartitionCounterexample": true,
+          "contranominalSubsets": 511,
+          "proofStatus": "Finite witnesses support but do not replace B123 proofs"
+        },
+        "catalogue": {
+          "contracts": 46,
+          "decision": 2,
+          "family": 5,
+          "relation": 5,
+          "witness": 34,
+          "fullCataloguePromotions": 0,
+          "sources": [
+            "INDEX-B104.md#GI01",
+            "sorties.txt",
+            "gi01-matrice.json"
+          ]
+        }
+      }
+    },
+    {
+      "command": "node controle-gi01-recherche.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "suite": "gi01-recherche",
+        "functions": 278,
+        "queries": 5356,
+        "unknowns": 1096,
+        "partialFamilies": 1574,
+        "negativeCertificates": 16,
+        "renaming": 1,
+        "largeFamily": 256,
+        "invalid": 9
+      }
+    },
+    {
+      "command": "node controle-domaine-contrat.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "closure": {
+          "cases": 5054,
+          "emptyObjects": 15,
+          "emptyAttributes": 4,
+          "monotonicityPairs": 4365,
+          "restrictedDisagreements": 1509,
+          "invalidInputs": 3
+        },
+        "relation": {
+          "cases": 6811,
+          "emptyRelations": 125,
+          "emptyKeys": 1803,
+          "duplicateKeys": 1645,
+          "polarityDisagreements": 1418,
+          "sourceSplits": 1,
+          "invalidInputs": 3
+        },
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-domaine.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "closure": {
+          "cases": 5054,
+          "monotonicityPairs": 16609,
+          "emptyObjects": 15,
+          "emptyAttributes": 4
+        },
+        "relation": {
+          "cases": 6741,
+          "disagreements": 0,
+          "sourceSplits": 9,
+          "invalidInputs": 2,
+          "catalogueCases": 6732
+        },
+        "relationRuleCount": 106,
+        "closureRuleCount": 32,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-affectation.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "q02": {
+          "matrices": 26,
+          "injections": 13,
+          "ambiguous": 2,
+          "impossible": 15,
+          "emptyRefused": 5,
+          "jointCounterexample": true,
+          "unequalStableRefused": true
+        },
+        "boundary": {
+          "matrices": 689,
+          "empty": 7,
+          "residual": 362,
+          "witnesses": 315
+        },
+        "stable": {
+          "profiles": 18,
+          "stableMatchings": 20,
+          "budgetInterrupted": true,
+          "tieRefused": true,
+          "costOptimumUnstable": true
+        },
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-predicat.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "construction": {
+          "theories": 2222,
+          "masks": 4598,
+          "monotoneChecks": 8266,
+          "circuitAgrees": 4598
+        },
+        "composition": {
+          "conflicts": 2222,
+          "retractions": 2222,
+          "budgetInterrupted": 1,
+          "cardinalityGap": true,
+          "nonmonotoneGap": true,
+          "circuitHeavierThanDirect": true
+        },
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-abduction.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "theories": 2711,
+        "masks": 4832,
+        "orderedPairs": 7579,
+        "impossible": 2119,
+        "empty": 398,
+        "multipleMinima": 5,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-gi03.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "contracts": 20,
+        "collisions": 20,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-prefixe.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "queries": 576,
+        "comparisonsWithSic": 0,
+        "sic": false,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-prefixe.mjs --sic",
+      "node": "v24.22.3",
+      "exitCode": 0,
+      "result": {
+        "queries": 576,
+        "comparisonsWithSic": 1152,
+        "sic": true,
+        "promotionIntegrale": 0
+      }
+    }
+  ]
+}
