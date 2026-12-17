@@ -28,6 +28,7 @@ const truth=range(256).filter(f=>masks.every(x=>masks.every(y=>
 assert.equal(truth.length,20)
 const bits=m=>range(3).filter(i=>m&(1<<i))
 const merge=xs=>[...xs].reduce((m,i)=>m|(1<<i),0)
+export {truth,masks,le,bits,merge,range}
 let functions=0
 for(const a of truth) for(const b of truth) for(const c of truth) {
   const f=m=>((a>>m)&1)+2*((b>>m)&1)+4*((c>>m)&1)
