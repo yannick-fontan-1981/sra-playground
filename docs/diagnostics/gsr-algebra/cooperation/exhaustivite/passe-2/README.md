@@ -1,5 +1,7 @@
 # Seconde passe · Que manque-t-il encore au catalogue symbolique ?
 
+**[Troisième passe · 443 questions proposées](../passe-3/README.md)** · [Catalogue consolidé](../passe-3/CATALOGUE.md) · [Expérience d’invention](../passe-3/INVENTION.md)
+
 **376 questions proposées** après confrontation à 102 cas. Les 267 questions initiales et les 55 propositions de [la première passe](../README.md) restent distinctes des 54 obligations supplémentaires de cette passe. Les 36 précisions et les 12 réemplois de cette passe n’augmentent pas ce total.
 
 [Étudier un cas qui combine les cinq domaines](CAS-CROISE.md) · [Parcourir le catalogue consolidé](CATALOGUE.md) · [Cinq cas de départ](PROTOCOLE.md) · [Décisions de classement](ARBITRAGES.md) · [40 repères documentaires](LECTURES.md)
