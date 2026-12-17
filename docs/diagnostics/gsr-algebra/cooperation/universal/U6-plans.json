@@ -1,0 +1,188 @@
+[
+  {
+    "code": "DIM3",
+    "tasks": 128,
+    "reachable": 104,
+    "rows": {
+      "flat": {
+        "planned": 16,
+        "success": 0,
+        "wrong": 16,
+        "examined": 784
+      },
+      "table": {
+        "planned": 94,
+        "success": 94,
+        "wrong": 0,
+        "examined": 1159
+      },
+      "machine": {
+        "planned": 104,
+        "success": 104,
+        "wrong": 0,
+        "examined": 1233
+      },
+      "available": {
+        "planned": 104,
+        "success": 104,
+        "wrong": 0,
+        "examined": 1233
+      }
+    }
+  },
+  {
+    "code": "DIM2",
+    "tasks": 128,
+    "reachable": 60,
+    "rows": {
+      "flat": {
+        "planned": 16,
+        "success": 3,
+        "wrong": 13,
+        "examined": 784
+      },
+      "table": {
+        "planned": 58,
+        "success": 58,
+        "wrong": 0,
+        "examined": 1003
+      },
+      "machine": {
+        "planned": 0,
+        "success": 0,
+        "wrong": 0,
+        "examined": 256
+      },
+      "available": {
+        "planned": 58,
+        "success": 58,
+        "wrong": 0,
+        "examined": 1003
+      }
+    }
+  },
+  {
+    "code": "DIMS",
+    "tasks": 128,
+    "reachable": 60,
+    "rows": {
+      "flat": {
+        "planned": 16,
+        "success": 3,
+        "wrong": 13,
+        "examined": 784
+      },
+      "table": {
+        "planned": 60,
+        "success": 60,
+        "wrong": 0,
+        "examined": 1017
+      },
+      "machine": {
+        "planned": 0,
+        "success": 0,
+        "wrong": 0,
+        "examined": 256
+      },
+      "available": {
+        "planned": 60,
+        "success": 60,
+        "wrong": 0,
+        "examined": 1017
+      }
+    }
+  },
+  {
+    "code": "HDLE",
+    "tasks": 128,
+    "reachable": 16,
+    "rows": {
+      "flat": {
+        "planned": 16,
+        "success": 16,
+        "wrong": 0,
+        "examined": 784
+      },
+      "table": {
+        "planned": 10,
+        "success": 10,
+        "wrong": 0,
+        "examined": 523
+      },
+      "machine": {
+        "planned": 16,
+        "success": 16,
+        "wrong": 0,
+        "examined": 784
+      },
+      "available": {
+        "planned": 16,
+        "success": 16,
+        "wrong": 0,
+        "examined": 784
+      }
+    }
+  },
+  {
+    "code": "SS12",
+    "tasks": 128,
+    "reachable": 16,
+    "rows": {
+      "flat": {
+        "planned": 128,
+        "success": 16,
+        "wrong": 112,
+        "examined": 1344
+      },
+      "table": {
+        "planned": 11,
+        "success": 11,
+        "wrong": 0,
+        "examined": 532
+      },
+      "machine": {
+        "planned": 16,
+        "success": 16,
+        "wrong": 0,
+        "examined": 784
+      },
+      "available": {
+        "planned": 16,
+        "success": 16,
+        "wrong": 0,
+        "examined": 784
+      }
+    }
+  },
+  {
+    "code": "SS18",
+    "tasks": 128,
+    "reachable": 16,
+    "rows": {
+      "flat": {
+        "planned": 128,
+        "success": 16,
+        "wrong": 112,
+        "examined": 1344
+      },
+      "table": {
+        "planned": 11,
+        "success": 11,
+        "wrong": 0,
+        "examined": 532
+      },
+      "machine": {
+        "planned": 16,
+        "success": 16,
+        "wrong": 0,
+        "examined": 784
+      },
+      "available": {
+        "planned": 16,
+        "success": 16,
+        "wrong": 0,
+        "examined": 784
+      }
+    }
+  }
+]

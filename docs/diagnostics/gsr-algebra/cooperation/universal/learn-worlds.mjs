@@ -11,7 +11,7 @@ import { createSs18Backend } from '../../../../../src/games/sinking-star-ss18.ts
 import { factorHistories } from '../../../../../src/sic/algebra/factoring.ts';
 import { discoverBehavior, simulate } from '../../../../../src/sic/algebra/behavior.ts';
 
-const codes = {
+export const codes = {
   DIM3: createDim3Backend,
   DIM2: createDim2Backend,
   DIMS: createDimsBackend,
@@ -19,7 +19,7 @@ const codes = {
   SS12: createSs12Backend,
   SS18: createSs18Backend,
 };
-const inputs = ['2', '5'];
+export const inputs = ['2', '5'];
 function blackBox(code) {
   const factory = codes[code];
   let serial = 0;
@@ -44,7 +44,7 @@ function blackBox(code) {
     return { receipt: 'observation-' + ++serial, outputs };
   };
 }
-export function learn(code) {
+export function fit(code) {
   const experiment = blackBox(code),
     prefixes = new Set(),
     history = [];
@@ -64,6 +64,11 @@ export function learn(code) {
   });
   const factors = factorHistories(history, 4, 100000);
   assert.equal(factors.status, 'complete');
+  return { experiment, prefixes, history, models, factors };
+}
+
+export function learn(code) {
+  const { experiment, prefixes, models, factors } = fit(code);
   const test = 9;
   const examples = [];
   for (let n = 0; n < 2 ** test; n++) {

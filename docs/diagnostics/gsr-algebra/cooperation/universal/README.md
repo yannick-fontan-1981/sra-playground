@@ -103,3 +103,20 @@ Pour chaque couple charge et cible compatible, on remonte les poussées possible
 Les coûts ci-dessus concernent le plan seul. Sur L2 on passe de 3 270 états développés à 1 734 à largeur égale. Sur L1 le plan isolé coûte trois gestes de plus. Le lecteur SIC depuis L1 affiche [15 puis 44](dim3-l2.png) puis [50 commandes supplémentaires](dim3-l3.png), soit 109 pour trois niveaux. Le contrôle chronologique avec réflexion donne 109 et le changement combiné de palette et de commandes 107. Aucune généralisation à un jeu inédit n’en découle.
 
 Le contrat conserve les seuils L1 et ajoute L2 et L3. Les maxima sont 44 et 50 gestes, avec au moins 16 et 37 continuations. Sur les images rejouées, cinq puis quatre passages sur un support doivent être constatés, dont au moins quatre en continuité sur chaque niveau. Le dernier demande aussi quatre paires de poussées liées. Un plan trouvé en simulation ne suffit jamais à passer ces contrôles.
+
+### Des prévisions aux décisions
+
+[Plans vérifiés sur six jeux](U6-plans.json). Pour reproduire, exécuter `node docs/diagnostics/gsr-algebra/cooperation/universal/plan-worlds.mjs resultat.json`. On prend 16 préfixes de longueur neuf absents de l’apprentissage par jeu. Pour chacun des huit motifs de trois changements ou immobilités, on gèle les plans avant d’énumérer les huit suites de commandes effectivement disponibles. Les préfixes sont réservés à l’intérieur de jeux connus. La sortie est binaire et l’alphabet contient deux commandes. Les plans sont mesurés sur une interrogation du jeu réinitialisé. Le jeu ne fournit ni la cible ni un crédit pour ce test.
+
+| Modèle | Réussis sur 272 réalisables | Faux plans | Sans proposition sur 768 demandes |
+| --- | ---: | ---: | ---: |
+| Réponse initiale de chaque commande | 54 | 266 | 448 |
+| Historiques séparés | 244 | 0 | 524 |
+| Automate unique | 152 | 0 | 616 |
+| Automate si disponible puis historiques séparés | 270 | 0 | 498 |
+
+Les deux cas faisables sans proposition viennent de DIM2. 496 demandes sont impossibles dans cette expérience. On utilise la recherche conditionnelle existante pour exiger une branche sûre par retour prévu. Dans l’épreuve à deux phases cachées, la première lecture permet de conclure ou impose d’avancer puis de relire. L’horizon de deux gestes est insuffisant. La prévision seule ne constitue jamais un reçu.
+
+Dans le cycle appris, les scores du parcours avec une lecture de trop sont −1, +5, +5, +5, +5. L’omission et le remplacement gardent le même préfixe. L’interaction de deux gestes vaut la somme de leurs contributions individuelles moins la contribution de leur retrait simultané, soit +6 pour deux préparations conjointes et −4 pour deux préparations substituables dans l’autre exercice. Une réponse absente laisse le score inconnu.
+
+**Registre après ces essais** · 151 lignes ont au moins un aspect exercé contre 138 avant les essais de séquences. 116 restent sans essai. 32 contrôles passent. La planification par automates reste au laboratoire. L’étape suivante va diagnostiquer les échecs de modèle, éprouver l’analogie entre univers et mesurer qui décide réellement.

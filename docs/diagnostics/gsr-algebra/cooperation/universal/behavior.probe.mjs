@@ -4,7 +4,7 @@ import { factorHistories } from '../../../../../src/sic/algebra/factoring.ts';
 import { distinguish } from '../../../../../src/sic/algebra/inquiry.ts';
 const inputs = ['advance', 'view'];
 const effort = { depth: 5, states: 8, experiments: 150, actions: 800, work: 10000 };
-function blackBox() {
+export function blackBox() {
   let runs = 0;
   return (word) => {
     let value = 0;
