@@ -1,6 +1,6 @@
 // B32. Adaptation de l'alignement B26 à des familles de groupes.
 // Les noms de contexte sont des variables de règle, jamais des données.
-export function chains(scope='c'){
+export function chains(scope='c',prefix=''){
   return [[
     'Nonempty @ g,Member @ g x',
     'Previous @ g y,Less @ g x y',
@@ -10,7 +10,7 @@ export function chains(scope='c'){
     'First @ g x,Member @ g x,!Previous @ g x',
     'Last @ g x,Member @ g x,!Following @ g x',
     'Step @ g x y,Less @ g x y,!Between @ g x y'
-  ]].map(layer=>layer.map(line=>line.replaceAll('@',scope)))
+  ]].map(layer=>layer.map(line=>line.replaceAll('@',scope).replace(/(^|,)(!?)/g,'$1$2'+prefix)))
 }
 
 export function compare(scope='c'){
