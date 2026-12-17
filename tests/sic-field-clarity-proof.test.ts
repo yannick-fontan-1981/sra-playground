@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -22,7 +23,7 @@ const folder = mkdtempSync(join(tmpdir(), 'sic-field-clarity-'));
 let replay: any;
 try {
   const destination = join(folder, 'replay.json');
-  execFileSync(process.execPath, [new URL('../scripts/sic-ft09-clarity-prefix-review.mjs', import.meta.url).pathname, destination],
+  execFileSync(process.execPath, [fileURLToPath(new URL('../scripts/sic-ft09-clarity-prefix-review.mjs', import.meta.url)), destination],
     { cwd: new URL('..', import.meta.url), stdio: 'pipe' });
   replay = JSON.parse(readFileSync(destination, 'utf8'));
 } finally { rmSync(folder, { recursive: true, force: true }); }

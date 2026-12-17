@@ -1,3 +1,4 @@
+import { solveParity } from './algebra/binary.ts';
 import { acceptsConstraint, fieldConstraints, type ConstraintTable, type MeasuredField } from '../logos-engine/v6-field-constraints.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -102,32 +103,10 @@ export function solveBinaryField(field: BinaryField, retainComparison?: (value: 
     for (const [i, footprint] of footprints.entries()) if (footprint.has(address)) row |= variables[i]!;
     return [row];
   });
-  const pivots = new Map<number, number>();
-  for (const [i, bit] of variables.entries()) {
-    const rank = pivots.size;
-    const pivot = rows.findIndex((row, rowIndex) => rowIndex >= rank && !!(row & bit));
-    if (pivot < 0) continue;
-    [rows[rank], rows[pivot]] = [rows[pivot]!, rows[rank]!];
-    for (const [j, row] of rows.entries()) if (j !== rank && (row & bit)) rows[j] = row ^ rows[rank]!;
-    pivots.set(i, rank);
-  }
-  if (rows.some(row => row === rhs)) return null;
-  const free = variables.filter((_, i) => !pivots.has(i));
-  let best: Control[] | null = null;
-  const completions = free.length <= 10 ? 2 ** free.length : 1;
-  const comparedClickCounts: number[] = [];
-  for (let assignment = 0; assignment < completions; assignment++) {
-    let result = free.reduce((mask, bit, i) => (assignment & (1 << i)) ? mask | bit : mask, 0n);
-    for (const [i, row] of pivots) {
-      let parity = Boolean(rows[row]! & rhs);
-      for (const bit of free) if (rows[row]! & result & bit) parity = !parity;
-      if (parity) result |= variables[i]!;
-    }
-    const moves = controls.filter((_, i) => result & variables[i]!);
-    if (retainComparison) comparedClickCounts.push(moves.length);
-    if (!best || moves.length < best.length) best = moves;
-  }
-  if (best) retainComparison?.({ freeDimensions: free.length, assignmentsCompared: completions,
-    selectedClicks: best.length, comparedClickCounts });
-  return best;
+  const result = solveParity(controls, rows);
+  if (!result) return null;
+  const {solution, freeDimensions, comparisons} = result;
+  retainComparison?.({ freeDimensions, assignmentsCompared: comparisons.length,
+    selectedClicks: solution.length, comparedClickCounts: comparisons });
+  return solution;
 }
