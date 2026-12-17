@@ -4,12 +4,7 @@ import {camera} from './camera.mjs'
 import {challenge} from './boucles.mjs'
 import {learnFrames} from './capteurs.mjs'
 
-const corpus=[
-  ...[3,6,10,13,16,17].map(width=>['cycle2',width===10?17:7,'anneau',width,'standard']),
-  ['cycle3',7,'anneau',9,'standard'],
-  ['cycle2',5,'tore',10,'standard'],
-  ['cycle2',7,'anneau',11,'pulse']
-]
+import {corpus} from './delais.mjs'
 function inspect([family,p,shape,width,variant],swap){
   const w=universe(family,p,shape,swap,variant,width)
   const {run,render}=camera(w,p,shape,swap)
