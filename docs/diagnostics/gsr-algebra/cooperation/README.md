@@ -1,5 +1,7 @@
 # Comment faire coopérer mémoire, planification, invention et métacognition
 
+**[E0–E9 · Étendre le catalogue théorique des 267 capacités](exhaustivite/README.md)**
+
 **[Plan prioritaire U0–U9 · Moteur symbolique universel](MOTEUR-UNIVERSEL.md)** · Les lots C ci-dessous documentent les travaux antérieurs.
 
 [Résultats des lots C0 et C1 sur six jeux, avec vérification de SS17 L1](C0-C1.md)
