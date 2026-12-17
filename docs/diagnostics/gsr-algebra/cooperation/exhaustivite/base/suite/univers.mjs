@@ -42,7 +42,10 @@ export function universe(family,p,shape,swap=0,variant='standard',width=1) {
       return [u,mod(v+Number(point[0]===p-2),q)]
     }
   }
-  if(width>1){
+  if(variant==='pulse'){
+    const [f,g]=modes
+    modes.splice(0,modes.length,...Array.from({length:width+1},(_,i)=>i===width?g:f))
+  }else if(width>1){
     const groups=modes.flatMap(f=>Array(width).fill(f))
     if(variant==='irregulier')groups.pop()
     modes.splice(0,modes.length,...groups)

@@ -10,7 +10,7 @@ const sensor=program([
    'Contrast i,Pix t i x,Pix t i y,!Eq x y'],
   ['Ignore i,Change i,!Contrast i']
 ])
-export function learnFrames(run,depth,repetitions=0){
+export function prepare(run){
   const samples=words(['0','1'],2).map(w=>run(w.join('')))
   const base=samples[0][0].flat(),values=new Set(base),pix=[]
   for(const trace of samples)trace.forEach((frame,t)=>{
@@ -23,6 +23,10 @@ export function learnFrames(run,depth,repetitions=0){
   // Garder aussi les positions encore jamais modifiées.
   const encode=frame=>JSON.stringify(frame.flat().filter((_,i)=>!ignored.has(i)))
   const lab=laboratory(raw=>run(raw).map(encode))
+  return {lab,encode,ignored:ignored.size}
+}
+export function learnFrames(run,depth,repetitions=0){
+  const {lab,encode,ignored}=prepare(run)
   const before=infer(lab.peek)
   const extra=[]
   for(let n=depth;n<=repetitions;n++)for(const a of ['x','y'])for(const b of ['x','y'])
@@ -30,5 +34,5 @@ export function learnFrames(run,depth,repetitions=0){
   const {model,corrections}=audit(lab.peek,before,depth,extra)
   const solution=synthesize(model,11)
   return {encode,before,model,corrections,word:solution.word,
-    ignored:ignored.size,commands:lab.cost().commands+8}
+    ignored,commands:lab.cost().commands+8}
 }
