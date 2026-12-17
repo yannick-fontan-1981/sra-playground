@@ -22,7 +22,7 @@ export const codes = {
   SS18: createSs18Backend,
 };
 export const inputs = ['2', '5'];
-function blackBox(code) {
+export function blackBox(code) {
   const factory = codes[code];
   let serial = 0;
   return (word) => {
