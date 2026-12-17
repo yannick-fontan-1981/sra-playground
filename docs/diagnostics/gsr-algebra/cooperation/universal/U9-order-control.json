@@ -1,0 +1,5876 @@
+{
+  "best": [
+    "unequal",
+    "blind"
+  ],
+  "validationScores": [
+    {
+      "blind": 4,
+      "surface": 4,
+      "overlap": 4,
+      "competing": 4,
+      "activity": 6,
+      "contrast": 4,
+      "unequal": 8,
+      "size": 6
+    },
+    {
+      "blind": 4,
+      "surface": 1,
+      "overlap": 4,
+      "competing": 4,
+      "activity": 4,
+      "contrast": 4,
+      "unequal": 4,
+      "size": 4
+    }
+  ],
+  "records": 190,
+  "rows": [
+    {
+      "code": "SB26",
+      "family": "outside",
+      "commands": 128,
+      "skipped": 0,
+      "starts": 0,
+      "variable": 0,
+      "counts": {},
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 28,
+      "sensitivity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "narrow": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "FUIT",
+      "family": "outside",
+      "commands": 120,
+      "skipped": 0,
+      "starts": 1,
+      "variable": 1,
+      "counts": {
+        "generic": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "blind": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "surface": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "cases": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 1520,
+          "lookups": 6,
+          "advice": 1,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "methods": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 1140,
+          "lookups": 6,
+          "advice": 1,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "joint": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 1520,
+          "lookups": 6,
+          "advice": 1,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "permuted": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 1520,
+          "lookups": 6,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "local": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "controlled": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "shuffled": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "narrow": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "EVAS",
+      "family": "outside",
+      "commands": 312,
+      "skipped": 0,
+      "starts": 1,
+      "variable": 1,
+      "counts": {
+        "generic": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "blind": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "surface": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 944,
+          "lookups": 4,
+          "advice": 1,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 760,
+          "lookups": 4,
+          "advice": 1,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "joint": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 944,
+          "lookups": 4,
+          "advice": 1,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "permuted": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 944,
+          "lookups": 4,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "local": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "controlled": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "shuffled": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 28,
+      "sensitivity": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "narrow": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "SNAR",
+      "family": "outside",
+      "commands": 400,
+      "skipped": 0,
+      "starts": 5,
+      "variable": 3,
+      "counts": {
+        "generic": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            3
+          ]
+        },
+        "blind": {
+          "issued": 6,
+          "correct": 3,
+          "changed": 3,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            3
+          ]
+        },
+        "surface": {
+          "issued": 6,
+          "correct": 2,
+          "changed": 6,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            2
+          ]
+        },
+        "cases": {
+          "issued": 6,
+          "correct": 2,
+          "changed": 6,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 6912,
+          "lookups": 24,
+          "advice": 0,
+          "goals": [
+            0,
+            2
+          ]
+        },
+        "methods": {
+          "issued": 6,
+          "correct": 2,
+          "changed": 6,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 4560,
+          "lookups": 24,
+          "advice": 4,
+          "goals": [
+            0,
+            2
+          ]
+        },
+        "joint": {
+          "issued": 6,
+          "correct": 5,
+          "changed": 6,
+          "helped": 2,
+          "harmed": 1,
+          "cost": 9192,
+          "lookups": 24,
+          "advice": 3,
+          "goals": [
+            2,
+            3
+          ]
+        },
+        "permuted": {
+          "issued": 6,
+          "correct": 5,
+          "changed": 6,
+          "helped": 2,
+          "harmed": 1,
+          "cost": 8432,
+          "lookups": 24,
+          "advice": 3,
+          "goals": [
+            2,
+            3
+          ]
+        },
+        "local": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            3
+          ]
+        },
+        "controlled": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            3
+          ]
+        },
+        "shuffled": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            3
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "narrow": [
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "strongSelected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "ETAG",
+      "family": "outside",
+      "commands": 208,
+      "skipped": 0,
+      "starts": 4,
+      "variable": 4,
+      "counts": {
+        "generic": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            2
+          ]
+        },
+        "blind": {
+          "issued": 8,
+          "correct": 4,
+          "changed": 3,
+          "helped": 1,
+          "harmed": 2,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "surface": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 8,
+          "helped": 2,
+          "harmed": 4,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            1
+          ]
+        },
+        "cases": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 8,
+          "helped": 2,
+          "harmed": 4,
+          "cost": 6336,
+          "lookups": 22,
+          "advice": 0,
+          "goals": [
+            2,
+            1
+          ]
+        },
+        "methods": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 8,
+          "helped": 2,
+          "harmed": 4,
+          "cost": 4180,
+          "lookups": 22,
+          "advice": 8,
+          "goals": [
+            2,
+            1
+          ]
+        },
+        "joint": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 7,
+          "helped": 2,
+          "harmed": 2,
+          "cost": 8616,
+          "lookups": 22,
+          "advice": 4,
+          "goals": [
+            3,
+            2
+          ]
+        },
+        "permuted": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 7,
+          "helped": 2,
+          "harmed": 2,
+          "cost": 8616,
+          "lookups": 22,
+          "advice": 4,
+          "goals": [
+            3,
+            2
+          ]
+        },
+        "local": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            2
+          ]
+        },
+        "controlled": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            2
+          ]
+        },
+        "shuffled": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            2
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "calibrationPairs": 6,
+      "sensitivity": [
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          6
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          6,
+          6,
+          6
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          6
+        ]
+      ],
+      "narrow": [
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "strongSelected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "SK48",
+      "family": "outside",
+      "commands": 164,
+      "skipped": 0,
+      "starts": 3,
+      "variable": 2,
+      "counts": {
+        "generic": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "blind": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "surface": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 3788,
+          "lookups": 14,
+          "advice": 1,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 3,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 2660,
+          "lookups": 14,
+          "advice": 2,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "joint": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 3,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 5308,
+          "lookups": 14,
+          "advice": 2,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "permuted": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 5308,
+          "lookups": 14,
+          "advice": 1,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "local": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "controlled": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "shuffled": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 6,
+      "sensitivity": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "narrow": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "strongSelected": {
+        "local": "contrast",
+        "controlled": "contrast",
+        "shuffled": "contrast"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "LF52",
+      "family": "outside",
+      "commands": 76,
+      "skipped": 0,
+      "starts": 1,
+      "variable": 0,
+      "counts": {},
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 6,
+      "sensitivity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "narrow": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "AR25",
+      "family": "outside",
+      "commands": 400,
+      "skipped": 0,
+      "starts": 5,
+      "variable": 0,
+      "counts": {},
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "narrow": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "CGWL",
+      "family": "outside",
+      "commands": 330,
+      "skipped": 0,
+      "starts": 4,
+      "variable": 0,
+      "counts": {},
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "narrow": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "WEAV",
+      "family": "outside",
+      "commands": 120,
+      "skipped": 0,
+      "starts": 2,
+      "variable": 2,
+      "counts": {
+        "generic": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            2
+          ]
+        },
+        "blind": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            2
+          ]
+        },
+        "surface": {
+          "issued": 4,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "cases": {
+          "issued": 4,
+          "correct": 4,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 3040,
+          "lookups": 12,
+          "advice": 2,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "methods": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 4,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 2280,
+          "lookups": 12,
+          "advice": 2,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "joint": {
+          "issued": 4,
+          "correct": 4,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 3040,
+          "lookups": 12,
+          "advice": 2,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "permuted": {
+          "issued": 4,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 3040,
+          "lookups": 12,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "local": {
+          "issued": 4,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "controlled": {
+          "issued": 4,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "shuffled": {
+          "issued": 4,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 6,
+      "sensitivity": [
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "narrow": [
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "HANO",
+      "family": "outside",
+      "commands": 312,
+      "skipped": 0,
+      "starts": 1,
+      "variable": 1,
+      "counts": {
+        "generic": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            1
+          ]
+        },
+        "blind": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            1
+          ]
+        },
+        "surface": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 2268,
+          "lookups": 8,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 2,
+          "correct": 0,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 1520,
+          "lookups": 8,
+          "advice": 1,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "joint": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 1,
+          "cost": 3028,
+          "lookups": 8,
+          "advice": 1,
+          "goals": [
+            0,
+            1
+          ]
+        },
+        "permuted": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 1,
+          "cost": 3028,
+          "lookups": 8,
+          "advice": 1,
+          "goals": [
+            0,
+            1
+          ]
+        },
+        "local": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "controlled": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 2268,
+          "lookups": 8,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "shuffled": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "cases",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 28,
+      "sensitivity": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "narrow": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "strongSelected": {
+        "local": "activity",
+        "controlled": "activity",
+        "shuffled": "activity"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "DC22",
+      "family": "outside",
+      "commands": 208,
+      "skipped": 0,
+      "starts": 4,
+      "variable": 4,
+      "counts": {
+        "generic": {
+          "issued": 8,
+          "correct": 4,
+          "changed": 6,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            4,
+            0
+          ]
+        },
+        "blind": {
+          "issued": 8,
+          "correct": 4,
+          "changed": 4,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            4,
+            0
+          ]
+        },
+        "surface": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 4464,
+          "lookups": 16,
+          "advice": 0,
+          "goals": [
+            3,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 8,
+          "helped": 2,
+          "harmed": 0,
+          "cost": 3040,
+          "lookups": 16,
+          "advice": 4,
+          "goals": [
+            4,
+            1
+          ]
+        },
+        "joint": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 4464,
+          "lookups": 16,
+          "advice": 0,
+          "goals": [
+            3,
+            0
+          ]
+        },
+        "permuted": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 4464,
+          "lookups": 16,
+          "advice": 0,
+          "goals": [
+            3,
+            0
+          ]
+        },
+        "local": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            0
+          ]
+        },
+        "controlled": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            0
+          ]
+        },
+        "shuffled": {
+          "issued": 8,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            0
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 6,
+      "sensitivity": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "narrow": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "GRAV",
+      "family": "outside",
+      "commands": 172,
+      "skipped": 3,
+      "starts": 2,
+      "variable": 0,
+      "counts": {},
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 0,
+      "sensitivity": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "narrow": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "SIGN",
+      "family": "outside",
+      "commands": 190,
+      "skipped": 0,
+      "starts": 2,
+      "variable": 2,
+      "counts": {
+        "generic": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 4,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "blind": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "surface": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 3040,
+          "lookups": 12,
+          "advice": 2,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 4,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 2280,
+          "lookups": 12,
+          "advice": 2,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "joint": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 3040,
+          "lookups": 12,
+          "advice": 2,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "permuted": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 3040,
+          "lookups": 12,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "local": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "controlled": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        },
+        "shuffled": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            0
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "narrow": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "GABA",
+      "family": "outside",
+      "commands": 260,
+      "skipped": 0,
+      "starts": 3,
+      "variable": 3,
+      "counts": {
+        "generic": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "blind": {
+          "issued": 6,
+          "correct": 3,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            2
+          ]
+        },
+        "surface": {
+          "issued": 6,
+          "correct": 2,
+          "changed": 4,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "cases": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 1,
+          "cost": 4560,
+          "lookups": 18,
+          "advice": 3,
+          "goals": [
+            3,
+            1
+          ]
+        },
+        "methods": {
+          "issued": 6,
+          "correct": 5,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 3420,
+          "lookups": 18,
+          "advice": 3,
+          "goals": [
+            3,
+            2
+          ]
+        },
+        "joint": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 1,
+          "cost": 4940,
+          "lookups": 18,
+          "advice": 3,
+          "goals": [
+            3,
+            1
+          ]
+        },
+        "permuted": {
+          "issued": 6,
+          "correct": 2,
+          "changed": 4,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 4940,
+          "lookups": 18,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "local": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        },
+        "controlled": {
+          "issued": 6,
+          "correct": 5,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 3420,
+          "lookups": 18,
+          "advice": 3,
+          "goals": [
+            3,
+            2
+          ]
+        },
+        "shuffled": {
+          "issued": 6,
+          "correct": 4,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            2
+          ]
+        }
+      },
+      "witnesses": {
+        "true": {
+          "source": "1865e0920a1f255d5b2f451ae24e5af17fbe92e663acb05f1bbe9523fbdc56cc",
+          "goal": false,
+          "used": "methods",
+          "donors": [
+            "2cd56f8015579ce7b872642ce1d3661d1c50e4e1df24813a18e6cfed30905464",
+            "0156536e6a156c05e6315b45cd894b04586c9867c9b51d7d993f7a62133a3d6a"
+          ],
+          "tested": "[\"8cbc76335262a54952742d1d7ec7cb43edc0766b1d9f61f8acc597e3fdc8006a\",\"9f99f3630b6efd6f8c566511938568d53e4f73484cc20ca3bbeaab1a07d65863\"]",
+          "receipt": "cd48b5632e296c85e4c18dc4a972830b7881a31e0a3052f6c57357ccdaffcf69",
+          "observed": false,
+          "without": "[\"02ff9ef41225d70a865761db46ac7e753aae3f27c754714490e95a5f3254debc\",\"3972902a5dc22528eba077875e03aa762f7069c39365896d2370b40fbd79dde1\"]",
+          "withoutReceipt": "0dea9dd29c7f772ca026972e199d76d64dc63da382322d1cabc3855e7fb0aa2f"
+        }
+      },
+      "selected": {
+        "local": "generic",
+        "controlled": "methods",
+        "shuffled": "generic"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "narrow": [
+        [
+          4,
+          5,
+          4
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "strongSelected": {
+        "local": "contrast",
+        "controlled": "contrast",
+        "shuffled": "contrast"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "LKEY",
+      "family": "outside",
+      "commands": 190,
+      "skipped": 0,
+      "starts": 2,
+      "variable": 2,
+      "counts": {
+        "generic": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            2,
+            1
+          ]
+        },
+        "blind": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "surface": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "cases": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 3616,
+          "lookups": 14,
+          "advice": 2,
+          "goals": [
+            2,
+            1
+          ]
+        },
+        "methods": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 3,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 2660,
+          "lookups": 14,
+          "advice": 2,
+          "goals": [
+            2,
+            1
+          ]
+        },
+        "joint": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 3,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 4756,
+          "lookups": 14,
+          "advice": 2,
+          "goals": [
+            2,
+            1
+          ]
+        },
+        "permuted": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 4756,
+          "lookups": 14,
+          "advice": 1,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "local": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "controlled": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 2,
+          "helped": 1,
+          "harmed": 0,
+          "cost": 3616,
+          "lookups": 14,
+          "advice": 2,
+          "goals": [
+            2,
+            1
+          ]
+        },
+        "shuffled": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        }
+      },
+      "witnesses": {
+        "true": {
+          "source": "d03ebb77fb14646ad2d8889bba08ee5f23232bd9851689c5f35ad3363f004fc0",
+          "goal": false,
+          "used": "cases",
+          "donors": [
+            "2cd56f8015579ce7b872642ce1d3661d1c50e4e1df24813a18e6cfed30905464",
+            "0156536e6a156c05e6315b45cd894b04586c9867c9b51d7d993f7a62133a3d6a"
+          ],
+          "tested": "[\"1c6e4db54052e8f7b7743c4e982804f0671d4a233f55a638eacc6a3cd214647a\",\"55a2f211979d856925bed5aa5cf7775c7df3e0089e782be0e624722679dcfdcc\"]",
+          "receipt": "b8c829e036cf6c9ee39802dbe3534c4bc4c2f3d033d17e796128f87eca185976",
+          "observed": false,
+          "without": "[\"078f492550e20a4b86dcd9fed026523cdaae3ce4bfebd862462626b7d0b17a58\",\"1c6e4db54052e8f7b7743c4e982804f0671d4a233f55a638eacc6a3cd214647a\"]",
+          "withoutReceipt": "bc3c82c0d166e7b8f4f0ae50f202826c1f9fb4fdb7687ecd0d6b7366e6ee4c0a"
+        }
+      },
+      "selected": {
+        "local": "surface",
+        "controlled": "cases",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "narrow": [
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "strongSelected": {
+        "local": "activity",
+        "controlled": "activity",
+        "shuffled": "activity"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "COLM",
+      "family": "outside",
+      "commands": 330,
+      "skipped": 0,
+      "starts": 4,
+      "variable": 4,
+      "counts": {
+        "generic": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "blind": {
+          "issued": 8,
+          "correct": 4,
+          "changed": 4,
+          "helped": 0,
+          "harmed": 3,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            4
+          ]
+        },
+        "surface": {
+          "issued": 8,
+          "correct": 0,
+          "changed": 8,
+          "helped": 0,
+          "harmed": 7,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 8,
+          "correct": 0,
+          "changed": 8,
+          "helped": 0,
+          "harmed": 7,
+          "cost": 9216,
+          "lookups": 32,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 3,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 6080,
+          "lookups": 32,
+          "advice": 4,
+          "goals": [
+            2,
+            3
+          ]
+        },
+        "joint": {
+          "issued": 8,
+          "correct": 6,
+          "changed": 7,
+          "helped": 1,
+          "harmed": 2,
+          "cost": 13776,
+          "lookups": 32,
+          "advice": 4,
+          "goals": [
+            3,
+            3
+          ]
+        },
+        "permuted": {
+          "issued": 8,
+          "correct": 6,
+          "changed": 7,
+          "helped": 1,
+          "harmed": 2,
+          "cost": 12636,
+          "lookups": 32,
+          "advice": 4,
+          "goals": [
+            3,
+            3
+          ]
+        },
+        "local": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "controlled": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "shuffled": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "narrow": [
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "strongSelected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "ESCT",
+      "family": "outside",
+      "commands": 400,
+      "skipped": 0,
+      "starts": 5,
+      "variable": 5,
+      "counts": {
+        "generic": {
+          "issued": 10,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            5,
+            0
+          ]
+        },
+        "blind": {
+          "issued": 10,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            5,
+            0
+          ]
+        },
+        "surface": {
+          "issued": 10,
+          "correct": 0,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 5,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 10,
+          "correct": 0,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 5,
+          "cost": 5760,
+          "lookups": 20,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 10,
+          "correct": 0,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 5,
+          "cost": 3800,
+          "lookups": 20,
+          "advice": 10,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "joint": {
+          "issued": 10,
+          "correct": 0,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 5,
+          "cost": 5760,
+          "lookups": 20,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "permuted": {
+          "issued": 10,
+          "correct": 0,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 5,
+          "cost": 5760,
+          "lookups": 20,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "local": {
+          "issued": 10,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            5,
+            0
+          ]
+        },
+        "controlled": {
+          "issued": 10,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            5,
+            0
+          ]
+        },
+        "shuffled": {
+          "issued": 10,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            5,
+            0
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ]
+      ],
+      "narrow": [
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          10,
+          10,
+          10
+        ]
+      ],
+      "strongSelected": {
+        "local": "unequal",
+        "controlled": "unequal",
+        "shuffled": "unequal"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "VOIS",
+      "family": "outside",
+      "commands": 120,
+      "skipped": 0,
+      "starts": 1,
+      "variable": 1,
+      "counts": {
+        "generic": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "blind": {
+          "issued": 2,
+          "correct": 1,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            1
+          ]
+        },
+        "surface": {
+          "issued": 2,
+          "correct": 0,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 2,
+          "correct": 0,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 1152,
+          "lookups": 4,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 760,
+          "lookups": 4,
+          "advice": 1,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "joint": {
+          "issued": 2,
+          "correct": 0,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 1532,
+          "lookups": 4,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "permuted": {
+          "issued": 2,
+          "correct": 0,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 1152,
+          "lookups": 4,
+          "advice": 0,
+          "goals": [
+            0,
+            0
+          ]
+        },
+        "local": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "controlled": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        },
+        "shuffled": {
+          "issued": 2,
+          "correct": 2,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            1
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "narrow": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "strongSelected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "PORT",
+      "family": "outside",
+      "commands": 120,
+      "skipped": 0,
+      "starts": 2,
+      "variable": 2,
+      "counts": {
+        "generic": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 3,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            2
+          ]
+        },
+        "blind": {
+          "issued": 4,
+          "correct": 2,
+          "changed": 2,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            2
+          ]
+        },
+        "surface": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            2
+          ]
+        },
+        "cases": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 2232,
+          "lookups": 8,
+          "advice": 0,
+          "goals": [
+            1,
+            2
+          ]
+        },
+        "methods": {
+          "issued": 4,
+          "correct": 1,
+          "changed": 4,
+          "helped": 0,
+          "harmed": 2,
+          "cost": 1520,
+          "lookups": 8,
+          "advice": 2,
+          "goals": [
+            0,
+            1
+          ]
+        },
+        "joint": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 2232,
+          "lookups": 8,
+          "advice": 0,
+          "goals": [
+            1,
+            2
+          ]
+        },
+        "permuted": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 2232,
+          "lookups": 8,
+          "advice": 0,
+          "goals": [
+            1,
+            2
+          ]
+        },
+        "local": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            2
+          ]
+        },
+        "controlled": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 2232,
+          "lookups": 8,
+          "advice": 0,
+          "goals": [
+            1,
+            2
+          ]
+        },
+        "shuffled": {
+          "issued": 4,
+          "correct": 3,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            2
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "cases",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 6,
+      "sensitivity": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "narrow": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "strongSelected": {
+        "local": "activity",
+        "controlled": "activity",
+        "shuffled": "activity"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "LS20",
+      "family": "outside",
+      "commands": 208,
+      "skipped": 0,
+      "starts": 4,
+      "variable": 4,
+      "counts": {
+        "generic": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            4,
+            1
+          ]
+        },
+        "blind": {
+          "issued": 8,
+          "correct": 4,
+          "changed": 1,
+          "helped": 0,
+          "harmed": 1,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            1
+          ]
+        },
+        "surface": {
+          "issued": 8,
+          "correct": 1,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 4,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "cases": {
+          "issued": 8,
+          "correct": 1,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 4,
+          "cost": 5184,
+          "lookups": 18,
+          "advice": 0,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "methods": {
+          "issued": 8,
+          "correct": 1,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 4,
+          "cost": 3420,
+          "lookups": 18,
+          "advice": 8,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "joint": {
+          "issued": 8,
+          "correct": 1,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 4,
+          "cost": 7084,
+          "lookups": 18,
+          "advice": 4,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "permuted": {
+          "issued": 8,
+          "correct": 1,
+          "changed": 5,
+          "helped": 0,
+          "harmed": 4,
+          "cost": 7084,
+          "lookups": 18,
+          "advice": 4,
+          "goals": [
+            1,
+            0
+          ]
+        },
+        "local": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            4,
+            1
+          ]
+        },
+        "controlled": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            4,
+            1
+          ]
+        },
+        "shuffled": {
+          "issued": 8,
+          "correct": 5,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            4,
+            1
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "generic",
+        "controlled": "generic",
+        "shuffled": "generic"
+      },
+      "calibrationPairs": 6,
+      "sensitivity": [
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          6,
+          6,
+          6
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "narrow": [
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          6,
+          6,
+          6
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "strongSelected": {
+        "local": "unequal",
+        "controlled": "unequal",
+        "shuffled": "unequal"
+      },
+      "strongChanged": 0
+    },
+    {
+      "code": "WA30",
+      "family": "outside",
+      "commands": 330,
+      "skipped": 0,
+      "starts": 4,
+      "variable": 4,
+      "counts": {
+        "generic": {
+          "issued": 8,
+          "correct": 1,
+          "changed": 8,
+          "helped": 0,
+          "harmed": 6,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            0,
+            1
+          ]
+        },
+        "blind": {
+          "issued": 8,
+          "correct": 4,
+          "changed": 4,
+          "helped": 0,
+          "harmed": 3,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            1
+          ]
+        },
+        "surface": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "cases": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 5184,
+          "lookups": 18,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "methods": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 3420,
+          "lookups": 18,
+          "advice": 8,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "joint": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 6704,
+          "lookups": 18,
+          "advice": 4,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "permuted": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 6704,
+          "lookups": 18,
+          "advice": 4,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "local": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "controlled": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        },
+        "shuffled": {
+          "issued": 8,
+          "correct": 7,
+          "changed": 0,
+          "helped": 0,
+          "harmed": 0,
+          "cost": 0,
+          "lookups": 0,
+          "advice": 0,
+          "goals": [
+            3,
+            4
+          ]
+        }
+      },
+      "witnesses": {},
+      "selected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "calibrationPairs": 10,
+      "sensitivity": [
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "narrow": [
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          7,
+          7
+        ]
+      ],
+      "strongSelected": {
+        "local": "surface",
+        "controlled": "surface",
+        "shuffled": "surface"
+      },
+      "strongChanged": 0
+    }
+  ],
+  "totals": {
+    "generic": {
+      "issued": 90,
+      "correct": 51,
+      "helped": 3,
+      "harmed": 11,
+      "changed": 32,
+      "cost": 0
+    },
+    "blind": {
+      "issued": 90,
+      "correct": 45,
+      "helped": 3,
+      "harmed": 17,
+      "changed": 33,
+      "cost": 0
+    },
+    "surface": {
+      "issued": 90,
+      "correct": 35,
+      "helped": 2,
+      "harmed": 26,
+      "changed": 38,
+      "cost": 0
+    },
+    "cases": {
+      "issued": 90,
+      "correct": 38,
+      "helped": 4,
+      "harmed": 25,
+      "changed": 45,
+      "cost": 69216
+    },
+    "methods": {
+      "issued": 90,
+      "correct": 42,
+      "helped": 6,
+      "harmed": 23,
+      "changed": 60,
+      "cost": 47500
+    },
+    "joint": {
+      "issued": 90,
+      "correct": 49,
+      "helped": 8,
+      "harmed": 18,
+      "changed": 48,
+      "cost": 85936
+    },
+    "permuted": {
+      "issued": 90,
+      "correct": 46,
+      "helped": 6,
+      "harmed": 19,
+      "changed": 42,
+      "cost": 83656
+    },
+    "local": {
+      "issued": 90,
+      "correct": 59,
+      "helped": 0,
+      "harmed": 0,
+      "changed": 0,
+      "cost": 0
+    },
+    "controlled": {
+      "issued": 90,
+      "correct": 61,
+      "helped": 2,
+      "harmed": 0,
+      "changed": 4,
+      "cost": 11536
+    },
+    "shuffled": {
+      "issued": 90,
+      "correct": 59,
+      "helped": 0,
+      "harmed": 0,
+      "changed": 0,
+      "cost": 0
+    }
+  },
+  "sensitivity": [
+    [
+      69,
+      69,
+      69
+    ],
+    [
+      68,
+      68,
+      68
+    ],
+    [
+      63,
+      63,
+      63
+    ],
+    [
+      62,
+      62,
+      62
+    ],
+    [
+      63,
+      63,
+      63
+    ],
+    [
+      66,
+      66,
+      66
+    ],
+    [
+      67,
+      67,
+      67
+    ],
+    [
+      66,
+      66,
+      66
+    ],
+    [
+      63,
+      63,
+      63
+    ],
+    [
+      67,
+      67,
+      67
+    ],
+    [
+      63,
+      63,
+      63
+    ],
+    [
+      70,
+      70,
+      70
+    ]
+  ],
+  "narrow": [
+    [
+      59,
+      61,
+      59
+    ],
+    [
+      56,
+      57,
+      56
+    ],
+    [
+      57,
+      57,
+      57
+    ],
+    [
+      54,
+      54,
+      54
+    ],
+    [
+      58,
+      58,
+      58
+    ],
+    [
+      61,
+      61,
+      61
+    ],
+    [
+      53,
+      53,
+      53
+    ],
+    [
+      65,
+      65,
+      65
+    ],
+    [
+      51,
+      51,
+      51
+    ],
+    [
+      57,
+      57,
+      57
+    ],
+    [
+      57,
+      57,
+      57
+    ],
+    [
+      63,
+      63,
+      63
+    ]
+  ]
+}

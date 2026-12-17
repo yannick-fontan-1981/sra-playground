@@ -1,0 +1,2182 @@
+{
+  "base": {
+    "train": [
+      "DIMS",
+      "HDLE",
+      "DIM2",
+      "HDL2"
+    ],
+    "validation": [
+      "DIM3",
+      "HDL3"
+    ],
+    "held": [
+      "PRSM",
+      "RSRV",
+      "RLAI",
+      "SS19",
+      "SS20",
+      "SS21",
+      "SS22",
+      "SS23",
+      "SS24",
+      "SS25"
+    ],
+    "best": [
+      "unequal",
+      "blind"
+    ],
+    "validationScores": [
+      {
+        "blind": 4,
+        "surface": 4,
+        "overlap": 4,
+        "competing": 4,
+        "activity": 6,
+        "contrast": 4,
+        "unequal": 8,
+        "size": 6
+      },
+      {
+        "blind": 4,
+        "surface": 1,
+        "overlap": 4,
+        "competing": 4,
+        "activity": 4,
+        "contrast": 4,
+        "unequal": 4,
+        "size": 4
+      }
+    ],
+    "records": 190,
+    "data": [
+      {
+        "code": "PRSM",
+        "family": "panel",
+        "commands": 680,
+        "skipped": 0,
+        "starts": 4,
+        "variable": 4,
+        "counts": {
+          "generic": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "blind": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 3,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "surface": {
+            "issued": 8,
+            "correct": 6,
+            "changed": 5,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              2
+            ]
+          },
+          "cases": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 1,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 6656,
+            "lookups": 26,
+            "advice": 4,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "methods": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 1,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 4940,
+            "lookups": 26,
+            "advice": 4,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "joint": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 1,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 8556,
+            "lookups": 26,
+            "advice": 4,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "permuted": {
+            "issued": 8,
+            "correct": 2,
+            "changed": 2,
+            "helped": 0,
+            "harmed": 2,
+            "cost": 8556,
+            "lookups": 26,
+            "advice": 2,
+            "goals": [
+              2,
+              0
+            ]
+          }
+        },
+        "witnesses": {}
+      },
+      {
+        "code": "RSRV",
+        "family": "panel",
+        "commands": 432,
+        "skipped": 1,
+        "starts": 4,
+        "variable": 0,
+        "counts": {},
+        "witnesses": {}
+      },
+      {
+        "code": "RLAI",
+        "family": "panel",
+        "commands": 1438,
+        "skipped": 1,
+        "starts": 8,
+        "variable": 0,
+        "counts": {},
+        "witnesses": {}
+      },
+      {
+        "code": "SS19",
+        "family": "stars",
+        "commands": 330,
+        "skipped": 0,
+        "starts": 5,
+        "variable": 5,
+        "counts": {
+          "generic": {
+            "issued": 10,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              1,
+              5
+            ]
+          },
+          "blind": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 2,
+            "helped": 0,
+            "harmed": 1,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          },
+          "surface": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 7,
+            "helped": 2,
+            "harmed": 1,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "cases": {
+            "issued": 10,
+            "correct": 8,
+            "changed": 2,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 9672,
+            "lookups": 36,
+            "advice": 3,
+            "goals": [
+              3,
+              5
+            ]
+          },
+          "methods": {
+            "issued": 10,
+            "correct": 8,
+            "changed": 5,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 6840,
+            "lookups": 36,
+            "advice": 5,
+            "goals": [
+              3,
+              5
+            ]
+          },
+          "joint": {
+            "issued": 10,
+            "correct": 8,
+            "changed": 2,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 11572,
+            "lookups": 36,
+            "advice": 3,
+            "goals": [
+              3,
+              5
+            ]
+          },
+          "permuted": {
+            "issued": 10,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 11572,
+            "lookups": 36,
+            "advice": 0,
+            "goals": [
+              1,
+              5
+            ]
+          }
+        },
+        "witnesses": {
+          "true": {
+            "source": "995a6f4c292e3516082ab016836d5a67d6c84ad1e9b85932a0c52ef388624e1d",
+            "goal": false,
+            "used": "cases",
+            "donors": [
+              "966104ce0c5a1549db79641c1d676e6a0e30cee5d63cf08f5eea5ecbc21fc46a",
+              "90f20ecb40f9983a14fc41df6187aa15c0366b7705e9b84a9ef76a88a518b846"
+            ],
+            "tested": "[\"8068e2af23d1c8799364161a0e9aad7a2726e0b36175b6f38343dcd19f873214\",\"eea89cd88e49b2f59823ad0db5b246fb2c929a7d85853dea72823caef7ee1f7d\"]",
+            "receipt": "ed25d96d189083610393a776e0362b1ae8129b41d15e92796e09d27260614448",
+            "observed": false,
+            "without": "[\"6b0fd58649b6041c42d0c3dee6b5f175118f6e1e7920e76f99ac9c02bbe3c7e3\",\"874f12c5829f4766640c7a60931cb9b774ffa072b83423e86eaaa96525215fed\"]",
+            "withoutReceipt": "fce83608ba6edf14bdab1aa6a69e3bfdf44863233598d753ef3d510774d5b223"
+          }
+        }
+      },
+      {
+        "code": "SS20",
+        "family": "stars",
+        "commands": 330,
+        "skipped": 0,
+        "starts": 5,
+        "variable": 5,
+        "counts": {
+          "generic": {
+            "issued": 10,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              1,
+              5
+            ]
+          },
+          "blind": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 2,
+            "helped": 0,
+            "harmed": 1,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          },
+          "surface": {
+            "issued": 10,
+            "correct": 9,
+            "changed": 7,
+            "helped": 4,
+            "harmed": 1,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              5
+            ]
+          },
+          "cases": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 1,
+            "helped": 1,
+            "harmed": 0,
+            "cost": 6964,
+            "lookups": 26,
+            "advice": 2,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "methods": {
+            "issued": 10,
+            "correct": 3,
+            "changed": 5,
+            "helped": 1,
+            "harmed": 4,
+            "cost": 4940,
+            "lookups": 26,
+            "advice": 5,
+            "goals": [
+              2,
+              1
+            ]
+          },
+          "joint": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 1,
+            "helped": 1,
+            "harmed": 0,
+            "cost": 6964,
+            "lookups": 26,
+            "advice": 2,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "permuted": {
+            "issued": 10,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 6964,
+            "lookups": 26,
+            "advice": 0,
+            "goals": [
+              1,
+              5
+            ]
+          }
+        },
+        "witnesses": {
+          "true": {
+            "source": "3610b216b9e02fe8e121b1343ae4a9483ca35b75ca491a6660f9e8ab6c7c2c62",
+            "goal": false,
+            "used": "cases",
+            "donors": [
+              "966104ce0c5a1549db79641c1d676e6a0e30cee5d63cf08f5eea5ecbc21fc46a",
+              "90f20ecb40f9983a14fc41df6187aa15c0366b7705e9b84a9ef76a88a518b846"
+            ],
+            "tested": "[\"6b62fcd1e8b496fb481320ad728089d54e1f360a88c73e06206c1fcdb11c905f\",\"cb4dc4209eb5aeba5bf11bc9fbe41e73e31353ecdc815deabe84119896b8d92d\"]",
+            "receipt": "f8c3fda3650e6050d6eeaf5623a86e49b52813b6970bd20795487ad034804417",
+            "observed": false,
+            "without": "[\"1808966ecaae56895acfc31e544628e967fcbcebffb1b21eef01ff413bc84a22\",\"6b05da85094b6b77bccd58568e9874d71a9682d5c30003e7fd7841f9bb9819ff\"]",
+            "withoutReceipt": "1dfbd0f795c5876f33fa7b9c0d541a99a67a7515efd1e5e617d8c6772b3b807e"
+          }
+        }
+      },
+      {
+        "code": "SS21",
+        "family": "stars",
+        "commands": 330,
+        "skipped": 0,
+        "starts": 5,
+        "variable": 5,
+        "counts": {
+          "generic": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          },
+          "blind": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 3,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          },
+          "surface": {
+            "issued": 10,
+            "correct": 10,
+            "changed": 8,
+            "helped": 5,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              5,
+              5
+            ]
+          },
+          "cases": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 2,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 8116,
+            "lookups": 30,
+            "advice": 2,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "methods": {
+            "issued": 10,
+            "correct": 2,
+            "changed": 7,
+            "helped": 2,
+            "harmed": 5,
+            "cost": 5700,
+            "lookups": 30,
+            "advice": 5,
+            "goals": [
+              2,
+              0
+            ]
+          },
+          "joint": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 2,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 8116,
+            "lookups": 30,
+            "advice": 2,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "permuted": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 8116,
+            "lookups": 30,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          }
+        },
+        "witnesses": {
+          "true": {
+            "source": "b5468b14eafa36a9e4dd622bcf6a964e949c64cd8a7e9337276ae86a9014f9aa",
+            "goal": false,
+            "used": "cases",
+            "donors": [
+              "966104ce0c5a1549db79641c1d676e6a0e30cee5d63cf08f5eea5ecbc21fc46a",
+              "90f20ecb40f9983a14fc41df6187aa15c0366b7705e9b84a9ef76a88a518b846"
+            ],
+            "tested": "[\"207c62eb5e27a8b17c5bd6bd8e3a1455aed340dc42f00359bd7fb514c48e5cd5\",\"3c63dcd2811408012f535f730ae863037bf49ed85886e554d79f6bcfb43bde88\"]",
+            "receipt": "ec3bf7130eab9db7aa71e8faad723aecc2fd6c09089f34f430af6980bae3ecee",
+            "observed": false,
+            "without": "[\"06a2e1e62fd6876385dd631f80e2be22caab2da9f1fa87bb3b1fab9a4636dfc3\",\"08993ef20bbda36b0bdbc5cedce2287ba5bb9597b42c28b831584ea65ca6f842\"]",
+            "withoutReceipt": "d691c4dfa361edfe5d2a4f35aaefe9cf334edcbbb84ad04745124b9d96b8f3ed"
+          }
+        }
+      },
+      {
+        "code": "SS22",
+        "family": "stars",
+        "commands": 330,
+        "skipped": 0,
+        "starts": 5,
+        "variable": 5,
+        "counts": {
+          "generic": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              1,
+              0
+            ]
+          },
+          "blind": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 5,
+            "helped": 4,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              5,
+              0
+            ]
+          },
+          "surface": {
+            "issued": 10,
+            "correct": 10,
+            "changed": 10,
+            "helped": 9,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              5,
+              5
+            ]
+          },
+          "cases": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 7136,
+            "lookups": 26,
+            "advice": 1,
+            "goals": [
+              1,
+              0
+            ]
+          },
+          "methods": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 4940,
+            "lookups": 26,
+            "advice": 5,
+            "goals": [
+              1,
+              0
+            ]
+          },
+          "joint": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 7136,
+            "lookups": 26,
+            "advice": 1,
+            "goals": [
+              1,
+              0
+            ]
+          },
+          "permuted": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 7136,
+            "lookups": 26,
+            "advice": 0,
+            "goals": [
+              1,
+              0
+            ]
+          }
+        },
+        "witnesses": {}
+      },
+      {
+        "code": "SS23",
+        "family": "stars",
+        "commands": 400,
+        "skipped": 0,
+        "starts": 6,
+        "variable": 6,
+        "counts": {
+          "generic": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "blind": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 1,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "surface": {
+            "issued": 12,
+            "correct": 10,
+            "changed": 7,
+            "helped": 4,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              6
+            ]
+          },
+          "cases": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 11412,
+            "lookups": 40,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "methods": {
+            "issued": 12,
+            "correct": 4,
+            "changed": 5,
+            "helped": 0,
+            "harmed": 2,
+            "cost": 7600,
+            "lookups": 40,
+            "advice": 6,
+            "goals": [
+              0,
+              4
+            ]
+          },
+          "joint": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 14452,
+            "lookups": 40,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "permuted": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 14452,
+            "lookups": 40,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          }
+        },
+        "witnesses": {}
+      },
+      {
+        "code": "SS24",
+        "family": "stars",
+        "commands": 400,
+        "skipped": 0,
+        "starts": 6,
+        "variable": 6,
+        "counts": {
+          "generic": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "blind": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 4,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "surface": {
+            "issued": 12,
+            "correct": 10,
+            "changed": 10,
+            "helped": 4,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              6
+            ]
+          },
+          "cases": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 9720,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "methods": {
+            "issued": 12,
+            "correct": 4,
+            "changed": 2,
+            "helped": 0,
+            "harmed": 2,
+            "cost": 6460,
+            "lookups": 34,
+            "advice": 6,
+            "goals": [
+              0,
+              4
+            ]
+          },
+          "joint": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 12760,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "permuted": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 12760,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          }
+        },
+        "witnesses": {}
+      },
+      {
+        "code": "SS25",
+        "family": "stars",
+        "commands": 400,
+        "skipped": 0,
+        "starts": 6,
+        "variable": 6,
+        "counts": {
+          "generic": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              0
+            ]
+          },
+          "blind": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 6,
+            "helped": 6,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              6,
+              0
+            ]
+          },
+          "surface": {
+            "issued": 12,
+            "correct": 12,
+            "changed": 12,
+            "helped": 12,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              6,
+              6
+            ]
+          },
+          "cases": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 9756,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              0
+            ]
+          },
+          "methods": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 6460,
+            "lookups": 34,
+            "advice": 6,
+            "goals": [
+              0,
+              0
+            ]
+          },
+          "joint": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 12036,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              0
+            ]
+          },
+          "permuted": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 12036,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              0
+            ]
+          }
+        },
+        "witnesses": {}
+      }
+    ],
+    "totals": {
+      "generic": {
+        "issued": 84,
+        "correct": 34,
+        "changed": 0,
+        "helped": 0,
+        "harmed": 0,
+        "cost": 0,
+        "lookups": 0,
+        "advice": 0,
+        "goals": [
+          7,
+          27
+        ]
+      },
+      "blind": {
+        "issued": 84,
+        "correct": 42,
+        "changed": 26,
+        "helped": 10,
+        "harmed": 2,
+        "cost": 0,
+        "lookups": 0,
+        "advice": 0,
+        "goals": [
+          15,
+          27
+        ]
+      },
+      "surface": {
+        "issued": 84,
+        "correct": 74,
+        "changed": 66,
+        "helped": 42,
+        "harmed": 2,
+        "cost": 0,
+        "lookups": 0,
+        "advice": 0,
+        "goals": [
+          34,
+          40
+        ]
+      },
+      "cases": {
+        "issued": 84,
+        "correct": 39,
+        "changed": 6,
+        "helped": 5,
+        "harmed": 0,
+        "cost": 69432,
+        "lookups": 252,
+        "advice": 12,
+        "goals": [
+          12,
+          27
+        ]
+      },
+      "methods": {
+        "issued": 84,
+        "correct": 26,
+        "changed": 25,
+        "helped": 5,
+        "harmed": 13,
+        "cost": 47880,
+        "lookups": 252,
+        "advice": 42,
+        "goals": [
+          12,
+          14
+        ]
+      },
+      "joint": {
+        "issued": 84,
+        "correct": 39,
+        "changed": 6,
+        "helped": 5,
+        "harmed": 0,
+        "cost": 81592,
+        "lookups": 252,
+        "advice": 12,
+        "goals": [
+          12,
+          27
+        ]
+      },
+      "permuted": {
+        "issued": 84,
+        "correct": 32,
+        "changed": 2,
+        "helped": 0,
+        "harmed": 2,
+        "cost": 81592,
+        "lookups": 252,
+        "advice": 2,
+        "goals": [
+          5,
+          27
+        ]
+      }
+    }
+  },
+  "changed": {
+    "train": [
+      "DIMS",
+      "HDLE",
+      "DIM2",
+      "HDL2"
+    ],
+    "validation": [
+      "DIM3",
+      "HDL3"
+    ],
+    "held": [
+      "PRSM",
+      "RSRV",
+      "RLAI",
+      "SS19",
+      "SS20",
+      "SS21",
+      "SS22",
+      "SS23",
+      "SS24",
+      "SS25"
+    ],
+    "best": [
+      "unequal",
+      "blind"
+    ],
+    "validationScores": [
+      {
+        "blind": 4,
+        "surface": 4,
+        "overlap": 4,
+        "competing": 4,
+        "activity": 6,
+        "contrast": 4,
+        "unequal": 8,
+        "size": 6
+      },
+      {
+        "blind": 4,
+        "surface": 1,
+        "overlap": 4,
+        "competing": 4,
+        "activity": 4,
+        "contrast": 4,
+        "unequal": 4,
+        "size": 4
+      }
+    ],
+    "records": 190,
+    "data": [
+      {
+        "code": "PRSM",
+        "family": "panel",
+        "commands": 680,
+        "skipped": 0,
+        "starts": 4,
+        "variable": 4,
+        "counts": {
+          "generic": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "blind": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 3,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "surface": {
+            "issued": 8,
+            "correct": 6,
+            "changed": 5,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              2
+            ]
+          },
+          "cases": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 1,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 6656,
+            "lookups": 26,
+            "advice": 4,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "methods": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 1,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 4940,
+            "lookups": 26,
+            "advice": 4,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "joint": {
+            "issued": 8,
+            "correct": 4,
+            "changed": 1,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 8556,
+            "lookups": 26,
+            "advice": 4,
+            "goals": [
+              4,
+              0
+            ]
+          },
+          "permuted": {
+            "issued": 8,
+            "correct": 2,
+            "changed": 2,
+            "helped": 0,
+            "harmed": 2,
+            "cost": 8556,
+            "lookups": 26,
+            "advice": 2,
+            "goals": [
+              2,
+              0
+            ]
+          }
+        },
+        "witnesses": {}
+      },
+      {
+        "code": "RSRV",
+        "family": "panel",
+        "commands": 432,
+        "skipped": 1,
+        "starts": 4,
+        "variable": 0,
+        "counts": {},
+        "witnesses": {}
+      },
+      {
+        "code": "RLAI",
+        "family": "panel",
+        "commands": 1438,
+        "skipped": 1,
+        "starts": 8,
+        "variable": 0,
+        "counts": {},
+        "witnesses": {}
+      },
+      {
+        "code": "SS19",
+        "family": "stars",
+        "commands": 330,
+        "skipped": 0,
+        "starts": 5,
+        "variable": 5,
+        "counts": {
+          "generic": {
+            "issued": 10,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              1,
+              5
+            ]
+          },
+          "blind": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 2,
+            "helped": 0,
+            "harmed": 1,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          },
+          "surface": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 7,
+            "helped": 2,
+            "harmed": 1,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "cases": {
+            "issued": 10,
+            "correct": 8,
+            "changed": 2,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 9672,
+            "lookups": 36,
+            "advice": 3,
+            "goals": [
+              3,
+              5
+            ]
+          },
+          "methods": {
+            "issued": 10,
+            "correct": 8,
+            "changed": 5,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 6840,
+            "lookups": 36,
+            "advice": 5,
+            "goals": [
+              3,
+              5
+            ]
+          },
+          "joint": {
+            "issued": 10,
+            "correct": 8,
+            "changed": 2,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 11572,
+            "lookups": 36,
+            "advice": 3,
+            "goals": [
+              3,
+              5
+            ]
+          },
+          "permuted": {
+            "issued": 10,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 11572,
+            "lookups": 36,
+            "advice": 0,
+            "goals": [
+              1,
+              5
+            ]
+          }
+        },
+        "witnesses": {
+          "true": {
+            "source": "b02d852f295ed851eac4a64d5b637ca1949cbb88c13181aefb1ab69eb46e9cb6",
+            "goal": false,
+            "used": "cases",
+            "donors": [
+              "f1fa1d06d982016eccfd4224b2bbf4ee625d16459293aa17fddf75e46837c139",
+              "025e843a061d615f2d4f59b3111b9eb3f93bbc072428db9855efba96fae757bf"
+            ],
+            "tested": "[\"8068e2af23d1c8799364161a0e9aad7a2726e0b36175b6f38343dcd19f873214\",\"eea89cd88e49b2f59823ad0db5b246fb2c929a7d85853dea72823caef7ee1f7d\"]",
+            "receipt": "2a9aebb7310c4fd3d35a9d499a9c9e1424801003a996c6ad03ea7a17e0e34058",
+            "observed": false,
+            "without": "[\"6b0fd58649b6041c42d0c3dee6b5f175118f6e1e7920e76f99ac9c02bbe3c7e3\",\"874f12c5829f4766640c7a60931cb9b774ffa072b83423e86eaaa96525215fed\"]",
+            "withoutReceipt": "8784682e371a515062f8184901e4e6e82550cef2d3403101b78d174f46874e95"
+          }
+        }
+      },
+      {
+        "code": "SS20",
+        "family": "stars",
+        "commands": 330,
+        "skipped": 0,
+        "starts": 5,
+        "variable": 5,
+        "counts": {
+          "generic": {
+            "issued": 10,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              1,
+              5
+            ]
+          },
+          "blind": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 2,
+            "helped": 0,
+            "harmed": 1,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          },
+          "surface": {
+            "issued": 10,
+            "correct": 9,
+            "changed": 7,
+            "helped": 4,
+            "harmed": 1,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              5
+            ]
+          },
+          "cases": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 1,
+            "helped": 1,
+            "harmed": 0,
+            "cost": 6964,
+            "lookups": 26,
+            "advice": 2,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "methods": {
+            "issued": 10,
+            "correct": 3,
+            "changed": 5,
+            "helped": 1,
+            "harmed": 4,
+            "cost": 4940,
+            "lookups": 26,
+            "advice": 5,
+            "goals": [
+              2,
+              1
+            ]
+          },
+          "joint": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 1,
+            "helped": 1,
+            "harmed": 0,
+            "cost": 6964,
+            "lookups": 26,
+            "advice": 2,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "permuted": {
+            "issued": 10,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 6964,
+            "lookups": 26,
+            "advice": 0,
+            "goals": [
+              1,
+              5
+            ]
+          }
+        },
+        "witnesses": {
+          "true": {
+            "source": "b4efc6ce0e1c438192027e2d810b72f9624f6194451efb71708a8f16df9bcc3f",
+            "goal": false,
+            "used": "cases",
+            "donors": [
+              "f1fa1d06d982016eccfd4224b2bbf4ee625d16459293aa17fddf75e46837c139",
+              "025e843a061d615f2d4f59b3111b9eb3f93bbc072428db9855efba96fae757bf"
+            ],
+            "tested": "[\"6b62fcd1e8b496fb481320ad728089d54e1f360a88c73e06206c1fcdb11c905f\",\"cb4dc4209eb5aeba5bf11bc9fbe41e73e31353ecdc815deabe84119896b8d92d\"]",
+            "receipt": "d286adef311a39dd0580a8732af8f6b280206b9f137d4965926836a637910242",
+            "observed": false,
+            "without": "[\"1808966ecaae56895acfc31e544628e967fcbcebffb1b21eef01ff413bc84a22\",\"6b05da85094b6b77bccd58568e9874d71a9682d5c30003e7fd7841f9bb9819ff\"]",
+            "withoutReceipt": "e606f416f2270c46b755e7cf11d16a3a7aedc85895fe409a33406fe4d03a4be8"
+          }
+        }
+      },
+      {
+        "code": "SS21",
+        "family": "stars",
+        "commands": 330,
+        "skipped": 0,
+        "starts": 5,
+        "variable": 5,
+        "counts": {
+          "generic": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          },
+          "blind": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 3,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          },
+          "surface": {
+            "issued": 10,
+            "correct": 10,
+            "changed": 8,
+            "helped": 5,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              5,
+              5
+            ]
+          },
+          "cases": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 2,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 8116,
+            "lookups": 30,
+            "advice": 2,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "methods": {
+            "issued": 10,
+            "correct": 2,
+            "changed": 7,
+            "helped": 2,
+            "harmed": 5,
+            "cost": 5700,
+            "lookups": 30,
+            "advice": 5,
+            "goals": [
+              2,
+              0
+            ]
+          },
+          "joint": {
+            "issued": 10,
+            "correct": 7,
+            "changed": 2,
+            "helped": 2,
+            "harmed": 0,
+            "cost": 8116,
+            "lookups": 30,
+            "advice": 2,
+            "goals": [
+              2,
+              5
+            ]
+          },
+          "permuted": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 8116,
+            "lookups": 30,
+            "advice": 0,
+            "goals": [
+              0,
+              5
+            ]
+          }
+        },
+        "witnesses": {
+          "true": {
+            "source": "32f188c1372bb13cd75e678cb561640fd660e943912983c6dce3dbea572e648f",
+            "goal": false,
+            "used": "cases",
+            "donors": [
+              "f1fa1d06d982016eccfd4224b2bbf4ee625d16459293aa17fddf75e46837c139",
+              "025e843a061d615f2d4f59b3111b9eb3f93bbc072428db9855efba96fae757bf"
+            ],
+            "tested": "[\"207c62eb5e27a8b17c5bd6bd8e3a1455aed340dc42f00359bd7fb514c48e5cd5\",\"3c63dcd2811408012f535f730ae863037bf49ed85886e554d79f6bcfb43bde88\"]",
+            "receipt": "fbe2c3ef745d1358dc1492bb89cf4cbec1ce5a667439c593f8b621a3f03af246",
+            "observed": false,
+            "without": "[\"06a2e1e62fd6876385dd631f80e2be22caab2da9f1fa87bb3b1fab9a4636dfc3\",\"08993ef20bbda36b0bdbc5cedce2287ba5bb9597b42c28b831584ea65ca6f842\"]",
+            "withoutReceipt": "672847bb84d357b0399a45eb0b790e85a038dab38acc400ffc481c02b67b10e2"
+          }
+        }
+      },
+      {
+        "code": "SS22",
+        "family": "stars",
+        "commands": 330,
+        "skipped": 0,
+        "starts": 5,
+        "variable": 5,
+        "counts": {
+          "generic": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              1,
+              0
+            ]
+          },
+          "blind": {
+            "issued": 10,
+            "correct": 5,
+            "changed": 5,
+            "helped": 4,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              5,
+              0
+            ]
+          },
+          "surface": {
+            "issued": 10,
+            "correct": 10,
+            "changed": 10,
+            "helped": 9,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              5,
+              5
+            ]
+          },
+          "cases": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 7136,
+            "lookups": 26,
+            "advice": 1,
+            "goals": [
+              1,
+              0
+            ]
+          },
+          "methods": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 4940,
+            "lookups": 26,
+            "advice": 5,
+            "goals": [
+              1,
+              0
+            ]
+          },
+          "joint": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 7136,
+            "lookups": 26,
+            "advice": 1,
+            "goals": [
+              1,
+              0
+            ]
+          },
+          "permuted": {
+            "issued": 10,
+            "correct": 1,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 7136,
+            "lookups": 26,
+            "advice": 0,
+            "goals": [
+              1,
+              0
+            ]
+          }
+        },
+        "witnesses": {}
+      },
+      {
+        "code": "SS23",
+        "family": "stars",
+        "commands": 400,
+        "skipped": 0,
+        "starts": 6,
+        "variable": 6,
+        "counts": {
+          "generic": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "blind": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 1,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "surface": {
+            "issued": 12,
+            "correct": 10,
+            "changed": 7,
+            "helped": 4,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              6
+            ]
+          },
+          "cases": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 11412,
+            "lookups": 40,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "methods": {
+            "issued": 12,
+            "correct": 4,
+            "changed": 5,
+            "helped": 0,
+            "harmed": 2,
+            "cost": 7600,
+            "lookups": 40,
+            "advice": 6,
+            "goals": [
+              0,
+              4
+            ]
+          },
+          "joint": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 14452,
+            "lookups": 40,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "permuted": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 14452,
+            "lookups": 40,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          }
+        },
+        "witnesses": {}
+      },
+      {
+        "code": "SS24",
+        "family": "stars",
+        "commands": 400,
+        "skipped": 0,
+        "starts": 6,
+        "variable": 6,
+        "counts": {
+          "generic": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "blind": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 4,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "surface": {
+            "issued": 12,
+            "correct": 10,
+            "changed": 10,
+            "helped": 4,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              4,
+              6
+            ]
+          },
+          "cases": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 9720,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "methods": {
+            "issued": 12,
+            "correct": 4,
+            "changed": 2,
+            "helped": 0,
+            "harmed": 2,
+            "cost": 6460,
+            "lookups": 34,
+            "advice": 6,
+            "goals": [
+              0,
+              4
+            ]
+          },
+          "joint": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 12760,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          },
+          "permuted": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 12760,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              6
+            ]
+          }
+        },
+        "witnesses": {}
+      },
+      {
+        "code": "SS25",
+        "family": "stars",
+        "commands": 400,
+        "skipped": 0,
+        "starts": 6,
+        "variable": 6,
+        "counts": {
+          "generic": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              0,
+              0
+            ]
+          },
+          "blind": {
+            "issued": 12,
+            "correct": 6,
+            "changed": 6,
+            "helped": 6,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              6,
+              0
+            ]
+          },
+          "surface": {
+            "issued": 12,
+            "correct": 12,
+            "changed": 12,
+            "helped": 12,
+            "harmed": 0,
+            "cost": 0,
+            "lookups": 0,
+            "advice": 0,
+            "goals": [
+              6,
+              6
+            ]
+          },
+          "cases": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 9756,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              0
+            ]
+          },
+          "methods": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 6460,
+            "lookups": 34,
+            "advice": 6,
+            "goals": [
+              0,
+              0
+            ]
+          },
+          "joint": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 12036,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              0
+            ]
+          },
+          "permuted": {
+            "issued": 12,
+            "correct": 0,
+            "changed": 0,
+            "helped": 0,
+            "harmed": 0,
+            "cost": 12036,
+            "lookups": 34,
+            "advice": 0,
+            "goals": [
+              0,
+              0
+            ]
+          }
+        },
+        "witnesses": {}
+      }
+    ],
+    "totals": {
+      "generic": {
+        "issued": 84,
+        "correct": 34,
+        "changed": 0,
+        "helped": 0,
+        "harmed": 0,
+        "cost": 0,
+        "lookups": 0,
+        "advice": 0,
+        "goals": [
+          7,
+          27
+        ]
+      },
+      "blind": {
+        "issued": 84,
+        "correct": 42,
+        "changed": 26,
+        "helped": 10,
+        "harmed": 2,
+        "cost": 0,
+        "lookups": 0,
+        "advice": 0,
+        "goals": [
+          15,
+          27
+        ]
+      },
+      "surface": {
+        "issued": 84,
+        "correct": 74,
+        "changed": 66,
+        "helped": 42,
+        "harmed": 2,
+        "cost": 0,
+        "lookups": 0,
+        "advice": 0,
+        "goals": [
+          34,
+          40
+        ]
+      },
+      "cases": {
+        "issued": 84,
+        "correct": 39,
+        "changed": 6,
+        "helped": 5,
+        "harmed": 0,
+        "cost": 69432,
+        "lookups": 252,
+        "advice": 12,
+        "goals": [
+          12,
+          27
+        ]
+      },
+      "methods": {
+        "issued": 84,
+        "correct": 26,
+        "changed": 25,
+        "helped": 5,
+        "harmed": 13,
+        "cost": 47880,
+        "lookups": 252,
+        "advice": 42,
+        "goals": [
+          12,
+          14
+        ]
+      },
+      "joint": {
+        "issued": 84,
+        "correct": 39,
+        "changed": 6,
+        "helped": 5,
+        "harmed": 0,
+        "cost": 81592,
+        "lookups": 252,
+        "advice": 12,
+        "goals": [
+          12,
+          27
+        ]
+      },
+      "permuted": {
+        "issued": 84,
+        "correct": 32,
+        "changed": 2,
+        "helped": 0,
+        "harmed": 2,
+        "cost": 81592,
+        "lookups": 252,
+        "advice": 2,
+        "goals": [
+          5,
+          27
+        ]
+      }
+    }
+  }
+}
