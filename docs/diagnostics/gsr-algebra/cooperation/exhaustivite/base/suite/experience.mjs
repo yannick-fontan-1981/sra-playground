@@ -1,116 +1,78 @@
-import assert from 'node:assert/strict'
-import {families,universe} from './univers.mjs'
-import {laboratory,infer,audit,follow,synthesize,predecessors,vocabulary,prefer,search} from './apprentissage.mjs'
+// B88. La question terminale est une décision acceptable dans tous les
+// mondes survivants. Les expériences peuvent être coûteuses et irréversibles.
+import {beliefs} from './interfaces.mjs'
+import {program} from './strates.mjs'
+import {range} from './reductions.mjs'
 
-const bound=7, candidates=vocabulary(bound)
-const sources=[]
-for(const [i,f] of families.entries()){
-  const w=universe(f,31,'anneau',i%2)
-  const lab=laboratory(w.run), model=infer(lab.peek)
-  const {word,evaluated}=synthesize(model,bound)
-  sources.push({f,word,commands:lab.cost().commands,states:model.transitions.length,
-    tests:model.tests,evaluated,model})
-}
-const memory=[...new Set(sources.map(s=>s.word))].sort((a,b)=>a.length-b.length||a.localeCompare(b,'en'))
-assert(!memory.includes(null))
-// Aucun identifiant d'univers cible ni indice de la famille à la sélection.
-const alternate=candidates.filter(w=>!w.includes('xx')&&!w.includes('yy'))
-const palindrome=candidates.filter(w=>[...w].reverse().join('')===w)
-const rename=w=>[...w].map(c=>c==='x'?'y':'x').join('')
-// Contrôle fort, conçu en connaissance de la structure du banc.
-const symmetric=palindrome.filter(w=>w.startsWith('y'))
-const structural=symmetric.filter(w=>alternate.includes(w)||/^y+xy+$/.test(w))
-const strategies={
-  court:candidates,
-  alternance:prefer(alternate,candidates),
-  palindrome:prefer(palindrome,candidates),
-  symetrie:prefer(symmetric,candidates),
-  structure:prefer(structural,candidates),
-  structure3:prefer(structural.filter(w=>w.length>=3),candidates),
-  inverse:prefer(memory.map(rename),candidates),
-  rappel:prefer(memory,candidates)
-}
-assert.equal(candidates.length,254)
-assert.deepEqual(strategies.structure3,strategies.rappel)
-const corpus=[]
-for(const shape of ['tore','cisaillement']) for(const p of [11,13])for(const family of families)
-  corpus.push({family,shape,p,variant:'standard'})
-for(const p of [5,7])corpus.push({family:'cycle2',p,shape:'anneau',variant:'court'})
-for(const family of families)corpus.push({family,p:11,shape:'tore',variant:'loin'})
-corpus.push({family:'cycle2',p:11,shape:'anneau',variant:'retard'})
-function compare(input,swap) {
-  const {family,p,shape,variant}=input
-  const w=universe(family,p,shape,swap,variant)
-  // Seuls les relevés passent dans le laboratoire de chaque bras.
-  const local=laboratory(w.run), initial=infer(local.peek)
-  const before={word:synthesize(initial,bound).word,...local.cost()}
-  const {model:learned,corrections}=audit(local.peek,initial,3)
-  const synthesis=synthesize(learned,bound)
-  const reports={}
-  for(const [name,order] of Object.entries(strategies))
-    reports[name]=search(laboratory(w.run),order)
-  // Partition hors ligne. Seul le sous-ensemble restant parvient à search.
-  if(variant==='standard'){
-    const remaining=memory.filter(w=>sources.some(s=>s.f!==family&&s.word===w))
-    reports.retrait=search(laboratory(w.run),prefer(remaining,candidates))
+const solve=program([[
+  // Intersection des réponses autorisées, y compris les ex æquo.
+  'Fit b i x,Member b i s,Accept s x',
+  'Shared b i x,Fit b i x,Start b i',
+  'Shared b j x,Shared b i x,Next b i j,Fit b j x',
+  'Stop b x,Shared b i x,End b i',
+  'Win b d,Stop b x,Budget d',
+  // Une unité de la ressource par maillon du tarif.
+  'Paid a k d r,FirstUnit a k,Succ r d',
+  'Paid a k d r,Paid a j d u,Unit a j k,Succ r u',
+  'Spend a d r,Paid a k d r,LastUnit a k',
+  // Toutes les réponses possibles doivent laisser une décision réalisable.
+  'OK b a i d,Branch b a i t,Spend a d r,Win t r',
+  'Prefix b a i d,OK b a i d,First b a i',
+  'Prefix b a j d,Prefix b a i d,After b a i j,OK b a j d',
+  'Good b a d,Prefix b a i d,Last b a i',
+  'Win b d,Good b a d'
+]])
+
+export function design(initial,answers,tests,costs,budget){
+  if(!Number.isSafeInteger(budget)||budget<0)throw Error('budget')
+  // Deux états d'une même hypothèse portent la même liste de réponses.
+  const labels=answers.map(xs=>{
+    if(!xs.length||!xs.every(x=>typeof x==='string'||Number.isSafeInteger(x)))throw Error('décisions')
+    return JSON.stringify([...new Set(xs.map(x=>JSON.stringify(x)))].sort())
+  })
+  const {root,nodes,expand}=beliefs(initial,labels,tests)
+  for(const id of nodes.keys())Array.from(expand(id))
+  const Member=[],Accept=[],Start=[],Next=[],End=[],Branch=[],First=[],After=[],Last=[]
+  const FirstUnit=[],Unit=[],LastUnit=[]
+  for(const [a] of Object.entries(tests)){
+    const price=costs[a]
+    if(!Number.isSafeInteger(price)||price<1)throw Error('tarif')
+    if(price>budget)continue
+    FirstUnit.push([a,0])
+    LastUnit.push([a,price-1])
+    for(let i=1;i<price;i++)Unit.push([a,i-1,i])
   }
-  reports.initial=before
-  reports.vue=search(laboratory(w.run),strategies.rappel,false)
-  reports.local={word:synthesis.word,...local.cost()}
-  const screened=memory.find(word=>learned.transitions.every((_,i)=>follow(learned,i,'x'+word)===i))??null
-  reports.verifie={word:screened??synthesis.word,...local.cost()}
-  // Mesures a posteriori et contrôle exhaustif, inaccessibles aux stratégies.
-  const inspection=w.check(learned)
-  const possible=candidates.filter(word=>w.isInverse(word))
-  for(const r of Object.values(reports)){
-    r.global=w.isInverse(r.word)
-    r.start=r.word!==null && w.apply(0,'x'+r.word)===0
-    r.reachable=w.isInverse(r.word,w.reachable)
+  answers.forEach((xs,s)=>xs.forEach(x=>Accept.push([s,x])))
+  for(const [b,{states,choices}] of nodes){
+    Start.push([b,0])
+    End.push([b,states.length-1])
+    states.forEach((s,i)=>{
+      Member.push([b,i,s])
+      if(i)Next.push([b,i-1,i])
+    })
+    for(const {name:a,edges} of choices){
+      First.push([b,a,0])
+      Last.push([b,a,edges.length-1])
+      edges.forEach(([,t],i)=>{
+        Branch.push([b,a,i,t])
+        if(i)After.push([b,a,i-1,i])
+      })
+    }
   }
-  const plan=predecessors(learned,new Set([0]),['x','y'])
-  const original=w.check(initial)
-  assert.equal(original.ok,variant!=='retard')
-  assert.equal(corrections.length,Number(!original.ok))
-  if(variant==='loin'){
-    assert(reports.rappel.start&&!reports.rappel.reachable)
-    assert.equal(possible.length,0)
+  const proof=solve({Member,Accept,Start,Next,End,Branch,First,After,Last,FirstUnit,Unit,LastUnit,
+    Budget:range(budget+1).map(i=>[i]),Succ:range(budget).map(i=>[i,i+1])})
+  const min=new Map(),policy=new Map()
+  for(const [b,d] of proof('Win'))min.set(b,Math.min(min.get(b)??Infinity,d))
+  for(const [b,answer] of proof('Stop'))policy.set(b,{rank:0,answer})
+  const prices=new Map()
+  for(const [b,name,d] of proof('Good')){
+    if(b===root)prices.set(name,Math.min(prices.get(name)??Infinity,d))
+    if(d===min.get(b)&&!policy.has(b))policy.set(b,{rank:d,...nodes.get(b).choices.find(c=>c.name===name)})
   }
-  if(variant==='standard') assert(reports.rappel.global)
-  assert.equal(inspection.ok,true)
-  assert.equal(learned.transitions.length,w.reachable.size)
-  assert.equal(inspection.pairs,w.reachable.size)
-  assert.equal(plan.size,w.reachable.size)
-  assert.equal(reports.local.word,candidates.find(word=>w.isInverse(word,w.reachable))??null)
-  assert.equal(reports.local.word,possible[0]??null)
-  assert.equal(reports.verifie.word===null,!possible.length)
-  if(possible.length)assert(reports.verifie.global)
-  return {...input,states:w.states.length,reachable:w.reachable.size,signatures:learned.transitions.length,
-    tests:learned.tests,initial:initial.transitions.length,original,corrections,inspection,valid:possible.length,minimum:possible[0]??null,reports}
-}
-const trials=corpus.map(t=>compare(t,0))
-for(const [i,t] of corpus.entries())assert.deepEqual(compare(t,1),trials[i])
-for(const s of sources){
-  const w=universe(s.f,31,'anneau',families.indexOf(s.f)%2)
-  assert.equal(w.check(s.model).ok,true)
-  assert.equal(s.word,candidates.find(word=>w.isInverse(word)))
-}
-const aggregate=(rows)=>{
-  const totals={}
-  for(const name of Object.keys(rows[0].reports)){
-    const rs=rows.map(r=>r.reports[name]), n=rs.length
-    const commands=rs.reduce((s,r)=>s+r.commands,0)
-    totals[name]={n,commands,mean:commands/n,
-      proposed:rs.filter(r=>r.word!==null).length,
-      start:rs.filter(r=>r.start).length,reachable:rs.filter(r=>r.reachable).length,global:rs.filter(r=>r.global).length,
-      min:rs.filter((r,i)=>r.global&&r.word.length===rows[i].minimum?.length).length}
-  }
-  return totals
-}
-const totals=Object.fromEntries(['standard','court','loin','retard'].map(variant=>
-  [variant,aggregate(trials.filter(t=>t.variant===variant))]))
-export const result={bound,memory,sources:sources.map(({model,...s})=>s), totals,trials}
-if(process.argv.includes('--bilan')){
-  console.log(result.sources)
-  for(const [name,counts] of Object.entries(totals))console.log(name,counts)
-  console.log(trials.map(t=>[t.variant,t.p,t.shape,t.family,t.reachable,t.valid,t.minimum,t.reports.rappel.word,t.reports.local.word,t.inspection.ok].join(' ')).join('\n'))
+  const cost=min.get(root)??Infinity
+  const scores=nodes.get(root).choices.map(({name})=>{
+    const price=prices.get(name)
+    return {name,cost:price??null,regret:price===undefined?null:price-cost}
+  })
+  return {root,policy,cost,scores}
 }
