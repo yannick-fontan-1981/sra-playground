@@ -107,3 +107,26 @@ export function formulas(p){
   return {low,high,at:row=>[Number(low.some(t=>t.every(c=>row[c]===1))),
     Number(high.every(t=>t.some(c=>row[c]===1)))]}
 }
+
+// B117. La garde ne dépend que du paramètre. Une ligne de son tableau
+// indique, pour chaque contexte du domaine, la validité locale de la règle.
+const universal=program([[
+  'PassSafe t i,On t i',
+  ...every('Safe t','Col'),
+  'Refute t i,Off t i'
+]])
+export function guard(matrix){
+  const n=matrix[0]?.length
+  if(!n)throw Error('domaine vide')
+  const On=[],Off=[]
+  for(const [t,row] of matrix.entries()){
+    if(row.length!==n)throw Error('domaine incomplet')
+    for(const [i,x] of row.entries()){
+      if(x===1)On.push([t,i])
+      else if(x===0)Off.push([t,i])
+      else throw Error('validité inconnue')
+    }
+  }
+  const {FirstCol,NextCol,LastCol}=axis('Col',n)
+  return universal({On,Off,FirstCol,NextCol,LastCol})
+}

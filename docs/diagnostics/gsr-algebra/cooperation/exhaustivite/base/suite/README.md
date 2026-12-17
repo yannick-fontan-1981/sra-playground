@@ -90,6 +90,8 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B107 à B112 · Réduction des neuf contrats de termes](B107-B112.md). Unification, portée, oubli, règles citées et coût du dépliage.
 
+- [B113 à B118 · Termes et énumération](B113-B118.md). Bornes de synthèse, substitutions injectives, décompositions et 19 épreuves GI04.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -174,6 +176,9 @@ node controle-termes.mjs
 node controle-portee.mjs
 node controle-citations.mjs
 node controle-depliage.mjs
+node controle-bornes-gi04.mjs
+node controle-derivations-gi04.mjs
+node controle-gi04.mjs
 ~~~
 
 Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese, bilan27, audit71, audit-listes et audit-expressions, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
