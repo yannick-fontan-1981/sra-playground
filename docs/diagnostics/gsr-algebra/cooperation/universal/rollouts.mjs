@@ -14,9 +14,13 @@ import { fitOutside, reserve, trajectories } from './motion-worlds.mjs';
 const digest = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const options = [1, 2, 3, 4],
   limit = 6;
-const starts = options.flatMap((x) =>
-  options.flatMap((y) => options.filter((z) => x !== y && y !== z).map((z) => [x, y, z])),
-);
+export function turns(length) {
+  let paths = [[]];
+  for (let j = 0; j < length; j++)
+    paths = paths.flatMap((p) => options.filter((x) => x !== p.at(-1)).map((x) => [...p, x]));
+  return paths;
+}
+const starts = turns(3);
 const empty = () => ({
   exactStops: 0,
   premature: 0,
@@ -26,12 +30,10 @@ const empty = () => ({
   gestures: 0,
   matched: 0,
 });
-async function runOne(code, prior, transform) {
-  const results = { code, inputs: starts.length, distinct: 0, moved: 0, ends: 0, models: {}, rivals: [] };
-  const seen = new Set();
+export async function* experiments(code, transform, paths, predict, seen = new Set()) {
   const game = createGameDispatcher();
   const play = (actionId) => game.dispatch({ type: 'action', actionId, data: {} });
-  for (const [i, commands] of starts.entries()) {
+  for (const [i, commands] of paths.entries()) {
     let state = await game.dispatch({ type: 'load', code, level: 1 });
     const read = (f) => (transform ? f[0].map((_, x) => f.map((row) => 100 - row[x])) : f);
     for (const x of commands.slice(0, -1)) state = await play(x);
@@ -42,14 +44,12 @@ async function runOne(code, prior, transform) {
     const receipt = digest([a, b, input]);
     if (seen.has(receipt)) continue;
     seen.add(receipt);
-    results.distinct++;
-    if (sameImage(a, b)) continue;
-    results.moved++;
+    if (sameImage(a, b)) {
+      yield { i, receipt, stationary: true };
+      continue;
+    }
     const opaque = digest([transform, code, input]);
-    const plans = Object.entries(prior).map(([key, bank]) => [
-      key,
-      proposeContinuation(a, b, opaque, receipt, bank, limit),
-    ]);
+    const plans = predict(a, b, opaque, receipt, limit);
     // Only now is the environment allowed to respond. Subsequent readings
     // after a cut are the evaluator's holdout, not feedback to the policy.
     const future = [];
@@ -66,6 +66,26 @@ async function runOne(code, prior, transform) {
       }
       before = frame;
     }
+    yield { i, receipt, plans, contact, future };
+  }
+}
+
+async function runOne(code, prior, transform) {
+  const results = { code, inputs: starts.length, distinct: 0, moved: 0, ends: 0, models: {}, rivals: [] };
+  const predict = (a, b, opaque, receipt, limit) =>
+    Object.entries(prior).map(([key, bank]) => [
+      key,
+      proposeContinuation(a, b, opaque, receipt, bank, limit),
+    ]);
+  for await (const { i, receipt, plans, contact, future, stationary } of experiments(
+    code,
+    transform,
+    starts,
+    predict,
+  )) {
+    results.distinct++;
+    if (stationary) continue;
+    results.moved++;
     if (contact !== null) results.ends++;
     for (const [key, plan] of plans) {
       const r = (results.models[key] ??= empty());

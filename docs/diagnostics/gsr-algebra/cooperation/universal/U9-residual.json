@@ -1,0 +1,1680 @@
+{
+  "base": {
+    "depths": [
+      4,
+      5,
+      6
+    ],
+    "rows": [
+      {
+        "code": "SS02",
+        "calibrationInputs": 36,
+        "additionalInputs": 180,
+        "evidence": 91,
+        "law": "insufficient",
+        "work": 372736,
+        "folds": 31,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 33,
+            "stops": 31,
+            "premature": 0,
+            "unresolved": 5,
+            "refuted": 0,
+            "gestures": 91,
+            "matched": 91
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 33,
+            "stops": 31,
+            "premature": 0,
+            "unresolved": 5,
+            "refuted": 0,
+            "gestures": 91,
+            "matched": 91
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 120,
+            "contacts": 112,
+            "stops": 86,
+            "premature": 0,
+            "unresolved": 34,
+            "refuted": 0,
+            "gestures": 300,
+            "matched": 300
+          },
+          "revised": {
+            "distinct": 120,
+            "contacts": 112,
+            "stops": 86,
+            "premature": 0,
+            "unresolved": 34,
+            "refuted": 0,
+            "gestures": 300,
+            "matched": 300
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 60,
+            "contacts": 53,
+            "stops": 37,
+            "premature": 0,
+            "unresolved": 23,
+            "refuted": 0,
+            "gestures": 134,
+            "matched": 134
+          },
+          "revised": {
+            "distinct": 60,
+            "contacts": 53,
+            "stops": 37,
+            "premature": 0,
+            "unresolved": 23,
+            "refuted": 0,
+            "gestures": 134,
+            "matched": 134
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS03",
+        "calibrationInputs": 36,
+        "additionalInputs": 273,
+        "evidence": 78,
+        "law": "insufficient",
+        "work": 319488,
+        "folds": 28,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 29,
+            "stops": 18,
+            "premature": 1,
+            "unresolved": 17,
+            "refuted": 0,
+            "gestures": 78,
+            "matched": 78
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 29,
+            "stops": 18,
+            "premature": 1,
+            "unresolved": 17,
+            "refuted": 0,
+            "gestures": 78,
+            "matched": 78
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 141,
+            "contacts": 124,
+            "stops": 72,
+            "premature": 5,
+            "unresolved": 64,
+            "refuted": 0,
+            "gestures": 257,
+            "matched": 257
+          },
+          "revised": {
+            "distinct": 141,
+            "contacts": 124,
+            "stops": 72,
+            "premature": 5,
+            "unresolved": 64,
+            "refuted": 0,
+            "gestures": 257,
+            "matched": 257
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 132,
+            "contacts": 122,
+            "stops": 76,
+            "premature": 5,
+            "unresolved": 51,
+            "refuted": 0,
+            "gestures": 200,
+            "matched": 200
+          },
+          "revised": {
+            "distinct": 132,
+            "contacts": 122,
+            "stops": 76,
+            "premature": 5,
+            "unresolved": 51,
+            "refuted": 0,
+            "gestures": 200,
+            "matched": 200
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS05",
+        "calibrationInputs": 36,
+        "additionalInputs": 465,
+        "evidence": 0,
+        "law": "empty",
+        "folds": 0,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 36,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 36,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 216,
+            "contacts": 207,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 216,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "revised": {
+            "distinct": 216,
+            "contacts": 207,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 216,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 249,
+            "contacts": 232,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 249,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "revised": {
+            "distinct": 249,
+            "contacts": 232,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 249,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS06",
+        "calibrationInputs": 18,
+        "additionalInputs": 21,
+        "evidence": 8,
+        "law": "insufficient",
+        "work": 32768,
+        "folds": 2,
+        "held": {
+          "base": {
+            "distinct": 18,
+            "contacts": 18,
+            "stops": 8,
+            "premature": 0,
+            "unresolved": 10,
+            "refuted": 0,
+            "gestures": 8,
+            "matched": 8
+          },
+          "revised": {
+            "distinct": 18,
+            "contacts": 18,
+            "stops": 8,
+            "premature": 0,
+            "unresolved": 10,
+            "refuted": 0,
+            "gestures": 8,
+            "matched": 8
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 12,
+            "contacts": 12,
+            "stops": 5,
+            "premature": 0,
+            "unresolved": 7,
+            "refuted": 0,
+            "gestures": 9,
+            "matched": 9
+          },
+          "revised": {
+            "distinct": 12,
+            "contacts": 12,
+            "stops": 5,
+            "premature": 0,
+            "unresolved": 7,
+            "refuted": 0,
+            "gestures": 9,
+            "matched": 9
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 9,
+            "contacts": 9,
+            "stops": 3,
+            "premature": 0,
+            "unresolved": 6,
+            "refuted": 0,
+            "gestures": 6,
+            "matched": 6
+          },
+          "revised": {
+            "distinct": 9,
+            "contacts": 9,
+            "stops": 3,
+            "premature": 0,
+            "unresolved": 6,
+            "refuted": 0,
+            "gestures": 6,
+            "matched": 6
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS08",
+        "calibrationInputs": 36,
+        "additionalInputs": 147,
+        "evidence": 50,
+        "law": "model",
+        "axis": 0,
+        "guards": [
+          "position",
+          "arrival",
+          "directed"
+        ],
+        "choices": [
+          1,
+          2
+        ],
+        "work": 204926,
+        "folds": 20,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 24,
+            "premature": 0,
+            "unresolved": 5,
+            "refuted": 7,
+            "gestures": 50,
+            "matched": 43
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 31,
+            "premature": 0,
+            "unresolved": 5,
+            "refuted": 0,
+            "gestures": 57,
+            "matched": 57
+          },
+          "fixed": 7,
+          "broken": 0,
+          "edits": 7,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": [
+            {
+              "receipt": "d0a496bfc1d4b036ac47a3fe265e0dea664849dd62a44f2f602f6c63670d1e9e",
+              "i": 0,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 0
+              },
+              "u": {
+                "status": "verified",
+                "step": 2
+              }
+            },
+            {
+              "receipt": "08d2ff5ab3053049234c2d3835433a9f7c537124287cee32fe2ce8a95c205177",
+              "i": 1,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 1
+              },
+              "u": {
+                "status": "verified",
+                "step": 3
+              }
+            }
+          ]
+        },
+        "fresh": {
+          "base": {
+            "distinct": 102,
+            "contacts": 102,
+            "stops": 47,
+            "premature": 0,
+            "unresolved": 43,
+            "refuted": 12,
+            "gestures": 100,
+            "matched": 88
+          },
+          "revised": {
+            "distinct": 102,
+            "contacts": 102,
+            "stops": 59,
+            "premature": 0,
+            "unresolved": 43,
+            "refuted": 0,
+            "gestures": 112,
+            "matched": 112
+          },
+          "fixed": 12,
+          "broken": 0,
+          "edits": 12,
+          "stalled": 0,
+          "abstained": 5,
+          "witnesses": [
+            {
+              "receipt": "3a613e821ad5c4972558753f1f7df70f9f318ae49c5061f48731db2b5479bde7",
+              "i": 0,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 0
+              },
+              "u": {
+                "status": "verified",
+                "step": 2
+              }
+            },
+            {
+              "receipt": "4b9cc5286f1982d4ee0b565c5922ee39d4e729ce493e5461048cb9d91278e889",
+              "i": 1,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 1
+              },
+              "u": {
+                "status": "verified",
+                "step": 3
+              }
+            }
+          ]
+        },
+        "reserved": {
+          "base": {
+            "distinct": 45,
+            "contacts": 45,
+            "stops": 18,
+            "premature": 0,
+            "unresolved": 22,
+            "refuted": 5,
+            "gestures": 44,
+            "matched": 39
+          },
+          "revised": {
+            "distinct": 45,
+            "contacts": 45,
+            "stops": 21,
+            "premature": 0,
+            "unresolved": 22,
+            "refuted": 2,
+            "gestures": 45,
+            "matched": 43
+          },
+          "fixed": 3,
+          "broken": 0,
+          "edits": 3,
+          "stalled": 0,
+          "abstained": 5,
+          "witnesses": [
+            {
+              "receipt": "3f0d6239b6e96f366736202b86120913e70fdda9894306d2b27a702851e5b84f",
+              "i": 1,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 1
+              },
+              "u": {
+                "status": "verified",
+                "step": 2
+              }
+            },
+            {
+              "receipt": "b956f8016f23b3a8f5390964dd2d6739496b03aa1c4943ebb29eb6b5d805ed21",
+              "i": 0,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 0
+              },
+              "u": {
+                "status": "verified",
+                "step": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "code": "SS09",
+        "calibrationInputs": 36,
+        "additionalInputs": 213,
+        "evidence": 57,
+        "law": "insufficient",
+        "work": 233472,
+        "folds": 23,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 19,
+            "premature": 4,
+            "unresolved": 13,
+            "refuted": 0,
+            "gestures": 57,
+            "matched": 57
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 19,
+            "premature": 4,
+            "unresolved": 13,
+            "refuted": 0,
+            "gestures": 57,
+            "matched": 57
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 129,
+            "contacts": 120,
+            "stops": 81,
+            "premature": 3,
+            "unresolved": 45,
+            "refuted": 0,
+            "gestures": 274,
+            "matched": 274
+          },
+          "revised": {
+            "distinct": 129,
+            "contacts": 120,
+            "stops": 81,
+            "premature": 3,
+            "unresolved": 45,
+            "refuted": 0,
+            "gestures": 274,
+            "matched": 274
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 84,
+            "contacts": 80,
+            "stops": 46,
+            "premature": 4,
+            "unresolved": 34,
+            "refuted": 0,
+            "gestures": 130,
+            "matched": 130
+          },
+          "revised": {
+            "distinct": 84,
+            "contacts": 80,
+            "stops": 46,
+            "premature": 4,
+            "unresolved": 34,
+            "refuted": 0,
+            "gestures": 130,
+            "matched": 130
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS10",
+        "calibrationInputs": 36,
+        "additionalInputs": 327,
+        "evidence": 76,
+        "law": "insufficient",
+        "work": 311296,
+        "folds": 30,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 32,
+            "stops": 22,
+            "premature": 0,
+            "unresolved": 14,
+            "refuted": 0,
+            "gestures": 76,
+            "matched": 76
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 32,
+            "stops": 22,
+            "premature": 0,
+            "unresolved": 14,
+            "refuted": 0,
+            "gestures": 76,
+            "matched": 76
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 180,
+            "contacts": 165,
+            "stops": 112,
+            "premature": 8,
+            "unresolved": 60,
+            "refuted": 0,
+            "gestures": 425,
+            "matched": 425
+          },
+          "revised": {
+            "distinct": 180,
+            "contacts": 165,
+            "stops": 112,
+            "premature": 8,
+            "unresolved": 60,
+            "refuted": 0,
+            "gestures": 425,
+            "matched": 425
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 147,
+            "contacts": 137,
+            "stops": 92,
+            "premature": 14,
+            "unresolved": 41,
+            "refuted": 0,
+            "gestures": 324,
+            "matched": 324
+          },
+          "revised": {
+            "distinct": 147,
+            "contacts": 137,
+            "stops": 92,
+            "premature": 14,
+            "unresolved": 41,
+            "refuted": 0,
+            "gestures": 324,
+            "matched": 324
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "totals": {
+      "held": {
+        "base": {
+          "distinct": 234,
+          "contacts": 220,
+          "stops": 122,
+          "premature": 5,
+          "unresolved": 100,
+          "refuted": 7,
+          "gestures": 360,
+          "matched": 353
+        },
+        "revised": {
+          "distinct": 234,
+          "contacts": 220,
+          "stops": 129,
+          "premature": 5,
+          "unresolved": 100,
+          "refuted": 0,
+          "gestures": 367,
+          "matched": 367
+        },
+        "fixed": 7,
+        "broken": 0,
+        "edits": 7,
+        "stalled": 0,
+        "abstained": 0
+      },
+      "fresh": {
+        "base": {
+          "distinct": 900,
+          "contacts": 842,
+          "stops": 403,
+          "premature": 16,
+          "unresolved": 469,
+          "refuted": 12,
+          "gestures": 1365,
+          "matched": 1353
+        },
+        "revised": {
+          "distinct": 900,
+          "contacts": 842,
+          "stops": 415,
+          "premature": 16,
+          "unresolved": 469,
+          "refuted": 0,
+          "gestures": 1377,
+          "matched": 1377
+        },
+        "fixed": 12,
+        "broken": 0,
+        "edits": 12,
+        "stalled": 0,
+        "abstained": 5
+      },
+      "reserved": {
+        "base": {
+          "distinct": 726,
+          "contacts": 678,
+          "stops": 272,
+          "premature": 23,
+          "unresolved": 426,
+          "refuted": 5,
+          "gestures": 838,
+          "matched": 833
+        },
+        "revised": {
+          "distinct": 726,
+          "contacts": 678,
+          "stops": 275,
+          "premature": 23,
+          "unresolved": 426,
+          "refuted": 2,
+          "gestures": 839,
+          "matched": 837
+        },
+        "fixed": 3,
+        "broken": 0,
+        "edits": 3,
+        "stalled": 0,
+        "abstained": 5
+      }
+    }
+  },
+  "changed": {
+    "depths": [
+      4,
+      5,
+      6
+    ],
+    "rows": [
+      {
+        "code": "SS02",
+        "calibrationInputs": 36,
+        "additionalInputs": 180,
+        "evidence": 91,
+        "law": "insufficient",
+        "work": 372736,
+        "folds": 31,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 33,
+            "stops": 31,
+            "premature": 0,
+            "unresolved": 5,
+            "refuted": 0,
+            "gestures": 91,
+            "matched": 91
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 33,
+            "stops": 31,
+            "premature": 0,
+            "unresolved": 5,
+            "refuted": 0,
+            "gestures": 91,
+            "matched": 91
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 120,
+            "contacts": 112,
+            "stops": 86,
+            "premature": 0,
+            "unresolved": 34,
+            "refuted": 0,
+            "gestures": 300,
+            "matched": 300
+          },
+          "revised": {
+            "distinct": 120,
+            "contacts": 112,
+            "stops": 86,
+            "premature": 0,
+            "unresolved": 34,
+            "refuted": 0,
+            "gestures": 300,
+            "matched": 300
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 60,
+            "contacts": 53,
+            "stops": 37,
+            "premature": 0,
+            "unresolved": 23,
+            "refuted": 0,
+            "gestures": 134,
+            "matched": 134
+          },
+          "revised": {
+            "distinct": 60,
+            "contacts": 53,
+            "stops": 37,
+            "premature": 0,
+            "unresolved": 23,
+            "refuted": 0,
+            "gestures": 134,
+            "matched": 134
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS03",
+        "calibrationInputs": 36,
+        "additionalInputs": 273,
+        "evidence": 78,
+        "law": "insufficient",
+        "work": 319488,
+        "folds": 28,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 29,
+            "stops": 18,
+            "premature": 1,
+            "unresolved": 17,
+            "refuted": 0,
+            "gestures": 78,
+            "matched": 78
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 29,
+            "stops": 18,
+            "premature": 1,
+            "unresolved": 17,
+            "refuted": 0,
+            "gestures": 78,
+            "matched": 78
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 141,
+            "contacts": 124,
+            "stops": 72,
+            "premature": 5,
+            "unresolved": 64,
+            "refuted": 0,
+            "gestures": 257,
+            "matched": 257
+          },
+          "revised": {
+            "distinct": 141,
+            "contacts": 124,
+            "stops": 72,
+            "premature": 5,
+            "unresolved": 64,
+            "refuted": 0,
+            "gestures": 257,
+            "matched": 257
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 132,
+            "contacts": 122,
+            "stops": 76,
+            "premature": 5,
+            "unresolved": 51,
+            "refuted": 0,
+            "gestures": 200,
+            "matched": 200
+          },
+          "revised": {
+            "distinct": 132,
+            "contacts": 122,
+            "stops": 76,
+            "premature": 5,
+            "unresolved": 51,
+            "refuted": 0,
+            "gestures": 200,
+            "matched": 200
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS05",
+        "calibrationInputs": 36,
+        "additionalInputs": 465,
+        "evidence": 0,
+        "law": "empty",
+        "folds": 0,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 36,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 36,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 216,
+            "contacts": 207,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 216,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "revised": {
+            "distinct": 216,
+            "contacts": 207,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 216,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 249,
+            "contacts": 232,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 249,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "revised": {
+            "distinct": 249,
+            "contacts": 232,
+            "stops": 0,
+            "premature": 0,
+            "unresolved": 249,
+            "refuted": 0,
+            "gestures": 0,
+            "matched": 0
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS06",
+        "calibrationInputs": 18,
+        "additionalInputs": 21,
+        "evidence": 8,
+        "law": "insufficient",
+        "work": 32768,
+        "folds": 2,
+        "held": {
+          "base": {
+            "distinct": 18,
+            "contacts": 18,
+            "stops": 8,
+            "premature": 0,
+            "unresolved": 10,
+            "refuted": 0,
+            "gestures": 8,
+            "matched": 8
+          },
+          "revised": {
+            "distinct": 18,
+            "contacts": 18,
+            "stops": 8,
+            "premature": 0,
+            "unresolved": 10,
+            "refuted": 0,
+            "gestures": 8,
+            "matched": 8
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 12,
+            "contacts": 12,
+            "stops": 5,
+            "premature": 0,
+            "unresolved": 7,
+            "refuted": 0,
+            "gestures": 9,
+            "matched": 9
+          },
+          "revised": {
+            "distinct": 12,
+            "contacts": 12,
+            "stops": 5,
+            "premature": 0,
+            "unresolved": 7,
+            "refuted": 0,
+            "gestures": 9,
+            "matched": 9
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 9,
+            "contacts": 9,
+            "stops": 3,
+            "premature": 0,
+            "unresolved": 6,
+            "refuted": 0,
+            "gestures": 6,
+            "matched": 6
+          },
+          "revised": {
+            "distinct": 9,
+            "contacts": 9,
+            "stops": 3,
+            "premature": 0,
+            "unresolved": 6,
+            "refuted": 0,
+            "gestures": 6,
+            "matched": 6
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS08",
+        "calibrationInputs": 36,
+        "additionalInputs": 147,
+        "evidence": 50,
+        "law": "model",
+        "axis": 1,
+        "guards": [
+          "position",
+          "arrival",
+          "directed"
+        ],
+        "choices": [
+          1,
+          2
+        ],
+        "work": 204926,
+        "folds": 20,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 24,
+            "premature": 0,
+            "unresolved": 5,
+            "refuted": 7,
+            "gestures": 50,
+            "matched": 43
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 31,
+            "premature": 0,
+            "unresolved": 5,
+            "refuted": 0,
+            "gestures": 57,
+            "matched": 57
+          },
+          "fixed": 7,
+          "broken": 0,
+          "edits": 7,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": [
+            {
+              "receipt": "9d3d1f7699f301c3362d7d781cdab2a89605fbaa64f295ba085fe28de6757f9a",
+              "i": 0,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 0
+              },
+              "u": {
+                "status": "verified",
+                "step": 2
+              }
+            },
+            {
+              "receipt": "e0c1fd28f992784ba492881dbe54fc30261e6305fdd51dcb3ee06e250371aed2",
+              "i": 1,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 1
+              },
+              "u": {
+                "status": "verified",
+                "step": 3
+              }
+            }
+          ]
+        },
+        "fresh": {
+          "base": {
+            "distinct": 102,
+            "contacts": 102,
+            "stops": 47,
+            "premature": 0,
+            "unresolved": 43,
+            "refuted": 12,
+            "gestures": 100,
+            "matched": 88
+          },
+          "revised": {
+            "distinct": 102,
+            "contacts": 102,
+            "stops": 59,
+            "premature": 0,
+            "unresolved": 43,
+            "refuted": 0,
+            "gestures": 112,
+            "matched": 112
+          },
+          "fixed": 12,
+          "broken": 0,
+          "edits": 12,
+          "stalled": 0,
+          "abstained": 5,
+          "witnesses": [
+            {
+              "receipt": "3436e175eb4413ce81f1ab2a76a711457943230ec069e88b08387a9fe3c3ae15",
+              "i": 0,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 0
+              },
+              "u": {
+                "status": "verified",
+                "step": 2
+              }
+            },
+            {
+              "receipt": "e0a3135221c0c882da0d45a30a30e7b499b4115beaf9fd3248f58ece6018f0d8",
+              "i": 1,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 1
+              },
+              "u": {
+                "status": "verified",
+                "step": 3
+              }
+            }
+          ]
+        },
+        "reserved": {
+          "base": {
+            "distinct": 45,
+            "contacts": 45,
+            "stops": 18,
+            "premature": 0,
+            "unresolved": 22,
+            "refuted": 5,
+            "gestures": 44,
+            "matched": 39
+          },
+          "revised": {
+            "distinct": 45,
+            "contacts": 45,
+            "stops": 21,
+            "premature": 0,
+            "unresolved": 22,
+            "refuted": 2,
+            "gestures": 45,
+            "matched": 43
+          },
+          "fixed": 3,
+          "broken": 0,
+          "edits": 3,
+          "stalled": 0,
+          "abstained": 5,
+          "witnesses": [
+            {
+              "receipt": "4d7a7e8798a2387c15c8e11781e865ba59fc0fde153d2a7fe8a90f7243e9dcbb",
+              "i": 1,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 1
+              },
+              "u": {
+                "status": "verified",
+                "step": 2
+              }
+            },
+            {
+              "receipt": "52d7422cd7928a86ff50caf0e6a38a4b462ac1fb35ab49c97e9eed94e437d9da",
+              "i": 0,
+              "before": false,
+              "after": true,
+              "v": {
+                "status": "refuted",
+                "step": 0
+              },
+              "u": {
+                "status": "verified",
+                "step": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "code": "SS09",
+        "calibrationInputs": 36,
+        "additionalInputs": 213,
+        "evidence": 57,
+        "law": "insufficient",
+        "work": 233472,
+        "folds": 23,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 19,
+            "premature": 4,
+            "unresolved": 13,
+            "refuted": 0,
+            "gestures": 57,
+            "matched": 57
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 36,
+            "stops": 19,
+            "premature": 4,
+            "unresolved": 13,
+            "refuted": 0,
+            "gestures": 57,
+            "matched": 57
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 129,
+            "contacts": 120,
+            "stops": 81,
+            "premature": 3,
+            "unresolved": 45,
+            "refuted": 0,
+            "gestures": 274,
+            "matched": 274
+          },
+          "revised": {
+            "distinct": 129,
+            "contacts": 120,
+            "stops": 81,
+            "premature": 3,
+            "unresolved": 45,
+            "refuted": 0,
+            "gestures": 274,
+            "matched": 274
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 84,
+            "contacts": 80,
+            "stops": 46,
+            "premature": 4,
+            "unresolved": 34,
+            "refuted": 0,
+            "gestures": 130,
+            "matched": 130
+          },
+          "revised": {
+            "distinct": 84,
+            "contacts": 80,
+            "stops": 46,
+            "premature": 4,
+            "unresolved": 34,
+            "refuted": 0,
+            "gestures": 130,
+            "matched": 130
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      },
+      {
+        "code": "SS10",
+        "calibrationInputs": 36,
+        "additionalInputs": 327,
+        "evidence": 76,
+        "law": "insufficient",
+        "work": 311296,
+        "folds": 30,
+        "held": {
+          "base": {
+            "distinct": 36,
+            "contacts": 32,
+            "stops": 22,
+            "premature": 0,
+            "unresolved": 14,
+            "refuted": 0,
+            "gestures": 76,
+            "matched": 76
+          },
+          "revised": {
+            "distinct": 36,
+            "contacts": 32,
+            "stops": 22,
+            "premature": 0,
+            "unresolved": 14,
+            "refuted": 0,
+            "gestures": 76,
+            "matched": 76
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "fresh": {
+          "base": {
+            "distinct": 180,
+            "contacts": 165,
+            "stops": 112,
+            "premature": 8,
+            "unresolved": 60,
+            "refuted": 0,
+            "gestures": 425,
+            "matched": 425
+          },
+          "revised": {
+            "distinct": 180,
+            "contacts": 165,
+            "stops": 112,
+            "premature": 8,
+            "unresolved": 60,
+            "refuted": 0,
+            "gestures": 425,
+            "matched": 425
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        },
+        "reserved": {
+          "base": {
+            "distinct": 147,
+            "contacts": 137,
+            "stops": 92,
+            "premature": 14,
+            "unresolved": 41,
+            "refuted": 0,
+            "gestures": 324,
+            "matched": 324
+          },
+          "revised": {
+            "distinct": 147,
+            "contacts": 137,
+            "stops": 92,
+            "premature": 14,
+            "unresolved": 41,
+            "refuted": 0,
+            "gestures": 324,
+            "matched": 324
+          },
+          "fixed": 0,
+          "broken": 0,
+          "edits": 0,
+          "stalled": 0,
+          "abstained": 0,
+          "witnesses": []
+        }
+      }
+    ],
+    "totals": {
+      "held": {
+        "base": {
+          "distinct": 234,
+          "contacts": 220,
+          "stops": 122,
+          "premature": 5,
+          "unresolved": 100,
+          "refuted": 7,
+          "gestures": 360,
+          "matched": 353
+        },
+        "revised": {
+          "distinct": 234,
+          "contacts": 220,
+          "stops": 129,
+          "premature": 5,
+          "unresolved": 100,
+          "refuted": 0,
+          "gestures": 367,
+          "matched": 367
+        },
+        "fixed": 7,
+        "broken": 0,
+        "edits": 7,
+        "stalled": 0,
+        "abstained": 0
+      },
+      "fresh": {
+        "base": {
+          "distinct": 900,
+          "contacts": 842,
+          "stops": 403,
+          "premature": 16,
+          "unresolved": 469,
+          "refuted": 12,
+          "gestures": 1365,
+          "matched": 1353
+        },
+        "revised": {
+          "distinct": 900,
+          "contacts": 842,
+          "stops": 415,
+          "premature": 16,
+          "unresolved": 469,
+          "refuted": 0,
+          "gestures": 1377,
+          "matched": 1377
+        },
+        "fixed": 12,
+        "broken": 0,
+        "edits": 12,
+        "stalled": 0,
+        "abstained": 5
+      },
+      "reserved": {
+        "base": {
+          "distinct": 726,
+          "contacts": 678,
+          "stops": 272,
+          "premature": 23,
+          "unresolved": 426,
+          "refuted": 5,
+          "gestures": 838,
+          "matched": 833
+        },
+        "revised": {
+          "distinct": 726,
+          "contacts": 678,
+          "stops": 275,
+          "premature": 23,
+          "unresolved": 426,
+          "refuted": 2,
+          "gestures": 839,
+          "matched": 837
+        },
+        "fixed": 3,
+        "broken": 0,
+        "edits": 3,
+        "stalled": 0,
+        "abstained": 5
+      }
+    }
+  }
+}
