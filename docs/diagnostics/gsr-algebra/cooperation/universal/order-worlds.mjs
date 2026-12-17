@@ -12,7 +12,7 @@ import { heldSources } from '../held-methods.mjs';
 
 const hash = (t) => createHash('sha256').update(JSON.stringify(t)).digest('hex');
 const train = ['DIMS', 'HDLE', 'DIM2', 'HDL2'],
-  validation = ['DIM3', 'HDL3'];
+  validation = ['DIM3', 'HDL3', 'DIM4'];
 const panels = ['PRSM', 'RSRV', 'RLAI'];
 const held = [...panels, ...Array.from({ length: 7 }, (_, i) => 'SS' + (i + 19))];
 export const extra = [
@@ -41,7 +41,7 @@ export const extra = [
 ];
 const families = {
   legacy: extra,
-  layers: ['DIMS', 'DIM2', 'DIM3'],
+  layers: ['DIMS', 'DIM2', 'DIM3', 'DIM4'],
   paths: ['HDLE', 'HDL2', 'HDL3'],
   panel: panels,
   stars: held.slice(3),

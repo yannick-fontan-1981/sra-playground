@@ -11,6 +11,7 @@ const suite = new Map([
   ['DIMS', 7],
   ['DIM2', 8],
   ['DIM3', 3],
+  ['DIM4', 6],
   ['HDLE', 1],
   ['PRSM', 1],
   ['SS18', 1],

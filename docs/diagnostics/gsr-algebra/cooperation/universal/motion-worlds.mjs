@@ -18,14 +18,14 @@ import {
 } from '../../../../../src/sic/algebra/displacement.ts';
 const digest = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const families = {
-  layers: ['DIMS', 'DIM2', 'DIM3'],
+  layers: ['DIMS', 'DIM2', 'DIM3', 'DIM4'],
   path: ['HDLE', 'HDL2', 'HDL3'],
   constellation: Array.from({ length: 18 }, (_, i) => 'SS' + String(i + 1).padStart(2, '0')),
 };
 const catalogue = Object.fromEntries(
   Object.entries(families).flatMap(([family, games]) => games.map((game) => [game, { game, family }])),
 );
-export const reserve = new Set(['SS02', 'SS03', 'SS05', 'SS06', 'SS08', 'SS09', 'SS10']);
+export const reserve = new Set(['DIM4', 'SS02', 'SS03', 'SS05', 'SS06', 'SS08', 'SS09', 'SS10']);
 export async function trajectories(code, paths) {
   const rows = [];
   const game = createGameDispatcher();

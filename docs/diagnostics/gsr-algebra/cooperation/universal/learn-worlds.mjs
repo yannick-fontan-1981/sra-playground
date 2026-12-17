@@ -2,6 +2,7 @@
 // small. Neither the game nor the meaning of a command is sent to the learner.
 import { writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { createDim4Backend } from '../../../../../src/games/dim4/backend.ts';
 import { createDim3Backend } from '../../../../../src/games/dim3/backend.ts';
 import { createDim2Backend } from '../../../../../src/games/dim2/backend.ts';
 import { createDimsBackend } from '../../../../../src/games/dims/backend.ts';
@@ -13,6 +14,7 @@ import { discoverBehavior, simulate } from '../../../../../src/sic/algebra/behav
 
 export const codes = {
   DIM3: createDim3Backend,
+  DIM4: createDim4Backend,
   DIM2: createDim2Backend,
   DIMS: createDimsBackend,
   HDLE: createHdleBackend,
