@@ -23,14 +23,14 @@ export function digits(scope='g'){
 
 // Adaptateur B40. Suivre les liens, sans trier les identifiants,
 // compter les occurrences ni convertir une longueur en nombre.
-export function readWords(facts){
+export function readWords(facts,emptyGroups=facts('Empty')){
   const rows=new Map()
   function row(group){
     const key=JSON.stringify(group)
     if(!rows.has(key))rows.set(key,{group,bits:new Map(),next:new Map()})
     return rows.get(key)
   }
-  for(const group of facts('Empty'))row(group).empty=true
+  for(const group of emptyGroups)row(group).empty=true
   for(const [name,field] of [['First','head'],['Top','top']])
     for(const r of facts(name))row(r.slice(0,-1))[field]=r.at(-1)
   for(const r of facts('NextBit'))row(r.slice(0,-2)).next.set(r.at(-2),r.at(-1))

@@ -58,15 +58,12 @@ export const anonymous=data=>run({...data,...labels})
 const palette=program([...geometry,[
   'Member o d c x,Frame o d,Pixel x c',
   'Less o d c x y,Before o d x y,Pixel x c,Pixel y c'
-],...chains('o d'),[
-  ...digits('o d g'),
-  'Empty o d g,Frame o d,Pixel x g,!Nonempty o d g'
-]])
+],...chains('o d'),digits('o d g')])
 export function histogram(data){
   const facts=palette(data)
   if(!facts('Frame').length)throw Error('aucun repère')
   const result=new Map()
-  for(const [[,,color],word] of readWords(facts)){
+  for(const [[,,color],word] of readWords(facts,[])){
     if(result.has(color)&&result.get(color)!==word)throw Error('repères incompatibles')
     result.set(color,word)
   }
