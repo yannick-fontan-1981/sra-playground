@@ -1,6 +1,6 @@
 # GSA · Un moteur symbolique général, composable et vérifiable
 
-**Plan du 16 décembre 2026 · U0 à U9 · [bilans et preuves](universal/README.md).** Ce document remplace l’ordre de priorité des lots C. Les résultats acquis restent des références. C19 et C20 sont suspendus. Un prototype peut être repris pour éprouver une opération générale. Aucune victoire particulière ne conditionne la suite.
+**Plan du 16 décembre 2026 · U0 à U9 · [bilan et preuves](universal/README.md) · [suivi des 267 capacités](universal/REGISTRE-267.md).** Ce document remplace l’ordre de priorité des lots C. Les résultats acquis restent des références. C19 et C20 sont suspendus. Un prototype peut être repris pour éprouver une opération générale. Aucune victoire particulière ne conditionne la suite.
 
 ## Le résultat que l’on cherche
 
@@ -24,7 +24,7 @@ Une grille présente trois acteurs et trois places. Un atelier décrit par des �
 4. Si l’exclusivité reste plausible, tester une réutilisation. Comparer ensuite les affectations autorisées, puis vérifier leur réalisation dans le temps.
 5. Introduire un leurre de même apparence où la réutilisation est permise. Vérifier que l’agent abandonne l’exclusivité sans perdre les autres acquis. Dans un second monde, laisser la règle dépendre de l’historique.
 
-Les exemples servent à concevoir les tests. Garder d’autres familles secrètes pendant le développement. Ne fournir au moteur ni la partition des rôles, ni la loi, ni le choix de la permutation. Tester séparément le raisonnement sur faits fournis et son autonomie depuis l’observation brute. La différence localise une difficulté de perception. Cette expérience est **à construire**.
+Les exemples servent à concevoir les tests. Garder d’autres familles secrètes pendant le développement. Ne fournir au moteur ni la partition des rôles, ni la loi, ni le choix de la permutation. Tester séparément le raisonnement sur faits fournis et son autonomie depuis l’observation brute. La différence localise une difficulté de perception. U2 et U9 éprouvent certains éléments de cette expérience. La découverte autonome de toute la partition des rôles, depuis trois représentations brutes et sans adaptateur de domaine, reste ouverte.
 
 ## Dix lots bornés
 
@@ -94,4 +94,18 @@ Afficher par famille les nombres de preuves valides, échecs, absences d’essai
 
 **Fin de chaque lot.** Publier la différence du registre, une trace réussie et une trace réfutée, la meilleure comparaison générique, les régressions, le coût et la décision de poursuivre, corriger ou suspendre. Réutiliser les traces courtes en développement. Réserver les campagnes longues aux changements du moteur qui les exigent et à la qualification. Les jeux connus, dont SS12, SS17, DIMS et DIM2, restent des témoins de continuité. Un niveau gagné seul ne valide aucun lot.
 
-**Prochaine reprise · U0 uniquement pour le premier bilan.** Figer la révision de départ en séparant les brouillons. Vérifier les 267 identifiants et les 28 cohérences, établir la matrice de preuves, reproduire le témoin C8–C10 puis mesurer la première rupture sur une paire grille et hors grille. Estimer alors la charge par lacune et réviser les priorités avant d’engager le développement lourd.
+## Décision après U9
+
+Le premier parcours du répertoire est terminé. Les 267 questions ont un essai portant sur au moins un aspect. La [matrice par famille et par question](universal/REGISTRE-267.md) garde visibles 977 couples capacité et axe non testés sur 1 335. Aucune entrée ne réunit les cinq axes positifs. Les lots de progression par niveau C19 et C20 restent suspendus.
+
+### Priorité 1 · Comparer la mémoire externe et la meilleure méthode locale
+
+Le rappel inter-univers a une preuve positive de transfert sur un aspect de 15 entrées sur 30. Son avantage sur le choix d’expériences disparaît avec le témoin local renforcé. Le prochain travail porte d’abord sur O06, AA04, AB04 et W08, dont les mesures d’influence sont indécises. Identifier les situations où un autre univers apporte une expérience inaccessible ou coûteuse localement. Les isoler d’après les informations disponibles avant l’action. Écarter les jeux apparentés et leurs dérivés avant tout apprentissage, réserver de nouvelles familles et comparer le même départ avec rappel, sans rappel et avec souvenirs permutés. Mesurer les effets nuisibles même quand le résultat final reste identique.
+
+### Priorité 2 · Transformer les erreurs du modèle en questions
+
+Les appuis partagés ont changé une décision native. Le modèle de mouvement reste en difficulté devant des zones disjointes qui bougent ensemble et des effets éloignés. Décomposer les modifications après une commande en plusieurs couches concurrentes. Garder séparées la présence, l’arrivée et la direction de franchissement. Rejouer SS05 et SS08 comme exemples de développement. Exiger une prédiction complète et une expérience de réfutation sur d’autres mondes réservés. Compter les omissions, les erreurs et les arrêts trop tôt.
+
+### Priorité 3 · Vérifier la coopération dans le joueur
+
+L’inventaire statique, la réussite isolée et une décision du joueur sont trois mesures différentes. Conserver une trace de ce qui déclenche ou bloque chaque rappel, des modèles retenus, de la question choisie et du retour. Tester son retrait au même préfixe. Les essais actuels de sélection de méthode réduisent le coût des comparaisons en laboratoire. Avant de confier au rappel un rôle dans le joueur, vérifier que le gain se maintient à budget égal, coût de recherche compris. Les 28 cohérences attendues restent une liste distincte dont les décisions natives sont à attester séparément.

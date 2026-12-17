@@ -1,6 +1,55 @@
 # Qualification du moteur symbolique
 
-[Plan U0 à U9](../MOTEUR-UNIVERSEL.md) · [Répertoire](../INVENTAIRE.md) · [Mesures U0](U0.json)
+[Plan U0 à U9](../MOTEUR-UNIVERSEL.md) · [Registre des 267 capacités](REGISTRE-267.md) · [Résultats détaillés](U9-ledger.json) · [Définitions](../INVENTAIRE.md) · [Mesures U0](U0.json)
+
+## Bilan U9 du 16 décembre 2026
+
+La campagne a testé chacun des 267 sujets de l’inventaire sur au moins un aspect. Les preuves restent fragmentaires. Seules deux entrées ont quatre axes positifs, **C02 · occultation et réapparition** et **R03 · coordination entre acteurs dépendants**. Aucune ne réunit les cinq. Sur 1 335 couples capacité et axe, 354 ont un résultat positif, 4 restent indécis et 977 sont encore sans essai. Les deux comparaisons défavorables à l’analogie restent visibles dans les cellules mixtes.
+
+| Périmètre | Capacités | Correction | Autonomie | Influence | Transfert | Robustesse | Au moins une preuve positive dans le joueur |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Analogie et mémoires O, AA, AB | 30 | 13 | 6 | 2 | 15 | 4 | 0 |
+| Construction du monde B, C, D, H, I | 47 | 28 | 11 | 10 | 8 | 10 | 4 |
+| Réorganisation du modèle V | 8 | 3 | 8 | 4 | 1 | 2 | 0 |
+| Ensemble du répertoire | 267 | 172 | 75 | 33 | 37 | 37 | 7 |
+
+Les axes portent sur des fragments d’opérations. L’autonomie d’un module de recherche en simulation n’établit pas que le joueur sait quand l’appeler. Les quatre essais natifs sont ciblés sur DIM3. Ils concernent sept capacités. Sur 57 modules du dossier algébrique, 16 sont accessibles par les imports statiques depuis le moteur natif. Le chargement possible ne démontre aucune décision. Les 28 cohérences ont toutes un test local, sans attribution individuelle d’une action native et de son retour dans ce registre.
+
+**Repères d’avancement.** Les pointages de développement dans [les résultats détaillés](U9-ledger.json) comptent les sujets ayant fait l’objet d’au moins un essai. Les rattachements ont été revus au cours de la campagne. Ces nombres renseignent l’avancement de la vérification.
+
+| Pointage | Ensemble sur 267 | Analogie sur 30 | Monde observé sur 47 | Réorganisation sur 8 |
+| --- | ---: | ---: | ---: | ---: |
+| U0 | 13 | 4 | 0 | 0 |
+| U1 | 46 | 4 | 1 | 0 |
+| U2 | 68 | 26 | 1 | 0 |
+| U4 | 113 | 26 | 21 | 0 |
+| U6 | 151 | 27 | 25 | 6 |
+| U7 après contrôle | 178 | 30 | 31 | 8 |
+| U8 | 212 | 30 | 32 | 8 |
+| U9 | 267 | 30 | 47 | 8 |
+
+**Ce qui change une décision.** Sur [DIM3 à départ identique](U9-native.json), les trois premières actions et observations coïncident. Autoriser la superposition justifiée par les rôles change le quatrième geste et permet de terminer L1 en 15 commandes. En retirant cette possibilité, les 80 commandes ne suffisent plus. Le [contrôle des choix d’expérience](U9-order-inquiry.json) retrouve sur 21 jeux le même gagnant qu’une comparaison exhaustive, après 40 essais de paires au lieu de 236. Il en faut 63 pour examiner seulement les propositions distinctes et 45 avec le premier mécanisme d’élimination. Le nombre de comparaisons dans le monde est mesuré séparément du coût de recherche interne.
+
+**Ce qui manque aux deux priorités.** Le [rappel entre jeux](U9-order-control.json) aide par rapport à trois stratégies locales dans deux jeux et ne gagne plus rien face au témoin local renforcé. La [révision des prévisions](U9-residual.json) porte les arrêts exacts de 272 à 275 sur 726 départs nouveaux, tous les gains venant de SS08. SS05 reste sans explication avec le modèle de mouvement testé. Aucun niveau supplémentaire n’est attribué à ces diagnostics.
+
+**Reproduire le suivi.** Le registre final correspond à `1faa4a10f`. Les parcours natifs utilisent `861d4a933`. Les trois fichiers TypeScript ajoutés entre ces révisions sont hors du graphe statique du joueur. Dans l’arbre de travail partagé, deux fichiers de contexte modifiés ont été lus depuis Git à la révision testée. Un brouillon de convoi non suivi est exclu du chargement. Le champ `sourceIsolation` le consigne. Le fichier Markdown du bilan lui-même apparaissait aussi parmi les sorties de travail. Pour relire le rapport publié sans relancer les jeux, exécuter depuis la racine avec Node 24.
+
+```sh
+U=docs/diagnostics/gsr-algebra/cooperation/universal
+node "$U/report.mjs" "$U/U9-ledger.json" registre.md
+```
+
+Pour une nouvelle campagne sur un arbre propre, lancer `node "$U/ledger.mjs" registre.json`. Fournir `GSA_NATIVE` et `GSA_NATIVE_SHA` selon la section sur le joueur natif, et `GSA_DEEP=1` pour les contrôles longs. Le présent relevé contient 101 épreuves indépendamment du nombre de rattachements. On y trouve 30 épreuves isolées, 44 en simulation, 23 contrôles et 4 épreuves natives. Deux résultats expérimentaux sont défavorables et deux indécis. Aucun test ne s’est interrompu sur une assertion en erreur.
+
+### Ce qui a été rejoué
+
+La compilation TypeScript et les 143 tests `gsr-algebra*.test.ts` passent sur une extraction Git de `1faa4a10f`. Les [mesures du lecteur](U9-reader.json) sont identiques sur cette extraction et sur la branche de travail locale. Ouvrir [DIM3 depuis L1](http://127.0.0.1:4186/?game=DIM3&level=1#playground), panneau de l’agent, mode GSR/SIC, puis utiliser « Run to next level » à chaque arrêt. Les compteurs indiquent 1, 2 et 3 niveaux terminés pour 15, 59 et 109 commandes cumulées, soit 15, 44 et 50 commandes par niveau. Le lecteur s’arrête au début de L4. Cette adresse locale dépend du serveur de développement de Yannick.
+
+**Continuité à partir de L1.** La [comparaison avec C7](continuite-U9.json) retrouve les 226 crédits attendus, sur 36 jeux et 35 groupes, pour 11 553 commandes exécutées. Les 35 exécutions de la révision `861d4a933` passent le vérificateur indépendant, puis celui de l’extraction `1faa4a10f`. Il s’agit d’une seule campagne et de deux vérifications des mêmes tickets. Ce sous-ensemble local n’est pas la campagne stricte de tout le catalogue.
+
+Les 210 niveaux protégés dans [la référence C7](../continuite-c7.json) conservent leurs actions physiques. Un seul regroupement des commandes est admis sur le préfixe DIMS L1. Il est confirmé par les tickets d’origine, avec 23 commandes de continuation au lieu de 22. Treize crédits supplémentaires sur cette référence concernent DIMS et DIM2, obtenus avant U0. Trois nouveaux crédits dans cette campagne concernent DIM3. Le contrôle retrouve DIMS L1–7 en 1 127 commandes, DIM2 L1–8 en 605, SS12 L1–5 en 286 et SS17 L1 en 201. Des jeux à clics ou mixtes restent dans le témoin, notamment SB26 L1–8 et DC22 L1–6.
+
+**Deux questions documentées sur quatre axes.** C02 possède des indices sur quatre axes. Il manque encore l’activation autonome de la bonne hypothèse d’identité lors d’une occultation. Pour R03, il manque un transfert vérifié de la coordination entre acteurs dans un autre univers. Le nombre d’axes renseigne sur la diversité des vérifications. Il ne certifie pas la maîtrise de toute la capacité.
 
 ## U0 · Mesurer la première rupture
 
