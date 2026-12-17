@@ -1,5 +1,7 @@
 # E0–E9 · Étendre la carte du raisonnement symbolique
 
+**[Seconde passe · cinq domaines approfondis, 376 questions au total](passe-2/README.md)** · [Catalogue consolidé](passe-2/CATALOGUE.md)
+
 **55 questions nouvelles proposées et 36 précisions** au terme de cette passe. Les 267 questions historiques gardent leurs identifiants. Si toutes les propositions N sont retenues, le catalogue de travail compte **322 questions**, dont certaines demandent plusieurs opérations. Les précisions P restent rattachées à leurs voisines. Aucune modification des scores du [registre expérimental](../universal/REGISTRE-267.md).
 
 [Parcourir les 267 questions et leurs renvois](INDEX.md) · [Examiner les 24 pistes initiales et les reclassements](ARBITRAGES.md) · [Retrouver les épreuves historiques](../INVENTAIRE.md)
