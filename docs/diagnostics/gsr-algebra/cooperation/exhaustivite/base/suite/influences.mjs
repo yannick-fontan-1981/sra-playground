@@ -10,10 +10,21 @@ const overlap=program([[
 
 export function structural(grid,report,events,{product=false,fullSupport=false}={}){
   if(report.status==='contradiction')return {status:'réfuté'}
-  if(report.monotone!==true||!product||!fullSupport)return {status:'inconnu'}
+  if(!product||!fullSupport)return {status:'inconnu'}
   const f=report.facts
   const included=new Set(f('Event').flat())
-  if(events.length<2||events.some(e=>!included.has(e)))throw Error('événement manquant')
+  if(events.length<2||new Set(events).size!==events.length||events.some(e=>!included.has(e)))throw Error('événement manquant')
+  // B59. Sans monotonie, une influence commune ne prouve pas
+  // une dépendance pour la loi particulière. La disjonction suffit.
+  if(!report.monotone){
+    if(f('Incomplete').some(([e])=>events.includes(e)))return {status:'inconnu'}
+    const occupied=new Set()
+    for(const [e,x] of f('Influence'))if(events.includes(e)){
+      if(occupied.has(x))return {status:'inconnu'}
+      occupied.add(x)
+    }
+    return {status:'factorisée'}
+  }
   const facts=overlap({Add:grid.Add,Event:f('Event'),On:f('On'),Off:f('Off'),Influence:f('Influence')})
   const shared=new Set(facts('Shared').map(JSON.stringify))
   const possible=new Set(facts('Maybe').map(JSON.stringify))

@@ -41,6 +41,22 @@ export function lattice(width){
   return {Mask:masks.map(q=>[q]),Subset,Add}
 }
 
+// B59. Relire un journal d'interventions sans inférence monotone.
+export function observations(grid,events,history){
+  const Event=events.map(e=>[e]),known=new Set(events),Yes=[],No=[]
+  if(known.size!==events.length)throw Error('adresse répétée')
+  const masks=new Set(grid.Mask.flat())
+  for(const [q,outputs] of history){
+    if(!masks.has(q))throw Error('configuration inconnue')
+    const seen=new Set(outputs)
+    for(const e of seen)if(!known.has(e))throw Error('adresse inconnue')
+    for(const e of events)(seen.has(e)?Yes:No).push([e,q])
+  }
+  const facts=close({...grid,Event,Yes,No,Monotone:[]})
+  if(facts('Conflict').length)throw Error('journal contradictoire')
+  return {facts,monotone:false}
+}
+
 // Une paire ne doit être regroupée que si toutes les complétions
 // compatibles donnent les mêmes réponses aux deux événements.
 export function investigate(grid,events,probe,{goal='partition',budget=grid.Mask.length,monotone=false}={}){
