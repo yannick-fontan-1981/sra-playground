@@ -1,6 +1,6 @@
 // B134. Une observation par date d'événement, éventuellement reçue plus tard.
 import {timeline, pastRules} from './prefixe.mjs'
-import {certificate, leafRules} from './couverture.mjs'
+import {certificate, leafRules, checkSlot} from './couverture.mjs'
 
 const solve = certificate([
   ...pastRules, ...leafRules,
@@ -12,14 +12,6 @@ const solve = certificate([
   'Pass k j,Step k i j,Negative j r,Past r',
   'Fail k j,Step k i j,Positive j r,Past r'
 ])
-
-// Une retransmission identique est idempotente. Deux contenus distincts
-// pour la même case ne constituent pas une révision du fait.
-export function checkSlot(known, key, value) {
-  if (value !== null && typeof value !== 'boolean') throw Error('lecture invalide')
-  if (known.has(key) && known.get(key) !== value) throw Error('case contradictoire')
-  known.set(key, value)
-}
 
 export function windowProof({ticks, entry, end, asOf, events}, options) {
   const {times, Next, Cut} = timeline(ticks, asOf)

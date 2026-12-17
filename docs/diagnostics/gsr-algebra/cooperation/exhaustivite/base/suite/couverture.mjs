@@ -36,3 +36,11 @@ export const leafRules = [
 export function chain(key, positions) {
   return positions.slice(1).map((value, i) => [key, positions[i], value])
 }
+
+// Une retransmission identique est idempotente. Deux contenus distincts
+// pour la même case ne constituent pas une révision du fait.
+export function checkSlot(known, key, value) {
+  if (value !== null && typeof value !== 'boolean') throw Error('lecture invalide')
+  if (known.has(key) && known.get(key) !== value) throw Error('case contradictoire')
+  known.set(key, value)
+}
