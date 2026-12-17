@@ -4,7 +4,7 @@
 
 ## Ce qu’on cherche à dater
 
-Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Trois demandes sont suivies depuis B130. B131–B133 et B134–B136 ont préparé les preuves, B137–B139 ferme I02, D03 et E16-10 dans [le cadre annoncé](B137.md). Cela donne un contrat net par demande sur cet intervalle. Trois fermetures en un prompt de calibration ont bénéficié des deux prompts précédents.
+Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les quatre demandes suivies ont fermé successivement 0, 0, 3 et 8 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md) et [B142](B142.md) fixent la portée exacte de ces résultats.
 
 Pour parler de **minimum**, fixer la représentation, les sorties, les conditions d’arrêt et le prix d’une primitive avant la comparaison. Sans restriction de vocabulaire, plusieurs opérations peuvent être réunies sous une unique instruction prenant un paramètre de sélection. Le nombre d’instructions perd alors son sens comme mesure de la complexité. B134 fournit un exemple concret. Exiger le fait Unknown change la borne alors que les observations sont identiques.
 
@@ -18,24 +18,28 @@ Il faut suivre séparément cinq obligations.
 
 Les 396 fiches restantes de B104 comprennent 163 contrats internes et 233 avec apports à spécifier. Les 69 profils regroupent des dépendances, ils ne sont pas 69 preuves suffisantes. Un contre-exemple à une représentation déclenche une révision et ne compte pas comme une traduction.
 
-## Budgets hypothétiques pour la seule suffisance
+## Lire les scénarios sans les additionner
 
-À B139, `node eta.mjs` recalcule le tableau depuis B104 et le registre. Chaque ligne suppose une capacité constante de validation de contrats intégraux par prompt. La deuxième colonne autorise la combinaison de profils. La troisième consacre chaque demande à un seul profil et arrondit dans chacun des 69 profils.
+Chaque ligne estime **les mêmes 385 contrats ouverts** à un débit différent. Les durées utilisent l’hypothèse de Yannick de dix minutes par demande, sans mesure de temps machine. Les arrondis se font au prompt supérieur.
 
-| Débit supposé | Profils combinés | Un profil par demande |
+| Hypothèse de débit constant | Prompts restants | Durée correspondante |
 |---|---:|---:|
-| 1 | 393 | 393 |
-| 3 | 131 | 160 |
-| 6 | 66 | 105 |
+| Moyenne depuis B130, 11 ÷ 4 = 2,75 | 140 | 23 h 20 |
+| Dernière demande, 8 grâce aux preuves partagées | 49 | 8 h 10 |
 
-Ce sont des scénarios de charge, sans probabilités. Ils n’incluent ni les autres obligations ni les échecs de recherche. Ces nombres ne sont pas un intervalle de confiance ou une date prévisionnelle. Une preuve uniforme applicable à une famille entière peut accélérer le travail.
+Ces deux extrapolations de suffisance supposent que les familles futures se comportent comme les deux familles déjà travaillées. Elles ne constituent ni des bornes ni un intervalle de confiance. Les anciens chiffres 393, 131 et 66 étaient également des alternatives. Le calculateur conserve des scénarios de sensibilité à 1, 3 et 6 fermetures par prompt. Chacun occupe à lui seul la totalité du périmètre considéré.
 
-## Protocole de calibration
+## Cadence par périmètre
 
-La première calibration porte sur une seule famille. GI03 passe de 20 à 17. Il reste 160 contrats internes et 233 avec apports. Les 69 profils sont toujours représentés. La projection mécanique de 393 prompts au débit historique ou de 131 au débit du dernier prompt concerne seulement la suffisance. Aucun débit de fermeture n’a été observé pour les apports externes. L’échéance de la preuve de minimum reste indéterminée.
+Sur les 443 capacités, 47 traductions historiques et 11 fermetures récentes laissent 385 contrats ouverts. GI02 passe de 24 à 16 et GI03 reste à 17. Les 69 profils ont encore des questions ouvertes.
 
-Deux demandes de calibration restent prévues. Tester GI02 sur E07, E09 et H01, puis GA01 sur les unités de A08 et les grandeurs de G01. Mesurer notamment si une preuve commune réduit le coût marginal de la fermeture suivante. Un échec de calibration est à inclure dans le dénominateur.
+| Périmètre | Demandes suivies | Fermetures | Reste | Projection au débit de ce périmètre |
+|---|---:|---:|---:|---:|
+| Interne GI | 4 | 11 | 152 | 56 prompts, soit 9 h 20 |
+| Apports GA | 0 | 0 | 233 | Indéterminée |
 
-Après chaque demande, ajouter une ligne à `suivi-prompts.json` avec un repère unique, un bilan, la table `closed` des identifiants vers les preuves relues, et `reopened` pour les retraits. Inscrire aussi les demandes à zéro. Une preuve collective doit justifier chaque correspondance. Les chemins sont relatifs à ce répertoire. Renseigner les quatre liens de preuve globaux dans `baseProofs` après revue. La présence d’un fichier ne certifie pas son contenu mathématique.
+Les 152 questions internes sont déjà incluses dans les 385. Aucune cadence n’a été observée sur les 233 autres. Le temps de la démonstration de minimalité globale reste aussi inconnu. Le prochain point de mesure concerne GA01, avec A08 et G01. La présence d’une première mesure ne suffira pas à elle seule à établir sa représentativité.
 
-Le calcul affiche les fermetures nettes, la charge restante, les obligations générales et une projection linéaire brute seulement si le débit net est positif. Après calibration, comparer les cadences internes et externes, noter les écarts de budget et les blocages théoriques. Tant qu’une classe n’a pas de débit mesurable, garder son échéance indéterminée. Ne jamais annoncer la projection de suffisance comme ETA du minimum universel.
+## Registre
+
+Exécuter `node eta.mjs` et `node consolidation.mjs`. Ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. Les quatre champs de preuves globales restent ouverts tant que les justifications sont locales.
