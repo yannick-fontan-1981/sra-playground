@@ -230,7 +230,11 @@ export async function proposeRole(
       if (!input && motions.length) break;
       const next = advance(b, intent);
       if (!input || !next) return null;
-      const push = pushable(b.grid.roles[b.active]!, b.cells[b.positions[b.active]! + intent.axis]);
+      const destination = b.positions[b.active]! + intent.axis;
+      // A co-located actor is the bearing surface. Its underlying
+      // material has not moved and cannot establish a push capability.
+      const push =
+        !b.positions.includes(destination) && pushable(b.grid.roles[b.active]!, b.cells[destination]);
       if (push && !study.pushes.includes(b.active) && motions.length) break;
       motions.push({ input, axis: intent.axis, push });
       b = next;

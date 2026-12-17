@@ -1,3 +1,4 @@
+import { atSite, planSupports, supportBindings, type Support } from './context-support.ts';
 import { permitted } from './context-material.ts';
 import { pushAssignment, pushDistances } from './push-assignment.ts';
 import type { NativeRows, NativeExecution } from '../logos-engine/v6-native-types.ts';
@@ -6,6 +7,7 @@ import { findRelayPlan, relayAxes, type RelayModel, type RelayState } from './ob
 import { diagnoseAccess } from './access-diagnosis.ts';
 
 export type Delivery = {
+  support?: Support;
   ground: Record<number, number>;
   covered: number[];
   layers?: Record<number, number[]>;
@@ -155,8 +157,9 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
       const active = p[center] === tip;
       if (!p.every((v, i) => v === (corners.includes(i) ? p[0] : i === center && active ? tip : ink)))
         continue;
-      const band = keyFor(rows, pieces, ink, active, key);
-      if (band && band.floor === key.floor && band.axis === key.axis && band.surfaces.includes(p[0]!))
+      const band =
+        keyFor(rows, pieces, ink, active, key) ?? keyFor(rows, pieces, ink, active, { axis: key.axis });
+      if (band && band.axis === key.axis && band.surfaces.includes(p[0]!))
         tokens.push({ ...band, ink, n, active });
     }
     const size = tokens.length;
@@ -171,6 +174,11 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
     tokens.sort((a, b) => a.order - b.order);
     const active = tokens.findIndex((t) => t.active);
     if (tokens[active]!.ink !== cursor.ink) continue;
+    // A common substrate and distinct role-dependent substrates imply
+    // different models. The second requires a visible support relation.
+    const heterogeneous = tokens.some((t) => t.floor !== key.floor);
+    const support = heterogeneous ? supportBindings(tokens) : undefined;
+    if (heterogeneous && !support) continue;
     const positions = tokens.map((t) => t.n),
       marks = tokens.map((t) => t.ink),
       cargo = tokens.map((t) => t.load);
@@ -183,18 +191,23 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
       const ink = p[0]!,
         bearing = marks.indexOf(ink),
         load = cargo.indexOf(ink);
-      if (all(p, ink) && [key.floor, ...marks, ...cargo].includes(ink)) {
+      const substrate = load < 0 ? ink : tokens[load]!.floor;
+      if (
+        all(p, ink) &&
+        ([key.floor, ...marks, ...cargo].includes(ink) ||
+          (support && tokens.some((t) => t.surfaces.includes(ink))))
+      ) {
         cells[n] = ink;
-        ground[n] = load < 0 ? ink : key.floor;
+        ground[n] = substrate;
       } else if (positions.includes(n)) {
         cells[n] = ink;
-        ground[n] = load < 0 ? ink : key.floor;
+        ground[n] = substrate;
       } else if (bearing >= 0 && matches(p, tip, token, ink)) {
         goals[bearing]!.push(n);
-        cells[n] = ground[n] = key.floor;
+        cells[n] = ground[n] = tokens[bearing]!.floor;
       } else if (load >= 0 && matches(p, ink, cross, tip)) {
         sites[load]!.push(n);
-        cells[n] = ground[n] = key.floor;
+        cells[n] = ground[n] = tokens[load]!.floor;
       } else if (
         ink === key.load &&
         p[diagonals[0]!] !== ink &&
@@ -232,6 +245,7 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
       active,
       delivery: {
         owner,
+        ...(support ? { support } : {}),
         ground,
         sites: sites[owner]!,
         targets: sites,
@@ -255,11 +269,29 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
   for (const [k, color] of Object.entries(b.cells)) {
     const n = Number(k),
       p = patch(rows, b.grid, n),
-      actor = b.positions.indexOf(n),
+      actor = atSite(b, n),
       material = roles[targets.findIndex((s) => s.includes(n))]?.load,
       goal = roles[arrivals.find((i) => roles[i]!.goal === n) ?? -1];
     if (actor >= 0) {
       const ink = roles[actor]!.ink;
+      const stacked = b.positions.flatMap((site, i) => (site === n && i !== actor ? [i] : []));
+      if (stacked.length) {
+        const lower = stacked[0]!,
+          base = roles[lower]!.ink;
+        if (!b.delivery!.support || stacked.length !== 1) return false;
+        const ring = p.filter((_, i) => !corners.includes(i) && !filled.includes(i));
+        if (
+          !corners.every((i) => p[i] === (material ?? color)) ||
+          !diagonals.every((i) => p[i] === stamp) ||
+          !cross.every((i) => p[i] === ink) ||
+          p[center] !== (b.active === actor ? tip : ink) ||
+          ring.filter((v) => v === tip).length !== Number(b.active === lower) ||
+          ring.some((v) => v !== base && v !== tip)
+        )
+          return false;
+        continue;
+      }
+      const focus = actor === b.active ? tip : ink;
       if (
         !p.every(
           (v, i) =>
@@ -270,15 +302,18 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
                   ? tip
                   : goal.ink
                 : (material ?? color)
-              : i === center && actor === b.active
-                ? tip
+              : i === center
+                ? focus
                 : ink),
         )
       )
         return false;
-    } else if (material !== undefined && (color === floor || color === material)) {
+    } else if (
+      material !== undefined &&
+      (color === (b.delivery!.support ? b.delivery!.ground[n] : floor) || color === material)
+    ) {
       if (!matches(p, material, color === material ? filled : cross, tip)) return false;
-    } else if (goal && color === floor) {
+    } else if (goal && color === goal.floor) {
       if (!matches(p, tip, token, goal.ink)) return false;
     } else if (color === roles[b.active]!.load) {
       if (!matches(p, color, diagonals, stamp)) return false;
@@ -296,6 +331,7 @@ export function exposeGround(before: Board, expected: Board, rows: NativeRows): 
     n = expected.positions[actor]!,
     role = expected.grid.roles[actor]!;
   if (
+    before.positions.includes(n) ||
     before.cells[n] !== role.load ||
     !delivery.covered.includes(n) ||
     delivery.layers?.[n]?.length ||
@@ -324,11 +360,22 @@ export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | unde
   const target = b.positions[actor]! + axis,
     beyond = target + axis;
   const role = b.grid.roles[actor]!;
-  if (b.positions.includes(target)) return;
+  const occupied = atSite(b, target);
+  if (atSite(b, b.positions[actor]!) !== actor) return;
   const positions = b.positions.slice();
   let cells = b.cells,
     delivery = b.delivery!;
-  if (cells[target] === role.load) {
+  if (occupied >= 0) {
+    if (
+      b.positions.filter((n) => n === target).length > 1 ||
+      !delivery.support?.pairs.some(([rider, carrier]) => rider === actor && carrier === occupied)
+    )
+      return;
+    delivery = {
+      ...delivery,
+      support: { ...delivery.support, above: [actor, ...delivery.support.above.filter((i) => i !== actor)] },
+    };
+  } else if (cells[target] === role.load) {
     if (!walkable(b, actor, beyond) || positions.includes(beyond)) return;
     // Restore the material the load was standing on, even when it was
     // itself a movable object. Rendering the top layer cannot erase a peer.
@@ -349,6 +396,7 @@ export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | unde
 // Use the existing single-actor solver for both the delivery and its
 // preparation. The helper needs no personal goal to have a useful action.
 export async function planDelivery(b: Board, execution?: NativeExecution) {
+  if (b.delivery!.support) return planSupports(b, advanceDelivery, execution);
   const { targets: targetsByRole, arrivals, owner } = b.delivery!,
     helper = 1 - owner,
     roles = b.grid.roles;

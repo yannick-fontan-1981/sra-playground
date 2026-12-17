@@ -8,7 +8,7 @@ if (!directory) throw Error('Expected an output directory and optionally game co
 const out = resolve(directory);
 const suite = new Map([
   ['SS12', 5],
-  ['DIMS', 5],
+  ['DIMS', 7],
   ['DIM2', 8],
   ['DIM3', 1],
   ['HDLE', 1],

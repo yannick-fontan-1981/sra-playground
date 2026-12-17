@@ -4,7 +4,9 @@
     { "actions": 107, "source": "C11 native SIC local d946ce835 DIMS L1+2" },
     { "actions": 171, "source": "C16 native SIC local 4eb9477e9 DIMS L1-3" },
     { "actions": 198, "source": "C16 native SIC local 4eb9477e9 DIMS L1-4" },
-    { "actions": 123, "source": "C16 native SIC local 4eb9477e9 DIMS L1-5" }
+    { "actions": 123, "source": "C16 native SIC local 4eb9477e9 DIMS L1-5" },
+    { "actions": 325, "source": "C17 native SIC local cebbf143e DIMS L1-6" },
+    { "actions": 169, "source": "C18 native SIC local be948c815 DIMS L1-7" }
   ],
   "DIM2": [
     null,

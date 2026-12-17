@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createDimsBackend } from '../src/games/dims/backend.ts';
+import { createDim3Backend } from '../src/games/dim3/backend.ts';
 import { createDim2Backend } from '../src/games/dim2/backend.ts';
 
 function motionWitness(issued, events) {
@@ -41,6 +42,72 @@ function motionWitness(issued, events) {
       : undefined;
     return !!xs.length;
   };
+}
+
+// Check co-location from the three public images, independently of the
+// planner and its layer map. The surrounding token must reappear intact.
+function sharedCell(before, middle, after) {
+  const axes = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ];
+  for (let y = 2; y < middle.length - 2; y++)
+    for (let x = 2; x < middle[y].length - 2; x++) {
+      const carrier = before[y][x],
+        rider = middle[y][x + 1],
+        focus = middle[y][x];
+      if (new Set([carrier, rider, focus]).size !== 3 || after[y][x] !== carrier) continue;
+      if (
+        !axes.every(
+          ([dx, dy]) =>
+            before[y + dy][x + dx] === carrier &&
+            middle[y + dy][x + dx] === rider &&
+            after[y + dy][x + dx] === carrier &&
+            middle[y + 2 * dy][x + 2 * dx] === carrier,
+        )
+      )
+        continue;
+      const touches = (rows) =>
+        axes.some(
+          ([dx, dy]) => rows[y + 5 * dy]?.[x + 5 * dx] === focus && rows[y + 4 * dy]?.[x + 4 * dx] === rider,
+        );
+      if (touches(before) && touches(after)) return true;
+    }
+  return false;
+}
+
+export function measureLivingSupport(issued, continued, level) {
+  assert.equal(level, 1);
+  assert.ok(issued.length <= 15 && continued >= 2, 'DIM3 lost executed continuity');
+  const backend = createDim3Backend();
+  let state = backend.dispatch({ type: 'load', code: 'DIM3', level: 1 });
+  const events = [],
+    frames = [state.frame],
+    witness = motionWitness(issued, events);
+  for (const [i, t] of issued.entries()) {
+    assert.equal(t.resets, 0);
+    assert.equal(state.levelsCompleted, 0);
+    assert.match(t.action, /^ACTION[1-5]$/);
+    assert.ok(t.outcome?.matched);
+    const next = backend.dispatch({ type: 'action', actionId: Number(t.action.slice(6)), data: {} });
+    const changed = witness(state, next, i);
+    const kind = t.action === 'ACTION5' ? 'switch' : changed ? 'translation' : 'obstruction';
+    assert.equal(
+      t.outcome.reason,
+      i === issued.length - 1 ? 'official_boundary' : 'observed_contextual_' + kind,
+    );
+    frames.push(next.frame);
+    if (i > 0 && sharedCell(frames[i - 1], frames[i], frames[i + 1]))
+      events.push({ kind: 'shared support', first: i, last: i + 1, continuous: t.actionIndex > 0 });
+    state = next;
+  }
+  assert.equal(state.levelsCompleted, 1);
+  assert.equal(state.level, 2);
+  assert.ok(events.filter((e) => e.kind === 'shared support').length >= 2);
+  assert.ok(events.some((e) => e.kind === 'shared support' && e.continuous));
+  return events;
 }
 
 export function measureAssignedDelivery(issued, continued, level, tickets) {
@@ -118,6 +185,8 @@ export function measureContextRoles(issued, continued, level, tickets) {
     [171, 142, 1, 28],
     [198, 146, 27, 21],
     [123, 104, 0, 25],
+    [325, 265, 27, 63],
+    [169, 143, 1, 10],
   ][level - 1];
   assert.ok(issued.length <= max && continued >= minimum, 'DIMS L' + level + ' lost continuity');
   const backend = createDimsBackend();
