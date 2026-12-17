@@ -2,7 +2,7 @@
 // vérifications sont séparés des deux fonctions de construction.
 import assert from 'node:assert/strict'
 
-function words(alphabet, n) {
+export function words(alphabet, n) {
   if (!n) return [[]]
   return words(alphabet,n-1).flatMap(w=>alphabet.map(a=>[...w,a]))
 }

@@ -1,5 +1,7 @@
 # B0–B5 · À la recherche d’une base génératrice du raisonnement symbolique
 
+[Suite des expériences sur la base génératrice](suite/README.md)
+
 **Deux constructeurs logiques suffisent pour engendrer les formules relationnelles classiques du premier ordre avec égalité**, une fois donnés les faits, les variables et leur portée sur un domaine non vide. Ils testent l’identité de deux objets et l’absence d’un témoin commun à deux conditions. La [preuve et ses limites](BASE.md) précisent exactement les conventions retenues.
 
 Chaque question du [catalogue de départ](../passe-3/CATALOGUE.md) a une première voie de construction. **Une base universelle minimale pour les 443 questions reste à établir.** La recherche met en évidence les endroits où la logique seule ne fournit ni les données, ni les opérations, ni la justification attendue.
