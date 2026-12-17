@@ -1,5 +1,6 @@
 // B23/B27. Traduction syntaxique uniforme du premier ordre B11 en
 // règles stratifiées, sans tabuler les relations possibles.
+import {withComparison} from './comparateur.mjs'
 import assert from 'node:assert/strict'
 import {model} from '../noyau.mjs'
 import {build} from './requetes.mjs'
@@ -11,6 +12,7 @@ const atom=(name,vars)=>[name,...vars].join(' ')
 const union=(...lists)=>[...new Set(lists.flat())]
 function compile(formulas){
   const arities=new Map(),nodes=new Map(),layers=[['Id x x,Domain x']]
+  const blocks=[{rules:layers[0]}]
   function emit(p){
     if(nodes.has(p))return nodes.get(p)
     const name='f'+nodes.size
@@ -22,23 +24,37 @@ function compile(formulas){
       const witness=atom('w'+name,node.vars)
       layers.push([[witness,l.call,r.call].join(',')])
       layers.push([[atom(name,node.vars),...node.vars.map(v=>atom(U,[v])),'!'+witness].join(',')])
+      // B35. E07 construit les contextes et l'ensemble des témoins.
+      // Pour une liaison fictive de NON-ET, toute marque suffit
+      // sur un domaine non vide. Réutiliser celle d'un paramètre.
+      const contexts='ctx'+name
+      const bound=l.vars.includes(p.x)||r.vars.includes(p.x)
+      const x=bound?p.x:node.vars[0]??'mark'
+      const bindings=node.vars.length?node.vars:[x]
+      const source=[l.call,r.call]
+      if(!bound&&!node.vars.length)source.push(atom(U,[x]))
+      blocks.push({rules:[
+        [atom(contexts,node.vars),...bindings.map(v=>atom(U,[v]))].join(','),
+        [atom('w'+name,[...node.vars,x]),...source].join(',')
+      ],comparison:[name,contexts,'w'+name]})
     }else{
       node.vars=union(p.args)
       if(p.tag==='R')arities.set(p.name,p.args.length)
       const read=atom(p.tag==='R'?'r'+p.name:'Id',p.args)
       layers.push([atom(name,node.vars)+','+read])
+      blocks.push({rules:layers.at(-1)})
     }
     node.call=atom(name,node.vars)
     return node
   }
   const outputs=formulas.map(emit)
   const run=program(layers)
-  return {arities,outputs,run}
+  return {arities,outputs,run,alternate:withComparison(blocks)}
 }
 let cases=0,answers=0,positive=0,negative=0
 const queries=build()
 for(const [key,formulas] of Object.entries(queries)){
-  const {arities,outputs,run}=compile(formulas)
+  const {arities,outputs,run,alternate}=compile(formulas)
   for(const n of [1,2,3,5,7])for(let seed=0;seed<5;seed++){
     const domain=range(n),tables={},input={Domain:domain.map(x=>[x])}
     let k=0
@@ -49,9 +65,10 @@ for(const [key,formulas] of Object.entries(queries)){
       input['r'+name]=rows
       k++
     }
-    const original=model(domain,tables),result=run(input)
+    const original=model(domain,tables),result=run(input),counted=alternate(input)
     outputs.forEach(({name,vars},i)=>{
       const actual=new Set(result(name).map(JSON.stringify))
+      assert.deepEqual(new Set(counted(name).map(JSON.stringify)),actual,key)
       for(const tuple of words(domain,vars.length)){
         const env=new Map(vars.map((x,j)=>[x,tuple[j]]))
         const answer=original(formulas[i],env)

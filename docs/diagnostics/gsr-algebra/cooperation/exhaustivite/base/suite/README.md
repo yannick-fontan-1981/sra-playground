@@ -40,6 +40,10 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B28 à B31 · Bilan pour les 443 capacités](B28-B31.md). Boucles cachées, recherche de relations depuis les pixels, score des expériences et minimum d’information pour certifier un appariement.
 
+### Comptage et minimalité
+
+- [B32 à B36 · Bilan pour les 443 capacités](B32-B36.md). Comparaison de groupes, retrait des compteurs visuels, repères anonymes et preuve de séparation des deux schémas.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -66,6 +70,10 @@ node retards.mjs
 node projections.mjs
 node decisions.mjs
 node certificats.mjs
+node comptage.mjs
+node controle-grille.mjs
+node grilles-anonymes.mjs
+node separations.mjs
 ~~~
 
 Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese et bilan27, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
