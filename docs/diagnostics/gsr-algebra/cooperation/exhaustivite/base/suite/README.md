@@ -36,6 +36,10 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 - [B25–B26 · Construction et réfutations](B25-B26.md). Un constructeur unaire et 39 règles simulent la machine à deux piles. Les changements de contrat d’entrée affectent le minimum.
 - [B27 · Décision d’architecture](B27.md). Traduction uniforme des 47 requêtes, limite du comptage anonyme et couplages certifiés. [Index des hypothèses des 443 voies](INDEX-B27.md).
 
+### Représentations, expériences et généralisation
+
+- [B28 à B31 · Bilan pour les 443 capacités](B28-B31.md). Boucles cachées, recherche de relations depuis les pixels, score des expériences et minimum d’information pour certifier un appariement.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -58,6 +62,10 @@ node mondes.mjs
 node frontieres.mjs
 node appariement.mjs
 node bilan27.mjs
+node retards.mjs
+node projections.mjs
+node decisions.mjs
+node certificats.mjs
 ~~~
 
 Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese et bilan27, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
