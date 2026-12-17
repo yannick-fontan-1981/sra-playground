@@ -4,20 +4,28 @@ import assert from 'node:assert/strict'
 import {model} from '../noyau.mjs'
 import {witnesses,normalized,queries,derived} from './retraits.mjs'
 const range=n=>Array.from({length:n},(_,i)=>i)
-const libraries=new Map()
-export function library(n){
-  if(libraries.has(n))return libraries.get(n)
-  const D=range(n),full={arity:2,rows:D.flatMap(i=>D.map(j=>[i,j]))}
-  const identity=model(D,{R:full,S:full})
-  const eq=D.map(u=>D.map(v=>identity(queries.E01[0],new Map(Object.entries({x:u,u,v,z:v})))))
+const libraries=new Map(),negations=new Map()
+export function disjoint(n){
+  if(negations.has(n))return negations.get(n)
+  const D=range(n)
   const unary=m=>({arity:1,rows:D.filter(i=>m&(1<<i)).map(i=>[i])})
   const sets=range(2**n)
   const absent=sets.map(p=>sets.map(q=>{
     const run=model(D,{Haut:unary(p),Danger:unary(q)})
     return run(queries['E15-13'][1])
   }))
-  for(const i of D)for(const j of D)assert.equal(eq[i][j],i===j)
   for(const p of sets)for(const q of sets)assert.equal(absent[p][q],!(p&q))
+  negations.set(n,absent)
+  return absent
+}
+export function library(n){
+  if(libraries.has(n))return libraries.get(n)
+  const D=range(n),full={arity:2,rows:D.flatMap(i=>D.map(j=>[i,j]))}
+  const identity=model(D,{R:full,S:full})
+  const eq=D.map(u=>D.map(v=>identity(queries.E01[0],new Map(Object.entries({x:u,u,v,z:v})))))
+  const absent=disjoint(n)
+  for(const i of D)for(const j of D)assert.equal(eq[i][j],i===j)
+
   const lib={D,eq,absent}
   libraries.set(n,lib)
   return lib
@@ -49,6 +57,7 @@ function equalities(p,bound=new Set(),seen=new Set()){
 const withIdentity=Object.keys(queries).filter(k=>queries[k].some(q=>equalities(q).length))
 assert.deepEqual(withIdentity,['E01','Q01','E6-04'])
 assert.deepEqual(queries['E6-04'].flatMap(q=>equalities(q)),[0])
+export function replay(getLib){
 let outputs=0
 for(const [cases,programs] of [[witnesses,queries],[normalized,derived]]){
   for(const {key,env,left,right,a,b} of cases){
@@ -58,11 +67,13 @@ for(const [cases,programs] of [[witnesses,queries],[normalized,derived]]){
         assert(Object.hasOwn(data,name))
         return Boolean(data[name]&(1<<args.reduce((i,j)=>i*n+j,0)))
       }
-      const answer=programs[key].map(p=>Number(execute(p,new Map(Object.entries(env)),library(n),read))).join('')
+      const answer=programs[key].map(p=>Number(execute(p,new Map(Object.entries(env)),getLib(n),read))).join('')
       assert.equal(answer,want,key)
       outputs+=answer.length
     }
   }
 }
 assert.equal(outputs,420)
-console.log({withIdentity,outputs})
+return outputs
+}
+console.log({withIdentity,outputs:replay(library)})

@@ -25,6 +25,11 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 - [B18 · Interfaces](B18.md). Sur 8 704 cas de diagnostic statique, choisir le test suivant selon la réponse économise des gestes dans 216 cas.
 - [B19 · Résultat et limites](B19.md). [Les 443 voies recomposées](RECOMPOSITION.md) avec deux bases conditionnelles de quatre services. 47 requêtes rejouées sur piles, 24 cas de point fixe, sept comparaisons de calcul, deux conventions et 363 contrôles structurels seuls.
 
+### Deux générateurs issus du catalogue
+
+- [B20 · Générer les requêtes relationnelles](B20.md). E01 fournit la diagonale et la seconde sortie de E15-13 le test de disjonction des ensembles.
+- [B21–B22 · Résultats et conditions de minimalité](B21-B22.md). Les [363 repères restants de B19](CAS.md) ont chacun une épreuve locale à deux paramètres. E07 et la seconde sortie de E15-13 forment une paire minimale dans la liste testée pour la logique relationnelle et la clôture positive finie. L’universalité sur toutes les capacités reste ouverte.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -40,6 +45,8 @@ node memoire.mjs
 node calcul.mjs
 node interfaces.mjs
 node recomposition.mjs
+node synthese.mjs
+node enquete.mjs
 ~~~
 
-Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La dernière commande inclut la carte B3, la compilation, les 24 contrastes et les sept essais. Son option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
+Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Pour recomposition et synthese, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.

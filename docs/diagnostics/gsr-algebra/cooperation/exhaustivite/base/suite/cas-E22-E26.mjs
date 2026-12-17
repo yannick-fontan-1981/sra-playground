@@ -1,0 +1,37 @@
+import {t,bits,pairs,range,sum,count,sub,unique,inject,same,reach,min,max,enough,cost} from './banc.mjs'
+
+t('E22-01',6,'Traduire sans choisir entre deux genres si les référents compatibles exigent a et b distincts',(a,b)=>unique([a,b]).length===2)
+t('E22-02',4,'La traduction b supprime le marqueur de source indirecte a',(a,b)=>a>b)
+t('E22-04',8,'Deux marqueurs négatifs a,b expriment une seule négation sous concordance et deux par composition',(a,b)=>Number(Boolean(a||b))!==(a^b))
+t('E22-05',2,'Les lectures {0,a} sont strictement incluses dans {0,b}',(a,b)=>sub([0,a],[0,b])&&!sub([0,b],[0,a]))
+t('E22-07',6,'Deux conventions locales a,b inversent ou conservent successivement le bit initial, avec changement final',(a,b)=>[a,b].reduce((x,i)=>x^i,0)===1)
+t('E22-09',8,'Une proposition passe au terrain commun sous acceptations explicites a et b',(a,b)=>[a,b].every(Boolean))
+t('E22-11',4,'Après un mot de vraisemblances (1+a)/2 et (1+b)/2, la première intention équiprobable devient majoritaire',(a,b)=>(1+a)/(2+a+b)>.5)
+t('E22-13',6,'Choisir entre deux sujets de pertinence a,b pour une question focalisée sur le sujet donne une seule réponse',(a,b)=>sum([a,b])===1)
+t('E23-03',8,'Diffusion avec mémoire par liens successifs 0→1 puis 1→2 présents selon a,b',(a,b)=>[a,b].reduce((s,on,i)=>s+(s===i?on:0),0)===2)
+t('E23-04',9,'Le consensus imposant partout la valeur du premier a conserve la somme initiale a+b',(a,b)=>2*a===a+b)
+t('E23-05',6,'Opinions a,b séparées au seuil de confiance 1/2',(a,b)=>Math.abs(a-b)>.5)
+t('E23-07',8,'Majorités incohérentes sur p,q,¬(p∧q) pour (1,0,1),(0,1,1),(a,b,¬(a∧b))',(a,b)=>[1+a,1+b,2+Number(!(a&&b))].every(n=>n>=2))
+t('E23-08',9,'L’action ne révèle rien du signal privé si les deux signaux donnent a,b identiques',(a,b)=>!isFinite(cost(bits,[[a,b]])))
+t('E23-12',14,'Jeu à deux joueurs, valeur du premier seul a, du second seul 0, du duo b, contribution moyenne positive du premier',(a,b)=>(a-0+b-0)/2>0)
+
+t('E24-01',9,'Couplage de bits certains a,b avec égalité presque sûre',(a,b)=>pairs.some(([x,y])=>x===a&&y===b&&x===y))
+t('E24-02',8,'Sous indépendance, deux succès de chances a/2 et b/2 ont une chance conjointe positive',(a,b)=>a*b/4>0)
+t('E24-03',6,'Réponses de strates a,b, rééquilibrage uniforme différent de la moyenne sélectionnée en proportion trois contre un',(a,b)=>(a+b)/2!==(3*a+b)/4)
+t('E24-04',14,'Choix adaptatif du meilleur des deux indicateurs de couverture a,b donnant une couverture réalisée',(a,b)=>[a,b].sort().at(-1)===1)
+t('E24-06',8,'Garanties conditionnelles (1+a)/2 et (1+b)/2 donnent ensemble plus de 1/2',(a,b)=>(1+a)*(1+b)/4>.5)
+t('E25-01',9,'La table unaire (a,b) échappe aux compositions de l’identité et de NON',(a,b)=>![bits,[1,0]].some(m=>same(m,[a,b])))
+t('E25-02',6,'Inventer une opération unaire involutive dont les images prescrites sont a et b',(a,b)=>bits.every(x=>[a,b][[a,b][x]]===x))
+t('E25-04',6,'La partition grossière doit être scindée pour respecter les sorties a,b',(a,b)=>!enough([[0,0,a],[0,1,b]],['a']))
+t('E25-06',1,'Aucun substitut ne valide la prémisse a et aucune preuve b, admissibilité vacante sans dérivation',(a,b)=>!a&&!b)
+t('E25-08',2,'Contre-exemple à la réécriture de a∧b en b',(a,b)=>Math.min(a,b)!==b)
+t('E25-09',9,'Déplier l’abréviation z:=a dans une preuve de z=b donne une égalité vraie',(a,b)=>new Map([['z',a]]).get('z')===b)
+t('E25-10',8,'Avec identité et composition, ajouter NON selon a et constante zéro selon b engendre les quatre fonctions unaires',(a,b)=>{
+  const fs=new Set([2,...(a?[1]:[]),...(b?[0]:[])]),apply=(f,x)=>(f>>x)&1
+  for(const f of fs)for(const g of fs)fs.add(sum(bits.map(i=>apply(f,apply(g,i))<<i)))
+  return fs.size===4
+})
+t('E26-03',14,'Deux positions sur deux sites de marges P(1)=a/2,b/2, une rencontre peut être évitée avec probabilité positive',(a,b)=>min([1,(a+b)/2])>0)
+t('E26-07',9,'Orientations relatives a,b et identité composées sur un cycle sans inversion résiduelle',(a,b)=>[a,b,0].reduce((x,y)=>x^y,0)===0)
+t('E26-18',14,'Un paiement n(a+b) de probabilité 1/n, nul sinon, tend vers 0 en probabilité mais garde une espérance positive',(a,b)=>sum([a,b])>0)
+t('E26-31',6,'Extensions z=a et z=b incompatibles sous un même nom mais compatibles avec noms frais',(a,b)=>!bits.some(z=>z===a&&z===b)&&pairs.some(([x,y])=>x===a&&y===b))

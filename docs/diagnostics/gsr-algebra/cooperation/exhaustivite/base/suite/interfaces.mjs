@@ -79,6 +79,7 @@ function brute(rows,signals){
   }
   return best
 }
+export const diagnostics=[]
 let possible=0,blocked=0,adaptive=0
 // Une colonne binaire et son complément réalisent la même partition.
 // Fixer le bit du quatrième monde à zéro supprime cette symétrie.
@@ -90,6 +91,7 @@ for(let i=0;i<512;i++){
     const rows=data.map((d,s)=>({data:d,answer:answers[s]}))
     const fixed=Math.min(...identify(rows,names).sets.map(S=>S.length))
     const {cost}=diagnose(ids,answers,tests)
+    diagnostics.push({tests,answers,cost})
     assert.equal(cost,brute(rows,names))
     assert.equal(isFinite(cost),isFinite(fixed))
     assert(cost<=fixed)
