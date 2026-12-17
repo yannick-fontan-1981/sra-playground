@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {calibrate} from './fiabilite.mjs'
 import {range} from './reductions.mjs'
 
-function experiment(replays,swap=false){
+export function experiment(replays,swap=false){
   const Item=[],Edge=[],Closed=[],Prediction=[],Outcome=[]
   for(const i of range(8))Outcome.push(['lot'+i,i%2?'noir':'blanc'])
   for(const [c,k] of [6,4,2,0,8,null].entries()){

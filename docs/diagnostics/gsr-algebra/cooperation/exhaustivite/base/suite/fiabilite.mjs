@@ -32,7 +32,8 @@ export function calibrate({Item,Edge,Closed,Prediction,Outcome},questions){
     const index=fractions.length
     for(const [n,d] of [[seen,sources],[hits,events]])
       fractions.push({terms:[['+','1',n]],den:[d]})
-    weights.set(c,{index,seen,sources,hits,events})
+    const {seen:failedProfiles,hits:failedMessages}=row.get('ko')
+    weights.set(c,{index,seen,sources,hits,events,failedProfiles,failedMessages})
   }
   for(const [a,b] of questions){
     if(!weights.has(a)||!weights.has(b))throw Error('piste incomplète')
