@@ -1,51 +1,46 @@
-# Reprendre GSA après B136
+# Reprendre GSA après B139
 
-Sur [feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models), base des nouveaux lots à `4bb8de71314bb58d3f46ead672223cceb7c2b823`. Le commit de documentation et du [reçu B136](couverture-resultats.json) suit ceux-ci. Toujours vérifier la dernière tête distante.
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu et commandes](archives-resultats.json) · [Estimation](ETA.md) · [Bilan précédent](https://github.com/yannick-fontan-1981/sra-playground/blob/4b5e27666b36183c2caab9b4a826a074f722814a/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
-| Chantier | SHA du code | Résultat |
-|---|---|---|
-| G02 | `6029a47071cfa5b565dd4bbffb0c3f4601df42e5` | Codes 0 à 31, nom de colonne isolé validé. 6 811 cas du juge et 6 732 + 9 cas E07. Les appels supplémentaires ne sont pas comptés comme cas. |
-| [B131](B131.md) | `e7a26663da98a40dd6ffccac21c2a96ded362beb` | Q02, 689 matrices, 362 reliquats bloqués. Cas vides séparés, B73 intact. |
-| [B132](B132.md) | `2a7c4c4c71e317b9ac5a8c4e3326a906bcaaf95b` | L03, preuve paramétrique sur Horn défini puis 2 711 contrôles sémantiques. |
-| [B133](B133.md) | `fddd4be19b14ef4b1a360b0bf1853c9724221699` | GI03, vingt projections insuffisantes explicitement délimitées. Projection commune du préfixe comparée à SIC. |
-| [B134](B134.md) | `62e7102bb3a100a03238c8fb31220a4086c7ce6c` | I02, présence, absence et inconnu. 3 840 fenêtres. |
-| [B135](B135.md) | `b808d482d4b44b4e0c21ca4f1aedc43a91a9adb6` | E16-10, deux plis imbriqués. 1 030 configurations. |
-| [B136](B136.md) | `15346362e62282a8517c986afc49ebbf60671493` | D03, schéma de facteurs et résultat séparé. 729 paires. |
+| Étape | SHA |
+|---|---|
+| [B137 · Spécification avant construction](B137.md) | `db3b8a88c2e2bce2c2ce152ec68be9fd0c516bed` |
+| [B138 · Traductions et preuves](B138.md) | `4a4a87ef21cf364a12b3d3362e2b66f709488a18` |
+| [B139 · Décisions et consolidation](B139.md) | `a8d6ef04a56eea6d71c9c56b39b6301c47060bb8` |
 
-## Bilan strict
+Le bilan documentaire suit ces commits. Les 19 commandes de régression ont réussi à B138. Le test de retrait, la consolidation et l’ETA ont été relancés à B139. Les empreintes des principales sources figurent dans le reçu. Aucun changement du joueur, des jeux ou du site.
 
-443 capacités, 47 traductions historiques, 396 contrats intégraux ouverts, 31 groupes, 69 profils. Aucune promotion. Les 46 GI01 et les 20 GI03 restent ouvertes. Les six fragments conditionnels de B130 sont conservés. Q02 est étendu sur son domaine binaire. L03 ajoute un septième fragment de domaine GI01. La projection partagée A05/D01 constitue un résultat séparé sur GI03.
+## Situation
 
-Le zéro de promotion traduit la politique de preuve. Il ne mesure ni les tests réussis ni une distance à la minimalité. Aucune nécessité absolue de E07 n’est démontrée. [La matrice](gi01-matrice.json) distingue les comptes historiques et les compléments. Les empreintes de `domaine-resultats.json` sont celles du code à B130. Le libellé des cas G02 a été rectifié. Pour les contrôles, voir les reçus [B133](frontieres-resultats.json), [B136](couverture-resultats.json) et le [sommaire](README.md).
+443 capacités. B104 conserve 47 traductions historiques et 396 contrats initialement ouverts. B139 en ferme trois, I02, D03 et E16-10, sur les données déclarées en B137. Il reste **393 contrats ouverts** dont 160 internes et 233 avec apports. GI03 passe de 20 à 17. 31 groupes et 69 profils. Le calcul `node consolidation.mjs` réconcilie désormais ces deux dates.
 
-Les contraintes conjointes de Q02 restent ouvertes. L03 n’établit ni la vérité des hypothèses ni la croissance de l’abduction avec interdictions. X07 reste hors GI01-MIN. Un budget interrompu ne prouve aucune impossibilité. Aucun changement du joueur, de main ou du site dans ces lots.
+E07 et C sont minimaux pour les sorties B137 dans la classe des sous-ensembles de {E07, S, C}. La borne utilise les sorties explicites de manque et d’inconnu. Elle ne doit pas être transportée à une représentation différente. La minimalité universelle reste ouverte. Les 47 traductions historiques devront être revues dans le cadre global.
 
-## Priorité et transmission
+Le suivi couvre trois prompts, trois fermetures sur une seule famille. La projection brute de 393 prompts n’inclut aucun coût de preuve globale. Deux calibrations sont proposées avant de réévaluer. Pour chaque prochaine demande, conserver la spécification initiale et inscrire une seule ligne, même à zéro.
 
-Les trois nouveaux fragments réutilisent [le même pli](couverture.mjs). Pour des faits épars et des positions fournies, E07 suffit aux preuves positives, à la réfutation et à la couverture. Produire en plus le fait Unknown lorsque les deux verdicts manquent exige une opération non monotone dans la convention B103. C suffit sur la photographie close des preuves. Cela ne rend pas C nécessaire pour tout encodage. Le compilateur, la fourniture des positions et les limites d’observation font partie du bilan.
-
-[Estimation et méthode de calibration](ETA.md). Trois prompts de calibration proposés, le premier ci-dessous. Depuis B130, deux demandes de chantier suivies et zéro promotion intégrale. Les 5 599 cas des trois nouveaux bancs ne représentent pas des contrats fermés.
+## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
-Vérifie la tête distante et les AGENTS.md, préserve les travaux étrangers.
-Dernier code B136 avant bilan 15346362e62282a8517c986afc49ebbf60671493.
+Vérifie git ls-remote, la dernière tête, les numéros libres et les AGENTS.md.
+Préserve les modifications étrangères. Dernier code B139 avant le bilan documentaire
+a8d6ef04a56eea6d71c9c56b39b6301c47060bb8.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md et B134.md à B136.md.
-Priorité aux preuves générales et à un ETA mesurable en prompts pour les 443.
-443 capacités, 47 traductions historiques, 396 contrats ouverts, 31 groupes, 69 profils.
-B137 à B139 si libres. Premier prompt de calibration.
-B137. Fixe le vocabulaire de comparaison et les obligations intégrales de I02, E16-10
-et D03 depuis les textes sources, sans réduire la cible aux programmes déjà écrits.
-B138. Cherche une preuve uniforme de couverture intégrale. Traite notamment le choix
-de la fenêtre, la validité des marqueurs et la recherche de paires au-delà du test
-d’une paire fournie. Réutilise les programmes, confronte les sorties à des juges indépendants.
-B139. Audite nécessité et suffisance à représentation constante. Ferme seulement
-les contrats intégralement justifiés. Documente le premier obstacle de chaque autre fiche.
-Actualise suivi-prompts.json une seule fois pour cette demande même si zéro promotion.
-Lance node eta.mjs, consolide les résultats, distingue scénarios et ETA réel.
-Prépare ensuite la calibration GI02 puis GA01. Pas de joueur, campagne de jeux,
-fusion sur main ou site. Commits ciblés, poussée sur feat/gsa-world-models et SHA
-distants vérifiés. Si bloqué, fournis un patch applicable. Termine par bilan strict,
-liens permanents, estimation et prompt autonome. Économise les tokens.
+lis REPRISE-GSA.md, ETA.md, B103.md, B137.md à B139.md, INDEX-B104.md et B103-B106.md.
+443 capacités, 47 traductions historiques, 3 fermetures B139 sur les 396 de B104,
+393 ouvertes, 31 groupes, 69 profils. Priorité aux contrats intégraux, au minimum
+universel à vocabulaire fixé et à l’ETA en prompts. Deuxième calibration, GI02.
+B140 à B142 si libres. Fixe d’abord les obligations originales de E07, E09 et H01.
+Distingue E07 comme capacité de la primitive homonyme. Évite toute preuve circulaire.
+Réutilise strates.mjs, extremes.mjs et les juges existants. Cherche une réduction
+uniforme partagée des points fixes, de la stratification et de la connexité.
+Prouve les deux sens, terminaison, coûts, conditions et nécessité à données constantes.
+N’effectue aucune recherche décisive dans l’hôte. Contrôle sur des juges indépendants.
+Ferme uniquement les fiches entièrement justifiées, documente les autres obstacles.
+Ajoute une ligne à suivi-prompts.json, même à zéro. Lance node consolidation.mjs
+et node eta.mjs, sépare la charge de suffisance de la preuve du minimum.
+Prépare ensuite GA01 avec A08 et G01. Aucun joueur, campagne de jeux, main ni site.
+Commits ciblés, poussée sur feat/gsa-world-models et vérification de la tête distante.
+Si bloqué, fournis un patch. Termine par résultats, SHA, liens permanents, estimation
+et prompt autonome. Réutilise au maximum l’existant et économise les tokens.
 ```

@@ -94,6 +94,7 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B119 à B124 · Consolidation des 46 contrats GI01](B124.md). [Audit et matrice](B119.md), trois constructions uniformes avec [E07 seul](B120-B122.md), une [recherche booléenne E07 + S](B123-RECHERCHE.md) et les [limites relatives](B123.md). Quatre contrats formels démontrés, cinq fragments directement exercés et quatre applications conditionnelles ; aucune promotion automatique des 47 traductions historiques.
 
+- [B137 · Contrats intégraux](B137.md), [B138 · Archive et preuves uniformes](B138.md), [B139 · Trois fermetures et minimum relatif](B139.md). [Reçu](archives-resultats.json) et [calibration](ETA.md).
 - [B134 · Fenêtres et preuve de nécessité relative](B134.md), [B135 · Réceptions distribuées](B135.md), [B136 · Facteurs contrôlés](B136.md). [Estimation en prompts](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B131 · Garde Q02 et populations vides](B131.md), [B132 · Preuve et circuit L03](B132.md), [B133 · Vingt projections GI03 et préfixes](B133.md). [Bilan et prompt de reprise](REPRISE-GSA.md).
 - [B125 à B130 · Contrats de domaine après GI01](B130.md). [Contrats G02 et E3-03](B125.md), [réductions E07](B126.md), [obligations Q02 et E8-08](B127.md), [prédicat de Horn](B128.md) et [composition avec GI01-MIN](B129.md). Six fragments conditionnels ; les compteurs 47 et 396 restent en place. [Transmission et prochaine priorité](REPRISE-GSA.md).
@@ -198,10 +199,13 @@ node controle-prefixe.mjs
 node controle-prefixe.mjs --sic
 node controle-fenetre.mjs --sic
 node controle-contraste-certifie.mjs --sic
+node controle-archives.mjs --sic
 # Contrôles autonomes
 node controle-fenetre.mjs
 node controle-receptions.mjs
 node controle-contraste-certifie.mjs
+node controle-archives.mjs
+node controle-b139.mjs
 node eta.mjs
 ~~~
 
