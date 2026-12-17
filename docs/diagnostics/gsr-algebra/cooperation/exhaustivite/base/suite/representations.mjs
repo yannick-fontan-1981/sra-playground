@@ -5,11 +5,12 @@ import assert from 'node:assert/strict'
 import {program} from './strates.mjs'
 import {range} from './reductions.mjs'
 
-const extract=program([[
+export const components=[[
   'In s s,Seed s',
   'In s q,In s p,Near p q,Pixel s c,Pixel q c',
   'Arc s p q,In s p,Near p q,Pixel s c,Pixel q c'
-]])
+]]
+const extract=program(components)
 const bits=(n)=>range(n*n).map(i=>1n<<BigInt(i))
 export function represent({image,ports},measure=relational){
   const [left,right]=ports,n=left.length,w=image[0].length,h=image.length

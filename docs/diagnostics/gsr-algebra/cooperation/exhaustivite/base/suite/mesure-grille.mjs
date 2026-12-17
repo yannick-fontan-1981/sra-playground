@@ -11,7 +11,7 @@ export function metrics(limit){
   const names=['taille','lignes','colonnes',...range(limit+1).map(k=>'degré'+k)]
   const levels=range(limit).map(i=>i===0?'R1 s p x,DFirst s p x':
     'R'+(i+1)+' s p y,R'+i+' s p x,DStep s p x y')
-  const run=program([[
+  const layers=[[
     'DMember s p x,Arc s p x',
     'DLess s p x y,Arc s p x,Arc s p y,Before x y',
     'EarlierRow s y,In s y,In s x,Row x r,Row y r,Before x y',
@@ -25,9 +25,11 @@ export function metrics(limit){
     ...names.map((_,i)=>'Ask c g h,K'+i+' c,Pair g h')
   ],[
     'Less c g x y,Member c g x,Member c g y,Before x y'
-  ],...compare()])
+  ],...compare()]
+  const run=program(layers)
   const labels=Object.fromEntries(names.map((name,i)=>['K'+i,[[name]]]))
   const solve=data=>run({...data,...labels})
-  programs.set(limit,{names,solve})
-  return {names,solve}
+  const compiled={names,solve,layers,labels}
+  programs.set(limit,compiled)
+  return compiled
 }
