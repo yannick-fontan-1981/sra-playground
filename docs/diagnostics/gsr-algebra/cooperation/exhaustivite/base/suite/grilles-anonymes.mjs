@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import {range} from './reductions.mjs'
-import {anonymous} from './reperes.mjs'
+import {readWords} from './numeration.mjs'
+import {anonymous,histogram} from './reperes.mjs'
 
-let inputs=0,checks=0,ambiguous=0
+let numbers=0,colors=0,inputs=0,checks=0,ambiguous=0
 function test(image,a,b,flip){
   const w=image[0].length,h=image.length,n=w*h
   const cells=range(n),x=p=>p%w,y=p=>Math.floor(p/w)
@@ -13,6 +14,14 @@ function test(image,a,b,flip){
   const Near=cells.flatMap(p=>near(p).map(q=>[id(p),id(q)]))
   if(flip){Pixel.reverse();Near.reverse()}
   const facts=anonymous({Pixel,Near,Seed:[[id(a)],[id(b)]],Pair:[[id(a),id(b)]]})
+  const counts=histogram({Pixel,Near})
+  assert.equal(counts.size,new Set(cells.map(color)).size)
+  for(const [c,word] of counts){
+    assert.equal(word,cells.filter(p=>color(p)===c).length.toString(2))
+    colors++
+  }
+  const words=new Map(readWords(facts).map(([key,w])=>[JSON.stringify(key),w]))
+  assert.equal(words.size,8*8*2)
   const frames=facts('Frame')
   assert.equal(frames.length,8)
   const ids=new Map(cells.map(p=>[id(p),p]))
@@ -42,6 +51,10 @@ function test(image,a,b,flip){
     for(const c of Object.keys(left)){
       const k=swap?({lignes:'colonnes',colonnes:'lignes'})[c]??c:c
       const key=left[k]===right[k]?'Equal':left[k]<right[k]?'Fewer':'More'
+      for(const [site,ref] of [[a,left],[b,right]]){
+        assert.equal(words.get(JSON.stringify([o,d,c,id(site)])),ref[k].toString(2))
+        numbers++
+      }
       expected[key].push([o,d,c,id(a),id(b)])
       if(key!=='Equal')all.delete(c)
       checks++
@@ -60,4 +73,4 @@ for(const flip of [false,true]){
   test(['100020','111222','100020','101020','111022'],0,4,flip)
 }
 assert(ambiguous>0)
-console.log({inputs,checks,ambiguous})
+console.log({inputs,checks,ambiguous,numbers,colors})

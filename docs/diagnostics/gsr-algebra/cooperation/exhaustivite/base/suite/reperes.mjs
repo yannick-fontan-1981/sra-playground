@@ -1,5 +1,7 @@
 // B34. Adjacence à quatre voisins d'un rectangle complet, deux côtés ≥ 2.
 // Aucun nom n'est comparé par son ordre. Tous les repères sont conservés.
+import {digits,readWords} from './numeration.mjs'
+import {chains} from './cardinalites.mjs'
 import {program} from './strates.mjs'
 import {metrics} from './mesure-grille.mjs'
 import {components} from './representations.mjs'
@@ -42,9 +44,31 @@ const scoped=layers.map(layer=>layer.map(line=>{
   return [head,'Frame origin dir',...body].join(',')
 }))
 const run=program([...components,...geometry,...scoped,[
+  ...digits('o d c g'),
+  'Empty o d c g,Ask o d c g h,!Nonempty o d c g',
+  'Empty o d c h,Ask o d c g h,!Nonempty o d c h',
   'Mismatch c g h,Fewer o d c g h',
   'Mismatch c g h,More o d c g h'
 ],[
   'Invariant c g h,Equal o d c g h,!Mismatch c g h'
 ]])
 export const anonymous=data=>run({...data,...labels})
+
+// B44. Sans paire, site de départ, légende ni couleur de fond désignés.
+const palette=program([...geometry,[
+  'Member o d c x,Frame o d,Pixel x c',
+  'Less o d c x y,Before o d x y,Pixel x c,Pixel y c'
+],...chains('o d'),[
+  ...digits('o d g'),
+  'Empty o d g,Frame o d,Pixel x g,!Nonempty o d g'
+]])
+export function histogram(data){
+  const facts=palette(data)
+  if(!facts('Frame').length)throw Error('aucun repère')
+  const result=new Map()
+  for(const [[,,color],word] of readWords(facts)){
+    if(result.has(color)&&result.get(color)!==word)throw Error('repères incompatibles')
+    result.set(color,word)
+  }
+  return result
+}
