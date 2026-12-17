@@ -26,6 +26,21 @@
     "uniformTranslationsPreviouslyEstablished": 47,
     "remainingIntegralContracts": 396
   },
+  "domainFollowUp": {
+    "lot": "B125–B130",
+    "integralCataloguePromotions": 0,
+    "uniformTranslationsPreviouslyEstablished": 47,
+    "remainingIntegralContracts": 396,
+    "fragments": [
+      {"id": "E3-03", "contract": "explicit-polarized-attribute-closure", "status": "partielle-conditionnelle"},
+      {"id": "G02", "contract": "coded-flat-selection-projection-grouping", "status": "partielle-conditionnelle"},
+      {"id": "Q02", "contract": "binary-injection-nonempty", "status": "partielle-conditionnelle"},
+      {"id": "E8-08", "contract": "strict-complete-balanced-stable-matching", "status": "partielle-conditionnelle"},
+      {"id": "F06", "contract": "horn-minimal-conflict", "status": "partielle-conditionnelle"},
+      {"id": "L05", "contract": "horn-minimal-retraction", "status": "partielle-conditionnelle"}
+    ],
+    "countingRule": "Ces six rattachements restent conditionnels. Ils ne modifient ni les 47 traductions ni les 396 contrats intégraux. Les 5054 fermetures de contexte ne sont pas les 5054 tables de déterminants."
+  },
   "sourceManifest": [
     {
       "path": "docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/INDEX-B104.md",
@@ -355,6 +370,13 @@
             "additionalAssumptions": "Le prédicat « ce sous-ensemble de prémisses est incompatible » est croissant et fourni par un circuit monotone correct.",
             "coverage": "Un conflit minimal par inclusion dans ce prédicat; aucune réduction automatique de la théorie ni minimum de cardinalité.",
             "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          },
+          {
+            "construction": "B128-HORN",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Théorie de Horn positive finie, hypothèses et observations disjointes, ordre des hypothèses fourni. Le circuit est construit syntaxiquement puis soumis à GI01-MIN.",
+            "coverage": "Un conflit minimal par inclusion pour cet ordre. Le minimum de cardinalité, les prédicats non monotones et le reste de la fiche restent ouverts.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
           }
         ]
       }
@@ -395,7 +417,15 @@
         "fullCatalogueReduction": false,
         "status": "hypothese-ouverte",
         "auditComplete": true,
-        "newSubcontracts": []
+        "newSubcontracts": [
+          {
+            "construction": "B126-G02",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Colonnes, scalaires et preuves déjà codés par entiers. Noms éventuels déjà strictement croissants en Unicode. Motifs plats. Les trois services sont calculés sur la relation d’origine.",
+            "coverage": "Sélection, projection et regroupement du fragment codé, cas vides, clés répétées et polarités inclus. Jointure, comptage, identifiant frais et tri de noms restent hors fragment.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
       }
     },
     {
@@ -640,6 +670,13 @@
             "relationToCatalogue": "conditional-application",
             "additionalAssumptions": "Les retraits satisfaisant le diagnostic forment un prédicat croissant fourni en circuit monotone; cela doit être prouvé pour le modèle de défaut retenu.",
             "coverage": "Un diagnostic minimal par inclusion du prédicat encodé; le calcul de compatibilité et les modèles non monotones restent ouverts.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          },
+          {
+            "construction": "B128-HORN",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Retraits monotones sur une théorie de Horn positive. L’ordre des hypothèses fixe le témoin glouton. Une observation ne se retire pas.",
+            "coverage": "Un retrait minimal par inclusion qui interrompt la dérivation de bot. Ce retrait n’est pas le conflit de cause partagée, ni le minimum de cardinalité, ni la fiche entière.",
             "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
           }
         ]
@@ -1048,7 +1085,15 @@
         "fullCatalogueReduction": false,
         "status": "hypothese-ouverte",
         "auditComplete": true,
-        "newSubcontracts": []
+        "newSubcontracts": [
+          {
+            "construction": "B73",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Populations non vides, identifiants distincts, matrice d’arêtes complète. Pair n’est une solution qu’avec le fait Injection.",
+            "coverage": "Une injection, son impossibilité, la bijection et l’existence d’une seconde injection sans sa liste, sur les matrices jusqu’à 2×2. Listes vides, contraintes conjointes et reliquat Pair restent ouverts ou incorrects.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
       }
     },
     {
@@ -1701,7 +1746,15 @@
         "fullCatalogueReduction": false,
         "status": "hypothese-ouverte",
         "auditComplete": true,
-        "newSubcontracts": []
+        "newSubcontracts": [
+          {
+            "construction": "B126-E3-03",
+            "relationToCatalogue": "direct-narrow-fragment",
+            "additionalAssumptions": "Contexte explicite à deux polarités booléennes, objets et attributs déjà indexés, graine fournie. Les cas vides sont inclus. Une fermeture n’est pas le treillis E3-04.",
+            "coverage": "Fermeture, absence, extension, complément, extensivité et idempotence. Les 5054 contextes de dimensions 0 à 3 sont une autre famille que les 5054 tables de déterminants.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          }
+        ]
       }
     },
     {
@@ -1824,6 +1877,13 @@
             "relationToCatalogue": "direct-narrow-fragment",
             "additionalAssumptions": "Mariage biparti équilibré, ordres stricts totaux complets et capacité 1.",
             "coverage": "Une affectation stable optimale pour les proposeurs; aucune famille de tous les stables ni autre variante de stabilité.",
+            "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
+          },
+          {
+            "construction": "B127-audit",
+            "relationToCatalogue": "obligation-map",
+            "additionalAssumptions": "Le noyau GI01-STABLE n’est pas modifié. L’optimalité exhaustive est contrôlée jusqu’à la taille 2. Au-delà, la preuve B121 reste la référence.",
+            "coverage": "Carte des obligations : un stable optimal pour les proposeurs est couvert sur le fragment strict ; la famille complète, l’audit d’une entrée, le coût, les ex æquo et les populations inégales ne le sont pas. Un budget interrompu reste indéterminé.",
             "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
           }
         ]

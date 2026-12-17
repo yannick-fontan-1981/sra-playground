@@ -1,0 +1,105 @@
+{
+  "scope": "B125–B130 : vérification locale des fragments de domaine. Pas une promotion intégrale, ni une comparaison de performance.",
+  "clientDate": "2026-12-17",
+  "repository": "yannick-fontan-1981/sra-playground",
+  "branch": "feat/gsa-world-models",
+  "verifiedInputCommit": "913576628e8a301f1949f7230cab8dc43b98e0b2",
+  "node": "v20.15.0",
+  "historicalGi01Receipt": {
+    "file": "gi01-resultats.json",
+    "node": "v24.24.0",
+    "note": "Reçu B119–B124 conservé. La reprise v20 retrouve les mêmes compteurs GI01 ; les durées ne sont pas celles de ce reçu."
+  },
+  "sourceSha256": {
+    "domaine-contrat.mjs": "37446a87fbd7d0fc942b1a8f3e47c33b146757b3243e76508a413e26252d8a18",
+    "controle-domaine-contrat.mjs": "823907877eb2757bbb57c6ffcdd17cc3bc3950d23d655dc823a7bc4f27ea1ef6",
+    "domaine.mjs": "d65d8a705b7395244fd6a8129346c7d3cd8653e8c5753177b1a56014d205c399",
+    "controle-domaine.mjs": "7eddaadedb5b8181f86f0673a4167be3e34b0f6258a4e69efc854a3dd6f9a721",
+    "controle-affectation.mjs": "782ae2deb84211c760e4acfac54fc53c2ad4a7bea2231e0d4fb6b374a9025cff",
+    "predicat-horn.mjs": "3a34b61cc17436d2e378ab8d4630f001051441163c206f5e5d1f7241f94854c5",
+    "controle-predicat.mjs": "cf9d3f55427baa3c528011f412bab338df3df8c749916beee2ae0d165cdf1383",
+    "gi01-matrice.json": "b194a91b7913c47aeb69338d07920d0107db3b9a4bd7b8781d4c48212076ab7e",
+    "gi01.mjs": "56e0fb31975776afcae4821f146f22a61115cb29a7f1937f32f6fc53bf960d22",
+    "couplage.mjs": "a85caa8449e7f2d3924c084a099e5b4b86d54c52910a275e1f63a574ddf20b2e",
+    "strates.mjs": "6b21ca69c1f8b6635aadcecb8e11987513f86c52f74c53b968ce70520e0b5d57"
+  },
+  "runs": [
+    {
+      "command": "node consolidation.mjs",
+      "exitCode": 0,
+      "wallMilliseconds": 4510,
+      "result": {"questions": 443, "translated": 47, "remaining": 396, "groups": 31, "profiles": 69}
+    },
+    {
+      "command": "node controle-gi01.mjs",
+      "exitCode": 0,
+      "wallMilliseconds": 24439,
+      "result": {
+        "circuits": {"functions": 31, "calls": 400},
+        "determinants": {"cases": 5054, "familyMemberships": 37477},
+        "stable": {"exhaustiveThroughSize2": 18, "size3FixedSideProfiles": 648},
+        "catalogue": {"contracts": 46, "fullCataloguePromotions": 0},
+        "internalMilliseconds": {"circuits": 484.133, "determinants": 19980.565, "stable": 3888.743, "limits": 5.262, "catalogue": 3.717}
+      }
+    },
+    {
+      "command": "node controle-gi01-recherche.mjs",
+      "exitCode": 0,
+      "wallMilliseconds": 11726,
+      "result": {"functions": 278, "queries": 5356, "unknowns": 1096, "partialFamilies": 1574, "negativeCertificates": 16, "largeFamily": 256, "invalid": 9}
+    },
+    {
+      "command": "node controle-domaine-contrat.mjs",
+      "exitCode": 0,
+      "wallMilliseconds": 533,
+      "result": {
+        "closure": {"cases": 5054, "emptyObjects": 15, "emptyAttributes": 4, "monotonicityPairs": 4365, "restrictedDisagreements": 1509, "invalidInputs": 3, "milliseconds": 149.337},
+        "relation": {"cases": 6811, "emptyRelations": 125, "emptyKeys": 1803, "duplicateKeys": 1645, "polarityDisagreements": 1418, "sourceSplits": 1, "invalidInputs": 3, "milliseconds": 200.618},
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-domaine.mjs",
+      "exitCode": 0,
+      "wallMilliseconds": 8761,
+      "result": {
+        "closure": {"cases": 5054, "monotonicityPairs": 16609, "emptyObjects": 15, "emptyAttributes": 4, "milliseconds": 3348.176, "rules": 32},
+        "relation": {"cases": 6741, "disagreements": 0, "sourceSplits": 9, "invalidInputs": 2, "milliseconds": 5273.644, "rules": 106},
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-affectation.mjs",
+      "exitCode": 0,
+      "wallMilliseconds": 169,
+      "result": {
+        "q02": {"matrices": 26, "injectionsSum": 13, "ambiguousMatrices": 2, "impossibleMatrices": 15, "emptyRefused": 5},
+        "stable": {"profiles": 18, "stableMatchingsSum": 20, "budgetInterrupted": true, "tieRefused": true, "costOptimumUnstable": true},
+        "promotionIntegrale": 0,
+        "internalMilliseconds": 79.292
+      }
+    },
+    {
+      "command": "node controle-predicat.mjs",
+      "exitCode": 0,
+      "wallMilliseconds": 3207,
+      "result": {
+        "theories": 2222,
+        "masks": 4598,
+        "monotoneChecks": 8266,
+        "circuitAgrees": 4598,
+        "conflicts": 2222,
+        "retractions": 2222,
+        "sharedCause": {"deletionOrderHFirst": [1, 2, 3], "deletionOrderComponentsFirst": [0], "retractionOrderHFirst": [0, 3], "gates": 198, "directStepsOnFullAssumptions": 14},
+        "promotionIntegrale": 0,
+        "internalMilliseconds": 3123.211
+      }
+    }
+  ],
+  "distinctions": [
+    "Les 5054 fermetures de contexte et les 5054 tables de déterminants sont deux familles.",
+    "Les 6811 appels du juge G02 répètent la clé vide lorsque le nombre de colonnes est inférieur à 2. Les 6741 appels E07 ne la répètent pas.",
+    "Les 13 injections de Q02 sont une somme de témoins sur 26 matrices, pas 13 capacités.",
+    "Les 5356 requêtes booléennes et les 648 profils de taille 3 gardent le sens fixé en B124."
+  ]
+}

@@ -1,189 +1,143 @@
-# REPRISE-GSA · Après B124, consolidation GI01
+# REPRISE-GSA · Après B130, fragments de domaine
 
 ## 1. Références durables et règle de reprise
 
 - Dépôt : https://github.com/yannick-fontan-1981/sra-playground
 - Branche de recherche : `feat/gsa-world-models`.
-- Base d'entrée vérifiée : `b807736559edbd17fa692afabec1f43350bd4593`.
-- **Dernière référence Git vérifiée lors de cette rédaction : `3c5234a078d79c46927723e53eb0c988b1479888`.** Elle contient les programmes, preuves B119–B123, matrice des 46 contrats et reçu des essais. Les dix blobs ont été comparés avec leurs fichiers locaux.
-- Ce document, B124 et le sommaire sont ajoutés par un commit documentaire descendant. **Toujours relire la tête distante actuelle et poursuivre depuis elle**, plutôt que revenir au commit de résultats. Une référence de tête plus récente est attendue après cette livraison documentaire.
+- Tête de reprise de ce lot : `913576628e8a301f1949f7230cab8dc43b98e0b2`.
+- Commits de code, dans l’ordre :
+
+| Lot | SHA |
+|---|---|
+| B125 | `2d202fca54160f34b4a8a9d6d7a94cffb502f0b3` |
+| B126 | `698655e544e43e9b0a48a0b2f9583ba0719582fe` |
+| B127 | `a3d5031cf9bbf124ec9705a7b6abf551e79e6730` |
+| B128–B129 | `0659a665ca34428ba8d6b4cb132d5ae83cd6a9eb` |
+
+- Ce document, B130, le sommaire, la matrice et `domaine-resultats.json` arrivent dans le commit documentaire descendant. **Relire la tête distante** et continuer depuis elle.
 - Répertoire : `docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/`.
 
-Les lots B119–B124 sont achevés au sens de leur programme de recherche : audit des 46 fiches, constructions communes, preuves, contre-exemples, contrôles et bilan. **Les 46 capacités ne sont pas intégralement réduites.** Le joueur, les jeux et le site n'ont pas été modifiés. Aucun merge sur `main` n'a été effectué. La branche de recherche est la mémoire de cette livraison.
+B125–B130 sont achevés au sens de leur programme : contrats, réductions conditionnelles, carte d’obligations, prédicat de Horn, composition, compteurs. **Aucune promotion intégrale.** Le joueur, les jeux et le site n’ont pas été modifiés. Aucun merge sur `main`.
 
-Avant toute modification, lire les `AGENTS.md` applicables, vérifier les références distantes, l'état du checkout et les éventuels changements étrangers. Préserver ces changements. Ne pas utiliser de réinitialisation destructive pour retrouver les références ci-dessus. Si la numérotation B125 est déjà occupée, reprendre le dernier lot réellement intégré et réserver les numéros suivants.
+Avant toute modification, lire les `AGENTS.md` applicables, vérifier la tête distante et préserver les travaux étrangers. Ne pas réinitialiser une autre copie de travail pour retrouver ces SHA. Si B131 est déjà occupé, reprendre le dernier lot intégré.
 
-## 2. Fichiers à lire et fichiers livrés
+## 2. Fichiers à lire
 
-Lecture courte initiale :
+1. `B130.md` : bilan, compteurs, limites, priorité.
+2. `B125.md` et `B126.md` : contrats G02 et E3-03, puis leur réduction E07.
+3. `B127.md` : obligations Q02 et E8-08, y compris le reliquat `Pair`.
+4. `B128.md` et `B129.md` : circuit de Horn et composition avec GI01-MIN.
+5. `domaine-resultats.json` : empreintes et compteurs de la reprise Node v20.15.0.
+6. `gi01-resultats.json` : reçu historique Node v24.24.0 des bancs GI01. Ne pas le confondre avec les fermetures de contexte.
 
-1. `B124.md` : résultat scientifique, compteurs et prochaines obligations.
-2. `B119.md` et les seules entrées utiles de `gi01-matrice.json`.
-3. `B120-B122.md` : contrats et preuves des trois programmes E07.
-4. `B123.md` : limites de croissance, monotonie, anonymat et information.
-5. `B123-RECHERCHE.md` : quatrième construction E07 + S et protocole de budget.
+Les index B104 et B72 n’ont pas été réécrits. Les 47 et les 396 restent les compteurs historiques.
 
-Fichiers créés par B119–B124 :
+## 3. État exact
 
-- `B119.md`
-- `B120-B122.md`
-- `B123.md`
-- `B123-RECHERCHE.md`
-- `B124.md`
-- `gi01-matrice.json`
-- `gi01.mjs`
-- `gi01-recherche.mjs`
-- `controle-gi01.mjs`
-- `controle-gi01-recherche.mjs`
-- `gi01-resultats.json`
-- `REPRISE-GSA.md`
-
-Fichier existant modifié : `README.md`, pour les liens de bilan et les commandes de reproduction. Les index B104/B72 et les compteurs historiques n'ont pas été réécrits pour donner artificiellement de nouveaux statuts.
-
-Sources à réutiliser : `B103.md`, `INDEX-B104.md`, `INDEX-B72.md`, `../OPERATIONS.md`, `../voies.txt`, `B72-B76.md`, `B107-B112.md`, `B113-B118.md`, puis les lignes du catalogue concernées. Les preuves et programmes antérieurs restent disponibles ; ne pas reconstruire tout le corpus sans raison.
-
-## 3. État exact de la connaissance
-
-La candidate de référence reste E07 + S, avec C selon le contrat d'information négative. E07 seul couvre plusieurs fragments finis où domaine, ordre et deux polarités sont déjà disponibles. C ne doit pas être retiré en faisant calculer les absences par l'adaptateur. S n'est pas nécessaire par le seul fait qu'une méthode historique utilisait `liste`.
-
-| Compteur | Valeur conservée |
+| Compteur | Valeur |
 |---|---:|
 | Catalogue | 443 |
-| Traductions historiques établies | 47 |
-| Contrats à justifier intégralement | 396 |
-| Groupes de consolidation | 31 |
-| Combinaisons exactes de dépendances | 69 |
-| GI01 audité | 46 : 2 décisions, 5 familles, 5 relations, 34 témoins |
-| Constructions mathématiques nouvelles de B119–B124 | 4 |
-| Fragments directement exercés | 5 |
-| Applications conditionnelles supplémentaires | 4 |
-| Nouvelles promotions intégrales | **0** |
+| Traductions historiques | 47 |
+| Contrats intégraux ouverts | 396 |
+| Groupes | 31 |
+| Profils de dépendances | 69 |
+| Promotions intégrales B125–B130 | 0 |
 
-### Constructions utilisables
+Fragments conditionnels : E3-03, G02, Q02, E8-08, F06, L05. L03 et X07 restent des applications conditionnelles dont le prédicat n’est pas construit. X07 peut être non monotone.
 
-`minimalWitness(gates, output, variableCount, options)` reçoit un circuit acyclique monotone ET/OU. E07 évalue et supprime des variables dans l'ordre fourni. Il retourne un support minimal par inclusion ou un certificat d'insatisfiabilité du circuit. Fournir un circuit de domaine correct reste une obligation. Le résultat n'est pas nécessairement de cardinalité minimum.
+## 4. Contrôles
 
-`determinants(rows, labels, options)` reçoit des données binaires complètes. E07 construit les clauses de différences entre lignes de cibles opposées. La famille des sous-ensembles rencontrant toutes ces clauses est exactement celle des déterminants observés. Le programme construit aussi un témoin minimal et décide l'appartenance d'un candidat fourni. Il ne généralise pas automatiquement au monde et n'individualise pas tous les déterminants minimaux.
-
-`stableMatching(menPreferences, womenPreferences, options)` reçoit deux populations équilibrées aux préférences strictes complètes. E07 réalise la proposition différée et produit un appariement stable optimal pour les proposeurs. Les n² tours sont codés par paires de positions déjà présentes. L'adaptateur ne choisit pas les partenaires. Ties, capacités, populations déséquilibrées et autres modèles sont hors contrat.
-
-`booleanSearch(circuit, {mode, maxCandidates})` génère et évalue les valuations dans un programme positif E07 + S. Le mode `first` produit le premier modèle ou une absence prouvée après épuisement. Le mode `all` produit la famille explicite et distingue sa complétude. Un résultat `satisfiable` peut coexister avec une famille incomplète ; `unknown` n'est jamais une réfutation. Le compteur JavaScript reste matériellement borné aux entiers sûrs, contrairement à la sémantique mathématique de S.
-
-Les fragments directement exercés concernent **M01, E8-08, Q06, Z11, E2-01**. Les applications conditionnelles concernent **F06, L03, L05, X07**. Ne pas écrire « neuf capacités réduites intégralement ». Le minimiseur ne construit pas seul le prédicat d'inconsistance, de diagnostic, d'explication ou de conservation d'un défaut.
-
-## 4. Contrôles et résultats reproductibles
-
-Depuis `suite/` avec Node 24, les trois commandes principales sont :
+Depuis `suite/` :
 
 ```sh
 node consolidation.mjs
 node controle-gi01.mjs
 node controle-gi01-recherche.mjs
+node controle-domaine-contrat.mjs
+node controle-domaine.mjs
+node controle-affectation.mjs
+node controle-predicat.mjs
 ```
 
-Pour ne relancer qu'un sous-banc pertinent :
+La reprise enregistrée utilise Node v20.15.0. Les compteurs GI01 coïncident avec le reçu v24. Les durées de cette machine sont dans `domaine-resultats.json`.
 
-```sh
-node controle-gi01.mjs --only catalogue
-node controle-gi01.mjs --only circuits
-node controle-gi01.mjs --only determinants
-node controle-gi01.mjs --only stable
-node controle-gi01.mjs --only limits
-```
+## 5. Obstacles à conserver
 
-Résultats exécutés et enregistrés dans `gi01-resultats.json` : 31 fonctions monotones, 400 appels ; 5 054 tables/cibles et 37 477 requêtes d'appartenance ; appariements exhaustifs jusqu'à taille 2, 648 profils de taille 3 sur trois côtés proposeurs fixés, 36 renommages et 48 exemples de taille 4 ; 278 fonctions booléennes et 5 356 requêtes sur modes et budgets ; une famille explicite de 256 modèles ; limites et égalité des 46 identifiants. Les tests de taille 3 des appariements ne couvrent pas tous les profils.
+- Minimalité par inclusion et cardinalité minimum sont distinctes. L’ordre des hypothèses choisit un minimal.
+- Un budget interrompu ne prouve pas l’impossibilité.
+- `Pair` sans `Injection` peut être un reliquat.
+- Une population vide a une injection mathématique que B73 refuse. Ne pas élargir B73 en silence.
+- Un optimum de coût peut être instable.
+- Les 5 054 fermetures de contexte ne sont pas les 5 054 tables de déterminants.
+- Les 6 811 appels du juge G02 et les 6 741 appels E07 sont deux familles.
+- Une représentation compacte n’est pas la liste de ses éléments.
+- GI03 porte sur l’information disponible dans une trace. Cette information ne se fabrique pas dans le décodeur.
 
-Le reçu donne les empreintes des scripts effectivement exécutés. Le premier banc a pris environ 12,41 s et le second 6,55 s sur le runtime local de cette session. Ce ne sont pas des comparaisons normalisées de performance. Le pic mémoire n'a pas été mesuré. Les tests sont destinés à la correction des constructions, sans campagne de jeux.
+## 6. Programme suivant
 
-Les dix programmes prioritaires antérieurs ont été retrouvés et leurs contrôles pertinents exécutés avec succès, notamment couplages, arbres, concepts, expressions, extrêmes, bornes GI04, dérivations GI04 et consolidation. Une installation partielle du dossier local peut faire échouer les vérifications de liens de `carte.mjs` ; utiliser le dépôt complet pour la reprise, sans modifier le contrôle afin de masquer des fichiers absents.
-
-## 5. Obstacles qu'il faut conserver explicitement
-
-- La matrice de compatibilités locales ne suffit pas aux contraintes conjointes. Garder injection, ressources partagées et égalités de variables dans la représentation.
-- Un ordre ou des bits négatifs sont une information d'entrée. Leur calcul ne doit pas être dissimulé dans un décodeur.
-- « Minimal par inclusion », « de taille minimum », « 1-minimal » et « plus petit élément » sont différents. X07 peut être non monotone. E25-04 peut avoir plusieurs partitions minimales incomparables.
-- Une famille exacte compacte doit déclarer ses services effectifs ; une formule dont les modèles sont les solutions ne constitue pas automatiquement un solveur.
-- L'acceptation sceptique dans les extensions préférées E4-02 exige de traiter la maximalité. Un ensemble admissible omettant un argument n'est pas à lui seul un contre-exemple sceptique.
-- Les plans doivent respecter les observations effectivement disponibles. Des plans distincts choisis selon le monde caché ne forment pas nécessairement une politique exécutable.
-- Une absence observée pendant un préfixe de calcul ne prouve ni impossibilité ni fin de famille.
-- Une croissance de sortie explicite établit une nécessité relative de création d'adresses, pas une nécessité de S pour toute décision ou tout témoin.
-- L'expressivité universelle relative à un codage ne fournit ni les lois physiques, ni une convention de langue, ni les préférences, ni la vérité d'une cause cachée.
-
-## 6. Programme recommandé B125–B130
-
-Les numéros restent à vérifier sur la branche distante avant usage. Adapter les lots aux résultats, sans transformer une limite découverte en validation.
-
-| Lot proposé | Travail | Condition d'achèvement |
+| Lot | Travail | Condition d’achèvement |
 |---|---|---|
-| B125 | Fixer les contrats complets de G02 et E3-03 depuis leurs sources, avec cas vides, entrée positive/polarisée, clés et ordre | Entrées/sorties formelles, frontières de représentation, obligations intégrales explicites ; tests qui distinguent contrat complet et variante restreinte |
-| B126 | Composer les règles de G02/E3-03 depuis les entrées admises et auditer le décodeur | Preuves uniformes, coût de préparation compté, juge exhaustif indépendant ; promotion uniquement si toutes les obligations du contrat sont satisfaites |
-| B127 | Reprendre Q02 et E8-08 : obligations d'affectation et modèle exact de préférences | Comparaison avec les noyaux existants, variantes négatives, preuve des éventuelles restrictions ; pas de changement tacite de sémantique pour obtenir une promotion |
-| B128 | Construire un prédicat monotone depuis un fragment de règles de domaine pour F06/L05 | Circuit ou calcul E07 réellement produit depuis la théorie, ni oracle ni verdict précalculé ; coût et préservation sémantique démontrés |
-| B129 | Composer ce prédicat avec GI01-MIN et confronter des diagnostics ou conflits minimaux à un juge indépendant | Cas positifs/négatifs/non monotones, retraits, contre-exemples de cardinalité et budget ; comparaison avec calcul direct |
-| B130 | Consolider la portée exacte et décider de poursuivre GI01 ou de passer à GI03 | Compteurs séparant intégral, conditionnel, partiel et ouvert ; reçu d'exécution et reprise actualisée |
+| B131 | Décodeur Q02 : `Pair` seulement avec `Injection`. Contrat séparé des populations vides, sans modifier le noyau non vide | Tests du reliquat, de l’injection vide et de la bijection vide ; Q02 toujours non promue |
+| B132 | Prouver ou refuser la croissance d’un fragment déclaré de L03 avant d’écrire un circuit | Si la croissance échoue, le fragment reste hors GI01-MIN, avec contre-exemple |
+| B133 | Auditer l’information des vingt fiches GI03 | Pour chaque fiche : ce qui est observé, ce qui manque, ce qu’un décodeur ne peut pas inventer |
 
-Estimation de planification : 3–5 petits lots pour les quatre premiers contrats candidats à consolidation, puis 2–4 pour une composition de domaine et ses contre-exemples. Réviser après B125. Ne pas extrapoler une date de fermeture des 396 contrats à partir du nombre de tests ; certaines obligations portent sur une information absente ou une question mathématique non résolue.
+Estimation : un lot pour B131, un lot de preuve pour B132, puis un audit GI03 en plusieurs lots. Ne pas annoncer une date de fermeture des 396 contrats.
 
 ## 7. Prompt autonome à copier
 
 ```text
-# GSA — Reprendre après B124 et fermer les contrats de domaine
+# GSA — Reprendre après B130
 
 Reprends réellement le dépôt yannick-fontan-1981/sra-playground,
 branche feat/gsa-world-models, sans travailler sur main.
 
-Dernier commit de résultats vérifié lors de la rédaction de cette transmission :
-3c5234a078d79c46927723e53eb0c988b1479888.
-Un commit documentaire descendant ajoute B124.md, REPRISE-GSA.md et le sommaire.
-Vérifie la tête distante et reprends la version la plus récente, en préservant
-les travaux existants. Lis les AGENTS.md applicables. Vérifie que B125 est libre.
+Tête de reprise des lots B125–B129 :
+2d202fca54160f34b4a8a9d6d7a94cffb502f0b3
+698655e544e43e9b0a48a0b2f9583ba0719582fe
+a3d5031cf9bbf124ec9705a7b6abf551e79e6730
+0659a665ca34428ba8d6b4cb132d5ae83cd6a9eb
+Le commit documentaire B130, REPRISE-GSA, la matrice et
+domaine-resultats.json suivent. Vérifie la tête distante et reprends
+la version la plus récente, en préservant les travaux étrangers.
+Lis les AGENTS.md applicables. Vérifie que B131 est libre.
 
 Répertoire :
 docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
 
-Lis d'abord REPRISE-GSA.md, B124.md et les seules entrées pertinentes de
-gi01-matrice.json, puis les preuves et sources nécessaires.
+Lis d'abord REPRISE-GSA.md, B130.md et domaine-resultats.json.
 
-État strict : 443 capacités ; 47 traductions historiques établies ;
-396 contrats encore à justifier intégralement ; 31 groupes et 69 profils.
-B119–B124 ont audité les 46 capacités GI01 et livré 4 constructions formelles :
-minimalWitness, determinants, stableMatching avec E07 seul ;
-booleanSearch avec E07+S, certificats d'épuisement et budgets indéterminés.
-5 fragments directement exercés : M01, E8-08, Q06, Z11, E2-01.
-4 applications conditionnelles : F06, L03, L05, X07, dont le prédicat de domaine
-reste à construire. Aucune nouvelle promotion intégrale.
+État strict : 443 capacités ; 47 traductions historiques ;
+396 contrats intégraux ouverts ; 31 groupes ; 69 profils.
+B125–B130 ajoutent six fragments conditionnels :
+E3-03 et G02 par E07 ; Q02 par B73 non modifié ; E8-08 par GI01-STABLE ;
+F06 et L05 par un circuit de Horn puis GI01-MIN.
+Aucune promotion intégrale. L03 et X07 n'ont pas de prédicat construit.
 
-Reproduis les contrôles pertinents : node consolidation.mjs,
-node controle-gi01.mjs, node controle-gi01-recherche.mjs.
-Le reçu gi01-resultats.json contient les périmètres et empreintes testés.
-N'assimile pas les 5 356 requêtes booléennes à 5 356 capacités, ni les 648 profils
-de taille 3 à tous les profils d'appariement de cette taille.
+Les 5054 fermetures de contexte ne sont pas les 5054 tables de déterminants.
+Les 6811 appels du juge G02 et les 6741 appels E07 sont deux familles.
+Les 13 injections Q02 sont une somme de témoins sur 26 matrices.
+Les 5356 requêtes booléennes ne sont pas 5356 capacités.
+Les 648 profils stables de taille 3 ne sont pas tous les profils.
 
-Priorité : lever la distance entre contrat du catalogue et entrée du noyau.
-Commence B125 par les contrats complets G02/E3-03, puis Q02/E8-08 ;
-construis ensuite réellement le prédicat monotone d'un fragment déclaré
-de F06/L05 avant de le transmettre au minimiseur. Le programme B125–B130
-figure dans REPRISE-GSA.md ; adapte-le aux preuves et contre-exemples.
+Priorité :
+B131 — décodeur Q02 qui exige le fait Injection avant de lire Pair,
+et contrat séparé des populations vides, sans modifier B73 sur le fragment non vide.
+B132 — prouver la croissance d'un fragment L03 avant tout circuit.
+B133 — auditer l'information disponible des 20 fiches GI03.
+Ne pas envoyer un prédicat non monotone à GI01-MIN.
+Ne pas inventer une minimalité universelle ni une preuve d'impossibilité
+à partir d'un budget interrompu.
 
-Pour chaque résultat : entrées/sorties formelles, construction algébrique,
-générateurs réellement utilisés, correction, complétude, terminaison,
-coûts, conditions, contre-exemples et juge indépendant sur petits domaines.
-Ne déplace aucun solveur, complément, choix ou calcul de minimalité dans
-l'hôte ou le décodeur. Une représentation compacte n'est pas une liste
-explicite ; un budget épuisé n'est pas une preuve d'impossibilité.
-Conserve la distinction entre minimalité par inclusion et cardinalité,
-entre calculabilité et efficacité, et entre information et calcul.
+Pour chaque résultat : entrées et sorties, construction, générateurs,
+correction, complétude, terminaison, coûts, hypothèses, contre-exemples,
+juge indépendant. Aucun calcul décisif dans l'hôte, le prétraitement
+ou le décodeur.
 
-Travaille seulement dans le chantier théorique. Aucun changement du joueur,
-aucune campagne de jeux, aucun merge sur main et aucun déploiement du site.
-Je t'autorise à créer/modifier les fichiers scientifiques et contrôles,
-à effectuer des commits cohérents et à les pousser sur feat/gsa-world-models.
-Vérifie les références distantes après chaque push. Si l'écriture est bloquée,
-prépare un patch applicable sans prétendre l'avoir intégré.
-
-Poursuis par petits lots jusqu'au bilan prévu, sans arrêt de confirmation
-entre les opérations déjà autorisées. Mets à jour README, REPRISE-GSA,
-la matrice et les reçus utiles. Termine par un bilan synthétique, les
-compteurs stricts, les SHA complets vérifiés, les liens permanents,
-l'estimation révisée du travail restant et un nouveau prompt autonome.
+Aucun changement du joueur, aucune campagne de jeux, aucune fusion sur main,
+aucun déploiement du site. Commits cohérents et poussée sur
+feat/gsa-world-models, puis vérification des SHA distants.
+Si l'écriture est bloquée, prépare un patch applicable.
+Poursuis par petits lots jusqu'au bilan de la priorité choisie.
+Termine par les avancées, les compteurs stricts, les SHA, les liens
+permanents, l'estimation révisée et un nouveau prompt autonome.
 ```
