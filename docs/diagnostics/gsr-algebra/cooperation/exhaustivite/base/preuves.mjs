@@ -35,7 +35,7 @@ assert(val(and(some('x',p),not(p)),env({x:0}))) // portée restaurée
 assert(!val(eq('x','y'),env({x:0,y:1})))
 assert(model([0,'0'],{})(not(eq('x','y')),env({x:0,y:'0'})))
 
-let unary=0,composition=0,graphs=0,decisions=0,blocked=0
+let unary=0,composition=0,graphs=0,decisions=0,blocked=0,policies=0,restored=0,achievable=0,blind=0
 for(const n of [1,2,3]) {
   const D=range(n)
   for(const a of range(2**n)) for(const b of range(2**n)) {
@@ -72,6 +72,12 @@ const T=atom('T','w','a','s')
 const safe=and(some('s',T),all('s',implies(T,atom('G','s'))))
 const uniform=some('a',all('w',safe))
 const separate=all('w',some('a',safe))
+// Une observation disponible avant le choix, fiable et sans coût.
+// Pour chaque réponse possible, une commande commune aux mondes qui la donnent.
+const classPolicy=all('o',some('a',all('w',implies(atom('Obs','w','o'),safe))))
+const populated=some('w',atom('Possible','w'))
+const nonVacuous=and(populated,some('a',all('w',implies(atom('Possible','w'),safe))))
+assert(!model(bits,{T:rel(3,[]),G:rel(1,[[1]]),Possible:rel(1,[])})(nonVacuous))
 const triples=pairs(bits).flatMap(([w,a])=>bits.map(s=>[w,a,s]))
 for(const mask of range(256)) {
   const rows=maskRows(triples,mask)
@@ -83,9 +89,20 @@ for(const mask of range(256)) {
   assert.equal(evaluate(separate),each)
   for(const [w,a] of pairs(bits)) assert.equal(evaluate(safe,env({w,a})),acceptable(w,a))
   if(each&&!shared) blocked++
+  if(each) achievable++
+  if(shared) blind++
+  for (const obs of pairs(bits)) {
+    const seen=model(bits,{T:rel(3,rows),G:rel(1,[[1]]),Obs:rel(2,bits.map(w=>[w,obs[w]]))})
+    const found=seen(classPolicy)
+    // Témoin indépendant par énumération des quatre politiques binaires.
+    assert.equal(found,pairs(bits).some(policy=>bits.every(w=>acceptable(w,policy[obs[w]]))))
+    assert.equal(found,obs[0]===obs[1]?shared:each)
+    if(found&&!shared) restored++
+    policies++
+  }
   decisions++
 }
-assert.equal(blocked,18)
+assert.deepEqual([blind,achievable,blocked,policies,restored],[31,49,18,1024,36])
 const neq=(a,b)=>not(eq(a,b))
 const impossible=some('x',some('y',some('z',and(neq('x','y'),and(neq('y','z'),neq('z','x'))))))
 assert(!model(bits,{})(impossible))
@@ -133,5 +150,5 @@ assert.deepEqual(product([[1,1]],[[1],[1]],count),[[2]])
 assert.deepEqual(product([[2,5]],[[3],[1]],cost),[[5]])
 assert.deepEqual(product([[0.25,0.75]],[[0.5],[1]],count),[[0.875]])
 assert.throws(()=>product([[2]],[[1],[2]],count),/dimensions/)
-export const results={fonctions:functions.size,unary,composition,graphs,decisions,blocked,order:9}
+export const results={fonctions:functions.size,unary,composition,graphs,decisions,blind,achievable,blocked,policies,restored,order:9}
 if (process.argv.includes('--bilan')) console.log(results)

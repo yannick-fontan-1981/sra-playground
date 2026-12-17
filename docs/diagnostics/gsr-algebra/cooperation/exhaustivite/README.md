@@ -1,5 +1,7 @@
 # E0–E9 · Étendre la carte du raisonnement symbolique
 
+**[Base génératrice candidate](base/README.md)** · [Décompositions des 443 questions](base/CARTE.md) · [Dépendances](base/DEPENDANCES.md)
+
 **[Troisième passe · 443 questions proposées](passe-3/README.md)** · [Catalogue consolidé](passe-3/CATALOGUE.md) · [Expérience d’invention](passe-3/INVENTION.md)
 
 **[Seconde passe · cinq domaines approfondis, 376 questions au total](passe-2/README.md)** · [Catalogue consolidé](passe-2/CATALOGUE.md)

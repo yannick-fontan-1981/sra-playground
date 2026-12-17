@@ -1,5 +1,7 @@
 # Troisième passe · Quelles formes de raisonnement nous manquaient encore ?
 
+**[Base génératrice candidate](../base/README.md)** · [Décompositions des 443 questions](../base/CARTE.md) · [Dépendances](../base/DEPENDANCES.md)
+
 **443 questions proposées** après classement de 154 cas. La [passe précédente](../passe-2/README.md) en comptait 376. Les 67 nouvelles obligations sont des candidates à intégrer à la carte théorique. Les 61 précisions et 26 réemplois ne changent pas ce nombre. Le [registre expérimental du joueur](../../universal/REGISTRE-267.md) reste inchangé.
 
 [Catalogue consolidé](CATALOGUE.md) · [Expérience d’invention](INVENTION.md) · [Les 35 croisements](E26.md) · [Décisions contestables](ARBITRAGES.md) · [Lectures](LECTURES.md)

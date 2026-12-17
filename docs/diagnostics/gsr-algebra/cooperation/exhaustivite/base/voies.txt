@@ -1,0 +1,443 @@
+A01 nom fait|Tables et étiquettes de type déjà fournies.
+A02 unifie|Termes finis libres et test d’occurrence.
+A03 fait|Ordre et arité des positions.
+A04 joint filtre|Lier la propriété à l’acteur et au contexte.
+A05 archive|Portée par épisode et source.
+A06 terme archive|Donner un identifiant à l’événement cité.
+A07 ferme moins|Héritage transitif puis exceptions prioritaires.
+A08 mesure unifie|Refuser les unités incompatibles.
+A09 substitue equiv|Normaliser les noms liés avant comparaison.
+B01 observe ferme|Voisinage et critère d’appartenance fournis.
+B02 observe apprend|Comparer les pas et origines de grille possibles.
+B03 observe aligne|Tester le lien entre signe et objet.
+B04 observe contraste compatible|Acquérir les deux indices puis chercher une contradiction.
+B05 aligne joint moins|Rechercher l’alignement avant la comparaison des parties.
+B06 observe cherche compatible|Conserver plusieurs partitions concurrentes.
+B07 observe contraste|Tester ce qui change sans effet sur le monde.
+B08 invente observe|Grammaire de propriétés mesurables et test réservé.
+B09 observe quotient|Regrouper par déplacement compatible.
+C01 liste compatible ordre|Apparier les observations et conserver les ex æquo. Autoriser des arrivées et disparitions.
+C02 simule compatible|Conserver les trajectoires masquées compatibles.
+C03 aligne simule|Distinguer transformation et remplacement.
+C04 affecte contre|Exhiber deux attributions admissibles.
+C05 joint existe|Abstraire l’identité en gardant le rôle.
+C06 archive joint|Autoriser les filiations plusieurs à plusieurs.
+C07 archive quotient joint|Garder le groupe à travers les changements de membres observés.
+C08 compatible simule|Prédire après permutation des apparences.
+D01 rappel|Restreindre aux épisodes disponibles à la date.
+D02 joint existe|Joindre sur le même épisode et témoin.
+D03 contraste archive|Maintenir les autres facteurs constants.
+D04 apprend|Tester sur un épisode retiré.
+D05 rappel compatible|Filtrer par les conditions d’application.
+D06 rappel avant|Chercher les événements pertinents pour le but.
+D07 origine optimise|Mesurer la compression et conserver les exceptions.
+D08 rappel revise|Masquer sans détruire la provenance.
+D09 revise terme|Réappliquer les prédicats révisés aux faits d’époque.
+D10 archive filtre arbitre|Réactiver une intention quand sa garde devient vraie.
+E01 joint egal|Réutiliser une colonne ou imposer son identité.
+E02 et ou|Conserver la portée des alternatives.
+E03 joint existe|Projeter après avoir lié le même témoin.
+E04 tous existe|Respecter l’ordre des quantificateurs.
+E05 ouvert|Deux sources de preuve, niées séparément.
+E06 si equiv inclut|Nécessité relative aux mondes accessibles fournis.
+E07 fixe joint ou|Règles positives sur une base finie.
+E08 unifie preuve|Décharger toutes les branches, contrôler leur exhaustivité.
+E09 fixe moins|Ordre des strates et absence de cycle négatif.
+E10 preuve|Base et étape pour toute taille admise.
+E11 substitue ferme|Fermeture par congruence sur termes donnés.
+E12 branche preuve|Aucun fait local ne s’échappe sans décharge.
+F01 origine|Identifier les feuilles de la justification.
+F02 revise contraste compatible|Ne retirer une explication qu’en présence d’une prédiction contredite.
+F03 filtre revise|Limiter l’invalidation aux faits visés.
+F04 apprend moins|Retirer les cas où une exception est établie.
+F05 origine revise|Conserver toute autre dérivation indépendante.
+F06 sous contre|Conflit minimal par inclusion.
+F07 ordre revise|Règle de priorité fournie sur les arguments.
+F08 ouvert filtre|Restreindre les règles à la propagation des soutiens explicites. La paire de bits seule ne fixe pas la logique.
+F09 diagnostic archive optimise|Distance de changement et versions réversibles.
+G01 calcule ordre|Compter par groupe et conserver les égalités.
+G02 filtre existe temoins|Conserver les clés de groupe après projection.
+G03 moins et|Différence et intersection à schéma égal.
+G04 joint poids|Compter les occurrences avant projection.
+G05 calcule borne|Préciser domaine numérique et arrondi.
+G06 calcule quotient|Opération compatible avec les classes de restes.
+G07 calcule preuve|Corps, pivots et certificat de solution.
+G08 calcule preuve|Vérifier les invariants et bornes pour les transitions.
+G09 terme calcule|Cas de base, récurrence et séparation des gardes.
+G10 liste calcule|Compter les objets distincts après contraintes.
+H01 joint ferme egal|Chemins dans le voisinage choisi.
+H02 coupe|Tester le retrait des sommets ou arêtes.
+H03 plan|Actualiser les obstacles à chaque transition.
+H04 aligne calcule|Repère et transformations autorisées.
+H05 joint filtre|Coordonnées relatives et convention de contact.
+H06 compose calcule|Transformer les coordonnées entre repères.
+H07 moins inclut joint|Déclarer le traitement de la frontière.
+H08 aligne quotient|Préserver buts et transitions sous l’action du groupe.
+H09 aligne|Bijection et préservation dans les deux sens.
+H10 calcule filtre|Métrique, rayon et obstruction.
+H11 substitue preuve|Traduction, retour et préservation du verdict.
+I01 ordre joint|Passé et relation de précédence déjà représentés.
+I02 archive filtre|Fenêtres temporelles sur l’historique.
+I03 apprend calcule|Séparer phase, période et effet d’une commande.
+I04 joint ou|Comparer les extrémités selon l’ordre fourni.
+I05 rappel cause|Distinguer retard et nouvelle cause.
+I06 calcule compatible|Intersecter les fenêtres, tester les décalages.
+I07 compose equiv|Comparer les deux ordres et toute sortie pertinente encodée dans les états.
+I08 quotient stable|Raffiner selon les continuations observables.
+I09 atteint stable|Sémantique temporelle sur graphe fini.
+J01 contraste calcule|Retour à même budget, même point de départ.
+J02 apprend image moins|Induire les gardes à partir des transitions observées.
+J03 joint image|Conserver les rôles avant le changement.
+J04 diagnostic cause|Distinguer cause directe et mécanisme intermédiaire.
+J05 cause contraste|Remplacer un mécanisme au lieu de filtrer ses effets.
+J06 compatible cause|Conserver la même cause latente dans les deux scénarios.
+J07 sous cause|Distinguer causes substituables et conjointes.
+J08 fixe moins|Préservation par défaut puis propagation monotone.
+J09 simule borne|Évolution sans commande et régime limite.
+J10 apprend calcule|Sens et amplitude des variations dans les mêmes unités.
+J11 essai contraste|Comparer attente, geste et réaction spontanée.
+K01 compatible|Restreindre une relation de mondes candidats fournie, sans en fabriquer de nouveaux.
+K02 ouvert|Séparer inconnu, réfuté et non modélisé.
+K03 commun|Domaine de mondes non vide et résultats admissibles.
+K04 politique|Brancher seulement sur les réponses accessibles.
+K05 observe bayes|Vraisemblance des erreurs à étalonner.
+K06 bayes|Normalisation de poids non négatifs.
+K07 optimise borne|Borner le pire cas sur les scénarios admissibles.
+K08 separe preuve|Prouver la portée de l’absence de test discriminant.
+K09 invente diagnostic|Autoriser une extension du vocabulaire des causes.
+L01 compatible ordre|Ordre de préférence donné sur les explications fournies.
+L02 revise branche|Réouvrir l’alternative à la première contradiction.
+L03 diagnostic|Ajouter des prémisses autorisées sans conclure à leur vérité.
+L04 invente simule|Variable latente et prédiction nouvelle.
+L05 diagnostic|Trouver les retraits expliquant plusieurs anomalies.
+L06 contraste origine|Localiser la différence de justification.
+L07 optimise terme|Fixer le codage pour comparer les descriptions.
+L08 contre simule|Prédiction discriminante avant consultation du retour.
+M01 liste compatible contre|Énumérer les déterminants dans les attributs admis.
+M02 contraste|Paires d’exemples positifs et négatifs fournies.
+M03 sonde essai apprend|Choisir le cas qui sépare les règles.
+M04 filtre contre|Déclarer le domaine couvert et les exceptions.
+M05 apprend ordre|Vérifier la stabilité des exceptions.
+M06 terme substitue|Généraliser les désaccords avec partage des variables.
+M07 cherche fixe|Tester chaque règle récursive par clôture.
+M08 revise apprend|Distinguer nouvelle période et ancienne erreur.
+M09 origine substitue|Généraliser les prémisses réellement utilisées.
+M10 apprend image|Séparer condition d’action et effet conditionnel.
+N01 invente joint|Critère relationnel entre parties.
+N02 invente archive|Créer une propriété de l’historique disponible.
+N03 terme et|Nommer une conjonction et contrôler ses variables libres.
+N04 liste quotient contre|Explorer les partitions d’un ensemble fini et isoler les séparations utiles.
+N05 quotient simule|Conserver l’équivalence des effets.
+N06 invente cause|Construire et tester la relation explicative.
+N07 invente archive calcule|Mémoire auxiliaire et effet sur la prévision.
+N08 stable quotient|Bisimulation sous observations pertinentes.
+N09 terme preuve|Justifier la traduction dans le nouveau langage.
+O01 substitue compatible|Respecter les variables répétées.
+O02 rappel aligne|Aligner la fonction plutôt que l’apparence.
+O03 aligne compatible|Valider les nouveaux témoins locaux.
+O04 transfert simule|Prévoir les effets avant poursuite.
+O05 aligne moins|Tester les obligations des éléments laissés libres.
+O06 aligne|Préserver relations et relations d’ordre supérieur pertinentes.
+O07 interprete aligne|Deux codages et une sémantique commune.
+O08 transfert plan|Réparer le cas dans le modèle de destination.
+O09 transfert audit|Comparer avec et sans souvenir.
+O10 transfert contre|Tester des combinaisons absentes des exemples.
+P01 joint affecte|Une égalité d’effectifs ne garantit pas le couplage.
+P02 et calcule|Conserver l’identité du candidat évalué.
+P03 avant tous si|Préimage puis vérification d’une condition commune à tous les producteurs admis.
+P04 image atteint|Conserver une continuation après le préfixe.
+P05 cherche separe|Départager les critères par permutation.
+P06 contraste apprend|Critère manquant à succès comparable.
+P07 arbitre optimise|Contraintes impératives avant préférences.
+P08 stable inclut|Préserver, éviter ou connaître sur une durée donnée.
+P09 contre plan|Construire les plans témoins puis comparer score et verdict.
+Q01 egal joint|Égalités imposées entre valeurs déjà liées.
+Q02 affecte|Injection ou bijection selon l’obligation.
+Q03 affecte substitue|Conserver les substitutions compatibles avec tous les exemples.
+Q04 fixe compatible|Propager les exclusions sur les domaines finis.
+Q05 affecte optimise|Taille du couplage et témoin d’insuffisance.
+Q06 liste sous compatible|Conserver le conflit comme restriction des prochains essais.
+Q07 unifie calcule preuve|Partager les égalités et respecter les sortes des théories.
+Q08 affecte optimise|Coûts et capacités sur un domaine discret.
+Q09 diagnostic optimise|Comparer relaxation par inclusion et coût minimum.
+R01 avant|Préimage existentielle sur transition connue. Tester aussi les suppressions.
+R02 ferme image|Explorer les successeurs et retrouver les prédécesseurs témoins.
+R03 plan joint|Trajectoires couplées et ressources communes.
+R04 politique|Une branche par réponse possible sur l’horizon.
+R05 substitue plan|Raffiner les tâches et retrouver leur but.
+R06 liste compatible|Chercher un ordre partiel sans menace.
+R07 plan calcule|Contraintes de temps et exclusion de ressources.
+R08 plan revise|Réutiliser le préfixe encore justifié.
+R09 victoire stable poids|Séparer garantie finie, équité et risque.
+R10 atteint moins|États hors de toute continuation gagnante connue.
+S01 compose|Conserver les conditions intermédiaires nécessaires.
+S02 observe contraste|Vérifier avant de poursuivre.
+S03 simule arbitre|Signaler l’épuisement du budget.
+S04 audit arbitre|Comparer les gains à coût contrôlé.
+S05 borne preuve|Admissibilité de la borne pour chaque état concerné.
+S06 archive quotient ordre|Mémoriser la clé de fusion suffisante et éliminer les dominés.
+S07 quotient simule contre|Chercher un chemin concret avant de raffiner.
+S08 plan observe|Recalculer à horizon glissant.
+S09 archive avant image joint|Retrouver les frontières et leur intersection.
+S10 plan ordre|Voisinage et règle de sortie locale.
+S11 arbitre plan|Conserver un plan valide à l’interruption.
+T01 sonde arbitre|Séparer les décisions utiles et pas seulement les modèles.
+T02 politique bayes optimise|Valeur après réponse moins coûts de mesure et de retour.
+T03 essai contraste|Faire varier un facteur contrôlé.
+T04 politique essai|Préparer les conditions d’une mesure ultérieure.
+T05 invente sonde observe|Changer de capteur selon les hypothèses concurrentes.
+T06 sonde optimise|Borner la taille du pire ensemble résiduel.
+T07 liste essai contraste|Plan croisé pour identifier les interactions.
+T08 essai borne calcule|Risque statistique et politique d’arrêt.
+T09 sonde victoire arbitre|Préserver la possibilité de conclure sous budget.
+U01 substitue simule essai|Contrôle étape par étape de la procédure.
+U02 apprend substitue|Déterminer les paramètres réutilisables.
+U03 inclut joint|Vérifier arguments et gardes de l’appel.
+U04 compatible ordre|Garder les concurrents non départagés à priorité donnée.
+U05 cherche simule|Grammaire, exemples et horizon de l’exécution.
+U06 terme preuve|Sémantique du programme et justification de l’arrêt.
+U07 compose sur|Vérifier les gardes aux états intermédiaires.
+U08 cherche contre|Réintroduire les contre-exemples dans la recherche.
+U09 reduire preuve|Équivalence et conditions de normalisation.
+V01 revise branche|Rouvrir un rôle après échec.
+V02 contraste compatible|Comparer les prédictions sur les mêmes retours.
+V03 cause revise|Modifier le mécanisme et réexaminer ses conséquences.
+V04 sonde branche|Séparer hypothèse de mémoire et changement de loi.
+V05 archive substitue|Migration réversible avec identité des versions.
+V06 morphisme joint|Contrôler l’interface entre sous-modèles, sans supposer une bijection.
+V07 tous contre|Chaque candidat de la famille donnée échoue quelque part.
+V08 liste quotient contre|Chercher une granularité parmi les partitions admissibles.
+W01 audit calcule|Comparer le gain marginal par coût.
+W02 arbitre plan|Préserver un budget pour agir.
+W03 origine diagnostic|Localiser le premier prérequis perdu.
+W04 audit poids|Comparer fréquence et confiance annoncée.
+W05 arbitre diagnostic|Router selon les prérequis manquants.
+W06 ferme origine|Détecter un cycle sans justification externe.
+W07 origine joint|Ne pas déduire l’indépendance de la seule absence de lien connu.
+W08 apprend audit|Comparer les méthodes sur familles réservées.
+W09 arbitre archive|Surveiller l’ancienneté des tâches délaissées.
+X01 observe contraste|Signaler la première discordance avant commande.
+X02 essai audit|Mode et point de départ comparables.
+X03 audit moins|Retraits simples et croisés à contexte constant.
+X04 audit inclut|Contrôler les obligations sur chaque préfixe.
+X05 origine preuve|Certificat rejouable avec faits disponibles à la décision.
+X06 fixe contre|Clôture des états puis recherche d’une violation.
+X07 sous contre|Réduire l’entrée en préservant le défaut.
+X08 rappel contraste|Modifier le futur en gardant le préfixe.
+X09 simule observe audit|Comparer par horizon sur données réservées.
+Y01 plan joint|Actions compatibles sous décision commune.
+Y02 simule compatible|Inférer un but plausible depuis une trace.
+Y03 branche politique|Limiter les faits à la perspective du décideur.
+Y04 compatible image|Mise à jour sur des relations d’accès et événements explicitement fournis.
+Y05 victoire ordre|Gagner pour toutes les réponses adverses admises.
+Y06 politique joint|Partager seulement les informations transmissibles.
+Y07 calcule ordre|Contrôler les déviations unilatérales selon les gains.
+Y08 filtre arbitre|Séparer permission et possibilité.
+Z01 interprete|Du texte à des lectures structurées.
+Z02 interprete rappel|Lier les référents au contexte et clarifier.
+Z03 apprend terme|Grammaire et reconnaissance de mots nouveaux.
+Z04 preuve invente|Produire et contrôler les lemmes.
+Z05 substitue preuve|Univers de types et règles de formation.
+Z06 joint moins preuve|Comptabilité des ressources et règle de séparation.
+Z07 simule borne|Détecter aussi les événements entre mesures.
+Z08 reduire preuve|Domaine d’expression et égalités admissibles.
+Z09 calcule interprete|Choisir la sémantique du degré.
+Z10 apprend poids|Crédit différé et hypothèses sur les récompenses.
+Z11 liste compatible|Énumérer les modèles dans une taille bornée.
+Z12 filtre arbitre|Maintenir les obligations impératives.
+AA01 archive origine|Relier chaque résumé à ses sources.
+AA02 rappel origine|Exclure la cible et ses dérivés.
+AA03 rappel origine|Étendre l’exclusion à la famille.
+AA04 rappel aligne|Chercher les motifs relationnels.
+AA05 rappel ordre|Choisir les sous-épisodes pertinents.
+AA06 aligne injectif|Autoriser les rôles libres justifiés.
+AA07 transfert filtre|Ne projeter que les conditions applicables.
+AA08 rappel contraste|Restituer aussi les cas défavorables.
+AA09 transfert joint|Vérifier l’interface entre souvenirs.
+AA10 essai revise|Confirmer l’effet réel avant rétention.
+AB01 diagnostic terme|Décrire le problème sans nom de jeu.
+AB02 archive egal|Méthode et version exactes.
+AB03 audit calcule|Mesurer coût et effet sur le choix.
+AB04 audit contraste|Comparaison appariée de la méthode.
+AB05 audit calcule|Retraits croisés et gain conjoint.
+AB06 origine poids|Pondérer les groupes indépendants.
+AB07 borne rappel|Estimer l’incertitude et permettre l’abstention.
+AB08 essai audit poids|Contrôler le biais d’exposition.
+AB09 rappel arbitre|Comparer coût de rappel et gain attendu.
+AB10 revise audit|Réexaminer l’ancien conseil sur la nouvelle version.
+E2-01 liste compatible existe|Chercher une interprétation avec témoin, sous borne de taille.
+E2-04 tous si joint|Restreindre la nécessité aux mondes accessibles.
+E2-06 atteint stable|Distinguer toujours possible et inévitable.
+E2-07 ferme inclut|Contrôler la clôture des accès de tous les agents.
+E2-08 joint inclut|Croiser les mondes permis par chaque vue.
+E2-10 poids equiv|Vérifier la factorisation conditionnelle quand définie.
+E2-11 terme archive|Représenter une phrase sans l’affirmer.
+E2-13 injectif preuve|Démontrer la frontière entre cardinal fini et infini.
+E3-01 substitue ou|Élimination propositionnelle par les deux valuations.
+E3-02 cherche inclut|Séparateur dans le seul vocabulaire commun.
+E3-03 concept|Intersection des attributs des témoins.
+E3-04 concept ordre|Organiser les concepts fermés par inclusion.
+E3-07 residu|Maximalité par inclusion sous la composition.
+E3-08 substitue|Renommage frais avant substitution.
+E3-10 reduire preuve|Joignabilité des branches et hypothèses de terminaison.
+E3-11 fixe stable|Spécifier l’ordre et la monotonie.
+E4-01 fixe joint tous|Accepter les arguments dont chaque attaque est défendue.
+E4-02 liste tous existe|Comparer les extensions maximales admissibles.
+E4-03 liste fixe equiv|Calculer la clôture du programme réduit pour chaque candidat.
+E4-04 optimise compatible|Distance aux sources et contraintes impératives.
+E4-05 compatible image|Séparer sélection du passé et changement du monde.
+E4-06 stable quotient|Fermer les paires dont les réponses se correspondent.
+E4-07 morphisme preuve|Les témoins peuvent être fusionnés. Écarter les conclusions reposant sur leur distinction.
+E4-12 si inclut preuve|Compatibilité des garanties et hypothèses.
+E4-13 tous existe preuve|Étendre chaque modèle ancien sans imposer un fait ancien nouveau.
+E5-01 observe loi|Décrire le processus qui masque le signal.
+E5-02 compatible borne|Encadrer la statistique sur toutes les complétions.
+E5-03 poids filtre|Comparer avant et après conditionnement.
+E5-05 compatible cause contre|Deux modèles observationnellement égaux, effets distincts.
+E5-07 simule poids|Comparer les lois conjointes des répétitions.
+E5-09 compose equiv|Utiliser le même instant de lecture pour la variante synchrone.
+E5-11 cherche preuve|Invariance et décroissance pour tout paramètre.
+E5-12 calcule optimise|Comparer chaque gain au meilleur de son scénario.
+E5-14 ordre|Éliminer les options strictement dominées.
+E5-15 separe atteint|Séparer les états lisibles des états atteignables.
+E6-02 sous aligne cause|Former des rôles composites avant l’alignement.
+E6-04 compose equiv|Traduction des identités et des compositions.
+E6-05 quotient cause|Même classe et intervention, même image abstraite.
+E6-06 cause poids transfert|Mécanismes stables et couverture des strates.
+E6-07 cause compatible contre|Deux prolongements en désaccord hors support.
+E6-09 transfert commun|Filtrer la politique par l’information cible.
+E6-12 compose equiv|Accord des chemins sur le domaine commun.
+E7-01 terme substitue|Distinguer syntaxe citée et application.
+E7-02 invente preuve|Recenser les prémisses non déchargées.
+E7-03 preuve origine|Validation indépendante des dépendances.
+E7-04 tous si preuve|Vérifier les deux directions de correction et complétude.
+E7-07 substitue preuve|Réduction uniforme du problème de décision.
+E7-08 calcule preuve|Borne sur toutes les stratégies de l’espace annoncé.
+E7-10 terme preuve|Identifier les garanties d’arrêt positives et négatives.
+E8-01 interprete revise|Annuler l’implicature et préserver l’assertion.
+E8-02 filtre archive|Déclencher l’obligation secondaire sans effacer la faute.
+E8-03 poids ferme|Majorité par paire, recherche de cycle.
+E8-05 terme joint|Vérifier le partage des variables, condition nécessaire seulement.
+E8-08 affecte contre|Exclure une paire bloquante selon ses préférences.
+E8-10 calcule unifie|Résoudre les contraintes sur les exposants d’unités.
+E11-02 calcule preuve|Réalisation ou obstruction dans la dimension demandée.
+E11-03 calcule preuve|Compter les déformations hors isométries.
+E11-05 calcule quotient|Préserver le birapport quand défini.
+E11-08 joint calcule|Construire les intersections au bon niveau.
+E11-09 calcule preuve|Combinaison convexe ou séparation.
+E11-10 ordre borne|Certifier des régions complètes de proximité.
+E11-11 filtre borne|Admissibilité de la pose du corps entier.
+E11-13 compatible calcule|Dérouler les phases avec borne sur les incréments.
+E11-14 ferme preuve|Certificat topologique sensible à la dimension.
+E12-02 borne calcule|Arrondi dirigé préservant l’inclusion.
+E12-03 borne preuve|Isoler aussi les racines sans changement de signe.
+E12-05 borne preuve|Distinguer limite et réalisation exacte.
+E12-06 borne calcule|Relier précision d’entrée et erreur de sortie.
+E12-07 borne preuve|Comparer les limites des pentes latérales.
+E12-08 borne calcule|Borne d’erreur de quadrature sous régularité donnée.
+E12-09 unique preuve|Construction de solutions ou preuve d’unicité dans une classe.
+E12-10 borne preuve|Intervalle maximal d’existence et singularités.
+E12-11 borne preuve|Stabilité et attraction à distinguer.
+E12-13 image borne|Enveloppe continue et témoins d’atteinte.
+E12-14 borne preuve|Convergence des durées et règle de continuation.
+E12-15 borne calcule|Amplification des perturbations d’entrée.
+E13-03 interprete branche|Projeter uniquement les présuppositions non satisfaites localement.
+E13-04 interprete revise|Accommoder un témoin compatible ou demander une précision.
+E13-05 interprete rappel|Garder les antécédents accessibles.
+E13-08 interprete contre|Tester l’inclusion dans la position pertinente.
+E13-09 interprete joint|Distinguer le groupe des prédications individuelles.
+E13-10 interprete archive|Séparer engagement et réalisation.
+E13-11 interprete compatible|Restituer les alternatives non éliminées.
+E13-12 interprete branche|Ne pas exporter un témoin seulement intentionnel.
+E13-14 interprete substitue|Garder les liaisons possibles dans l’ellipse.
+E13-16 interprete atteint|Distinguer début, activité et achèvement.
+E14-02 joint calcule|Comparer les vecteurs et fusionner par maximum.
+E14-03 inclut moins|Deux préfixes et le lien envoi-réception fournis. Retourner aussi les messages en transit.
+E14-04 joint non|Test de passivité globale sur une coupe certifiée, sans tâches spontanées.
+E14-05 liste compatible simule|Ordre séquentiel compatible avec les temps réels.
+E14-07 tous joint preuve|Intersection durant la transition et état conservé.
+E14-09 politique preuve|Hypothèses du modèle asynchrone et condition de progrès.
+E14-10 politique preuve|Ensemble de fautes et garanties du canal.
+E14-11 compose equiv preuve|Lois de fusion et hypothèses de livraison.
+E14-12 joint contre|Graphe de fusion et invariant fournis, chercher une violation.
+E14-14 origine moins|Définir quelles occurrences la suppression a pu voir.
+E14-15 quotient preuve|Induction sur la symétrie de chaque tour.
+E15-02 compatible preuve|Même cardinalité sur les sortes partagées.
+E15-03 ou egal compatible preuve|Justifier la disjonction autorisée par la théorie avant de la communiquer.
+E15-04 fixe joint equiv|Propager les restrictions en préservant la concrétisation.
+E15-07 origine poids|Calculer sur les événements sources disjoints.
+E15-08 poids contre|Un événement de masse nulle peut rester possible.
+E15-11 origine preuve|Base non circulaire pour les garanties réciproques.
+E15-13 inclut contre|Distinguer approximations hautes et basses.
+E15-14 borne compose|Propager l’erreur avec le gain de chaque étape.
+E15-15 atteint inclut|Comparer les ordres entre savoir et futur.
+E16-07 borne preuve|Justifier l’échange limite-intégrale.
+E16-08 compatible branche|Réévaluer l’annonce après restriction des mondes.
+E16-10 inclut archive|Marqueurs, ordre et absence de trous dans les séquences.
+E19-01 calcule preuve|Écart angulaire et hypothèse de courbure.
+E19-02 calcule preuve|Construire la géodésique de la métrique donnée.
+E19-03 compose calcule|Transporter le vecteur selon chaque arc.
+E19-05 preuve|Comparer les invariants intrinsèques des surfaces.
+E19-07 injectif borne|Contrôler aussi les collisions globales.
+E19-08 calcule preuve|Analyser les valeurs propres du tenseur de déformation.
+E19-09 preuve|Comparer les dérivées croisées sous régularité requise.
+E19-10 optimise preuve|Contraintes d’ancrage et unicité du minimum.
+E20-02 quotient poids|Égalité des probabilités vers chaque classe.
+E20-03 poids borne|Comparer loi invariante, convergence et moyenne sur trajectoire.
+E20-04 poids borne|Sommer les probabilités de première arrivée et leurs délais.
+E20-05 poids borne|Somme infinie des probabilités de survie.
+E20-06 poids equiv|Comparer les attentes conditionnelles à âges différents.
+E20-07 poids calcule|Modèle de dépendance des horloges et premier événement.
+E20-08 archive preuve|Mesurabilité de l’arrêt et conditions du passage à l’espérance.
+E20-09 poids borne preuve|Plus petite solution réelle, au-delà de l’itération sur ensembles finis.
+E20-10 borne preuve|Convergence stochastique des variations, convention d’intégration.
+E20-12 calcule borne|Séparer les régimes selon le paramètre.
+E20-13 compose borne|Section de retour et attraction des orbites proches.
+E20-14 borne preuve|Partition des conditions initiales par régime limite.
+E21-01 quotient|Vérifier l’indépendance du représentant.
+E21-02 joint unique preuve|Factorisation pour toutes les flèches admissibles.
+E21-03 compose equiv preuve|Commutation pour toute application admise.
+E21-04 compatible unique preuve|Accord sur les intersections et recollement global.
+E21-05 image equiv preuve|Comparer noyau et image et traiter tout entier de l’exemple.
+E21-06 calcule quotient preuve|Construire les cycles et quotienter par les bords.
+E21-07 calcule preuve|Solution réalisable et borne duale égale.
+E21-08 preuve|Passer des fragments finis à la satisfiabilité du premier ordre.
+E21-09 terme preuve|Vérifier les hypothèses de force et d’effectivité de la théorie.
+E21-11 terme preuve|Construire l’objet diagonal et exhiber son désaccord pour tout indice.
+E21-12 residu preuve|Justifier l’équivalence des deux contraintes pour toutes les entrées.
+E21-13 borne preuve|Distinguer les quantificateurs des modes de convergence.
+E21-15 borne preuve|Domaine complet ou construction d’une limite manquante.
+E22-01 interprete compatible|Conserver les lectures perdues en traduction.
+E22-02 interprete origine|Préserver la source indirecte.
+E22-04 interprete non|Déterminer la portée de la négation logique.
+E22-05 interprete inclut|Comparer les implications dans les deux sens.
+E22-07 interprete filtre|Sélectionner les conventions locales par segment.
+E22-09 interprete archive|Accord explicite ou simple mention.
+E22-11 interprete bayes|Probabilités de choix des mots sous les intentions.
+E22-13 interprete compatible|Déterminer les alternatives exclues sous focalisation.
+E23-01 joint ferme|Chemins dans le graphe étendu aux instants.
+E23-03 simule preuve|Propagation sous hypothèses de mémoire et répétition.
+E23-04 poids preuve|Préservation de la somme en plus de l’accord.
+E23-05 image calcule borne|Actualiser le voisinage en fonction des valeurs.
+E23-07 poids compatible|Vérifier la cohérence après vote par proposition.
+E23-08 bayes politique|Tester ce que l’action révèle du signal privé.
+E23-10 sous fixe calcule|Minimiser les graines et itérer le seuil.
+E23-12 liste contraste poids|Contribution marginale sur les permutations.
+E24-01 compatible calcule|Chercher un couplage global des lois marginales.
+E24-02 poids contre|Vérifier la factorisation jointe complète.
+E24-03 poids cause|Comparer les strates à distribution de référence constante.
+E24-04 filtre poids|Recalculer la couverture sous sélection.
+E24-06 poids borne|Composer les garanties conditionnelles sur les préfixes.
+E25-01 engendre moins|Fermeture de l’espace expressif puis différence avec la cible.
+E25-02 liste compatible|Filtrer les tables par un contrat algébrique.
+E25-03 joint existe|Éliminer les objets intermédiaires des triplets étiquetés.
+E25-04 liste quotient ordre contre|Énumérer les partitions avant de retenir la moins fine admissible.
+E25-05 engendre optimise|Mesurer coût des définitions et portée des conclusions.
+E25-06 substitue preuve|Distinguer admissibilité vacante et dérivation.
+E25-08 invente injectif contre|Chercher la garde exacte et changer de domaine d’essai.
+E25-09 substitue preuve|Expansion terminante de toute preuve utilisant l’abréviation.
+E25-10 engendre inclut|Comparer les fermetures finies à toutes les tables de l’arité choisie.
+E26-03 compatible optimise poids|Extrêmes sur les couplages compatibles.
+E26-07 quotient compatible calcule|Choisir des relèvements compatibles sur le cycle.
+E26-18 poids borne preuve|Contrôler les contributions rares avant un passage à la limite.
+E26-31 substitue compatible preuve|Renommage des symboles auxiliaires et extension simultanée.

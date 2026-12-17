@@ -57,9 +57,11 @@ export function model(domain,relations) {
     if (p.tag==='R') return tables.get(p.name).rows.some(row=>
       row.every((v,i)=>v===env.get(p.args[i])))
     // Un lieur fictif sur D non vide exige une seule évaluation.
-    const values=free(p.p).has(p.x)||free(p.q).has(p.x) ? D : [D.values().next().value]
-    for (const v of values) {
-      const local=new Map(env).set(p.x,v)
+    if (!free(p.p).has(p.x) && !free(p.q).has(p.x))
+      return !(visit(p.p,env) && (p.p===p.q || visit(p.q,env)))
+    const local=new Map(env)
+    for (const v of D) {
+      local.set(p.x,v)
       if (visit(p.p,local) && (p.p===p.q || visit(p.q,local))) return false
     }
     return true
