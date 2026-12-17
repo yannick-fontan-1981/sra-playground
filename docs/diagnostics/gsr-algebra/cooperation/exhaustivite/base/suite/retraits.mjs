@@ -138,3 +138,4 @@ const md=lines.join('\n')+'\n'
 if(process.argv.includes('--index'))writeFileSync(path('TEMOINS.md'),md)
 assert.equal(read('TEMOINS.md'),md)
 console.log(keys.length+' requêtes, '+results.length+' retraits avec paire témoin, '+(shared.length+normalized.length)+' après réécriture')
+export {results as witnesses,normalized,queries,derived}

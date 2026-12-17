@@ -113,3 +113,4 @@ if(process.argv.includes('--details')) {
   console.log('Appels transitifs',usage.map(u=>u.id+'='+u.covered.length).join(', '))
   for (const k of ['Syntaxe','Relation']) console.log(k,rows.filter(r=>r.kind===k).map(r=>r.key).join(' '))
 }
+export {ops,rows,questions}

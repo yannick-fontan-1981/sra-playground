@@ -18,6 +18,13 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 - [B12–B13 · Apprendre et composer des règles](B12-B13.md). Quatre souvenirs sur cinq reconstruits après retrait. [Sur 30 univers synthétiques](TRANSFERT.md), la recherche avec vérification finale trouve 22 inverses minimaux et établit 8 absences dans la borne.
 - [B14 · Preuve de minimalité relative](B14.md). Deux constructeurs nécessaires et suffisants dans la classe relationnelle étudiée. Sur 32 768 lieurs binaires, 8 192 suffisent avec l’égalité. [Portée sur les 443 questions](PORTEE.md), par combinaison de ressources.
 
+### Minima par cadre de calcul
+
+- [B15 · Récursion positive](B15.md). Deux prémisses suffisent pour la compilation monotone finie. Sur trois entrées, 7 271 transformations sur 8 000 ne se réalisent pas par chaînage unaire seul.
+- [B16–B17 · Mémoire et calcul](B16-B17.md). Deux piles avec contrôle fini simulent le ruban. Essais sur les termes, les versions, les listes et les calculs exacts.
+- [B18 · Interfaces](B18.md). Sur 8 704 cas de diagnostic statique, choisir le test suivant selon la réponse économise des gestes dans 216 cas.
+- [B19 · Résultat et limites](B19.md). [Les 443 voies recomposées](RECOMPOSITION.md) avec deux bases conditionnelles de quatre services. 47 requêtes rejouées sur piles, 24 cas de point fixe, sept comparaisons de calcul, deux conventions et 363 contrôles structurels seuls.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -28,6 +35,11 @@ node retraits.mjs
 node mesures.mjs
 node minimalite.mjs
 node portee.mjs
+node recursion.mjs
+node memoire.mjs
+node calcul.mjs
+node interfaces.mjs
+node recomposition.mjs
 ~~~
 
-Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
+Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La dernière commande inclut la carte B3, la compilation, les 24 contrastes et les sept essais. Son option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
