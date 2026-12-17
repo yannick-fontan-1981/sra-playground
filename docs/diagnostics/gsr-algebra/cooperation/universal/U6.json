@@ -1,0 +1,118 @@
+[
+  [
+    {
+      "option": "previous",
+      "level": 1,
+      "status": "witness",
+      "cost": 12,
+      "expanded": 621,
+      "trimmed": 0,
+      "verified": true
+    },
+    {
+      "option": "previous",
+      "level": 2,
+      "status": "truncated",
+      "cost": null,
+      "expanded": 4096,
+      "trimmed": 1392,
+      "verified": false
+    },
+    {
+      "option": "previous",
+      "level": 3,
+      "status": "truncated",
+      "cost": null,
+      "expanded": 4096,
+      "trimmed": 1691,
+      "verified": false
+    }
+  ],
+  [
+    {
+      "option": "rank",
+      "level": 1,
+      "status": "witness",
+      "cost": 12,
+      "expanded": 621,
+      "trimmed": 0,
+      "verified": true
+    },
+    {
+      "option": "rank",
+      "level": 2,
+      "status": "truncated",
+      "cost": null,
+      "expanded": 4096,
+      "trimmed": 1385,
+      "verified": false
+    },
+    {
+      "option": "rank",
+      "level": 3,
+      "status": "truncated",
+      "cost": null,
+      "expanded": 4096,
+      "trimmed": 1351,
+      "verified": false
+    }
+  ],
+  [
+    {
+      "option": "width",
+      "level": 1,
+      "status": "witness",
+      "cost": 15,
+      "expanded": 535,
+      "trimmed": 279,
+      "verified": true
+    },
+    {
+      "option": "width",
+      "level": 2,
+      "status": "witness",
+      "cost": 64,
+      "expanded": 3270,
+      "trimmed": 2347,
+      "verified": true
+    },
+    {
+      "option": "width",
+      "level": 3,
+      "status": "truncated",
+      "cost": null,
+      "expanded": 4096,
+      "trimmed": 3169,
+      "verified": false
+    }
+  ],
+  [
+    {
+      "option": "both",
+      "level": 1,
+      "status": "witness",
+      "cost": 15,
+      "expanded": 535,
+      "trimmed": 275,
+      "verified": true
+    },
+    {
+      "option": "both",
+      "level": 2,
+      "status": "witness",
+      "cost": 40,
+      "expanded": 1734,
+      "trimmed": 633,
+      "verified": true
+    },
+    {
+      "option": "both",
+      "level": 3,
+      "status": "witness",
+      "cost": 50,
+      "expanded": 2944,
+      "trimmed": 1251,
+      "verified": true
+    }
+  ]
+]

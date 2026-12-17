@@ -1,4 +1,6 @@
 import { cooperativeSuffix } from './inner-voice-viability.ts';
+import { minimumAssignment } from './minimum-assignment.ts';
+import { pushDistances } from './push-assignment.ts';
 import { fact, witnesses } from './algebra/inference.ts';
 import { relayAxes } from './observed-relay-plan.ts';
 import type { Board, Intent } from './context-board.ts';
@@ -43,6 +45,41 @@ function poseKey(b: Board) {
   const occupied = b.positions.map((n) => atSite(b, n));
   return JSON.stringify([b.positions, occupied, b.active, b.cells, d.layers ?? {}]);
 }
+
+// Relax movable supports and temporary obstructions only for ranking.
+// Each reverse push needs a stance. Distinct goals still need distinct
+// loads. A concealed load can reappear, so a missing match is not a veto.
+function estimateSupportProgress(board: Board) {
+  const { targets, arrivals } = board.delivery!;
+  const cells = Object.keys(board.cells).map(Number),
+    possible = new Set(cells);
+  const obligations = targets.flatMap((sites, i) =>
+    sites.length
+      ? [
+          {
+            material: board.grid.roles[i]!.load,
+            distances: sites.map((n) => pushDistances(possible, n)),
+          },
+        ]
+      : [],
+  );
+  const cache = new WeakMap<Board['cells'], number>();
+  return (s: Board) => {
+    let pushes = cache.get(s.cells);
+    if (pushes === undefined) {
+      pushes = 0;
+      for (const { material, distances } of obligations) {
+        const cost = minimumAssignment(
+          cells.filter((n) => s.cells[n] === material),
+          distances,
+        );
+        pushes += Number.isFinite(cost) ? cost : cells.length * distances.length;
+      }
+      cache.set(s.cells, pushes);
+    }
+    return pushes + arrivals.filter((i) => s.positions[i] !== s.grid.roles[i]!.goal).length;
+  };
+}
 export async function planSupports(
   b: Board,
   advance: (b: Board, i: Intent) => Board | undefined,
@@ -58,9 +95,7 @@ export async function planSupports(
     {
       key: poseKey,
       goal,
-      rank: (s) =>
-        arrivals.filter((i) => s.positions[i] !== roles[i]!.goal).length +
-        targets.reduce((count, ns, i) => count + ns.filter((n) => s.cells[n] !== roles[i]!.load).length, 0),
+      rank: estimateSupportProgress(b),
       *expand(state) {
         for (let gap = 0; gap < roles.length; gap++) {
           const actor = (state.active + gap) % roles.length;
@@ -72,7 +107,8 @@ export async function planSupports(
         }
       },
     },
-    { gestures: 128, nodes: 4096, width: 256 },
+    // Reserve enough expansions to reach deeper layers under the same cap.
+    { gestures: 128, nodes: 4096, width: 64 },
     host,
   );
   if (result?.status !== 'witness')

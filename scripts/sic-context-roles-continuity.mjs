@@ -78,20 +78,27 @@ function sharedCell(before, middle, after) {
   return false;
 }
 
-export function measureLivingSupport(issued, continued, level) {
-  assert.equal(level, 1);
-  assert.ok(issued.length <= 15 && continued >= 2, 'DIM3 lost executed continuity');
+export function measureLivingSupport(issued, continued, level, tickets) {
+  const [max, minimum, supports, linked, pushes] = [
+    [15, 2, 2, 1, 0],
+    [44, 16, 5, 4, 0],
+    [50, 37, 4, 4, 4],
+  ][level - 1];
+  assert.ok(issued.length <= max && continued >= minimum, 'DIM3 L' + level + ' lost executed continuity');
   const backend = createDim3Backend();
   let state = backend.dispatch({ type: 'load', code: 'DIM3', level: 1 });
+  const play = (t) => backend.dispatch({ type: 'action', actionId: Number(t.action.slice(6)), data: {} });
+  for (const t of tickets.filter((t) => t.level < level)) state = play(t);
+  assert.equal(state.level, level);
   const events = [],
     frames = [state.frame],
     witness = motionWitness(issued, events);
   for (const [i, t] of issued.entries()) {
     assert.equal(t.resets, 0);
-    assert.equal(state.levelsCompleted, 0);
+    assert.equal(state.levelsCompleted, level - 1);
     assert.match(t.action, /^ACTION[1-5]$/);
     assert.ok(t.outcome?.matched);
-    const next = backend.dispatch({ type: 'action', actionId: Number(t.action.slice(6)), data: {} });
+    const next = play(t);
     const changed = witness(state, next, i);
     const kind = t.action === 'ACTION5' ? 'switch' : changed ? 'translation' : 'obstruction';
     assert.equal(
@@ -103,10 +110,11 @@ export function measureLivingSupport(issued, continued, level) {
       events.push({ kind: 'shared support', first: i, last: i + 1, continuous: t.actionIndex > 0 });
     state = next;
   }
-  assert.equal(state.levelsCompleted, 1);
-  assert.equal(state.level, 2);
-  assert.ok(events.filter((e) => e.kind === 'shared support').length >= 2);
-  assert.ok(events.some((e) => e.kind === 'shared support' && e.continuous));
+  assert.equal(state.levelsCompleted, level);
+  assert.equal(state.level, level + 1);
+  const crossings = events.filter((e) => e.kind === 'shared support');
+  assert.ok(crossings.length >= supports && crossings.filter((e) => e.continuous).length >= linked);
+  assert.ok(events.filter((e) => e.kind === 'consecutive load motion' && e.continuous).length >= pushes);
   return events;
 }
 

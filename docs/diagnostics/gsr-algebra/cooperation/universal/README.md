@@ -86,3 +86,20 @@ Sur DIM3 le modèle passe de cinq à sept états et les erreurs de prédiction p
 | SS18 | 2 048 | 1 816 | 232 |
 
 Les séquences partagent des préfixes et les jeux ont servi au développement. La décomposition a été introduite après le résultat à neuf gestes. La série à onze gestes est un contrôle supplémentaire. Aucun de ces scores ne mesure la prédiction des positions exactes ou le succès futur. Pour reproduire, exécuter `node docs/diagnostics/gsr-algebra/cooperation/universal/learn-worlds.mjs resultats.json`. Aucun crédit de niveau attribué à U5. La prochaine question est de transformer un modèle en une suite d’actions satisfaisant des contraintes conjointes.
+
+## U6 · Plans sous contraintes et appuis mutuels
+
+Pour chaque couple charge et cible compatible, on remonte les poussées possibles. Un prédécesseur exige de pouvoir se placer derrière la charge. On relâche les obstacles mobiles pour cette estimation, puis on minimise la somme des distances avec `minimumAssignment`. Les mouvements réels restent soumis à `advance`. Une affectation impossible dans l’image peut venir d’une occultation, elle dégrade le rang sans éliminer la branche. Cette priorité ne garantit aucune optimalité. Le moteur consacre le même plafond de 4 096 développements à davantage de profondeur en gardant 64 candidats par couche au lieu de 256.
+
+[Ablation factorielle](U6.json) par `node docs/diagnostics/gsr-algebra/cooperation/universal/frontier.mjs campagne-DIM3.jsonl sortie.json`. Chaque essai repart de L1 et reproduit les gestes des niveaux antérieurs pour obtenir la même observation. Seule l’image est transmise au planificateur. Chaque proposition est rejouée dans le jeu. Une troncature ne prouve aucune impossibilité.
+
+| Variante | L1 | L2 | L3 |
+| --- | ---: | ---: | ---: |
+| Compte, largeur 256 | 12 | tronqué | tronqué |
+| Affectation, largeur 256 | 12 | tronqué | tronqué |
+| Compte, largeur 64 | 15 | 64 | tronqué |
+| Affectation, largeur 64 | 15 | 40 | 50 |
+
+Les coûts ci-dessus concernent le plan seul. Sur L2 on passe de 3 270 états développés à 1 734 à largeur égale. Sur L1 le plan isolé coûte trois gestes de plus. Le lecteur SIC depuis L1 affiche [15 puis 44](dim3-l2.png) puis [50 commandes supplémentaires](dim3-l3.png), soit 109 pour trois niveaux. Le contrôle chronologique avec réflexion donne 109 et le changement combiné de palette et de commandes 107. Aucune généralisation à un jeu inédit n’en découle.
+
+Le contrat conserve les seuils L1 et ajoute L2 et L3. Les maxima sont 44 et 50 gestes, avec au moins 16 et 37 continuations. Sur les images rejouées, cinq puis quatre passages sur un support doivent être constatés, dont au moins quatre en continuité sur chaque niveau. Le dernier demande aussi quatre paires de poussées liées. Un plan trouvé en simulation ne suffit jamais à passer ces contrôles.
