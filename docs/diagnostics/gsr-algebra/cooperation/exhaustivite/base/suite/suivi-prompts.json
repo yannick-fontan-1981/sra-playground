@@ -17,6 +17,16 @@
       "result": "B136.md",
       "closed": {},
       "reopened": []
+    },
+    {
+      "lots": "B137–B139",
+      "result": "B139.md",
+      "closed": {
+        "I02": "B139.md",
+        "D03": "B139.md",
+        "E16-10": "B139.md"
+      },
+      "reopened": []
     }
   ]
 }

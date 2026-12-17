@@ -102,4 +102,9 @@ assert.equal(expressions.size,33)
 const file='INDEX-B104.md',md=[...lines,...tables].join('\n')
 if(process.argv.includes('--index'))writeFileSync(new URL(file,import.meta.url),md)
 assert(read(file)===md,'Index périmé. Lancer node consolidation.mjs --index')
-console.log({remaining:seen.size-known.size,groups:groups.size-1,profiles:profiles.size,translated:known.size})
+// L'index versionné conserve son périmètre historique. Les décisions
+// intégrales postérieures sont vérifiées séparément à chaque consolidation.
+const {sufficiency} = await import('./eta.mjs')
+assert.equal(sufficiency.remaining + sufficiency.netClosed + known.size, seen.size)
+console.log({historicalB104:seen.size-known.size,groups:groups.size-1,profiles:profiles.size,
+  translated:known.size, subsequentlyClosed:sufficiency.netClosed, remaining:sufficiency.remaining})

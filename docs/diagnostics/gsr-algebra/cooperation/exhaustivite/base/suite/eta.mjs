@@ -2,6 +2,7 @@
 // jamais une commande, un lot, un fragment ou une comparaison réussie.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
 
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8').replaceAll('\r','')
 const contracts = new Map(), groups = new Set()
@@ -48,7 +49,13 @@ function track(prompts) {
   const net = initial.size - open.size
   const sizes = profiles(open)
   const internal = [...open].filter(id => contracts.get(id).group.startsWith('GI')).length
-  return {prompts:prompts.length, netClosed:net, remaining:open.size,
+  const closed = [...initial].filter(id => !open.has(id))
+  const affectedGroups = [...new Set(closed.map(id => contracts.get(id).group))]
+  const inGroup = (ids,g) => [...ids].filter(id => contracts.get(id).group === g).length
+  const byGroup = Object.fromEntries(affectedGroups.map(g => [g, {
+    initial:inGroup(initial,g), remaining:inGroup(open,g), closed:closed.filter(id => contracts.get(id).group === g)
+  }]))
+  return {prompts:prompts.length, netClosed:net, remaining:open.size, byGroup,
     internal, external:open.size - internal, profilesRemaining:sizes.length,
     promptsAtObservedRate: !open.size ? 0 : net ? Math.ceil(open.size * prompts.length / net) : null,
     scenarios:[1,3,6].map(perPrompt => ({perPrompt,
@@ -62,7 +69,7 @@ assert.equal(track([sample]).remaining, 395)
 assert.equal(track([sample, {...sample,lots:'undo',closed:{},reopened:['I02']}]).netClosed, 0)
 assert.throws(() => track([sample, {...sample,lots:'twice'}]), /doublon/)
 const {prompts, baseProofs} = JSON.parse(read('suivi-prompts.json'))
-const sufficiency = track(prompts)
+export const sufficiency = track(prompts)
 const obligations = ['commonRepresentation','historicalScopeRechecked',
   'generatorLowerBounds','smallerAlternativesExcluded']
 const pending = obligations.filter(key => {
@@ -73,4 +80,5 @@ const pending = obligations.filter(key => {
 })
 if (sufficiency.remaining) pending.push('integralTranslations')
 const minimum = {pending, status: pending.length ? 'open' : 'declared-proved-for-fixed-vocabulary'}
-console.log(JSON.stringify({counts, sufficiency, minimum}, null, 2))
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  console.log(JSON.stringify({counts, sufficiency, minimum}, null, 2))
