@@ -10,7 +10,7 @@ export function clocks(bound){
   return hypotheses
 }
 
-function candidate(memory,first){
+export function candidate(memory,first){
   const ids=new Map(),observations=[],transitions=[]
   function intern(o,m){
     for(const v of [o,m])if(typeof v!=='string'&&!Number.isSafeInteger(v))

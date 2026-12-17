@@ -1,16 +1,9 @@
 import assert from 'node:assert/strict'
 import {agreement} from './accord.mjs'
 import {predictor} from './futurs.mjs'
-import {words} from '../../passe-3/invention.mjs'
+import {machines} from './machines.mjs'
 import {range} from './reductions.mjs'
 import {letters,follow} from './apprentissage.mjs'
-
-function machines(n){
-  const all=[]
-  for(const observations of words([0,1],n))for(const row of words(range(n),2*n))
-    all.push({observations,transitions:range(n).map(i=>({x:row[2*i],y:row[2*i+1]}))})
-  return all
-}
 
 // Juge indépendant par raffinements simultanés des classes de tous les états.
 function classes(models){
