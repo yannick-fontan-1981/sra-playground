@@ -33,7 +33,14 @@ assert.deepEqual(Object.values(counts), [443,47,396,31,69])
 // Déclarations à faire relire. Un chemin présent ne démontre pas un théorème.
 function track(prompts) {
   const open = new Set(initial), seen = new Set()
-  for (const {lots,result,closed,reopened} of prompts) {
+  const effort = {GI:0,GA:0}
+  for (const {lots,result,closed,reopened,scope} of prompts) {
+    assert(scope==='mixed' || Object.hasOwn(effort,scope), 'périmètre GI, GA ou mixed')
+    if (scope!=='mixed') {
+      effort[scope]++
+      for (const id of [...reopened,...Object.keys(closed)])
+        assert(contracts.get(id)?.group.startsWith(scope), 'périmètre incohérent '+id)
+    }
     assert(lots && !seen.has(lots), 'demande dupliquée')
     seen.add(lots)
     assert(read(result).trim())
@@ -55,17 +62,39 @@ function track(prompts) {
   const byGroup = Object.fromEntries(affectedGroups.map(g => [g, {
     initial:inGroup(initial,g), remaining:inGroup(open,g), closed:closed.filter(id => contracts.get(id).group === g)
   }]))
-  return {prompts:prompts.length, netClosed:net, remaining:open.size, byGroup,
+  const project = (n,k,base) => !n ? 0 : k ? Math.ceil(n*base/k) : null
+  const mixedPrompts = prompts.length-effort.GI-effort.GA
+  const byScope = Object.fromEntries(Object.keys(effort).map(scope=>{
+    const count = xs => [...xs].filter(id=>contracts.get(id).group.startsWith(scope)).length
+    const remaining = count(open), netClosed = count(closed)
+    return [scope,{prompts:effort[scope],netClosed,remaining,
+      projectedPrompts:mixedPrompts ? null : project(remaining,netClosed,effort[scope])}]
+  }))
+  const last = prompts.at(-1)
+  const lastRate = last ? Object.keys(last.closed).length-last.reopened.length : 0
+  const alternative = (n,k) => {
+    const requests=project(open.size,n,k)
+    return {prompts:requests,minutesAtTenEach:requests===null?null:requests*10}
+  }
+  return {prompts:prompts.length, netClosed:net, remaining:open.size, byGroup, byScope, mixedPrompts,
+    alternativeExtrapolations:{
+      allPrompts:alternative(net,prompts.length),
+      lastPrompt:alternative(Math.max(0,lastRate),1)
+    },
     internal, external:open.size - internal, profilesRemaining:sizes.length,
-    promptsAtObservedRate: !open.size ? 0 : net ? Math.ceil(open.size * prompts.length / net) : null,
+    promptsAtObservedRate: project(open.size,net,prompts.length),
     scenarios:[1,3,6].map(perPrompt => ({perPrompt,
       mixed:Math.ceil(open.size / perPrompt),
       oneProfilePerPrompt:sizes.reduce((n,size) => n + Math.ceil(size / perPrompt),0)}))}
 }
 // Contrôle du compteur sur un identifiant fictivement fermé puis rouvert.
 // Ces données de test ne sont jamais ajoutées au registre de recherche.
-const sample = {lots:'test', result:'B134.md', closed:{I02:'B134.md'}, reopened:[]}
+const sample = {lots:'test', scope:'GI', result:'B134.md', closed:{I02:'B134.md'}, reopened:[]}
 assert.equal(track([sample]).remaining, 395)
+assert.equal(track([sample]).byScope.GA.projectedPrompts, null)
+assert.equal(track([{...sample,scope:'mixed'}]).byScope.GI.projectedPrompts,null)
+assert.equal(track([{...sample, closed:{}}]).alternativeExtrapolations.lastPrompt.minutesAtTenEach,null)
+assert.throws(() => track([{...sample,scope:'GA'}]),/périmètre/)
 assert.equal(track([sample, {...sample,lots:'undo',closed:{},reopened:['I02']}]).netClosed, 0)
 assert.throws(() => track([sample, {...sample,lots:'twice'}]), /doublon/)
 const {prompts, baseProofs} = JSON.parse(read('suivi-prompts.json'))

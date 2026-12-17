@@ -10,13 +10,15 @@
       "lots": "B131–B133",
       "result": "B133.md",
       "closed": {},
-      "reopened": []
+      "reopened": [],
+      "scope": "GI"
     },
     {
       "lots": "B134–B136",
       "result": "B136.md",
       "closed": {},
-      "reopened": []
+      "reopened": [],
+      "scope": "GI"
     },
     {
       "lots": "B137–B139",
@@ -25,6 +27,23 @@
         "I02": "B139.md",
         "D03": "B139.md",
         "E16-10": "B139.md"
+      },
+      "reopened": [],
+      "scope": "GI"
+    },
+    {
+      "lots": "B140–B142",
+      "result": "B142.md",
+      "scope": "GI",
+      "closed": {
+        "E07": "B142.md",
+        "E09": "B142.md",
+        "H01": "B142.md",
+        "R02": "B142.md",
+        "P04": "B142.md",
+        "R10": "B142.md",
+        "X06": "B142.md",
+        "E23-01": "B142.md"
       },
       "reopened": []
     }
