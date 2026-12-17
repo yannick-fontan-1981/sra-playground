@@ -1,0 +1,149 @@
+{
+  "control": {
+    "actions": 4,
+    "hash": "aad75de79d835cace7021e511a80b8cfed9f1b3b1f5d32013ae43d3898be8940"
+  },
+  "transfer": {
+    "fixed": "first",
+    "runs": [
+      {
+        "examples": 16,
+        "summary": {
+          "first": {
+            "first": 8,
+            "total": 24,
+            "abstained": 0,
+            "reversalErrors": 8
+          },
+          "incoming": {
+            "first": 8,
+            "total": 24,
+            "abstained": 0,
+            "reversalErrors": 8
+          },
+          "outgoing": {
+            "first": 8,
+            "total": 24,
+            "abstained": 0,
+            "reversalErrors": 8
+          },
+          "surface": {
+            "first": 4,
+            "total": 28,
+            "abstained": 0,
+            "reversalErrors": 4
+          },
+          "structural": {
+            "first": 16,
+            "total": 16,
+            "abstained": 0,
+            "reversalErrors": 16
+          },
+          "methods": {
+            "first": 16,
+            "total": 16,
+            "abstained": 0,
+            "reversalErrors": 16
+          },
+          "combined": {
+            "first": 16,
+            "total": 16,
+            "abstained": 0,
+            "reversalErrors": 16
+          },
+          "permuted": {
+            "first": 0,
+            "total": 32,
+            "abstained": 0,
+            "reversalErrors": 0
+          }
+        },
+        "peak": 104
+      },
+      {
+        "examples": 16,
+        "summary": {
+          "first": {
+            "first": 8,
+            "total": 24,
+            "abstained": 0,
+            "reversalErrors": 8
+          },
+          "incoming": {
+            "first": 8,
+            "total": 24,
+            "abstained": 0,
+            "reversalErrors": 8
+          },
+          "outgoing": {
+            "first": 8,
+            "total": 24,
+            "abstained": 0,
+            "reversalErrors": 8
+          },
+          "surface": {
+            "first": 4,
+            "total": 28,
+            "abstained": 0,
+            "reversalErrors": 4
+          },
+          "structural": {
+            "first": 16,
+            "total": 16,
+            "abstained": 0,
+            "reversalErrors": 16
+          },
+          "methods": {
+            "first": 16,
+            "total": 16,
+            "abstained": 0,
+            "reversalErrors": 16
+          },
+          "combined": {
+            "first": 16,
+            "total": 16,
+            "abstained": 0,
+            "reversalErrors": 16
+          },
+          "permuted": {
+            "first": 0,
+            "total": 32,
+            "abstained": 0,
+            "reversalErrors": 0
+          }
+        },
+        "peak": 104
+      }
+    ]
+  },
+  "diagnostic": {
+    "prefix": "ce9182328dfdd7b9c47ef3ebbe9dd4425a68a84cfc0f1642ced29f695d40d635",
+    "won": true,
+    "actions": 66,
+    "hash": "4e7440c3787c299551917bd94793ae8a5f17a55715d783bcb858d850801b132b",
+    "calls": 2,
+    "first": {
+      "arm": "structural",
+      "loads": 2,
+      "sites": 2,
+      "status": "probe",
+      "method": "assign",
+      "compared": 3,
+      "groups": 1,
+      "proofs": [
+        {
+          "receipt": "af573a0b6f8002f8a743dc3728acf0a11892553d33a51cc1fadc2fdfbed5b897",
+          "bindings": {
+            "r0": "material",
+            "r1": "push",
+            "r2": "mark"
+          },
+          "sources": [
+            "current"
+          ]
+        }
+      ]
+    },
+    "gain": 0
+  }
+}

@@ -3,6 +3,7 @@
 import { registerHooks } from 'node:module';
 import { readFileSync, appendFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { placementSchema } from './universal/placement-schema.mjs';
 import { placementRecall, placementFacts } from '../../../../src/sic/algebra/placement-recall.ts';
 if (process.env.SIC_REPLAY_CHILD === '1') {
   const { PLACEMENT_ARM: arm, PLACEMENT_CASES: bank } = process.env;
@@ -12,7 +13,17 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
   globalThis.setPalette = (rows) => {
     palette = new Set(rows.flat()).size;
   };
+  const schema = arm === 'structural' ? placementSchema(cases) : null;
   globalThis.placementArm = (loads, targets) => {
+    if (schema) {
+      const answer = schema(
+        placementFacts(loads.length, targets.length, palette, 'material', 'mark'),
+        'current',
+        512,
+      );
+      note({ arm, loads: loads.length, sites: targets.length, ...answer });
+      return answer.status === 'probe' && answer.method === 'assign';
+    }
     const decision = placementRecall(
       cases,
       arm,
