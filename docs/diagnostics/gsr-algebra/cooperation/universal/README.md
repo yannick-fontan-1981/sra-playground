@@ -157,3 +157,26 @@ Un test de composition récupère un passage et l’activation d’un dispositif
 La révision ne compte qu’une fois chaque retour observé. On injecte séparément une confusion de deux objets et une inversion de mouvement. En réévaluant le même préfixe avec une variante par mécanisme, on récupère le suivi dans le premier cas et la loi dans le second. Quand toutes les variantes échouent, le résultat est hors modèle. La localisation dépend des variantes disponibles. Sur une autre épreuve, le moteur conserve une explication minoritaire, choisit le test discriminant le moins coûteux, économise une commande pour conclure ou agit immédiatement en cas d’accord.
 
 Le registre rejoue les comparaisons de jeux dans `measured.probe.mjs`. Il conserve les égalités comme résultats indécis, indépendamment du bon fonctionnement du test. Suite retenue pour U8 et U9, traiter les limites du domaine et reprendre les lacunes avant qualification.
+
+## U8 · Où s’arrête chaque opération
+
+Les 20 questions Y et Z ont une première épreuve. [Perspectives et coordination](perspective.probe.mjs) et [langage, calcul, ressources](limits.probe.mjs) n’ajoutent aucune commande au joueur natif. Elles précisent les domaines sur lesquels on sait déjà calculer et la limite à franchir. Les tests de l’algèbre existante et les expériences sur images et commandes publiques restent dans le contrôle croisé.
+
+| Questions | Exercice réussi | Limite ouverte |
+| --- | --- | --- |
+| Y01, Y02 | Un acteur prépare le chemin de l’autre. Le seul but compatible avec le coût du préfixe est retrouvé. | Le modèle suppose un comportement optimal et des opérateurs donnés. |
+| Y03, Y04 | La mise à jour des mondes accessibles distingue changement privé et annonce publique, y compris une croyance fausse. | Les événements et les accès perceptifs sont fournis. Une croyance impossible reste indéfinie. |
+| Y05, Y07 | Calcul du pire cas et des équilibres purs sur deux matrices de gains. | Aucun équilibre mixte ni apprentissage des préférences d’autrui. |
+| Y06 | Recherche des deux protocoles à un bit qui fonctionnent pour toutes les observations privées du test de parité. Aucun sans message. | Les messages et les rôles sont prédéfinis. |
+| Y08, Z12 | Une interdiction et une échéance éliminent la commande la plus courte. | La norme est entrée à la main. Pas de maintien général des engagements. |
+| Z01, Z02 | Une grammaire française contrôlée évalue conjonction, alternative, négation et référence au précédent. Une référence double déclenche une demande de précision. | Prédicats unaires et lexique fournis. Dialogue ouvert absent. |
+| Z03 | Un automate de trois états, appris par 64 consultations, reconnaît les 256 mots binaires de longueur huit réservés. | Test d’un langage régulier de suffixes. |
+| Z04, Z08 | Vérification de la base et du pas polynomial pour la somme des impairs. Deux faux certificats sont rejetés. La réduction de (x²−1)/(x−1) préserve l’exclusion de 1. | Le lemme est proposé, les polynômes sont univariés à coefficients rationnels. |
+| Z05, Z06 | Quantification sur les seize prédicats de quatre éléments. Allocation exclusive de jetons individualisés. | Aucun vérificateur général de types dépendants ni calcul de séparation sur un tas mutable. |
+| Z07, Z09 | Changement de vitesse au franchissement exact à 3/7 du pas. Deux propriétés peuvent chacune valoir 2/3. | Dynamique affine par morceaux, fonctions d’appartenance données. |
+| Z10 | Par retours terminaux, un automate apprend une préparation suivie de deux attentes puis d’une prise. Le retrait de la première commande réduit la récompense. | Expériences réinitialisables, récompense déterministe. |
+| Z11 | Génération de modèles finis, élimination des affectations impossibles et témoin de réparation sous capacité. | Table de valeurs finie et déclarée. Pas de complétude sur les mondes infinis. |
+
+Le même travail reprend le produit cartésien de Logos, la recherche d’affectations conjointes, l’unification, la régression, les automates et la contribution causale. Le solveur fini retire les valeurs sans support avant la recherche. Sur trois acteurs contraints aux deux mêmes cibles, il distingue un noyau irréductible et une relaxation de coût minimal. La compilation des affectations interdites ne réalise pas un apprentissage général de clauses. L’optimisation d’affectation couvre le cas unitaire du flot.
+
+Le dernier lot reprend les entrées sans épreuve et sépare couverture du registre, mécanismes disponibles et influence constatée dans le joueur.
