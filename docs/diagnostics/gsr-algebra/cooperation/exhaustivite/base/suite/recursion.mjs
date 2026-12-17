@@ -1,5 +1,6 @@
 // B15. Comparer la fonction à chaque entrée, pas seulement son point fixe.
 import assert from 'node:assert/strict'
+import {graphQueries} from './graphes-extremes.mjs'
 import {least} from '../noyau.mjs'
 import {saturate,truth,masks,le,bits,merge,range} from './reductions.mjs'
 const universe=range(3)
@@ -63,15 +64,29 @@ for(const graph of range(16))for(const label of subsets){
   const reachable=fixed(2,x=>label|pre(x))
   const safe=fixed(2,x=>(3^label)&all(x),true)
   assert.equal(safe,3^reachable)
-  fixed(2,x=>label|pick(2,i=>next(i).length&&has(all(x),i)))
-  fixed(2,x=>pick(2,i=>prev(i).every(j=>prev(j).some(k=>has(x,k)))))
+  const must=fixed(2,x=>label|pick(2,i=>next(i).length&&has(all(x),i)))
+  const defence=fixed(2,x=>pick(2,i=>prev(i).every(j=>prev(j).some(k=>has(x,k)))))
   const sim=(i,j,x)=>next(i).every(s=>next(j).some(t=>has(x,2*s+t)))
   const relation=fixed(4,x=>pick(4,k=>{
     const i=k>>1,j=k&1
     return has(label,i)===has(label,j)&&sim(i,j,x)&&sim(j,i,x)
   }),true)
+  const actual=graphQueries(V.map(next),V.map(i=>Number(has(label,i))))
+  for(const [key,mask] of Object.entries({reach:reachable,safe,must,defence,bisim:relation}))
+    assert.deepEqual(actual[key],range(key==='bisim'?4:2).map(i=>Number(has(mask,i))),key)
   assert(has(relation,0)&&has(relation,3)&&has(relation,1)===has(relation,2))
 }
 assert.equal(recurrences,320)
+// E4-06. Une boucle et un cycle de longueur deux.
+const cycle=[[0],[2],[1]]
+assert.deepEqual(graphQueries(cycle,[0,0,0]).bisim,Array(9).fill(1))
+assert.deepEqual(graphQueries(cycle,[0,0,1]).bisim,[1,0,0,0,1,0,0,0,1])
+// E2-06. Une branche permet de différer indéfiniment le but.
+const branch=graphQueries([[0,1],[1]],[0,1])
+assert.deepEqual(branch.reach,[1,1])
+assert.deepEqual(branch.must,[0,1])
+// E4-01. La défense fondée change quand le premier attaquant disparaît.
+assert.deepEqual(graphQueries([[1],[2],[]],[0,0,0]).defence,[1,0,1])
+assert.deepEqual(graphQueries([[1],[]],[0,0]).defence,[1,0])
 assert.throws(()=>least([0],s=>s.size?[]:[0]),/décroissante/)
 console.log({unary,pairs,checked,dual,recurrences})
