@@ -3,15 +3,16 @@
 // Le compteur natif est ici le coût explicite de la primitive candidate.
 import {program} from './strates.mjs'
 const key=JSON.stringify
-// B37. Le dernier champ est unaire par défaut. En arité deux,
-// une paire reste une clé de comptage, jamais un nouvel objet du domaine.
+// B37–42. Les derniers champs forment une clé de comptage.
+// Un tuple ne devient jamais un nouvel objet du domaine.
 export function cardinalTable(arity=1){
-  if(arity!==1&&arity!==2)throw RangeError('arité de comptage')
+  if(!Number.isSafeInteger(arity)||arity<1)throw RangeError('arité de comptage')
   const table=new Map()
   // Un contexte est clos en un seul dépôt. Libérer ensuite les témoins.
   function insert(rows,side=0){
     const fresh=new Map()
     for(const row of rows){
+      if(row.length<arity)throw RangeError('tuple incomplet')
       const k=side+key(row.slice(0,-arity))
       if(!fresh.has(k))fresh.set(k,new Set())
       fresh.get(k).add(arity===1?row.at(-1):key(row.slice(-arity)))
