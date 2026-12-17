@@ -65,3 +65,24 @@ Le module [inquiry](../../../../../src/sic/algebra/inquiry.ts) réunit la recher
 [Épreuves](inquiry.probe.mjs). Trois lois proposées, mémoire du contact, phase d’une horloge ou absence de réaction persistante, sont distinguées en deux à quatre gestes. Une entrée qui dévoilerait tout mais détruirait le dispositif est exclue. Sur une seconde tâche, deux propriétés observées ensemble expliquent les mêmes sorties. Le moteur induit les deux règles, choisit une intervention qui les sépare et prédit correctement la combinaison encore inédite.
 
 Sur le leurre de U2, une expérience tranche entre loi transférée et loi inverse. Selon le régime, le premier essai peut échouer. Les quinze choix qui suivent réussissent dans chacun des deux régimes fixes. Les deux régimes candidats et leur stabilité sont des hypothèses fournies. Ce test de laboratoire ne couvre pas une dérive en cours de séquence. U5 doit découvrir des états internes sans ces descriptions. Aucun nouveau crédit attribué au lot. Les 135 tests `gsr-algebra*.test.ts` et la compilation TypeScript passent.
+
+## U5 · Inventer une variable d’état, puis changer de représentation
+
+[Découverte d’automates](../../../../../src/sic/algebra/behavior.ts) · [Décomposition de l’historique](../../../../../src/sic/algebra/factoring.ts) · [Résultats complets et contre-exemples](U5.json)
+
+Deux historiques sont initialement regroupés si les essais connus ont les mêmes suites de réponses. Un contre-exemple ajoute les préfixes manquants. Si deux passés jusque-là confondus réagissent différemment après une action, celle-ci enrichit les tests de distinction. Les nouvelles classes deviennent des états internes. Sur un compteur inconnu, le modèle passe d’un état à quatre. Chacune des six paires est séparée par une expérience indépendante. L’oracle de validation est borné. Les réinitialisations et les gestes d’apprentissage sont comptés.
+
+Sur six jeux réels, le laboratoire n’observe que la différence entre deux images successives après les commandes 2 et 5 depuis L1. Il exclut du test tous les mots déjà vus, même comme préfixes d’une requête plus longue. Deux profondeurs de validation, 5 et 7, coûtent jusqu’à 600 expériences et 5 000 gestes chacune par jeu. **Cette modélisation expérimentale utilise des réinitialisations et n’est pas la stratégie de jeu autonome.** Les erreurs portent sur la séquence entière, dès le premier bit incorrect.
+
+Sur DIM3 le modèle passe de cinq à sept états et les erreurs de prédiction passent de 46 à 0 sur les 496 séquences réservées de neuf commandes. Il reste exact sur 2 044 séquences de onze commandes. Sur DIM2 et DIMS, le modèle plus profond atteint la limite de 24 états. L’autre représentation teste chaque entrée comme sélecteur cyclique de un à quatre processus. Elle conserve toutes les décompositions compatibles et s’abstient sans accord ou sans observation locale. Elle retrouve deux historiques et le sélecteur 5 dans les trois jeux Dimensions. Sur HDLE huit découpages restent compatibles. Un simple état suffit déjà pour ce capteur.
+
+| Univers | Séquences de 11 réservées | Prédictions exactes par décomposition | Abstentions |
+|---|---:|---:|---:|
+| DIM3 | 2 044 | 1 988 | 56 |
+| DIM2 | 1 998 | 1 996 | 2 |
+| DIMS | 2 015 | 2 015 | 0 |
+| HDLE | 2 048 | 1 492 | 556 |
+| SS12 | 2 048 | 1 816 | 232 |
+| SS18 | 2 048 | 1 816 | 232 |
+
+Les séquences partagent des préfixes et les jeux ont servi au développement. La décomposition a été introduite après le résultat à neuf gestes. La série à onze gestes est un contrôle supplémentaire. Aucun de ces scores ne mesure la prédiction des positions exactes ou le succès futur. Pour reproduire, exécuter `node docs/diagnostics/gsr-algebra/cooperation/universal/learn-worlds.mjs resultats.json`. Aucun crédit de niveau attribué à U5. La prochaine question est de transformer un modèle en une suite d’actions satisfaisant des contraintes conjointes.

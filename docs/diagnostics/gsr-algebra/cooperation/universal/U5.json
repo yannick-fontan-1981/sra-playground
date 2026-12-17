@@ -1,0 +1,574 @@
+[
+  {
+    "code": "DIM3",
+    "test": 9,
+    "heldOut": 496,
+    "split": {
+      "hypotheses": [
+        {
+          "selector": "5",
+          "parts": 2,
+          "entries": 16
+        }
+      ],
+      "errors": 0,
+      "missing": 4,
+      "work": 2694
+    },
+    "longer": {
+      "length": 11,
+      "heldOut": 2044,
+      "misses": 56,
+      "wrong": 0,
+      "ordinary": [
+        384,
+        0
+      ]
+    },
+    "models": [
+      {
+        "depth": 5,
+        "status": "consistent",
+        "testedDepth": 5,
+        "revisions": [
+          {
+            "before": 2,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 351,
+        "experiments": 76,
+        "work": 490,
+        "states": 5,
+        "wrong": 46,
+        "missed": 52,
+        "flat": 460
+      },
+      {
+        "depth": 7,
+        "status": "consistent",
+        "testedDepth": 7,
+        "revisions": [
+          {
+            "before": 2,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          },
+          {
+            "before": 5,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "2",
+              "5",
+              "5",
+              "2",
+              "2"
+            ]
+          },
+          {
+            "before": 6,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "5",
+              "5",
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 2010,
+        "experiments": 307,
+        "work": 2604,
+        "states": 7,
+        "wrong": 0,
+        "missed": 0,
+        "flat": 460
+      }
+    ]
+  },
+  {
+    "code": "DIM2",
+    "test": 9,
+    "heldOut": 457,
+    "split": {
+      "hypotheses": [
+        {
+          "selector": "5",
+          "parts": 2,
+          "entries": 21
+        }
+      ],
+      "errors": 0,
+      "missing": 0,
+      "work": 7332
+    },
+    "longer": {
+      "length": 11,
+      "heldOut": 1998,
+      "misses": 2,
+      "wrong": 0,
+      "ordinary": [
+        504,
+        null
+      ]
+    },
+    "models": [
+      {
+        "depth": 5,
+        "status": "consistent",
+        "testedDepth": 5,
+        "revisions": [
+          {
+            "before": 1,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 428,
+        "experiments": 85,
+        "work": 462,
+        "states": 5,
+        "wrong": 36,
+        "missed": 39,
+        "flat": 69
+      },
+      {
+        "depth": 7,
+        "status": "incomplete",
+        "reason": "states",
+        "revisions": [
+          {
+            "before": 1,
+            "word": [
+              "2",
+              "2",
+              "2",
+              "2",
+              "2"
+            ],
+            "observed": "still",
+            "predicted": "changed"
+          },
+          {
+            "before": 5,
+            "word": [
+              "2",
+              "2",
+              "2",
+              "2",
+              "5",
+              "5",
+              "2"
+            ],
+            "observed": "still",
+            "predicted": "changed"
+          },
+          {
+            "before": 10,
+            "word": [
+              "2",
+              "2",
+              "2",
+              "5",
+              "5",
+              "2",
+              "2"
+            ],
+            "observed": "still",
+            "predicted": "changed"
+          },
+          {
+            "before": 15,
+            "word": [
+              "2",
+              "2",
+              "5",
+              "5",
+              "2",
+              "2",
+              "2"
+            ],
+            "observed": "still",
+            "predicted": "changed"
+          },
+          {
+            "before": 20,
+            "word": [
+              "2",
+              "5",
+              "5",
+              "2",
+              "2",
+              "2",
+              "2"
+            ],
+            "observed": "still",
+            "predicted": "changed"
+          }
+        ],
+        "actions": 3908,
+        "experiments": 458,
+        "work": 19304
+      }
+    ]
+  },
+  {
+    "code": "DIMS",
+    "test": 9,
+    "heldOut": 469,
+    "split": {
+      "hypotheses": [
+        {
+          "selector": "5",
+          "parts": 2,
+          "entries": 24
+        }
+      ],
+      "errors": 0,
+      "missing": 0,
+      "work": 4923
+    },
+    "longer": {
+      "length": 11,
+      "heldOut": 2015,
+      "misses": 0,
+      "wrong": 0,
+      "ordinary": [
+        572,
+        null
+      ]
+    },
+    "models": [
+      {
+        "depth": 5,
+        "status": "consistent",
+        "testedDepth": 5,
+        "revisions": [
+          {
+            "before": 1,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "5",
+              "2",
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 428,
+        "experiments": 85,
+        "work": 478,
+        "states": 5,
+        "wrong": 52,
+        "missed": 62,
+        "flat": 85
+      },
+      {
+        "depth": 7,
+        "status": "incomplete",
+        "reason": "states",
+        "revisions": [
+          {
+            "before": 1,
+            "word": [
+              "5",
+              "2",
+              "2",
+              "2",
+              "2"
+            ],
+            "observed": "still",
+            "predicted": "changed"
+          },
+          {
+            "before": 5,
+            "word": [
+              "2",
+              "2",
+              "2",
+              "2",
+              "2",
+              "2"
+            ],
+            "observed": "still",
+            "predicted": "changed"
+          }
+        ],
+        "actions": 1479,
+        "experiments": 197,
+        "work": 7913
+      }
+    ]
+  },
+  {
+    "code": "HDLE",
+    "test": 9,
+    "heldOut": 512,
+    "split": {
+      "hypotheses": [
+        {
+          "selector": "2",
+          "parts": 1,
+          "entries": 8
+        },
+        {
+          "selector": "2",
+          "parts": 2,
+          "entries": 15
+        },
+        {
+          "selector": "2",
+          "parts": 3,
+          "entries": 21
+        },
+        {
+          "selector": "2",
+          "parts": 4,
+          "entries": 26
+        },
+        {
+          "selector": "5",
+          "parts": 1,
+          "entries": 8
+        },
+        {
+          "selector": "5",
+          "parts": 2,
+          "entries": 15
+        },
+        {
+          "selector": "5",
+          "parts": 3,
+          "entries": 21
+        },
+        {
+          "selector": "5",
+          "parts": 4,
+          "entries": 26
+        }
+      ],
+      "errors": 0,
+      "missing": 40,
+      "work": 14368
+    },
+    "longer": {
+      "length": 11,
+      "heldOut": 2048,
+      "misses": 556,
+      "wrong": 0,
+      "ordinary": [
+        0,
+        0
+      ]
+    },
+    "models": [
+      {
+        "depth": 5,
+        "status": "consistent",
+        "testedDepth": 5,
+        "revisions": [],
+        "actions": 258,
+        "experiments": 62,
+        "work": 76,
+        "states": 1,
+        "wrong": 0,
+        "missed": 0,
+        "flat": 0
+      },
+      {
+        "depth": 7,
+        "status": "consistent",
+        "testedDepth": 7,
+        "revisions": [],
+        "actions": 1538,
+        "experiments": 254,
+        "work": 268,
+        "states": 1,
+        "wrong": 0,
+        "missed": 0,
+        "flat": 0
+      }
+    ]
+  },
+  {
+    "code": "SS12",
+    "test": 9,
+    "heldOut": 512,
+    "split": {
+      "hypotheses": [
+        {
+          "selector": "5",
+          "parts": 1,
+          "entries": 8
+        }
+      ],
+      "errors": 0,
+      "missing": 10,
+      "work": 2009
+    },
+    "longer": {
+      "length": 11,
+      "heldOut": 2048,
+      "misses": 232,
+      "wrong": 0,
+      "ordinary": [
+        0,
+        0
+      ]
+    },
+    "models": [
+      {
+        "depth": 5,
+        "status": "consistent",
+        "testedDepth": 5,
+        "revisions": [
+          {
+            "before": 1,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 270,
+        "experiments": 64,
+        "work": 185,
+        "states": 3,
+        "wrong": 0,
+        "missed": 0,
+        "flat": 466
+      },
+      {
+        "depth": 7,
+        "status": "consistent",
+        "testedDepth": 7,
+        "revisions": [
+          {
+            "before": 1,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 1538,
+        "experiments": 254,
+        "work": 377,
+        "states": 3,
+        "wrong": 0,
+        "missed": 0,
+        "flat": 466
+      }
+    ]
+  },
+  {
+    "code": "SS18",
+    "test": 9,
+    "heldOut": 512,
+    "split": {
+      "hypotheses": [
+        {
+          "selector": "5",
+          "parts": 1,
+          "entries": 8
+        }
+      ],
+      "errors": 0,
+      "missing": 10,
+      "work": 2009
+    },
+    "longer": {
+      "length": 11,
+      "heldOut": 2048,
+      "misses": 232,
+      "wrong": 0,
+      "ordinary": [
+        0,
+        0
+      ]
+    },
+    "models": [
+      {
+        "depth": 5,
+        "status": "consistent",
+        "testedDepth": 5,
+        "revisions": [
+          {
+            "before": 1,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 270,
+        "experiments": 64,
+        "work": 185,
+        "states": 3,
+        "wrong": 0,
+        "missed": 0,
+        "flat": 466
+      },
+      {
+        "depth": 7,
+        "status": "consistent",
+        "testedDepth": 7,
+        "revisions": [
+          {
+            "before": 1,
+            "observed": "still",
+            "predicted": "changed",
+            "word": [
+              "2",
+              "2",
+              "2"
+            ]
+          }
+        ],
+        "actions": 1538,
+        "experiments": 254,
+        "work": 377,
+        "states": 3,
+        "wrong": 0,
+        "missed": 0,
+        "flat": 466
+      }
+    ]
+  }
+]
