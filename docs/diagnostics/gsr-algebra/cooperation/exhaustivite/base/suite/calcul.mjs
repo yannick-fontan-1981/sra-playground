@@ -1,4 +1,5 @@
 // B17. Le contrôle de la machine est fixé avant les entrées.
+import {fullAdder} from './retenue.mjs'
 import assert from 'node:assert/strict'
 import {tape} from './piles.mjs'
 import {words} from '../../passe-3/invention.mjs'
@@ -42,7 +43,7 @@ for(const combine of [(a,b)=>(a+b)%3,(a,b)=>a||b]){
 // Le contrôle fini ne connaît que la retenue. Pas d'addition native à l'exécution.
 const adder=tape('abcd',['0','1'],'0',(q,r)=>{
   if(r==='_')return ['ok',r,0,q]
-  const [carry,bit]=(q==='0'?['00','01','01','10']:['01','10','10','11'])['abcd'.indexOf(r)]
+  const [carry,bit]=fullAdder[q]['abcd'.indexOf(r)]
   return [carry,r,1,bit]
 })
 function add(a,b){
