@@ -1,0 +1,22 @@
+{
+  "baseProofs": {
+    "commonRepresentation": null,
+    "historicalScopeRechecked": null,
+    "generatorLowerBounds": null,
+    "smallerAlternativesExcluded": null
+  },
+  "prompts": [
+    {
+      "lots": "B131–B133",
+      "result": "B133.md",
+      "closed": {},
+      "reopened": []
+    },
+    {
+      "lots": "B134–B136",
+      "result": "B136.md",
+      "closed": {},
+      "reopened": []
+    }
+  ]
+}

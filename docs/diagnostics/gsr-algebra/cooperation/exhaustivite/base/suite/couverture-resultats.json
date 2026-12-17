@@ -1,0 +1,161 @@
+{
+  "scope": "B134–B136. SHA-256 des sources principales au format Git LF. Extraits des nouveaux bancs et état des régressions.",
+  "branch": "feat/gsa-world-models",
+  "testedCommit": "15346362e62282a8517c986afc49ebbf60671493",
+  "sourceSha256": {
+    "../../../../../../../src/sic/algebra/context.ts": "8fd60b77faf58e08ec94b2f5a3b64acc7a5911cdb61fbcfba81235e2145c1a07",
+    "../../../../../../../src/sic/algebra/contrasts.ts": "37d85d7ab4249199e794a227c858466bdf1b12f02a31eb858c941f3a34d76f60",
+    "../../../../../../../src/sic/algebra/episodes.ts": "72c124f4865af49c596c62d7a79fa0e1afe4ebc50460d5dba8d54125ce0743b4",
+    "B134.md": "5fc4b9779ca1ab99acba5308c89d446982d78d788d4e144a5c4c264ae1470243",
+    "B135.md": "a7ca97e6a335ccea65f6ebec81f242be7f3e0288233dff79e1c151c5338beb12",
+    "B136.md": "225e5ffbf9f53ea4e99148f07f686a8261ea5e4d242c031b5d23c86e99b003de",
+    "INDEX-B104.md": "7ad60a1f4f71872658d4a5290b3994f8670d0853aeca72e81620e28cf049a4cf",
+    "consolidation.mjs": "86ddc1be91fdee8e13a86cc84108efc855299a5b222de2e51997274f794dde95",
+    "contraste-certifie.mjs": "163ef5e0fa3ff0140899e1f5b92eeec7a9b48743d81bc0358a0a0f0673743af2",
+    "controle-contraste-certifie.mjs": "0cf45ab5bfbc33776afe96486b29a6af2dc7ec90f7508bc677a9fb11489fa4f0",
+    "controle-fenetre.mjs": "a60087d702e4f180e90ca432196929230c39ce166a38ccad121f6f4ce3142017",
+    "controle-prefixe.mjs": "f39f5ac95dc5ec18bb5d9fea49d2cf0c473acf37ed49284b1a60357db63f4c0d",
+    "controle-receptions.mjs": "ce3a916329f46d7fc4e9c2a05868761422f6da94837a891396d032f09a7c74cd",
+    "couverture.mjs": "e73f39bfa513e1c09d895fcbf07e8f666091b452517641dac6be34d8b4d35816",
+    "fenetre.mjs": "bbc4697c040cef79c4b979ca761a15050181671e075fed2743bdd7f720121fef",
+    "prefixe.mjs": "f5c6d44e1ae4eccca2ddda904a2dc51c3cb0d074b718914539d8d48e3eb5836f",
+    "receptions.mjs": "79e5142184ff7bfbe1986a18bb13d5b11f6b457cded036bd96b49f838126fb13",
+    "strates.mjs": "6b21ca69c1f8b6635aadcecb8e11987513f86c52f74c53b968ce70520e0b5d57"
+  },
+  "runs": [
+    {
+      "command": "node consolidation.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "questions": 443,
+        "translated": 47,
+        "remaining": 396,
+        "groups": 31,
+        "profiles": 69
+      }
+    },
+    {
+      "command": "node controle-abduction.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0
+    },
+    {
+      "command": "node controle-affectation.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0
+    },
+    {
+      "command": "node controle-contraste-certifie.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "cases": 729,
+        "accepted": 8,
+        "unknown": 335,
+        "comparisons": 0,
+        "bothMissing": 0,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-domaine-contrat.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0
+    },
+    {
+      "command": "node controle-domaine.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0
+    },
+    {
+      "command": "node controle-fenetre.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "cases": 3840,
+        "comparisons": 0,
+        "unknown": 1184,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-gi01-recherche.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0
+    },
+    {
+      "command": "node controle-gi01.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0
+    },
+    {
+      "command": "node controle-gi03.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0
+    },
+    {
+      "command": "node controle-predicat.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0
+    },
+    {
+      "command": "node controle-prefixe.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "queries": 576,
+        "comparisonsWithSic": 0,
+        "sic": false,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-receptions.mjs",
+      "node": "v20.15.0",
+      "exitCode": 0,
+      "result": {
+        "cases": 1030,
+        "earlyMarkers": 242,
+        "partialHits": 685,
+        "unknown": 326,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-contraste-certifie.mjs --sic",
+      "node": "v24.22.3",
+      "exitCode": 0,
+      "result": {
+        "cases": 729,
+        "accepted": 8,
+        "unknown": 335,
+        "comparisons": 128,
+        "bothMissing": 4,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-fenetre.mjs --sic",
+      "node": "v24.22.3",
+      "exitCode": 0,
+      "result": {
+        "cases": 3840,
+        "comparisons": 3840,
+        "unknown": 1184,
+        "promotionIntegrale": 0
+      }
+    },
+    {
+      "command": "node controle-prefixe.mjs --sic",
+      "node": "v24.22.3",
+      "exitCode": 0,
+      "result": {
+        "queries": 576,
+        "comparisonsWithSic": 1152,
+        "sic": true,
+        "promotionIntegrale": 0
+      }
+    }
+  ]
+}
