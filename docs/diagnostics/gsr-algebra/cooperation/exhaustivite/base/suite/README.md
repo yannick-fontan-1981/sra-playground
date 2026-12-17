@@ -84,6 +84,8 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B92 à B96 · Génération des hypothèses et des expériences](B92-B96.md). Lois concurrentes, prix, révision de degré et réduction à E07 pour les lois quadratiques.
 
+- [B97 à B102 · Variables explicatives à partir des observations](B97-B102.md). Séparateurs minimaux, alias, mémoire et tests de réfutation sur quatre jeux.
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -159,6 +161,8 @@ node controle-capteurs.mjs
 node controle-hypotheses.mjs
 node controle-enquete-active.mjs
 node controle-quadratique.mjs
+node controle-separateurs.mjs
+node controle-variables.mjs
 ~~~
 
 Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese, bilan27, audit71, audit-listes et audit-expressions, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.

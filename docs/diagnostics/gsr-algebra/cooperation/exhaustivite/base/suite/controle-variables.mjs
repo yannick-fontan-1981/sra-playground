@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {induce,anonymous} from './variables.mjs'
+import {induce,anonymous,localRanks} from './variables.mjs'
 import {distinguish,challenge} from './departager.mjs'
 import {range} from './reductions.mjs'
 
@@ -75,3 +75,6 @@ assert.deepEqual(rank([8,9,9]),[0,1,1])
 assert.deepEqual(rank([9,8,2]),[1,0,2])
 assert.equal(challenge(seed,pool).index,0)
 assert.equal(challenge(seed,seed).status,'épuisé')
+const trace=[[3,3,8],[4,3,7],[3,6,8]]
+assert.deepEqual(trace.map(localRanks()),[[0,0,0],[1,0,1],[0,1,0]])
+assert.deepEqual(trace.map(([x,y,z])=>[10-x,2*y,z]).map(localRanks()),trace.map(localRanks()))

@@ -14,6 +14,16 @@ export function anonymous(ranks=new Map()){
     return ranks.get(v)
   })
 }
+// Les canaux peuvent subir chacun un renommage différent entre épisodes.
+export function localRanks(){
+  const alphabets=[]
+  return frame=>frame.map((v,i)=>{
+    if(!atom(v))throw Error('lecture incomplète')
+    const a=alphabets[i]??=[]
+    const k=a.indexOf(v)
+    return k<0?a.push(v)-1:k
+  })
+}
 const atom=v=>typeof v==='string'||Number.isSafeInteger(v)
 function read(history,[i,lag,j]){
   const v=history.at(-1-lag)[i]

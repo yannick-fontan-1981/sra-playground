@@ -22,28 +22,29 @@ export const codes = {
   SS18: createSs18Backend,
 };
 export const inputs = ['2', '5'];
-export function blackBox(code) {
-  const factory = codes[code];
-  let serial = 0;
-  return (word) => {
-    const game = factory();
-    let before = game.dispatch({ type: 'load', code, level: 1 });
-    const outputs = [];
-    for (const input of word) {
+export function episode(code) {
+  const game = codes[code]();
+  let before = game.dispatch({ type: 'load', code, level: 1 });
+  return {
+    pixels: () => before.frame.flat(),
+    step(input) {
       if (
         before.level !== 1 ||
         before.state !== 'NOT_FINISHED' ||
         !before.availableActionIds.includes(Number(input))
-      ) {
-        outputs.push(null);
-        continue;
-      }
+      ) return null;
       const after = game.dispatch({ type: 'action', actionId: Number(input), data: {} });
       const changed = before.frame.some((row, y) => row.some((p, x) => p !== after.frame[y][x]));
-      outputs.push(after.levelsCompleted ? 'boundary' : changed ? 'changed' : 'still');
       before = after;
-    }
-    return { receipt: 'observation-' + ++serial, outputs };
+      return after.levelsCompleted ? 'boundary' : changed ? 'changed' : 'still';
+    },
+  };
+}
+export function blackBox(code) {
+  let serial = 0;
+  return (word) => {
+    const game = episode(code);
+    return { receipt: 'observation-' + ++serial, outputs: Array.from(word, game.step) };
   };
 }
 export function fit(code) {
