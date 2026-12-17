@@ -5,7 +5,7 @@ import {rows} from '../carte.mjs'
 import {build} from './requetes.mjs'
 import {contrasts} from './cas-fixes.mjs'
 const signatures=build()
-const checks=[
+export const checks=[
   ['Syntaxe',r=>r.kind==='Syntaxe'],
   ['Traduction uniforme B23',r=>Object.hasOwn(signatures,r.key)],
   ['Point fixe B15',r=>contrasts.has(r.key)],

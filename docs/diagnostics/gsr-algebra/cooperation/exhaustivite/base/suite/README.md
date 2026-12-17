@@ -64,6 +64,10 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 
 - [B61 à B66 · Bilan pour les 443 capacités](B61-B66.md). [Diagnostic irréversible](B61-B62.md), [apprentissage sur une trajectoire](B63-B64.md), prédiction des continuations et preuve positive de leur équivalence.
 
+### Préserver le diagnostic et réviser le modèle
+
+- [B67 à B71 · Bilan de minimalité](B67-B71.md). [Valeur des gestes](B67-B69.md), [mémoire sans borne connue](B70.md), génération des croyances, traduction positive et [audit des 443 voies](INDEX-B71.md).
+
 ### Reproduire dans ce dossier
 
 ~~~sh
@@ -115,6 +119,10 @@ node controle-continu.mjs
 node controle-flux.mjs
 node controle-trajectoire.mjs
 node controle-futurs.mjs
+node controle-valeur.mjs
+node controle-revision.mjs
+node controle-file.mjs
+node audit71.mjs
 ~~~
 
-Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese et bilan27, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
+Les commandes information, rapport, retraits, mesures et portee contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. La commande recomposition inclut la carte B3, la compilation, les 24 contrastes et les sept essais. La commande synthese vérifie aussi generateurs et duo. Mondes inclut les familles de B23 et frontieres rejoue la croissance B25. Pour recomposition, synthese, bilan27 et audit71, l’option de régénération est `--ecrire`. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.

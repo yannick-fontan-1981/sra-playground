@@ -19,13 +19,14 @@ export function execute(plan,step,budget=Infinity){
 
 // B62. Toutes les branches d'un geste doivent permettre de conclure.
 // Les liens entre branches codent la conjonction à arité variable.
-const solve=program([[
+export const winningRules=[
   'Win b,Pure b',
   'Prefix b a e,First b a e,Branch b a e t,Win t',
   'Prefix b a f,Prefix b a e,Next b a e f,Branch b a f t,Win t',
   'Good b a,Prefix b a e,Last b a e',
   'Win b,Good b a'
-],[
+]
+const solve=program([winningRules,[
   'Lost b,Node b,!Win b'
 ]])
 
