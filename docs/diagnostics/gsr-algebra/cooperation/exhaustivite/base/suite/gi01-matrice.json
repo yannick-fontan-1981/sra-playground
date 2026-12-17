@@ -1090,7 +1090,7 @@
             "construction": "B73",
             "relationToCatalogue": "direct-narrow-fragment",
             "additionalAssumptions": "Populations non vides, identifiants distincts, matrice d’arêtes complète. Pair n’est une solution qu’avec le fait Injection.",
-            "coverage": "Une injection, son impossibilité, la bijection et l’existence d’une seconde injection sans sa liste, sur les matrices jusqu’à 2×2. Listes vides, contraintes conjointes et reliquat Pair restent ouverts ou incorrects.",
+            "coverage": "Une injection, son impossibilité, la bijection et l’existence d’une seconde injection sans sa liste, sur les matrices jusqu’à 2×2. B131 ajoute une lecture conditionnée par Injection et un contrat séparé E07 pour les listes vides. Le passage partagé reste ouvert.",
             "capacityStatus": "partielle-conditionnelle; capacité entière encore ouverte"
           }
         ]

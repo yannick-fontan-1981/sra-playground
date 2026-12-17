@@ -2,6 +2,7 @@
 // Les variantes hors hypothèse restent ouvertes.
 import assert from 'node:assert/strict'
 import {performance} from 'node:perf_hooks'
+import {assignment, decodeInjection, emptyMatching} from './affectation.mjs'
 import {matching} from './couplage.mjs'
 import {stableMatching} from './gi01.mjs'
 
@@ -54,6 +55,44 @@ for (const actors of range(3)) for (const targets of range(3)) {
     if (!answers.length) q02.impossible++
   }
 }
+// B131. Le juge exhaustif ci-dessus est indépendant des règles et du décodeur.
+const boundary = {matrices: 0, empty: 0, residual: 0, witnesses: 0}
+for (const n of range(4)) for (const m of range(4)) {
+  for (const code of range(2 ** (n * m))) {
+    const allowed = (x, y) => Boolean(code & (1 << (x * m + y)))
+    const expected = injections(n, m, allowed)
+    const answer = assignment(range(n), range(m), allowed)
+    assert.equal(answer.status, expected.length ? 'injection' : 'impossible')
+    assert.equal(answer.bijection, expected.some(pairs => pairs.length === m))
+    if (expected.length) {
+      const sorted = [...answer.pairs].sort(([a], [b]) => a - b)
+      assert(expected.some(pairs => JSON.stringify(pairs) === JSON.stringify(sorted)))
+      boundary.witnesses++
+    } else {
+      assert.equal(answer.pairs, null)
+      if (m && matching(range(n), range(m), allowed)('Pair').length) boundary.residual++
+    }
+    boundary.matrices++
+    if (!n || !m) boundary.empty++
+  }
+}
+assert(boundary.residual > 0)
+assert.throws(() => emptyMatching([0], [0]), /vide requise/)
+assert.throws(() => emptyMatching([], [0, 0]), /invalide/)
+assert.throws(() => assignment([0], [0], () => null), /inconnue/)
+assert.deepEqual(assignment(['a'], ['b'], () => true).pairs, [['a', 'b']])
+assert.deepEqual(assignment([], [0], () => assert.fail('case inexistante')).pairs, [])
+// Une lecture même transitoire du reliquat doit faire échouer ce test.
+const guarded = (...facts) => name => {
+  assert.notEqual(name, 'Pair')
+  return facts.includes(name) ? [[]] : []
+}
+assert.equal(decodeInjection(guarded('Impossible')).status, 'impossible')
+assert.equal(decodeInjection(guarded()).status, 'indeterminate')
+assert.equal(decodeInjection(Object.assign(guarded('Injection'), {interrupted: true})).status, 'indeterminate')
+assert.throws(() => decodeInjection(guarded('Impossible', 'Injection')), /contradictoire/)
+assert.throws(() => decodeInjection(guarded('Bijection')), /contradictoire/)
+
 const joint = matching([0, 1], [0, 1], () => true)
 const edgeInjections = injections(2, 2, () => true)
 const passageAllows = pairs => pairs.length <= 1
@@ -128,8 +167,9 @@ const coverage = {
     {obligation: 'bijection lorsque les deux côtés sont couverts', status: 'couverte-par-B73', evidence: 'fait Bijection'},
     {obligation: 'certificat d’impossibilité d’injection', status: 'couverte-par-B73', evidence: q02.impossible},
     {obligation: 'lire Pair sans le fait Injection', status: 'incorrecte', evidence: 'un reliquat partiel peut accompagner Impossible'},
+    {obligation: 'bloquer les reliquats dans le décodeur', status: 'couverte-par-B131', evidence: boundary.residual},
     {obligation: 'existence d’une seconde injection', status: 'couverte-par-B73-sans-liste', evidence: q02.ambiguous},
-    {obligation: 'listes vides', status: 'ouverte', evidence: q02.emptyRefused + ' refus du noyau; injection vide mathématiquement unique'},
+    {obligation: 'listes vides', status: 'couverte-par-B131', evidence: boundary.empty},
     {obligation: 'contrainte conjointe hors arêtes', status: 'ouverte', evidence: 'le noyau répond Injection alors qu’aucune injection jointe n’existe'},
     {obligation: 'coût ou préférences', status: 'hors-contrat-Q02', evidence: 'non demandés par la fiche'}
   ],
@@ -144,7 +184,7 @@ const coverage = {
   ]
 }
 console.log(JSON.stringify({
-  scope: 'B127 frontières de Q02 et E8-08; aucune promotion intégrale',
-  tests: {q02, stable}, coverage, promotionIntegrale: 0,
+  scope: 'B127 et B131 frontières de Q02 et E8-08; aucune promotion intégrale',
+  tests: {q02, boundary, stable}, coverage, promotionIntegrale: 0,
   milliseconds: Math.round((performance.now() - started) * 1000) / 1000
 }, null, 2))
