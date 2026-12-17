@@ -61,7 +61,7 @@ export function diagnose(initial,answers,tests){
     }
     assert.equal(entry.answer,wanted)
   }
-  return {cost:policy.get(root)?.rank??Infinity,root,policy}
+  return {cost:policy.get(root)?.rank??Infinity,root,policy,nodes}
 }
 
 const ids=[0,1,2,3],names=['a','b','c']
