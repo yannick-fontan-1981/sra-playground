@@ -11,6 +11,7 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 | [B8 · Modèle du monde](MODELES.md) | Une prédiction erronée révèle un état caché. Après révision, accord pour toutes les histoires accessibles des 28 cibles. | Le contrôle complet utilise le générateur, indisponible à l’apprenant. |
 | [B9 · Synthèse](MODELES.md) | Par composition des actions, 23 inverses minimaux et 5 rejets exacts dans la borne de sept gestes. | La grammaire et l’objectif sont fournis. |
 | [B10 · Analogie](RESULTATS.md) | Le rappel donne un bon ordre d’essai sur 20 cibles apparentées. Une règle ajustée au banc l’égale. | Le bénéfice chute quand la famille est retirée. Le coût initial dépasse le gain. |
+| [B11 · Retrait de prédicats](B11.md) | Les 47 requêtes sont exécutées dans le noyau. [129 dépendances ont un témoin](TEMOINS.md), 123 sous une hypothèse de réécriture. | L’acquisition des tables et leur minimalité sous d’autres représentations. |
 
 ### Reproduire dans ce dossier
 
@@ -18,6 +19,11 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 node reductions.mjs --bilan
 node information.mjs --bilan
 node rapport.mjs
+node retraits.mjs
 ~~~
 
-Les deux dernières commandes contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
+Les trois dernières commandes contrôlent aussi les tableaux publiés. Ajouter `--index` pour régénérer le fichier correspondant. Le [protocole](MODELES.md) sépare le coût d’une hypothèse locale du coût de sa vérification sur toutes les situations du modèle.
+
+### Prochaine question
+
+Une mémoire de mots retrouve surtout ce qu’elle a déjà vu. Pour tester le transfert d’une **règle de construction**, masquer entièrement une famille ou une longueur de cycle, inférer un schéma paramétré sur les seules sources, puis le confronter à des cas qui brisent ses hypothèses. Séparer le coût de découverte, celui de la proposition et celui du contrôle. Le test décisif est de produire une procédure absente de la mémoire et de savoir la rejeter quand elle échoue.
