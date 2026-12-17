@@ -196,5 +196,104 @@
   ],
   "productionModified": false,
   "gameCampaigns": false,
-  "deployment": false
+  "deployment": false,
+  "verifiedResultCommit": "3c5234a078d79c46927723e53eb0c988b1479888",
+  "remoteFileVerification": {
+    "commit": "3c5234a078d79c46927723e53eb0c988b1479888",
+    "files": 10,
+    "method": "Compare GitHub fetched blob SHA with local Git blob SHA-1 for every file in the research commit",
+    "allMatched": true
+  },
+  "referenceControls": [
+    {
+      "command": "node strates.mjs",
+      "exitCode": 0,
+      "result": "internal contract assertions passed"
+    },
+    {
+      "command": "node reductions.mjs --bilan",
+      "exitCode": 0,
+      "result": {
+        "functions": 8000,
+        "folds": 728,
+        "lists": 1023,
+        "terms": 152,
+        "histories": 1100
+      }
+    },
+    {
+      "command": "node controle-couplage.mjs",
+      "exitCode": 0,
+      "result": {
+        "cases": 682,
+        "injections": 311,
+        "rerouted": 112,
+        "ambiguous": 131
+      }
+    },
+    {
+      "command": "node controle-arbre.mjs",
+      "exitCode": 0,
+      "result": {
+        "cases": 770,
+        "empty": 259,
+        "count": "1208925819614629174706176"
+      }
+    },
+    {
+      "command": "node controle-concepts.mjs",
+      "exitCode": 0,
+      "result": {
+        "cases": 682,
+        "queries": 5036,
+        "concepts": 2437
+      }
+    },
+    {
+      "command": "node controle-expressions.mjs",
+      "exitCode": 0,
+      "result": {
+        "comparisons": 8911
+      }
+    },
+    {
+      "command": "node controle-extremes.mjs",
+      "exitCode": 0,
+      "result": {
+        "checked": 8000,
+        "distinct": 7224
+      }
+    },
+    {
+      "command": "node controle-bornes-gi04.mjs",
+      "exitCode": 0,
+      "result": {
+        "tables": 6561,
+        "monotone": 1920,
+        "single": 1338,
+        "open": 2368
+      }
+    },
+    {
+      "command": "node controle-derivations-gi04.mjs",
+      "exitCode": 0,
+      "result": {
+        "checked": 4096,
+        "yes": 3216,
+        "derivations": "1767263190"
+      }
+    },
+    {
+      "command": "node consolidation.mjs",
+      "exitCode": 0,
+      "result": {
+        "remaining": 396,
+        "groups": 31,
+        "profiles": 69,
+        "translated": 47
+      }
+    }
+  ],
+  "referenceControlNote": "Collected from actually completed local commands against the verified input snapshot. Initial consolidation attempt failed on an absent local documentation dependency; the missing files were materialized unchanged and the command was rerun successfully. No reference program was modified.",
+  "memoryMeasurement": "Peak RSS not measured. Per-construction logical space bounds and host allocations are discussed in B120-B122 and B123-RECHERCHE."
 }
