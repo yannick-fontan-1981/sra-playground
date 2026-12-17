@@ -2,6 +2,8 @@
 // La même table vaut pour toutes les longueurs. Pas de mémoire via la sortie.
 import assert from 'node:assert/strict'
 const empty='_'
+const programs=new WeakMap()
+export const description=run=>programs.get(run)
 export function machine(alphabet,states,start,build){
   const symbols=[empty,...alphabet],rules=new Map()
   const key=(q,l,r)=>JSON.stringify([q,l,r])
@@ -13,7 +15,7 @@ export function machine(alphabet,states,start,build){
     for(const w of [left,right])assert([...w].every(c=>symbols.includes(c)))
     rules.set(key(q,l,r),[next,left,right,emit])
   }
-  return (input,budget=100000)=>{
+  const run=(input,budget=100000)=>{
     assert([...input].every(c=>alphabet.includes(c)))
     const L=[],R=[...input].reverse()
     let state=start,out='',steps=0
@@ -28,6 +30,8 @@ export function machine(alphabet,states,start,build){
     }
     return {state,out,steps}
   }
+  programs.set(run,{start,alphabet,table:[...rules].map(([k,row])=>[...JSON.parse(k),...row])})
+  return run
 }
 
 // Simulation d'un ruban bi-infini. R commence à la tête, L à sa gauche.

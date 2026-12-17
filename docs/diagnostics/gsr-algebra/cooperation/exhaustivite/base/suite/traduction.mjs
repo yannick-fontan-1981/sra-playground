@@ -1,0 +1,69 @@
+// B23/B27. Traduction syntaxique uniforme du premier ordre B11 en
+// règles stratifiées, sans tabuler les relations possibles.
+import assert from 'node:assert/strict'
+import {model} from '../noyau.mjs'
+import {build} from './requetes.mjs'
+import {program} from './strates.mjs'
+import {range} from './reductions.mjs'
+import {words} from '../../passe-3/invention.mjs'
+const U='Domain'
+const atom=(name,vars)=>[name,...vars].join(' ')
+const union=(...lists)=>[...new Set(lists.flat())]
+function compile(formulas){
+  const arities=new Map(),nodes=new Map(),layers=[['Id x x,Domain x']]
+  function emit(p){
+    if(nodes.has(p))return nodes.get(p)
+    const name='f'+nodes.size
+    const node={name}
+    nodes.set(p,node)
+    if(p.tag==='B'){
+      const l=emit(p.p),r=emit(p.q)
+      node.vars=union(l.vars,r.vars).filter(v=>v!==p.x)
+      const witness=atom('w'+name,node.vars)
+      layers.push([[witness,l.call,r.call].join(',')])
+      layers.push([[atom(name,node.vars),...node.vars.map(v=>atom(U,[v])),'!'+witness].join(',')])
+    }else{
+      node.vars=union(p.args)
+      if(p.tag==='R')arities.set(p.name,p.args.length)
+      const read=atom(p.tag==='R'?'r'+p.name:'Id',p.args)
+      layers.push([atom(name,node.vars)+','+read])
+    }
+    node.call=atom(name,node.vars)
+    return node
+  }
+  const outputs=formulas.map(emit)
+  const run=program(layers)
+  return {arities,outputs,run}
+}
+let cases=0,answers=0,positive=0,negative=0
+const queries=build()
+for(const [key,formulas] of Object.entries(queries)){
+  const {arities,outputs,run}=compile(formulas)
+  for(const n of [1,2,3,5,7])for(let seed=0;seed<5;seed++){
+    const domain=range(n),tables={},input={Domain:domain.map(x=>[x])}
+    let k=0
+    for(const [name,arity] of arities){
+      const rows=words(domain,arity).filter((_,i)=>seed===1||
+        (seed>=2&&(i*17+k*5+seed*3)%11<seed+1))
+      tables[name]={rows,arity}
+      input['r'+name]=rows
+      k++
+    }
+    const original=model(domain,tables),result=run(input)
+    outputs.forEach(({name,vars},i)=>{
+      const actual=new Set(result(name).map(JSON.stringify))
+      for(const tuple of words(domain,vars.length)){
+        const env=new Map(vars.map((x,j)=>[x,tuple[j]]))
+        const answer=original(formulas[i],env)
+        assert.equal(actual.has(JSON.stringify(tuple)),answer,key)
+        if(answer)positive++
+        else negative++
+        answers++
+      }
+    })
+    cases++
+  }
+}
+assert.equal(cases,47*25)
+export const translation={cases,answers,positive,negative}
+console.log(translation)

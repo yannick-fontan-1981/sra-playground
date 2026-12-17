@@ -80,3 +80,4 @@ for(const m of matrices){
   assert.deepEqual(onStacks,oracle)
 }
 console.log({count,folds,sums,matrices:matrices.length})
+export {enumerate,adder}
