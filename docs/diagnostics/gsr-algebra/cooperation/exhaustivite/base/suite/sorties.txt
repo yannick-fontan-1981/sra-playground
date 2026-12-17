@@ -1,0 +1,136 @@
+B02 T Grille, origine et motif compatibles
+B03 D Validité du lien signe–objet dans son domaine
+B05 T Alignement et comparaison des parties
+B06 F Partitions concurrentes conservées
+B08 T Définition mesurable et validation réservée
+C01 F Appariements ex æquo avec entrées et sorties
+C02 F Trajectoires compatibles avec le masque
+C03 D Transformation ou remplacement, ambiguïté admise
+C04 T Deux attributions distinctes pour une même observation
+C08 R Propriétés prédites après permutation
+D04 T Régularité validée sur un épisode retiré
+F04 R Conclusions après retrait des exceptions
+F06 T Conflit minimal, préciser inclusion ou cardinalité
+F09 T Révision de coût minimal et retour
+G02 R Clés distinctes après projection
+G10 V Nombre de solutions distinctes
+H02 T Coupure et composantes résultantes
+H03 T Chemin valide à travers les changements
+H04 T Transformation de repère autorisée
+H08 R Classes de symétrie et transitions préservées
+H09 T Isomorphisme ou motif avec correspondance
+I03 V Phase, période et effet estimés
+J02 R Gardes et effets constatés
+J04 D Cause directe ou médiation, indétermination admise
+J07 R Relations de substitution ou de conjonction
+J09 R États limites et régimes atteints
+J10 V Sens et amplitude dans les unités communes
+K04 T Politique sur observations réalisables
+K09 T Extension explicative du vocabulaire
+L03 T Prémisses admissibles expliquant le fait
+L04 T Variable latente et prédiction inédite
+L05 T Diagnostic minimal commun aux anomalies
+L08 T Prédiction discriminante consignée
+M01 F Déterminants admis sans contre-exemple observé
+M03 T Expérience discriminante et règle testée
+M05 T Procédure retenue avec conditions et exceptions
+M07 T Règle récursive vérifiée par clôture
+M08 T Loi révisée ou changement de période
+M10 R Conditions et effets appris
+N01 T Critère reliant les parties
+N02 T Propriété historique calculable
+N04 T Partition qui réalise les séparations utiles
+N05 R Classes préservant les effets
+N06 T Relation explicative testée
+N07 T Mémoire auxiliaire et prévision
+O02 T Rôle rappelé et correspondance fonctionnelle
+O03 T Instanciation validée sur place
+O04 T Commande transférée et prédiction
+O05 T Alignement partiel et obligations résiduelles
+O06 T Correspondance préservant les relations pertinentes
+O07 T Traduction vers une sémantique commune
+O08 T Cas réparé dans le modèle cible
+O09 V Écart de performance avec et sans souvenir
+O10 D Transfert vérifié sur combinaisons inédites
+P01 T Cohérence avec témoins reliés
+P05 T Critère de victoire et permutation discriminante
+P06 T Critère expliquant un quasi-succès
+P09 T Plans révélant un conflit entre score et verdict
+Q02 T Injection ou bijection réalisable
+Q03 F Substitutions satisfaisant tous les exemples
+Q05 T Couplage maximum et certificat du déficit
+Q06 T Affectation ou conflit réutilisable
+Q08 T Flot de coût minimal et valeur
+Q09 T Noyau et relaxation optimale selon le critère
+R03 T Trajectoires coordonnées
+R04 T Une politique couvrant les réponses possibles
+R05 T Décomposition atteignant le but
+R06 T Ordre partiel sans menace
+R07 T Ordonnancement avec ressources exclusives
+R08 T Plan réparé avec préfixe réutilisable
+S03 R États explorés et état du budget
+S07 T Chemin concret ou témoin de raffinement
+S08 T Prochain geste du plan actualisé
+S10 T Solution locale avec règle de sortie
+S11 T Plan valide disponible à l’interruption
+T01 T Sonde qui modifie la décision utile
+T02 V Valeur nette après observation
+T04 T Politique préparant la mesure
+T05 T Capteur adapté aux hypothèses
+T06 T Sonde minimax et borne résiduelle
+T07 R Effets et interactions du plan croisé
+T09 T Expérience préservant le but sous budget
+U01 T Exécution contrôlée et prévisions intermédiaires
+U02 R Arguments réutilisables sous leurs gardes
+U05 T Programme compatible avec les exemples
+U08 T Programme révisé et contre-exemple
+V04 T Test discriminant mémoire et dérive de loi
+V06 T Homomorphisme respectant l’interface
+V08 T Partition à la granularité retenue
+W02 D Approfondir ou agir sous budget
+W03 T Premier prérequis perdu
+W05 T Routage justifié par le besoin
+W08 T Stratégie sélectionnée après confrontation
+X07 T Contre-exemple réduit préservant le défaut
+X09 V Erreur de simulation par horizon
+Y01 T Plan commun compatible
+Y02 T But plausible et plan explicatif
+Y03 R Croyances accessibles selon la perspective
+Y06 T Politique avec communication admise
+Z03 T Programme reconnaissant les mots réservés
+Z04 T Preuve structurée et lemmes
+Z07 R Événements, y compris entre lectures
+Z10 T Stratégie et attribution de crédit
+Z11 F Modèles bornés demandés par la voie B3
+AA04 R Motifs relationnels retrouvés
+AA06 T Alignement injectif et rôles libres
+AA07 T Projection restreinte aux conditions applicables
+AA09 T Composition compatible de souvenirs
+AB01 T Description abstraite du blocage
+E2-01 T Modèle témoin sous borne
+E3-02 T Interpolant sur le vocabulaire partagé
+E3-03 R Fermeture d’un ensemble d’attributs
+E3-04 F Concepts fermés avec leur ordre
+E4-02 D Acceptation dans une extension ou dans toutes
+E4-03 F Modèles stables du programme
+E4-07 D Préservation de la conclusion sous fusion
+E5-07 R Lois conjointes comparées
+E5-11 T Plan paramétrique et preuve
+E6-02 T Alignement avec mécanisme composé
+E6-06 V Effet transporté sous conditions explicites
+E6-09 T Politique compatible avec l’information cible
+E7-02 T Règle et obligations non déchargées
+E8-08 T Affectation sans paire bloquante
+E14-05 T Ordre séquentiel témoin
+E14-09 T Protocole et conditions de progrès
+E14-10 T Protocole et preuve sous fautes admises
+E23-03 D Propagation sous hypothèses de répétition
+E23-08 R Croyances après observation des gestes
+E23-10 T Ensemble de graines de taille minimale
+E23-12 V Contribution marginale par participant
+E25-01 T Preuve de fermeture et séparateurs
+E25-02 T Opérateur vérifié sur le contrat
+E25-04 T Partition admissible la moins fine
+E25-05 T Définition choisie avec coût et portée
+E25-08 T Garde exacte et essai hors domaine
+E25-10 D Complétude sur l’arité fixée
