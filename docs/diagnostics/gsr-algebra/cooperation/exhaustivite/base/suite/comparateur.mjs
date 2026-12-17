@@ -3,18 +3,30 @@
 // Le compteur natif est ici le coût explicite de la primitive candidate.
 import {program} from './strates.mjs'
 const key=JSON.stringify
-export function atMost(contexts,left,right){
-  function index(rows){
-    const table=new Map()
+// B37. Le dernier champ est unaire par défaut. En arité deux,
+// une paire reste une clé de comptage, jamais un nouvel objet du domaine.
+export function cardinalTable(arity=1){
+  if(arity!==1&&arity!==2)throw RangeError('arité de comptage')
+  const table=new Map()
+  function insert(rows,side=0){
     for(const row of rows){
-      const k=key(row.slice(0,-1))
+      const k=side+key(row.slice(0,-arity))
       if(!table.has(k))table.set(k,new Set())
-      table.get(k).add(row.at(-1))
+      table.get(k).add(arity===1?row.at(-1):key(row.slice(-arity)))
     }
-    return row=>table.get(key(row))?.size??0
   }
-  const a=index(left),b=index(right)
-  return contexts.filter(row=>a(row)<=b(row))
+  const size=(row,side)=>table.get(side+key(row))?.size??0
+  return {insert,le:(i,j,side=0)=>size(i,0)<=size(j,side)}
+}
+export function comparison(left,right=left,arity=1){
+  const table=cardinalTable(arity)
+  table.insert(left)
+  if(right!==left)table.insert(right,1)
+  return (i,j=i)=>table.le(i,j,right===left?0:1)
+}
+export function atMost(contexts,left,right){
+  const le=comparison(left,right)
+  return contexts.filter(row=>le(row))
 }
 
 // Séquencer des blocs positifs E07, séparés par une comparaison.
