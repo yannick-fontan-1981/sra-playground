@@ -2,11 +2,16 @@
 // porte aucune obligation. Une réfutation locale suffit, même avant la fin.
 import {program} from './strates.mjs'
 
+// Spécialisation syntaxique de B134. Les paramètres décrivent uniquement
+// des noms de relations et des variables, jamais des valeurs de l'instance.
+export const foldRules = (prefix, key, start, step, pass) => [
+  `${prefix} ${key} i,${start} ${key} i`,
+  `${prefix} ${key} j,${prefix} ${key} i,${step} i j,${pass} ${key} j`
+]
+
 const coverage = [
-  'OkPrefix k i,Start k i',
-  'OkPrefix k j,OkPrefix k i,Step k i j,Pass k j',
-  'ReadPrefix k i,Start k i',
-  'ReadPrefix k j,ReadPrefix k i,Step k i j,Read k j',
+  ...foldRules('OkPrefix', 'k', 'Start', 'Step k', 'Pass'),
+  ...foldRules('ReadPrefix', 'k', 'Start', 'Step k', 'Read'),
   'All k,End k i,OkPrefix k i',
   'Covered k,End k i,ReadPrefix k i',
   'Violation k,Fail k i',
