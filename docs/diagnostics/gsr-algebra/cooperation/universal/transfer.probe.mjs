@@ -155,6 +155,7 @@ function evaluate(code) {
   }
   return { examples: outcomes.length, summary, peak: Math.max(...outcomes.map((r) => r.compared)) };
 }
+export { fixture, archive, read };
 export function run(probe) {
   probe(
     'O01 O02 O03 O05 O06 O07 AA04 AA06 AA07 AA08',

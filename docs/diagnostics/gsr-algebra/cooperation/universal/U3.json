@@ -1,0 +1,65 @@
+{
+  "reference": "dbf57ab3a",
+  "first": {
+    "game": "DIM3",
+    "mode": "sic",
+    "level": "1",
+    "state": "idle",
+    "message": "Ready to run from level 1.",
+    "actions": 0,
+    "completed": 0,
+    "button": "Solve All"
+  },
+  "s": {
+    "game": "DIM3",
+    "mode": "sic",
+    "level": "2",
+    "state": "paused",
+    "message": "Level completed.",
+    "actions": 15,
+    "completed": 1,
+    "button": "Solve All"
+  },
+  "errors": [],
+  "runs": {
+    "base": {
+      "won": true,
+      "actions": 15,
+      "prefix": "68bfcdb1c68254356ccea7ca9504f559fa393caf52d47d7f4d282d8bc47cd8f6",
+      "sources": [
+        "sic_verify_coupled_route"
+      ],
+      "continued": 3
+    },
+    "reflection-DIM3": {
+      "won": true,
+      "actions": 15,
+      "prefix": "d7d957d43242fed2f2ff06a1dfb9575b5829d5e02eb0a3c11a8e1bf948cba3c9",
+      "sources": [
+        "sic_verify_coupled_route"
+      ],
+      "continued": 3
+    },
+    "palette-controls-DIM3": {
+      "won": true,
+      "actions": 16,
+      "prefix": "6665050392278142371f80104b0341380958377f9f3c0c73a9c3c24da9816497",
+      "sources": [
+        "sic_verify_coupled_route"
+      ],
+      "continued": 4
+    },
+    "withdraw": {
+      "won": false,
+      "actions": 80,
+      "prefix": "aa709b861a3bbd1f15e7dc6be58798774f7b7cb554a97b9c096ce3efe6d367bc",
+      "sources": [
+        "sic_public_input_exploration",
+        "sic_recheck_directional_controls",
+        "sic_test_prepared_effects",
+        "sic_test_observed_compositions"
+      ],
+      "continued": 0
+    }
+  }
+}
