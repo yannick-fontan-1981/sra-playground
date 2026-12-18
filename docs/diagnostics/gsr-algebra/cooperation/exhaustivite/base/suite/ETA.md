@@ -28,13 +28,20 @@ Les 396 fiches initiales de B104 comprennent 163 contrats internes et 233 avec a
 | Apports GA | 23 | 233 | 0 |
 | Total B104 | 38 | 396 | 0 |
 
-## Prochaine mesure · Réexamen des 47 traductions GT01
+## B247 · GT01, 6 validations sur 47
 
-Le [contrôle de préparation](historique-b244.mjs) fournit un [inventaire indépendant](historique-b244.json). Aucune traduction n’est comptée comme réexaminée à ce stade. Le banc de traduction initial vérifie les résultats par rapport à des formules. La nouvelle étape devra vérifier la fidélité de ces formules aux capacités promises et les hypothèses nécessaires à leur réduction.
+[Calcul GT01](eta-gt01.mjs) · [Registre GT01](suivi-gt01.json) · [Preuves](B247.md) · [Inventaire initial](historique-b244.json)
 
-**Plan de charge initial de 5 prompts pour GT01**, à raison d’une demande par groupe de 6, 11, 11, 11 et 8 fiches. Le premier groupe concentre les six variantes de Défini. À dix minutes par demande, ce scénario représente 50 minutes. Aucun débit GT01 n’est encore mesuré. Recalculer après la première demande, en tenant compte des réouvertures et de la difficulté des preuves. Les 38 demandes de B104 ne sont pas un échantillon de ce travail.
+**Une demande terminée, six traductions validées, aucune réouverture, 41 fiches à examiner.** Exécuter `node eta-gt01.mjs`. Ajouter à son registre une entrée par demande, même sans progrès. Le bilan cité donne pour chaque changement une ligne de tableau avec identifiant, verdict Validé ou Réouvert et justification. Le contrôle vérifie la cohérence du registre. La relecture des preuves reste nécessaire.
 
-**ETA du minimum universel inconnue.** Au-delà des 47 traductions, les autres obligations sont la représentation commune, la nécessité relative consolidée et l’exclusion des bases plus petites dans la classe annoncée. Leur éventuel recouvrement avec GT01 empêche d’additionner des durées. Le compteur zéro du script porte exclusivement sur B104.
+| Scénario GT01 | Prompts restants | À 10 min par demande |
+| --- | ---: | ---: |
+| Une demande pour chacun des groupes de 11, 11, 11 et 8 | 4 | 40 min |
+| Cadence nette de la première demande, plafond de 41/6 | 7 | 70 min |
+
+Ces scénarios alternatifs ne forment pas un intervalle garanti. Une seule observation ne permet pas d’estimer la variabilité. Le découpage par groupe est suspendu en cas de réouverture. Les durées sont des conversions hypothétiques.
+
+**L’ETA du minimum universel reste inconnue.** B246 précise le rôle des entrées, B247 apporte des bornes de retrait locales et le réexamen avance. Il faut encore unifier les conventions pour les 443, achever GT01, consolider la nécessité des générateurs dans ce cadre et exclure les bases de coût moindre. Le zéro de B104 porte uniquement sur les 396 contrats.
 
 ## Registre
 
