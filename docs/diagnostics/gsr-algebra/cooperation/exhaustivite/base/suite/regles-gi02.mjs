@@ -66,7 +66,7 @@ const classify = program([[
 ],['Level p i,Min p i,!Higher p i,!Invalid']])
 
 // Compteur en base |domaine|. Seules les adresses d'affectations sont créées.
-const instantiate = program([[
+export const instantiate = program([[
   'Row r z,VarEnd r z,Base z',
   'Row r z,Rule r,First v,Base z',
   'Digit r z i v,Base z,VarNext r h i,First v',
