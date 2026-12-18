@@ -1,0 +1,970 @@
+{
+  "scope": "GT01",
+  "reviewed": [],
+  "batches": [
+    [
+      "K01",
+      "K02",
+      "L01",
+      "U04",
+      "V02",
+      "V07"
+    ],
+    [
+      "A04",
+      "C05",
+      "D02",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "F08",
+      "G03"
+    ],
+    [
+      "H05",
+      "H07",
+      "I01",
+      "I04",
+      "I07",
+      "J03",
+      "K03",
+      "M02",
+      "M04",
+      "P03",
+      "Q01"
+    ],
+    [
+      "R01",
+      "S01",
+      "U03",
+      "U07",
+      "Y04",
+      "E2-04",
+      "E2-08",
+      "E3-07",
+      "E4-05",
+      "E5-09",
+      "E5-14"
+    ],
+    [
+      "E6-04",
+      "E6-12",
+      "E14-03",
+      "E14-04",
+      "E14-12",
+      "E15-13",
+      "E21-01",
+      "E25-03"
+    ]
+  ],
+  "inventory": [
+    {
+      "id": "A04",
+      "name": "Rôles relatifs au contexte",
+      "condition": "Lier la propriété à l’acteur et au contexte.",
+      "inputs": {
+        "Présent": 2,
+        "Usage": 4
+      },
+      "outputs": [
+        [
+          "x",
+          "c",
+          "a",
+          "r"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "C05",
+      "name": "Séparer instance et rôle",
+      "condition": "Abstraire l’identité en gardant le rôle.",
+      "inputs": {
+        "Instance": 2,
+        "Effet": 2
+      },
+      "outputs": [
+        [
+          "r",
+          "e"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "D02",
+      "name": "Mémoire relationnelle",
+      "condition": "Joindre sur le même épisode et témoin.",
+      "inputs": {
+        "Épisode": 2,
+        "Geste": 2,
+        "Résultat": 2
+      },
+      "outputs": [
+        [
+          "o",
+          "a",
+          "r"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E01",
+      "name": "Conjonction et jointure avec égalités",
+      "condition": "Réutiliser une colonne ou imposer son identité.",
+      "inputs": {
+        "R": 2,
+        "S": 2
+      },
+      "outputs": [
+        [
+          "x",
+          "u",
+          "v",
+          "z"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E02",
+      "name": "Disjonction des moyens, conjonction des besoins",
+      "condition": "Conserver la portée des alternatives.",
+      "inputs": {
+        "P": 1,
+        "Q": 1,
+        "R": 1
+      },
+      "outputs": [
+        [
+          "x"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E03",
+      "name": "Variables partagées et témoins",
+      "condition": "Projeter après avoir lié le même témoin.",
+      "inputs": {
+        "R": 2,
+        "S": 2
+      },
+      "outputs": [
+        [
+          "x",
+          "z"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E04",
+      "name": "Quantification universelle et existentielle",
+      "condition": "Respecter l’ordre des quantificateurs.",
+      "inputs": {
+        "Ouvre": 2
+      },
+      "outputs": [
+        [],
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E05",
+      "name": "Négation explicite et monde ouvert",
+      "condition": "Deux sources de preuve, niées séparément.",
+      "inputs": {
+        "Pos": 1,
+        "Neg": 1
+      },
+      "outputs": [
+        [
+          "x"
+        ],
+        [
+          "x"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E06",
+      "name": "Implication, équivalence et nécessité",
+      "condition": "Nécessité relative aux mondes accessibles fournis.",
+      "inputs": {
+        "P": 1,
+        "Q": 1,
+        "Acc": 2
+      },
+      "outputs": [
+        [],
+        [],
+        [
+          "w"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "F08",
+      "name": "Paraconsistance locale",
+      "condition": "Restreindre les règles à la propagation des soutiens explicites. La paire de bits seule ne fixe pas la logique.",
+      "inputs": {
+        "Pos": 1,
+        "Neg": 1
+      },
+      "outputs": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "G03",
+      "name": "Différence et intersection de descriptions",
+      "condition": "Différence et intersection à schéma égal.",
+      "inputs": {
+        "A": 1,
+        "B": 1
+      },
+      "outputs": [
+        [
+          "x"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "H05",
+      "name": "Contacts et positions relatives",
+      "condition": "Coordonnées relatives et convention de contact.",
+      "inputs": {
+        "Occupe": 2,
+        "Voisin": 2
+      },
+      "outputs": [
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "H07",
+      "name": "Inclusion, chevauchement et frontières",
+      "condition": "Déclarer le traitement de la frontière.",
+      "inputs": {
+        "A": 1,
+        "B": 1,
+        "Voisin": 2
+      },
+      "outputs": [
+        [],
+        [],
+        [
+          "x"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "I01",
+      "name": "Ordre et antériorité",
+      "condition": "Passé et relation de précédence déjà représentés.",
+      "inputs": {
+        "Contact": 1,
+        "Avant": 2
+      },
+      "outputs": [
+        [
+          "m",
+          "o"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "I04",
+      "name": "Durées et intervalles qualitatifs",
+      "condition": "Comparer les extrémités selon l’ordre fourni.",
+      "inputs": {
+        "Avant": 2
+      },
+      "outputs": [
+        [
+          "b",
+          "c",
+          "d",
+          "a"
+        ],
+        [
+          "b",
+          "c",
+          "d",
+          "a"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "I07",
+      "name": "Ordre partiel et indépendance d’événements",
+      "condition": "Comparer les deux ordres et toute sortie pertinente encodée dans les états.",
+      "inputs": {
+        "A": 2,
+        "B": 2
+      },
+      "outputs": [
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "J03",
+      "name": "Effets dépendants du rôle",
+      "condition": "Conserver les rôles avant le changement.",
+      "inputs": {
+        "Rôle": 3,
+        "Départ": 1,
+        "Transition": 4
+      },
+      "outputs": [
+        [
+          "o",
+          "a",
+          "g",
+          "t"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "K01",
+      "name": "Ensemble de mondes compatibles",
+      "condition": "Restreindre une relation de mondes candidats fournie, sans en fabriquer de nouveaux.",
+      "inputs": {
+        "Modèle": 1,
+        "Observé": 2,
+        "Défini": 2,
+        "Permis": 3
+      },
+      "outputs": [
+        [
+          "m"
+        ]
+      ],
+      "diagnostic": {
+        "checked": 8,
+        "example": {
+          "present": [
+            "Modèle",
+            "Observé",
+            "Défini"
+          ],
+          "original": [
+            false
+          ],
+          "normalized": [
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "K02",
+      "name": "Prévision manquante",
+      "condition": "Séparer inconnu, réfuté et non modélisé.",
+      "inputs": {
+        "Observé": 2,
+        "Défini": 2,
+        "Permis": 3
+      },
+      "outputs": [
+        [
+          "e",
+          "v",
+          "m"
+        ],
+        [
+          "e",
+          "v",
+          "m"
+        ]
+      ],
+      "diagnostic": {
+        "checked": 4,
+        "example": {
+          "present": [
+            "Observé",
+            "Défini"
+          ],
+          "original": [
+            false,
+            true
+          ],
+          "normalized": [
+            true,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "K03",
+      "name": "Action commune à plusieurs mondes",
+      "condition": "Domaine de mondes non vide et résultats admissibles.",
+      "inputs": {
+        "B": 1,
+        "T": 3,
+        "G": 1
+      },
+      "outputs": [
+        [
+          "a"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "L01",
+      "name": "Comparer des explications proposées",
+      "condition": "Ordre de préférence donné sur les explications fournies.",
+      "inputs": {
+        "Modèle": 1,
+        "Observé": 2,
+        "Défini": 2,
+        "Permis": 3,
+        "Mieux": 2
+      },
+      "outputs": [
+        [
+          "m"
+        ]
+      ],
+      "diagnostic": {
+        "checked": 16,
+        "example": {
+          "present": [
+            "Modèle",
+            "Observé",
+            "Défini"
+          ],
+          "original": [
+            false
+          ],
+          "normalized": [
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "M02",
+      "name": "Exemples positifs et contre-exemples",
+      "condition": "Paires d’exemples positifs et négatifs fournies.",
+      "inputs": {
+        "Pos": 1,
+        "Neg": 1,
+        "MêmeContexte": 2,
+        "MêmeFacteur": 2
+      },
+      "outputs": [
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "M04",
+      "name": "Domaine de validité",
+      "condition": "Déclarer le domaine couvert et les exceptions.",
+      "inputs": {
+        "Domaine": 1,
+        "Condition": 1,
+        "Conclusion": 1
+      },
+      "outputs": [
+        [
+          "x"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "P03",
+      "name": "Créer des sous-buts nécessaires",
+      "condition": "Préimage puis vérification d’une condition commune à tous les producteurs admis.",
+      "inputs": {
+        "T": 3,
+        "G": 1,
+        "Besoin": 1
+      },
+      "outputs": [
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "Q01",
+      "name": "Unifier des valeurs liées",
+      "condition": "Égalités imposées entre valeurs déjà liées.",
+      "inputs": {
+        "Affecte": 2
+      },
+      "outputs": [
+        [
+          "x",
+          "u",
+          "y",
+          "v"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "R01",
+      "name": "Régression de buts positifs",
+      "condition": "Préimage existentielle sur transition connue. Tester aussi les suppressions.",
+      "inputs": {
+        "T": 3,
+        "G": 1
+      },
+      "outputs": [
+        [
+          "s",
+          "a"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "S01",
+      "name": "Composer plusieurs effets",
+      "condition": "Conserver les conditions intermédiaires nécessaires.",
+      "inputs": {
+        "T1": 2,
+        "Garde": 1,
+        "T2": 2
+      },
+      "outputs": [
+        [
+          "s",
+          "u"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "U03",
+      "name": "Préconditions et applicabilité",
+      "condition": "Vérifier arguments et gardes de l’appel.",
+      "inputs": {
+        "Appel": 1,
+        "Requis": 2,
+        "Fourni": 2
+      },
+      "outputs": [
+        [
+          "p"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "U04",
+      "name": "Concurrence entre procédures",
+      "condition": "Garder les concurrents non départagés à priorité donnée.",
+      "inputs": {
+        "Appel": 1,
+        "Requis": 2,
+        "Fourni": 2,
+        "Modèle": 1,
+        "Observé": 2,
+        "Défini": 2,
+        "Permis": 3,
+        "Mieux": 2
+      },
+      "outputs": [
+        [
+          "m"
+        ]
+      ],
+      "diagnostic": {
+        "checked": 128,
+        "example": {
+          "present": [
+            "Appel",
+            "Modèle",
+            "Observé",
+            "Défini"
+          ],
+          "original": [
+            false
+          ],
+          "normalized": [
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "U07",
+      "name": "Macros hiérarchiques avec effets garantis",
+      "condition": "Vérifier les gardes aux états intermédiaires.",
+      "inputs": {
+        "T1": 2,
+        "Garde": 1,
+        "T2": 3,
+        "G": 1
+      },
+      "outputs": [
+        [
+          "s",
+          "a"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "V02",
+      "name": "Comparer plusieurs modèles sur le même retour",
+      "condition": "Comparer les prédictions sur les mêmes retours.",
+      "inputs": {
+        "Modèle": 1,
+        "Observé": 2,
+        "Défini": 2,
+        "Permis": 3
+      },
+      "outputs": [
+        [
+          "m"
+        ],
+        [
+          "n"
+        ],
+        [
+          "m",
+          "n",
+          "e",
+          "v"
+        ]
+      ],
+      "diagnostic": {
+        "checked": 8,
+        "example": {
+          "present": [
+            "Modèle",
+            "Observé",
+            "Défini"
+          ],
+          "original": [
+            false,
+            false,
+            false
+          ],
+          "normalized": [
+            true,
+            true,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "V07",
+      "name": "Détecter que toute la famille est fausse",
+      "condition": "Chaque candidat de la famille donnée échoue quelque part.",
+      "inputs": {
+        "Modèle": 1,
+        "Observé": 2,
+        "Défini": 2,
+        "Permis": 3
+      },
+      "outputs": [
+        []
+      ],
+      "diagnostic": {
+        "checked": 8,
+        "example": {
+          "present": [
+            "Modèle",
+            "Observé",
+            "Défini"
+          ],
+          "original": [
+            true
+          ],
+          "normalized": [
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "Y04",
+      "name": "Logique épistémique dynamique",
+      "condition": "Mise à jour sur des relations d’accès et événements explicitement fournis.",
+      "inputs": {
+        "Acc": 2,
+        "P": 1
+      },
+      "outputs": [
+        [
+          "w",
+          "v"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E2-04",
+      "name": "Accessibilité entre mondes",
+      "condition": "Restreindre la nécessité aux mondes accessibles.",
+      "inputs": {
+        "Acc": 2,
+        "P": 1
+      },
+      "outputs": [
+        [
+          "w"
+        ],
+        [
+          "w"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E2-08",
+      "name": "Connaissance distribuée",
+      "condition": "Croiser les mondes permis par chaque vue.",
+      "inputs": {
+        "Acc1": 2,
+        "Acc2": 2,
+        "P": 1
+      },
+      "outputs": [
+        [
+          "w"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E3-07",
+      "name": "Résiduation de relations",
+      "condition": "Maximalité par inclusion sous la composition.",
+      "inputs": {
+        "R": 2,
+        "S": 2
+      },
+      "outputs": [
+        [
+          "y",
+          "z"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E4-05",
+      "name": "Révision contre mise à jour du monde",
+      "condition": "Séparer sélection du passé et changement du monde.",
+      "inputs": {
+        "B": 1,
+        "P": 1,
+        "T": 2
+      },
+      "outputs": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E5-09",
+      "name": "Ordre des mises à jour simultanées",
+      "condition": "Utiliser le même instant de lecture pour la variante synchrone.",
+      "inputs": {
+        "A": 3,
+        "B": 3
+      },
+      "outputs": [
+        [
+          "x",
+          "y",
+          "u",
+          "v"
+        ],
+        [
+          "x",
+          "y",
+          "u",
+          "v"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E5-14",
+      "name": "Frontière des compromis",
+      "condition": "Éliminer les options strictement dominées.",
+      "inputs": {
+        "C": 1,
+        "Gain1": 2,
+        "Gain2": 2
+      },
+      "outputs": [
+        [
+          "m"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E6-04",
+      "name": "Compatibilité de composition",
+      "condition": "Traduction des identités et des compositions.",
+      "inputs": {
+        "Fgf": 2,
+        "Ff": 2,
+        "Fg": 2,
+        "Fid": 2
+      },
+      "outputs": [
+        [],
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E6-12",
+      "name": "Cohérence d’un cycle de traductions",
+      "condition": "Accord des chemins sur le domaine commun.",
+      "inputs": {
+        "Commun": 1,
+        "AB": 2,
+        "BC": 2,
+        "AC": 2
+      },
+      "outputs": [
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E14-03",
+      "name": "Coupe globalement cohérente",
+      "condition": "Deux préfixes et le lien envoi-réception fournis. Retourner aussi les messages en transit.",
+      "inputs": {
+        "Reçu": 1,
+        "Envoyé": 1
+      },
+      "outputs": [
+        [],
+        [
+          "m"
+        ]
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E14-04",
+      "name": "Terminaison répartie",
+      "condition": "Test de passivité globale sur une coupe certifiée, sans tâches spontanées.",
+      "inputs": {
+        "Actif": 1,
+        "EnTransit": 1
+      },
+      "outputs": [
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E14-12",
+      "name": "Conservation d’un invariant après fusion",
+      "condition": "Graphe de fusion et invariant fournis, chercher une violation.",
+      "inputs": {
+        "I": 1,
+        "Fusion": 3
+      },
+      "outputs": [
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E15-13",
+      "name": "Approximation → transfert d’un verdict",
+      "condition": "Distinguer approximations hautes et basses.",
+      "inputs": {
+        "Réel": 1,
+        "Haut": 1,
+        "Danger": 1
+      },
+      "outputs": [
+        [],
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E21-01",
+      "name": "Bonne définition sur un quotient",
+      "condition": "Vérifier l’indépendance du représentant.",
+      "inputs": {
+        "C": 2,
+        "F": 2,
+        "D": 2
+      },
+      "outputs": [
+        []
+      ],
+      "diagnostic": null
+    },
+    {
+      "id": "E25-03",
+      "name": "Extraire un calcul relationnel depuis des témoins",
+      "condition": "Éliminer les objets intermédiaires des triplets étiquetés.",
+      "inputs": {
+        "R": 3
+      },
+      "outputs": [
+        [
+          "i",
+          "j",
+          "k"
+        ]
+      ],
+      "diagnostic": null
+    }
+  ]
+}
