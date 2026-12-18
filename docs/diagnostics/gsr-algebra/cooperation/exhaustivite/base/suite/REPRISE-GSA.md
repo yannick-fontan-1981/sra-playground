@@ -1,41 +1,42 @@
-# Reprendre GSA après B187
+# Reprendre GSA après B190
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gi01-logique-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/82231a1b886dcfc3b605742fd0bb843e9a3c5028/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gi01-plans-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/15edc243d23984861b96cf22d9a5c77bbb6b137f/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B185 · Obligations](B185.md) | `024864485600d1605564c96d2e151bf6f919a897` |
-| [B186 · Constructions et juges](B186.md) | `ed0223e89ebb36669206bbbfce94cc06c49fb71f` |
-| [B187 · Preuves et suivi](B187.md) | `25faf034c232f1532d3991d4fc65dc31cfa8f84d` |
+| [B188 · Obligations](B188.md) | `78081bd9af3faa4337f32cc47b5185fa6690ebe7` |
+| [B189 · Constructions et juges](B189.md) | `52daa32256c556a11ac48af677be5d0052b584d9` |
+| [B190 · Preuves et suivi](B190.md) | `077290ebe6cbdf7e640067d4a59cf9b48e27318d` |
 
-Le commit documentaire suit ces trois SHA. Le reçu identifie les 80 commandes de régression à B186 et les deux contrôles finaux à B187. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu identifie les 84 commandes de régression à B189 et les deux contrôles finaux à B190. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-GI01 a 31 contrats fermés sur 46. Les 194 fermetures depuis B130 conservent le minimum commun {E07, S, C} parmi les sous-ensembles de B103. La nécessité de S pour restituer des modèles explicites dépend du codage de sortie.
+GI01 atteint 46 sur 46. Les 163 contrats internes et 46 contrats avec apports sont fermés depuis B130. Le minimum commun {E07, S, C} parmi les sous-ensembles de B103 vaut déjà pour les seuls contrats internes. Il dépend notamment de la restitution explicite des concepts.
 
-Dix-neuf demandes suivies. Projection segmentée de 23 prompts pour les 202 contrats restants. Le temps du réexamen historique et des preuves globales reste inconnu.
+Vingt demandes suivies. Projection de 21 prompts pour les 187 contrats ouverts. La durée du réexamen historique et des preuves globales reste inconnue.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan 25faf034c232f1532d3991d4fc65dc31cfa8f84d.
+Dernier commit de recherche avant le bilan 077290ebe6cbdf7e640067d4a59cf9b48e27318d.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B187.md, GI01 dans INDEX-B104.md et gi01-matrice.json.
-443 capacités, 47 traductions historiques et 194 fermetures ultérieures.
-202 ouvertes dont 15 GI01 et 187 GA. 15 groupes et 48 profils actifs sur 31 et 69.
-GA04 et GI02 à GI16 sont fermés. La matrice B119–B124 est historique.
-Lance B188 à B190 si libres sur les 15 dernières fiches GI01
-H03 K04 P01 P09 R03 R04 R06 S07 S10 V06 V08 Y01 Y02 Y06 E14-05.
-Réutilise les constructions GI02, B179 à B181, B183 et B186, notamment les
-chemins, correspondances, modèles et expériences. Réévalue ensuite la cadence GA.
+lis REPRISE-GSA.md, ETA.md, B103.md, B190.md et GA05 dans INDEX-B104.md.
+443 capacités, 47 traductions historiques et 209 fermetures ultérieures.
+187 ouvertes toutes GA. 14 groupes et 47 profils actifs sur 31 et 69.
+GA04 et GI01 à GI16 sont fermés dans le cadre annoncé.
+Lance B191 à B193 si libres sur les 13 fiches de GA05 (lecture des observations)
+B01 B02 B03 B04 B06 B07 B08 B09 S02 S08 T05 X01 X09.
+Distingue acquisition et calcul sur les données reçues. Aucun résultat caché
+dans la lecture, la segmentation, le choix de grille ou le codage des traces.
+Réutilise les clôtures internes et les interfaces déjà démontrées pour GA.
 Fige les contrats depuis l’inventaire, les voies B3 et les sources.
 Prouve les deux sens, la terminaison, les coûts et la nécessité à codage constant.
 Juges indépendants et contre-exemples. Aucun calcul décisif dans l’hôte.
 Garde ouverts les fragments et budgets coupés.
-Ajoute une ligne GI dans suivi-prompts.json même sans fermeture. Exécute
+Ajoute une ligne GA dans suivi-prompts.json même sans fermeture. Exécute
 node consolidation.mjs et node eta.mjs. Révise le débit GI et GA, sans additionner
 les scénarios alternatifs ni annoncer le minimum universel sur des preuves locales.
 Aucun changement du joueur, campagne de jeux, fusion sur main ou déploiement.
