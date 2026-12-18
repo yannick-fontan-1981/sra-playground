@@ -1,0 +1,4 @@
+# Reprise R02a
+Branche docs/gsa-bibliography, base 55c886af56edeea7252b6321cb7f054182ea6287. R01b: six notices vérifiées, quatre extraits primaires, P01 preuve proposée, P02/P03 partielles. Aucun test ni preuve globale.
+## Prompt autonome
+Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography. Vérifie tête et AGENTS.md. Lis docs/diagnostics/gsa-bibliography/{README,BIBLIOGRAPHY,EQUIVALENCES,RESEARCH-GAPS}.md et B103/B25-B26/B27 sur la base scientifique. R02a: maximum trois références primaires, relire Tärnlund 1977 (arité et restrictions), Apt-Blair-Walker 1988 (stratification), puis un travail sur fonctions et négation stratifiée. Vérifie P02/P03 et construis un contre-exemple aux traductions trop larges. Distingue coûts et preuves, consigne les limites. Modifie uniquement les documents de la branche, pousse et vérifie SHA et diff. Aucun moteur, main ou site. Bilan et prompt suivant.
