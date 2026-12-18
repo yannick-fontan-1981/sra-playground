@@ -1,0 +1,358 @@
+{
+  "branch": "feat/gsa-world-models",
+  "testedCommit": "2325527b38cb5af3c6335a51e8d606ea37b872f6",
+  "sourceSha256LF": {
+    "../../../../../../../src/logos-engine/kernel.ts": "a36daaa02f837cc0248c7c1b5a064bf8851850ef2d4714668f45680e20db3167",
+    "../../../INVENTAIRE.md": "15a12d90fd0a351a159ac9d1f6e9c72900e42d4b695724b92175a5d09a847482",
+    "../../E2.md": "8c28712669ea735903779ecf1aa24eb4db478564450a30e62074794876334635",
+    "../../E5.md": "03436d805e8e1e13289973de54da245bbc7a20302e01782fd85d580037a662fb",
+    "../../E8.md": "30509d54aa1d1b5d6194ba02a3c8e4fc79068bca21b886de48c3f746b7a71efb",
+    "../OPERATIONS.md": "ca36a34da38bdea88e918ac327bf4e6ebcf5be51a939a16be97b2bbe3522f51e",
+    "../voies.txt": "6bad88ec31c0ba880d9d069a94531e7fbe34ad1676daba66bfb6f11764a3b59e",
+    "B143.md": "f6d0e4704f29933fa9a4d4e9b004e30ffa7d716aa6d25b837596a0661f952d49",
+    "B144.md": "ec51a3a73e043dd33d05515bd17418b53ca61c752e0a877142ef5af393e4b81a",
+    "B145.md": "0b1f3f385766caddec9dc2160f52473f0f24cf0d1fbd6abe9d78b4a7ac513c70",
+    "INDEX-B104.md": "7ad60a1f4f71872658d4a5290b3994f8670d0853aeca72e81620e28cf049a4cf",
+    "archive.mjs": "c9e642891a462e957650b83fc8327a5788670b2e00769f5a715b1f2e5786bd45",
+    "binaire.mjs": "ed83f8595ba36ff3fa58b00323a064a322ab820a89ce0127516b83e475e449a5",
+    "cardinalites.mjs": "4421ac21286521ad0852e3d8d3784f3d25d580ea4d1fb35f4035b93084bca3fb",
+    "comptes-ga01.mjs": "2705fbd31f65d68b9a64b6ec46120c155c3f4250ad291f28afa095df1a155f30",
+    "consolidation.mjs": "ccad49db1c136a85101e14ce433addf9729ddf5c638bba72b297ff613d1d2b56",
+    "controle-comptes-ga01.mjs": "37daeaab1306e96d61d2bd7df484a12cb7c4578129eb2f4d27060e1b6a4118e3",
+    "controle-tables-ga01.mjs": "84687a4601c17c8d0d5408277157a8734f6882dd2ee1d15fd197b0992a873639",
+    "eta.mjs": "5da88d289aee3f2ed778aa486442b27623f576715de3333280d8ae59c6bf7b42",
+    "numeration.mjs": "786b7c3f40266a86b4244c662d068ac496112815298cfe8c06c466466bc98330",
+    "ratios-binaires.mjs": "c313a3fa26f930e69f7bf30219569f3ec3131c0a8951f3729176ad915f8fc6c2",
+    "residus-ga01.mjs": "65b40fa665efe0e0aa6f2de60afb11a8dd00d18f03f99650c05b7c25d2891251",
+    "strates.mjs": "6b21ca69c1f8b6635aadcecb8e11987513f86c52f74c53b968ce70520e0b5d57",
+    "suivi-prompts.json": "7157e8cad60b4eefdc9252d598e865e5b7dc5aac88cabb2d310d1ec304e5d3bf",
+    "tables-ga01.mjs": "da4476c3d4f803fe6cee59ce2f6f6eb6181ad8839bffe261edce207f1e2bbc75",
+    "termes.mjs": "1baaea6f0fd6f59606c086fe8755404b1a60c2680bdaa6e4d416b00a7a6e3481",
+    "unites-ga01.mjs": "a25ab662937e0b1c4fd27cd17a284589c4680001d4034ccfc57f6cf7ecd0e25d"
+  },
+  "regressionCommit": "1ef0eb507b03403dedf384d6c5c07908ee67a5b9",
+  "regressions": [
+    {
+      "node": "v20.15.0",
+      "command": "node cas-fixes.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node circuit-test.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node comptage.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node consolidation.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-abduction.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-affectation.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-archives.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-b139.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-chemins-gi02.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-comptes-ga01.mjs",
+      "exitCode": 0,
+      "result": {
+        "registers": 82,
+        "logos": 0,
+        "profiles": 259,
+        "cycles": 12,
+        "modules": 12,
+        "signedWords": 252,
+        "retraction": true
+      }
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-contextes.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-contraste-certifie.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-domaine-contrat.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-domaine.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-extremes.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-fenetre.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-gi01-recherche.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-gi01.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-gi03.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-numeration.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-predicat.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-prefixe.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-ratios.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-receptions.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-regles-gi02.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-tables-ga01.mjs",
+      "exitCode": 0,
+      "result": {
+        "unitGraphs": 10,
+        "unitQueries": 90,
+        "conversions": 55,
+        "conflicts": 13,
+        "games": 85,
+        "laws": 86,
+        "rectangularLaws": 2
+      }
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-comptes-ga01.mjs --logos",
+      "exitCode": 0,
+      "result": {
+        "registers": 82,
+        "logos": 738,
+        "profiles": 259,
+        "cycles": 12,
+        "modules": 12,
+        "signedWords": 252,
+        "retraction": true
+      }
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node rapports.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-archives.mjs --sic",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-chemins-gi02.mjs --sic",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-contraste-certifie.mjs --sic",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-fenetre.mjs --sic",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-prefixe.mjs --sic",
+      "exitCode": 0
+    }
+  ],
+  "finalChecks": [
+    {
+      "node": "v20.15.0",
+      "command": "node consolidation.mjs",
+      "exitCode": 0,
+      "result": {
+        "historicalB104": 396,
+        "translated": 47,
+        "subsequentlyClosed": 18,
+        "remaining": 378
+      }
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node eta.mjs",
+      "exitCode": 0,
+      "result": {
+        "counts": {
+          "catalogue": 443,
+          "historical": 47,
+          "initial": 396,
+          "groups": 31,
+          "profiles": 69
+        },
+        "sufficiency": {
+          "prompts": 5,
+          "netClosed": 18,
+          "remaining": 378,
+          "byGroup": {
+            "GI02": {
+              "initial": 24,
+              "remaining": 16,
+              "closed": [
+                "E07",
+                "E09",
+                "H01",
+                "P04",
+                "R02",
+                "R10",
+                "X06",
+                "E23-01"
+              ]
+            },
+            "GI03": {
+              "initial": 20,
+              "remaining": 17,
+              "closed": [
+                "D03",
+                "I02",
+                "E16-10"
+              ]
+            },
+            "GA01": {
+              "initial": 60,
+              "remaining": 53,
+              "closed": [
+                "A08",
+                "G01",
+                "G04",
+                "G06",
+                "E2-10",
+                "E5-12",
+                "E8-03"
+              ]
+            }
+          },
+          "byScope": {
+            "GI": {
+              "prompts": 4,
+              "netClosed": 11,
+              "remaining": 152,
+              "projectedPrompts": 56
+            },
+            "GA": {
+              "prompts": 1,
+              "netClosed": 7,
+              "remaining": 226,
+              "projectedPrompts": 33
+            }
+          },
+          "mixedPrompts": 0,
+          "segmentedProjection": {
+            "prompts": 89,
+            "minutesAtTenEach": 890
+          },
+          "alternativeExtrapolations": {
+            "allPrompts": {
+              "prompts": 105,
+              "minutesAtTenEach": 1050
+            },
+            "lastPrompt": {
+              "prompts": 54,
+              "minutesAtTenEach": 540
+            }
+          },
+          "internal": 152,
+          "external": 226,
+          "profilesRemaining": 68,
+          "promptsAtObservedRate": 105,
+          "scenarios": [
+            {
+              "perPrompt": 1,
+              "mixed": 378,
+              "oneProfilePerPrompt": 378
+            },
+            {
+              "perPrompt": 3,
+              "mixed": 126,
+              "oneProfilePerPrompt": 155
+            },
+            {
+              "perPrompt": 6,
+              "mixed": 63,
+              "oneProfilePerPrompt": 102
+            }
+          ]
+        },
+        "minimum": {
+          "pending": [
+            "commonRepresentation",
+            "historicalScopeRechecked",
+            "generatorLowerBounds",
+            "smallerAlternativesExcluded",
+            "integralTranslations"
+          ],
+          "status": "open"
+        }
+      }
+    }
+  ]
+}

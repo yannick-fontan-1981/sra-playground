@@ -95,6 +95,7 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 - [B119 à B124 · Consolidation des 46 contrats GI01](B124.md). [Audit et matrice](B119.md), trois constructions uniformes avec [E07 seul](B120-B122.md), une [recherche booléenne E07 + S](B123-RECHERCHE.md) et les [limites relatives](B123.md). Quatre contrats formels démontrés, cinq fragments directement exercés et quatre applications conditionnelles ; aucune promotion automatique des 47 traductions historiques.
 
 - [B140 · Contrats GI02](B140.md), [B141 · Règles et chemins](B141.md), [B142 · Huit fermetures et borne collective](B142.md). [Contrôles](gi02-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
+- [B143 · Mesures GA01](B143.md), [B144 · Réductions numériques](B144.md), [B145 · Sept fermetures et minimum relatif](B145.md). [Contrôles](ga01-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B137 · Contrats intégraux](B137.md), [B138 · Archive et preuves uniformes](B138.md), [B139 · Trois fermetures et minimum relatif](B139.md). [Reçu](archives-resultats.json) et [calibration](ETA.md).
 - [B134 · Fenêtres et preuve de nécessité relative](B134.md), [B135 · Réceptions distribuées](B135.md), [B136 · Facteurs contrôlés](B136.md). [Estimation en prompts](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B131 · Garde Q02 et populations vides](B131.md), [B132 · Preuve et circuit L03](B132.md), [B133 · Vingt projections GI03 et préfixes](B133.md). [Bilan et prompt de reprise](REPRISE-GSA.md).
@@ -209,8 +210,11 @@ node controle-archives.mjs
 node controle-b139.mjs
 node controle-regles-gi02.mjs
 node controle-chemins-gi02.mjs
+node controle-comptes-ga01.mjs
+node controle-tables-ga01.mjs
 # Sous Node 24 avec le lecteur natif
 node controle-chemins-gi02.mjs --sic
+node controle-comptes-ga01.mjs --logos
 node eta.mjs
 ~~~
 
