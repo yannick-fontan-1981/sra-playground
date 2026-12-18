@@ -1,0 +1,10 @@
+{
+  "prompts": [
+    {
+      "lots": "B245–B247",
+      "proof": "B247.md",
+      "validated": ["K01", "K02", "L01", "U04", "V02", "V07"],
+      "reopened": []
+    }
+  ]
+}
