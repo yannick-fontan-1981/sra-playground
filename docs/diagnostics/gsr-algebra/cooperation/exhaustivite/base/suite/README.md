@@ -125,6 +125,7 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 - [B224 · Dix contrats GA02](B224.md), [B225 · Analyse et calcul continu](B225.md), [B226 · Verdicts](B226.md). [Contrôles](ga02-analyse-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B227 · Dix contrats GA02](B227.md), [B228 · Géométrie et déformations](B228.md), [B229 · Verdicts](B229.md). [Contrôles](ga02-geometrie-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B230 · Douze contrats GA02](B230.md), [B231 · Optimisation et dynamique](B231.md), [B232 · Fermeture de GA02](B232.md). [Contrôles](ga02-dynamiques-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
+- [B233 · Dix obligations GA03](B233.md), [B234 · Représentation, réécriture et preuves](B234.md), [B235 · Verdicts et minimum relatif](B235.md). [Contrôles](ga03-preuves-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B137 · Contrats intégraux](B137.md), [B138 · Archive et preuves uniformes](B138.md), [B139 · Trois fermetures et minimum relatif](B139.md). [Reçu](archives-resultats.json) et [calibration](ETA.md).
 - [B134 · Fenêtres et preuve de nécessité relative](B134.md), [B135 · Réceptions distribuées](B135.md), [B136 · Facteurs contrôlés](B136.md). [Estimation en prompts](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B131 · Garde Q02 et populations vides](B131.md), [B132 · Preuve et circuit L03](B132.md), [B133 · Vingt projections GI03 et préfixes](B133.md). [Bilan et prompt de reprise](REPRISE-GSA.md).
@@ -340,6 +341,11 @@ node controle-dualite-ga02.mjs
 node controle-bornage-ga02.mjs
 node controle-phases-ga02.mjs
 node controle-trajectoires-ga02.mjs
+node controle-reseaux-ga03.mjs
+node controle-noyau-ga03.mjs
+node controle-types-ga03.mjs
+node controle-fractions-ga03.mjs
+node controle-necessite-ga03.mjs
 # Sous Node 24 avec le lecteur natif
 node controle-chemins-gi02.mjs --sic
 node controle-comptes-ga01.mjs --logos
