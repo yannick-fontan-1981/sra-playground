@@ -1,2 +1,5 @@
 # Antériorités
 Van Emden–Kowalski (1976) menace la nouveauté de E07 comme opérateur de clôture et de son association aux termes. Tärnlund (1977) menace la revendication de calculabilité universelle, mais son constructeur exact reste à vérifier. Apt et al. (1988) est la piste directe pour C; Van Gelder (1993) étudie une négation plus générale que C. Immerman–Vardi montrent que l'ordre fourni change l'expressivité des logiques finies. Ne pas confondre FO(LFP) et Datalog positif. Le concurrent prioritaire est Datalog stratifié fini suivi de Horn positif à successeur. Voir BIBLIOGRAPHY.md.
+
+## R02a
+Apt et al. définition 3 p.96 établit directement l'antériorité E07+C. Przymusinski 1988 élargit la sémantique à la stratification locale; GSA impose une discipline opérationnelle plus restrictive. Tärnlund confirme un seul symbole fonctionnel dans le résumé, pas son arité. Le triplet est un fragment candidat de programmation logique stratifiée; aucune identité historique exacte de la discipline de phases n'est attestée.
