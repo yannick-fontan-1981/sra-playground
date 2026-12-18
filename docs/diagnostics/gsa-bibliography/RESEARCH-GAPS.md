@@ -1,0 +1,2 @@
+# Obligations
+G1 représentation commune des 443 et distinction des apports externes; G2 nécessité à encodage et sortie constants; G3 alternatives et coût de primitives; G4 traductions avec fonctions et négation sous mêmes contrats; G5 préservation des preuves positives et certificats d'absence; G6 coûts bit/terme, données/programme, mémoire et sortie; G7 acquisition autonome sur capacités inédites. Relecture mathématique avancée de P01–P03, des séparations et des bornes de coût avant publication. Pas de tests exécutés dans ce lot documentaire.
