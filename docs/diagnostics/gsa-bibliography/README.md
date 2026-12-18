@@ -1,0 +1,2 @@
+# GSA-BIB — R01b
+Base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Lecture B103, B244, B259, B25–26, B27 et strates.mjs au lot précédent. 443 contrats locaux (396 + 47), pas de preuve globale. E07 est syntaxiquement le fragment positif sûr de Datalog sous conventions communes; S et C correspondent à des restrictions classiques de construction et négation. Voir les neuf documents associés. Six références identifiées, quatre extraits primaires consultés, aucune lecture intégrale attestée. Verdict révisable.
