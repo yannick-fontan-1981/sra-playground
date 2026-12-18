@@ -6,8 +6,7 @@ import {build} from './requetes.mjs'
 import {words} from '../../passe-3/invention.mjs'
 
 export const queue=JSON.parse(readFileSync(new URL('historique-b244.json',import.meta.url),'utf8'))
-export function checker(ids,normalized=false){
-  const formulas=build(normalized)
+export function checker(ids,normalized=false,formulas=build(normalized)){
   const {arities,outputs,run,positiveRun}=compile(ids.flatMap(id=>formulas[id]))
   const columns=ids.flatMap(id=>queue.inventory.find(x=>x.id===id).outputs)
   assert.deepEqual(outputs.map(x=>x.vars),columns)
