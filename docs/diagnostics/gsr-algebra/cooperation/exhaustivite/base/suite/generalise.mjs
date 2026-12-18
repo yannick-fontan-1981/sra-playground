@@ -20,16 +20,30 @@ const solve=program([[...compare,
   'Skip x j,Skip x i,Next i j,Apart x j',
   'Name x i,Same x i,First i',
   'Name x j,Skip x i,Next i j,Same x j',
-  'Keep x y f,Visit x y,Similar x y,Fun x f',
+  'Keep x y f,Visit x y,Similar x y,Rigid x f',
   'Child x y p a b,Keep x y f,Edge x p a,Edge y p b',
-  'Hole x y a b,Visit x y,Apart x y,Name x a,Name y b'
+  // Un désaccord dans un descendant ne remplace pas le constructeur courant.
+  'Hole x y a b,Visit x y,Fun x f,Fun y g,Different f g,Name x a,Name y b',
+  'Hole x y a b,Visit x y,Symbolic x,Similar x y,Name x a,Name y b'
 ]])
 
 export function generalize(left,right){
   const {Fun,Var,Bind,Edge,Root,Next}=positions(left,right)
   if(Var.length||Bind.length)throw Error('termes clos requis')
+  return solveGeneralization({Fun,Edge,Root,Next})
+}
+
+// Les variables des deux exemples ouverts sont des feuilles syntaxiques.
+// La troisième colonne de leur étiquette les distingue des constantes.
+export function generalizeOpen(left,right){
+  const {Fun,Var,Bind,Edge,Root,Next}=positions(left,right)
+  if(Bind.length)throw Error('termes libres requis')
+  const leaves=Var.map(([x,v])=>[x,JSON.stringify([v,0,'var'])])
+  return solveGeneralization({Rigid:Fun,Symbolic:Var.map(([x])=>[x]),Fun:[...Fun,...leaves],Edge,Root,Next})
+}
+function solveGeneralization({Fun,Edge,Root,Next,Rigid=Fun,Symbolic=[]}){
   const root=Root.map(r=>r[1])
-  const p=solve({Fun,Edge,Next,...slots(Fun),First:[[0]],RootPair:[root],
+  const p=solve({Rigid,Symbolic,Fun,Edge,Next,...slots(Fun),First:[[0]],RootPair:[root],
     Different:different(Fun.map(r=>r[1]))})
   return {root,keep:p('Keep'),children:p('Child'),holes:p('Hole')}
 }
@@ -67,6 +81,11 @@ const replay=program([[...compare,
 ]])
 export function matchClosed(template,target){
   const {Fun,Var,Bind,Edge,Root,Next}=positions(template,target)
+  const {matched,bindings}=replayPositions({Fun,Var,Bind,Edge,Root,Next})
+  return {matched,bindings}
+}
+
+export function replayPositions({Fun,Var,Bind,Edge,Root,Next}){
   const root=Root.map(r=>r[1]),end=root[1]-1
   if(Bind.length||Var.some(([i])=>i>end))throw Error('cible close et motif libre requis')
   const proof=replay({Fun,Var,Edge,Next:Next.slice(0,end),...slots(Fun),
@@ -74,5 +93,5 @@ export function matchClosed(template,target){
     Distinct:different(Var.map(r=>r[1]))})
   const yes=!!proof('Yes').length,no=!!proof('No').length
   if(yes===no)throw Error('certificat manquant ou contradictoire')
-  return {matched:yes,bindings:proof('Binding')}
+  return {matched:yes,bindings:proof('Binding'),proof}
 }
