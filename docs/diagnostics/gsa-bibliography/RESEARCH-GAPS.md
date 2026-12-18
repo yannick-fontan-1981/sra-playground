@@ -6,3 +6,6 @@ G5 subdivisé: G5a choisir sémantique de preuve; G5b préserver instances et al
 
 ## R03b
 G5d: exactitude de révision par rapport au recalcul, cycles non fondés, incompatibilité des contextes, certificats d'absence versionnés, coût des supports. G7: distinguer changement de faits, hypothèses, règles et stratégie; tester acquisition et transfert de règle nouvelle. Aucune preuve de réduction complète TMS/ATMS.
+
+## R04a
+G7a: acquisition de règle déductive vs inductive; G7b: sélection d'expériences discriminantes; G7c: transfert hors distribution; G7d: révision de théorie et stratégie; G7e: comparaison avec Soar/EBG et coûts. Aucun audit des implémentations SIC/BCA/Inner Voice dans ce lot; comparaison aux objectifs seulement.
