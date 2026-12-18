@@ -9,3 +9,6 @@ La minimalité syntaxique de programmes universels est antérieure (1994/1996). 
 
 ## R03a
 La provenance des faits, les alternatives et les why/why-not ne sont pas nouvelles en elles-mêmes (confiance élevée). Une explication causale exige modèle/intervention; une justification de décision exige objectif, options et critère; une explication cognitive exige distinction croyance/observation et révision. Leur intégration et acquisition autonome dans les 443 contrats restent des pistes, pas une originalité établie.
+
+## R03b
+Révision des croyances, explications d'action, modules dialectiques et contextes multiples ont des antériorités directes (confiance élevée). Maintenance incrémentale positive également. Apprendre une règle nouvelle à partir d'observations n'est pas équivalent à maintenir les conséquences d'un programme fixé. Originalité de l'acquisition autonome et de la composition contractuelle reste indéterminée.
