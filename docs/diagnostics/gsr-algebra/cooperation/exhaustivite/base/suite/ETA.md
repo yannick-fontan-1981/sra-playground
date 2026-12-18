@@ -4,7 +4,7 @@
 
 ## Ce qu’on cherche à dater
 
-Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les quatorze demandes suivies ont fermé successivement 0, 0, 3, 8, 7, 8, 10, 13, 8, 16, 17, 16, 11 et 9 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md), [B142](B142.md), [B145](B145.md), [B148](B148.md), [B151](B151.md), [B154](B154.md), [B157](B157.md), [B160](B160.md), [B163](B163.md), [B166](B166.md), [B169](B169.md) et [B172](B172.md) fixent la portée exacte de ces résultats.
+Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les quinze demandes suivies ont fermé successivement 0, 0, 3, 8, 7, 8, 10, 13, 8, 16, 17, 16, 11, 9 et 3 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md), [B142](B142.md), [B145](B145.md), [B148](B148.md), [B151](B151.md), [B154](B154.md), [B157](B157.md), [B160](B160.md), [B163](B163.md), [B166](B166.md), [B169](B169.md), [B172](B172.md) et [B175](B175.md) fixent la portée exacte de ces résultats.
 
 Pour parler de **minimum**, fixer la représentation, les sorties, les conditions d’arrêt et le prix d’une primitive avant la comparaison. Sans restriction de vocabulaire, plusieurs opérations peuvent être réunies sous une unique instruction prenant un paramètre de sélection. Le nombre d’instructions perd alors son sens comme mesure de la complexité. B134 fournit un exemple concret. Exiger le fait Unknown change la borne alors que les observations sont identiques.
 
@@ -18,20 +18,20 @@ Il faut suivre séparément cinq obligations.
 
 Les 396 fiches restantes de B104 comprennent 163 contrats internes et 233 avec apports à spécifier. Les 69 profils regroupent des dépendances, ils ne sont pas 69 preuves suffisantes. Un contre-exemple à une représentation déclenche une révision et ne compte pas comme une traduction.
 
-## Sixième groupe fermé à B172
+## Septième groupe fermé à B175
 
-**31 prompts supplémentaires pour les 270 contrats ouverts** aux cadences observées, soit 5 h 10 à dix minutes par demande. Chaque quotient est arrondi au prompt supérieur.
+**31 prompts supplémentaires pour les 267 contrats ouverts** aux cadences observées, soit 5 h 10 à dix minutes par demande. Chaque quotient est arrondi au prompt supérieur.
 
 | Périmètre | Prompts suivis | Fermetures nettes | Reste | Projection |
 |---|---:|---:|---:|---:|
-| Interne GI | 9 | 80 | 83 | ⌈83 × 9 / 80⌉ = 10 |
+| Interne GI | 10 | 83 | 80 | ⌈80 × 10 / 83⌉ = 10 |
 | Apports GA | 5 | 46 | 187 | ⌈187 × 5 / 46⌉ = 21 |
 
-La projection segmentée passe de 32 à 31. Le rythme GA, qui représente 21 des 31 prompts, n’a pas été remesuré depuis B157. GI08 ne contient que trois fiches. Même si toutes sont fermées lors de la prochaine demande, la projection resterait à 21 + ⌈80 × 10 / 83⌉ = 31. Ce groupe porte précisément sur la mesure de la complétude relative.
+Les trois fermetures GI08 réduisent le reste et le débit moyen GI. Le quotient arrondi reste à 10. Le débit GA n’a pas été remesuré depuis B157. Les 15 fiches de GI09 à GI16 se répartissent en huit petits groupes. Les regrouper dans une demande permettrait de mutualiser les contrôles. Si les 15 fermaient, la projection deviendrait 21 + ⌈65 × 11 / 98⌉ = 29. Cette hypothèse ne compte pas dans le bilan.
 
-La cadence globale donne 270 × 14 / 126 = 30 prompts. Le dernier débit donne également 270 / 9 = 30 prompts. Ces scénarios alternatifs ne s’additionnent pas et ne fournissent aucune borne garantie.
+La cadence globale donne ⌈267 × 15 / 129⌉ = 32 prompts. Extrapoler uniquement les trois fiches du dernier groupe donnerait 89 prompts. Ces scénarios alternatifs ne s’additionnent pas. La taille des groupes affecte fortement le dernier indicateur.
 
-GA04, GI02, GI03, GI05, GI06 et GI07 sont fermés dans le cadre déclaré. 25 groupes sur 31 et 58 profils sur 69 gardent des questions ouvertes.
+GA04, GI02, GI03, GI05, GI06, GI07 et GI08 sont fermés dans le cadre déclaré. 24 groupes sur 31 et 57 profils sur 69 gardent des questions ouvertes.
 
 **ETA du minimum universel encore inconnue.** Aucune cadence ne mesure la révision des 47 traductions ni le travail sur le cadre commun et les bornes globales. Même avec un compteur de contrats à zéro, ces obligations restent à vérifier.
 
