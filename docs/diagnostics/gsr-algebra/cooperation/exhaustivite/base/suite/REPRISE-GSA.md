@@ -1,38 +1,36 @@
-# Reprendre GSA après B184
+# Reprendre GSA après B187
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gi01-identites-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/4fdf22c355a355de33a638fad24370bb13345415/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gi01-logique-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/82231a1b886dcfc3b605742fd0bb843e9a3c5028/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B182 · Obligations](B182.md) | `bd53dd7f603ada1e64368e457344fecc259d3f1b` |
-| [B183 · Constructions et juges](B183.md) | `8b4a1037481ae2b25cbb9cb433cf20332ed70925` |
-| [B184 · Preuves et suivi](B184.md) | `3e0e635f061691d58f658e2157348128b53628b1` |
+| [B185 · Obligations](B185.md) | `024864485600d1605564c96d2e151bf6f919a897` |
+| [B186 · Constructions et juges](B186.md) | `ed0223e89ebb36669206bbbfce94cc06c49fb71f` |
+| [B187 · Preuves et suivi](B187.md) | `25faf034c232f1532d3991d4fc65dc31cfa8f84d` |
 
-Le commit documentaire suit ces trois SHA. Le reçu identifie les 76 commandes de régression à B183 et les deux contrôles finaux à B184. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu identifie les 80 commandes de régression à B186 et les deux contrôles finaux à B187. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-GI01 a 15 contrats fermés sur 46. Les 178 fermetures depuis B130 conservent le minimum commun {E07, S, C} parmi les sous-ensembles de B103. La nécessité de S pour matérialiser les appariements ne s’étend pas aux familles compactes.
+GI01 a 31 contrats fermés sur 46. Les 194 fermetures depuis B130 conservent le minimum commun {E07, S, C} parmi les sous-ensembles de B103. La nécessité de S pour restituer des modèles explicites dépend du codage de sortie.
 
-Dix-huit demandes suivies. Projection segmentée de 25 prompts pour les 218 contrats restants. Le temps du réexamen historique et des preuves globales reste inconnu.
+Dix-neuf demandes suivies. Projection segmentée de 23 prompts pour les 202 contrats restants. Le temps du réexamen historique et des preuves globales reste inconnu.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan 3e0e635f061691d58f658e2157348128b53628b1.
+Dernier commit de recherche avant le bilan 25faf034c232f1532d3991d4fc65dc31cfa8f84d.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B184.md, GI01 dans INDEX-B104.md et gi01-matrice.json.
-443 capacités, 47 traductions historiques et 178 fermetures ultérieures.
-218 ouvertes dont 31 GI01 et 187 GA. 15 groupes et 48 profils actifs sur 31 et 69.
+lis REPRISE-GSA.md, ETA.md, B103.md, B187.md, GI01 dans INDEX-B104.md et gi01-matrice.json.
+443 capacités, 47 traductions historiques et 194 fermetures ultérieures.
+202 ouvertes dont 15 GI01 et 187 GA. 15 groupes et 48 profils actifs sur 31 et 69.
 GA04 et GI02 à GI16 sont fermés. La matrice B119–B124 est historique.
-Lance B185 à B187 si libres sur les 16 fiches GI01 de logique, modèles et concepts
-F06 G02 L03 L05 L08 M01 N04 Q06 X07 Z11 E2-01 E3-03 E3-04 E4-02 E25-02 E25-04.
-Réutilise B119 à B132, B174 et B180. Distingue inclusion et cardinalité,
-monotonie et négation, exemples et universalité, familles et simples témoins.
-Priorité à la fermeture intégrale, à la base minimale et à l’ETA en prompts.
-Les 15 autres fiches GI01 sont prévues pour la série suivante.
+Lance B188 à B190 si libres sur les 15 dernières fiches GI01
+H03 K04 P01 P09 R03 R04 R06 S07 S10 V06 V08 Y01 Y02 Y06 E14-05.
+Réutilise les constructions GI02, B179 à B181, B183 et B186, notamment les
+chemins, correspondances, modèles et expériences. Réévalue ensuite la cadence GA.
 Fige les contrats depuis l’inventaire, les voies B3 et les sources.
 Prouve les deux sens, la terminaison, les coûts et la nécessité à codage constant.
 Juges indépendants et contre-exemples. Aucun calcul décisif dans l’hôte.
