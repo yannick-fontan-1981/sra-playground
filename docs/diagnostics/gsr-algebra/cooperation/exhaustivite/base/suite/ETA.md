@@ -4,7 +4,7 @@
 
 ## Ce qu’on cherche à dater
 
-Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les trente-deux demandes suivies ont fermé successivement 0, 0, 3, 8, 7, 8, 10, 13, 8, 16, 17, 16, 11, 9, 3, 15, 19, 15, 16, 15, 13, 12, 11, 8, 9, 10, 11, 11, 11, 10, 10 et 10 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md), [B142](B142.md), [B145](B145.md), [B148](B148.md), [B151](B151.md), [B154](B154.md), [B157](B157.md), [B160](B160.md), [B163](B163.md), [B166](B166.md), [B169](B169.md), [B172](B172.md), [B175](B175.md), [B178](B178.md), [B181](B181.md), [B184](B184.md), [B187](B187.md), [B190](B190.md), [B193](B193.md), [B196](B196.md), [B199](B199.md), [B202](B202.md), [B205](B205.md), [B208](B208.md), [B211](B211.md), [B214](B214.md), [B217](B217.md), [B220](B220.md), [B223](B223.md) et [B226](B226.md) fixent la portée exacte de ces résultats.
+Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les trente-trois demandes suivies ont fermé successivement 0, 0, 3, 8, 7, 8, 10, 13, 8, 16, 17, 16, 11, 9, 3, 15, 19, 15, 16, 15, 13, 12, 11, 8, 9, 10, 11, 11, 11, 10, 10, 10 et 10 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md), [B142](B142.md), [B145](B145.md), [B148](B148.md), [B151](B151.md), [B154](B154.md), [B157](B157.md), [B160](B160.md), [B163](B163.md), [B166](B166.md), [B169](B169.md), [B172](B172.md), [B175](B175.md), [B178](B178.md), [B181](B181.md), [B184](B184.md), [B187](B187.md), [B190](B190.md), [B193](B193.md), [B196](B196.md), [B199](B199.md), [B202](B202.md), [B205](B205.md), [B208](B208.md), [B211](B211.md), [B214](B214.md), [B217](B217.md), [B220](B220.md), [B223](B223.md), [B226](B226.md) et [B229](B229.md) fixent la portée exacte de ces résultats.
 
 Pour parler de **minimum**, fixer la représentation, les sorties, les conditions d’arrêt et le prix d’une primitive avant la comparaison. Sans restriction de vocabulaire, plusieurs opérations peuvent être réunies sous une unique instruction prenant un paramètre de sélection. Le nombre d’instructions perd alors son sens comme mesure de la complexité. B134 fournit un exemple concret. Exiger le fait Unknown change la borne alors que les observations sont identiques.
 
@@ -18,20 +18,20 @@ Il faut suivre séparément cinq obligations.
 
 Les 396 fiches restantes de B104 comprennent 163 contrats internes et 233 avec apports à spécifier. Les 69 profils regroupent des dépendances, ils ne sont pas 69 preuves suffisantes. Un contre-exemple à une représentation déclenche une révision et ne compte pas comme une traduction.
 
-## Dix nouvelles fermetures GA02 à B226
+## Dix fermetures géométriques de GA02 à B229
 
-**7 prompts pour les 61 contrats ouverts** à la cadence des dix-sept demandes avec apports. À dix minutes par demande, la projection correspond à 1 h 10.
+**6 prompts pour les 51 contrats ouverts** à la cadence des dix-huit demandes avec apports. À dix minutes par demande, la projection correspond à une heure.
 
 | Périmètre | Demandes suivies | Fermetures nettes | Reste | Projection |
 |---|---:|---:|---:|---:|
 | Interne GI | 15 | 163 | 0 | 0 |
-| Apports GA | 17 | 172 | 61 | ⌈61 × 17 / 172⌉ = 7 |
+| Apports GA | 18 | 182 | 51 | ⌈51 × 18 / 182⌉ = 6 |
 
-Les dix-sept demandes GA ont fermé 7, 8, 10, 13, 8, 13, 12, 11, 8, 9, 10, 11, 11, 11, 10, 10 et 10 contrats, soit environ 10,12 par demande. La projection passe de 7,01 à 6,03 avant arrondi supérieur, donc de 8 à 7 demandes.
+Les dix-huit demandes GA ont fermé 7, 8, 10, 13, 8, 13, 12, 11, 8, 9, 10, 11, 11, 11, 10, 10, 10 et 10 contrats, soit environ 10,11 par demande. La projection passe de 6,03 à 5,04 avant arrondi supérieur, donc de 7 à 6 demandes.
 
-Les cadences extrêmes observées en GA donnent 5 et 9 prompts. La moyenne des 32 demandes GI et GA donne ⌈61 × 32 / 335⌉ = 6 prompts. La dernière étape seule donne ⌈61 / 10⌉ = 7 prompts. Ces scénarios sont alternatifs et dépendent de la difficulté des futures preuves.
+Les cadences extrêmes observées en GA donnent 4 et 8 prompts. La moyenne des 33 demandes GI et GA donne ⌈51 × 33 / 345⌉ = 5 prompts. La dernière étape seule donne ⌈51 / 10⌉ = 6 prompts. Ces scénarios sont alternatifs et dépendent de la difficulté des futures preuves.
 
-29 groupes fermés sur 31 et 10 profils encore actifs sur 69. GA02 compte 22 contrats ouverts sur 50 et GA03 en compte 39 sur 49. La reprise propose dix fiches GA02 sur la géométrie, la rigidité et les déformations.
+29 groupes fermés sur 31 et 10 profils encore actifs sur 69. GA02 compte 12 contrats ouverts sur 50 et GA03 en compte 39 sur 49. La reprise propose de regrouper les douze derniers contrats GA02, avec un bilan distinct des résultats en optimisation et en dynamique.
 
 **ETA du minimum universel encore inconnue.** Aucune cadence ne mesure la révision des 47 traductions ni le travail sur le cadre commun et les bornes globales. Même avec un compteur de contrats à zéro, ces obligations restent à vérifier.
 
