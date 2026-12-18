@@ -3,3 +3,6 @@ G1 représentation commune des 443 et distinction des apports externes; G2 néce
 
 ## R03a
 G5 subdivisé: G5a choisir sémantique de preuve; G5b préserver instances et alternatives; G5c certifier fermeture et version des absences; G5d révision après retrait/ajout; G5e distinguer provenance, causalité, décision et verbalisation; G5f mesurer coût et vérifier indépendamment. Bancs diamant, alternative tardive, cycle et monde ouvert proposés.
+
+## R03b
+G5d: exactitude de révision par rapport au recalcul, cycles non fondés, incompatibilité des contextes, certificats d'absence versionnés, coût des supports. G7: distinguer changement de faits, hypothèses, règles et stratégie; tester acquisition et transfert de règle nouvelle. Aucune preuve de réduction complète TMS/ATMS.
