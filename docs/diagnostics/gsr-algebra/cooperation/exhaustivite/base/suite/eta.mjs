@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
+import {gt01,exactReview} from './eta-gt01.mjs'
 
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8').replaceAll('\r','')
 const contracts = new Map(), groups = new Set()
@@ -130,13 +131,15 @@ const {prompts, baseProofs} = JSON.parse(read('suivi-prompts.json'))
 export const sufficiency = track(prompts)
 const obligations = ['commonRepresentation','historicalScopeRechecked',
   'generatorLowerBounds','smallerAlternativesExcluded']
+const historicalIds = [...contracts].filter(([, c]) => c.group === 'GT01').map(([id]) => id)
+const reviewed = exactReview(gt01,historicalIds)
 const pending = obligations.filter(key => {
   const path = baseProofs[key]
-  if (path === null) return true
+  if (path === null || (key === 'historicalScopeRechecked' && !reviewed)) return true
   assert(read(path).trim(), key)
   return false
 })
 if (sufficiency.remaining) pending.push('integralTranslations')
 const minimum = {pending, status: pending.length ? 'open' : 'declared-proved-for-fixed-vocabulary'}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  console.log(JSON.stringify({counts, sufficiency, minimum}, null, 2))
+  console.log(JSON.stringify({counts, sufficiency, historicalReview: {validated:gt01.validated.length,remaining:gt01.remaining,exact:reviewed}, minimum}, null, 2))
