@@ -32,7 +32,8 @@ export function chart({read,rules},edges,limit){
     if(!choice.left)return [choice.action]
     return [...extract(choice.left),...extract(choice.right)]
   }
-  return {paths:p('Path'),alternatives:keys,extract}
+  // B153 conserve toutes les coupures pour y composer les lectures.
+  return {paths:p('Path'),alternatives:keys,extract,leaves:p('Leaf'),splits:p('Split')}
 }
 
 export function parse(grammar,word,start){
