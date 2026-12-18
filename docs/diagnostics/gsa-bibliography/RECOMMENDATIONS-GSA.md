@@ -3,3 +3,6 @@ Figer signatures, ordre, polarités, clôture, sorties, apports et coûts des ad
 
 ## R02a
 B260: distinguer modèle limite et calcul effectif; interdire C sur relation générative non close, même si la stratification syntaxique est valide. Ajouter un témoin de non-arrêt et un certificat de fermeture; comptabiliser la taille des termes et des adresses. Ne pas assimiler clause binaire et constructeur binaire.
+
+## R02b
+Pour B266+, comparer au moins une base Horn append-like et une base relationnelle stratifiée. Fixer le coût des opérations implicites (unification, jointure, création de termes, clôture) avant de compter les primitives. Exiger lecture directe et preuve traçable, distinguer simulation de calcul partiel et reconstruction contractuelle. Banc proposé: même machine B25, même mot, mêmes émissions, comparer taille totale, pas, mémoire et reconstruction des justifications.
