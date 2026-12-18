@@ -103,6 +103,7 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 - [B158 · Seize contrats GI02](B158.md), [B159 · Points fixes, mémoire, temps et stratégies](B159.md), [B160 · GI02 complet](B160.md). [Contrôles](gi02-fin-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B161 · Dix-sept contrats GI03](B161.md), [B162 · Mémoire, audits et modèles](B162.md), [B163 · GI03 complet](B163.md). [Contrôles](gi03-fin-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B164 · Seize contrats GI05](B164.md), [B165 · Provenance et révision](B165.md), [B166 · GI05 complet](B166.md). [Contrôles](gi05-fin-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
+- [B167 · Onze contrats GI06](B167.md), [B168 · Transfert et observabilité](B168.md), [B169 · GI06 complet](B169.md). [Contrôles](gi06-fin-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B137 · Contrats intégraux](B137.md), [B138 · Archive et preuves uniformes](B138.md), [B139 · Trois fermetures et minimum relatif](B139.md). [Reçu](archives-resultats.json) et [calibration](ETA.md).
 - [B134 · Fenêtres et preuve de nécessité relative](B134.md), [B135 · Réceptions distribuées](B135.md), [B136 · Facteurs contrôlés](B136.md). [Estimation en prompts](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B131 · Garde Q02 et populations vides](B131.md), [B132 · Preuve et circuit L03](B132.md), [B133 · Vingt projections GI03 et préfixes](B133.md). [Bilan et prompt de reprise](REPRISE-GSA.md).
@@ -236,6 +237,9 @@ node controle-modeles-gi03.mjs
 node controle-sources-gi05.mjs
 node controle-preuves-gi05.mjs
 node controle-revision-gi05.mjs
+node controle-motifs-gi06.mjs
+node controle-perspective-gi06.mjs
+node controle-essais-gi06.mjs
 # Sous Node 24 avec le lecteur natif
 node controle-chemins-gi02.mjs --sic
 node controle-comptes-ga01.mjs --logos
