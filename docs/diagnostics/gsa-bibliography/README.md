@@ -3,3 +3,6 @@ Base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Lecture B103, B244, 
 
 ## R02a
 Trois publications examinées (deux déjà au registre, une nouvelle); sept références cumulées. Texte original partiel Apt, résumé Przymusinski, résumé reproduit Tärnlund. P02/P03 renforcées, contre-exemple opérationnel et de semi-décidabilité proposé. Aucune lecture intégrale ni exécution de banc.
+
+## R02b
+10 références cumulées, 3 nouvelles vérifiées; extraits et résumés, aucune lecture intégrale attestée. Correction année 1996. Antériorité forte de la minimalité syntaxique Horn; aucune preuve d'identité du constructeur unique restreint. Aucun banc exécuté.
