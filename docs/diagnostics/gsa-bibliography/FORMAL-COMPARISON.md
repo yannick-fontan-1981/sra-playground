@@ -9,3 +9,6 @@ Inspection statique de strates.mjs au SHA scientifique: relation.add déduplique
 
 ## R03b
 TMS: dépendances et statut des croyances; ATMS: supports par ensembles d'hypothèses et contextes incompatibles; B/F: mise à jour exacte de la matérialisation positive après retrait de faits explicites. strates.mjs reconstruit une base à chaque appel, sans interface de rétraction incrémentale ni contextes. Ne pas généraliser à tout SRA. E07 peut propager supports sur domaine fini fourni, C tester absence sur relations closes, S matérialiser versions; aucune réduction complète ATMS sous contrat commun démontrée. Nombre de supports minimaux potentiellement exponentiel (n choix indépendants de deux hypothèses).
+
+## R04a
+EBG déductif: si théorie T implique A→G, la règle généralisée A→G est une conséquence de T; l'ajout accélère potentiellement l'inférence mais n'augmente pas les conséquences logiques. Hypothèse empirique H non impliquée par T: acquisition distincte, nécessite observations et biais inductif. Soar chunking: productions acquises à partir d'expérience orientée vers un but; comparaison opérationnelle à faire, pas équivalence prouvée. GSA: expressivité des primitives ne fournit pas à elle seule algorithme de recherche, sélection ou révision de règles. Coûts: recherche de preuve, taille des règles, coût de matching, transfert, erreurs et révision.
