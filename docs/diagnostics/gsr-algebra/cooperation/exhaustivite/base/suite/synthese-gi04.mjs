@@ -112,7 +112,7 @@ export function synthesize({arity,operations,examples,horizon},budget=4096){
   }
   const Zero=[[0]],Slot=steps(horizon),Limit=[[horizon]],Before=steps(Check.length)
   const proof=evaluate({...words,Zero,Slot,Limit,Before,Input,Leaf,Const,Unary,Binary,One,Two,
-    Filler:[[symbols[0]]],Example,Data,Seed,Query,Check,Want,Denied})
+    Filler:[[Leaf[0]?.[0]??symbols[0]]],Example,Data,Seed,Query,Check,Want,Denied})
   const size=words.Row.length
   const loop=revise({Zero,Slot,Limit,Before,Check,Length:Slot.map(([,i])=>[i]),
     End:[[Check.length]],Last:[[size-1]],Across:steps(size-1),Row:words.Row,

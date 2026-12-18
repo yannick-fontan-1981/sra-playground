@@ -62,5 +62,12 @@ const partial=synthesize({arity:1,horizon:2,operations:[{id:'inc',arity:1,table:
   examples:[{args:[0],kind:'seed',value:null},{args:[1],kind:'check',value:2},{args:[2],kind:'query'}]})
 eq(partial.proof,'Possible',[[2,3]]);eq(partial.loop,'Solved',[[2,2]])
 eq(synthesize({arity:0,operations:[{id:'k',arity:0,table:[[9]]}],examples:[],horizon:1}).loop,'Solved',[[0,1]])
+// Sans projection, le premier symbole peut être une opération unaire.
+// La constante seule doit rester distincte de son application.
+const closed=synthesize({arity:0,operations:[{id:'u',arity:1,table:[[0,1]]},
+  {id:'c',arity:0,table:[[0]]}],horizon:2,examples:[{args:[],kind:'check',value:1}]})
+eq(closed.proof,'Tree',[[3,1],[1,2]])
+eq(closed.loop,'Feedback',[[3,0]])
+eq(closed.loop,'Solved',[[1,2]])
 assert.equal(synthesize(request(7,8,7),100).status,'interrupted')
 console.log(JSON.stringify({runs,repairs,nand:nand.loop('Feedback'),programs:r('Compatible').length,required:r('Required')}))
