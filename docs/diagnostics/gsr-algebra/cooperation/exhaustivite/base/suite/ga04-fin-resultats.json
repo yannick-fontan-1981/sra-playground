@@ -1,0 +1,486 @@
+{
+  "branch": "feat/gsa-world-models",
+  "testedCommit": "7a3ee7c34cc9627c9f0b097d15c81cfb03566c90",
+  "sourceSha256LF": {
+    "../../../../../../../src/logos-engine/kernel.ts": "a36daaa02f837cc0248c7c1b5a064bf8851850ef2d4714668f45680e20db3167",
+    "../../../INVENTAIRE.md": "15a12d90fd0a351a159ac9d1f6e9c72900e42d4b695724b92175a5d09a847482",
+    "../../E8.md": "30509d54aa1d1b5d6194ba02a3c8e4fc79068bca21b886de48c3f746b7a71efb",
+    "../../passe-2/E13.md": "4a46ef983067987e1ddf91d9f25ac6a658528ec0693e85c5837f5bf8316c5a0b",
+    "../../passe-3/E22.md": "f96ce49088abe20f57af1e8fa39afb04cbe7a55efc20ba1bc80764b3dedae324",
+    "../OPERATIONS.md": "ca36a34da38bdea88e918ac327bf4e6ebcf5be51a939a16be97b2bbe3522f51e",
+    "../voies.txt": "6bad88ec31c0ba880d9d069a94531e7fbe34ad1676daba66bfb6f11764a3b59e",
+    "B103.md": "aef2e5c453754745bf6f6ebe578c17506d7c6cfbed563e86f82ebb95df75599e",
+    "B152.md": "470e457ba34f18bcad4dff10f9a443a3061d2733492c03a8bdcb4537bc1cddcd",
+    "B153.md": "984f1c7b8690f77a90253b99a2387688815d064acedc6ec9f36886ab1fb415ce",
+    "B154.md": "0027eec81c0e412dde371a625dc36159a9e7d00f0a02498d09ad87dd28bfae83",
+    "B155.md": "bd63192a31d70a9e738d3ea71d7ebab9ac93148413ee2ad4194f0c74b4f9d1f6",
+    "B156.md": "90fc34a547496d485fda9fa7b9ba42a8b70998f7aca75152c20fa5fbe51922c6",
+    "B157.md": "260029e450c4a584925dfa198700f376e2ef72e43c5269c3df28992574a73fd5",
+    "INDEX-B104.md": "7ad60a1f4f71872658d4a5290b3994f8670d0853aeca72e81620e28cf049a4cf",
+    "actes-ga04.mjs": "26564284bea8767f06203dd1a54055effb15b8ba94fd09c6411d2462caf272bc",
+    "alternatives-ga04.mjs": "604f0e9015da61fb0387f28a0ed59cb8bdd852040c8939a803a27a0d854d630e",
+    "archive.mjs": "c9e642891a462e957650b83fc8327a5788670b2e00769f5a715b1f2e5786bd45",
+    "chemins-gi02.mjs": "57d20ebd164100a7169451d201f48e1b9c41ed5bb5c9afa348d54969d415dbdc",
+    "consolidation.mjs": "ccad49db1c136a85101e14ce433addf9729ddf5c638bba72b297ff613d1d2b56",
+    "controle-actes-ga04.mjs": "7cd6d056e18cf1e8b51c182e26c97df8c1b7641396d47e1b280aa2b7a1798a1e",
+    "controle-quantification-ga04.mjs": "b6f2a1b5358e90edddba0b291066fa908ed23dc4834d7ede6e6da72be85bb6a6",
+    "derivations-gi04.mjs": "56b72a01a296cc8e380d97c5710f296f909dcf05f5b47dd4169dc6c0352795d5",
+    "dialogue-ga04.mjs": "a291e0aed690c53a0c48390690e44d760af8b3b52e1f6bc6043c2b7fea5293ab",
+    "eta.mjs": "04151602f05ce69296106ed9e6c63eb2a95eeca6ab9c5bca53e50c8fbb72aa31",
+    "lectures-ga04.mjs": "40a5442945a7a0361278277767b0b0cf665c8dfd6e03df91a53e0d1b91b0027f",
+    "liaisons-ga04.mjs": "762bef8cbdc0648f63126058fe64f4d6389a0f349c09a8f6052994f0cd346c11",
+    "modalites-ga04.mjs": "2acd9ffcc9545c7aa03e59467b2e856b99a28f13e994cddf6cd9593f9673a575",
+    "portee-termes.mjs": "a0add141df268112897d6bfad66cb395645718f10deae2e2cd6f852deb6adeaa",
+    "prefixe.mjs": "f5c6d44e1ae4eccca2ddda904a2dc51c3cb0d074b718914539d8d48e3eb5836f",
+    "quantification-ga04.mjs": "9f15dd09775b3238c0ef51bfc48b348cc70de850dba51a1d46c1c33255f79267",
+    "reductions.mjs": "62e848f4b13520adbc87d7afcc24617a12c80af15e94a05648fdd73269740056",
+    "strates.mjs": "6b21ca69c1f8b6635aadcecb8e11987513f86c52f74c53b968ce70520e0b5d57",
+    "suivi-prompts.json": "c7ca60405fc0e9696676922b32b72eddfa5b887f39b4a102f0659823fd1a868c",
+    "termes.mjs": "1baaea6f0fd6f59606c086fe8755404b1a60c2680bdaa6e4d416b00a7a6e3481"
+  },
+  "regressionCommit": "1b16ea8abe19f50881fdf56d25cca7a5c2018b08",
+  "regressions": [
+    {
+      "node": "v20.15.0",
+      "command": "node cas-fixes.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node circuit-test.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node comptage.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node consolidation.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-abduction.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-actes-ga04.mjs",
+      "exitCode": 0,
+      "result": {
+        "scales": 16,
+        "votes": 256,
+        "episodes": 64,
+        "relays": 128
+      }
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-affectation.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-archives.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-b139.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-bornes-ga02.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-bornes-gi04.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-chemins-gi02.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-clauses-ga03.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-comptes-ga01.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-contextes.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-contraste-certifie.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-corps-ga02.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-derivations-gi04.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-dialogue-ga04.mjs",
+      "exitCode": 0,
+      "result": {
+        "contexts": 768,
+        "repairs": 27,
+        "projections": 128
+      }
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-domaine-contrat.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-domaine.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-extremes.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-fenetre.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-gi01-recherche.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-gi01.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-gi03.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-gi04.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-induction-ga03.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-lectures-ga04.mjs",
+      "exitCode": 0,
+      "result": {
+        "phrases": 40,
+        "readings": 344,
+        "grids": 16,
+        "goals": 32,
+        "comparisons": 64
+      }
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-numeration.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-portee.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-predicat.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-prefixe.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-quantification-ga04.mjs",
+      "exitCode": 0,
+      "result": {
+        "sizes": 6,
+        "valuations": 1365,
+        "inclusions": 18662,
+        "counters": 568,
+        "distributions": 64,
+        "ellipses": 9
+      }
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-ratios.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-receptions.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-regles-gi02.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node controle-tables-ga01.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-comptes-ga01.mjs --logos",
+      "exitCode": 0
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node rapports.mjs",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-archives.mjs --sic",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-chemins-gi02.mjs --sic",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-contraste-certifie.mjs --sic",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-fenetre.mjs --sic",
+      "exitCode": 0
+    },
+    {
+      "node": "v24.22.3",
+      "command": "node controle-prefixe.mjs --sic",
+      "exitCode": 0
+    }
+  ],
+  "finalChecks": [
+    {
+      "node": "v20.15.0",
+      "command": "node consolidation.mjs",
+      "exitCode": 0,
+      "result": {
+        "historicalB104": 396,
+        "translated": 47,
+        "subsequentlyClosed": 57,
+        "remaining": 339
+      }
+    },
+    {
+      "node": "v20.15.0",
+      "command": "node eta.mjs",
+      "exitCode": 0,
+      "result": {
+        "counts": {
+          "catalogue": 443,
+          "historical": 47,
+          "initial": 396,
+          "groups": 31,
+          "profiles": 69
+        },
+        "sufficiency": {
+          "prompts": 9,
+          "netClosed": 57,
+          "remaining": 339,
+          "groupsRemaining": 30,
+          "completedGroups": [
+            "GA04"
+          ],
+          "byGroup": {
+            "GI02": {
+              "initial": 24,
+              "remaining": 16,
+              "closed": [
+                "E07",
+                "E09",
+                "H01",
+                "P04",
+                "R02",
+                "R10",
+                "X06",
+                "E23-01"
+              ]
+            },
+            "GI03": {
+              "initial": 20,
+              "remaining": 17,
+              "closed": [
+                "D03",
+                "I02",
+                "E16-10"
+              ]
+            },
+            "GA01": {
+              "initial": 60,
+              "remaining": 53,
+              "closed": [
+                "A08",
+                "G01",
+                "G04",
+                "G06",
+                "E2-10",
+                "E5-12",
+                "E8-03"
+              ]
+            },
+            "GA02": {
+              "initial": 50,
+              "remaining": 42,
+              "closed": [
+                "G05",
+                "G07",
+                "G08",
+                "E12-02",
+                "E15-14",
+                "E21-06",
+                "E23-04",
+                "E24-06"
+              ]
+            },
+            "GA03": {
+              "initial": 49,
+              "remaining": 39,
+              "closed": [
+                "E08",
+                "E10",
+                "E12",
+                "H11",
+                "K08",
+                "U06",
+                "E4-12",
+                "E4-13",
+                "E7-02",
+                "E26-31"
+              ]
+            },
+            "GA04": {
+              "initial": 21,
+              "remaining": 0,
+              "closed": [
+                "O07",
+                "Z01",
+                "Z02",
+                "E8-01",
+                "E13-03",
+                "E13-04",
+                "E13-05",
+                "E13-08",
+                "E13-09",
+                "E13-10",
+                "E13-11",
+                "E13-12",
+                "E13-14",
+                "E13-16",
+                "E22-01",
+                "E22-02",
+                "E22-04",
+                "E22-05",
+                "E22-07",
+                "E22-09",
+                "E22-13"
+              ]
+            }
+          },
+          "byScope": {
+            "GI": {
+              "prompts": 4,
+              "netClosed": 11,
+              "remaining": 152,
+              "projectedPrompts": 56
+            },
+            "GA": {
+              "prompts": 5,
+              "netClosed": 46,
+              "remaining": 187,
+              "projectedPrompts": 21
+            }
+          },
+          "mixedPrompts": 0,
+          "segmentedProjection": {
+            "prompts": 77,
+            "minutesAtTenEach": 770
+          },
+          "alternativeExtrapolations": {
+            "allPrompts": {
+              "prompts": 54,
+              "minutesAtTenEach": 540
+            },
+            "lastPrompt": {
+              "prompts": 43,
+              "minutesAtTenEach": 430
+            }
+          },
+          "internal": 152,
+          "external": 187,
+          "profilesRemaining": 63,
+          "promptsAtObservedRate": 54,
+          "scenarios": [
+            {
+              "perPrompt": 1,
+              "mixed": 339,
+              "oneProfilePerPrompt": 339
+            },
+            {
+              "perPrompt": 3,
+              "mixed": 113,
+              "oneProfilePerPrompt": 139
+            },
+            {
+              "perPrompt": 6,
+              "mixed": 57,
+              "oneProfilePerPrompt": 92
+            }
+          ]
+        },
+        "minimum": {
+          "pending": [
+            "commonRepresentation",
+            "historicalScopeRechecked",
+            "generatorLowerBounds",
+            "smallerAlternativesExcluded",
+            "integralTranslations"
+          ],
+          "status": "open"
+        }
+      }
+    }
+  ]
+}
