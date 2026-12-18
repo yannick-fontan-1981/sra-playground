@@ -6,3 +6,6 @@ Apt et al. définition 3 p.96 établit directement l'antériorité E07+C. Przymu
 
 ## R02b
 Devienne et al. 1996: un fait, une clause récursive à un atome de corps, un but; termes arbitraires, résolution et unification. Section 7.4 encode chaque lettre par un symbole fonctionnel unaire distinct, non un unique successeur. Section 4.1 utilise machines de Minsky et section 5 encodage arithmétique par facteurs premiers. Aucun théorème vérifié ne garantit ici exactement le constructeur GSA limité aux têtes. STACS 1994 est un précurseur, pas une confirmation indépendante. Hanschke–Würtz 1993 établit l'indécidabilité du schéma minimal, pas son universalité.
+
+## R03a
+Les références 11–13 établissent l'antériorité de la provenance algébrique, des alternatives de preuve et des explications de non-résultats dans les fragments indiqués. Les jeux de provenance ne sont pas des jeux ARC ni des méthodes d'apprentissage cognitif. Ne pas extrapoler le résultat non récursif de Lee et al. à toute négation récursive.
