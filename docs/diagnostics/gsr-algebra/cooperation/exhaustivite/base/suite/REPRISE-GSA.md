@@ -1,37 +1,38 @@
-# Reprendre GSA après B163
+# Reprendre GSA après B166
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gi03-fin-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/afdadb74ac441321e908ac91d926453325993ddf/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gi05-fin-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/1d904a09dd4ff8f42c362d89df100b2afa4918c8/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B161 · Obligations](B161.md) | `8f62054932ad03724ffd74f4d9aa121fcbfbf136` |
-| [B162 · Constructions et juges](B162.md) | `830bcc34dcbc1d79d5e1ab84c9098b01251cd690` |
-| [B163 · Preuves et suivi](B163.md) | `b9506f337c1388c848b210ece5830eab5de2e5d6` |
+| [B164 · Obligations](B164.md) | `584c2b5601fe31991ac9c6f0211cf34f643251ef` |
+| [B165 · Constructions et juges](B165.md) | `e3df1e27c0c171ce454c0481ed2ebcb136f3ab70` |
+| [B166 · Preuves et suivi](B166.md) | `3d6542b053878575a19bd9c1a731c5b09f12319b` |
 
-Le commit documentaire suit ces trois SHA. Le reçu identifie les 51 commandes de régression à B162 et les deux contrôles finaux à B163. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu identifie les 54 commandes de régression à B165 et les deux contrôles finaux à B166. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-GI03 est le troisième groupe fermé après GA04 et GI02. Les trois décisions B139 et les dix-sept décisions B163 couvrent les vingt fiches. Minimum collectif {E07, C} dans B103, sous les hypothèses de B137 et B161. La réunion étiquetée des 90 décisions conserve {E07, S, C}. La nouvelle mémoire réutilise les rôles alignés et les filiations fournies. La découverte des correspondances et la traçabilité complète des apprentissages demandent des preuves distinctes.
+GI05 est le quatrième groupe fermé après GA04, GI02 et GI03. Les seize contrats B164 admettent le minimum collectif {E07, C} dans B103. La réunion étiquetée des 106 décisions conserve {E07, S, C}. La provenance est déclarée, les observations originales sont identifiées et les dérivés ont des filiations complètes. L’indépendance demande des attestations positives. Aucune garantie physique ou probabiliste ne découle de la seule trace.
 
-Onze demandes suivies. Projection segmentée de 38 prompts pour les 306 contrats restants. Le temps nécessaire au réexamen des traductions historiques et aux preuves globales reste inconnu.
+Douze demandes suivies. Projection segmentée de 34 prompts pour les 290 contrats restants. Le temps nécessaire au réexamen des traductions historiques et aux preuves globales reste inconnu.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan b9506f337c1388c848b210ece5830eab5de2e5d6.
+Dernier commit de recherche avant le bilan 3d6542b053878575a19bd9c1a731c5b09f12319b.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B159.md, B162.md, B163.md et GI05 dans INDEX-B104.md.
-443 capacités, 47 traductions historiques et 90 fermetures ultérieures.
-306 ouvertes dont 119 GI et 187 GA. 28 groupes et 61 profils actifs sur 31 et 69.
-GA04, GI02 et GI03 sont fermés. Lance B164 à B166 si libres sur les 16 fiches de GI05.
+lis REPRISE-GSA.md, ETA.md, B103.md, B162.md, B165.md, B166.md et GI06 dans INDEX-B104.md.
+443 capacités, 47 traductions historiques et 106 fermetures ultérieures.
+290 ouvertes dont 103 GI et 187 GA. 27 groupes et 60 profils actifs sur 31 et 69.
+GA04, GI02, GI03 et GI05 sont fermés. Lance B167 à B169 si libres sur GI06.
+Les onze fiches sont O02 O04 O08 O09 O10 V04 Y03 AA04 AA07 AA09 E6-09.
 Priorité aux fermetures intégrales, à la base minimale et à l’ETA en prompts.
-Commence par F01, F05 et W06 pour la provenance, la rétraction et les cycles.
-Réutilise B138, B159 et B162 sur AA01 à AA03. Vérifie que l’exclusion de la cible
-ou de sa famille intervient avant apprentissage et tient sur les dérivés.
-Distingue une preuve encore valide d’une filiation contaminée. Vérifie W07.
+Commence par AA04 et O02. Construis la correspondance des rôles depuis les relations.
+Réutilise les recherches de témoins, les modèles B159 et les traces B162 et B165.
+Exclus la cible et ses dérivés avant apprentissage. Vérifie le transfert négatif
+par comparaison appariée. Préserve les ambiguïtés sous observabilité réduite.
 Fige les contrats depuis l’inventaire, les voies B3 et les sources.
 Prouve les deux sens, la terminaison, les coûts et la nécessité à codage constant.
 Juges indépendants et contre-exemples. Aucun calcul décisif dans l’hôte.
