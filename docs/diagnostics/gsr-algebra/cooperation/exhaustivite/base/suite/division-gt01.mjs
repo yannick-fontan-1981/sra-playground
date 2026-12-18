@@ -2,7 +2,7 @@
 // n'est parcourue ici. La clé lie les paramètres libres de la réponse.
 import {program} from './strates.mjs'
 
-function divide(answer,key,required,support,nonempty=false){
+export function divide(answer,key,required,support,nonempty=false){
   const witness='Seen'+answer,exception='Bad'+answer
   return [[
     witness+','+key+','+required,
