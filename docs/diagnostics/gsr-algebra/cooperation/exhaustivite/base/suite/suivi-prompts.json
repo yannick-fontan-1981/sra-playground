@@ -241,6 +241,17 @@
         "E8-05": "B172.md"
       },
       "reopened": []
+    },
+    {
+      "lots": "B173–B175",
+      "result": "B175.md",
+      "scope": "GI",
+      "closed": {
+        "M07": "B175.md",
+        "E25-01": "B175.md",
+        "E25-10": "B175.md"
+      },
+      "reopened": []
     }
   ]
 }
