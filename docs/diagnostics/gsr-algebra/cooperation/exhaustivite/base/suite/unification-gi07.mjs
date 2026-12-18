@@ -58,6 +58,9 @@ const solve=program([[
   'Skip x y,Outside x y','Skip x x,Node x','Skip x y,Less x y',
   ...all('Minimal','x','Skip x k'),
   'Rep x y,Class x y,Minimal y',
+  'NoShape x y,Outside x y','NoShape x y,Node x,Var y v',
+  ...all('NoConstructor','x','NoShape x k'),
+  'FreeClass x,Accept,Minimal x,NoConstructor x',
   'Label a f,Accept,Rep x a,Fun x f',
   'Child a i b,Accept,Rep x a,Edge x i y,Rep y b',
   'Binding s v a,Accept,Rep x a,Source x s v',
@@ -78,6 +81,6 @@ export function unifyPositive(left,right,{shared=false}={}){
     Other:different(Edge.map(r=>r[1]))})
   const matched=!!p('Accept').length
   if(matched===!!p('Reject').length)throw Error('certificat incomplet')
-  return {matched,bindings:p('Binding'),labels:p('Label'),edges:p('Child'),roots:p('RootImage'),
+  return {matched,free:p('FreeClass'),bindings:p('Binding'),labels:p('Label'),edges:p('Child'),roots:p('RootImage'),
     cycles:p('Cycle'),conflicts:p('Conflict'),proof:p}
 }

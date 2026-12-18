@@ -64,6 +64,9 @@ for(const a of terms)for(const b of terms){
       for(const k of ['labels','bindings','edges'])assert.deepEqual(s[k].map(key).sort(),ref[k].map(key).sort())
     }
     if(s.matched){
+      const rigid=new Set(s.labels.map(([i])=>i))
+      const residual=new Set(s.bindings.map(([,,i])=>i).filter(i=>!rigid.has(i)))
+      assert.deepEqual(new Set(s.free.flat()),residual)
       success++
       assert.equal(s.roots[0][1],s.roots[1][1])
     }else{
@@ -95,4 +98,15 @@ const delayed=unifyPositive(triple(x,y,z),triple(y,z,f(x)),{shared:true})
 assert(!delayed.matched&&delayed.cycles.length)
 const chain=unifyPositive(triple(x,y,z),triple(y,z,'a'),{shared:true})
 assert(chain.matched&&new Set(chain.bindings.map(row=>row[2])).size===1)
+const open=unifyPositive(x,R(y,y),{shared:true})
+const tree=unfold(open,0,'x',3)
+assert.equal(tree.occurrences.length,3)
+assert.equal(new Set(tree.occurrences.map(([,i])=>i)).size,2)
+for(let n=0;n<=4;n++){
+  const vs=Array.from({length:n+1},(_,i)=>({variable:String(i)}))
+  const dag=unifyPositive(['T',...vs],['T',...vs.slice(1).map(v=>R(v,v)),'a'],{shared:true})
+  const size=2**(n+1)-1
+  assert.equal(unfold(dag,0,'0',size).occurrences.length,size)
+  if(n)assert.equal(unfold(dag,0,'0',size-1).status,'interrompu')
+}
 console.log(JSON.stringify({unifications:2*pairs,success,cycles,generalizations:pairs,replays}))

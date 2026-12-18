@@ -19,9 +19,14 @@ export function unfold(solution,side,name,capacity){
   const binding=solution.bindings.find(([s,v])=>s===side&&v===name)
   if(!binding)throw Error('variable absente')
   const facts=slots(solution.labels)
-  const rigid=new Set(solution.labels.map(([i])=>i))
-  // Les classes encore libres sont des feuilles à identité conservée.
-  for(const [, ,i] of solution.bindings)if(!rigid.has(i))facts.Leaf.push([i])
+  // B171 certifie positivement les classes sans constructeur.
+  if(solution.free){
+    for(const row of solution.free)facts.Leaf.push(row)
+  }else{
+    // Compatibilité avec l'ancienne interface B107, qui utilise déjà C.
+    const rigid=new Set(solution.labels.map(([i])=>i))
+    for(const [, ,i] of solution.bindings)if(!rigid.has(i))facts.Leaf.push([i])
+  }
   const p=expand({...facts,Root:[[0,binding[2]]],Edge:solution.edges},capacity-1)
   if(p.interrupted)return {status:'interrompu'}
   if(!p('Complete').length)throw Error('graphe incomplet')
