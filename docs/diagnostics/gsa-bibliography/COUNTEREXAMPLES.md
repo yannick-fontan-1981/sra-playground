@@ -5,3 +5,6 @@
 4. P :- not P : hors stratification GSA, modèle bien fondé partiel; interdit une équivalence avec toute programmation logique négative.
 5. Deux chemins vers un sommet donnent un même tuple Reach mais deux justifications: égalité des sorties ne garantit pas provenance.
 6. Regrouper E07 et S sous une seule instruction détruit une minimalité par cardinalité sans métrique de complexité. Aucun de ces exemples ne réfute à lui seul une contribution cognitive.
+
+## R02a — séparation opérationnelle
+Entrée Nat(0), Seed(a). Règles Nat(s(x)) :- Nat(x); Missing(a) :- Seed(a), not Nat(a). Si a est une constante distincte des dates, le modèle stratifié contient Missing(a), mais la saturation de Nat ne finit jamais. GSA refuse cette négation sur strate générative; cela sépare les contrats opérationnels, pas l'expressivité (un compilateur peut exploiter les sortes). Variante plus forte: ReachHalt(a) dérivé si une machine codée s'arrête, NoHalt(a) :- Seed(a), not ReachHalt(a). Le modèle stratifié peut exprimer le complément de l'arrêt; aucune traduction effective GSA à lecture positive semi-décidable ne le réalise uniformément. Hypothèses: machine en entrée, simulation effective, absence interprétée dans modèle limite, pas oracle. Relecture avancée.
