@@ -3,3 +3,6 @@ Van Emden–Kowalski (1976) menace la nouveauté de E07 comme opérateur de clô
 
 ## R02a
 Apt et al. définition 3 p.96 établit directement l'antériorité E07+C. Przymusinski 1988 élargit la sémantique à la stratification locale; GSA impose une discipline opérationnelle plus restrictive. Tärnlund confirme un seul symbole fonctionnel dans le résumé, pas son arité. Le triplet est un fragment candidat de programmation logique stratifiée; aucune identité historique exacte de la discipline de phases n'est attestée.
+
+## R02b
+Devienne et al. 1996: un fait, une clause récursive à un atome de corps, un but; termes arbitraires, résolution et unification. Section 7.4 encode chaque lettre par un symbole fonctionnel unaire distinct, non un unique successeur. Section 4.1 utilise machines de Minsky et section 5 encodage arithmétique par facteurs premiers. Aucun théorème vérifié ne garantit ici exactement le constructeur GSA limité aux têtes. STACS 1994 est un précurseur, pas une confirmation indépendante. Hanschke–Würtz 1993 établit l'indécidabilité du schéma minimal, pas son universalité.
