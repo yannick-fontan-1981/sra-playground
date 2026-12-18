@@ -12,3 +12,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R03b
 16 références au registre cumulatif, trois nouvelles vérifiées dans ce lot (consultations partielles). Antériorités directes de la maintenance des croyances et des contextes; bancs proposés non exécutés. Originalité cognitive ouverte.
+
+## R04a
+19 notices cumulées au registre, trois nouvelles vérifiées par résumés et métadonnées. Antériorité EBG et chunking confirmée; banc de transfert proposé, non exécuté. Comparaison aux objectifs cognitifs, pas audit du moteur.
