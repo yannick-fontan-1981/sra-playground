@@ -6,3 +6,7 @@
 5. N. Immerman, Relational Queries Computable in Polynomial Time, Information and Control 68, 86–104 (1986). https://doi.org/10.1016/S0019-9958(86)80029-8 . Résumé éditeur et introduction version 1982 consultés: FO(LFP) capture PTIME sur structures finies ordonnées.
 6. M. Y. Vardi, The Complexity of Relational Query Languages, STOC 1982. https://doi.org/10.1145/800070.802186 ; https://www.cs.rice.edu/~vardi/papers/stoc82.pdf . Résumé et introduction auteur consultés: complexité des données, expressions, combinée.
 Aucun texte intégral attesté. Les références du repérage précédent non revérifiées ne sont pas comptées.
+
+## R02a
+Apt et al.: texte original pp. 89, 93, 96 consulté https://ir.cwi.nl/pub/10404/10404D.pdf ; définition 3 et terminaison sans fonctions. Tärnlund: résumé reproduit https://www.researchgate.net/publication/225531947_Negation_in_conclog et notice https://portal.mardi4nfdi.de/wiki/Horn_clause_computability ; un seul symbole de fonction, arité non confirmée. Ne pas confondre clause binaire et fonction binaire.
+7. Teodor C. Przymusinski, On the Declarative Semantics of Deductive Databases and Logic Programs, in Foundations of Deductive Databases and Logic Programming, Morgan Kaufmann, 193–216 (1988), https://doi.org/10.1016/B978-0-934613-40-8.50009-9 ; résumé éditeur consulté: modèle parfait unique pour programmes stratifiés et extension locale. Aucun texte intégral attesté.
