@@ -5,6 +5,12 @@
       "proof": "B247.md",
       "validated": ["K01", "K02", "L01", "U04", "V02", "V07"],
       "reopened": []
+    },
+    {
+      "lots": "B248–B250",
+      "proof": "B250.md",
+      "validated": ["A04", "C05", "D02", "E01", "E02", "E03", "E04", "E05", "E06", "F08", "G03"],
+      "reopened": []
     }
   ]
 }
