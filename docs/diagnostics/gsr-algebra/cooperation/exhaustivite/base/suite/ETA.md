@@ -4,7 +4,7 @@
 
 ## Ce qu’on cherche à dater
 
-Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les cinq demandes suivies ont fermé successivement 0, 0, 3, 8 et 7 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md), [B142](B142.md) et [B145](B145.md) fixent la portée exacte de ces résultats.
+Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les six demandes suivies ont fermé successivement 0, 0, 3, 8, 7 et 8 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md), [B142](B142.md), [B145](B145.md) et [B148](B148.md) fixent la portée exacte de ces résultats.
 
 Pour parler de **minimum**, fixer la représentation, les sorties, les conditions d’arrêt et le prix d’une primitive avant la comparaison. Sans restriction de vocabulaire, plusieurs opérations peuvent être réunies sous une unique instruction prenant un paramètre de sélection. Le nombre d’instructions perd alors son sens comme mesure de la complexité. B134 fournit un exemple concret. Exiger le fait Unknown change la borne alors que les observations sont identiques.
 
@@ -18,18 +18,18 @@ Il faut suivre séparément cinq obligations.
 
 Les 396 fiches restantes de B104 comprennent 163 contrats internes et 233 avec apports à spécifier. Les 69 profils regroupent des dépendances, ils ne sont pas 69 preuves suffisantes. Un contre-exemple à une représentation déclenche une révision et ne compte pas comme une traduction.
 
-## Première projection séparée à B145
+## Deuxième mesure des apports à B148
 
-Il reste **378 contrats** dans 31 groupes et 68 profils. Les deux lignes ci-dessous concernent des populations disjointes. On arrondit chaque quotient au prompt supérieur.
+**86 prompts pour les 370 contrats ouverts** si les cadences se maintiennent, soit 14 h 20 à dix minutes par demande. Les populations sont disjointes. On arrondit chaque quotient au prompt supérieur.
 
 | Périmètre | Prompts suivis | Fermetures nettes | Reste | Projection |
 |---|---:|---:|---:|---:|
 | Interne GI | 4 | 11 | 152 | ⌈152 × 4 / 11⌉ = 56 |
-| Apports GA | 1 | 7 | 226 | ⌈226 / 7⌉ = 33 |
+| Apports GA | 2 | 15 | 218 | ⌈218 × 2 / 15⌉ = 30 |
 
-À cadence constante, cela donne **89 prompts pour la suffisance restante**, soit 14 h 50 à dix minutes par demande. Cette durée est une hypothèse de Yannick. Les sept premiers cas GA partageaient des calculs existants. La projection est très sensible à leur sélection. Si le prochain prompt GA ne fermait rien, le même calcul donnerait 56 + 65 = 121 prompts. Le passage à GA02 doit mesurer la transférabilité.
+La moyenne globale des six demandes donne aussi ⌈370 × 6 / 26⌉ = 86. Ces deux estimations utilisent les mêmes données. Leur accord après arrondi ne constitue pas une validation indépendante. La cadence de la seule dernière demande donnerait 47 prompts (7 h 50), une alternative sensible au choix des fiches. Les durées supposent dix minutes par demande sans mesure de temps machine.
 
-Deux autres scénarios extrapolent **les mêmes 378 fiches**. La moyenne globale de 18 fermetures en 5 demandes donne 105 prompts (17 h 30). La seule dernière demande donne 54 prompts (9 h). Ces estimations sont alternatives, sans valeur de bornes. Les anciennes projections 393, 131 et 66 étaient également alternatives.
+La projection segmentée précédente était 89. Après GA01 et GA02, les deux échantillons GA s’appuient sur des nombres exacts et des ensembles finis. Pour mesurer la sensibilité, une prochaine demande GA à zéro fermeture donnerait 56 + ⌈218 × 3 / 15⌉ = 100 prompts. Tester GA03 avec axiomes sans mesure.
 
 **ETA du minimum universel encore inconnue.** Aucune cadence ne mesure la révision des 47 traductions ni le travail sur le cadre commun et les bornes globales. Même avec un compteur de contrats à zéro, ces obligations restent à vérifier.
 
