@@ -128,6 +128,7 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 - [B233 · Dix obligations GA03](B233.md), [B234 · Représentation, réécriture et preuves](B234.md), [B235 · Verdicts et minimum relatif](B235.md). [Contrôles](ga03-preuves-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B236 · Dix obligations GA03](B236.md), [B237 · Planification et coordination](B237.md), [B238 · Verdicts et minimum relatif](B238.md). [Contrôles](ga03-coordination-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B239 · Dix obligations GA03](B239.md), [B240 · Géométrie, dynamique et structures](B240.md), [B241 · Verdicts et minimum relatif](B241.md). [Contrôles](ga03-structures-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
+- [B242 · Neuf obligations GA03](B242.md), [B243 · Modèles infinis et décidabilité](B243.md), [B244 · Consolidation et réexamen GT01](B244.md). [Contrôles](ga03-logique-resultats.json), [inventaire GT01](historique-b244.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B137 · Contrats intégraux](B137.md), [B138 · Archive et preuves uniformes](B138.md), [B139 · Trois fermetures et minimum relatif](B139.md). [Reçu](archives-resultats.json) et [calibration](ETA.md).
 - [B134 · Fenêtres et preuve de nécessité relative](B134.md), [B135 · Réceptions distribuées](B135.md), [B136 · Facteurs contrôlés](B136.md). [Estimation en prompts](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B131 · Garde Q02 et populations vides](B131.md), [B132 · Preuve et circuit L03](B132.md), [B133 · Vingt projections GI03 et préfixes](B133.md). [Bilan et prompt de reprise](REPRISE-GSA.md).
@@ -358,6 +359,11 @@ node controle-cellules-ga03.mjs
 node controle-lois-ga03.mjs
 node controle-recollement-ga03.mjs
 node controle-base-ga03.mjs
+node controle-cardinalites-ga03.mjs
+node controle-methodes-ga03.mjs
+node controle-limites-ga03.mjs
+node controle-rosser-ga03.mjs
+node historique-b244.mjs
 # Sous Node 24 avec le lecteur natif
 node controle-chemins-gi02.mjs --sic
 node controle-comptes-ga01.mjs --logos
