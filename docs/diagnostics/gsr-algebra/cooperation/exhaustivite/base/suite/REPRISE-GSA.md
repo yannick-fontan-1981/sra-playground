@@ -1,37 +1,37 @@
-# Reprendre GSA après B214
+# Reprendre GSA après B217
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga01-contraintes-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/1e9d5a8196afd70ef3a1e2588c3dd778c4dc7251/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga01-modeles-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/36b07d62b5d74e709e33d2bb70e62bb74b07c7ed/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B212 · Obligations](B212.md) | `31f413fbefffff37f22b95d06138ed8c39a4e531` |
-| [B213 · Constructions et juges](B213.md) | `28ff372c328d4c4fd6aa1301a2af75f1b9250f7e` |
-| [B214 · Preuves et suivi](B214.md) | `12a72dfcebbff8e5af1a1665b59ba7e5e55b146c` |
+| [B215 · Obligations](B215.md) | `b2e1e449d1ebcd2ff12bca5cd87050f04a75d4c4` |
+| [B216 · Constructions et juges](B216.md) | `7e04b4a856c48b9d303370b2e2ea838b082e438a` |
+| [B217 · Preuves et suivi](B217.md) | `474dd62b8f6e617839bb371a5cfd6c55caa2f74f` |
 
-Le commit documentaire suit ces trois SHA. Le reçu identifie les 115 commandes de régression à B213 et les deux contrôles finaux à B214. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu identifie les 119 commandes de régression à B216 et les deux contrôles finaux à B217. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-Onze contrats sur onze, GA01 à 39 sur 60. Depuis B130, 163 contrats internes et 131 avec apports sont fermés. Le minimum {E07, S, C} parmi les sous-ensembles de B103 reste lié au codage. E25-05 distingue l’apport d’une définition en coût de preuve de l’extension du pouvoir d’expression. Q08 demande tous les flots optimaux explicites.
+Onze contrats sur onze, GA01 à 50 sur 60. Depuis B130, 163 contrats internes et 142 avec apports sont fermés. Le minimum {E07, S, C} parmi les sous-ensembles de B103 reste lié au codage. N07 invente la plus petite mémoire déterministe dans la borne et sépare apprentissage et vérification. E4-04 exige une adresse distincte par monde optimal.
 
-Vingt-huit demandes suivies. Projection de 11 prompts pour les 102 contrats ouverts. Le réexamen des 47 traductions et la preuve globale de minimalité restent à dater.
+Vingt-neuf demandes suivies. Projection de 9 prompts pour les 91 contrats ouverts. Le réexamen des 47 traductions et la preuve globale de minimalité restent à dater.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan 12a72dfcebbff8e5af1a1665b59ba7e5e55b146c.
+Dernier commit de recherche avant le bilan 474dd62b8f6e617839bb371a5cfd6c55caa2f74f.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B214.md et GA01 dans INDEX-B104.md.
-443 capacités, 47 traductions historiques et 294 fermetures ultérieures.
-102 ouvertes, dont GA01 (21), GA02 (42), GA03 (39). 20 profils actifs sur 69.
+lis REPRISE-GSA.md, ETA.md, B103.md, B217.md et GA01 dans INDEX-B104.md.
+443 capacités, 47 traductions historiques et 305 fermetures ultérieures.
+91 ouvertes, dont GA01 (10), GA02 (42), GA03 (39). 15 profils actifs sur 69.
 GA04 à GA15 et GI01 à GI16 sont fermés dans le cadre annoncé.
-Lance B215 à B217 si libres sur onze fiches de GA01
-D07 F09 G09 J01 J10 L07 N07 AB03 AB05 E4-04 E8-10.
-Réutilise la synthèse de termes, les traces, les définitions de B213,
-les diagnostics par inclusion, les unités et la comparaison de coûts.
-Distingue compression, révision de théorie et nouvelle variable explicative.
+Lance B218 à B220 si libres sur les dix dernières fiches de GA01
+Y07 Z10 E20-02 E20-06 E20-07 E23-07 E23-08 E23-10 E23-12 E26-03.
+Réutilise les calculs de gains et de contributions, les lois rationnelles,
+les horloges, les marginales, les politiques et les fermetures par seuil.
+Distingue hypothèses de dépendance, observations et interventions.
 Fige les contrats depuis l’inventaire, les voies B3 et les sources.
 Prouve les deux sens, la terminaison, les coûts et la nécessité à codage constant.
 Juges indépendants et contre-exemples. Aucun calcul décisif dans l’hôte.
