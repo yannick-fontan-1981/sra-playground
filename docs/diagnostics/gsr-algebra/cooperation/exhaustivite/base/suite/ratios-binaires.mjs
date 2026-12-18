@@ -14,8 +14,14 @@ const conclude=program([[
   'GT q,Valid q r,More r'
 ]])
 
-export function compareRatios(fractions,queries){
-  const Input=[],Add=[],Mul=[],Ask=[],Query=[],width=[],ids=new Map()
+export function signs(order){
+  const facts={Equal:[],Less:[],More:[]}
+  for(const [q,relation] of order) facts[relation].push([q])
+  return facts
+}
+
+export function binaryCircuit(){
+  const Input=[],Add=[],Mul=[],Ask=[],width=[],ids=new Map()
   function node(op,a,b){
     const k=JSON.stringify([op,a,b])
     if(ids.has(k))return ids.get(k)
@@ -46,6 +52,15 @@ export function compareRatios(fractions,queries){
     Ask.push([q,x,y])
     return q
   }
+  function run(){
+    const bits=width.reduce((a,b)=>Math.max(a,b))
+    return {bits,...evaluate(bits,{Input,Add,Mul,Ask})}
+  }
+  return {word,zero,plus,times,sum,ask,run}
+}
+
+export function compareRatios(fractions,queries){
+  const {word,zero,plus,times,sum,ask,run}=binaryCircuit(),Query=[]
   const parts=fractions.map(({terms,den})=>{
     const pos=[],neg=[]
     for(const [sign,w,x] of terms){
@@ -62,11 +77,8 @@ export function compareRatios(fractions,queries){
     const r=plus(times(b.p,a.d),times(a.m,b.d))
     Query.push([q,a.test,b.test,ask(l,r)])
   }
-  const bits=width.reduce((a,b)=>Math.max(a,b))
-  const {order,cells}=evaluate(bits,{Input,Add,Mul,Ask})
-  const facts={Query,Equal:[],Less:[],More:[]}
-  for(const [q,relation] of order)facts[relation].push([q])
-  const result=conclude(facts),answers=new Map()
+  const {order,cells,bits}=run()
+  const result=conclude({Query,...signs(order)}),answers=new Map()
   for(const op of ['LT','EQ','GT','Undefined'])for(const [q] of result(op)){
     assert(!answers.has(q))
     answers.set(q,op)
