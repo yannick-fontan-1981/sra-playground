@@ -9,3 +9,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R03a
 13 références cumulées, 3 nouvelles vérifiées par sources primaires. Inspection statique de strates.mjs: interface de sortie booléenne/ensembliste, pas de provenance complète. P07 contrat proposé, bancs non exécutés. Antériorité forte de la provenance et du why-not; originalité cognitive ouverte.
+
+## R03b
+16 références au registre cumulatif, trois nouvelles vérifiées dans ce lot (consultations partielles). Antériorités directes de la maintenance des croyances et des contextes; bancs proposés non exécutés. Originalité cognitive ouverte.
