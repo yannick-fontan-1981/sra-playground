@@ -4,7 +4,7 @@
 
 ## Ce qu’on cherche à dater
 
-Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les sept demandes suivies ont fermé successivement 0, 0, 3, 8, 7, 8 et 10 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md), [B142](B142.md), [B145](B145.md), [B148](B148.md) et [B151](B151.md) fixent la portée exacte de ces résultats.
+Un prompt désigne une demande de travail menée à son bilan, quelle que soit la quantité de lots, de fichiers ou de tests. Depuis B130, les huit demandes suivies ont fermé successivement 0, 0, 3, 8, 7, 8, 10 et 13 contrats. Les travaux préparatoires des deux premières demandes entrent dans la moyenne. [B139](B139.md), [B142](B142.md), [B145](B145.md), [B148](B148.md), [B151](B151.md) et [B154](B154.md) fixent la portée exacte de ces résultats.
 
 Pour parler de **minimum**, fixer la représentation, les sorties, les conditions d’arrêt et le prix d’une primitive avant la comparaison. Sans restriction de vocabulaire, plusieurs opérations peuvent être réunies sous une unique instruction prenant un paramètre de sélection. Le nombre d’instructions perd alors son sens comme mesure de la complexité. B134 fournit un exemple concret. Exiger le fait Unknown change la borne alors que les observations sont identiques.
 
@@ -18,18 +18,18 @@ Il faut suivre séparément cinq obligations.
 
 Les 396 fiches restantes de B104 comprennent 163 contrats internes et 233 avec apports à spécifier. Les 69 profils regroupent des dépendances, ils ne sont pas 69 preuves suffisantes. Un contre-exemple à une représentation déclenche une révision et ne compte pas comme une traduction.
 
-## Troisième mesure des apports à B151
+## Quatrième mesure des apports à B154
 
-**81 prompts pour les 360 contrats ouverts** si les cadences se maintiennent, soit 13 h 30 sous l’hypothèse de dix minutes par demande. Les populations sont disjointes. On arrondit chaque quotient au prompt supérieur.
+**77 prompts pour les 347 contrats ouverts** si les cadences se maintiennent, soit 12 h 50 sous l’hypothèse de dix minutes par demande. Les populations sont disjointes. On arrondit chaque quotient au prompt supérieur.
 
 | Périmètre | Prompts suivis | Fermetures nettes | Reste | Projection |
 |---|---:|---:|---:|---:|
 | Interne GI | 4 | 11 | 152 | ⌈152 × 4 / 11⌉ = 56 |
-| Apports GA | 3 | 25 | 208 | ⌈208 × 3 / 25⌉ = 25 |
+| Apports GA | 4 | 38 | 195 | ⌈195 × 4 / 38⌉ = 21 |
 
-La projection segmentée précédente était 86. La moyenne globale sur les sept demandes donne ⌈360 × 7 / 36⌉ = 70 prompts, soit 11 h 40. La cadence de la seule dernière demande donne 36 prompts. Ces trois projections portent sur les mêmes contrats. Ne pas les additionner. Les durées sont hypothétiques.
+La projection segmentée précédente était 81. Les scénarios alternatifs portant sur les mêmes questions donnent 57 prompts à la moyenne globale (347 × 8 / 49) et 27 à la cadence du seul dernier prompt. Ces projections ne s’additionnent pas. La durée est hypothétique.
 
-L’écart s’explique par les 152 contrats internes, évalués sur quatre demandes dont deux préparatoires. Les trois demandes GA ont bénéficié de preuves communes sur des domaines finis. Un prochain prompt GA sans fermeture porterait la projection segmentée à 56 + ⌈208 × 4 / 25⌉ = 90. Tester GA04 sur le langage et revoir la cadence GI lors du prochain retour aux contrats internes.
+Les quatre demandes GI comprennent deux étapes préparatoires et leur cadence n’a pas été réévaluée depuis B142. Les quatre demandes GA ont exploité de larges groupes partageant des preuves, sans en terminer un seul. Le prochain essai vise les huit questions restantes de GA04. Une demande GA supplémentaire sans fermeture porterait la projection à 56 + ⌈195 × 5 / 38⌉ = 82. Si les huit étaient résolues en une fois, elle donnerait 56 + ⌈187 × 5 / 46⌉ = 77. Dans les deux cas, une nouvelle mesure GI serait utile ensuite.
 
 **ETA du minimum universel encore inconnue.** Aucune cadence ne mesure la révision des 47 traductions ni le travail sur le cadre commun et les bornes globales. Même avec un compteur de contrats à zéro, ces obligations restent à vérifier.
 
