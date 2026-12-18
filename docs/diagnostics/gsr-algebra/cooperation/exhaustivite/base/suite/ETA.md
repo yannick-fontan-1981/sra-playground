@@ -28,21 +28,25 @@ Les 396 fiches initiales de B104 comprennent 163 contrats internes et 233 avec a
 | Apports GA | 23 | 233 | 0 |
 | Total B104 | 38 | 396 | 0 |
 
-## B256 · GT01, 39 validations sur 47
+## B259 · GT01 terminé, 47 validations sur 47
 
-[Calcul GT01](eta-gt01.mjs) · [Registre GT01](suivi-gt01.json) · [Première série](B247.md) · [Deuxième série](B250.md) · [Troisième série](B253.md) · [Quatrième série](B256.md) · [Inventaire initial](historique-b244.json)
+[Calcul GT01](eta-gt01.mjs) · [Registre GT01](suivi-gt01.json) · [Bilan et preuves des cinq séries](B259.md) · [Inventaire initial](historique-b244.json)
 
-**Quatre demandes terminées, 6 puis trois fois 11 traductions validées, aucune réouverture, 8 fiches à examiner.** Exécuter `node eta-gt01.mjs`. Ajouter à son registre une entrée par demande, même sans progrès. Le bilan cité donne pour chaque changement une ligne de tableau avec identifiant, verdict Validé ou Réouvert et justification. Le contrôle vérifie la cohérence du registre. La relecture des preuves reste nécessaire.
+**0 prompt restant pour GT01.** Les cinq demandes ont validé 6, 11, 11, 11 et 8 traductions, sans réouverture. Le débit de ces relectures est distinct du débit des 38 demandes B104. Les 443 fiches sont couvertes dans leurs domaines documentés. Le contrôle de correspondance exacte conditionne désormais la reconnaissance de historicalScopeRechecked dans le bilan global. Toute réouverture doit être inscrite dans le registre GT01, avec son motif et son bilan.
 
-| Scénario GT01 | Prompts restants | À 10 min par demande |
-| --- | ---: | ---: |
-| Dernier groupe de 8 fiches | 1 | 10 min |
-| Cadence moyenne de 9,75 fiches par demande, plafond de 32/39 | 1 | 10 min |
+## Prochain horizon de travail
 
-Les deux estimations convergent vers une seule demande pour GT01. Une réouverture ou une difficulté de preuve dans la dernière série peut allonger la relecture. Le découpage par groupe est suspendu en cas de réouverture. Les durées sont des conversions hypothétiques.
+| Obligation | Premier bilan visé | Critère de décision |
+| --- | --- | --- |
+| Portée historique | Acquise à B259 | Correspondance exacte et preuves sur 47 fiches. |
+| Représentation commune | B260 à B262, prochaine demande | Affecter les 443 contrats à des régimes compatibles, conversions et apports explicités. |
+| Nécessité des générateurs | B263 à B265, deuxième demande si le cadre tient | Comparer les retraits de E07, S et C à représentation, sortie et coût constants. |
+| Alternatives moins coûteuses | B266 à B268, troisième demande si la classe est définie | Délimiter les bases concurrentes et produire une exclusion ou une réduction vérifiable. |
 
-**L’ETA du minimum universel reste inconnue.** B246 et B249 précisent le rôle des entrées, des sortes et du parcours du domaine. B252 et B255 ramènent huit contrats à un même schéma de division avec deux conventions de non-vacuité. Les bornes de retrait restent locales. Il faut encore unifier les conventions pour les 443, achever GT01, consolider la nécessité des générateurs dans ce cadre et exclure les bases de coût moindre. Le zéro de B104 porte uniquement sur les 396 contrats.
+**Trois demandes pour un premier bilan des trois obligations**, à raison d’une demande par série de trois lots. Cela représenterait 30 minutes à dix minutes par demande. Réviser après B262 selon le nombre d’écarts. Un changement de représentation, un contre-exemple ou une classe d’alternatives trop large peut nécessiter des demandes supplémentaires.
+
+**L’ETA de la preuve du minimum universel reste inconnue.** La cadence des traductions ne mesure pas la difficulté de ces preuves. Si les primitives et leur coût sont libres, plusieurs opérations peuvent être regroupées derrière une instruction unique. Une affirmation de minimalité doit donc toujours préciser la classe comparée et l’unité de coût.
 
 ## Registre
 
-Exécuter `node eta.mjs` et `node consolidation.mjs`. Pour B104 uniquement, ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. Les quatre champs de preuves globales restent ouverts tant que les justifications sont locales.
+Exécuter `node eta.mjs` et `node consolidation.mjs`. Pour B104 uniquement, ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. Le champ de relecture historique pointe vers B259. Les trois autres restent ouverts.

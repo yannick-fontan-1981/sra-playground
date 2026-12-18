@@ -1,44 +1,42 @@
-# Reprendre GSA après B256
+# Reprendre GSA après B259
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gt01-division-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/a5579347d7883164bc3027d0ee6f4aa8befb08c1/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gt01-certificats-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/27e666796ff3c52e4503c9acf5a7a4dc377ace81/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B254 · Obligations](B254.md) | `27a6d343994e20932509b3b307aeed29854866e9` |
-| [B255 · Division et juges](division-gt01.mjs) | `7607a7caf3023265adb16f71b907460eb31b62f1` |
-| [B256 · Preuves et registre](B256.md) | `753b88c18a68d5a715f4d8d7be460eed0cfb4e73` |
+| [B257 · Obligations](B257.md) | `d5b15b15e7bd79054d03080a5763d5bd049e05cc` |
+| [B258 · Règles et juges](certificats-gt01.mjs) | `605202d3ae79133ef66602be9744a4cc1bf910d7` |
+| [B259 · Preuves et registre](B259.md) | `020d669cf6fce3e86fbab35952fb1a5407dfd090` |
 
-Le commit documentaire suit ces trois SHA. Le reçu sépare les 160 régressions sur B254 des huit contrôles finaux sur B256, dont les quatre bancs GT01. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu sépare les 160 régressions sur B257 des dix contrôles finaux sur B259, dont les cinq bancs GT01 et les 30 témoins de retrait. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-Le [registre GT01](suivi-gt01.json) compte 39 validations, 8 fiches à examiner et aucune réouverture. Le [fichier B244](historique-b244.json) reste un instantané initial. Les 396 contrats B104 sont inchangés. Les quatre obligations globales de minimalité restent ouvertes.
+Le [registre GT01](suivi-gt01.json) contient 47 validations sur 47, sans réouverture. Le fichier B244 est un instantané antérieur. Les 396 décisions de B104 restent distinctes. La seule obligation globale soldée dans [le suivi](suivi-prompts.json) est la relecture des traductions historiques.
 
-[B255](B255.md) formalise les deux conventions de division. Une exigence universelle sur un ensemble vide est satisfaite. Une action sûre exige en plus une issue. [B256](B256.md) classe les constructions selon les informations disponibles et précise les compléments apportés aux requêtes historiques.
+[B259](B259.md) établit les capacités de E07 seul pour les 47 requêtes selon le codage. On passe de 17 avec les lignes positives à 23 avec les polarités explicites, puis 47 avec en plus une chaîne complète. Les garanties, régimes d’arrêt et opérations admises doivent encore être comparés sur tout le catalogue.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan 753b88c18a68d5a715f4d8d7be460eed0cfb4e73.
+Dernier commit de recherche avant le bilan 020d669cf6fce3e86fbab35952fb1a5407dfd090.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B255.md, B256.md et historique-b244.json.
-443 capacités = 396 clôtures B104 + 47 traductions historiques.
-GT01 a 39 validations, 0 réouverture et 8 fiches à réexaminer.
-Lance B257 à B259 si libres sur E6-04 E6-12 E14-03 E14-04 E14-12 E15-13 E21-01 E25-03.
-Compare l’inventaire et ses extensions, ../voies.txt, ../FORMULES.md,
-B11.md et requetes.mjs. Vérifie compositions, coupes et terminaison réparties,
-invariants de fusion, approximations, quotients et extraction de témoins.
-Réutilise juge-gt01.mjs, compilateur-b23.mjs, division-gt01.mjs et les contrôles existants.
-Vérifie les deux polarités par juge indépendant. Prouve la fidélité,
-les coûts et les bornes de retrait. Répare les écarts ou justifie les réouvertures.
-Ajoute une demande à suivi-gt01.json même sans progrès. Ne modifie pas le débit B104.
-Relance les quatre bancs controle-*-gt01.mjs, node historique-b244.mjs,
-node traduction.mjs, node consolidation.mjs, node eta.mjs et node eta-gt01.mjs.
-Si GT01 atteint 47/47, vérifie la couverture exacte des 47 avant d’enregistrer
-la preuve historicalScopeRechecked. Actualise l’ETA de chaque obligation globale.
-Une couverture du catalogue ne démontre pas la minimalité universelle.
+lis REPRISE-GSA.md, ETA.md, B103.md, B244.md et B259.md.
+443 = 396 clôtures B104 + 47 relectures GT01. historicalScopeRechecked est acquis.
+Les trois autres obligations globales restent ouvertes. Vérifie les compteurs
+avec node eta.mjs, node eta-gt01.mjs, node consolidation.mjs et node retraits-gt01.mjs.
+Lance B260 à B262 si libres. Priorité à commonRepresentation sur les 443.
+B260 — Fixe les régimes d’entrée, d’arrêt et de lecture admissibles. Précise les
+apports du monde, les ordres et polarités fournis, la construction S, la clôture C
+et l’unité de coût. N’autorise aucun verdict calculé dans l’adaptateur.
+B261 — Réutilise les 31 groupes, 69 profils, preuves B104 et cinq bilans GT01
+pour contrôler l’affectation exacte de chaque contrat aux régimes. Sépare
+les variantes et détecte les conversions qui ajoutent de l’information.
+B262 — Prouve la couverture commune ou liste les écarts avec contre-exemples.
+Aucune déclaration globale fondée sur un simple comptage. Ne modifie pas
+les débits historiques. Réévalue le calendrier des deux autres obligations.
 Aucune modification du joueur, campagne de jeux, fusion sur main ou publication.
 Commits ciblés, poussée et vérification des SHA distants. Si bloqué prépare un patch.
 Bilan et prompt autonome. Économise les tokens.

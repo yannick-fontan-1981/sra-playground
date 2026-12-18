@@ -133,6 +133,7 @@ La recherche distingue trois questions. Quelles opérations peut-on composer ? Q
 - [B248 · Onze contrats GT01](B248.md), [B249 · Jointure, absence et parcours](B249.md), [B250 · Validation et portée](B250.md). [Reçu](gt01-relations-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B251 · Onze contrats GT01](B251.md), [B252 · Actions communes et sous-buts nécessaires](B252.md), [B253 · Validation et bornes](B253.md). [Reçu](gt01-mondes-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B254 · Onze contrats GT01](B254.md), [B255 · Division et cas vides](B255.md), [B256 · Validation et bornes](B256.md). [Reçu](gt01-division-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
+- [B257 · Huit contrats GT01](B257.md), [B258 · Certificats](B258.md), [B259 · Clôture et classification des 47](B259.md). [Reçu](gt01-certificats-resultats.json), [ETA](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B137 · Contrats intégraux](B137.md), [B138 · Archive et preuves uniformes](B138.md), [B139 · Trois fermetures et minimum relatif](B139.md). [Reçu](archives-resultats.json) et [calibration](ETA.md).
 - [B134 · Fenêtres et preuve de nécessité relative](B134.md), [B135 · Réceptions distribuées](B135.md), [B136 · Facteurs contrôlés](B136.md). [Estimation en prompts](ETA.md) et [reprise](REPRISE-GSA.md).
 - [B131 · Garde Q02 et populations vides](B131.md), [B132 · Preuve et circuit L03](B132.md), [B133 · Vingt projections GI03 et préfixes](B133.md). [Bilan et prompt de reprise](REPRISE-GSA.md).
