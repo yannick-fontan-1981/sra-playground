@@ -12,3 +12,6 @@ Ajouter un contrat de provenance distinct du contrat de sortie; ne pas imposer t
 
 ## R03b
 Comparer recalcul intégral, B/F et maintenance de supports; séparer version des faits, hypothèses, règles et objectifs. Un certificat d'absence doit être versionné. Ne pas accepter les supports circulaires sans ancrage. Mesurer coût total de révision et conservation des alternatives. Comparer Inner Voice aux TMS avant revendication de dialogue interne original.
+
+## R04a
+Séparer registre de règles fournies, dérivées, induites et réfutées. Pour chaque capacité acquise, enregistrer théorie, observations, hypothèses, preuve, conditions de transfert et contre-exemple. Comparer EBG et Soar avec budgets et apports identiques; mesurer coût total et non seulement vitesse après apprentissage. Ne pas assimiler bibliothèque BCA fournie à découverte autonome. SIC/Inner Voice: distinguer justification de geste et justification de la règle elle-même.
