@@ -1,35 +1,37 @@
-# Reprendre GSA après B157
+# Reprendre GSA après B160
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga04-fin-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/2f9901590fdefb349a322dbb370e6274fed5d6d3/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gi02-fin-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/d9c24119216463404d2095832271ed987f0e60da/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B155 · Obligations](B155.md) | `2956043064f6d87aa1b11f25b138d637f41e7de1` |
-| [B156 · Constructions et juges](B156.md) | `1b16ea8abe19f50881fdf56d25cca7a5c2018b08` |
-| [B157 · Preuves et suivi](B157.md) | `7a3ee7c34cc9627c9f0b097d15c81cfb03566c90` |
+| [B158 · Obligations](B158.md) | `47d06f269ad1f1ca3b480bbecb3de70eb36abb31` |
+| [B159 · Constructions et juges](B159.md) | `73253dbf2dae902440476b0c17abc11f9baab7b9` |
+| [B160 · Preuves et suivi](B160.md) | `3a6da7ef52e62c2058de699f37e25ca91834a329` |
 
-Le commit documentaire suit ces trois SHA. Le reçu identifie les 45 commandes de régression à B156 et les deux contrôles finaux à B157. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu identifie les 48 commandes de régression à B159 et les deux contrôles finaux à B160. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-GA04 est le premier groupe intégralement fermé dans le cadre déclaré. Les 13 décisions B154 et 8 décisions B157 couvrent exactement les 21 fiches. Minimum collectif {E07, C} en langage contrôlé avec représentations partagées. La réunion étiquetée avec les lots précédents conserve {E07, S, C} dans B103. La langue, les conventions et les actes de discours restent des entrées. Les générateurs globaux ne sont pas prouvés minimaux pour les 443 capacités.
+GI02 est le deuxième groupe intégralement fermé après GA04. Les 8 décisions B142 et les 16 décisions B160 couvrent exactement les 24 fiches. Les seize dernières admettent le minimum collectif {E07, C} dans le cadre fini de B103. Le groupe entier conserve {E07, S, C}, car matérialiser les tuples d’arité variable exige aussi S. La portée des preuves dépend des représentations et des sorties fixées.
 
-Neuf demandes suivies. Projection segmentée de 77 prompts pour les 339 contrats restants. Le temps des preuves globales reste inconnu. Le suivi recalcule les groupes actifs, même après réouverture.
+Dix demandes suivies. Projection segmentée de 47 prompts pour les 323 contrats restants. Le temps nécessaire au réexamen des traductions historiques et aux preuves globales reste inconnu.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan 7a3ee7c34cc9627c9f0b097d15c81cfb03566c90.
+Dernier commit de recherche avant le bilan 3a6da7ef52e62c2058de699f37e25ca91834a329.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B141.md, B142.md, B150.md et GI02 dans INDEX-B104.md.
-443 capacités, 47 traductions historiques et 57 fermetures ultérieures.
-339 ouvertes dont 152 GI et 187 GA. 30 groupes et 63 profils actifs sur 31 et 69.
-GA04 est fermé. Lance B158 à B160 si libres sur les 16 contrats restants de GI02.
-Priorité aux fermetures intégrales, à la base minimale et à une mesure du débit interne.
-Commence par E3-11, E4-06, N08 et I08. Examine les transferts aux objectifs temporels
-et aux jeux adversariaux. Réutilise les points fixes et les paires de machines de B150.
+lis REPRISE-GSA.md, ETA.md, B103.md, B133.md, B138.md, B139.md et GI03 dans INDEX-B104.md.
+443 capacités, 47 traductions historiques et 73 fermetures ultérieures.
+323 ouvertes dont 136 GI et 187 GA. 29 groupes et 62 profils actifs sur 31 et 69.
+GA04 et GI02 sont fermés. Lance B161 à B163 si libres sur les 17 fiches restantes de GI03.
+Sur 20 fiches, I02, D03 et E16-10 ont déjà été traitées.
+Restent A05 C06 C07 D01 D05 D06 S06 S09 X03 X04 X08 AA05 AA08 AB02 AB04 E8-02 E16-08.
+Priorité aux fermetures intégrales, à la base minimale et à l’ETA en prompts.
+Commence par A05, D01, C06 et C07. Examine le transfert à la mémoire inter-univers
+AA05 et AA08. Réutilise B133, B138, B139, B157 et B159.
 Fige les contrats depuis l’inventaire, les voies B3 et les sources.
 Prouve les deux sens, la terminaison, les coûts et la nécessité à codage constant.
 Juges indépendants et contre-exemples. Aucun calcul décisif dans l’hôte.
