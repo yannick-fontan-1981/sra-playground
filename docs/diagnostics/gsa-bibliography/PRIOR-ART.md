@@ -9,3 +9,6 @@ Devienne et al. 1996: un fait, une clause récursive à un atome de corps, un bu
 
 ## R03a
 Les références 11–13 établissent l'antériorité de la provenance algébrique, des alternatives de preuve et des explications de non-résultats dans les fragments indiqués. Les jeux de provenance ne sont pas des jeux ARC ni des méthodes d'apprentissage cognitif. Ne pas extrapoler le résultat non récursif de Lee et al. à toute négation récursive.
+
+## R04a
+EBG généralise un exemple en exploitant une théorie du domaine et une explication. DeJong/Mooney contestent notamment le traitement de l'opérationnalité, des schémas et de l'apprentissage par observation. Soar chunking acquiert des productions de contrôle, d'implémentation d'opérateurs et des macro-opérateurs à partir de résolution de problèmes. Antériorité directe de l'acquisition de stratégies et de la composition; aucune preuve d'identité avec GSA. Piste non qualifiée pour prochain lot: Knowledge Level Learning in Soar (1987), https://www.aaaipress.org/Papers/AAAI/1987/AAAI87-089.pdf ; ne pas réduire tout Soar à une simple compilation.
