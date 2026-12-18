@@ -6,3 +6,6 @@ Antériorité E07+C renforcée par texte primaire. Inclusion du fragment GSA dan
 
 ## R02b
 La minimalité syntaxique de programmes universels est antérieure (1994/1996). Confiance très élevée. Elle ne réfute pas une minimalité relative de schémas pour les 443 contrats, mais interdit de présenter la seule universalité comme nouveauté. Originalité du successeur restreint exact non établie; B/C/D restent ouvertes.
+
+## R03a
+La provenance des faits, les alternatives et les why/why-not ne sont pas nouvelles en elles-mêmes (confiance élevée). Une explication causale exige modèle/intervention; une justification de décision exige objectif, options et critère; une explication cognitive exige distinction croyance/observation et révision. Leur intégration et acquisition autonome dans les 443 contrats restent des pistes, pas une originalité établie.
