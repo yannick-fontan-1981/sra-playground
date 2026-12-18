@@ -6,3 +6,6 @@ B260: distinguer modèle limite et calcul effectif; interdire C sur relation gé
 
 ## R02b
 Pour B266+, comparer au moins une base Horn append-like et une base relationnelle stratifiée. Fixer le coût des opérations implicites (unification, jointure, création de termes, clôture) avant de compter les primitives. Exiger lecture directe et preuve traçable, distinguer simulation de calcul partiel et reconstruction contractuelle. Banc proposé: même machine B25, même mot, mêmes émissions, comparer taille totale, pas, mémoire et reconstruction des justifications.
+
+## R03a
+Ajouter un contrat de provenance distinct du contrat de sortie; ne pas imposer tous les arbres si cycles. Comparer supports minimaux et graphes d'instances, annoncer les pertes. Ne pas confondre certificat de saturation et certificat d'exhaustivité des observations. Pour chaque décision cognitive, conserver objectif, alternatives, prémisses, règle, observation et motif de révision. Comparer aux baselines provenance et truth maintenance avant revendication.
