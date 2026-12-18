@@ -70,13 +70,16 @@ function track(prompts) {
     return [scope,{prompts:effort[scope],netClosed,remaining,
       projectedPrompts:mixedPrompts ? null : project(remaining,netClosed,effort[scope])}]
   }))
+  const parts = Object.values(byScope).map(s => s.projectedPrompts)
+  const total = parts.includes(null) ? null : parts.reduce((a,b) => a+b,0)
+  const segmentedProjection = {prompts:total,minutesAtTenEach:total===null ? null : 10*total}
   const last = prompts.at(-1)
   const lastRate = last ? Object.keys(last.closed).length-last.reopened.length : 0
   const alternative = (n,k) => {
     const requests=project(open.size,n,k)
     return {prompts:requests,minutesAtTenEach:requests===null?null:requests*10}
   }
-  return {prompts:prompts.length, netClosed:net, remaining:open.size, byGroup, byScope, mixedPrompts,
+  return {prompts:prompts.length, netClosed:net, remaining:open.size, byGroup, byScope, mixedPrompts, segmentedProjection,
     alternativeExtrapolations:{
       allPrompts:alternative(net,prompts.length),
       lastPrompt:alternative(Math.max(0,lastRate),1)
@@ -90,7 +93,13 @@ function track(prompts) {
 // Contrôle du compteur sur un identifiant fictivement fermé puis rouvert.
 // Ces données de test ne sont jamais ajoutées au registre de recherche.
 const sample = {lots:'test', scope:'GI', result:'B134.md', closed:{I02:'B134.md'}, reopened:[]}
+const externalSample = {...sample,lots:'test-ga',scope:'GA',result:'B143.md',closed:{G01:'B143.md'}}
 assert.equal(track([sample]).remaining, 395)
+for (const cases of [[],[sample],[externalSample],[sample,{...externalSample,scope:'mixed'}]])
+  assert.equal(track(cases).segmentedProjection.prompts,null)
+assert.deepEqual(track([sample,externalSample]).segmentedProjection,{prompts:394,minutesAtTenEach:3940})
+assert.equal(track([sample,externalSample,{...sample,lots:'undo',closed:{},reopened:['I02']}])
+  .segmentedProjection.prompts,null)
 assert.equal(track([sample]).byScope.GA.projectedPrompts, null)
 assert.equal(track([{...sample,scope:'mixed'}]).byScope.GI.projectedPrompts,null)
 assert.equal(track([{...sample, closed:{}}]).alternativeExtrapolations.lastPrompt.minutesAtTenEach,null)
