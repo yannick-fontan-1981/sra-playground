@@ -62,6 +62,12 @@ function track(prompts) {
   const byGroup = Object.fromEntries(affectedGroups.map(g => [g, {
     initial:inGroup(initial,g), remaining:inGroup(open,g), closed:closed.filter(id => contracts.get(id).group === g)
   }]))
+  // Les 31 groupes de B104 restent historiques. Repartir des identifiants
+  // encore ouverts permet aussi de compter une réouverture de groupe.
+  const active = new Set([...open].map(id=>contracts.get(id).group))
+  const completedGroups = [...groups].filter(g=>g!=='GT01' && !active.has(g))
+  assert.equal(active.size + completedGroups.length,counts.groups)
+  for (const g of completedGroups) assert.equal(byGroup[g].remaining,0)
   const project = (n,k,base) => !n ? 0 : k ? Math.ceil(n*base/k) : null
   const mixedPrompts = prompts.length-effort.GI-effort.GA
   const byScope = Object.fromEntries(Object.keys(effort).map(scope=>{
@@ -79,7 +85,7 @@ function track(prompts) {
     const requests=project(open.size,n,k)
     return {prompts:requests,minutesAtTenEach:requests===null?null:requests*10}
   }
-  return {prompts:prompts.length, netClosed:net, remaining:open.size, byGroup, byScope, mixedPrompts, segmentedProjection,
+  return {prompts:prompts.length, netClosed:net, remaining:open.size, groupsRemaining:active.size, completedGroups, byGroup, byScope, mixedPrompts, segmentedProjection,
     alternativeExtrapolations:{
       allPrompts:alternative(net,prompts.length),
       lastPrompt:alternative(Math.max(0,lastRate),1)
@@ -106,6 +112,20 @@ assert.equal(track([{...sample, closed:{}}]).alternativeExtrapolations.lastPromp
 assert.throws(() => track([{...sample,scope:'GA'}]),/périmètre/)
 assert.equal(track([sample, {...sample,lots:'undo',closed:{},reopened:['I02']}]).netClosed, 0)
 assert.throws(() => track([sample, {...sample,lots:'twice'}]), /doublon/)
+// Un groupe entier puis le retrait d’une seule fiche. Le registre réel
+// peut continuer à évoluer, y compris en sens inverse.
+const language = [...initial].filter(id=>contracts.get(id).group==='GA04')
+assert.equal(language.length,21)
+const lastLanguage = new Set(['E8-01','E13-08','E13-09','E13-10','E13-14','E13-16','E22-02','E22-09'])
+const fixture = {...externalSample, result:'B157.md',
+  closed:Object.fromEntries(language.map(id=>[id,lastLanguage.has(id)?'B157.md':'B154.md']))}
+const allLanguage = track([fixture])
+assert.deepEqual(allLanguage.completedGroups,['GA04'])
+assert.equal(allLanguage.groupsRemaining,30)
+const undoLanguage = track([fixture,{...externalSample,lots:'undo',closed:{},reopened:['E13-08']}])
+assert.deepEqual(undoLanguage.completedGroups,[])
+assert.equal(undoLanguage.groupsRemaining,31)
+assert.equal(undoLanguage.byGroup.GA04.remaining,1)
 const {prompts, baseProofs} = JSON.parse(read('suivi-prompts.json'))
 export const sufficiency = track(prompts)
 const obligations = ['commonRepresentation','historicalScopeRechecked',
