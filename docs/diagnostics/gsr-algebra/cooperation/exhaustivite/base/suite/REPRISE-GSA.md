@@ -1,37 +1,35 @@
-# Reprendre GSA après B229
+# Reprendre GSA après B232
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga02-geometrie-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/f51ae6c3b2e157e12b6c06703119606c0b4c7895/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga02-dynamiques-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/772815ae381c227b266858961edb12786ad53422/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B227 · Obligations](B227.md) | `438364fa992be80e91d0c254451c0bf8abdf6a27` |
-| [B228 · Constructions et juges](B228.md) | `c5d804074b179d1a190d828d463593e824e12b6d` |
-| [B229 · Preuves et suivi](B229.md) | `dc4ce9d2c029b3f087f7eb1633a78480bb34eb0a` |
+| [B230 · Obligations](B230.md) | `d77e8532315aecbe057b08ef72f66f86ed64d46c` |
+| [B231 · Constructions et juges](B231.md) | `ecf4bba6f97a2929c50e968b59aab1055d6f48d2` |
+| [B232 · Preuves et suivi](B232.md) | `eac8efb338b0ff542b95521392decd3d68db4c9a` |
 
-Le commit documentaire suit ces trois SHA. Le reçu identifie les 135 commandes de régression à B228 et les deux contrôles finaux à B229. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu identifie les 139 commandes de régression à B231 et les deux contrôles finaux à B232. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-Dix contrats sur dix dans les domaines déclarés, GA02 à 38 sur 50. Depuis B130, 163 contrats internes et 182 avec apports sont fermés. Le minimum {E07, S, C} parmi les sous-ensembles de B103 reste lié au codage. B228 distingue les mouvements au premier ordre des déformations finies et l’orientation locale de l’injectivité globale.
+Douze contrats sur douze dans les domaines déclarés, GA02 à 50 sur 50. Depuis B130, 163 contrats internes et 194 avec apports sont fermés. B232 donne un témoin de nécessité de C par l’admissibilité d’une heuristique. Le minimum {E07, S, C} parmi les sous-ensembles de B103 reste lié au codage.
 
-Trente-trois demandes suivies. Projection de 6 prompts pour les 51 contrats ouverts. Le réexamen des 47 traductions et la preuve globale de minimalité restent à dater.
+Trente-quatre demandes suivies. Projection de 4 prompts pour les 39 contrats ouverts. Le réexamen des 47 traductions et la preuve globale de minimalité restent à dater.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan dc4ce9d2c029b3f087f7eb1633a78480bb34eb0a.
+Dernier commit de recherche avant le bilan eac8efb338b0ff542b95521392decd3d68db4c9a.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B229.md et GA02 dans INDEX-B104.md.
-443 capacités, 47 traductions historiques et 345 fermetures ultérieures.
-51 ouvertes, dont GA02 (12) et GA03 (39). 10 profils actifs sur 69.
-GA01, GA04 à GA15 et GI01 à GI16 sont fermés dans le cadre annoncé.
-Lance B230 à B232 si libres sur les douze dernières fiches de GA02
-Q07 S05 Z07 E7-08 E12-10 E12-11 E12-13 E12-14 E20-12 E20-13 E20-14 E21-07.
-Réutilise les contraintes de B213, les bornes, les systèmes linéaires et les
-certificats de B222, B225 et B228. Sépare les preuves sur les stratégies et
-l’optimisation des preuves de stabilité, bifurcation et dynamique hybride.
+lis REPRISE-GSA.md, ETA.md, B103.md, B232.md et GA03 dans INDEX-B104.md.
+443 capacités, 47 traductions historiques et 357 fermetures ultérieures.
+39 ouvertes dans GA03, 5 profils actifs sur 69 et 30 groupes fermés sur 31.
+Lance B233 à B235 si libres sur dix fiches GA03 de représentation,
+réécriture et vérification des preuves
+N09 U09 X05 Z04 Z05 Z06 Z08 E3-10 E7-03 E25-09.
+Réutilise notamment B180 pour les termes et B150 pour les preuves GA03.
 Fige les contrats depuis l’inventaire, les voies B3 et les sources.
 Prouve les deux sens, la terminaison, les coûts et la nécessité à codage constant.
 Juges indépendants et contre-exemples. Aucun calcul décisif dans l’hôte.
