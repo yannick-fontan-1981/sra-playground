@@ -5,3 +5,6 @@ Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography. Vérifie 
 
 ## R02b — prompt autonome
 Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography. Vérifie tête et AGENTS.md; lis les documents R02a et B103/B25-B26. Lot de trois références maximum: rechercher Smallest Horn Clause Programs (1995), vérifier auteurs/DOI et théorème sur successeur unaire; comparer aux restrictions de B25 et chercher un résultat de minimalité sous coût explicite. Relire le contre-exemple NoHalt et distinguer modèle limite et lecture effective. Compléter uniquement la documentation, pousser et vérifier SHA/diff. Aucun moteur, main ou site. Bilan et prompt suivant.
+
+## R03a — prompt autonome
+Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography. Vérifie tête, AGENTS.md et documents R02b. Base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Lot maximum trois références primaires sur provenance Datalog (Green, Karvounarakis, Tannen 2007; provenance récursive et négation). Définis preuve positive, alternatives, certificat de clôture et coût de conservation; compare à strates.mjs et aux contrats GSA. Propose un banc diamant et un retrait de prémisse. Ne prétends pas que provenance équivaut à explication cognitive. Pousse uniquement documentation, vérifie SHA/diff; aucun moteur, main, site. Bilan et prompt suivant.
