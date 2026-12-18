@@ -1,37 +1,37 @@
-# Reprendre GSA après B193
+# Reprendre GSA après B196
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga05-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/d6f0e1b5e5ff770b419c99d3d63458b673ce373e/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga06-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/a35221fce7baa1a0dcba1f9dbb9c2c0c17200a01/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B191 · Obligations](B191.md) | `4c4fc2944a9ef68ba2b6daa2c5aac2aba5a4eaa7` |
-| [B192 · Constructions et juges](B192.md) | `e22467f81e2fd902258af6d7d69f29b9bf1285e8` |
-| [B193 · Preuves et suivi](B193.md) | `07a3823e7957b95c549385b9eba0b1788da09d3f` |
+| [B194 · Obligations](B194.md) | `32fe0294ddb46e07812b7b554951af972674719a` |
+| [B195 · Constructions et juges](B195.md) | `95c281526abe321be6be514a157585ab245e9494` |
+| [B196 · Preuves et suivi](B196.md) | `ca91283a770798ee6f1d55cacf013b0b59e3c906` |
 
-Le commit documentaire suit ces trois SHA. Le reçu identifie les 88 commandes de régression à B192 et les deux contrôles finaux à B193. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu identifie les 92 commandes de régression à B195 et les deux contrôles finaux à B196. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-GA05 atteint 13 sur 13. Les 163 contrats internes et 59 contrats avec apports sont fermés depuis B130. Le minimum commun {E07, S, C} parmi les sous-ensembles de B103 dépend des conventions de représentation. La lecture fournit de l’information extérieure.
+GA06 atteint 12 sur 12. Les 163 contrats internes et 71 contrats avec apports sont fermés depuis B130. Le minimum commun {E07, S, C} parmi les sous-ensembles de B103 dépend des conventions de représentation. Le contrôle fournit les critères, droits et ressources disponibles.
 
-Vingt et une demandes suivies. Projection de 18 prompts pour les 174 contrats ouverts. La durée du réexamen historique et des preuves globales reste inconnue.
+Vingt-deux demandes suivies. Projection de 16 prompts pour les 162 contrats ouverts. La durée du réexamen historique et des preuves globales reste inconnue.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan 07a3823e7957b95c549385b9eba0b1788da09d3f.
+Dernier commit de recherche avant le bilan ca91283a770798ee6f1d55cacf013b0b59e3c906.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B193.md et GA06 dans INDEX-B104.md.
-443 capacités, 47 traductions historiques et 222 fermetures ultérieures.
-174 ouvertes toutes GA. 13 groupes et 43 profils actifs sur 31 et 69.
-GA04, GA05 et GI01 à GI16 sont fermés dans le cadre annoncé.
-Lance B194 à B196 si libres sur les 12 fiches de GA06 (contrôle)
-D10 S03 S04 S11 T01 T09 W02 W05 W09 Y08 Z12 AB09.
-Distingue les contraintes, permissions, coûts et budgets reçus des décisions
-qui doivent être calculées. Une recherche interrompue ne prouve pas l’échec.
-Réutilise B159, B189 et B192 pour les stratégies, les traces et la validation.
+lis REPRISE-GSA.md, ETA.md, B103.md, B196.md et GA07 dans INDEX-B104.md.
+443 capacités, 47 traductions historiques et 234 fermetures ultérieures.
+162 ouvertes toutes GA. 12 groupes et 39 profils actifs sur 31 et 69.
+GA04 à GA06 et GI01 à GI16 sont fermés dans le cadre annoncé.
+Lance B197 à B199 si libres sur les 11 fiches de GA07 (lois et causalité)
+I05 J04 J05 J06 J07 N06 V03 E5-05 E6-02 E6-05 E6-07.
+Distingue lois fournies, hypothèses induites et conséquences des interventions.
+Garde les explications indiscernables tant que les observations ne tranchent pas.
+Réutilise les modèles GI01, les traces GI03 et les expériences de B195.
 Fige les contrats depuis l’inventaire, les voies B3 et les sources.
 Prouve les deux sens, la terminaison, les coûts et la nécessité à codage constant.
 Juges indépendants et contre-exemples. Aucun calcul décisif dans l’hôte.
