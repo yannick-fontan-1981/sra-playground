@@ -74,3 +74,5 @@ export function analogy(target,{source,control,signal}){
     ...take(target.run,'Model Scenario'),Response:target.proof('Response'),Source:run('Value'),
     Signal:[[signal]],Zero:[[0]],One:[[1]]})}
 }
+
+export {build as factorSets,classify as classifyRoles}
