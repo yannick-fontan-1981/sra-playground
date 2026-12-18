@@ -1,40 +1,40 @@
-# Reprendre GSA après B148
+# Reprendre GSA après B151
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga02-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/01e2aa437235b61e935ccf4f1dcb61a3bc4ac5fa/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](ga03-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/1e3ac0d683ebd77457bd5b9434b615d6c2ed1494/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B146 · Contrats GA02](B146.md) | `c2c6fab9b715430307a59ef6bc05c765a8aa2a00` |
-| [B147 · Constructions et juges](B147.md) | `9b2302fb7679f434b1241e299e2a5c6d8455c1d9` |
-| [B148 · Preuves et suivi](B148.md) | `fa293437b529906105e9bdbdb94bc94ebb13c435` |
+| [B149 · Contrats GA03](B149.md) | `891f139a6794852b7277b253331f70516f96d95c` |
+| [B150 · Constructions et juges](B150.md) | `8b2a9870d7ff65e6d89b36f354bede6d86e6e79a` |
+| [B151 · Preuves et suivi](B151.md) | `7783638919fde02114746ba064c0e16d8544cb92` |
 
-Le commit documentaire suit ces trois SHA. Le reçu identifie les 35 commandes de régression à B147 et les deux contrôles finaux à B148. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces trois SHA. Le reçu identifie les 37 commandes de régression à B150 et les deux vérifications finales à B151. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-GA02 garde 42 contrats ouverts sur 50. G05, G07, G08, E12-02, E15-14, E21-06, E23-04 et E24-06 sont fermés sous les conventions de B146. Les huit pris ensemble ont pour minimum {E07, C} parmi les sous-ensembles de B103. La réunion avec B142 et B145 conserve {E07, S, C} aux codages indiqués. L’élimination du câblage syntaxique est prouvée sur papier, l’exécutable garde le compilateur JavaScript.
+GA03 garde 39 contrats ouverts sur 49. E08, E12, E7-02, E4-12, E4-13, E26-31, E10, U06, H11 et K08 sont fermés sous les conventions de B149. Le minimum relatif {E07, S, C} s’applique aux dix pris ensemble. La sortie explicite de toutes les règles minimales exige S dans ce vocabulaire. Le code attend Exhausted avant de figer les valuations. B150 décrit sur papier le passage à la convention où C précède S.
 
-Six demandes suivies. Projection de 86 prompts pour les contrats restants. Deux mesures GA seulement, toutes deux sur des problèmes numériques finis. ETA de la minimalité globale encore inconnue.
+Sept demandes suivies. Projection segmentée de 81 prompts pour les 360 contrats restants. Le temps des preuves globales reste inconnu.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan fa293437b529906105e9bdbdb94bc94ebb13c435.
+Dernier commit de recherche avant le bilan 7783638919fde02114746ba064c0e16d8544cb92.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B148.md et GA03 dans INDEX-B104.md.
-443 capacités, 47 traductions historiques et 26 fermetures ultérieures.
-370 ouvertes dont 152 GI et 218 GA. 31 groupes et 68 profils actifs sur 69.
-Lance B149 à B151 si libres sur GA03 (49 contrats, axiomes sans mesure).
+lis REPRISE-GSA.md, ETA.md, B103.md, B151.md et GA04 dans INDEX-B104.md.
+443 capacités, 47 traductions historiques et 36 fermetures ultérieures.
+360 ouvertes dont 152 GI et 208 GA. 31 groupes et 68 profils actifs sur 69.
+Lance B152 à B154 si libres sur GA04 (21 contrats, apport de langue).
 Priorité aux fermetures intégrales, à la base minimale et à l’ETA en prompts.
-Examine E08, E12 et E10. Réutilise les termes, les contextes, la clôture de B141
-et les preuves existantes. Fige les obligations depuis les sources B3 et l’inventaire.
-Distingue recherche et vérification de preuve, contrôle la portée des hypothèses,
-l’exhaustivité des branches et la généralité de l’étape inductive.
-Prouve correction, couverture, arrêt, coûts et nécessité à codage inchangé.
-Teste les contre-exemples avec des juges indépendants. Aucun calcul décisif
-dans l’hôte. Garde ouverts les fragments et budgets coupés.
+Examine Z01, Z02 et O07. Réutilise les termes, contextes, règles et preuves.
+Fige les obligations depuis l’inventaire, les voies B3 et les sources.
+Sépare le lexique et la grammaire reçus des lectures construites par le moteur.
+Traite les ambiguïtés, les demandes de clarification et les exemples contradictoires.
+Prouve correction, couverture, terminaison, coûts et nécessité à codage inchangé.
+Juges indépendants. Aucun calcul décisif dans l’hôte. Garde ouverts les fragments
+et budgets coupés. Distingue résultats explicites et sorties comprimées.
 Ajoute une ligne GA dans suivi-prompts.json même sans fermeture. Exécute
 node consolidation.mjs et node eta.mjs. Révise le débit GI et GA, sans additionner
 les scénarios alternatifs ni annoncer le minimum universel sur des preuves locales.
