@@ -12,3 +12,6 @@ La provenance des faits, les alternatives et les why/why-not ne sont pas nouvell
 
 ## R03b
 Révision des croyances, explications d'action, modules dialectiques et contextes multiples ont des antériorités directes (confiance élevée). Maintenance incrémentale positive également. Apprendre une règle nouvelle à partir d'observations n'est pas équivalent à maintenir les conséquences d'un programme fixé. Originalité de l'acquisition autonome et de la composition contractuelle reste indéterminée.
+
+## R04a
+Acquisition de règles par explication et acquisition de stratégies/macro-opérateurs ont des antériorités directes en 1986 (confiance élevée). La nouveauté de l'acquisition autonome SRA n'est pas établie; il faut comparer aussi apprentissage au niveau connaissance, induction et révision de théorie. La réduction contractuelle des 443 reste distincte. Une théorie correcte fournie et une théorie découverte ne sont pas le même contrat.
