@@ -28,20 +28,20 @@ Les 396 fiches initiales de B104 comprennent 163 contrats internes et 233 avec a
 | Apports GA | 23 | 233 | 0 |
 | Total B104 | 38 | 396 | 0 |
 
-## B250 · GT01, 17 validations sur 47
+## B253 · GT01, 28 validations sur 47
 
-[Calcul GT01](eta-gt01.mjs) · [Registre GT01](suivi-gt01.json) · [Première série](B247.md) · [Deuxième série](B250.md) · [Inventaire initial](historique-b244.json)
+[Calcul GT01](eta-gt01.mjs) · [Registre GT01](suivi-gt01.json) · [Première série](B247.md) · [Deuxième série](B250.md) · [Troisième série](B253.md) · [Inventaire initial](historique-b244.json)
 
-**Deux demandes terminées, 6 puis 11 traductions validées, aucune réouverture, 30 fiches à examiner.** Exécuter `node eta-gt01.mjs`. Ajouter à son registre une entrée par demande, même sans progrès. Le bilan cité donne pour chaque changement une ligne de tableau avec identifiant, verdict Validé ou Réouvert et justification. Le contrôle vérifie la cohérence du registre. La relecture des preuves reste nécessaire.
+**Trois demandes terminées, 6 puis 11 puis 11 traductions validées, aucune réouverture, 19 fiches à examiner.** Exécuter `node eta-gt01.mjs`. Ajouter à son registre une entrée par demande, même sans progrès. Le bilan cité donne pour chaque changement une ligne de tableau avec identifiant, verdict Validé ou Réouvert et justification. Le contrôle vérifie la cohérence du registre. La relecture des preuves reste nécessaire.
 
 | Scénario GT01 | Prompts restants | À 10 min par demande |
 | --- | ---: | ---: |
-| Une demande pour chacun des groupes de 11, 11 et 8 | 3 | 30 min |
-| Cadence moyenne de 8,5 fiches par demande, plafond de 30/8,5 | 4 | 40 min |
+| Une demande pour chacun des groupes de 11 et 8 | 2 | 20 min |
+| Cadence moyenne de 28/3 fiches par demande, plafond de 57/28 | 3 | 30 min |
 
-Ces scénarios alternatifs ne forment pas un intervalle garanti. Deux observations ne suffisent pas à prédire la difficulté des trois séries restantes. Le découpage par groupe est suspendu en cas de réouverture. Les durées sont des conversions hypothétiques.
+Ces scénarios alternatifs ne forment pas un intervalle garanti. Trois observations ne suffisent pas à prédire la difficulté des deux séries restantes. Le découpage par groupe est suspendu en cas de réouverture. Les durées sont des conversions hypothétiques.
 
-**L’ETA du minimum universel reste inconnue.** B246 et B249 précisent le rôle des entrées, des sortes et du parcours du domaine. Les bornes de retrait restent locales. Il faut encore unifier les conventions pour les 443, achever GT01, consolider la nécessité des générateurs dans ce cadre et exclure les bases de coût moindre. Le zéro de B104 porte uniquement sur les 396 contrats.
+**L’ETA du minimum universel reste inconnue.** B246 et B249 précisent le rôle des entrées, des sortes et du parcours du domaine. B252 réduit deux contrats à une division relationnelle avec garde de non-vacuité. Les bornes de retrait restent locales. Il faut encore unifier les conventions pour les 443, achever GT01, consolider la nécessité des générateurs dans ce cadre et exclure les bases de coût moindre. Le zéro de B104 porte uniquement sur les 396 contrats.
 
 ## Registre
 
