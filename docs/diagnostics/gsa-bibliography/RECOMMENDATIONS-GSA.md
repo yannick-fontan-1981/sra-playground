@@ -9,3 +9,6 @@ Pour B266+, comparer au moins une base Horn append-like et une base relationnell
 
 ## R03a
 Ajouter un contrat de provenance distinct du contrat de sortie; ne pas imposer tous les arbres si cycles. Comparer supports minimaux et graphes d'instances, annoncer les pertes. Ne pas confondre certificat de saturation et certificat d'exhaustivité des observations. Pour chaque décision cognitive, conserver objectif, alternatives, prémisses, règle, observation et motif de révision. Comparer aux baselines provenance et truth maintenance avant revendication.
+
+## R03b
+Comparer recalcul intégral, B/F et maintenance de supports; séparer version des faits, hypothèses, règles et objectifs. Un certificat d'absence doit être versionné. Ne pas accepter les supports circulaires sans ancrage. Mesurer coût total de révision et conservation des alternatives. Comparer Inner Voice aux TMS avant revendication de dialogue interne original.
