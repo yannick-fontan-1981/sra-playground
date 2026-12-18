@@ -6,3 +6,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R02b
 10 références cumulées, 3 nouvelles vérifiées; extraits et résumés, aucune lecture intégrale attestée. Correction année 1996. Antériorité forte de la minimalité syntaxique Horn; aucune preuve d'identité du constructeur unique restreint. Aucun banc exécuté.
+
+## R03a
+13 références cumulées, 3 nouvelles vérifiées par sources primaires. Inspection statique de strates.mjs: interface de sortie booléenne/ensembliste, pas de provenance complète. P07 contrat proposé, bancs non exécutés. Antériorité forte de la provenance et du why-not; originalité cognitive ouverte.
