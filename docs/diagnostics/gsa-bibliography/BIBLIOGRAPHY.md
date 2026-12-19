@@ -52,3 +52,6 @@ Source secondaire de contrôle (non comptée comme nouvelle publication primaire
 
 ## R06a
 28. E. L. Post, The Two-Valued Iterative Systems of Mathematical Logic, Annals of Mathematics Studies 5, Princeton University Press (1941), https://doi.org/10.1515/9781400882366 ; https://www.jstor.org/stable/j.ctt1bgzb1r . Extraits primaires §§1,25,26 (notamment début §26) consultés via notice JSTOR; preuve complète non relue. Cinq classes maximales propres de fonctions booléennes. Contrôle secondaire: https://iep.utm.edu/sheffers/ . Sheffer et combinateurs: pistes non qualifiées, reportées.
+
+## R06b
+29. H. M. Sheffer, A Set of Five Independent Postulates for Boolean Algebras, with Application to Logical Constants, Transactions of the AMS 14(4), 481–488 (1913). https://www.jstor.org/stable/1988701 . Notice et extrait primaire §1 consultés via https://studyres.com/doc/3050193/sheffer-a-set-of ; preuve intégrale non relue. Iota et clones typés reportés, aucune nouvelle référence qualifiée sur ces sujets.
