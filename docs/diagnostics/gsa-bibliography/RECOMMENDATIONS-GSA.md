@@ -15,3 +15,6 @@ Comparer recalcul intégral, B/F et maintenance de supports; séparer version de
 
 ## R04a
 Séparer registre de règles fournies, dérivées, induites et réfutées. Pour chaque capacité acquise, enregistrer théorie, observations, hypothèses, preuve, conditions de transfert et contre-exemple. Comparer EBG et Soar avec budgets et apports identiques; mesurer coût total et non seulement vitesse après apprentissage. Ne pas assimiler bibliothèque BCA fournie à découverte autonome. SIC/Inner Voice: distinguer justification de geste et justification de la règle elle-même.
+
+## R04b
+Séparer vocabulaire fourni/inventé, hypothèses, observations, actions et lois. Exiger expériences discriminantes, possibilité de verdict inconnu, transfert hors entraînement et révision documentée. Comparer à ILP et ARMS sous apports explicités. Ne pas attribuer au générateur une capacité d'apprentissage sans algorithme et preuve distincts.
