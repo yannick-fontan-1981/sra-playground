@@ -26,3 +26,6 @@ Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scie
 
 ## R05c — prompt autonome
 Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md; lis R05b. Maximum trois sources: retrouver annexe Aho–Ullman, source primaire PFP (Abiteboul–Vianu), puis comparaison Datalog stratifié et LFP. Formalise classe concurrente à arités fixes/dynamiques, coûts et arrêt. Compare aux retraits B103/B259. Documentation seule, push et vérification SHA/diff, aucun moteur/main/site. Bilan et prompt suivant.
+
+## R06a — prompt autonome
+Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md, lis R05c. Maximum trois sources primaires sur algèbre universelle, clones de fonctions et bases minimales (Post, bases de connecteurs, combinateurs). Compare unité de primitive, composition, indépendance et minimalité relative/absolue; formalise objection du regroupement par tag. Ne confonds pas fonctions booléennes et capacités relationnelles. Documentation seule, push et vérification SHA/diff, aucun moteur/main/site. Bilan et prompt suivant.
