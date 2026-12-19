@@ -53,3 +53,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D002d
 [Productions, dépendances et SMEM QA](D002d.md) : trois SHA externes figés, démonstrateur QA à questions prédéfinies. Reprendre D002e pour origine cognitive des messages et protocole expérimental.
+
+## Reprise D002e
+[Principes cognitifs du dialogue](D002e.md). Lecture initiale Rosie terminée, reproduction D003 ouverte. Prochain lot D004a OpenNARS, sans modification moteur/main/site.
