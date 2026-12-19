@@ -65,3 +65,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D004c
 [Anticipation et généralisation](D004c.md). Reprendre D004d : reproduction native et tests A-E.
+
+## Reprise D004d
+[Qualification partielle NARS](D004d.md) : clonage bloqué DNS, calculs isolés exécutés, qualification native ouverte. Prochain lot D005a Hyperon/MeTTa.
