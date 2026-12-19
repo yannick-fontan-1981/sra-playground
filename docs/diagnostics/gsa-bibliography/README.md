@@ -36,3 +36,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R06c
 30 notices cumulées, une nouvelle notice vérifiée par résumé éditeur. Candidat G+C et P09 conditionnelle documentés. Aucun banc exécuté. Iota/clones reportés; source chase supplémentaire identifiée mais non qualifiée.
+
+## R06d
+31 notices cumulées, une nouvelle source primaire consultée partiellement. P09 précisée, trois contre-exemples de contrat ajoutés, protocole 443 proposé. Aucun banc natif ni relecture directe B103/B25/B26 dans ce lot.
