@@ -36,3 +36,6 @@ Tester les candidats homogènes multifonctionnels, notamment NAND relationnel, a
 
 ## R06c
 Soumettre G+C à B266 comme concurrent explicite. Comparer partage du constructeur, égalité des adresses d'entrée, budget, traces et coûts. Ne pas écarter G uniquement parce qu'il subsume E07 et S; appliquer la même granularité à E07 qui subsume jointure/projection/union/récursion. Distinguer nombre de schémas et nombre de mécanismes.
+
+## R06d
+Ne pas compter G comme une réduction de mécanismes sans métrique indépendante. Soumettre à B266 la distinction entre cardinalité de schémas et complexité interne. Exiger bancs identité d'adresse, budget absolu, ordonnancement, provenance; ne pas attribuer au chase standard la sémantique de S.
