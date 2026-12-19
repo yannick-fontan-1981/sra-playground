@@ -18,3 +18,6 @@ Soar 1987 dépasse la simple compilation déductive dans deux tâches de mémoir
 
 ## R05a
 Codd 1972: complétude relationnelle non synonyme d'universalité. Aho–Ullman 1979: clôture transitive non exprimable en calcul relationnel, LFP étend algèbre. Chandra–Harel 1980: QL itératif, complétude pour requêtes calculables invariantes par isomorphisme, minimalité par retrait des constructions. Concurrent prioritaire pour B266, mais sortie sur domaine initial et calcul partiel, donc contrat différent de S. Relire sections 4–5 avant comparaison détaillée.
+
+## R05b
+QL §4: termes E (égalité), rel_i, y_i, intersection, complément, projection supprimant première colonne, extension à droite par D, échange des deux dernières colonnes. Programmes: affectation, séquence, while sur vacuité. Théorème 4.2: chaque construction retirée affaiblit QL. Lemme 4.1: témoins sur petits domaines, invariant de fermeture détaillé pour échange; autres cas esquissés. QL utilise D^k de rang dynamique comme compteur, incrément par extension et décrément par projection; test zéro via projection. §5: permutations du domaine, représentation numérique, simulation puis restitution via invariance. Arité interne non bornée, sortie sur domaine initial. Gurevich–Shelah: FO+LFP et FO+IFP expressivement équivalents sur structures finies; ne pas identifier FO+LFP à Datalog stratifié.
