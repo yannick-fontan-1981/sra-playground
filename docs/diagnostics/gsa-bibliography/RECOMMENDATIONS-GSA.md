@@ -21,3 +21,6 @@ Séparer vocabulaire fourni/inventé, hypothèses, observations, actions et lois
 
 ## R05a
 B260: fixer invariance par renommage, domaine actif, ordre fourni, sortie matérialisée vs encodée. B263: séparer monotonie, croissance et profondeur de récursion. B266: ajouter QL Chandra–Harel et algèbre relationnelle+LFP à la liste des concurrents; comparer même contrat et coût, ne pas compter opérateurs composites comme atomiques sans justification.
+
+## R05b
+B260–268: fixer explicitement arités internes et externes, mémoire dynamique, affectations destructives, boucle générale, coût des rangs et représentation compressée. Ajouter QL comme concurrent à part entière, ne pas le réduire à algèbre à arité fixe. Reprendre méthode d'invariant de fermeture du lemme 4.1 pour retraits GSA. Séparer calcul partiel, sortie nouvelle et provenance. Ne pas déclarer FO+IFP équivalent à E07 sans traduction.
