@@ -29,3 +29,6 @@ P0017 T07 E07+C sur tables closes, S éventuel pour versions de traces. P0018 T0
 
 ## R11b
 T08 E07 jointures sur traces fournies, S éventuel pour dates; aucune génération de contexte ni mesure de progrès gratuite. C sur registre clos uniquement. Diagnostic de répétition distinct d'une décision d'arrêt. P0017/P0018 spécialisations candidates; aucune confiance calibrée démontrée.
+
+## R12
+T09 E07+C sur registre clos; S éventuel pour versions, pas nécessaire au sous-contrat. Ne prétend pas implémenter AGM ni sélection minimale des retraits. P0019 rapprochement conceptuel SIC/BCA/Inner Voice: réviser association contredite et conserver preuves indépendantes; audit code non réalisé. EBG P0003: conditions suffisantes dérivées d'une preuve, nécessité à tester sur alternatives. Aucun oracle de théorie ou provenance.
