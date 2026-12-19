@@ -1,0 +1,2 @@
+# Bancs proposés
+P0001 piste rare nécessaire malgré score faible; comparer exploration exhaustive et priorisée. P0002 caisse verrouillée selon levier, apprendre garde. P0003 permuter couleur sans changer loi, puis changer loi. P0004 graphes isomorphes avec apparences différentes puis apparences identiques et causalité différente. P0005 générer variantes typées et brutes d'une règle, comparer taux de validité sur tests cachés, budget identique. Aucun banc exécuté.
