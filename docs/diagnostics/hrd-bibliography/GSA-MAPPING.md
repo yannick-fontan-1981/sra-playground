@@ -26,3 +26,6 @@ T06 E07+C sur domaine fini clos, aucune croissance S. Comparaisons de coûts/ris
 
 ## R10
 P0017 T07 E07+C sur tables closes, S éventuel pour versions de traces. P0018 T06 applicable aux stratégies si prédictions/coûts/risques fournis, politique de choix distincte. Inner Voice rapprochement conceptuel non audité. Aucun score de confiance gratuit. T07 n'est pas preuve de correction du raisonnement.
+
+## R11b
+T08 E07 jointures sur traces fournies, S éventuel pour dates; aucune génération de contexte ni mesure de progrès gratuite. C sur registre clos uniquement. Diagnostic de répétition distinct d'une décision d'arrêt. P0017/P0018 spécialisations candidates; aucune confiance calibrée démontrée.
