@@ -1,0 +1,105 @@
+{
+  "certificate": {
+    "signature": "defcc439af6a7d6a5e309d585c7a0399c2d51a2ec7ca6396b19208c6152d4886",
+    "sha256LF": "3098cdefa43457a74a93ae2395f941c975b1f462b97bdb822238240b97b41070",
+    "witnesses": {
+      "E07": [
+        "R02"
+      ],
+      "S": [
+        "E07",
+        "E7-10"
+      ],
+      "C": [
+        "G03"
+      ]
+    },
+    "subsets": [
+      {
+        "present": [],
+        "excludedBy": [
+          "R02",
+          "E07",
+          "E7-10",
+          "G03"
+        ]
+      },
+      {
+        "present": [
+          "E07"
+        ],
+        "excludedBy": [
+          "E07",
+          "E7-10",
+          "G03"
+        ]
+      },
+      {
+        "present": [
+          "S"
+        ],
+        "excludedBy": [
+          "R02",
+          "G03"
+        ]
+      },
+      {
+        "present": [
+          "E07",
+          "S"
+        ],
+        "excludedBy": [
+          "G03"
+        ]
+      },
+      {
+        "present": [
+          "C"
+        ],
+        "excludedBy": [
+          "R02",
+          "E07",
+          "E7-10"
+        ]
+      },
+      {
+        "present": [
+          "E07",
+          "C"
+        ],
+        "excludedBy": [
+          "E07",
+          "E7-10"
+        ]
+      },
+      {
+        "present": [
+          "S",
+          "C"
+        ],
+        "excludedBy": [
+          "R02"
+        ]
+      },
+      {
+        "present": [
+          "E07",
+          "S",
+          "C"
+        ],
+        "excludedBy": []
+      }
+    ]
+  },
+  "results": {
+    "graphs": 33,
+    "orderPairs": 2975,
+    "widths": 9,
+    "tuples": 511,
+    "prefixes": 15,
+    "tables": 84,
+    "extensions": 114,
+    "losses": 57
+  },
+  "node": "v20.15.0"
+}

@@ -138,7 +138,11 @@ const commonPath=baseProofs.commonRepresentation
 const common=commonPath&&reviewed&&!sufficiency.remaining
   ? (await import('./registre-commun.mjs')).registry : null
 const representationCurrent=Boolean(common?.current&&read(commonPath).includes(common.signature))
+const relativeMinimum=representationCurrent
+  ? (await import('./bornes-communes.mjs')).checkedMinimum(read,common.signature,baseProofs.generatorLowerBounds)
+  : null
 const pending = obligations.filter(key => {
+  if(key==='generatorLowerBounds'&&!relativeMinimum)return true
   if(key==='commonRepresentation'&&!representationCurrent)return true
   const path = baseProofs[key]
   if (path === null || (key === 'historicalScopeRechecked' && !reviewed)) return true
@@ -146,6 +150,6 @@ const pending = obligations.filter(key => {
   return false
 })
 if (sufficiency.remaining) pending.push('integralTranslations')
-const minimum = {pending, status: pending.length ? 'open' : 'declared-proved-for-fixed-vocabulary'}
+const minimum = {relativeMinimum, pending, status: pending.length ? 'open' : 'declared-proved-for-fixed-vocabulary'}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   console.log(JSON.stringify({counts, sufficiency, representationCurrent, historicalReview: {validated:gt01.validated.length,remaining:gt01.remaining,exact:reviewed}, minimum}, null, 2))

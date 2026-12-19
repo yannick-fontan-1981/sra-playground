@@ -2,7 +2,7 @@
   "baseProofs": {
     "commonRepresentation": "B262.md",
     "historicalScopeRechecked": "B259.md",
-    "generatorLowerBounds": null,
+    "generatorLowerBounds": "B265.md",
     "smallerAlternativesExcluded": null
   },
   "prompts": [
