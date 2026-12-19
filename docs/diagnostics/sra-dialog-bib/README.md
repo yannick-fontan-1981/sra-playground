@@ -62,3 +62,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D004b
 [Provenance, révision et contrôle ONA](D004b.md). Reprendre D004c : implications temporelles, décisions et tests natifs.
+
+## Reprise D004c
+[Anticipation et généralisation](D004c.md). Reprendre D004d : reproduction native et tests A-E.
