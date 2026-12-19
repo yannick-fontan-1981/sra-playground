@@ -26,3 +26,6 @@ Exécuté en JavaScript dans outil de calcul, 16 prédictions binaires par actio
 
 ## R11b — contrôles exécutés
 T05: 81 vecteurs ternaires de quatre prédictions (0,1,manquante), 16 masques d'hypothèses actives, une action autorisée. 1296 cas, 0 divergence. Comparer boucle i<j sur hypothèses actives, deux valeurs connues différentes, à jointure sur o,q dans {0,1}, o!=q et i<j. Ne teste pas permission variable ni paires ordonnées inverses. T07: 32 masques Required et 32 Evidence sur cinq obligations, une stratégie déclarée et tables closes. 1024 cas, 0 divergence; comparer liste des obligations absentes vide à (Required & Evidence)==Required. Ne teste pas registre ouvert. JavaScript indépendant, pas interpréteur GSA. Cumul T05/T06/T07 4624 cas, 0 divergence; périmètres distincts. T08 non exécuté.
+
+## R12
+T09 banc proposé: f a deux preuves p1(a,b), p2(c); g seulement p1bis(a). Retirer a conserve f via c et perd support g. Retirer a,c perd support f,g. Registre incomplet: Lost ne signifie pas absence de toute preuve. Cycle sans fondement: certificat invalide. EBG: preuve utilisant couleur contingente vs loi relationnelle; tester transfert et contre-exemple à suppression de garde. Qualification native T05/T07/T08 à préparer avec strates.mjs sur copie en lecture seule; non exécutée.
