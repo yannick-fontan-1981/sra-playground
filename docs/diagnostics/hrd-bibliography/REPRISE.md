@@ -29,3 +29,6 @@ Vérifier tête et AGENTS.md. Vérifier sources L17/L18 sur textes réels et cor
 
 ## R12
 Vérifier tête et AGENTS.md. Auditer notices L17–19 sur sources réelles. Revenir à la distillation: maximum deux publications sur apprentissage par explication et révision des croyances; distinguer principes nouveaux et existants. Préparer qualification native ciblée T05/T07/T08 sans modifier moteur dans branche documentaire. Push/diff, aucun main/site.
+
+## R13
+Vérifier tête et AGENTS.md. Priorité qualification native ciblée T05/T07/T08/T09 sur copie de strates.mjs sans modifier moteur; si impossible documenter blocage. Auditer dépendances transitives et preuves alternatives T09, distinguer révision de base et AGM. Maximum deux sources sur truth maintenance (Doyle, de Kleer) si utile. Documentation seule, push/diff, aucun moteur/main/site.
