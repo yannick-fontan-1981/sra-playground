@@ -21,3 +21,6 @@ HRD-P0013 Projection analogique hypothétique: projeter relation non observée d
 HRD-P0014 Abduction: proposer une explication compatible sans la tenir pour vraie (L12).
 HRD-P0015 Intervention discriminante: choisir une action autorisée dont les prédictions divergent entre modèles (L13, dérivation HRD).
 HRD-P0016 Contrefactuel: modifier une condition dans un modèle en conservant le contexte exogène pertinent, recalculer les effets et comparer (L13/L14). Distinction entre modèle normatif et description cognitive.
+
+## R10
+HRD-P0017 Surveillance métacognitive: dériver un diagnostic de l'état du raisonnement depuis traces et obligations explicites; distinct de vérifier un résultat P0010. HRD-P0018 Contrôle métacognitif: sélectionner une stratégie de raisonnement en fonction d'un diagnostic et de ressources; distinct de prioriser une action objet P0001. Candidats conceptuels inspirés du modèle Nelson/Narens, source primaire à vérifier.
