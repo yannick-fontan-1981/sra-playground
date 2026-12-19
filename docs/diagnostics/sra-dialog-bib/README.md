@@ -41,3 +41,6 @@ Chaque lot court : lire AGENTS.md, vérifier branche distante, pousser documenta
 
 ## Prompt de reprise D002
 Reprends yannick-fontan-1981/sra-playground, branche docs/sra-dialog-bib. Vérifie la tête distante, lis AGENTS.md et docs/diagnostics/sra-dialog-bib/README.md. Étudie Rosie, Soar et Lucia à partir des articles 2014, 2017, 2019, 2022 et du code public. Identifie les fichiers et règles effectifs de compréhension, dialogue, planification, chunking et explication. Audite les dépendances neuronales par configuration. Recherche un mode texte ou simulé exécutable sans robot et donne les commandes vérifiées ou les blocages. Compare à SIC, GSA, EBG, BCA et Inner Voice sans présumer d'équivalence. Consigne sources, SHA externes, limites et statut des preuves. Pousse un petit rapport D002.md et actualise le point de reprise. Termine par le SHA distant et le prompt D003. Ne modifie pas main ni le site.
+
+## Reprise D002a
+Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert : reprendre D002b (audit du code et dépendances) selon le prompt en fin de D002a.
