@@ -30,3 +30,6 @@ Antériorité forte des extensions Datalog et points fixes; séparation Datalog 
 
 ## R06a
 Post 1941 établit une antériorité méthodologique majeure pour classification des bases et invariants de fermeture. La nouveauté d'une classification analogue pour les contrats GSA reste indéterminée. Aucune preuve de minimalité globale sans univers admissible A.
+
+## R06b
+Sheffer confirme historiquement la réduction de connecteurs à une opération. Le NAND relationnel est un exemple dérivé classique, non une découverte revendiquée. Il montre la faiblesse d'un argument de cardinalité fondé uniquement sur des invariants distincts. Originalité GSA ouverte.
