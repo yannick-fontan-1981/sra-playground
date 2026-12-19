@@ -14,3 +14,6 @@ Vérifier tête et AGENTS.md. Lire T01–T03. Localiser B103 et registre 443 sur
 
 ## R07
 Vérifier tête et AGENTS.md. Localiser B103/B25 et registre 443 en lecture seule avant nouvelles preuves. Auditer T04b contre syntaxe réelle, budget et clôture; tester tables bornées indépendamment si possible, expliciter numérotation et signal d'interruption. Comparer encodage positionnel et allocation dense; rechercher réduction de coût. Documentation seule, push/diff, aucun moteur/main/site.
+
+## R08
+Vérifier tête et AGENTS.md. Lire R07b. Maximum trois sources primaires sur abduction, causalité/intervention et contrefactuels humains (p.ex. Peirce, Pearl, Byrne selon accès). Distinguer normatif, empirique et machine. Distiller 2–4 principes non redondants, contrats et contre-exemples, mappings GSA conditionnels. Rapprocher E5-05 B26 (intervention nécessaire), sans prétendre équivalence. Documentation seule, push/diff, aucun moteur/main/site.
