@@ -23,3 +23,6 @@ P0014 rapprochement L03 (prémisses autorisées), L08 (prédictions nouvelles); 
 
 ## R09
 T06 E07+C sur domaine fini clos, aucune croissance S. Comparaisons de coûts/risques fournies, pas calcul gratuit. P0015 T05+T06 distingue pouvoir discriminant et choix Pareto. P0016 privilégier interventions contrôlables comme heuristique révisable; ne pas éliminer causes incontrôlables. L15 suggère méta-arbitrage coût cognitif/qualité; pas nouveau principe compté.
+
+## R10
+P0017 T07 E07+C sur tables closes, S éventuel pour versions de traces. P0018 T06 applicable aux stratégies si prédictions/coûts/risques fournis, politique de choix distincte. Inner Voice rapprochement conceptuel non audité. Aucun score de confiance gratuit. T07 n'est pas preuve de correction du raisonnement.
