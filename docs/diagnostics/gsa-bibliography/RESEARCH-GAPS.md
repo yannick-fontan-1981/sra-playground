@@ -9,3 +9,6 @@ G5d: exactitude de révision par rapport au recalcul, cycles non fondés, incomp
 
 ## R04a
 G7a: acquisition de règle déductive vs inductive; G7b: sélection d'expériences discriminantes; G7c: transfert hors distribution; G7d: révision de théorie et stratégie; G7e: comparaison avec Soar/EBG et coûts. Aucun audit des implémentations SIC/BCA/Inner Voice dans ce lot; comparaison aux objectifs seulement.
+
+## R04b
+G7: préciser classe de mondes, observabilité, interventions, biais inductif, identifiabilité, coût d'échantillonnage, sélection de modèles, révision et transfert. Banc proposé non exécuté. Relecture avancée des bornes d'identifiabilité requise; aucune équivalence globale avec ILP/ARMS/Soar.
