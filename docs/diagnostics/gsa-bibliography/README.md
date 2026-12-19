@@ -33,3 +33,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R06b
 29 notices cumulées, une nouvelle notice vérifiée et extrait primaire consulté. Grammaire candidate et contre-exemple NAND relationnel proposés; aucune preuve de minimalité ni banc exécuté. Iota/clones typés reportés.
+
+## R06c
+30 notices cumulées, une nouvelle notice vérifiée par résumé éditeur. Candidat G+C et P09 conditionnelle documentés. Aucun banc exécuté. Iota/clones reportés; source chase supplémentaire identifiée mais non qualifiée.
