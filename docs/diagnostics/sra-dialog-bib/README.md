@@ -80,3 +80,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D005d
 [Formation de concepts et invention de prédicats](D005d.md). Reprendre D005e : FCA interactive, ILP et banc de transfert.
+
+## Reprise D005e
+[Invention de prédicats et métarègles](D005e.md). Reprendre D005f : minimisation des métarègles, Playgol et FCA interactive.
