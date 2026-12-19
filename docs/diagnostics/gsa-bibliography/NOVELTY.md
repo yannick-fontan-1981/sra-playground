@@ -36,3 +36,6 @@ Sheffer confirme historiquement la réduction de connecteurs à une opération. 
 
 ## R06c
 La clôture générative par règles existentielles ou fonctionnelles est une antériorité importante. Candidat G+C menace la cardinalité 3 si l'unité est le schéma de règle, sans réfuter irréductibilité relative de E07,S,C. Aucune preuve que G soit atomique sous une grammaire indépendante. Originalité indéterminée.
+
+## R06d
+P09 est une équivalence définitionnelle conditionnelle, pas un nouveau théorème de réduction des mécanismes. Si G admissible comme un schéma, borne supérieure 2 pour tout catalogue couvert par le triplet sous mêmes phases. Cela ne démontre pas minimum 2. Originalité du catalogue et de sa réduction reste ouverte.
