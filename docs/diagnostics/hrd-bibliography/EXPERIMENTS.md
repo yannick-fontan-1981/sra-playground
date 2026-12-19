@@ -17,3 +17,6 @@ T04a: racine vide, deux enfants ajoutent A→X et A→Y, petit-enfant ajoute B�
 
 ## R08
 Deux modèles X=U,Y=X et X=U,Y=U, U binaire. Observations identiques; intervention X=1 avec U=0 distingue Y=1 vs Y=0. Reprendre B26 E5-05. T05 doit signaler divergence si prédictions et permission fournies; ne pas conclure si prédiction manquante. Contrefactuel conserve U, ne pas confondre avec nouvel échantillon. Aucun banc natif.
+
+## R09
+Banc proposé: quatre hypothèses équiprobables, A sépare 2/2 coût 3, B sépare 1/3 coût 1, C même partition que A coût 4, risques égaux. C dominée; A et B non dominées. Variante A irréversible exclue par permission. Variante prédiction manquante: suspendre T06. Comparer confirmation, discrimination et arbitrage adaptatif à budget égal sur jeux cachés; mesurer erreurs, coût calcul/action, transfert, pertes irréversibles. Aucun banc natif exécuté.
