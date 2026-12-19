@@ -23,3 +23,6 @@ Distiller les principes humains en intelligence formelle puis en compositions GS
 
 ## R09
 16 notices, 16 principes, 16 mappings proposés, 6 sous-contrats mathématiques (T06 ajouté), 0 principe complet, 0 banc natif. L15 résumé/extraits, L16 résumé. T06 conditionnel aux tables closes et comparaisons fournies.
+
+## R10
+18 notices dont 2 nouvelles non vérifiées, 18 principes candidats, 18 mappings proposés, 7 sous-contrats mathématiques, 1 contrôle indépendant restreint T06 (2304/2304), 0 principe complet, 0 banc natif, 0 transfert. T05 non indépendamment validé. Sources R10 à vérifier.
