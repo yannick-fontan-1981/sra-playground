@@ -24,3 +24,7 @@ L14 R. M. J. Byrne, Counterfactual Thought, Annual Review of Psychology 67,135�
 ## R09
 L15 Coenen, Rehder, Gureckis (2015), Strategies to intervene on causal systems are adaptively selected, Cognitive Psychology 79,102–133, DOI 10.1016/j.cogpsych.2015.02.004. Résumé PubMed https://pubmed.ncbi.nlm.nih.gov/25935867/ et extraits introduction/section 1.1 éditeur consultés. Trois expériences: mélange de stratégies, adaptation au rendement et à la pression temporelle.
 L16 McCloy & Byrne (2000), Counterfactual thinking about controllable events, Memory & Cognition 28,1071–1078, DOI 10.3758/BF03209355. Résumé https://pubmed.ncbi.nlm.nih.gov/11105533/ consulté. Deux expériences: préférence pour modifier actions contrôlables jugées inappropriées. Ni optimalité ni causalité garantie. Pas de lecture intégrale.
+
+## R10
+L17 Nelson & Narens (1990), Metamemory: A theoretical framework and new findings, Psychology of Learning and Motivation 26,125–173, DOI 10.1016/S0079-7421(08)60053-5. Référence identifiée, non vérifiée sur source primaire dans ce lot. Modèle objet/méta, monitoring/control, à vérifier.
+L18 Metcalfe & Finn (2008), Evidence that judgments of learning are causally related to study choice, Psychonomic Bulletin & Review 15,174–179, DOI 10.3758/PBR.15.1.174. Référence identifiée, non consultée; ne pas attribuer de résultat empirique avant vérification.
