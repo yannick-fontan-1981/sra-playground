@@ -18,3 +18,6 @@ Acquisition de règles par explication et acquisition de stratégies/macro-opér
 
 ## R04b
 Acquisition non déductive, induction logique, invention de prédicats et apprentissage de modèles d'action ont des antériorités directes (confiance élevée). Originalité d'une méthode GSA spécifique indéterminée. Contribution potentielle: contrat commun des 443, coût explicite et acquisition/révision de compositions avec preuves et transfert; aucune preuve de nouveauté par absence de référence.
+
+## R05a
+Antériorité de l'algèbre relationnelle avec point fixe et de la minimalité relative de langages relationnels itératifs: confiance élevée. Originalité d'une base pour les 443 contrats reste indéterminée; il faut dépasser une simple adaptation de QL ou Datalog. Aucun résultat de nouveauté par absence de référence.
