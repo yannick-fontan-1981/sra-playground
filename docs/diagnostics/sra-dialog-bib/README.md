@@ -74,3 +74,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D005b
 [Minimal MeTTa et mémoire structurée](D005b.md). Reprendre D005c : définitions GSA et contrat de graphe.
+
+## Reprise D005c
+[Mémoire cognitive et rapprochement GSA](D005c.md). Prochain lot D005d : ontologies, acquisition de concepts et interface mémoire-dialogue.
