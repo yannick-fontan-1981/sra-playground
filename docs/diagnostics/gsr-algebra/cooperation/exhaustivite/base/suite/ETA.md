@@ -34,23 +34,22 @@ Les 396 fiches initiales de B104 comprennent 163 contrats internes et 233 avec a
 
 **0 prompt restant pour GT01.** Les cinq demandes ont validé 6, 11, 11, 11 et 8 traductions, sans réouverture. Le débit de ces relectures est distinct du débit des 38 demandes B104. Les 443 fiches sont couvertes dans leurs domaines documentés. Le contrôle de correspondance exacte conditionne désormais la reconnaissance de historicalScopeRechecked dans le bilan global. Toute réouverture doit être inscrite dans le registre GT01, avec son motif et son bilan.
 
-## B262 · Représentation commune validée
+## B265 · Minimum par retrait acquis
 
-La [notation officielle](NOTATION-GSA.md) désigne la candidate **𝓖 = {D̥, G̥, N̥}**. Les identifiants respectifs E07, S et C restent ceux des preuves enregistrées.
+La [notation officielle](NOTATION-GSA.md) est **𝓖 = {D̥, G̥, N̥}**. Les identifiants E07, S et C restent ceux des données.
 
-[Contrat](B260.md) · [443 affectations](INDEX-B261.md) · [Preuve](B262.md) · [Suivi](eta.mjs)
-
-| Obligation | État | Prochain critère |
+| Obligation | État | Justification |
 | --- | --- | --- |
-| Portée historique | Acquise à B259 | Correspondance exacte et preuves sur 47 fiches. |
-| Représentation commune | Acquise à B262 | Conservation des 443 contrats à apports et lectures inchangés. |
-| Nécessité des générateurs | B263 à B265, prochaine demande | Prouver les retraits de E07, S et C dans la même convention. |
-| Alternatives moins coûteuses | B266 à B268, demande suivante si les retraits tiennent | Délimiter la classe comparée et prouver une exclusion ou une réduction. |
+| Suffisance locale | 396 décisions B104 | [B244](B244.md) |
+| Portée historique | 47 relectures GT01 | [B259](B259.md) |
+| Représentation commune | 443 contrats transportés | [B262](B262.md) |
+| Nécessité collective | Coût minimal 3 parmi les 8 parties de 𝓖 | [B263](B263.md), [B264](B264.md), [B265](B265.md) |
+| Autres primitives | Ouvert | B266 à B268 |
 
-**Deux demandes pour un premier bilan des deux obligations restantes**, soit environ 20 minutes à dix minutes par demande. La première étape du scénario B259 a pris une demande. Ce calendrier suppose qu’aucun retrait n’exige de modifier la convention. Le réviser après B265.
+**Une demande pour le premier bilan des alternatives**, environ dix minutes si une demande prend dix minutes. Les deux premières étapes de la projection B259 ont chacune pris une demande. B266 doit fixer les concurrents et leur coût, B267 les comparer à entrées et sorties constantes, B268 établir la portée des résultats. Si un concurrent échappe aux bornes sans réduction complète, conserver la question ouverte et réestimer le travail selon cet obstacle.
 
-**La date de preuve du minimum universel demeure inconnue.** Un minimum parmi les sous-ensembles de B103 n’exclut pas des primitives concurrentes. Si leur définition et leur coût sont entièrement libres, empaqueter plusieurs opérations en une seule fausse la comparaison.
+**Aucune date fiable pour une preuve de minimum indépendante du vocabulaire.** Autoriser une instruction paramétrée par le schéma à exécuter suffit à fausser un simple comptage des noms. La prochaine estimation devra préciser la classe de comparaison.
 
 ## Registre
 
-Exécuter `node eta.mjs` et `node consolidation.mjs`. Pour B104 uniquement, ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. La relecture historique pointe vers B259 et la représentation vers B262. Les deux autres champs restent ouverts. Une modification des sources de B261 requiert une nouvelle revue.
+Exécuter `node eta.mjs` et `node consolidation.mjs`. Pour B104 uniquement, ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. La relecture historique pointe vers B259 et la représentation vers B262. La nécessité pointe vers B265. Le certificat de B265 dépend de l’empreinte B261 et des sources de la preuve. Vérifier avec `node controle-bornes.mjs` avant de réestimer. Une modification des sources de B261 requiert une nouvelle revue.
