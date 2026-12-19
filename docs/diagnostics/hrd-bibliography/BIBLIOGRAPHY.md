@@ -20,3 +20,7 @@ L11 K. J. Holyoak, P. Thagard, Analogical mapping by constraint satisfaction, Co
 L12 C. S. Peirce, Harvard Lectures on Pragmatism, lecture VII (1903), CP 5.189 / EP2 p.231. Passage reproduit dans https://iep.utm.edu/peir-log/ ; source secondaire, original non consulté.
 L13 J. Pearl, Causal inference in statistics: An overview, Statistics Surveys 3,96–146 (2009), https://doi.org/10.1214/09-SS057 ; résumé et extraits du texte https://escholarship.org/uc/item/36w8n7pg consultés.
 L14 R. M. J. Byrne, Counterfactual Thought, Annual Review of Psychology 67,135–157 (2016), https://doi.org/10.1146/annurev-psych-122414-033249 ; résumé consulté. Revue de littérature, non étude empirique primaire. Aucune lecture intégrale.
+
+## R09
+L15 Coenen, Rehder, Gureckis (2015), Strategies to intervene on causal systems are adaptively selected, Cognitive Psychology 79,102–133, DOI 10.1016/j.cogpsych.2015.02.004. Résumé PubMed https://pubmed.ncbi.nlm.nih.gov/25935867/ et extraits introduction/section 1.1 éditeur consultés. Trois expériences: mélange de stratégies, adaptation au rendement et à la pression temporelle.
+L16 McCloy & Byrne (2000), Counterfactual thinking about controllable events, Memory & Cognition 28,1071–1078, DOI 10.3758/BF03209355. Résumé https://pubmed.ncbi.nlm.nih.gov/11105533/ consulté. Deux expériences: préférence pour modifier actions contrôlables jugées inappropriées. Ni optimalité ni causalité garantie. Pas de lecture intégrale.
