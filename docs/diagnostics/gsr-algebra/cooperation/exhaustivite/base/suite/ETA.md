@@ -36,6 +36,8 @@ Les 396 fiches initiales de B104 comprennent 163 contrats internes et 233 avec a
 
 ## B262 · Représentation commune validée
 
+La [notation officielle](NOTATION-GSA.md) désigne la candidate **𝓖 = {D̥, G̥, N̥}**. Les identifiants respectifs E07, S et C restent ceux des preuves enregistrées.
+
 [Contrat](B260.md) · [443 affectations](INDEX-B261.md) · [Preuve](B262.md) · [Suivi](eta.mjs)
 
 | Obligation | État | Prochain critère |

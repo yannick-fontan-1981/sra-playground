@@ -1,6 +1,6 @@
 # Base génératrice · Recherches après B5
 
-[Carte des 443 questions](../CARTE.md) · [Base et limites](../README.md)
+[Carte des 443 questions](../CARTE.md) · [Base et limites](../README.md) · [Notation fondamentale officielle : 𝓖 = {D̥, G̥, N̥}](NOTATION-GSA.md)
 
 La recherche distingue trois questions. Quelles opérations peut-on composer ? Quelles informations faut-il avoir ? Comment savoir qu’une méthode apprise conserve son sens ailleurs ? Les nombres ci-dessous concernent des expériences sur les constructions théoriques, sans modification du joueur.
 

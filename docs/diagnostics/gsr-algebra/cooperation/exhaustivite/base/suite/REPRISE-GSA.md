@@ -17,6 +17,10 @@ Les 443 lignes sont rattachées à leurs contrats, constructions et décisions. 
 
 La relecture GT01 et la représentation commune sont acquises. Les retraits à conventions constantes et l’exclusion de bases moins coûteuses restent à établir. Le suivi invalide la représentation si les sources contrôlées changent, même après simple régénération de l’index.
 
+## Notation fondamentale officielle
+
+La nomenclature adoptée le 19 décembre 2026 est **𝓖 = {D̥, G̥, N̥}** (alias respectifs de `E07`, `S`, `C`). Voir [NOTATION-GSA.md](NOTATION-GSA.md). L'adoption des symboles ne clôt aucune obligation de preuve ; les identifiants historiques restent inchangés dans les contrôles et les données.
+
 ## Prompt autonome
 
 ```text
@@ -24,7 +28,8 @@ Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
 Dernier commit de recherche avant le bilan a2655a9a392712ccb90524cd8972c01178813f1f.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B259.md et B260.md à B262.md.
+lis REPRISE-GSA.md, ETA.md, B103.md, B244.md, B259.md, B260.md à B262.md et NOTATION-GSA.md.
+Dans les nouveaux documents, emploie 𝓖 = {D̥, G̥, N̥}, sans renommer E07, S, C dans les données ou le code.
 443 = 396 décisions B104 + 47 relectures GT01. Représentation commune validée
 pour les contrats documentés, leurs variantes et leurs canaux. Aucune promesse
 d’un ordre, de polarités, de certitude ou d’arrêt supplémentaires.
