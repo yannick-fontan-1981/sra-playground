@@ -31,3 +31,8 @@ L18 Metcalfe & Finn (2008), Evidence that judgments of learning are causally rel
 
 ## R11b
 L17/L18 restent non vérifiées directement; ne pas promouvoir leur statut. L19 Janet Metcalfe (2002), Is study time allocated selectively to a region of proximal learning?, Journal of Experimental Psychology: General 131(3),349–363, DOI 10.1037/0096-3445.131.3.349. Référence identifiée, non consultée dans ce lot. Hypothèse HRD: prioriser connaissances accessibles et utiles, non résultat empirique vérifié ici.
+
+## R12
+L17 vérifié: texte original p125 https://www.imbs.uci.edu/~lnarens/1990/Nelson%26Narens_Book_Chapter_1990.pdf et résumé éditeur; deux niveaux, monitoring/control. L18 vérifié: résumé original https://www.columbia.edu/cu/psychology/metcalfe/PDFs/Metcalfe%20Finn%202008.pdf ; trois expériences dissocient jugement et rappel, choix suit parfois jugement erroné. L19 vérifié: résumé original https://www.columbia.edu/cu/psychology/metcalfe/PDFs/Metcalfe%202002.pdf ; cinq expériences soutiennent apprentissage proximal. Ces statuts remplacent non vérifié de R10/R11b.
+L20 Mitchell, Keller, Kedar-Cabelli, Explanation-Based Generalization: A Unifying View, Machine Learning 1,47–80,1986, https://citeseerx.ist.psu.edu/document?doi=44c47c8c86c70aabe8040dce89b8de042f868f19&repid=rep1&type=pdf ; résumé original consulté, généralisation à partir d'exemple et connaissances du domaine.
+L21 Alchourrón, Gärdenfors, Makinson, On the Logic of Theory Change: Partial Meet Contraction and Revision Functions, JSL 50(2),510–530,1985, https://www.cs.huji.ac.il/w~lehmann/nonmon/AGM_JSL.pdf ; résumé et début introduction consultés. Contraction par intersection de sous-ensembles maximaux sélectionnés, révision distincte. Aucune lecture intégrale.
