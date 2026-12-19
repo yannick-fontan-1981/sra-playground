@@ -33,3 +33,6 @@ Post 1941 établit une antériorité méthodologique majeure pour classification
 
 ## R06b
 Sheffer confirme historiquement la réduction de connecteurs à une opération. Le NAND relationnel est un exemple dérivé classique, non une découverte revendiquée. Il montre la faiblesse d'un argument de cardinalité fondé uniquement sur des invariants distincts. Originalité GSA ouverte.
+
+## R06c
+La clôture générative par règles existentielles ou fonctionnelles est une antériorité importante. Candidat G+C menace la cardinalité 3 si l'unité est le schéma de règle, sans réfuter irréductibilité relative de E07,S,C. Aucune preuve que G soit atomique sous une grammaire indépendante. Originalité indéterminée.
