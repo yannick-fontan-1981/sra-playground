@@ -30,3 +30,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R06a
 28 notices cumulées; une nouvelle référence primaire vérifiée par extraits. Cadre de minimalité relatif proposé et contre-exemple booléen. Sheffer et combinateurs non vérifiés dans ce lot. Aucun banc exécuté.
+
+## R06b
+29 notices cumulées, une nouvelle notice vérifiée et extrait primaire consulté. Grammaire candidate et contre-exemple NAND relationnel proposés; aucune preuve de minimalité ni banc exécuté. Iota/clones typés reportés.
