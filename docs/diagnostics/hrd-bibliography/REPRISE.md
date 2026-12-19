@@ -23,3 +23,6 @@ Vérifier tête et AGENTS.md. Lire R08. Étudier au maximum deux sources primair
 
 ## R10
 Vérifier tête et AGENTS.md. Lire R09. Priorité à un banc indépendant T05/T06 et à l'audit de la bibliothèque: distinguer preuve mathématique, exécution native, transfert. Puis maximum deux sources sur métacognition et contrôle du raisonnement (Nelson/Narens, travaux empiriques). Documentation seule, push/diff, aucun moteur/main/site.
+
+## R11
+Vérifier tête et AGENTS.md. Vérifier sources L17/L18 sur textes réels et corriger notices. Auditer T07, distinguer absence de preuve et preuve d'absence. Exécuter banc indépendant T05/T07, puis formaliser arrêt, changement de stratégie et confiance calibrée sans oracle. Documentation seule, push/diff, aucun moteur/main/site.
