@@ -15,3 +15,6 @@ EBG déductif: si théorie T implique A→G, la règle généralisée A→G est 
 
 ## R04b
 Comparer contrats: Soar reçoit expérience orientée but; ILP reçoit connaissances de fond B, exemples E et biais de langage; ARMS reçoit plans réussis et vocabulaire d'action; GSA vise observations et interventions publiques. Distinguer hypothèse H telle que B∪H implique exemples positifs et exclut négatifs selon sémantique, de preuve que H est vraie dans le monde. E07/S/C expriment calculs de recherche mais ne spécifient ni biais, ni sélection, ni objectif, ni accès expérimental. Coûts: exemples, interventions, espace hypothèses, calcul, taille des règles, erreurs et révision.
+
+## R05a
+Algèbre simple: expressions finies, pas récursion, domaine actif; E07: clôture positive, saturation finie; E07+C: différence stratifiée; QL: itération générale et calcul partiel, sorties sur domaine initial; GSA+S: création explicite de dates. Pour programme fixe sans S, coût polynomial de saturation sous modèle usuel, mais QL général peut diverger. QL minimal par retrait selon auteurs, pas minimum cardinal absolu. Coûts d'encodage, preuves et opérateurs implicites à comparer. Pas d'équivalence QL/GSA démontrée.
