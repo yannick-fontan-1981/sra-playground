@@ -34,19 +34,21 @@ Les 396 fiches initiales de B104 comprennent 163 contrats internes et 233 avec a
 
 **0 prompt restant pour GT01.** Les cinq demandes ont validé 6, 11, 11, 11 et 8 traductions, sans réouverture. Le débit de ces relectures est distinct du débit des 38 demandes B104. Les 443 fiches sont couvertes dans leurs domaines documentés. Le contrôle de correspondance exacte conditionne désormais la reconnaissance de historicalScopeRechecked dans le bilan global. Toute réouverture doit être inscrite dans le registre GT01, avec son motif et son bilan.
 
-## Prochain horizon de travail
+## B262 · Représentation commune validée
 
-| Obligation | Premier bilan visé | Critère de décision |
+[Contrat](B260.md) · [443 affectations](INDEX-B261.md) · [Preuve](B262.md) · [Suivi](eta.mjs)
+
+| Obligation | État | Prochain critère |
 | --- | --- | --- |
 | Portée historique | Acquise à B259 | Correspondance exacte et preuves sur 47 fiches. |
-| Représentation commune | B260 à B262, prochaine demande | Affecter les 443 contrats à des régimes compatibles, conversions et apports explicités. |
-| Nécessité des générateurs | B263 à B265, deuxième demande si le cadre tient | Comparer les retraits de E07, S et C à représentation, sortie et coût constants. |
-| Alternatives moins coûteuses | B266 à B268, troisième demande si la classe est définie | Délimiter les bases concurrentes et produire une exclusion ou une réduction vérifiable. |
+| Représentation commune | Acquise à B262 | Conservation des 443 contrats à apports et lectures inchangés. |
+| Nécessité des générateurs | B263 à B265, prochaine demande | Prouver les retraits de E07, S et C dans la même convention. |
+| Alternatives moins coûteuses | B266 à B268, demande suivante si les retraits tiennent | Délimiter la classe comparée et prouver une exclusion ou une réduction. |
 
-**Trois demandes pour un premier bilan des trois obligations**, à raison d’une demande par série de trois lots. Cela représenterait 30 minutes à dix minutes par demande. Réviser après B262 selon le nombre d’écarts. Un changement de représentation, un contre-exemple ou une classe d’alternatives trop large peut nécessiter des demandes supplémentaires.
+**Deux demandes pour un premier bilan des deux obligations restantes**, soit environ 20 minutes à dix minutes par demande. La première étape du scénario B259 a pris une demande. Ce calendrier suppose qu’aucun retrait n’exige de modifier la convention. Le réviser après B265.
 
-**L’ETA de la preuve du minimum universel reste inconnue.** La cadence des traductions ne mesure pas la difficulté de ces preuves. Si les primitives et leur coût sont libres, plusieurs opérations peuvent être regroupées derrière une instruction unique. Une affirmation de minimalité doit donc toujours préciser la classe comparée et l’unité de coût.
+**La date de preuve du minimum universel demeure inconnue.** Un minimum parmi les sous-ensembles de B103 n’exclut pas des primitives concurrentes. Si leur définition et leur coût sont entièrement libres, empaqueter plusieurs opérations en une seule fausse la comparaison.
 
 ## Registre
 
-Exécuter `node eta.mjs` et `node consolidation.mjs`. Pour B104 uniquement, ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. Le champ de relecture historique pointe vers B259. Les trois autres restent ouverts.
+Exécuter `node eta.mjs` et `node consolidation.mjs`. Pour B104 uniquement, ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. La relecture historique pointe vers B259 et la représentation vers B262. Les deux autres champs restent ouverts. Une modification des sources de B261 requiert une nouvelle revue.

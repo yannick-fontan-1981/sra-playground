@@ -1,42 +1,47 @@
-# Reprendre GSA après B259
+# Reprendre GSA après B262
 
-[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](gt01-certificats-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/27e666796ff3c52e4503c9acf5a7a4dc377ace81/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
+[Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](representation-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/55c886af56edeea7252b6321cb7f054182ea6287/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
 |---|---|
-| [B257 · Obligations](B257.md) | `d5b15b15e7bd79054d03080a5763d5bd049e05cc` |
-| [B258 · Règles et juges](certificats-gt01.mjs) | `605202d3ae79133ef66602be9744a4cc1bf910d7` |
-| [B259 · Preuves et registre](B259.md) | `020d669cf6fce3e86fbab35952fb1a5407dfd090` |
+| [B260 · Convention](B260.md) | `37e74ca78c53d5c393cd9d22cea9d977be732cf2` |
+| [B261 · Programme commun](representation.mjs) | `8ce7a9a1d07f6f05b852835e13a1be6d630b8935` |
+| [B261 · Registre](INDEX-B261.md) | `410fafba917bb05d6621e236fcb3e51f2ee258c9` |
+| [B262 · Conservation et suivi](B262.md) | `a2655a9a392712ccb90524cd8972c01178813f1f` |
 
-Le commit documentaire suit ces trois SHA. Le reçu sépare les 160 régressions sur B257 des dix contrôles finaux sur B259, dont les cinq bancs GT01 et les 30 témoins de retrait. Aucun changement du joueur, aucune publication du site ou intégration à main.
+Le commit documentaire suit ces quatre SHA. Le reçu donne les 160 régressions sur le transport, huit contrôles GT01 après ajout du registre et cinq autres vérifications sur B262. Aucun changement du joueur, aucune publication du site ou intégration à main.
 
 ## Bilan strict
 
-Le [registre GT01](suivi-gt01.json) contient 47 validations sur 47, sans réouverture. Le fichier B244 est un instantané antérieur. Les 396 décisions de B104 restent distinctes. La seule obligation globale soldée dans [le suivi](suivi-prompts.json) est la relecture des traductions historiques.
+Les 443 lignes sont rattachées à leurs contrats, constructions et décisions. La preuve de conservation s’applique aux 396 décisions locales et aux 47 traductions historiques. Les essais de transport exécutent les 47 traductions dans les deux codages et quatre machines B25. Le lecteur de E21-11 et la liste indexée de la variante énumérative de E7-10 restent explicites.
 
-[B259](B259.md) établit les capacités de E07 seul pour les 47 requêtes selon le codage. On passe de 17 avec les lignes positives à 23 avec les polarités explicites, puis 47 avec en plus une chaîne complète. Les garanties, régimes d’arrêt et opérations admises doivent encore être comparés sur tout le catalogue.
+La relecture GT01 et la représentation commune sont acquises. Les retraits à conventions constantes et l’exclusion de bases moins coûteuses restent à établir. Le suivi invalide la représentation si les sources contrôlées changent, même après simple régénération de l’index.
 
 ## Prompt autonome
 
 ```text
 Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
-Dernier commit de recherche avant le bilan 020d669cf6fce3e86fbab35952fb1a5407dfd090.
+Dernier commit de recherche avant le bilan a2655a9a392712ccb90524cd8972c01178813f1f.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B244.md et B259.md.
-443 = 396 clôtures B104 + 47 relectures GT01. historicalScopeRechecked est acquis.
-Les trois autres obligations globales restent ouvertes. Vérifie les compteurs
-avec node eta.mjs, node eta-gt01.mjs, node consolidation.mjs et node retraits-gt01.mjs.
-Lance B260 à B262 si libres. Priorité à commonRepresentation sur les 443.
-B260 — Fixe les régimes d’entrée, d’arrêt et de lecture admissibles. Précise les
-apports du monde, les ordres et polarités fournis, la construction S, la clôture C
-et l’unité de coût. N’autorise aucun verdict calculé dans l’adaptateur.
-B261 — Réutilise les 31 groupes, 69 profils, preuves B104 et cinq bilans GT01
-pour contrôler l’affectation exacte de chaque contrat aux régimes. Sépare
-les variantes et détecte les conversions qui ajoutent de l’information.
-B262 — Prouve la couverture commune ou liste les écarts avec contre-exemples.
-Aucune déclaration globale fondée sur un simple comptage. Ne modifie pas
-les débits historiques. Réévalue le calendrier des deux autres obligations.
+lis REPRISE-GSA.md, ETA.md, B103.md, B259.md et B260.md à B262.md.
+443 = 396 décisions B104 + 47 relectures GT01. Représentation commune validée
+pour les contrats documentés, leurs variantes et leurs canaux. Aucune promesse
+d’un ordre, de polarités, de certitude ou d’arrêt supplémentaires.
+Lance B263 à B265 si libres sur generatorLowerBounds, à codage constant.
+B263 — Fixe pour chaque retrait une même signature, les opérations restantes,
+les sorties exigées et le coût, dans la représentation de B260.
+B264 — Réutilise B142, B150, B244, retraits-gt01.mjs et representation.mjs.
+Sans C vérifie les extensions monotones. Sans S conserve les sorties explicites
+ou la reconnaissance de l’arrêt. Sans E07 formalise exactement ce que S et C
+peuvent encore exprimer. Vérifie qu’une clé de contexte n’apporte aucun oracle.
+B265 — Consolide les témoins en une preuve commune ou isole les écarts.
+Distingue l’irréductibilité parmi les sous-ensembles de B103 de la comparaison
+avec des bases concurrentes. Prépare B266 à B268 et réévalue l’ETA.
+Ne modifie pas les débits historiques. Si une source de B261 change, revois
+sa preuve avant de renouveler l’empreinte. Exécute node registre-commun.mjs,
+node controle-representation.mjs, node controle-conversions.mjs, node eta.mjs,
+node eta-gt01.mjs, node consolidation.mjs et les bancs touchés.
 Aucune modification du joueur, campagne de jeux, fusion sur main ou publication.
 Commits ciblés, poussée et vérification des SHA distants. Si bloqué prépare un patch.
 Bilan et prompt autonome. Économise les tokens.
