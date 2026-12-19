@@ -59,3 +59,6 @@ Source secondaire de contrôle (non comptée comme nouvelle publication primaire
 ## R06c
 30. R. Fagin, P. G. Kolaitis, R. J. Miller, L. Popa, Data exchange: semantics and query answering, TCS 336(1), 89–124 (2005), https://doi.org/10.1016/j.tcs.2004.10.033 . Résumé éditeur consulté seulement. Antériorité du cadre de solutions universelles; ne pas assimiler nulls à entiers.
 Piste primaire identifiée: Taming the Infinite Chase: Query Answering under Expressive Relational Constraints, KR 2008, https://cdn.aaai.org/KR/2008/KR08-008.pdf ; extrait p.70 consulté, métadonnées auteurs à vérifier avant inscription. Iota et clones multisortes non qualifiés dans ce lot.
+
+## R06d
+31. M. Krötzsch, M. Marx, S. Rudolph, The Power of the Terminating Chase, ICDT 2019, LIPIcs 127, article 3. https://doi.org/10.4230/LIPIcs.ICDT.2019.3 ; https://drops.dagstuhl.de/storage/00lipics/lipics-vol127-icdt2019/LIPIcs.ICDT.2019.3/LIPIcs.ICDT.2019.3.pdf#page=5 . Extrait primaire p.3:5, définition 1 et skolemisation consultés, pas de lecture intégrale. Source complémentaire identifiée: Acyclicity Notions for Existential Rules, https://ora.ox.ac.uk/objects/uuid%3A703229aa-38cf-4e4b-8e3f-522b8cd95eed/files/m775adedea931d2afc8934c60aceaadcf#page=7 , §2.3 consulté, notice complète à vérifier. Les fonctions fraîches sont propres aux existentiels; ordonnancement du chase peut différer de GSA.
