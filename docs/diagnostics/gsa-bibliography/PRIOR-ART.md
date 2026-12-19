@@ -15,3 +15,6 @@ EBG généralise un exemple en exploitant une théorie du domaine et une explica
 
 ## R04b
 Soar 1987 dépasse la simple compilation déductive dans deux tâches de mémoire; ne pas extrapoler à la découverte universelle de lois. ILP 1991 formalise induction et discute invention de prédicats. ARMS 2007 apprend modèles d'action depuis traces réussies et contraintes MAX-SAT; ne garantit pas découverte active depuis pixels ni identification unique. Ces antériorités menacent les revendications générales d'acquisition autonome, pas nécessairement une méthode spécifique GSA.
+
+## R05a
+Codd 1972: complétude relationnelle non synonyme d'universalité. Aho–Ullman 1979: clôture transitive non exprimable en calcul relationnel, LFP étend algèbre. Chandra–Harel 1980: QL itératif, complétude pour requêtes calculables invariantes par isomorphisme, minimalité par retrait des constructions. Concurrent prioritaire pour B266, mais sortie sur domaine initial et calcul partiel, donc contrat différent de S. Relire sections 4–5 avant comparaison détaillée.
