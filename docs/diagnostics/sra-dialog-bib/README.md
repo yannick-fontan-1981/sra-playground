@@ -50,3 +50,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D002c
 [Dialogue et mémoire](D002c.md) : circuit Java et sorties de référence inspectés ; reprendre D002d pour productions, dépendances et exécution. Nouveau candidat smem-question-answering.
+
+## Reprise D002d
+[Productions, dépendances et SMEM QA](D002d.md) : trois SHA externes figés, démonstrateur QA à questions prédéfinies. Reprendre D002e pour origine cognitive des messages et protocole expérimental.
