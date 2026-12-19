@@ -14,3 +14,6 @@ Banc T02: types multiples, types disjoints, objet sans type. Banc T03: chaîne d
 
 ## R06b
 T04a: racine vide, deux enfants ajoutent A→X et A→Y, petit-enfant ajoute B→Z; vérifier héritage sans contamination latérale. T04b: k=2, base=3, codes racine 0, enfants 1,2, petits-enfants 4,5,7,8; B=5 exclut 7,8 et doit signaler couverture partielle. Comparer décodage indépendant et tables relationnelles; aucun banc natif exécuté. Tester permutation des chiffres: résultats modulo renommage, coût potentiellement différent.
+
+## R08
+Deux modèles X=U,Y=X et X=U,Y=U, U binaire. Observations identiques; intervention X=1 avec U=0 distingue Y=1 vs Y=0. Reprendre B26 E5-05. T05 doit signaler divergence si prédictions et permission fournies; ne pas conclure si prédiction manquante. Contrefactuel conserve U, ne pas confondre avec nouvel échantillon. Aucun banc natif.
