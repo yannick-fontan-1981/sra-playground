@@ -13,3 +13,7 @@ HRD-P0010,Verification,L4,candidate,proposed
 HRD-P0011,Coherence_systemique,L7,candidate,proposed
 HRD-P0012,Induction_comparative,L8,candidate,proposed
 HRD-P0013,Projection_analogique,L7 L8,candidate,proposed
+
+HRD-P0014,Abduction,L12,candidate,proposed
+HRD-P0015,Intervention_discriminante,L13,candidate,proposed
+HRD-P0016,Contrefactuel,L13 L14,candidate,proposed
