@@ -10,3 +10,9 @@ HRD-P0007 Réduire l'écart état-but par opérateur pertinent (L5, aperçu et t
 HRD-P0008 Créer un sous-but pour rendre une action applicable (L4/L5, candidat).
 HRD-P0009 Raisonner à rebours depuis un but (L4, normatif).
 HRD-P0010 Vérifier la solution et les étapes après exécution (L4, normatif). Ne pas compter la simple priorisation, analogie ou généralisation une seconde fois. Validation psychologique et correspondances 443 non acquises.
+
+## R03
+P0004 affiné: correspondance relationnelle plutôt que simple apparence, préférence pour systèmes de relations de haut niveau (L7).
+HRD-P0011 Cohérence systémique: préférer correspondances soutenues par relations de niveau supérieur (L7); préférence faillible.
+HRD-P0012 Induction comparative de schéma: extraire structure commune de plusieurs analogues alignés (L8); distinct de suppression de garde P0003.
+HRD-P0013 Projection analogique hypothétique: projeter relation non observée depuis source alignée, statut hypothèse jusqu'à validation (L7/L8, extension proposée).
