@@ -21,3 +21,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R05a
 25 notices cumulées au registre, trois nouvelles sources primaires consultées partiellement. P08 traduction relationnelle proposée; antériorité de minimalité relative QL identifiée. Aucun banc exécuté.
+
+## R05b
+26 références cumulées, une nouvelle vérifiée, QL relu partiellement sections 4–5. Découverte importante: rang dynamique comme mémoire sans objets nouveaux. Annexe Aho–Ullman inaccessible. Aucun banc exécuté.
