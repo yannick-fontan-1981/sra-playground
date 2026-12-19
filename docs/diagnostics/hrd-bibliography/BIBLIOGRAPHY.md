@@ -1,0 +1,4 @@
+# R01 — Lenat
+L1 Douglas B. Lenat, The Nature of Heuristics, Artificial Intelligence 19(2), 189–249, 1982. https://doi.org/10.1016/0004-3702(82)90036-4 . Résumé éditeur consulté.
+L2 Douglas B. Lenat, Theory Formation by Heuristic Search, Artificial Intelligence 21(1–2), 31–59, 1983. https://doi.org/10.1016/S0004-3702(83)80004-6 . Extraits primaires pp.31,57: https://users.cs.northwestern.edu/~mek802/papers/not-mine/Lenat_1983_theory_formation_by_heuristic_search.pdf .
+L3 Douglas B. Lenat, EURISKO: A Program That Learns New Heuristics and Domain Concepts, Artificial Intelligence 21(1–2), 61–98, 1983. https://doi.org/10.1016/S0004-3702(83)80005-8 . Résumé et p.61: https://users.cs.northwestern.edu/~mek802/papers/not-mine/Lenat_EURISKO.pdf . Aucune lecture intégrale. Pas de validation indépendante des résultats historiques.
