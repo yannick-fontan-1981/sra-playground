@@ -24,3 +24,6 @@ B260: fixer invariance par renommage, domaine actif, ordre fourni, sortie matér
 
 ## R05b
 B260–268: fixer explicitement arités internes et externes, mémoire dynamique, affectations destructives, boucle générale, coût des rangs et représentation compressée. Ajouter QL comme concurrent à part entière, ne pas le réduire à algèbre à arité fixe. Reprendre méthode d'invariant de fermeture du lemme 4.1 pour retraits GSA. Séparer calcul partiel, sortie nouvelle et provenance. Ne pas déclarer FO+IFP équivalent à E07 sans traduction.
+
+## R05c
+B260–268: définir K0–K4 et autorisations de contrôle, ordre, arités, domaines, sorties et coût. Tester nécessité relative par invariants (monotonie, domaine actif, profondeur) avant comparaison entre bases. Interdire fusion gratuite des primitives sous un tag; ou compter explicitement complexité interne. Ne pas revendiquer séparation PTIME/PSPACE. Vérifier théorèmes de PFP et séparation stratifiée dans sources primaires avant publication.
