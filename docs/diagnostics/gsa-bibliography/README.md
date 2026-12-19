@@ -18,3 +18,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R04b
 22 références cumulées au registre, trois nouvelles vérifiées sur résumés primaires et métadonnées. Antériorités acquisition non déductive, ILP et modèles d'action. Banc d'identifiabilité proposé, non exécuté. Aucun audit moteur dans ce lot.
+
+## R05a
+25 notices cumulées au registre, trois nouvelles sources primaires consultées partiellement. P08 traduction relationnelle proposée; antériorité de minimalité relative QL identifiée. Aucun banc exécuté.
