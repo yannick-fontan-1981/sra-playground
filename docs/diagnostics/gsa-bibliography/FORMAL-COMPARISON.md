@@ -18,3 +18,6 @@ Comparer contrats: Soar reçoit expérience orientée but; ILP reçoit connaissa
 
 ## R05a
 Algèbre simple: expressions finies, pas récursion, domaine actif; E07: clôture positive, saturation finie; E07+C: différence stratifiée; QL: itération générale et calcul partiel, sorties sur domaine initial; GSA+S: création explicite de dates. Pour programme fixe sans S, coût polynomial de saturation sous modèle usuel, mais QL général peut diverger. QL minimal par retrait selon auteurs, pas minimum cardinal absolu. Coûts d'encodage, preuves et opérateurs implicites à comparer. Pas d'équivalence QL/GSA démontrée.
+
+## R05b
+QL possède arités dynamiques, affectations destructives et boucle générale, contrairement à E07/C à signature fixe. Sur D non vide, D^k représente k même si |D|=1 (rang distinct). Coût explicite |D|^k tuples de k colonnes; représentation compressée change le modèle. LFP monotone depuis vide; IFP itère X←X∪F(X) même si F non monotone; PFP itère F sans union, retourne point fixe si atteint, convention usuelle vide en cas de cycle non stationnaire. PFP fini n'est pas boucle générale QL à rang dynamique. Exemple F sur un singleton échange vide et plein: IFP plein, PFP cycle. Définition PFP standard, source primaire spécifique à vérifier prochain lot. Aucun résultat de coût/provenance transféré par équivalence expressive.
