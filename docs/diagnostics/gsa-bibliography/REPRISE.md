@@ -35,3 +35,6 @@ Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scie
 
 ## R06c — prompt autonome
 Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md. Lis R06b. Maximum trois sources primaires: combinateur unique (Iota ou autre source vérifiable), clones multisortes, algèbre relationnelle à bases réduites. Vérifie application gratuite et coûts; approfondis NAND relationnel et cherche candidat à deux générateurs sous contrat B103. Documentation seule, push et vérification SHA/diff; aucun moteur/main/site. Bilan et prompt suivant.
+
+## R06d — prompt autonome
+Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md, lis R06c et B103/B25. Maximum deux sources primaires sur chase Skolem et fonctions partagées. Vérifie P09, identité numérique, budgets et provenance; compare G+C à E07,S,C sous grammaire indépendante. Distingue fusion syntaxique et réduction de mécanismes. Documentation seule, push et vérification SHA/diff, aucun moteur/main/site. Bilan et prompt suivant.
