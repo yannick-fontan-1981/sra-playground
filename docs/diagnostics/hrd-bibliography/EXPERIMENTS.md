@@ -5,3 +5,6 @@ P0006 objectif ambigu vs objectif explicite; ne pas inventer une contrainte. P00
 
 ## R03
 Comparer un exemple + règle, deux exemples + comparaison, deux exemples sans comparaison, à budget égal sur mondes cachés. Contrôler apparence, structure et loi causale indépendamment. Mesurer transfert au premier geste utile, faux transferts et coût. P0011 leurre structurel riche mais causalement faux; P0012 deux exemples partageant garde accidentelle; P0013 prédiction infirmée par intervention. Aucun banc exécuté.
+
+## R04
+Banc T01 proposé: m1={(a,u),(b,v)} valide si Req identique; m2={(a,u),(a,v)} invalide; m3={(a,u),(b,u)} invalide; m4={(a,u)} avec Req(b,v) invalide; m5 vide et Req vide valide structurellement mais potentiellement inutile. m6 mapping structurel valide et causalité opposée: T01 doit accepter structure, P0013 doit conserver hypothèse non confirmée. Comparer vérificateur indépendant et règles natives; non exécuté.
