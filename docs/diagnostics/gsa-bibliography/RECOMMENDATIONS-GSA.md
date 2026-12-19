@@ -18,3 +18,6 @@ Séparer registre de règles fournies, dérivées, induites et réfutées. Pour 
 
 ## R04b
 Séparer vocabulaire fourni/inventé, hypothèses, observations, actions et lois. Exiger expériences discriminantes, possibilité de verdict inconnu, transfert hors entraînement et révision documentée. Comparer à ILP et ARMS sous apports explicités. Ne pas attribuer au générateur une capacité d'apprentissage sans algorithme et preuve distincts.
+
+## R05a
+B260: fixer invariance par renommage, domaine actif, ordre fourni, sortie matérialisée vs encodée. B263: séparer monotonie, croissance et profondeur de récursion. B266: ajouter QL Chandra–Harel et algèbre relationnelle+LFP à la liste des concurrents; comparer même contrat et coût, ne pas compter opérateurs composites comme atomiques sans justification.
