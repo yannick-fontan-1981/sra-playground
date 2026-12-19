@@ -1,2 +1,4 @@
 # Bancs proposés
 P0001 piste rare nécessaire malgré score faible; comparer exploration exhaustive et priorisée. P0002 caisse verrouillée selon levier, apprendre garde. P0003 permuter couleur sans changer loi, puis changer loi. P0004 graphes isomorphes avec apparences différentes puis apparences identiques et causalité différente. P0005 générer variantes typées et brutes d'une règle, comparer taux de validité sur tests cachés, budget identique. Aucun banc exécuté.
+## R02
+P0006 objectif ambigu vs objectif explicite; ne pas inventer une contrainte. P0007 détour obligatoire qui augmente distance au but. P0008 porte fermée, clé derrière détour, variante cycle de préconditions sans ancrage. P0009 transitions dirigées irréversibles, comparer recherche avant/arrière sur graphe fourni. P0010 même état final avec violation intermédiaire, et observation manquante. Tests cachés, permutations, budgets identiques; aucun banc exécuté.
