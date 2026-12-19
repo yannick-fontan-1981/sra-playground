@@ -50,7 +50,11 @@ La [notation officielle](NOTATION-GSA.md) est **𝓖 = {D̥, G̥, N̥}**. Les id
 
 **Minimum universel indépendant du coût** — aucune ETA définissable. Les mêmes contrats donnent trois parmi les sous-ensembles de 𝓖, deux dans la classe B266 et un si tout regroupement sous un nom est gratuit. Davantage de tests ne résoudront pas cette ambiguïté.
 
-**Prochaine question proposée** — une demande pour un premier audit du coût interne de H, de la clôture et des gardes (B269 à B271), soit environ dix minutes à dix minutes par demande. Cette estimation concerne l’audit, sans promesse de borne optimale dans un nouveau modèle. Conserver la notation et le moteur actuels pendant la comparaison.
+## B271 · Choix pratique arrêté
+
+**0 demande restante pour la comparaison des coûts.** [B269](B269.md), [B270](B270.md) et [B271](B271.md) ont pris une demande. Conserver 𝓖 pour l’usage courant. L’agrégat H reste utile pour la comparaison théorique. Rejouer les contrôles avec `node controle-couts.mjs`. Les minimums relatifs acquis restent inchangés.
+
+**Suite facultative, une demande pour un premier bilan pratique.** B272 à B274 pourraient repérer les opérations composées qui se répètent, puis évaluer celle qui simplifie le plus les programmes sur plusieurs familles. Aucun calendrier de migration vers H ni de recherche d’un minimum absolu.
 
 ## Registre
 
