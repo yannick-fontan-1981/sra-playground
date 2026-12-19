@@ -5,3 +5,6 @@ Distiller les principes humains en intelligence formelle puis en compositions GS
 
 ## R03
 9 notices, 13 principes candidats, 13 contrats esquissés, 13 mappings proposés, zéro démontré ou testé. Sources primaires partielles. R02 finalisé. AGENTS.md non relu dans R03 (lu R02); rapprochement 443 reporté.
+
+## R04
+11 notices cumulées, 13 principes candidats, 13 contrats esquissés, 13 mappings proposés. HRD-T01: un sous-contrat démontré mathématiquement sous entrées closes fournies; 0 principe intégralement démontré, 0 banc natif. L10 résumé, L11 extraits primaires. Rapprochement 443 reporté.
