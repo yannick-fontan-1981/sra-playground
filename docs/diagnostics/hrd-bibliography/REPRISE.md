@@ -20,3 +20,6 @@ Vérifier tête et AGENTS.md. Lire R07b. Maximum trois sources primaires sur abd
 
 ## R09
 Vérifier tête et AGENTS.md. Lire R08. Étudier au maximum deux sources primaires empiriques sur contrefactuels humains et apprentissage causal actif. Approfondir P0014–16, formaliser prédictions et choix d'expérience à coût égal, tester contre-exemples. Documentation seule, push/diff, aucun moteur/main/site.
+
+## R10
+Vérifier tête et AGENTS.md. Lire R09. Priorité à un banc indépendant T05/T06 et à l'audit de la bibliothèque: distinguer preuve mathématique, exécution native, transfert. Puis maximum deux sources sur métacognition et contrôle du raisonnement (Nelson/Narens, travaux empiriques). Documentation seule, push/diff, aucun moteur/main/site.
