@@ -17,3 +17,6 @@ Distiller les principes humains en intelligence formelle puis en compositions GS
 
 ## R07b
 11 notices, 13 principes, 4 sous-contrats mathématiques, 0 principe complet, 0 banc natif. B103/B25-B26/B259/REPRISE-GSA lus directement; T04b non qualifié, correction du régime C et du budget. Revenir à la distillation causale R08.
+
+## R08
+14 notices, 16 principes candidats, 16 mappings proposés, 5 sous-contrats mathématiques dont T05, 0 principe complet, 0 banc natif. Peirce passage secondaire, Pearl extraits, Byrne résumé de revue; aucune lecture intégrale.
