@@ -8,3 +8,6 @@ P0011 E07 propage support relationnel, C filtre incompatibilités closes; agrég
 
 ## R04
 HRD-T01: E07 jointures/projection/union des violations; C anti-jointures stratifiées pour exigences absentes et candidats valides. S absent. Diff, Req et M fournis explicitement, coût de construction non inclus. Pour n objets de chaque côté, mappings bijectifs jusqu'à n!, donc ne pas traiter génération comme gratuite. ACME scoring/optimisation et SME complet non reconstruits. Catalogue 443 non relu dans ce lot, aucun identifiant exact revendiqué.
+
+## R05b
+T02 et T03 sont des sous-contrats E07 positifs sur entrées finies fournies. T01 utilise E07+C. S non requis ici. T03 n'énumère pas les bijections; un graphe produit peut soutenir des associations mutuellement exclusives. Génération de mappings complets à arité fixe, représentation des branches, coût et choix restent ouverts. Catalogue 443 et B103 non relus directement; aucun identifiant exact revendiqué.
