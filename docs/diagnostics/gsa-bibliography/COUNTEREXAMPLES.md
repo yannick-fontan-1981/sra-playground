@@ -32,3 +32,6 @@ D={a}, compteur QL D^k={(a,...,a)} de rang k: infinité d'états malgré un seul
 
 ## R05c
 Sur D singleton, F(X)=D\X alterne vide/plein; accumulation inflationnaire atteint plein. Cela sépare traces, pas expressivité globale. Pour M positions booléennes, un compteur binaire destructif parcourt 2^M états avant retour, alors qu'une accumulation stricte sur les mêmes positions a au plus M ajouts productifs. Ce n'est pas une borne inférieure sur tout encodage concurrent. Un opérateur U qui sélectionne par tag E07, S ou C réduit artificiellement le nombre de noms à un; sans grammaire de primitives et coût, minimalité absolue est mal définie.
+
+## R06a
+Sur fonctions booléennes, {AND,NOT} est irréductible (AND seul monotone, NOT seul ne dépend que d'une variable), mais NAND seul est complet: NOT(x)=NAND(x,x), AND(x,y)=NOT(NAND(x,y)). Donc irréductibilité n'implique pas minimum cardinal. Exemple indépendant de GSA. Regroupement U par somme disjointe typée des trois interfaces: si injection, extraction et dispatch sont gratuits et U admissible, toute invocation se traduit par U; minimum cardinal ≤1. Si ces opérations ne sont pas gratuites, comptabiliser leur coût. Ce n'est pas une réduction effective du coût interne.
