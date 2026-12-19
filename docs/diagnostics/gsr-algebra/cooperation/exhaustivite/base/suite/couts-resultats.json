@@ -1,0 +1,241 @@
+{
+  "sha256LF": "e10143459eff26aa0c330f1395a8f60a2d05b1d049096bcbbd4f0a5dc18d5b78",
+  "work": {
+    "closure": {
+      "rules": 2,
+      "joins": 3,
+      "tests": 0,
+      "generated": 0,
+      "cases": 1,
+      "cuts": 0,
+      "relations": 1,
+      "inputRows": 89,
+      "inputFields": 178,
+      "facts": 1128,
+      "fields": 2256,
+      "direct": {
+        "rounds": 13,
+        "bindings": 3159,
+        "bindingsCopied": 3884,
+        "indexRows": 89,
+        "requests": 0,
+        "guards": 0,
+        "valuesFolded": 0,
+        "heights": 0
+      },
+      "height": {
+        "heights": 0,
+        "rounds": 13,
+        "bindings": 3159,
+        "bindingsCopied": 3884,
+        "indexRows": 89,
+        "requests": 0,
+        "guards": 0,
+        "valuesFolded": 0
+      }
+    },
+    "dense": {
+      "rules": 1,
+      "joins": 1,
+      "tests": 1,
+      "generated": 0,
+      "cases": 1,
+      "cuts": 0,
+      "relations": 1,
+      "inputRows": 7936,
+      "inputFields": 7936,
+      "facts": 256,
+      "fields": 256,
+      "direct": {
+        "rounds": 2,
+        "bindings": 4096,
+        "bindingsCopied": 0,
+        "indexRows": 0,
+        "requests": 0,
+        "guards": 4096,
+        "valuesFolded": 0,
+        "heights": 0
+      },
+      "height": {
+        "heights": 4096,
+        "rounds": 2,
+        "bindings": 4096,
+        "bindingsCopied": 0,
+        "indexRows": 3840,
+        "requests": 0,
+        "guards": 4096,
+        "valuesFolded": 3840
+      }
+    },
+    "sparse": {
+      "rules": 1,
+      "joins": 1,
+      "tests": 1,
+      "generated": 0,
+      "cases": 1,
+      "cuts": 0,
+      "relations": 1,
+      "inputRows": 4352,
+      "inputFields": 4352,
+      "facts": 3840,
+      "fields": 3840,
+      "direct": {
+        "rounds": 2,
+        "bindings": 4096,
+        "bindingsCopied": 0,
+        "indexRows": 0,
+        "requests": 0,
+        "guards": 4096,
+        "valuesFolded": 0,
+        "heights": 0
+      },
+      "height": {
+        "heights": 4096,
+        "rounds": 2,
+        "bindings": 4096,
+        "bindingsCopied": 0,
+        "indexRows": 256,
+        "requests": 0,
+        "guards": 4096,
+        "valuesFolded": 256
+      }
+    },
+    "successor": {
+      "rules": 1,
+      "joins": 1,
+      "tests": 0,
+      "generated": 1,
+      "cases": 1,
+      "cuts": 0,
+      "relations": 1,
+      "inputRows": 4096,
+      "inputFields": 4096,
+      "facts": 4096,
+      "fields": 4096,
+      "direct": {
+        "rounds": 2,
+        "bindings": 4096,
+        "bindingsCopied": 0,
+        "indexRows": 0,
+        "requests": 4096,
+        "guards": 0,
+        "valuesFolded": 0,
+        "heights": 0
+      },
+      "height": {
+        "heights": 4096,
+        "rounds": 2,
+        "bindings": 4096,
+        "bindingsCopied": 0,
+        "indexRows": 0,
+        "requests": 4096,
+        "guards": 0,
+        "valuesFolded": 4096
+      }
+    },
+    "gt01": {
+      "rules": 1468,
+      "joins": 2588,
+      "tests": 617,
+      "generated": 0,
+      "cases": 188,
+      "cuts": 0,
+      "relations": 5872,
+      "inputRows": 1376,
+      "inputFields": 2544,
+      "facts": 14544,
+      "fields": 42072,
+      "direct": {
+        "rounds": 9672,
+        "bindings": 35228,
+        "bindingsCopied": 54408,
+        "indexRows": 6070,
+        "requests": 0,
+        "guards": 12704,
+        "valuesFolded": 0,
+        "heights": 0
+      },
+      "height": {
+        "heights": 12704,
+        "rounds": 9672,
+        "bindings": 35228,
+        "bindingsCopied": 54408,
+        "indexRows": 12126,
+        "requests": 0,
+        "guards": 12704,
+        "valuesFolded": 6177
+      }
+    },
+    "vm": {
+      "rules": 39,
+      "joins": 114,
+      "tests": 0,
+      "generated": 1,
+      "cases": 30,
+      "cuts": 22,
+      "relations": 120,
+      "inputRows": 1920,
+      "inputFields": 11274,
+      "facts": 616,
+      "fields": 3227,
+      "direct": {
+        "rounds": 294,
+        "bindings": 6676,
+        "bindingsCopied": 15936,
+        "indexRows": 2025,
+        "requests": 313,
+        "guards": 0,
+        "valuesFolded": 0,
+        "heights": 0
+      },
+      "height": {
+        "heights": 313,
+        "rounds": 294,
+        "bindings": 6676,
+        "bindingsCopied": 15936,
+        "indexRows": 2025,
+        "requests": 313,
+        "guards": 0,
+        "valuesFolded": 313
+      }
+    }
+  },
+  "totals": {
+    "rules": 1512,
+    "cases": 222,
+    "relations": 5996,
+    "cuts": 22,
+    "facts": 24480,
+    "inputRows": 19769
+  },
+  "specialization": {
+    "v20.15.0": {
+      "dense": {
+        "median": 0.4595242826107814,
+        "lower": 8
+      },
+      "sparse": {
+        "median": 0.6270692749359794,
+        "lower": 8
+      },
+      "gt01": {
+        "median": 0.7111350712041226,
+        "lower": 8
+      }
+    },
+    "v24.22.3": {
+      "dense": {
+        "median": 0.5523745461251209,
+        "lower": 8
+      },
+      "sparse": {
+        "median": 0.7224679207566509,
+        "lower": 8
+      },
+      "gt01": {
+        "median": 0.8035687812042103,
+        "lower": 8
+      }
+    }
+  }
+}
