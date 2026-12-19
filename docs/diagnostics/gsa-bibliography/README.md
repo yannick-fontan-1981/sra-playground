@@ -27,3 +27,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R05c
 27 références primaires au registre, une nouvelle notice vérifiée par résumé éditeur. Annexe Aho–Ullman retrouvée mais lecture partielle. Source secondaire de contrôle pour séparation stratifiée. Classes K0–K4 proposées; aucun banc exécuté.
+
+## R06a
+28 notices cumulées; une nouvelle référence primaire vérifiée par extraits. Cadre de minimalité relatif proposé et contre-exemple booléen. Sheffer et combinateurs non vérifiés dans ce lot. Aucun banc exécuté.
