@@ -141,7 +141,11 @@ const representationCurrent=Boolean(common?.current&&read(commonPath).includes(c
 const relativeMinimum=representationCurrent
   ? (await import('./bornes-communes.mjs')).checkedMinimum(read,common.signature,baseProofs.generatorLowerBounds)
   : null
+const alternative=relativeMinimum&&baseProofs.smallerAlternative
+  ? (await import('./alternatives.mjs')).checkedAlternative(read,relativeMinimum,baseProofs)
+  : null
 const pending = obligations.filter(key => {
+  if(key==='smallerAlternativesExcluded'&&alternative)return false
   if(key==='generatorLowerBounds'&&!relativeMinimum)return true
   if(key==='commonRepresentation'&&!representationCurrent)return true
   const path = baseProofs[key]
@@ -150,6 +154,8 @@ const pending = obligations.filter(key => {
   return false
 })
 if (sufficiency.remaining) pending.push('integralTranslations')
-const minimum = {relativeMinimum, pending, status: pending.length ? 'open' : 'declared-proved-for-fixed-vocabulary'}
+const minimum = {relativeMinimum, alternative, pending,
+  refuted:alternative?['smallerAlternativesExcluded']:[],
+  status: pending.length ? 'open' : alternative ? 'refuted-in-B266' : 'declared-proved-for-fixed-vocabulary'}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   console.log(JSON.stringify({counts, sufficiency, representationCurrent, historicalReview: {validated:gt01.validated.length,remaining:gt01.remaining,exact:reviewed}, minimum}, null, 2))

@@ -3,7 +3,8 @@
     "commonRepresentation": "B262.md",
     "historicalScopeRechecked": "B259.md",
     "generatorLowerBounds": "B265.md",
-    "smallerAlternativesExcluded": null
+    "smallerAlternativesExcluded": null,
+    "smallerAlternative": "B268.md"
   },
   "prompts": [
     {

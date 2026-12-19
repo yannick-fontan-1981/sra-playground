@@ -1,0 +1,74 @@
+{
+  "node": "v20.15.0",
+  "certificate": {
+    "sha256LF": "53586b47df24967fb3e23adb9aacc1c25353cf7a0e3d13225f07df0aab171d50",
+    "scope": "B266",
+    "basis": [
+      "E07",
+      "H"
+    ],
+    "cost": 2,
+    "excludedSingletons": {
+      "positive": "G03",
+      "finite": "E7-10",
+      "local": "E7-10"
+    }
+  },
+  "results": {
+    "direct": {
+      "fibers": 256,
+      "gt01": 188,
+      "prefixes": 30,
+      "cutPrefixes": 22,
+      "relations": 6000
+    },
+    "controle-retraits-communs": {
+      "graphs": 33,
+      "orderPairs": 2975,
+      "widths": 9,
+      "tuples": 511,
+      "prefixes": 15,
+      "tables": 84,
+      "extensions": 114,
+      "losses": 57
+    },
+    "controle-representation": {
+      "instances": 282,
+      "relations": 623,
+      "vm": 4
+    },
+    "controle-conversions": {
+      "separations": [
+        "lecture de la diagonale",
+        "liste à la demande",
+        "préfixe et arrêt",
+        "issue défavorable",
+        "portée indépendante",
+        "clôture du relevé",
+        "sortes des quantificateurs"
+      ]
+    },
+    "controle-regles-gi02": {
+      "programs": 1061,
+      "notStratifiable": 897,
+      "positive": 83,
+      "variablePrograms": 35,
+      "explicitWideTuples": 256,
+      "interruption": true,
+      "retraction": true,
+      "deepLevels": 12
+    },
+    "controle-chemins-gi02": {
+      "grids": 659,
+      "nativeComparisons": 0,
+      "graphs": 517,
+      "b105Comparisons": 20,
+      "temporal": 1536
+    },
+    "controle-limites-ga03": {
+      "prefixes": 78,
+      "graphs": 512,
+      "bits": 65
+    }
+  }
+}
