@@ -32,3 +32,6 @@ Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base 55c8
 
 ## R06b — prompt autonome
 Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md. Lis R06a. Maximum trois sources primaires: Sheffer 1913, une base à un combinateur (Iota ou autre source vérifiable), et une source d'algèbre universelle sur clones typés. Vérifie les conventions gratuites d'application et de composition, compare au cadre R06a, propose grammaire de primitives admissibles. Documentation seule, push et vérification SHA/diff; aucun moteur/main/site. Bilan et prompt suivant.
+
+## R06c — prompt autonome
+Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md. Lis R06b. Maximum trois sources primaires: combinateur unique (Iota ou autre source vérifiable), clones multisortes, algèbre relationnelle à bases réduites. Vérifie application gratuite et coûts; approfondis NAND relationnel et cherche candidat à deux générateurs sous contrat B103. Documentation seule, push et vérification SHA/diff; aucun moteur/main/site. Bilan et prompt suivant.
