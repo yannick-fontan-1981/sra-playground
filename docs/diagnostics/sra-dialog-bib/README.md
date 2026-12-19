@@ -56,3 +56,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D002e
 [Principes cognitifs du dialogue](D002e.md). Lecture initiale Rosie terminée, reproduction D003 ouverte. Prochain lot D004a OpenNARS, sans modification moteur/main/site.
+
+## Reprise D004a
+[NARS et ONA](D004a.md) : SHA figé, fonctions de vérité et interface inspectées. Reprendre D004b pour inférences, provenance et contrôle.
