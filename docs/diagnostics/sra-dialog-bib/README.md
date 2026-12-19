@@ -59,3 +59,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D004a
 [NARS et ONA](D004a.md) : SHA figé, fonctions de vérité et interface inspectées. Reprendre D004b pour inférences, provenance et contrôle.
+
+## Reprise D004b
+[Provenance, révision et contrôle ONA](D004b.md). Reprendre D004c : implications temporelles, décisions et tests natifs.
