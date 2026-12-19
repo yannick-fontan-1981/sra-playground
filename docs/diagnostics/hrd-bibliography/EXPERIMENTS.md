@@ -11,3 +11,6 @@ Banc T01 proposé: m1={(a,u),(b,v)} valide si Req identique; m2={(a,u),(a,v)} in
 
 ## R05b
 Banc T02: types multiples, types disjoints, objet sans type. Banc T03: chaîne de deux arêtes, cycle, étiquette incompatible, deux cibles concurrentes, deux graines dans contextes distincts. Vérifier fermeture par BFS indépendante. Contre-exemple: source a→b, cible x→y et x→z de même étiquette; graine (a,x) soutient (b,y) et (b,z), mais T01 rejette leur réunion. Aucun banc natif exécuté. Mesurer séparément nombre de paires, mappings globaux, coût et transfert.
+
+## R06b
+T04a: racine vide, deux enfants ajoutent A→X et A→Y, petit-enfant ajoute B→Z; vérifier héritage sans contamination latérale. T04b: k=2, base=3, codes racine 0, enfants 1,2, petits-enfants 4,5,7,8; B=5 exclut 7,8 et doit signaler couverture partielle. Comparer décodage indépendant et tables relationnelles; aucun banc natif exécuté. Tester permutation des chiffres: résultats modulo renommage, coût potentiellement différent.
