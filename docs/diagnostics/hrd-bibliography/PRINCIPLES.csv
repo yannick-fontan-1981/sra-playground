@@ -4,3 +4,8 @@ HRD-P0002,Specialisation,L1,candidate,proposed
 HRD-P0003,Generalisation,L1,candidate,proposed
 HRD-P0004,Analogie,L1,candidate,proposed
 HRD-P0005,Transformation,L2 L3,candidate,proposed
+HRD-P0006,Explicitation,L4,candidate,proposed
+HRD-P0007,Reduction_ecart,L5,candidate,proposed
+HRD-P0008,Sous_but,L4 L5,candidate,proposed
+HRD-P0009,Raisonnement_inverse,L4,candidate,proposed
+HRD-P0010,Verification,L4,candidate,proposed
