@@ -12,3 +12,6 @@ TMS: dépendances et statut des croyances; ATMS: supports par ensembles d'hypoth
 
 ## R04a
 EBG déductif: si théorie T implique A→G, la règle généralisée A→G est une conséquence de T; l'ajout accélère potentiellement l'inférence mais n'augmente pas les conséquences logiques. Hypothèse empirique H non impliquée par T: acquisition distincte, nécessite observations et biais inductif. Soar chunking: productions acquises à partir d'expérience orientée vers un but; comparaison opérationnelle à faire, pas équivalence prouvée. GSA: expressivité des primitives ne fournit pas à elle seule algorithme de recherche, sélection ou révision de règles. Coûts: recherche de preuve, taille des règles, coût de matching, transfert, erreurs et révision.
+
+## R04b
+Comparer contrats: Soar reçoit expérience orientée but; ILP reçoit connaissances de fond B, exemples E et biais de langage; ARMS reçoit plans réussis et vocabulaire d'action; GSA vise observations et interventions publiques. Distinguer hypothèse H telle que B∪H implique exemples positifs et exclut négatifs selon sémantique, de preuve que H est vraie dans le monde. E07/S/C expriment calculs de recherche mais ne spécifient ni biais, ni sélection, ni objectif, ni accès expérimental. Coûts: exemples, interventions, espace hypothèses, calcul, taille des règles, erreurs et révision.
