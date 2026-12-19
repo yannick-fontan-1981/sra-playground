@@ -71,3 +71,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D005a
 [Hyperon, MeTTa et arbre de connaissances](D005a.md). Prochain lot D005b : instructions minimales, ontologies et graphe de provenance.
+
+## Reprise D005b
+[Minimal MeTTa et mémoire structurée](D005b.md). Reprendre D005c : définitions GSA et contrat de graphe.
