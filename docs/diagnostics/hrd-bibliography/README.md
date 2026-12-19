@@ -11,3 +11,6 @@ Distiller les principes humains en intelligence formelle puis en compositions GS
 
 ## R05b
 11 notices, 13 principes candidats, 13 mappings proposés, 3 sous-contrats démontrés mathématiquement (T01, T02, T03), 0 principe complet, 0 banc natif. T02 jointure typée; T03 atteignabilité dans graphe produit. Aucune nouvelle référence. B103 et catalogue 443 non relus, correspondances exactes reportées.
+
+## R06b
+11 notices, 13 principes candidats, 4 sous-contrats démontrés mathématiquement (T01–03 et T04a), 0 principe complet, 0 banc natif. T04b allocation positionnelle bornée proposée, non qualifiée. Catalogue 443 et B103 non relus; aucun nouveau rapprochement exact.
