@@ -17,3 +17,6 @@ T04a E07 héritage sur arbre fourni, C via T01 après clôture. T04b candidat E0
 
 ## R07b
 B103 confirme E07 sûr, S tête +t, C variables liées et tables closes; B25 montre identités composites (côté,position,date), piste pour éviter codes positionnels. B26 symétrie interdit ordre gratuit. B259: 396 contrats +47 historiques, non couverture commune acquise. Rapprochements documentaires: E25-03 projection des alternatives attestées et conservation des témoins (analogue partiel, pas équivalence T04); E15-13 absence d'intersection sous prémisses closes (T01 partiel). Aucun rapprochement exhaustif des 443. Allocation dense nécessite ordre et parcours explicites; positionnelle exige chiffres et base fournis. Ne pas compter une réduction de coût sans banc.
+
+## R08
+P0014 rapprochement L03 (prémisses autorisées), L08 (prédictions nouvelles); E07 jointures, C incompatibilités closes, S versions si nécessaire. P0015 rapprochement E5-05 B26, T05 E07 seul. P0016 E07 propagation si équations relationnelles fournies et DAG, C seulement sur tables closes, S versions éventuelles. Aucun canal expérimental gratuit. R07b: O06/P0004-P0011, O05/P0004, H09/T01-T03, C04/T04, Q02/T01, L08/P0013: rapprochements partiels, pas équivalences.
