@@ -38,3 +38,6 @@ Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base 55c8
 
 ## R06d — prompt autonome
 Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md, lis R06c et B103/B25. Maximum deux sources primaires sur chase Skolem et fonctions partagées. Vérifie P09, identité numérique, budgets et provenance; compare G+C à E07,S,C sous grammaire indépendante. Distingue fusion syntaxique et réduction de mécanismes. Documentation seule, push et vérification SHA/diff, aucun moteur/main/site. Bilan et prompt suivant.
+
+## R07a — prompt autonome
+Reprends docs/gsa-bibliography dans yannick-fontan-1981/sra-playground, base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête, lis AGENTS.md et R06d. Relis B103/B25/B26/B259 directement; prépare une synthèse contradictoire des 31 notices, distingue références vérifiées et lectures partielles, classe les menaces par contrat et établis une matrice de qualification des bases concurrentes pour les 443. Maximum deux nouvelles sources si nécessaires. Documentation seule, push et vérification SHA/diff; aucun moteur/main/site. Bilan et prompt suivant.
