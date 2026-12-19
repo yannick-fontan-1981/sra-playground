@@ -33,3 +33,6 @@ B266: publier grammaire typée des schémas admissibles et conventions de compos
 
 ## R06b
 Tester les candidats homogènes multifonctionnels, notamment NAND relationnel, avant d'exclure les bases plus petites. Pour une borne de cardinalité 3, prouver une restriction structurelle sur les combinaisons admissibles, pas seulement trois témoins indépendants. Séparer coût de construction du domaine et coût des opérations. Ne pas définir A uniquement pour rendre le triplet minimal.
+
+## R06c
+Soumettre G+C à B266 comme concurrent explicite. Comparer partage du constructeur, égalité des adresses d'entrée, budget, traces et coûts. Ne pas écarter G uniquement parce qu'il subsume E07 et S; appliquer la même granularité à E07 qui subsume jointure/projection/union/récursion. Distinguer nombre de schémas et nombre de mécanismes.
