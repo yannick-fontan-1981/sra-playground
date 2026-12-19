@@ -27,3 +27,6 @@ B260–268: fixer explicitement arités internes et externes, mémoire dynamique
 
 ## R05c
 B260–268: définir K0–K4 et autorisations de contrôle, ordre, arités, domaines, sorties et coût. Tester nécessité relative par invariants (monotonie, domaine actif, profondeur) avant comparaison entre bases. Interdire fusion gratuite des primitives sous un tag; ou compter explicitement complexité interne. Ne pas revendiquer séparation PTIME/PSPACE. Vérifier théorèmes de PFP et séparation stratifiée dans sources primaires avant publication.
+
+## R06a
+B266: publier grammaire typée des schémas admissibles et conventions de composition avant recherche de minimum; distinguer propriétés préservées par composition et témoins du catalogue qui les violent. Chercher classes fermées maximales seulement si une définition précise existe. Rapporter cardinalité et coût séparément. NAND illustre que des propriétés distinctes peuvent être violées par un seul générateur.
