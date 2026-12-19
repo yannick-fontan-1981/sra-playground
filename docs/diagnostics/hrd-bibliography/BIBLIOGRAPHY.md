@@ -11,3 +11,7 @@ L6 G. D. Ritchie, F. K. Hanna, AM: A case study in AI methodology, Artificial In
 L7 Gentner, Structure-mapping: A theoretical framework for analogy, Cognitive Science 7(2),155–170,1983, https://doi.org/10.1016/S0364-0213(83)80009-3 ; résumé et conclusion primaire consultés.
 L8 Gick & Holyoak, Schema induction and analogical transfer, Cognitive Psychology 15(1),1–38,1983, https://doi.org/10.1016/0010-0285(83)90002-6 ; résumé et extraits pp.2,9 du texte primaire consultés. Deux analogues favorisent induction de schéma dans leurs expériences; pas de loi universelle.
 L9 Lenat & Brown, Why AM and EURISKO appear to work, AI 23(3),269–294,1984, https://doi.org/10.1016/0004-3702(84)90016-X ; résumé éditeur consulté, réponse à Ritchie/Hanna, heuristiques omises et problèmes de communication. Aucune lecture intégrale.
+
+## R04
+L10 B. Falkenhainer, K. D. Forbus, D. Gentner, The structure-mapping engine: Algorithm and examples, Artificial Intelligence 41(1), 1–63, 1989, https://doi.org/10.1016/0004-3702(89)90077-5 . Résumé éditeur consulté; analyse complète non lue.
+L11 K. J. Holyoak, P. Thagard, Analogical mapping by constraint satisfaction, Cognitive Science 13(3),295–355,1989, https://doi.org/10.1016/0364-0213(89)90016-5 . Résumé et extraits pp.296,298,304 du PDF primaire https://reasoninglab.psych.ucla.edu/wp-content/uploads/sites/273/2021/04/Holyoak_Thagard1.1989.pdf consultés. ACME combine contraintes structurelles, sémantiques et pragmatiques; apprentissage ultérieur hors périmètre de cet article. Pas une preuve de causalité.
