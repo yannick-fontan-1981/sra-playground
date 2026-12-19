@@ -1,0 +1,230 @@
+{
+  "node": "v24.22.3",
+  "revisions": [
+    {
+      "ref": "HEAD",
+      "sha": "23cc6da70f161bb504aaac8313a46a6b3d40bca8",
+      "revision": "23cc6da70",
+      "total": 57,
+      "reachable": 16,
+      "direct": [
+        "alternatives",
+        "binary",
+        "causal-contribution",
+        "experiment",
+        "goal-continuations",
+        "hidden-states",
+        "inference",
+        "regression",
+        "relational-concept",
+        "transitions"
+      ],
+      "indirect": [
+        "coherence-operations",
+        "conditions",
+        "contrasts",
+        "episodes",
+        "relations",
+        "terms"
+      ],
+      "noPath": [
+        "analogy",
+        "applicability",
+        "behavior",
+        "case-plan",
+        "causal-model",
+        "contact-fields",
+        "context",
+        "contingent",
+        "continuation",
+        "decomposition",
+        "discovery",
+        "displacement",
+        "event-clocks",
+        "exact",
+        "exceptions",
+        "factoring",
+        "field-memory",
+        "finite",
+        "formula",
+        "grid-permanence",
+        "grid-tracking",
+        "induction",
+        "inquiry",
+        "method-effect",
+        "method-memory",
+        "order-memory",
+        "parts",
+        "perspective",
+        "placement-recall",
+        "point-procedures",
+        "precedence",
+        "procedures",
+        "residual",
+        "revision",
+        "risk",
+        "schema-recall",
+        "sequence",
+        "theory",
+        "timeline",
+        "transition",
+        "verified-choice"
+      ]
+    },
+    {
+      "ref": "origin/main",
+      "sha": "7d044d539bc46688c0f7d587e5109bf418da537b",
+      "revision": "7d044d539",
+      "total": 0,
+      "reachable": 0,
+      "direct": [],
+      "indirect": [],
+      "noPath": []
+    }
+  ],
+  "probes": [
+    {
+      "ids": "O01 O02 O03 O05 O06 O07 AA04 AA06 AA07 AA08",
+      "name": "Transfer by functional roles with distractors and renamed commands",
+      "result": {
+        "fixed": "first",
+        "runs": [
+          {
+            "examples": 16,
+            "summary": {
+              "first": {
+                "first": 8,
+                "total": 24,
+                "abstained": 0,
+                "reversalErrors": 8
+              },
+              "incoming": {
+                "first": 8,
+                "total": 24,
+                "abstained": 0,
+                "reversalErrors": 8
+              },
+              "outgoing": {
+                "first": 8,
+                "total": 24,
+                "abstained": 0,
+                "reversalErrors": 8
+              },
+              "surface": {
+                "first": 4,
+                "total": 28,
+                "abstained": 0,
+                "reversalErrors": 4
+              },
+              "structural": {
+                "first": 16,
+                "total": 16,
+                "abstained": 0,
+                "reversalErrors": 16
+              },
+              "methods": {
+                "first": 16,
+                "total": 16,
+                "abstained": 0,
+                "reversalErrors": 16
+              },
+              "combined": {
+                "first": 16,
+                "total": 16,
+                "abstained": 0,
+                "reversalErrors": 16
+              },
+              "permuted": {
+                "first": 0,
+                "total": 32,
+                "abstained": 0,
+                "reversalErrors": 0
+              }
+            },
+            "peak": 104
+          },
+          {
+            "examples": 16,
+            "summary": {
+              "first": {
+                "first": 8,
+                "total": 24,
+                "abstained": 0,
+                "reversalErrors": 8
+              },
+              "incoming": {
+                "first": 8,
+                "total": 24,
+                "abstained": 0,
+                "reversalErrors": 8
+              },
+              "outgoing": {
+                "first": 8,
+                "total": 24,
+                "abstained": 0,
+                "reversalErrors": 8
+              },
+              "surface": {
+                "first": 4,
+                "total": 28,
+                "abstained": 0,
+                "reversalErrors": 4
+              },
+              "structural": {
+                "first": 16,
+                "total": 16,
+                "abstained": 0,
+                "reversalErrors": 16
+              },
+              "methods": {
+                "first": 16,
+                "total": 16,
+                "abstained": 0,
+                "reversalErrors": 16
+              },
+              "combined": {
+                "first": 16,
+                "total": 16,
+                "abstained": 0,
+                "reversalErrors": 16
+              },
+              "permuted": {
+                "first": 0,
+                "total": 32,
+                "abstained": 0,
+                "reversalErrors": 0
+              }
+            },
+            "peak": 104
+          }
+        ]
+      }
+    },
+    {
+      "ids": "O04 O09 AA08 AA10",
+      "name": "A contradictory local receipt retires the probe and forecasts cannot teach themselves",
+      "result": {
+        "before": "probe",
+        "after": "abstain"
+      }
+    },
+    {
+      "ids": "AB01 AB02 AB03 AB04 AB06 AB07 AB08 AB09 AB10",
+      "name": "Versioned paired comparisons, grouped support and budget abstention",
+      "result": {
+        "credit": 0,
+        "cost": -1,
+        "work": -1
+      }
+    },
+    {
+      "ids": "AB05",
+      "name": "Compute a paired interaction invisible in either method alone",
+      "result": {
+        "credit": 1,
+        "cost": 0,
+        "work": 0
+      }
+    }
+  ]
+}

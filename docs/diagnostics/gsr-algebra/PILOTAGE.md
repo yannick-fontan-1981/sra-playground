@@ -1,5 +1,7 @@
 # Pilotage de l’algèbre symbolique commune
 
+**[Intégration de 𝓖 au joueur ARC 3](cooperation/integration/README.md)** · État I0, bibliothèque opérationnelle, mémoire par analogie, distillation et solutions indépendantes.
+
 **[Chantier prioritaire U0–U9 · Moteur symbolique universel](cooperation/MOTEUR-UNIVERSEL.md)** · Couverture des capacités, transfert autonome et coopération. Les résultats de résolution ci-dessous servent de repères historiques.
 
 ## Où le raisonnement fait-il gagner un niveau ?
