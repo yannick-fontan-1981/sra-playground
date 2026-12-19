@@ -17,3 +17,6 @@ Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scie
 
 ## R04b — prompt autonome
 Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md, lis R04a. Maximum trois publications: Knowledge Level Learning in Soar (1987), une source primaire sur inductive logic programming (Muggleton), une sur apprentissage de modèles d'action. Distingue connaissance nouvelle, compilation, induction, intervention et révision. Compare aux contrats GSA et propose un banc de mondes indiscernables avant intervention. Documentation seule, push et vérification SHA/diff, aucun moteur/main/site. Bilan et prompt suivant.
+
+## R05a — prompt autonome
+Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md, lis R04b. Maximum trois sources primaires sur algèbre relationnelle de Codd, calcul relationnel et expressivité Datalog/point fixe. Compare jointure, projection, différence, récursion, ordre et coût aux contrats E07/C; construis séparation par atteignabilité et précise hypothèses. Reviens à la minimalité des 443, sans prétendre preuve globale. Documentation seule, push et vérification SHA/diff, aucun moteur/main/site. Bilan et prompt suivant.
