@@ -32,3 +32,6 @@ Sur ensemble fini non vide H et actions A admissibles, prédictions déterminist
 
 ## R10 — T07
 Entrées closes Required(s,o), Evidence(s,o), Strategy(s). Missing(s,o) :- Required(s,o), Strategy(s), not Evidence(s,o). Gap(s) :- Missing(s,o). Ready(s) :- Strategy(s), not Gap(s). E07+C; preuve par différence relationnelle puis complément. Ready signifie seulement couverture des obligations déclarées, non vérité ni confiance calibrée. P0017 diagnostic de traces, P0018 choix de stratégie sous ressources et politique explicites; pas de sélection optimale cachée. T07 sous-contrat démontré, non exécuté.
+
+## R11b — T08
+RepeatedFailure(s,a) :- Attempt(t1,s,a), Attempt(t2,s,a), Earlier(t1,t2), Failure(t1), Failure(t2), SameContext(t1,t2). E07 seul, preuve par jointure/projection: exactement les couples stratégie/action possédant deux échecs ordonnés de même contexte déclaré. SameContext et Earlier fournis; aucun jugement de stagnation autonome. Si déterminisme et état complet inchangé garantis, répéter même action ne change pas son résultat; sinon répétition peut informer. Budget épuisé => suspendre, pas impossibilité. Apprentissage proximal, arrêt raisonné et changement de stratégie restent spécialisations candidates P0017/P0018, pas nouveaux principes comptés.
