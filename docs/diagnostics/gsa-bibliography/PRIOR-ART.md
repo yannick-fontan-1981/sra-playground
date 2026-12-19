@@ -12,3 +12,6 @@ Les références 11–13 établissent l'antériorité de la provenance algébriq
 
 ## R04a
 EBG généralise un exemple en exploitant une théorie du domaine et une explication. DeJong/Mooney contestent notamment le traitement de l'opérationnalité, des schémas et de l'apprentissage par observation. Soar chunking acquiert des productions de contrôle, d'implémentation d'opérateurs et des macro-opérateurs à partir de résolution de problèmes. Antériorité directe de l'acquisition de stratégies et de la composition; aucune preuve d'identité avec GSA. Piste non qualifiée pour prochain lot: Knowledge Level Learning in Soar (1987), https://www.aaaipress.org/Papers/AAAI/1987/AAAI87-089.pdf ; ne pas réduire tout Soar à une simple compilation.
+
+## R04b
+Soar 1987 dépasse la simple compilation déductive dans deux tâches de mémoire; ne pas extrapoler à la découverte universelle de lois. ILP 1991 formalise induction et discute invention de prédicats. ARMS 2007 apprend modèles d'action depuis traces réussies et contraintes MAX-SAT; ne garantit pas découverte active depuis pixels ni identification unique. Ces antériorités menacent les revendications générales d'acquisition autonome, pas nécessairement une méthode spécifique GSA.
