@@ -20,3 +20,6 @@ B103 confirme E07 sûr, S tête +t, C variables liées et tables closes; B25 mon
 
 ## R08
 P0014 rapprochement L03 (prémisses autorisées), L08 (prédictions nouvelles); E07 jointures, C incompatibilités closes, S versions si nécessaire. P0015 rapprochement E5-05 B26, T05 E07 seul. P0016 E07 propagation si équations relationnelles fournies et DAG, C seulement sur tables closes, S versions éventuelles. Aucun canal expérimental gratuit. R07b: O06/P0004-P0011, O05/P0004, H09/T01-T03, C04/T04, Q02/T01, L08/P0013: rapprochements partiels, pas équivalences.
+
+## R09
+T06 E07+C sur domaine fini clos, aucune croissance S. Comparaisons de coûts/risques fournies, pas calcul gratuit. P0015 T05+T06 distingue pouvoir discriminant et choix Pareto. P0016 privilégier interventions contrôlables comme heuristique révisable; ne pas éliminer causes incontrôlables. L15 suggère méta-arbitrage coût cognitif/qualité; pas nouveau principe compté.
