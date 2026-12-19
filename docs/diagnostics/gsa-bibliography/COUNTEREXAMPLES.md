@@ -29,3 +29,6 @@ Pour toute borne k de déroulement de Reach, chemin orienté de k+1 arêtes: la 
 
 ## R05b
 D={a}, compteur QL D^k={(a,...,a)} de rang k: infinité d'états malgré un seul objet. Invariant de rang borné GSA sans S ne s'applique pas. Pour n≥2, matérialiser D^k coûte n^k tuples, ne pas présumer efficacité. F(X)=D\X sur singleton: itération brute alterne, inflationnaire atteint D. Un point fixe booléen ne garantit ni même trace ni mêmes preuves. Aucun banc exécuté.
+
+## R05c
+Sur D singleton, F(X)=D\X alterne vide/plein; accumulation inflationnaire atteint plein. Cela sépare traces, pas expressivité globale. Pour M positions booléennes, un compteur binaire destructif parcourt 2^M états avant retour, alors qu'une accumulation stricte sur les mêmes positions a au plus M ajouts productifs. Ce n'est pas une borne inférieure sur tout encodage concurrent. Un opérateur U qui sélectionne par tag E07, S ou C réduit artificiellement le nombre de noms à un; sans grammaire de primitives et coût, minimalité absolue est mal définie.
