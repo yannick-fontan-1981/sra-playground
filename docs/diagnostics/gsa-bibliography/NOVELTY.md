@@ -27,3 +27,6 @@ Antériorité de la minimalité relative QL confirmée par théorème 4.2. Alter
 
 ## R05c
 Antériorité forte des extensions Datalog et points fixes; séparation Datalog stratifié/fixpoint confirmée par manuel, preuve primaire non relue. Originalité du triplet et des 443 indéterminée. Une revendication absolue de cardinalité minimale sans classe de primitives est mal définie; la nécessité relative demeure défendable.
+
+## R06a
+Post 1941 établit une antériorité méthodologique majeure pour classification des bases et invariants de fermeture. La nouveauté d'une classification analogue pour les contrats GSA reste indéterminée. Aucune preuve de minimalité globale sans univers admissible A.
