@@ -29,3 +29,6 @@ Distiller les principes humains en intelligence formelle puis en compositions GS
 
 ## R11b
 19 notices dont L17–19 non vérifiées directement, 18 principes candidats, 18 mappings, 8 sous-contrats mathématiques (T08 ajouté), 3 contrôles indépendants restreints (4624 cas, zéro divergence), 0 principe complet, 0 banc natif, 0 transfert. T08 non exécuté.
+
+## R12
+21 notices, L17–19 vérifiées sur extraits/résumés originaux, L20–21 consultées partiellement. 19 principes candidats, 19 mappings proposés, 9 sous-contrats mathématiques (T09 ajouté), 4624 cas indépendants antérieurs, 0 principe complet, 0 banc natif, 0 transfert. T09 non exécuté.
