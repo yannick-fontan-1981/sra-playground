@@ -11,3 +11,6 @@ Vérifier tête et AGENTS.md. Lire R04 et B103/catalogue 443 sur branche scienti
 
 ## R06
 Vérifier tête et AGENTS.md. Lire T01–T03. Localiser B103 et registre 443 sur branche scientifique en lecture seule; rapprocher identifiants exacts. Construire représentation à arité fixe des mappings partiels et branches, expliciter allocation S, fermeture C et budget. Si impossible, documenter obstacle plutôt que supposer un oracle. Maximum deux références si nécessaires. Documentation seule, push/diff, aucun moteur/main/site.
+
+## R07
+Vérifier tête et AGENTS.md. Localiser B103/B25 et registre 443 en lecture seule avant nouvelles preuves. Auditer T04b contre syntaxe réelle, budget et clôture; tester tables bornées indépendamment si possible, expliciter numérotation et signal d'interruption. Comparer encodage positionnel et allocation dense; rechercher réduction de coût. Documentation seule, push/diff, aucun moteur/main/site.
