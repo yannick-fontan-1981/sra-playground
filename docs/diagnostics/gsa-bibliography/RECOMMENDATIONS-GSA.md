@@ -30,3 +30,6 @@ B260–268: définir K0–K4 et autorisations de contrôle, ordre, arités, doma
 
 ## R06a
 B266: publier grammaire typée des schémas admissibles et conventions de composition avant recherche de minimum; distinguer propriétés préservées par composition et témoins du catalogue qui les violent. Chercher classes fermées maximales seulement si une définition précise existe. Rapporter cardinalité et coût séparément. NAND illustre que des propriétés distinctes peuvent être violées par un seul générateur.
+
+## R06b
+Tester les candidats homogènes multifonctionnels, notamment NAND relationnel, avant d'exclure les bases plus petites. Pour une borne de cardinalité 3, prouver une restriction structurelle sur les combinaisons admissibles, pas seulement trois témoins indépendants. Séparer coût de construction du domaine et coût des opérations. Ne pas définir A uniquement pour rendre le triplet minimal.
