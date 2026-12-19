@@ -28,3 +28,6 @@ L16 McCloy & Byrne (2000), Counterfactual thinking about controllable events, Me
 ## R10
 L17 Nelson & Narens (1990), Metamemory: A theoretical framework and new findings, Psychology of Learning and Motivation 26,125–173, DOI 10.1016/S0079-7421(08)60053-5. Référence identifiée, non vérifiée sur source primaire dans ce lot. Modèle objet/méta, monitoring/control, à vérifier.
 L18 Metcalfe & Finn (2008), Evidence that judgments of learning are causally related to study choice, Psychonomic Bulletin & Review 15,174–179, DOI 10.3758/PBR.15.1.174. Référence identifiée, non consultée; ne pas attribuer de résultat empirique avant vérification.
+
+## R11b
+L17/L18 restent non vérifiées directement; ne pas promouvoir leur statut. L19 Janet Metcalfe (2002), Is study time allocated selectively to a region of proximal learning?, Journal of Experimental Psychology: General 131(3),349–363, DOI 10.1037/0096-3445.131.3.349. Référence identifiée, non consultée dans ce lot. Hypothèse HRD: prioriser connaissances accessibles et utiles, non résultat empirique vérifié ici.
