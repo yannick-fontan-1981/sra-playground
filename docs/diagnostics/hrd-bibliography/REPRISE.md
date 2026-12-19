@@ -8,3 +8,6 @@ Vérifier tête et AGENTS.md. Lire R03. Maximum deux sources sur Structure-Mappi
 
 ## R05
 Vérifier tête et AGENTS.md. Lire R04 et B103/catalogue 443 sur branche scientifique sans modification. Auditer T01, rechercher identifiants exacts, définir calcul de Req depuis graphes réifiés et génération bornée des mappings sans oracle. Maximum deux nouvelles sources si utiles. Distinguer filtre structurel, score, validation causale. Documentation seule, push/diff, aucun moteur/main/site.
+
+## R06
+Vérifier tête et AGENTS.md. Lire T01–T03. Localiser B103 et registre 443 sur branche scientifique en lecture seule; rapprocher identifiants exacts. Construire représentation à arité fixe des mappings partiels et branches, expliciter allocation S, fermeture C et budget. Si impossible, documenter obstacle plutôt que supposer un oracle. Maximum deux références si nécessaires. Documentation seule, push/diff, aucun moteur/main/site.
