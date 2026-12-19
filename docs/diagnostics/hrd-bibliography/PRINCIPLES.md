@@ -4,3 +4,9 @@ P0002 Spécialiser une heuristique (L1): ajouter une condition discriminante; ri
 P0003 Généraliser une heuristique (L1): retirer une condition contingente; risque de généralisation abusive.
 P0004 Transférer par analogie (L1): correspondance structurelle et validation; risque d'analogie superficielle.
 P0005 Transformer une heuristique comme objet (L2,L3): représentation structurée, mutation et évaluation; risque de règles inutiles. Tous candidats inspirés des systèmes, validation psychologique distincte requise. Voir FORMALIZATION, GSA-MAPPING, EXPERIMENTS.
+## R02 — candidats
+HRD-P0006 Expliciter l'inconnue et les contraintes (L4, normatif).
+HRD-P0007 Réduire l'écart état-but par opérateur pertinent (L5, aperçu et texte connexe GPS; mécanisme machine et hypothèse cognitive).
+HRD-P0008 Créer un sous-but pour rendre une action applicable (L4/L5, candidat).
+HRD-P0009 Raisonner à rebours depuis un but (L4, normatif).
+HRD-P0010 Vérifier la solution et les étapes après exécution (L4, normatif). Ne pas compter la simple priorisation, analogie ou généralisation une seconde fois. Validation psychologique et correspondances 443 non acquises.
