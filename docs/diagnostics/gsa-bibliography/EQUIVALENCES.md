@@ -19,3 +19,6 @@ Pour E07+C sans S, signature et arités fixes, domaine fini, chaque strate satur
 
 ## R05c
 Le théorème 6 Aho–Ullman confirme non-définissabilité uniforme de clôture transitive en algèbre relationnelle simple; preuve complète non relue. Datalog stratifié fini est strictement moins expressif que fixpoint sur structures générales selon Foundations of Databases p.398; ne pas transférer sans vérifier ordre et encodage. P08 reste valide sous restrictions. E07+C+S peut simuler un calcul sur entrée mot fermée, mais ne reçoit pas gratuitement un ordre sur objets anonymes. Aucune équivalence générale avec PFP établie.
+
+## R06c — proposition P09 conditionnelle
+Si G admet exactement les règles positives de E07 et les têtes +x de B25 sous interprétation naturelle, chaque programme positif GSA se traduit par identité syntaxique (renommer +x en f(x)); induction sur tours de saturation: mêmes substitutions, mêmes tuples, mêmes préfixes avec même budget. C et restrictions de clôture inchangées. Inverse identique. Ceci établit une équivalence de schémas pour le fragment défini, pas une réduction indépendante de coût ni une couverture vérifiée des 443. Admissibilité de G et comptage de son constructeur interne restent ouverts.
