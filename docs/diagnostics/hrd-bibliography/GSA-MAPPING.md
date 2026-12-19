@@ -14,3 +14,6 @@ T02 et T03 sont des sous-contrats E07 positifs sur entrées finies fournies. T01
 
 ## R06b
 T04a E07 héritage sur arbre fourni, C via T01 après clôture. T04b candidat E07+S pour table arithmétique bornée, C après génération. S(h) seul collisionne pour deux extensions. Encodage positionnel exige chiffres distincts, ordre/numérotation fournis, budget suffisant; leur construction reste ouverte. Coût Add jusqu'à O(B²) tuples, codes exponentiels en profondeur. Ne pas confondre identité numérique et choix cognitif. B103 et registre 443 non relus directement, aucun identifiant exact revendiqué.
+
+## R07b
+B103 confirme E07 sûr, S tête +t, C variables liées et tables closes; B25 montre identités composites (côté,position,date), piste pour éviter codes positionnels. B26 symétrie interdit ordre gratuit. B259: 396 contrats +47 historiques, non couverture commune acquise. Rapprochements documentaires: E25-03 projection des alternatives attestées et conservation des témoins (analogue partiel, pas équivalence T04); E15-13 absence d'intersection sous prémisses closes (T01 partiel). Aucun rapprochement exhaustif des 443. Allocation dense nécessite ordre et parcours explicites; positionnelle exige chiffres et base fournis. Ne pas compter une réduction de coût sans banc.
