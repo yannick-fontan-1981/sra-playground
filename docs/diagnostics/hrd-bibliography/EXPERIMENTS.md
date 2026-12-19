@@ -20,3 +20,6 @@ Deux modèles X=U,Y=X et X=U,Y=U, U binaire. Observations identiques; interventi
 
 ## R09
 Banc proposé: quatre hypothèses équiprobables, A sépare 2/2 coût 3, B sépare 1/3 coût 1, C même partition que A coût 4, risques égaux. C dominée; A et B non dominées. Variante A irréversible exclue par permission. Variante prédiction manquante: suspendre T06. Comparer confirmation, discrimination et arbitrage adaptatif à budget égal sur jeux cachés; mesurer erreurs, coût calcul/action, transfert, pertes irréversibles. Aucun banc natif exécuté.
+
+## R10 — contrôle indépendant T06
+Exécuté en JavaScript dans outil de calcul, 16 prédictions binaires par action sur 4 hypothèses, deux actions, coûts 1..3 chacun, risques égaux: 16*16*3*3=2304 cas, 0 divergence. Comparaison inclusion d'ensembles de paires ordonnées distinctes et cardinalité stricte vs témoins Missing/StrictGain et coût strict. Les deux chemins partagent la construction des paires, donc T05 non indépendamment validé; pas un interpréteur de règles ni banc natif. Reproductibilité: boucles a,b=0..15, ca,cb=1..3; D(x)={(i,j): i!=j, bit_i(x)!=bit_j(x)}; comparer D(a) subset D(b) && cb<=ca && (|D(b)|>|D(a)| || cb<ca) à !exists(D(a)\\D(b)) && cb<=ca && (exists(D(b)\\D(a)) || cb<ca). T07 tests proposés: obligation absente, trace incomplète (inconnu), aucune obligation, stratégie non déclarée.
