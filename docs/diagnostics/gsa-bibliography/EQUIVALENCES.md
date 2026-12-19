@@ -16,3 +16,6 @@ Sous domaine fini explicite, relations ensemblistes, égalité par variables ré
 
 ## R05b — séparation de contrats
 Pour E07+C sans S, signature et arités fixes, domaine fini, chaque strate sature; nombre de tuples borné polynomialement en taille du domaine. QL peut diverger même sur singleton en incrémentant le rang. Donc aucune traduction uniforme préservant terminaison de QL général vers ce fragment total. QL peut simuler calcul partiel sans objets nouveaux, mais ne restitue pas de nouveaux atomes en sortie. La nécessité de S par retrait dans B103 demeure sous arités fixes et sortie directe; elle ne s'étend pas à une base à rang dynamique. Gurevich–Shelah ne donne pas une traduction vers E07 seul: FO autorise quantification universelle et négation des relations externes. Relecture avancée requise.
+
+## R05c
+Le théorème 6 Aho–Ullman confirme non-définissabilité uniforme de clôture transitive en algèbre relationnelle simple; preuve complète non relue. Datalog stratifié fini est strictement moins expressif que fixpoint sur structures générales selon Foundations of Databases p.398; ne pas transférer sans vérifier ordre et encodage. P08 reste valide sous restrictions. E07+C+S peut simuler un calcul sur entrée mot fermée, mais ne reçoit pas gratuitement un ordre sur objets anonymes. Aucune équivalence générale avec PFP établie.
