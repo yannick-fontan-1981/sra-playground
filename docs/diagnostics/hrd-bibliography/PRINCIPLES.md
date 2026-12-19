@@ -24,3 +24,6 @@ HRD-P0016 Contrefactuel: modifier une condition dans un modèle en conservant le
 
 ## R10
 HRD-P0017 Surveillance métacognitive: dériver un diagnostic de l'état du raisonnement depuis traces et obligations explicites; distinct de vérifier un résultat P0010. HRD-P0018 Contrôle métacognitif: sélectionner une stratégie de raisonnement en fonction d'un diagnostic et de ressources; distinct de prioriser une action objet P0001. Candidats conceptuels inspirés du modèle Nelson/Narens, source primaire à vérifier.
+
+## R12
+HRD-P0019 Révision avec conservation: retirer les justifications invalidées, préserver les conclusions disposant d'un autre support valide; distinguer révision de base et AGM sur théorie close. P0003 approfondi par EBG: généralisation justifiée par théorie, non simple suppression de garde. P0019 candidat, pas équivalence AGM.
