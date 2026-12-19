@@ -8,3 +8,6 @@ Distiller les principes humains en intelligence formelle puis en compositions GS
 
 ## R04
 11 notices cumulées, 13 principes candidats, 13 contrats esquissés, 13 mappings proposés. HRD-T01: un sous-contrat démontré mathématiquement sous entrées closes fournies; 0 principe intégralement démontré, 0 banc natif. L10 résumé, L11 extraits primaires. Rapprochement 443 reporté.
+
+## R05b
+11 notices, 13 principes candidats, 13 mappings proposés, 3 sous-contrats démontrés mathématiquement (T01, T02, T03), 0 principe complet, 0 banc natif. T02 jointure typée; T03 atteignabilité dans graphe produit. Aucune nouvelle référence. B103 et catalogue 443 non relus, correspondances exactes reportées.
