@@ -17,3 +17,6 @@ Vérifier tête et AGENTS.md. Localiser B103/B25 et registre 443 en lecture seul
 
 ## R08
 Vérifier tête et AGENTS.md. Lire R07b. Maximum trois sources primaires sur abduction, causalité/intervention et contrefactuels humains (p.ex. Peirce, Pearl, Byrne selon accès). Distinguer normatif, empirique et machine. Distiller 2–4 principes non redondants, contrats et contre-exemples, mappings GSA conditionnels. Rapprocher E5-05 B26 (intervention nécessaire), sans prétendre équivalence. Documentation seule, push/diff, aucun moteur/main/site.
+
+## R09
+Vérifier tête et AGENTS.md. Lire R08. Étudier au maximum deux sources primaires empiriques sur contrefactuels humains et apprentissage causal actif. Approfondir P0014–16, formaliser prédictions et choix d'expérience à coût égal, tester contre-exemples. Documentation seule, push/diff, aucun moteur/main/site.
