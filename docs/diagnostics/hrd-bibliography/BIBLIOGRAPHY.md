@@ -15,3 +15,8 @@ L9 Lenat & Brown, Why AM and EURISKO appear to work, AI 23(3),269–294,1984, ht
 ## R04
 L10 B. Falkenhainer, K. D. Forbus, D. Gentner, The structure-mapping engine: Algorithm and examples, Artificial Intelligence 41(1), 1–63, 1989, https://doi.org/10.1016/0004-3702(89)90077-5 . Résumé éditeur consulté; analyse complète non lue.
 L11 K. J. Holyoak, P. Thagard, Analogical mapping by constraint satisfaction, Cognitive Science 13(3),295–355,1989, https://doi.org/10.1016/0364-0213(89)90016-5 . Résumé et extraits pp.296,298,304 du PDF primaire https://reasoninglab.psych.ucla.edu/wp-content/uploads/sites/273/2021/04/Holyoak_Thagard1.1989.pdf consultés. ACME combine contraintes structurelles, sémantiques et pragmatiques; apprentissage ultérieur hors périmètre de cet article. Pas une preuve de causalité.
+
+## R08
+L12 C. S. Peirce, Harvard Lectures on Pragmatism, lecture VII (1903), CP 5.189 / EP2 p.231. Passage reproduit dans https://iep.utm.edu/peir-log/ ; source secondaire, original non consulté.
+L13 J. Pearl, Causal inference in statistics: An overview, Statistics Surveys 3,96–146 (2009), https://doi.org/10.1214/09-SS057 ; résumé et extraits du texte https://escholarship.org/uc/item/36w8n7pg consultés.
+L14 R. M. J. Byrne, Counterfactual Thought, Annual Review of Psychology 67,135–157 (2016), https://doi.org/10.1146/annurev-psych-122414-033249 ; résumé consulté. Revue de littérature, non étude empirique primaire. Aucune lecture intégrale.
