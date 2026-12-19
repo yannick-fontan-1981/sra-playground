@@ -35,3 +35,6 @@ Sur D singleton, F(X)=D\X alterne vide/plein; accumulation inflationnaire attein
 
 ## R06a
 Sur fonctions booléennes, {AND,NOT} est irréductible (AND seul monotone, NOT seul ne dépend que d'une variable), mais NAND seul est complet: NOT(x)=NAND(x,x), AND(x,y)=NOT(NAND(x,y)). Donc irréductibilité n'implique pas minimum cardinal. Exemple indépendant de GSA. Regroupement U par somme disjointe typée des trois interfaces: si injection, extraction et dispatch sont gratuits et U admissible, toute invocation se traduit par U; minimum cardinal ≤1. Si ces opérations ne sont pas gratuites, comptabiliser leur coût. Ce n'est pas une réduction effective du coût interne.
+
+## R06b — NAND relationnel
+Sur univers fini fourni U=D^k, N(R,Q)=U\(R∩Q). Alors complément N(R,R), intersection N(N(R,Q),N(R,Q)), union N(N(R,R),N(Q,Q)). Ce générateur homogène combine non-monotonie et opérations booléennes sans dispatch. Il ne fournit ni projection inter-arité, ni récursion, ni création d'adresses; ne réfute donc pas seul le triplet. Si U est construit plutôt que fourni, compter son coût. Une classification par trois invariants ne prouve pas trois générateurs: une même opération peut violer plusieurs invariants.
