@@ -44,3 +44,6 @@ Reprends yannick-fontan-1981/sra-playground, branche docs/sra-dialog-bib. Vérif
 
 ## Reprise D002a
 Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert : reprendre D002b (audit du code et dépendances) selon le prompt en fin de D002a.
+
+## Reprise D002b
+[Audit initial des interfaces et tests](D002b.md). Mode CLI et domaine interne confirmés statiquement ; reprendre D002c pour dépendances, règles et reproduction.
