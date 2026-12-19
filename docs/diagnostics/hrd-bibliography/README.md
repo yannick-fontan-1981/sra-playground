@@ -2,3 +2,6 @@
 Distiller les principes humains en intelligence formelle puis en compositions GSA. Base main 7d044d539bc46688c0f7d587e5109bf418da537b. Trois sources primaires partielles, cinq principes candidats, cinq contrats esquissés, cinq mappings candidats, zéro démontré ou testé. GSA-BIB README consulté; audit SIC/BCA/Inner Voice et correspondances 443 reportés. Voir REPRISE.md.
 ## R02
 6 notices cumulées, 10 principes candidats, 10 contrats esquissés, 10 mappings proposés, 0 démontré, 0 banc natif. Correspondances 443 reportées.
+
+## R03
+9 notices, 13 principes candidats, 13 contrats esquissés, 13 mappings proposés, zéro démontré ou testé. Sources primaires partielles. R02 finalisé. AGENTS.md non relu dans R03 (lu R02); rapprochement 443 reporté.
