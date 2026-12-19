@@ -8,3 +8,6 @@ Comparer un exemple + règle, deux exemples + comparaison, deux exemples sans co
 
 ## R04
 Banc T01 proposé: m1={(a,u),(b,v)} valide si Req identique; m2={(a,u),(a,v)} invalide; m3={(a,u),(b,u)} invalide; m4={(a,u)} avec Req(b,v) invalide; m5 vide et Req vide valide structurellement mais potentiellement inutile. m6 mapping structurel valide et causalité opposée: T01 doit accepter structure, P0013 doit conserver hypothèse non confirmée. Comparer vérificateur indépendant et règles natives; non exécuté.
+
+## R05b
+Banc T02: types multiples, types disjoints, objet sans type. Banc T03: chaîne de deux arêtes, cycle, étiquette incompatible, deux cibles concurrentes, deux graines dans contextes distincts. Vérifier fermeture par BFS indépendante. Contre-exemple: source a→b, cible x→y et x→z de même étiquette; graine (a,x) soutient (b,y) et (b,z), mais T01 rejette leur réunion. Aucun banc natif exécuté. Mesurer séparément nombre de paires, mappings globaux, coût et transfert.
