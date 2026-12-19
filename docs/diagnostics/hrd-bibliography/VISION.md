@@ -1,0 +1,2 @@
+# Vision
+Observer les raisonnements humains, extraire leurs conditions et limites, formaliser des contrats, compiler vers une base génératrice candidate, qualifier sur mondes inédits, puis explorer les compositions. La nouveauté des primitives n'est pas nécessaire. Hypothèse falsifiable: les agents réduisent le coût de découverte de compositions utiles à budget comparable; ne pas présumer que les obstacles historiques étaient uniquement techniques.
