@@ -44,3 +44,8 @@ Apt et al.: texte original pp. 89, 93, 96 consulté https://ir.cwi.nl/pub/10404/
 ## R05b
 26. Y. Gurevich, S. Shelah, Fixed-point extensions of first-order logic, Annals of Pure and Applied Logic 32, 265–280 (1986), https://doi.org/10.1016/0168-0072(86)90055-2 ; https://web.eecs.umich.edu/~gurevich/Opera/70.pdf . Résumé et extraits pp.265–266,272 consultés: équivalence expressive FO+LFP et FO+IFP sur structures finies, sans hypothèse d'ordre. Pas de lecture intégrale.
 Référence 25: sections 4 et 5, pp.162–171 (extraits substantiels) relues; théorèmes 4.1, 4.2, lemme 4.1 et étapes de complétude. Référence 24: PDF inaccessible lors de ce lot, annexe non relue.
+
+## R05c
+27. S. Abiteboul, V. Vianu, Datalog extensions for database queries and updates, JCSS 43(1), 62–124 (1991), https://doi.org/10.1016/0022-0000(91)90032-Z . Résumé éditeur consulté, pas de lecture intégrale ni de théorème détaillé vérifié.
+Réf. 24 Aho–Ullman: annexe retrouvée https://dsf.berkeley.edu/cs286sp07/aho-ullman.pdf#page=9 ; énoncé du théorème 6 et début de preuve consultés, preuve complète non relue. DOI https://doi.org/10.1145/567752.567763 .
+Source secondaire de contrôle (non comptée comme nouvelle publication primaire): Abiteboul, Hull, Vianu, Foundations of Databases (1995), p.398, https://wiki.epfl.ch/provenance2011/documents/foundations%2Bof%2Bdatabases-abiteboul-1995.pdf#page=416 : inclusion stricte Datalog stratifié dans fixpoint sur structures générales; preuve par arbres de jeu seulement identifiée.
