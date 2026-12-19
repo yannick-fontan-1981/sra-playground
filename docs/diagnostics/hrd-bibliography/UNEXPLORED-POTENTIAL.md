@@ -1,0 +1,2 @@
+# Hypothèses
+Comparer mutations de code brut et mutations de contrats typés à budget égal. Tester transfert et diversité des variantes utiles, pas volume de code. Agents peuvent proposer, implémenter et chercher contre-exemples; avantage empirique non démontré. Explorer coopération des cinq principes, notamment généralisation suivie de spécialisation après contradiction.
