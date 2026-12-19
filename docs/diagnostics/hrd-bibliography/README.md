@@ -14,3 +14,6 @@ Distiller les principes humains en intelligence formelle puis en compositions GS
 
 ## R06b
 11 notices, 13 principes candidats, 4 sous-contrats démontrés mathématiquement (T01–03 et T04a), 0 principe complet, 0 banc natif. T04b allocation positionnelle bornée proposée, non qualifiée. Catalogue 443 et B103 non relus; aucun nouveau rapprochement exact.
+
+## R07b
+11 notices, 13 principes, 4 sous-contrats mathématiques, 0 principe complet, 0 banc natif. B103/B25-B26/B259/REPRISE-GSA lus directement; T04b non qualifié, correction du régime C et du budget. Revenir à la distillation causale R08.
