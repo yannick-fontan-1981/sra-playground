@@ -1,0 +1,2 @@
+# HRD-R02
+Reprendre docs/hrd-bibliography, vérifier tête et AGENTS.md. Lire R01. Maximum trois sources: Pólya How to Solve It, Newell/Simon Human Problem Solving, et une critique primaire AM/EURISKO. Distinguer heuristique normative, observation humaine et mécanisme machine. Approfondir P0001–5, ajouter seulement principes non redondants, formaliser et proposer mappings GSA avec coûts et contre-exemples. Documentation seule, push et vérification diff, aucun moteur/main/site. Bilan et prompt suivant.
