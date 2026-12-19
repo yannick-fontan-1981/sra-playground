@@ -16,3 +16,8 @@ P0004 affiné: correspondance relationnelle plutôt que simple apparence, préf�
 HRD-P0011 Cohérence systémique: préférer correspondances soutenues par relations de niveau supérieur (L7); préférence faillible.
 HRD-P0012 Induction comparative de schéma: extraire structure commune de plusieurs analogues alignés (L8); distinct de suppression de garde P0003.
 HRD-P0013 Projection analogique hypothétique: projeter relation non observée depuis source alignée, statut hypothèse jusqu'à validation (L7/L8, extension proposée).
+
+## R08
+HRD-P0014 Abduction: proposer une explication compatible sans la tenir pour vraie (L12).
+HRD-P0015 Intervention discriminante: choisir une action autorisée dont les prédictions divergent entre modèles (L13, dérivation HRD).
+HRD-P0016 Contrefactuel: modifier une condition dans un modèle en conservant le contexte exogène pertinent, recalculer les effets et comparer (L13/L14). Distinction entre modèle normatif et description cognitive.
