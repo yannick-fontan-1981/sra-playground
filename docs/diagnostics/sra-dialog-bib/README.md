@@ -47,3 +47,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D002b
 [Audit initial des interfaces et tests](D002b.md). Mode CLI et domaine interne confirmés statiquement ; reprendre D002c pour dépendances, règles et reproduction.
+
+## Reprise D002c
+[Dialogue et mémoire](D002c.md) : circuit Java et sorties de référence inspectés ; reprendre D002d pour productions, dépendances et exécution. Nouveau candidat smem-question-answering.
