@@ -55,3 +55,7 @@ Source secondaire de contrôle (non comptée comme nouvelle publication primaire
 
 ## R06b
 29. H. M. Sheffer, A Set of Five Independent Postulates for Boolean Algebras, with Application to Logical Constants, Transactions of the AMS 14(4), 481–488 (1913). https://www.jstor.org/stable/1988701 . Notice et extrait primaire §1 consultés via https://studyres.com/doc/3050193/sheffer-a-set-of ; preuve intégrale non relue. Iota et clones typés reportés, aucune nouvelle référence qualifiée sur ces sujets.
+
+## R06c
+30. R. Fagin, P. G. Kolaitis, R. J. Miller, L. Popa, Data exchange: semantics and query answering, TCS 336(1), 89–124 (2005), https://doi.org/10.1016/j.tcs.2004.10.033 . Résumé éditeur consulté seulement. Antériorité du cadre de solutions universelles; ne pas assimiler nulls à entiers.
+Piste primaire identifiée: Taming the Infinite Chase: Query Answering under Expressive Relational Constraints, KR 2008, https://cdn.aaai.org/KR/2008/KR08-008.pdf ; extrait p.70 consulté, métadonnées auteurs à vérifier avant inscription. Iota et clones multisortes non qualifiés dans ce lot.
