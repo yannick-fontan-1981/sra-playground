@@ -1,0 +1,2 @@
+# Mappings candidats
+P0001 E07 jointure préférence, C anti-jointure sur dominés clos. P0002/3 E07 manipule relations de clauses, C vérifie contre-exemples sur traces closes, S identifiants si besoin. P0004 E07 propage compatibilité, C élimine incompatibilités closes; génération des correspondances et recherche à expliciter. P0005 E07 réécrit représentations relationnelles, S versions, C filtres clos. Exécution des règles réifiées, scoring, choix d'expériences et orchestration ne sont pas gratuits; aucun compilateur ni preuve. Correspondances aux 443 non auditées.
