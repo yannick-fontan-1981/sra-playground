@@ -77,3 +77,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D005c
 [Mémoire cognitive et rapprochement GSA](D005c.md). Prochain lot D005d : ontologies, acquisition de concepts et interface mémoire-dialogue.
+
+## Reprise D005d
+[Formation de concepts et invention de prédicats](D005d.md). Reprendre D005e : FCA interactive, ILP et banc de transfert.
