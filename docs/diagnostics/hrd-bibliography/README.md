@@ -20,3 +20,6 @@ Distiller les principes humains en intelligence formelle puis en compositions GS
 
 ## R08
 14 notices, 16 principes candidats, 16 mappings proposés, 5 sous-contrats mathématiques dont T05, 0 principe complet, 0 banc natif. Peirce passage secondaire, Pearl extraits, Byrne résumé de revue; aucune lecture intégrale.
+
+## R09
+16 notices, 16 principes, 16 mappings proposés, 6 sous-contrats mathématiques (T06 ajouté), 0 principe complet, 0 banc natif. L15 résumé/extraits, L16 résumé. T06 conditionnel aux tables closes et comparaisons fournies.
