@@ -11,3 +11,6 @@ HRD-T01: E07 jointures/projection/union des violations; C anti-jointures stratif
 
 ## R05b
 T02 et T03 sont des sous-contrats E07 positifs sur entrées finies fournies. T01 utilise E07+C. S non requis ici. T03 n'énumère pas les bijections; un graphe produit peut soutenir des associations mutuellement exclusives. Génération de mappings complets à arité fixe, représentation des branches, coût et choix restent ouverts. Catalogue 443 et B103 non relus directement; aucun identifiant exact revendiqué.
+
+## R06b
+T04a E07 héritage sur arbre fourni, C via T01 après clôture. T04b candidat E07+S pour table arithmétique bornée, C après génération. S(h) seul collisionne pour deux extensions. Encodage positionnel exige chiffres distincts, ordre/numérotation fournis, budget suffisant; leur construction reste ouverte. Coût Add jusqu'à O(B²) tuples, codes exponentiels en profondeur. Ne pas confondre identité numérique et choix cognitif. B103 et registre 443 non relus directement, aucun identifiant exact revendiqué.
