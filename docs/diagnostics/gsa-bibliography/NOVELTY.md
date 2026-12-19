@@ -24,3 +24,6 @@ Antériorité de l'algèbre relationnelle avec point fixe et de la minimalité r
 
 ## R05b
 Antériorité de la minimalité relative QL confirmée par théorème 4.2. Alternative de croissance par arité identifiée; menace forte pour minimalité globale non contractualisée. Aucun contre-exemple à la nécessité relative de S sous arité fixe et sortie matérialisée. Originalité des 443 toujours indéterminée.
+
+## R05c
+Antériorité forte des extensions Datalog et points fixes; séparation Datalog stratifié/fixpoint confirmée par manuel, preuve primaire non relue. Originalité du triplet et des 443 indéterminée. Une revendication absolue de cardinalité minimale sans classe de primitives est mal définie; la nécessité relative demeure défendable.
