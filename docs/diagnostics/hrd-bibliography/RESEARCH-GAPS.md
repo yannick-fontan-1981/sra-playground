@@ -1,0 +1,2 @@
+# Lacunes
+Relire sections de résultats EURISKO et critiques indépendantes; vérifier cognition humaine via Pólya et Newell/Simon; audit des 443 et des interfaces SIC/BCA/Inner Voice; définir interprète de règles réifiées et coûts; qualifier contrats sur jeux inédits. Aucune nouveauté établie.
