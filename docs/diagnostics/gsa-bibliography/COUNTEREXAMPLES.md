@@ -41,3 +41,6 @@ Sur univers fini fourni U=D^k, N(R,Q)=U\(R∩Q). Alors complément N(R,R), inter
 
 ## R06c
 Deux règles A(x)→P(f(x)), B(x)→Q(f(x)) avec A(0),B(0) doivent produire P(1),Q(1) partageant la même adresse. Deux existentiels skolemises indépendamment peuvent produire f_A(0),f_B(0) distincts: jointure P(y),Q(y) échoue. Un chase à témoins frais n'est donc pas une traduction directe de S. Tester aussi entrée contenant 1 et génération depuis 0: identité obligatoire. G avec constructeur partagé et interprétation naturelle évite ces écarts. Non exécuté.
+
+## R06d
+Budget absolu b=3, entrée P(3), règle P(S(x))←P(x): GSA bloque immédiatement, même si zéro nouvelle adresse créée. Un budget de trois créations autorise P(4), donc non équivalent. Entrée P(0), Q(1), règle R(S(x))←P(x): jointure R(y),Q(y) doit réussir; terme libre f(0) distinct de constante 1 échoue sans encodage global. Ordonnancement: P(0)→Q(0)→R(0) et P(0)→P(S(0)); priorité aux règles sans fonctions retarde P(1) par rapport au tour synchrone. Bancs proposés non exécutés.
