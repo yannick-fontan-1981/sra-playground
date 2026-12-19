@@ -29,3 +29,6 @@ Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scie
 
 ## R06a — prompt autonome
 Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md, lis R05c. Maximum trois sources primaires sur algèbre universelle, clones de fonctions et bases minimales (Post, bases de connecteurs, combinateurs). Compare unité de primitive, composition, indépendance et minimalité relative/absolue; formalise objection du regroupement par tag. Ne confonds pas fonctions booléennes et capacités relationnelles. Documentation seule, push et vérification SHA/diff, aucun moteur/main/site. Bilan et prompt suivant.
+
+## R06b — prompt autonome
+Reprends yannick-fontan-1981/sra-playground sur docs/gsa-bibliography, base scientifique 55c886af56edeea7252b6321cb7f054182ea6287. Vérifie tête et AGENTS.md. Lis R06a. Maximum trois sources primaires: Sheffer 1913, une base à un combinateur (Iota ou autre source vérifiable), et une source d'algèbre universelle sur clones typés. Vérifie les conventions gratuites d'application et de composition, compare au cadre R06a, propose grammaire de primitives admissibles. Documentation seule, push et vérification SHA/diff; aucun moteur/main/site. Bilan et prompt suivant.
