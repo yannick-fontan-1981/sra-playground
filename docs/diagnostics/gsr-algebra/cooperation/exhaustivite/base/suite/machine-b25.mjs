@@ -30,7 +30,8 @@ for(const m of range(3))for(const n of range(3)){
   rules.push('Config t p '+l+' '+r+body,'Emit t o'+body)
 }
 const derive=program([rules],{successor:true})
-export function compileVM(run){
+export const machineLayers=[rules.slice()]
+export function prepareVM(run){
   const {start,table,alphabet}=description(run)
   const facts=Object.fromEntries(moves.map(m=>[m,[]]))
   facts.Tags=[['L0','L1','R0','R1']]
@@ -39,12 +40,18 @@ export function compileVM(run){
     assert([...left].length<=2&&[...right].length<=2)
     facts['M'+[...left].length+[...right].length].push([q,l,r,p,out,...left,...right])
   }
-  return (input,budget)=>{
+  return input=>{
     const data=[...input]
     assert(data.every(x=>alphabet.includes(x)))
     const ref=i=>i<data.length?['in',i]:['nil',0]
     const Input=[['nil',0,'_','nil',0],...data.map((x,i)=>['in',i,x,...ref(i+1)])]
-    const db=derive({...facts,Input,Start:[[0,start,'nil',0,...ref(0)]]},budget)
+    return {...facts,Input,Start:[[0,start,'nil',0,...ref(0)]]}
+  }
+}
+export function compileVM(run){
+  const prepare=prepareVM(run)
+  return (input,budget)=>{
+    const db=derive(prepare(input),budget)
     const history=db('Config').sort((a,b)=>a[0]-b[0])
     const stream=db('Emit').sort((a,b)=>a[0]-b[0])
     const [steps,terminal]=history.at(-1)

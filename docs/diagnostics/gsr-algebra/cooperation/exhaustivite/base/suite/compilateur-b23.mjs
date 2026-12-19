@@ -49,5 +49,5 @@ export function compile(formulas){
   }
   const outputs=formulas.map(emit)
   const run=program(layers)
-  return {arities,outputs,run,positiveRun:rails.compile(),alternate:withComparison(blocks)}
+  return {arities,outputs,run,layers,positiveLayers:[rails.rules],positiveRun:rails.compile(),alternate:withComparison(blocks)}
 }

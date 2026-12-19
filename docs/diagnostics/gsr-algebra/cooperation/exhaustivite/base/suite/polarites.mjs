@@ -33,5 +33,5 @@ export function dual(){
     emit(here,prev,'Succ prev '+p.x,fail)
     emit(call,here,'Last '+p.x)
   }
-  return {leaf,bar,compile:()=>program([rules])}
+  return {leaf,bar,rules,compile:()=>program([rules])}
 }
