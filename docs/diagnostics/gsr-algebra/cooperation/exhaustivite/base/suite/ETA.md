@@ -14,7 +14,7 @@ Il faut suivre séparément cinq obligations.
 2. La portée des 47 traductions historiques réévaluée dans ce cadre.
 3. La suffisance sur chaque contrat encore ouvert, avec construction uniforme, correction, complétude et terminaison exigée par ce contrat.
 4. Des témoins de nécessité à conventions constantes pour les générateurs conservés.
-5. L’exclusion des bases plus petites dans la classe retenue. Un test de retrait établit seulement l’irréductibilité si d’autres primitives sont admissibles.
+5. La comparaison aux bases plus petites dans la classe retenue, par exclusion ou contre-exemple. Un test de retrait établit seulement l’irréductibilité si d’autres primitives sont admissibles.
 
 Les 396 fiches initiales de B104 comprennent 163 contrats internes et 233 avec apports à spécifier. Les 69 profils regroupent des dépendances, ils ne sont pas 69 preuves suffisantes. Un contre-exemple à une représentation déclenche une révision et ne compte pas comme une traduction.
 
@@ -34,7 +34,7 @@ Les 396 fiches initiales de B104 comprennent 163 contrats internes et 233 avec a
 
 **0 prompt restant pour GT01.** Les cinq demandes ont validé 6, 11, 11, 11 et 8 traductions, sans réouverture. Le débit de ces relectures est distinct du débit des 38 demandes B104. Les 443 fiches sont couvertes dans leurs domaines documentés. Le contrôle de correspondance exacte conditionne désormais la reconnaissance de historicalScopeRechecked dans le bilan global. Toute réouverture doit être inscrite dans le registre GT01, avec son motif et son bilan.
 
-## B265 · Minimum par retrait acquis
+## B268 · Deux minima relatifs établis
 
 La [notation officielle](NOTATION-GSA.md) est **𝓖 = {D̥, G̥, N̥}**. Les identifiants E07, S et C restent ceux des données.
 
@@ -44,12 +44,14 @@ La [notation officielle](NOTATION-GSA.md) est **𝓖 = {D̥, G̥, N̥}**. Les id
 | Portée historique | 47 relectures GT01 | [B259](B259.md) |
 | Représentation commune | 443 contrats transportés | [B262](B262.md) |
 | Nécessité collective | Coût minimal 3 parmi les 8 parties de 𝓖 | [B263](B263.md), [B264](B264.md), [B265](B265.md) |
-| Autres primitives | Ouvert | B266 à B268 |
+| Autres primitives | Minimum 2 dans la classe étudiée. L’exclusion d’une base moins coûteuse est réfutée. | [B266](B266.md), [B267](B267.md), [B268](B268.md) |
 
-**Une demande pour le premier bilan des alternatives**, environ dix minutes si une demande prend dix minutes. Les deux premières étapes de la projection B259 ont chacune pris une demande. B266 doit fixer les concurrents et leur coût, B267 les comparer à entrées et sorties constantes, B268 établir la portée des résultats. Si un concurrent échappe aux bornes sans réduction complète, conserver la question ouverte et réestimer le travail selon cet obstacle.
+**0 demande restante pour le verdict B266.** Les trois demandes projetées depuis B259 ont traité la représentation commune, la nécessité par retrait et les autres primitives. La dernière a produit une base concurrente {D̥, H}. Le suivi rend `refuted-in-B266` pour la prétention de 𝓖 au minimum dans cette classe. Une liste vide d’obligations en attente n’indique donc pas que toutes les conjectures sont vraies.
 
-**Aucune date fiable pour une preuve de minimum indépendante du vocabulaire.** Autoriser une instruction paramétrée par le schéma à exécuter suffit à fausser un simple comptage des noms. La prochaine estimation devra préciser la classe de comparaison.
+**Minimum universel indépendant du coût** — aucune ETA définissable. Les mêmes contrats donnent trois parmi les sous-ensembles de 𝓖, deux dans la classe B266 et un si tout regroupement sous un nom est gratuit. Davantage de tests ne résoudront pas cette ambiguïté.
+
+**Prochaine question proposée** — une demande pour un premier audit du coût interne de H, de la clôture et des gardes (B269 à B271), soit environ dix minutes à dix minutes par demande. Cette estimation concerne l’audit, sans promesse de borne optimale dans un nouveau modèle. Conserver la notation et le moteur actuels pendant la comparaison.
 
 ## Registre
 
-Exécuter `node eta.mjs` et `node consolidation.mjs`. Pour B104 uniquement, ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. La relecture historique pointe vers B259 et la représentation vers B262. La nécessité pointe vers B265. Le certificat de B265 dépend de l’empreinte B261 et des sources de la preuve. Vérifier avec `node controle-bornes.mjs` avant de réestimer. Une modification des sources de B261 requiert une nouvelle revue.
+Exécuter `node eta.mjs` et `node consolidation.mjs`. Pour B104 uniquement, ajouter une seule ligne par demande à `suivi-prompts.json`, même sans fermeture. Indiquer `scope` GI ou GA selon le périmètre. Pour une demande mixte, choisir mixed, sans double comptage. Dans ce cas le calcul suspend les extrapolations par périmètre faute de ventilation fiable. Chaque clôture doit citer sa preuve relue. Les réouvertures diminuent le débit net. Les chemins et les identifiants sont contrôlés par le script, la validité mathématique exige une revue. La relecture historique pointe vers B259 et la représentation vers B262. La nécessité pointe vers B265. Le certificat de B265 dépend de l’empreinte B261 et des sources de la preuve. La réfutation pointe vers B268 via smallerAlternative. Vérifier avec `node controle-bornes.mjs` et `node controle-alternatives.mjs` avant de réestimer. Une modification des sources de B261 requiert une nouvelle revue.
