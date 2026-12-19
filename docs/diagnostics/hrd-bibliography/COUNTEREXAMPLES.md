@@ -1,0 +1,2 @@
+# Contre-exemples
+Priorité peut supprimer seule solution; spécialisation peut mémoriser couleur; généralisation peut supprimer garde nécessaire; analogie visuelle peut transférer loi fausse; mutation bien typée peut rester sémantiquement inutile. Ne pas confondre absence observée et absence certifiée.
