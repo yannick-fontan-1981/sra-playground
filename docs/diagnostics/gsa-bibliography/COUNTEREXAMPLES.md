@@ -38,3 +38,6 @@ Sur fonctions booléennes, {AND,NOT} est irréductible (AND seul monotone, NOT s
 
 ## R06b — NAND relationnel
 Sur univers fini fourni U=D^k, N(R,Q)=U\(R∩Q). Alors complément N(R,R), intersection N(N(R,Q),N(R,Q)), union N(N(R,R),N(Q,Q)). Ce générateur homogène combine non-monotonie et opérations booléennes sans dispatch. Il ne fournit ni projection inter-arité, ni récursion, ni création d'adresses; ne réfute donc pas seul le triplet. Si U est construit plutôt que fourni, compter son coût. Une classification par trois invariants ne prouve pas trois générateurs: une même opération peut violer plusieurs invariants.
+
+## R06c
+Deux règles A(x)→P(f(x)), B(x)→Q(f(x)) avec A(0),B(0) doivent produire P(1),Q(1) partageant la même adresse. Deux existentiels skolemises indépendamment peuvent produire f_A(0),f_B(0) distincts: jointure P(y),Q(y) échoue. Un chase à témoins frais n'est donc pas une traduction directe de S. Tester aussi entrée contenant 1 et génération depuis 0: identité obligatoire. G avec constructeur partagé et interprétation naturelle évite ces écarts. Non exécuté.
