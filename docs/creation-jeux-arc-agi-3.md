@@ -38,6 +38,7 @@ Pour chaque nouveau jeu, fixer les règles ci-dessous dans sa fiche avant de con
 
 ## 4. Fiches de jeu
 
+- [Dimensions VI — DIM6](../src/games/dim6/specification.md)
 - [Dimensions V — DIM5](../src/games/dim5/specification.md)
 - [Dimensions IV — DIM4](../src/games/dim4/specification.md)
 - [Dimensions III — DIM3](../src/games/dim3/specification.md)

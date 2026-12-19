@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DIM6 · Plaques & portes</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;--bg:#101419;--panel:#191f26;--line:#35414c;--text:#f1f4f6;--muted:#aebac7;--accent:#FFDC00;color:var(--text);background:var(--bg)}*{box-sizing:border-box}body{margin:0;min-height:100svh}button,select,input{font:inherit}button,select{min-height:43px;border:1px solid var(--line);background:#242927;color:var(--text);border-radius:8px;padding:9px 12px}button{cursor:pointer;transition:background .12s,border-color .12s}button:hover{background:#343d37;border-color:#889b8e}button:active{transform:translateY(1px)}button:disabled{opacity:.35;cursor:default;transform:none}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:4px}select{appearance:none;width:100%;padding-right:35px;background-image:linear-gradient(45deg,transparent 50%,#d7ded9 50%),linear-gradient(135deg,#d7ded9 50%,transparent 50%);background-size:5px 5px;background-repeat:no-repeat;background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px}.page{max-width:1180px;margin:auto;padding:22px 26px 26px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:19px}.brand{display:flex;gap:16px;align-items:center}.wordmark{font:850 32px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;margin:0;color:var(--accent)}.subtitle{margin:0;font-size:16px;color:var(--muted)}.tag{font:500 14px/1.3 ui-monospace,monospace;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:22px;align-items:start}.board-panel{background:#080b10;border:1px solid var(--line);border-radius:12px;overflow:hidden}.board-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);background:#1a222a}.board-heading h2{font-size:19px;font-weight:650;margin:0;line-height:1.35}.level-count{font:500 15px ui-monospace,monospace;color:var(--accent);white-space:nowrap}.canvas-wrap{padding:12px;display:grid;place-items:center}.main-canvas{display:block;background:#000;width:min(100%,640px);height:auto;aspect-ratio:1;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;outline:none}.board-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 17px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}.board-foot strong{font-weight:600;color:var(--text)}.metrics{display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.mode{font:500 14px ui-monospace,monospace;color:#c6d0c7}.sidebar{display:flex;flex-direction:column;gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.card h3{font-size:16px;margin:0 0 12px;font-weight:600}.card p{font-size:15px;line-height:1.6;color:#bdc8bf;margin:9px 0 0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.card-head h3{margin:0}.cursor-index{font:14px ui-monospace,monospace;color:var(--muted)}.cursor-list{display:flex;gap:9px;flex-wrap:wrap}.cursor-button{flex:0 0 44px;width:44px;height:44px;padding:8px;background:#0f1210;position:relative}.cursor-button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}.cursor-button i{display:block;width:100%;height:100%;background:var(--cursor-color);clip-path:polygon(20% 0,80% 0,80% 20%,100% 20%,100% 80%,80% 80%,80% 100%,20% 100%,20% 80%,0 80%,0 20%,20% 20%)}.cursor-button.done:after{content:"";width:6px;height:6px;background:#fff;position:absolute;top:18px;left:18px}.cursor-target{font-size:14px;color:var(--muted);min-height:19px;margin:11px 0 0}.role-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.role-title{display:block;font-size:14px;color:var(--muted)}.role-swatches{height:14px;display:flex;overflow:hidden;margin-top:5px;border-radius:2px}.role-swatches i{flex:1}.role-floor{flex-direction:column}.dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:15px auto 10px}.dpad button{min-height:43px;padding:8px 3px;font-size:14px}.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.primary{background:var(--accent);color:#172015;border-color:var(--accent);font-weight:650}.primary:hover{background:#edf6bd;border-color:#edf6bd}.full{width:100%}.button-row{display:flex;gap:8px;margin-top:9px}.button-row>*{flex:1;font-size:15px}.key-help{font-size:14px;line-height:1.7;color:var(--muted);margin-top:13px}kbd{font:13px ui-monospace,monospace;border:1px solid #546257;background:#262e28;padding:2px 4px;border-radius:4px;white-space:nowrap}.goals{display:flex;flex-direction:column;gap:9px;margin:0 0 12px}.goal-line{display:flex;align-items:center;gap:9px;font-size:15px}.goal-icon{image-rendering:pixelated;image-rendering:crisp-edges;width:25px;height:25px;flex-shrink:0}.goal-count{margin-left:auto;font:600 16px ui-monospace,monospace;color:var(--accent)}.brief{border-top:1px solid var(--line);padding-top:11px}.card .brief{font-size:15px;margin-top:0}.card .level-problem{font-weight:650;color:var(--accent);margin:0 0 10px;line-height:1.4}.link-button{min-height:36px;border:0;background:transparent;padding:8px 0 0;color:#cbdba1;text-align:left;font-size:14px}.link-button:hover{background:none;border:0;color:#f0ffd2}.hint{padding:11px;border-left:2px solid var(--accent);background:#232a21;font-size:15px;line-height:1.55;color:#d4dfd0;margin-top:10px}.notice{margin:12px 0 0;background:#28351e;border:1px solid #8aab62;border-radius:8px;padding:14px}.notice h3{font-size:18px;margin:0 0 7px;color:#efffd9}.notice p{font-size:15px;line-height:1.5;margin:0 0 11px;color:#d6e2c9}.notice button{font-size:15px}.level-card h3{margin-bottom:10px}details.card{padding:0}summary{padding:15px 16px;cursor:pointer;font-size:15px;font-weight:600;list-style-position:inside}details .inside{padding:0 16px 16px}details p{font-size:15px;line-height:1.6;margin:0 0 11px;color:#bdc8bf}.rule-em{color:#ecf1e8}.seed-row{display:flex;gap:7px;margin:9px 0}.seed-row input{font:14px ui-monospace,monospace;background:#101611;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:9px;min-width:0;width:100%}.settings-label{font-size:14px;color:var(--muted)}.support-card p{font-size:15px}.support-status{color:var(--accent)!important;font-weight:550}.support-status:empty{display:none}.support-rule{padding-top:10px;border-top:1px solid var(--line)}.status{font-size:14px;min-height:20px;line-height:1.4;color:#cfdfbd}.footer{font-size:14px;color:#93a198;display:flex;justify-content:space-between;gap:16px;margin-top:17px}.balance-list{display:grid;gap:10px;margin-bottom:12px}.balance-row{display:grid;grid-template-columns:14px 1fr;gap:9px;align-items:start;font-size:14px;line-height:1.5}.balance-row i{display:block;width:13px;height:13px;margin-top:4px}.balance-row strong{color:var(--text);font-weight:600}.balance-row span{color:var(--muted)}.balance-note{font-size:14px!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:940px){.page{padding:18px}.layout{grid-template-columns:minmax(0,1fr) 282px;gap:16px}.card{padding:14px}.canvas-wrap{padding:8px}.board-heading{padding:13px}.board-heading h2{font-size:17px}.metrics{gap:8px}.board-foot{padding:11px;font-size:14px}}@media(max-width:700px){.page{padding:14px 11px 24px}.masthead{margin-bottom:14px}.wordmark{font-size:27px}.brand{gap:11px}.subtitle{font-size:14px;max-width:150px}.tag{font-size:14px}.layout{display:flex;flex-direction:column;gap:13px}.board-panel,.sidebar{width:100%}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:11px}.controls-card,.level-card,.sidebar details,.status{grid-column:1/-1}.goals-card,.support-card{grid-column:1/-1}.controls-body{display:grid;grid-template-columns:1fr 1fr;gap:15px}.dpad{margin:0 auto 9px}.key-help{margin-top:10px}.board-heading h2{font-size:17px}.board-foot{flex-wrap:wrap}.footer{display:block;line-height:1.7}.footer span{display:block}.card p{font-size:15px}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+.lesson{display:flex;align-items:flex-start;gap:12px;padding:15px 18px;background:#222a20;border-bottom:1px solid #53623b}.lesson-number{font:700 18px ui-monospace,monospace;display:grid;place-items:center;width:31px;height:31px;flex-shrink:0;background:var(--accent);color:#172015;border-radius:5px}.lesson h3{font-size:16px;margin:0 0 5px;color:#f4f8e6}.lesson p{font-size:15px;line-height:1.5;margin:0;color:#d2ddc4}.ability-row{display:flex;gap:9px;align-items:center;margin:0 0 13px}.ability{font:700 12px/1 ui-monospace,monospace;letter-spacing:.06em;background:#30382a;border:1px solid #687d46;color:#edffb3;padding:7px 8px;border-radius:5px}.ability-row>span:last-child{font-size:13px;line-height:1.35;color:var(--muted)}.legend-reading{display:flex;gap:12px;align-items:center;margin:0 0 15px;padding:10px;background:#0c1015;border-radius:6px}.legend-reading canvas{image-rendering:pixelated;width:72px;height:48px;flex-shrink:0}.legend-reading p{font-size:13px;line-height:1.5;margin:0}.portal-intro{display:flex;align-items:center;gap:13px}.portal-intro canvas{width:49px;height:49px;flex-shrink:0;image-rendering:pixelated}.portal-intro p{margin:0;font-size:14px}.portal-count{font-size:13px!important;color:var(--muted)!important}.goal-icon{width:28px;height:28px}.board-foot{align-items:flex-start}.metrics{gap:6px 13px;font-size:13px;justify-content:flex-end}.footer>span{display:inline}.cursor-button .mode-mark{position:absolute;bottom:0;right:2px;color:#fff;font:700 11px ui-monospace,monospace;text-shadow:1px 1px #000}.cursor-button.done:after{top:16px}.hint{background:#222a23}.key-help{font-size:13px}.glyph-legend{display:grid;grid-template-columns:42px 1fr;gap:8px 10px;align-items:center;margin-top:4px}.glyph-legend canvas{width:42px;height:42px;image-rendering:pixelated;background:#000}.glyph-legend p{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}.plate-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}.plate-row{display:flex;align-items:center;gap:8px;font-size:14px}.plate-row .swatch{width:14px;height:14px;display:block;flex:0 0 14px}.plate-row b{margin-left:auto;font:600 14px ui-monospace,monospace;color:var(--accent)}@media(max-width:700px){.portal-card{grid-column:1/-1}.lesson{padding:13px}.footer>span{display:block}.metrics{justify-content:flex-start}.board-foot{gap:8px}.legend-reading{max-width:360px}.ability-row{margin-bottom:9px}}
+</style>
+</head>
+<body>
+<main class="page">
+ <header class="masthead"><div class="brand"><h1 class="wordmark">DIM6</h1><p class="subtitle">Plaques & portes</p></div><span class="tag">DÉMO 01 · DIMENSIONS & SERRURES</span></header>
+ <div class="layout">
+  <section class="board-panel" aria-label="Plateau DIM6">
+   <div class="board-heading"><h2 id="level-title">Le poids de l’autre</h2><span class="level-count" id="level-count">1 / 6</span></div>
+   <div class="lesson" id="lesson" hidden><span class="lesson-number" id="lesson-number">01</span><div><h3 id="lesson-title"></h3><p id="lesson-text"></p></div></div>
+   <div class="canvas-wrap"><canvas class="main-canvas" id="board" width="64" height="64" tabindex="0" aria-label="Plateau DIM6. Flèches pour déplacer le curseur, Espace pour changer de dimension. Cliquez un curseur ou sa légende pour le sélectionner."></canvas></div>
+   <div class="board-foot"><span class="mode" id="mode-badge">CAMPAGNE</span><div class="metrics"><span><strong id="pushes">0</strong> <span id="pushes-word">poussées</span></span><span><strong id="pulls">0</strong> <span id="pulls-word">tractions</span></span><span><strong id="locks">0/0</strong> <span id="locks-word">serrures</span></span><span><strong id="moves">0</strong> <span id="moves-word">actions</span></span><span id="progress-label">0 / 6 salles</span></div></div>
+  </section>
+  <aside class="sidebar" aria-label="Commandes et objectifs">
+   <section class="card controls-card">
+    <div class="card-head"><h3>Dimension active</h3><span class="cursor-index" id="cursor-index"></span></div>
+    <div class="ability-row"><span class="ability" id="ability">TRACTEUR</span><span id="ability-note"></span></div>
+    <div class="legend-reading"><canvas id="active-legend" width="12" height="8" aria-label="Légende du curseur sélectionné"></canvas><p id="legend-explanation"></p></div>
+    <div class="controls-body"><div><div class="cursor-list" id="cursor-list"></div><p class="cursor-target" id="cursor-target"></p><div class="role-row"><div><span class="role-title">Murs</span><div class="role-swatches" id="wall-colors"></div></div><div><span class="role-title">Sols</span><div class="role-swatches role-floor" id="floor-colors"></div></div><div><span class="role-title">Caisses</span><div class="role-swatches" id="crate-colors"></div></div></div></div>
+    <div><div class="dpad" role="group" aria-label="Déplacement"><button class="up" data-action="1">Haut</button><button class="left" data-action="3">Gauche</button><button class="down" data-action="2">Bas</button><button class="right" data-action="4">Droite</button></div><button class="full primary" id="cycle">Changer de dimension</button></div></div>
+    <div class="button-row"><button id="undo" disabled>Annuler</button><button id="reset">Recommencer</button></div>
+    <div class="key-help"><kbd>Flèches</kbd> déplacer · <kbd>Espace</kbd> changer<br><kbd>Z</kbd> annuler · <kbd>R</kbd> recommencer</div>
+    <div class="notice" id="win" hidden aria-live="polite"><h3 id="win-title">Salle rangée</h3><p id="win-detail"></p><button class="primary full" id="win-next">Niveau suivant</button><button class="link-button" id="win-restart">Reprendre la campagne</button></div>
+   </section>
+   <section class="card goals-card"><h3>À mettre en place</h3><div class="goals"><div class="goal-line"><canvas class="goal-icon" id="crate-goal-icon" width="7" height="7" aria-hidden="true"></canvas><span>Caisses · X encadré</span><span class="goal-count" id="crate-goals">0 / 0</span></div><div class="goal-line"><canvas class="goal-icon" id="cursor-goal-icon" width="7" height="7" aria-hidden="true"></canvas><span>Curseurs · X simple</span><span class="goal-count" id="cursor-goals">0 / 0</span></div></div><p class="level-problem" id="level-problem"></p><p class="brief" id="level-brief"></p><button class="link-button" id="hint-toggle" aria-expanded="false" aria-controls="hint">Un indice</button><div class="hint" id="hint" hidden></div></section>
+   <section class="card portal-card"><h3>Plaques et portes</h3><div class="glyph-legend"><canvas id="icon-plate" width="7" height="7"></canvas><p>Plaque. Le cadre a la couleur de la serrure, le centre est blanc, le pourtour est le sol.</p><canvas id="icon-closed" width="7" height="7"></canvas><p>Porte fermée. Elle bloque tout le monde, même un sol compatible.</p><canvas id="icon-open" width="7" height="7"></canvas><p>Porte ouverte. Seule une dimension dont c’est le sol peut passer.</p></div><div class="plate-list" id="plate-list"></div></section>
+   <section class="card support-card"><h3>Un curseur peut devenir un sol</h3><p id="body-floor-summary"></p><p class="support-status" id="support-status"></p><p class="support-rule">Chaque dimension a ses propres couleurs de sol. Place un autre curseur pour créer un passage ou te tenir derrière une caisse.</p></section>
+
+   <section class="card level-card"><h3><label for="level-select">Choisir une salle</label></h3><select id="level-select" aria-label="Choisir un niveau"></select><button class="link-button" id="restart">Reprendre au niveau 1</button></section>
+   <details class="card balance-card"><summary>Répartition de la salle</summary><div class="inside"><div id="balance-list" class="balance-list"></div><p id="balance-summary"></p><p class="balance-note">Sols au départ : cases visibles, puis surface totale avec le sol sous les caisses de ce curseur. Les deux écarts restent limités à deux cases.</p></div></details>
+   <details class="card" id="rules"><summary>Les règles de DIM6</summary><div class="inside"><p><strong class="rule-em">Curseur au centre : il pousse. Curseur à droite : il tire.</strong> La caisse occupe l’autre emplacement. Le point blanc indique toujours le curseur sélectionné ; les sols sont sous les deux cases. À gauche, les couleurs de mur.</p><p>Pour <strong>tirer</strong>, place la caisse derrière toi puis recule sur un sol compatible : elle prend la case que tu quittes. Déplace-toi de côté pour la lâcher. Un tracteur ne pousse pas. Une caisse bloquée bloque aussi le mouvement qui devait l’entraîner.</p><p>Pour <strong>pousser</strong>, avance contre une seule caisse, avec une case libre compatible derrière elle. Un pousseur ne tire pas. Préserve les accès avant de ranger.</p><p><strong>Plaques et portes.</strong> Une plaque est appuyée quand un curseur ou une caisse l’occupe. S’il existe plusieurs plaques de la même couleur, elles doivent toutes l’être en même temps. Alors toutes les portes de cette couleur s’ouvrent ensemble, et se referment ensemble dès qu’une plaque se libère. Une couleur sans plaque reste fermée. Deux couleurs ne se mélangent pas.</p><p>La porte est jugée <strong class="rule-em">après le pas</strong>. Quitter soi-même la dernière plaque ne permet pas d’entrer dans la porte : elle est déjà fermée à l’arrivée. Une caisse, ou une autre plaque déjà tenue, doit rester en place. Une porte ouverte découvre le sol de sa case : seule une dimension pour qui cette couleur est un sol peut la franchir. Une porte fermée bloque aussi la poussée et la traction.</p><p>Les <strong>X encadrés</strong> demandent une caisse de même couleur ; les <strong>X simples</strong>, le curseur de même couleur. Toutes les cibles doivent être remplies en même temps. Les autres éléments n’ont pas de position finale imposée. Les portes n’ont pas besoin de rester ouvertes.</p><p><strong>Aucun sol commun.</strong> Une couleur peut être un mur, une caisse ou un curseur dans une dimension, et un sol dans une autre. Les listes de sols ne se recoupent jamais. Le noir et les couleurs non associées bloquent. Chaque curseur a au moins deux caisses. Les surfaces de sol, visibles puis avec le sol sous les caisses, diffèrent d’au plus deux cases.</p><p><strong>Des appuis vivants.</strong> Si la couleur d’un autre curseur figure dans tes sols, tu peux monter dessus ou y placer une caisse. Le porteur attend d’être déchargé avant de repartir. Deux couches au maximum ; pas de chaîne de porteurs. Un appui posé sur une plaque l’enfonce.</p><p>Un carré blanc de 3 × 3 au centre signale une caisse sur sa cible. La légende clignote en blanc sur le rôle utilisé : sol pour marcher, caisse pour manipuler, mur pour une collision. <strong>Z</strong> annule toute une action.</p></div></details>
+   <details class="card"><summary>Réglages de la démo</summary><div class="inside"><label class="settings-label" for="seed">Graine des couleurs</label><div class="seed-row"><input id="seed" type="text" maxlength="32" spellcheck="false"><button id="apply-seed">Appliquer</button></div><button class="full" id="recolor">Nouvelles couleurs</button><p>La palette ARC reste fixe ; seules les associations changent.</p><label class="settings-label"><input id="motion" type="checkbox" checked> Animations rapides</label><button class="link-button full" id="export">Exporter mon parcours</button></div></details>
+   <div id="status" class="status" role="status" aria-live="polite"></div>
+  </aside>
+ </div>
+ <footer class="footer"><span>Cellules 7 × 7 · Palette ARC · <span id="footer-levels">6 salles</span></span><span>HTML autonome · fonctionne hors ligne</span></footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const {GRID,TOKENS,BLACK,WHITE,tokenToIndex,makePalette,makeColorMap,render,PLATE,DOOR_CLOSED,DOOR_OPEN}=(()=>{
+/** DIM6 native ARC frame. The browser scales this indexed image without smoothing. */
+const GRID=Object.freeze({width:7,height:9,cell:7,x:14,y:1});
+const TOKENS='123456789ABCDE';
+const BLACK=5;
+const WHITE=0;
+const PALETTE=Object.freeze(['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC','#F93C31','#1E93FF','#88D8F1','#FFDC00','#FF851B','#921231','#4FCC30','#A356D6']);
+const COLOR_INDICES=Object.freeze([1,2,3,4,6,7,8,9,10,11,12,13,14,15]);
+const makePalette=()=>[...PALETTE];
+function makeColorMap(seed=1) {
+  let s=2166136261;
+  for(const c of String(seed))s=Math.imul(s^c.charCodeAt(0),16777619)>>>0;
+  const random=()=>{s+=0x6D2B79F5;let n=s;n=Math.imul(n^(n>>>15),n|1);n^=n+Math.imul(n^(n>>>7),n|61);return((n^(n>>>14))>>>0)/4294967296;};
+  const colors=[...COLOR_INDICES];
+  for(let i=colors.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[colors[i],colors[j]]=[colors[j],colors[i]];}
+  return Object.fromEntries([...TOKENS].map((token,i)=>[token,colors[i]]));
+}
+const DEFAULT_COLOR_MAP=Object.freeze(makeColorMap(1));
+const tokenToIndex=(token,colorMap=DEFAULT_COLOR_MAP)=>token==='.'?BLACK:token==='W'?WHITE:colorMap[token];
+const dot=(frame,x,y,c)=>{if(x>=0&&x<64&&y>=0&&y<64)frame[y][x]=c;};
+function box(frame,x,y,w,h,c){for(let j=0;j<h;j++)for(let i=0;i<w;i++)dot(frame,x+i,y+j,c);}
+function swatch(frame,x,y,w,h,colors,axis,colorMap) {
+  colors.forEach((c,i)=>axis==='horizontal'
+    ?box(frame,x,y+i*h/colors.length,w,h/colors.length,tokenToIndex(c,colorMap))
+    :box(frame,x+i*w/colors.length,y,w/colors.length,h,tokenToIndex(c,colorMap)));
+}
+const same=(p,x,y)=>p&&p[0]===x&&p[1]===y;
+const px=x=>GRID.x+x*GRID.cell;
+const py=y=>GRID.y+y*GRID.cell;
+function crateGlyph(frame,x,y,color) {
+  box(frame,x,y,7,7,color);
+  // Four clear notches distinguish cargo from a flat color region.
+  for(const [i,j]of[[1,1],[4,1],[1,4],[4,4]])box(frame,x+i,y+j,2,2,BLACK);
+  dot(frame,x+3,y+3,color);
+}
+function cursorTarget(frame,x,y,color) {
+  box(frame,x,y,7,7,WHITE);
+  for(let i=0;i<7;i++){dot(frame,x+i,y+i,color);dot(frame,x+i,y+6-i,color);}
+}
+function crateTarget(frame,x,y,color) {
+  box(frame,x,y,7,7,color);
+  box(frame,x+1,y+1,5,5,WHITE);
+  for(let i=0;i<5;i++){dot(frame,x+1+i,y+1+i,color);dot(frame,x+1+i,y+5-i,color);}
+}
+function actorGlyph(frame,x,y,color) {
+  box(frame,x+1,y,5,7,color);
+  box(frame,x,y+1,7,5,color);
+}
+function supportRim(frame,x,y,color) {
+  actorGlyph(frame,x,y,color);box(frame,x+1,y+1,5,5,BLACK);
+}
+function passengerGlyph(frame,x,y,color) {
+  box(frame,x+2,y+1,3,5,color);box(frame,x+1,y+2,5,3,color);
+}
+/** Exact user sprite: floor rim, white 5x5 rim, black 3x3 well. */
+function portalGlyph(frame,x,y,floor,pulse=false) {
+  box(frame,x,y,7,7,floor);box(frame,x+1,y+1,5,5,WHITE);box(frame,x+2,y+2,3,3,pulse?WHITE:BLACK);
+}
+const PLATE=['SSSSSSS','SPPPPPS','SPWWWPS','SPWWWPS','SPWWWPS','SPPPPPS','SSSSSSS'];
+const DOOR_CLOSED=['PPPPPPP','PPPSSSP','PPPPSSP','PSPPPSP','PSSPPPP','PSSSPPP','PPPPPPP'];
+const DOOR_OPEN=['PPPPPPP','PSSSSSP','PSSSSSP','PSSSSSP','PSSSSSP','PSSSSSP','PPPPPPP'];
+function colorOpen(state,level,color){
+  const plates=(level.plates??[]).filter(p=>p.color===color);
+  return plates.length>0&&plates.every(p=>state.actors.some(a=>a.x===p.x&&a.y===p.y)||state.tiles[p.y][p.x].under.length>0);
+}
+function stampGlyph(frame,gx,gy,rows,floorToken,paintToken,colorMap,onlyPaint){
+  const x0=px(gx),y0=py(gy);
+  for(let j=0;j<7;j++)for(let i=0;i<7;i++){
+    const ch=rows[j][i];
+    if(onlyPaint&&ch!=='P')continue;
+    dot(frame,x0+i,y0+j,tokenToIndex(ch==='S'?floorToken:ch==='P'?paintToken:'W',colorMap));
+  }
+}
+
+function render(state,level,options={}) {
+  const frame=Array.from({length:64},()=>Array(64).fill(BLACK));
+  const colorMap=options.colorMap??DEFAULT_COLOR_MAP,index=token=>tokenToIndex(token,colorMap);
+  const selectedId=options.selectedId??state.selectedId;
+  const selected=level.cursors.find(c=>c.id===selectedId);
+  const motion=options.motion,push=motion?.cargo??motion?.push;
+  const shownTile=(x,y)=>push&&same(push.from,x,y)?push.revealed:state.tiles[y][x];
+  for(let y=0;y<GRID.height;y++)for(let x=0;x<GRID.width;x++) {
+    const tile=shownTile(x,y);
+    if(selected?.crate.includes(tile.color))crateGlyph(frame,px(x),py(y),index(tile.color));
+    else box(frame,px(x),py(y),7,7,index(tile.color));
+    if((level.portals??[]).some(p=>same(p,x,y))&&tile.under.length===0)portalGlyph(frame,px(x),py(y),index(level.grid[y][x]));
+  }
+  for(const plate of level.plates??[]){
+    const cargo=shownTile(plate.x,plate.y).under.length>0;
+    stampGlyph(frame,plate.x,plate.y,PLATE,level.grid[plate.y][plate.x],plate.color,colorMap,cargo);
+  }
+  for(const door of level.doors??[]){
+    const cargo=shownTile(door.x,door.y).under.length>0;
+    stampGlyph(frame,door.x,door.y,colorOpen(state,level,door.color)?DOOR_OPEN:DOOR_CLOSED,level.grid[door.y][door.x],door.color,colorMap,cargo);
+  }
+  for(const cursor of level.cursors) {
+    if(!cursor.target)continue;
+    const[x,y]=cursor.target;
+    if(shownTile(x,y).under.length===0)cursorTarget(frame,px(x),py(y),index(cursor.color));
+  }
+  for(const target of level.crateTargets??[]) {
+    const {x,y,color}=target,tile=shownTile(x,y);
+    if(tile.under.length===0)crateTarget(frame,px(x),py(y),index(color));
+    else if(tile.color===color&&!state.actors.some(a=>a.x===x&&a.y===y&&a.id!==tile.supportId))box(frame,px(x)+2,py(y)+2,3,3,WHITE);
+  }
+  const movingId=motion?.actorId;
+  const drawArrival=(actor,x,y,moves=false)=>{
+    const rule=level.cursors.find(c=>c.id===actor.id);
+    const arrived=moves?motion.offset===7&&same(rule.target,actor.x+motion.dx,actor.y+motion.dy):same(rule.target,actor.x,actor.y);
+    if(arrived)for(const[i,j]of[[0,0],[6,0],[0,6],[6,6]])dot(frame,x+i,y+j,WHITE);
+  };
+  // First draw stationary carriers. The rim remains in the carrier's color.
+  for(const actor of state.actors) {
+    if(actor.id===movingId||actor.supportId)continue;
+    const rule=level.cursors.find(c=>c.id===actor.id),x=px(actor.x),y=py(actor.y);
+    const passenger=state.actors.find(a=>a.supportId===actor.id&&a.id!==movingId),tile=shownTile(actor.x,actor.y);
+    const cargo=tile.supportId===actor.id;
+    if(passenger||cargo)supportRim(frame,x,y,index(rule.color));else actorGlyph(frame,x,y,index(rule.color));
+    if(cargo) {
+      box(frame,x+1,y+1,5,5,index(tile.color));box(frame,x+2,y+2,3,3,BLACK);dot(frame,x+3,y+3,index(tile.color));
+      if((level.crateTargets??[]).some(t=>t.x===actor.x&&t.y===actor.y&&t.color===tile.color))box(frame,x+2,y+2,3,3,WHITE);
+    }
+    drawArrival(actor,x,y);
+    if(actor.id===selectedId)dot(frame,x+(passenger||cargo?0:3),y+3,WHITE);
+  }
+  // A carried cursor occupies the inset. Never obscure both cursor colors.
+  for(const actor of state.actors) {
+    if(!actor.supportId||actor.id===movingId)continue;
+    const rule=level.cursors.find(c=>c.id===actor.id),x=px(actor.x),y=py(actor.y);
+    passengerGlyph(frame,x,y,index(rule.color));drawArrival(actor,x,y);
+    if(actor.id===selectedId)dot(frame,x+3,y+3,WHITE);
+  }
+  if(push)crateGlyph(frame,px(push.from[0])+motion.dx*motion.offset,py(push.from[1])+motion.dy*motion.offset,index(push.color));
+  if(motion) {
+    const actor=state.actors.find(a=>a.id===movingId),rule=level.cursors.find(c=>c.id===movingId);
+    const x=px(actor.x)+motion.dx*motion.offset,y=py(actor.y)+motion.dy*motion.offset;
+    const inset=(motion.fromSupportId&&motion.offset<=2)||(motion.toSupportId&&motion.offset>=5);
+    if(inset)passengerGlyph(frame,x,y,index(rule.color));else actorGlyph(frame,x,y,index(rule.color));
+    drawArrival(actor,x,y,true);if(actor.id===selectedId)dot(frame,x+3,y+3,WHITE);
+  }
+  if(options.portalEffect) {
+    const phase=options.portalEffect;
+    for(const [gx,gy]of level.portals??[]) {
+      const x=px(gx),y=py(gy);portalGlyph(frame,x,y,index(level.grid[gy][gx]),phase==='pulse');
+      if(phase==='pulse')continue;
+      const tile=state.tiles[gy][gx],bodies=state.actors.filter(a=>a.x===gx&&a.y===gy),size=phase==='contract'?3:5,offset=(7-size)/2;
+      if(tile.under.length) {box(frame,x+offset,y+offset,size,size,index(tile.color));dot(frame,x+3,y+3,BLACK);}
+      if(bodies.length) {
+        const base=bodies.find(a=>!a.supportId)??bodies[0],passenger=bodies.find(a=>a.supportId),rule=level.cursors.find(c=>c.id===base.id);
+        box(frame,x+offset,y+offset,size,size,index(rule.color));
+        if(passenger)box(frame,x+3,y+2,1,3,index(level.cursors.find(c=>c.id===passenger.id).color));
+        else if(tile.supportId)dot(frame,x+3,y+3,index(tile.color));
+        if(bodies.some(a=>a.id===selectedId))dot(frame,x+3,y+3,WHITE);
+      }
+    }
+  }
+  level.cursors.forEach((c,i)=>{
+    const y=1+9*i;
+    const colors=role=>{
+      const values=c[role],flash=options.legendFlash;
+      if(!flash||flash.actorId!==c.id||flash.role!==role)return values;
+      return flash.color&&values.includes(flash.color)?values.map(color=>color===flash.color?'W':color):values.map(()=>'W');
+    };
+    swatch(frame,0,y,4,8,colors('wall'),'vertical',colorMap);
+    const cursorX=c.mode==='pull'?8:4,crateX=c.mode==='pull'?4:8;
+    box(frame,cursorX,y,4,4,index(c.color));
+    swatch(frame,crateX,y,4,4,colors('crate'),'vertical',colorMap);
+    swatch(frame,4,y+4,8,4,colors('floor'),'horizontal',colorMap);
+    if(c.id===selectedId){dot(frame,cursorX+1,y+1,WHITE);dot(frame,cursorX+1,y-1,WHITE);dot(frame,cursorX+2,y-1,WHITE);}
+  });
+  const completed=new Set(options.completed??[]),count=options.levelCount??8,y0=count>8?46:47;
+  for(let i=0;i<count;i++) {
+    box(frame,2,y0+i*2,9,1,completed.has(i)?14:3);
+    if(i===options.levelIndex&&!completed.has(i))dot(frame,1,y0+i*2,WHITE);
+  }
+  for(const[x,y]of options.flash??[])if(x>=0&&x<GRID.width&&y>=0&&y<GRID.height)box(frame,px(x),py(y),7,7,WHITE);
+  if(options.flashSelection&&selected){const i=level.cursors.indexOf(selected);box(frame,selected.mode==='pull'?8:4,1+9*i,4,4,WHITE);}
+  return frame;
+}
+
+return {GRID,TOKENS,BLACK,WHITE,tokenToIndex,makePalette,makeColorMap,render,PLATE,DOOR_CLOSED,DOOR_OPEN};
+})();
+const {DIM6Game,layoutStats,transition,initialState,isSolved,goalStatus,colorOpen}=(()=>{
+
+const DIRECTIONS=Object.freeze({N:[0,-1],S:[0,1],W:[-1,0],E:[1,0]});
+const copy=value=>structuredClone(value);
+const inBounds=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<GRID.width&&y>=0&&y<GRID.height;
+const validToken=token=>typeof token==='string'&&token.length===1&&(TOKENS.includes(token)||token==='.');
+const same=(point,x,y)=>Array.isArray(point)&&point[0]===x&&point[1]===y;
+/** Initial geometry, measured before any crate or supporting cursor moves. */
+function layoutStats(level) {
+  const cargoCells=new Set(),usableCells=new Set();
+  const cursors=level.cursors.map(rule=>{
+    let floorVisible=0,coveredFloor=0,crateCount=0,invalidUnderlays=0;
+    for(let y=0;y<GRID.height;y++)for(let x=0;x<GRID.width;x++){
+      const color=level.grid[y][x],key=x+','+y,value=level.underlays?.[key];
+      const under=value===undefined?[]:Array.isArray(value)?value:[value];
+      if(rule.floor.includes(color)){floorVisible++;usableCells.add(key);}
+      if(rule.crate.includes(color)&&under.length){
+        crateCount++;cargoCells.add(key);usableCells.add(key);
+        if(rule.floor.includes(under[0]))coveredFloor++;else invalidUnderlays++;
+      }
+    }
+    return {id:rule.id,color:rule.color,floorVisible,floorArea:floorVisible+coveredFloor,coveredFloor,crateCount,invalidUnderlays,
+      crateGoalCount:(level.crateTargets??[]).filter(t=>rule.crate.includes(t.color)).length};
+  });
+  const spread=key=>Math.max(...cursors.map(c=>c[key]))-Math.min(...cursors.map(c=>c[key]));
+  const occupied=new Set([...cargoCells,...level.cursors.map(c=>c.x+','+c.y)]);
+  return {cursors,floorSpread:spread('floorArea'),visibleFloorSpread:spread('floorVisible'),
+    crateTotal:cargoCells.size,cursorCount:cursors.length,usableCells:usableCells.size,
+    occupiedCells:occupied.size,occupancy:usableCells.size?occupied.size/usableCells.size:0};
+}
+function validateLevel(level) {
+  if(!level||!Array.isArray(level.grid)||level.grid.length!==GRID.height||level.grid.some(row=>typeof row!=='string'||row.length!==GRID.width||[...row].some(c=>!validToken(c))))throw new Error('DIM6 requires a 7 × 9 color grid.');
+  if(!Array.isArray(level.cursors)||level.cursors.length<2||level.cursors.length>5)throw new Error('DIM6 requires two to five cursors.');
+  if(level.crateTargets!==undefined&&!Array.isArray(level.crateTargets))throw new Error('crateTargets must be an array.');
+  const ids=new Set(),colors=new Set(),positions=new Set(),targets=new Set(),floorOwners=new Map();
+  const addTarget=(x,y)=>{
+    if(!inBounds(x,y)||targets.has(x+','+y)||level.grid[y][x]==='.')throw new Error('Targets must occupy distinct, non-black grid cells.');
+    targets.add(x+','+y);
+  };
+  for(const c of level.cursors) {
+    if(typeof c.id!=='string'||!c.id||ids.has(c.id)||typeof c.color!=='string'||c.color.length!==1||!TOKENS.includes(c.color)||colors.has(c.color))throw new Error('Cursor IDs and colors must be distinct.');
+    ids.add(c.id);colors.add(c.color);
+    if(!['push','pull'].includes(c.mode))throw new Error('Each DIM6 cursor needs a push or pull mode.');
+    if([c.wall,c.floor,c.crate].some(a=>!Array.isArray(a)||![1,2,4].includes(a.length)))throw new Error('Each role needs one, two or four colors.');
+    const roles=[...c.wall,...c.floor,...c.crate];
+    if(roles.some(t=>typeof t!=='string'||t.length!==1||!TOKENS.includes(t))||new Set(roles).size!==roles.length||roles.includes(c.color))throw new Error('Each cursor needs disjoint wall, floor and crate colors, excluding its own color. Other cursor colors are allowed.');
+    if(!inBounds(c.x,c.y)||positions.has(c.x+','+c.y)||level.grid[c.y][c.x]==='.')throw new Error('Cursors must start on distinct, non-black grid cells.');
+    positions.add(c.x+','+c.y);
+    if(!c.floor.includes(level.grid[c.y][c.x]))throw new Error('Every cursor must start on its own compatible floor.');
+    for(const color of c.floor){if(floorOwners.has(color))throw new Error('DIM6 forbids common floor colors between cursors.');floorOwners.set(color,c.id);}
+    if(c.target!==undefined&&c.target!==null) {
+      if(!Array.isArray(c.target)||c.target.length!==2)throw new Error('A cursor target must be [x,y].');
+      addTarget(...c.target);
+    }
+  }
+  for(const t of level.crateTargets??[]) {
+    if(!t||typeof t.color!=='string'||t.color.length!==1||!TOKENS.includes(t.color)||!level.cursors.some(c=>c.crate.includes(t.color)))throw new Error('Each crate target must name a pushable color.');
+    addTarget(t.x,t.y);
+  }
+  if(targets.size===0)throw new Error('DIM6 needs at least one cursor or crate objective.');
+  for(const[key,value]of Object.entries(level.underlays??{})) {
+    const p=key.split(',').map(Number),under=Array.isArray(value)?value:[value];
+    if(p.length!==2||!inBounds(...p)||level.grid[p[1]][p[0]]==='.'||!under.length||under.some(t=>!validToken(t)||t==='.'))throw new Error('Underlays need a non-black tile and associated floor colors.');
+  }
+  if(!Array.isArray(level.plates)||!level.plates.length||!Array.isArray(level.doors)||!level.doors.length)throw new Error('DIM6 requires at least one pressure plate and one door.');
+  const usedCells=new Set(),plateColors=new Set(),doorColors=new Set();
+  const checkDevice=(device,kind)=>{
+    if(!device||!Number.isInteger(device.x)||!Number.isInteger(device.y)||!inBounds(device.x,device.y)||level.grid[device.y][device.x]==='.')throw new Error(`Each ${kind} needs a visible cell.`);
+    if(typeof device.color!=='string'||device.color.length!==1||!TOKENS.includes(device.color))throw new Error(`Each ${kind} needs a palette color.`);
+    const key=device.x+','+device.y;
+    if(usedCells.has(key))throw new Error('Plates and doors must occupy distinct cells.');
+    usedCells.add(key);
+    if(level.cursors.some(c=>c.color===device.color||c.floor.includes(device.color)||c.crate.includes(device.color)))throw new Error('A plate or door color cannot also be a cursor, a floor or a crate.');
+  };
+  for(const plate of level.plates){checkDevice(plate,'plate');plateColors.add(plate.color);}
+  for(const door of level.doors){checkDevice(door,'door');doorColors.add(door.color);}
+  if([...plateColors].some(color=>!doorColors.has(color))||[...doorColors].some(color=>!plateColors.has(color)))throw new Error('Each plate color needs a door, and each door color needs a plate.');
+  const crateTargetCells=new Set((level.crateTargets??[]).map(t=>t.x+','+t.y));
+  const cursorTargetCells=new Set(level.cursors.filter(c=>Array.isArray(c.target)).map(c=>c.target[0]+','+c.target[1]));
+  for(const plate of level.plates){
+    const key=plate.x+','+plate.y;
+    if(crateTargetCells.has(key))throw new Error('A pressure plate cannot sit on a crate target.');
+    if(cursorTargetCells.has(key))throw new Error('A pressure plate cannot sit on a cursor target.');
+  }
+  for(const door of level.doors){
+    const key=door.x+','+door.y;
+    if(crateTargetCells.has(key)||cursorTargetCells.has(key))throw new Error('A door cannot sit on a crate target or a cursor target.');
+  }
+  for(const p of targets)if(positions.has(p)||level.underlays?.[p]!==undefined)throw new Error('Initial targets must be uncovered.');
+  const balance=layoutStats(level);
+  if(balance.cursors.some(c=>c.crateCount<2))throw new Error('Every DIM6 cursor needs at least two physical crates.');
+  if(balance.cursors.some(c=>c.invalidUnderlays))throw new Error('Every DIM6 crate needs an associated floor immediately underneath.');
+  if(balance.floorSpread>2||balance.visibleFloorSpread>2)throw new Error('DIM6 floor surfaces must differ by at most two cells, both visible and under crates.');
+}
+function platesOf(level,color){return (level.plates??[]).filter(p=>p.color===color);}
+function occupiedPlate(state,x,y){return state.actors.some(a=>a.x===x&&a.y===y)||state.tiles[y][x].under.length>0;}
+function colorOpen(state,level,color){const plates=platesOf(level,color);return plates.length>0&&plates.every(p=>occupiedPlate(state,p.x,p.y));}
+function doorAt(level,x,y){return (level.doors??[]).find(d=>d.x===x&&d.y===y)||null;}
+function blockedDoor(state,level,x,y){const door=doorAt(level,x,y);return !!door&&!colorOpen(state,level,door.color);}
+function initialState(level) {
+  validateLevel(level);
+  const tiles=level.grid.map((row,y)=>[...row].map((color,x)=>{
+    const beneath=level.underlays?.[x+','+y];
+    return {color,under:beneath===undefined?[]:Array.isArray(beneath)?[...beneath]:[beneath]};
+  }));
+  return {tiles,actors:level.cursors.map(({id,x,y})=>({id,x,y})),selectedId:level.cursors[0].id};
+}
+const cursorRule=(level,id)=>level.cursors.find(c=>c.id===id);
+const actorsAt=(state,x,y,exceptId)=>state.actors.filter(a=>a.id!==exceptId&&a.x===x&&a.y===y);
+function carrierLoad(state,id) {
+  const passenger=state.actors.find(a=>a.supportId===id);
+  if(passenger)return {kind:'cursor',id:passenger.id};
+  for(let y=0;y<GRID.height;y++)for(let x=0;x<GRID.width;x++)if(state.tiles[y][x].supportId===id)return {kind:'crate',x,y,color:state.tiles[y][x].color};
+  return null;
+}
+function tileRole(rule,tile) {
+  if(!tile||tile.color==='.')return 'wall';
+  if(rule.floor.includes(tile.color))return 'floor';
+  return rule.crate.includes(tile.color)?'crate':'wall';
+}
+/** The visible body is a surface; a loaded carrier cannot accept a third body. */
+function surfaceAt(state,level,actorId,x,y) {
+  if(!inBounds(x,y))return {role:'wall',reason:'boundary'};
+  const rule=cursorRule(level,actorId),tile=state.tiles[y][x],bodies=actorsAt(state,x,y,actorId);
+  if(tile.supportId) {
+    const carrier=bodies.find(a=>a.id===tile.supportId);
+    if(!carrier||bodies.length!==1)return {role:'wall',reason:'stack'};
+    const role=tileRole(rule,tile);
+    return role==='crate'?{role,crateSupportId:carrier.id}:{role:'wall',reason:role==='floor'?'stack':'wall'};
+  }
+  if(bodies.length) {
+    if(bodies.length!==1)return {role:'wall',reason:'stack'};
+    const body=bodies[0],bodyRule=cursorRule(level,body.id);
+    if(body.supportId||carrierLoad(state,body.id))return {role:'wall',reason:'stack'};
+    if(!rule.floor.includes(bodyRule.color))return {role:'wall',reason:'actor'};
+    return {role:'floor',supportId:body.id,color:bodyRule.color};
+  }
+  return {role:tileRole(rule,tile),color:tile.color};
+}
+function roleAt(state,level,actorId,x,y) {
+  if(!cursorRule(level,actorId))throw new Error('Unknown DIM6 cursor.');
+  return surfaceAt(state,level,actorId,x,y).role;
+}
+function goalStatus(state,level) {
+  const cursorItems=level.cursors.filter(c=>Array.isArray(c.target)).map(c=>{
+    const a=state.actors.find(a=>a.id===c.id),[x,y]=c.target;
+    return {kind:'cursor',actorId:c.id,color:c.color,x,y,filled:!!a&&a.x===x&&a.y===y};
+  });
+  const crateItems=(level.crateTargets??[]).map(t=>{
+    const tile=state.tiles[t.y][t.x];
+    return {kind:'crate',color:t.color,x:t.x,y:t.y,filled:tile.color===t.color&&tile.under.length>0&&!state.actors.some(a=>a.x===t.x&&a.y===t.y&&a.id!==tile.supportId)};
+  });
+  const items=[...cursorItems,...crateItems],cursorFilled=cursorItems.filter(t=>t.filled).length,crateFilled=crateItems.filter(t=>t.filled).length;
+  return {total:items.length,filled:cursorFilled+crateFilled,cursorTotal:cursorItems.length,cursorFilled,crateTotal:crateItems.length,crateFilled,items};
+}
+function isSolved(state,level) {const g=goalStatus(state,level);return g.total>0&&g.filled===g.total;}
+/** Remove exactly the visible cargo layer, preserving an existing carrier's base. */
+function revealCargo(source,rule) {
+  const under=[...source.under],candidate=under.shift();
+  return {color:source.supportId?(candidate??rule.floor[0]):rule.floor.includes(candidate)?candidate:rule.floor[0],under};
+}
+function portalContents(state,point) {
+  const [x,y]=point,tile=state.tiles[y][x],actors=state.actors.filter(a=>a.x===x&&a.y===y);
+  return {at:[x,y],occupied:actors.length>0||tile.under.length>0,actors:actors.map(a=>a.id),crate:tile.under.length?tile.color:null,layers:copy(tile)};
+}
+/** Portal transport is an atomic exchange of both supported columns, never recursive. */
+function applyPortals(state,level,actorId,cargo) {
+  const portals=level.portals??[],actor=state.actors.find(a=>a.id===actorId),arrivals=[];
+  for(let i=0;i<portals.length;i++) {
+    if(same(portals[i],actor.x,actor.y))arrivals.push({kind:'cursor',id:actor.id,at:[actor.x,actor.y],portalIndex:i});
+    if(cargo&&same(portals[i],...cargo.to))arrivals.push({kind:'crate',color:cargo.color,at:[...cargo.to],portalIndex:i});
+  }
+  if(!arrivals.length)return {state,portal:null,preTeleport:null};
+  const before=portals.map(p=>portalContents(state,p)),first=arrivals[0].portalIndex,other=1-first;
+  const [a,b]=portals,tiles=state.tiles.map(row=>row.slice());
+  tiles[a[1]][a[0]]=copy(state.tiles[b[1]][b[0]]);tiles[b[1]][b[0]]=copy(state.tiles[a[1]][a[0]]);
+  const next={...state,tiles,actors:state.actors.map(body=>same(a,body.x,body.y)?{...body,x:b[0],y:b[1]}:same(b,body.x,body.y)?{...body,x:a[0],y:a[1]}:body)};
+  const portal={swapped:before[other].occupied,from:[...portals[first]],to:[...portals[other]],arrivals,contentsBefore:before,contentsAfter:portals.map(p=>portalContents(next,p))};
+  return {state:next,portal,preTeleport:state};
+}
+function transition(state,level,actorId,dir) {
+  const delta=DIRECTIONS[dir];if(!delta)throw new Error('Unknown DIM6 direction.');
+  const actor=state.actors.find(a=>a.id===actorId),rule=cursorRule(level,actorId);
+  if(!actor||!rule)throw new Error('Unknown DIM6 cursor.');
+  const [dx,dy]=delta,x=actor.x+dx,y=actor.y+dy;
+  const refuse=(reason,at=[x,y])=>({state,changed:false,blocked:true,event:{kind:'blocked',reason,actorId,at},pushed:null,pulled:null,cargo:null,portal:null,preTeleport:null});
+  if(carrierLoad(state,actorId))return refuse('support-occupied',[actor.x,actor.y]);
+  if(!inBounds(x,y))return refuse('boundary');
+  const surface=surfaceAt(state,level,actorId,x,y);
+  if(surface.role==='wall')return refuse(surface.reason??'wall');
+  let pushed=null,pulled=null,supportTo=surface.supportId;
+  if(surface.role==='crate') {
+    if(rule.mode==='pull')return refuse('pull-cannot-push');
+    const tx=x+dx,ty=y+dy;
+    if(!inBounds(tx,ty))return refuse('boundary',[tx,ty]);
+    const landing=surfaceAt(state,level,actorId,tx,ty);
+    if(landing.role!=='floor')return refuse(landing.reason??'push-destination',[tx,ty]);
+    const source=state.tiles[y][x],destination=state.tiles[ty][tx];
+    supportTo=source.supportId;
+    if(supportTo&&!rule.floor.includes(cursorRule(level,supportTo).color))return refuse('unsupported-origin',[x,y]);
+    pushed={color:source.color,from:[x,y],to:[tx,ty],revealed:revealCargo(source,rule),covered:copy(destination),supportFrom:source.supportId??null,supportTo:landing.supportId??null};
+  } else if(rule.mode==='pull') {
+    const bx=actor.x-dx,by=actor.y-dy;
+    if(inBounds(bx,by)&&rule.crate.includes(state.tiles[by][bx].color)) {
+      const behind=surfaceAt(state,level,actorId,bx,by);
+      if(behind.role!=='crate')return refuse('pull-loaded',[bx,by]);
+      // Exclude the moving cursor itself: it cannot be its own cargo's floor.
+      const vacated={...state,actors:state.actors.filter(a=>a.id!==actorId)};
+      const landing=surfaceAt(vacated,level,actorId,actor.x,actor.y);
+      if(landing.role!=='floor')return refuse('pull-unsupported',[actor.x,actor.y]);
+      const source=state.tiles[by][bx],destination=state.tiles[actor.y][actor.x];
+      pulled={color:source.color,from:[bx,by],to:[actor.x,actor.y],revealed:revealCargo(source,rule),covered:copy(destination),supportFrom:source.supportId??null,supportTo:landing.supportId??null};
+    }
+  }
+  const next={...state,actors:state.actors.map(a=>{
+    if(a.id!==actorId)return a;
+    const moved={...a,x,y};delete moved.supportId;if(supportTo)moved.supportId=supportTo;return moved;
+  })},cargo=pushed??pulled;
+  if(cargo) {
+    next.tiles=state.tiles.map(row=>row.slice());const [fx,fy]=cargo.from,[tx,ty]=cargo.to;
+    next.tiles[fy][fx]=cargo.revealed;
+    next.tiles[ty][tx]={color:cargo.color,under:[cargo.covered.color,...cargo.covered.under],...(cargo.supportTo?{supportId:cargo.supportTo}:{})};
+  }
+  if(blockedDoor(next,level,x,y))return refuse('door',[x,y]);
+  if(cargo&&blockedDoor(next,level,cargo.to[0],cargo.to[1]))return refuse('door',cargo.to);
+  const transported=applyPortals(next,level,actorId,cargo);
+  const event={kind:pushed?'push':pulled?'pull':'move',actorId,from:[actor.x,actor.y],to:[x,y],
+    supportFrom:actor.supportId??null,supportTo:supportTo??null,crateSupportFrom:cargo?.supportFrom??null,crateSupportTo:cargo?.supportTo??null,
+    supportAssistedPush:!!pushed&&!!(actor.supportId||cargo.supportFrom||cargo.supportTo),
+    supportAssistedPull:!!pulled&&!!(actor.supportId||cargo.supportFrom||cargo.supportTo),
+    ...(transported.portal?{portal:transported.portal}:{})};
+  return {...transported,changed:true,blocked:false,event,pushed,pulled,cargo};
+}
+
+/** Synchronous frame API, independent of any browser or timer. */
+class DIM6Game {
+  constructor(levels,options={}) {
+    if(!Array.isArray(levels)||!levels.length||levels.length>9)throw new Error('DIM6 expects one to nine levels.');
+    this.levels=levels;this.seed=options.seed??1;this.palette=makePalette();this.colorMap=makeColorMap(this.seed);
+    this.mode=options.mode==='practice'?'practice':'campaign';this.index=0;this.completed=new Set();this.history=[];
+    this.totalActions=0;this.levelActions=levels.map(()=>0);this.levelMoves=levels.map(()=>0);this.levelPushes=levels.map(()=>0);this.levelPulls=levels.map(()=>0);this.levelTeleports=levels.map(()=>0);this.levelExchanges=levels.map(()=>0);
+    this.status='NOT_FINISHED';this.current=initialState(levels[0]);this.event={kind:'load',blocked:false};
+    this.lastFrames=[this.render()];this.lastDurations=[0];
+  }
+  render(state=this.current,options={}) {
+    return render(state,this.levels[this.index],{colorMap:this.colorMap,completed:[...this.completed],levelIndex:this.index,levelCount:this.levels.length,...options});
+  }
+  snapshot(){return{index:this.index,current:copy(this.current),completed:[...this.completed],status:this.status,mode:this.mode,levelMoves:[...this.levelMoves],levelPushes:[...this.levelPushes],levelPulls:[...this.levelPulls],levelTeleports:[...this.levelTeleports],levelExchanges:[...this.levelExchanges]};}
+  restore(saved){this.index=saved.index;this.current=copy(saved.current);this.completed=new Set(saved.completed);this.status=saved.status;this.mode=saved.mode;this.levelMoves=[...saved.levelMoves];this.levelPushes=[...saved.levelPushes];this.levelPulls=[...saved.levelPulls];this.levelTeleports=[...saved.levelTeleports];this.levelExchanges=[...saved.levelExchanges];}
+  observe(){return{
+    game_code:'DIM6',state:this.status,level:this.index+1,levelCount:this.levels.length,levelsCompleted:this.completed.size,completed:[...this.completed],mode:this.mode,
+    selectedId:this.current.selectedId,selectedMode:cursorRule(this.levels[this.index],this.current.selectedId).mode,canUndo:this.history.length>0,totalActions:this.totalActions,levelActions:[...this.levelActions],
+    moves:this.levelMoves.reduce((a,b)=>a+b,0),pushes:this.levelPushes.reduce((a,b)=>a+b,0),levelMoves:[...this.levelMoves],levelPushes:[...this.levelPushes],
+    pulls:this.levelPulls.reduce((a,b)=>a+b,0),teleports:this.levelTeleports.reduce((a,b)=>a+b,0),exchanges:this.levelExchanges.reduce((a,b)=>a+b,0),levelPulls:[...this.levelPulls],levelTeleports:[...this.levelTeleports],levelExchanges:[...this.levelExchanges],
+    goals:goalStatus(this.current,this.levels[this.index]),event:copy(this.event),frame:this.lastFrames.at(-1),frames:this.lastFrames,frameDurationsMs:this.lastDurations,
+    palette:[...this.palette],colorMap:{...this.colorMap},available_actions:this.status==='WIN'?[7]:[1,2,3,4,5,6,7],
+    grid:{columns:GRID.width,rows:GRID.height,cellWidthPx:GRID.cell,cellHeightPx:GRID.cell,originXPx:GRID.x,originYPx:GRID.y}
+  };}
+  stable(event){this.event=event;this.lastFrames=[this.render()];this.lastDurations=[0];return this.observe();}
+  setSeed(seed){this.seed=seed;this.colorMap=makeColorMap(seed);return this.stable({kind:'palette',blocked:false});}
+  reset(options={}) {
+    if(options.full){this.mode='campaign';this.index=0;this.completed=new Set();this.totalActions=0;this.levelActions=this.levels.map(()=>0);this.levelMoves=this.levels.map(()=>0);this.levelPushes=this.levels.map(()=>0);this.levelPulls=this.levels.map(()=>0);this.levelTeleports=this.levels.map(()=>0);this.levelExchanges=this.levels.map(()=>0);}
+    else{this.completed.delete(this.index);this.levelMoves[this.index]=0;this.levelPushes[this.index]=0;this.levelPulls[this.index]=0;this.levelTeleports[this.index]=0;this.levelExchanges[this.index]=0;}
+    this.current=initialState(this.levels[this.index]);this.status='NOT_FINISHED';this.history=[];
+    return this.stable({kind:options.full?'restart':'reset',blocked:false});
+  }
+  practice(index) {
+    if(!Number.isInteger(index)||index<0||index>=this.levels.length)throw new RangeError('Unknown DIM6 level.');
+    this.mode='practice';this.index=index;this.completed=new Set();this.totalActions=0;this.levelActions=this.levels.map(()=>0);this.levelMoves=this.levels.map(()=>0);this.levelPushes=this.levels.map(()=>0);this.levelPulls=this.levels.map(()=>0);this.levelTeleports=this.levels.map(()=>0);this.levelExchanges=this.levels.map(()=>0);this.history=[];
+    this.current=initialState(this.levels[index]);this.status='NOT_FINISHED';return this.stable({kind:'practice',blocked:false});
+  }
+  cursorAtPixel(x,y) {
+    if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>63||y<0||y>63)return undefined;
+    if(x<12){const i=Math.floor((y-1)/9),offset=y-1-i*9;if(i>=0&&i<this.levels[this.index].cursors.length&&offset>=0&&offset<8)return this.levels[this.index].cursors[i].id;}
+    if(x<GRID.x||y<GRID.y||y>=GRID.y+GRID.height*GRID.cell)return undefined;
+    const gx=Math.floor((x-GRID.x)/GRID.cell),gy=Math.floor((y-GRID.y)/GRID.cell);
+    const bodies=this.current.actors.filter(a=>a.x===gx&&a.y===gy);
+    return bodies.find(a=>a.supportId)?.id??bodies[0]?.id;
+  }
+  step(action,data={}) {
+    if(action&&typeof action==='object'){data=action.data??action;action=action.action??action.id;}
+    if(typeof action==='string')action=/^ACTION\d$/.test(action)?Number(action.slice(-1)):Number(action);
+    if(!Number.isInteger(action)||action<0||action>7)throw new RangeError('DIM6 accepts ACTION0–ACTION7.');
+    if(action===0)return this.reset();
+    if(action===7){if(!this.history.length)return this.stable({kind:'undo-empty',blocked:false});this.totalActions++;this.levelActions[this.index]++;this.restore(this.history.pop());return this.stable({kind:'undo',blocked:false});}
+    if(this.status==='WIN')return this.stable({kind:'complete',blocked:false});
+    const before=this.snapshot();this.totalActions++;this.levelActions[this.index]++;
+    if(action===5||action===6) {
+      const actors=this.levels[this.index].cursors;
+      const nextId=action===5?actors[(actors.findIndex(a=>a.id===this.current.selectedId)+1)%actors.length].id:this.cursorAtPixel(data.x,data.y);
+      if(!nextId||nextId===this.current.selectedId)return this.stable({kind:'select-unchanged',blocked:false});
+      this.history.push(before);this.current={...this.current,selectedId:nextId};return this.stable({kind:'select',blocked:false,actorId:nextId});
+    }
+    const dir=['','N','S','W','E'][action],actorId=this.current.selectedId,level=this.levels[this.index],rule=level.cursors.find(c=>c.id===actorId);
+    const result=transition(this.current,level,actorId,dir);
+    const feedback=(role,position)=>{
+      const surface=inBounds(...position)?surfaceAt(this.current,level,actorId,...position):null;
+      const color=role==='floor'&&surface?.supportId?cursorRule(level,surface.supportId).color:inBounds(...position)?this.current.tiles[position[1]][position[0]].color:undefined;
+      return {actorId,role,...(rule[role].includes(color)?{color}:{})};
+    };
+    this.event={...result.event,blocked:result.blocked};
+    if(result.blocked) {
+      const actor=this.current.actors.find(a=>a.id===actorId);
+      const legendFlash=['actor','stack','support-occupied','door'].includes(result.event.reason)?undefined:feedback(roleAt(this.current,level,actorId,...result.event.at)==='crate'?'crate':'wall',result.event.at);
+      this.lastFrames=[this.render(this.current,{flash:[[actor.x,actor.y],result.event.at],legendFlash}),this.render()];this.lastDurations=[75,0];return this.observe();
+    }
+    this.history.push(before);this.levelMoves[this.index]++;
+    if(result.pushed)this.levelPushes[this.index]++;
+    if(result.pulled)this.levelPulls[this.index]++;
+    if(result.portal){this.levelTeleports[this.index]++;if(result.portal.swapped)this.levelExchanges[this.index]++;}
+    const [dx,dy]=DIRECTIONS[dir],legendFlash=feedback(result.cargo?'crate':'floor',result.cargo?.from??result.event.to);
+    this.lastFrames=[2,5].map(offset=>this.render(this.current,{motion:{actorId,dx,dy,offset,cargo:result.cargo,fromSupportId:result.event.supportFrom,toSupportId:result.event.supportTo},legendFlash}));
+    this.lastDurations=[40,40];
+    if(result.portal) {
+      // Show physical arrival before the doorway effect; emergence never retriggers.
+      this.lastFrames.push(this.render(result.preTeleport,{legendFlash}),this.render(result.preTeleport,{portalEffect:'contract'}),this.render(result.preTeleport,{portalEffect:'pulse'}),this.render(result.state,{portalEffect:'expand'}));
+      this.lastDurations.push(35,40,40,45);
+    }
+    this.current=result.state;this.lastFrames.push(this.render());this.lastDurations.push(0);
+    if(isSolved(this.current,level)) {
+      this.completed.add(this.index);this.lastFrames[this.lastFrames.length-1]=this.render();this.event={...this.event,completedLevel:this.index+1};
+      if(this.mode==='campaign'&&this.index+1<this.levels.length) {
+        this.lastDurations[this.lastDurations.length-1]=240;this.index++;this.current=initialState(this.levels[this.index]);this.lastFrames.push(this.render());this.lastDurations.push(0);this.event.advanced=true;
+      }else{this.status='WIN';this.event.won=true;}
+    }
+    return this.observe();
+  }
+}
+
+return {DIM6Game,layoutStats,transition,initialState,isSolved,goalStatus,colorOpen};
+})();
+const LEVELS=[{"id":"dim6-01","title":"Le passage prêté","grid":[".......","111.11.","1213121","11.3111","...3...",".33333.",".34343.",".33333.","......."],"cursors":[{"id":"A","color":"A","mode":"push","x":0,"y":1,"wall":["8"],"floor":["1","B"],"crate":["2"],"target":[6,2]},{"id":"B","color":"B","mode":"push","x":3,"y":5,"wall":["8"],"floor":["3","A"],"crate":["4"],"target":[5,5]}],"underlays":{"1,2":"1","5,2":"1","2,6":"3","4,6":"3"},"crateTargets":[{"color":"2","x":5,"y":1},{"color":"2","x":6,"y":3},{"color":"4","x":1,"y":5},{"color":"4","x":5,"y":7}],"plates":[{"x":2,"y":5,"color":"8"}],"doors":[{"x":4,"y":2,"color":"8"}],"challenge":"Traverser sur l’autre","description":"Deux pousseurs, deux salles l’une au-dessus de l’autre. A n’atteint le sol de droite qu’en marchant sur B. La porte ne s’ouvre que tant qu’une caisse de B pèse sur la plaque. Une fois A passé, B peut quitter le pont et ranger cette caisse.","hint":"Avec B, pousse une caisse sur la plaque et place-toi sur le pont. Fais alors traverser les deux caisses de A. Ensuite seulement, B descend et pousse la caisse de la plaque vers sa cible.","tutorial":{"title":"Lire la légende","text":"Le point blanc marque le curseur sélectionné. Au centre, il pousse. À droite, il tirerait. Le mur est à gauche, la caisse à côté, les sols en dessous. Espace change de curseur, Z annule, R recommence. Une porte se juge après le pas : quitter soi-même la dernière plaque la ferme avant l’arrivée."}},{"id":"dim6-02","title":"Tirer sur l’autre","grid":[".......","..333..","..433..","..333..","41333..",".1.....","111....","121....","121...."],"cursors":[{"id":"A","color":"A","mode":"push","x":2,"y":8,"wall":["8"],"floor":["1","B"],"crate":["2"],"target":[1,4]},{"id":"B","color":"B","mode":"pull","x":4,"y":3,"wall":["8"],"floor":["3","A"],"crate":["4"],"target":[3,4]}],"underlays":{"1,7":"1","1,8":"1","2,2":"3","0,4":"3"},"crateTargets":[{"color":"2","x":0,"y":8},{"color":"2","x":0,"y":7},{"color":"4","x":2,"y":4},{"color":"4","x":3,"y":3}],"plates":[{"x":3,"y":2,"color":"8"}],"doors":[{"x":1,"y":6,"color":"8"}],"challenge":"Tirer en marchant sur l’autre","description":"A pousse dans le puits du bas, B tire dans le couloir du haut. La porte ne s’ouvre que si B a tiré une caisse sur la plaque. A doit ensuite rester sur le pont : B tire sa caisse de gauche en marchant sur lui.","hint":"A pousse les deux caisses du bas vers la gauche. B tire la caisse du haut sur la plaque. A traverse la porte et ne quitte plus le pont. B tire la caisse de gauche par-dessus A, puis retire la caisse de la plaque."},{"id":"dim6-03","title":"À tour de rôle","grid":[".......",".111...",".12321.",".11311.",".11133.",".34333.",".343...",".......","......."],"cursors":[{"id":"A","color":"A","mode":"push","x":1,"y":1,"wall":["9"],"floor":["1","B"],"crate":["2"],"target":[5,3]},{"id":"B","color":"B","mode":"push","x":3,"y":5,"wall":["9"],"floor":["3","A"],"crate":["4"],"target":[3,2]}],"underlays":{"2,2":"1","4,2":"1","2,5":"3","2,6":"3"},"crateTargets":[{"color":"2","x":2,"y":1},{"color":"2","x":5,"y":2},{"color":"4","x":1,"y":6}],"plates":[{"x":1,"y":5,"color":"8"}],"doors":[{"x":4,"y":3,"color":"8"}],"challenge":"Chacun ouvre le passage de l’autre","description":"Les sols se croisent. A n’entre à droite que si B se tient sur le pont du haut. B n’atteint ce pont que si A se tient sur la case du centre. La caisse posée sur la plaque peut y rester.","hint":"B pousse la caisse du milieu sur la plaque et range l’autre en bas à gauche. A se place au centre. B monte sur A jusqu’au pont et y reste. A traverse alors la porte et finit à droite."},{"id":"dim6-04","title":"Le relais","grid":[".......","...1555","1213566","1115555","2333...","1343...","1343...",".......","......."],"cursors":[{"id":"A","color":"A","mode":"push","x":1,"y":3,"wall":["9"],"floor":["1","B"],"crate":["2"],"target":[3,1]},{"id":"B","color":"B","mode":"push","x":3,"y":6,"wall":["9"],"floor":["3","C"],"crate":["4"],"target":[3,2]},{"id":"C","color":"C","mode":"push","x":4,"y":3,"wall":["9"],"floor":["5"],"crate":["6"],"target":[3,3]}],"underlays":{"1,2":"1","0,4":"1","2,5":"3","2,6":"3","5,2":"5","6,2":"5"},"crateTargets":[{"color":"2","x":0,"y":2},{"color":"2","x":0,"y":6},{"color":"4","x":1,"y":4},{"color":"4","x":1,"y":6},{"color":"6","x":4,"y":2}],"plates":[{"x":6,"y":1,"color":"8"}],"doors":[{"x":2,"y":2,"color":"8"}],"challenge":"Trois pousseurs en chaîne","description":"Trois salles en équerre, pas un couloir vertical. C ouvre la porte et prête son corps à B. B traverse, puis prête le sien à A. A traverse B et la porte. Chacun finit du côté qu’il vient d’atteindre.","hint":"C charge la plaque, range son autre caisse, et s’arrête sur la case qui coupe le sol de B. B range ses caisses, monte sur C, puis s’arrête une case plus haut. A contourne par le bas, passe la porte, et entre dans la poche."},{"id":"dim6-05","title":"La frontière","grid":[".......","111.333","111.333","111.344","111.333","122.333","1.1.333",".......","......."],"cursors":[{"id":"A","color":"A","mode":"push","x":2,"y":2,"wall":["7"],"floor":["1"],"crate":["2"],"target":[0,1]},{"id":"B","color":"B","mode":"pull","x":4,"y":1,"wall":["7"],"floor":["3"],"crate":["4"],"target":[4,6]}],"underlays":{"1,5":"1","2,5":"1","5,3":"3","6,3":"3"},"crateTargets":[{"color":"2","x":0,"y":5},{"color":"2","x":2,"y":6},{"color":"4","x":6,"y":5}],"plates":[{"x":5,"y":2,"color":"8"},{"x":0,"y":6,"color":"9"}],"doors":[{"x":0,"y":4,"color":"8"},{"x":1,"y":4,"color":"8"},{"x":2,"y":4,"color":"8"},{"x":4,"y":4,"color":"9"},{"x":5,"y":4,"color":"9"},{"x":6,"y":4,"color":"9"}],"challenge":"Pousser d’un côté, tirer de l’autre","description":"Deux salles côte à côte. Personne ne marche sur l’autre : A ne fait que pousser, B ne fait que tirer. B tire une caisse sur sa plaque et ouvre ainsi les trois portes de A. A doit ensuite rester lui-même dans le cul-de-sac, le temps que B tire sa seconde caisse à travers ses propres portes.","hint":"B tire la caisse centrale vers le haut et la laisse sur la plaque. A descend par la gauche et attend dans le cul-de-sac. B traverse ses portes, tire l’autre caisse vers le bas et s’y arrête. A sort, pousse ses deux caisses, puis remonte."},{"id":"dim6-06","title":"La ronde","grid":[".......","11.1113","1151213","..51213","..5343.","..5334.","...533.","5565655","......."],"cursors":[{"id":"A","color":"A","mode":"push","x":0,"y":1,"wall":["7"],"floor":["1","C"],"crate":["2"],"target":[5,3]},{"id":"B","color":"B","mode":"push","x":6,"y":1,"wall":["7"],"floor":["3","A"],"crate":["4"],"target":[3,5]},{"id":"C","color":"C","mode":"push","x":2,"y":5,"wall":["7"],"floor":["5","B"],"crate":["6"],"target":[3,6]}],"underlays":{"4,2":"1","4,3":"1","4,4":"3","5,5":"3","2,7":"5","4,7":"5"},"crateTargets":[{"color":"2","x":3,"y":2},{"color":"2","x":3,"y":3},{"color":"4","x":3,"y":4},{"color":"4","x":5,"y":4},{"color":"6","x":1,"y":7},{"color":"6","x":5,"y":7}],"plates":[{"x":2,"y":2,"color":"8"}],"doors":[{"x":1,"y":2,"color":"8"}],"challenge":"Chacun finit sur le sol du suivant","description":"Trois pousseurs pris dans une ronde. C se place entre les deux sols de A et ouvre la porte. A traverse C, range ses caisses, et doit rester là où B va passer. B traverse A, range les siennes, et doit rester là où C va passer. C quitte alors le pont : la porte se referme derrière A, puis C traverse B pour finir.","hint":"C monte sur la plaque et attend. A passe la porte, marche sur C, pousse ses caisses vers la gauche et s’arrête à droite. B descend sur A, range la caisse de gauche puis celle du bas, et s’arrête à gauche. C redescend, marche sur B, pousse à gauche puis à droite, et revient sur sa case."},{"id":"dim6-07","title":"L’anneau des retours","grid":[".......",".BB.BBC",".B11CB2","ABBC2CC","A4AACDC","AA4AD3C","DD3ADD.",".DD....","......."],"cursors":[{"id":"A","color":"A","mode":"push","x":2,"y":3,"wall":["9"],"floor":["B","2"],"crate":["1"],"target":[4,1]},{"id":"B","color":"B","mode":"push","x":6,"y":3,"wall":["9"],"floor":["C","3"],"crate":["2"]},{"id":"C","color":"C","mode":"push","x":4,"y":6,"wall":["9"],"floor":["D","4"],"crate":["3"]},{"id":"D","color":"D","mode":"push","x":2,"y":4,"wall":["9"],"floor":["A","1"],"crate":["4"],"target":[1,5]}],"underlays":{"2,2":"B","3,2":"B","4,3":"C","6,2":"C","2,6":"D","5,5":"D","1,4":"A","2,5":"A"},"crateTargets":[{"color":"1","x":2,"y":1},{"color":"1","x":5,"y":2},{"color":"2","x":4,"y":2},{"color":"2","x":6,"y":1},{"color":"3","x":1,"y":6},{"color":"3","x":5,"y":4},{"color":"4","x":0,"y":3},{"color":"4","x":3,"y":6}],"plates":[{"x":6,"y":4,"color":"8"}],"doors":[{"x":0,"y":4,"color":"8"}],"challenge":"Revenir avant de fermer le passage","description":"Quatre pousseurs autour du vide. Chacun ne marche que sur la dimension suivante, et sur les caisses du suivant une fois posées. Tant que B reste sur la plaque, D livre le quai du fond, pose le pont de C, puis doit rentrer. C ouvre alors le passage de B, B celui de A, et A finit de l’autre côté.","hint":"B se place sur la plaque et attend. D pousse la caisse jusqu’au quai, puis le pont du bas, et revient à gauche. C traverse ce pont, pousse la caisse de droite puis celle de gauche. B quitte la plaque, range la caisse du haut, traverse la caisse de C et pose le pont. A pousse ses deux caisses et finit sur la case marquée."},{"id":"dim6-08","title":"Les deux fils","grid":[".......","A4AC...","A4A1E3E","DDC3CEE","2D2D656","DD1.6EE","..B.666","....656","......."],"cursors":[{"id":"A","color":"A","mode":"push","x":4,"y":3,"wall":["9"],"floor":["B","C","2","3"],"crate":["1"],"target":[1,3]},{"id":"B","color":"B","mode":"push","x":0,"y":3,"wall":["9"],"floor":["D","4"],"crate":["2"]},{"id":"C","color":"C","mode":"push","x":4,"y":2,"wall":["9"],"floor":["E","5"],"crate":["3"],"target":[6,6]},{"id":"D","color":"D","mode":"push","x":2,"y":2,"wall":["9"],"floor":["A","1"],"crate":["4"]},{"id":"E","color":"E","mode":"push","x":6,"y":7,"wall":["9"],"floor":["6"],"crate":["5"]}],"underlays":{"2,5":"B","3,2":"C","2,4":"D","0,4":"D","5,2":"E","3,3":"E","1,1":"A","1,2":"A","5,4":"6","5,7":"6"},"crateTargets":[{"color":"1","x":2,"y":6},{"color":"1","x":3,"y":1},{"color":"2","x":3,"y":4},{"color":"2","x":0,"y":5},{"color":"3","x":6,"y":2},{"color":"4","x":0,"y":1},{"color":"4","x":0,"y":2},{"color":"5","x":6,"y":4},{"color":"5","x":4,"y":7}],"plates":[{"x":2,"y":1,"color":"8"}],"doors":[{"x":2,"y":4,"color":"8"}],"challenge":"Préparer les deux fils avant de monter","description":"Cinq pousseurs et deux fils. Les caisses déjà en place sont des passages : les ranger trop tôt coupe le chemin. A traverse la porte pendant que D tient la plaque, range les deux côtés, puis revient avant que B n’enlève le pont. A termine porté par B. C traverse l’autre pont, laisse E le ranger, puis termine porté par E.","hint":"D se place sur la plaque. A marche sur la caisse de C, pousse la caisse du milieu, traverse la porte, pousse celle du bas et revient. B pousse ses deux caisses et s’arrête à gauche. A monte sur B. D quitte la plaque et range les siennes. C pousse sa caisse, traverse le pont et attend à droite. E range la caisse du bas puis le pont, et s’arrête en bas. C monte sur E."}];
+const canvas=document.getElementById('board');
+const context=canvas.getContext('2d',{alpha:false});
+context.imageSmoothingEnabled=false;
+const el=id=>document.getElementById(id);
+const focusBoard=()=>canvas.focus({preventScroll:true});
+const freshSeed=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0');}catch{return Math.floor(Math.random()*0xFFFFFFFF).toString(16).padStart(8,'0');}};
+const startParams=new URLSearchParams(window.location.search);
+let seed=startParams.get('seed')||freshSeed();
+let game=new DIM6Game(LEVELS,{seed});
+const requestedLevel=Number(startParams.get('level'));
+if(Number.isInteger(requestedLevel)&&requestedLevel>1&&requestedLevel<=LEVELS.length)game.practice(requestedLevel-1);
+let lastObservation=game.observe();
+let animationSerial=0,busy=false,pending=null,shownLevel=-1;
+let replay={schema:'dim6.demo-replay.v1',version:'DIM6-01',seed,commands:[]};
+el('seed').value=seed;
+el('motion').checked=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+el('footer-levels').textContent=`${LEVELS.length} salles`;
+el('level-select').replaceChildren(...LEVELS.map((level,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=`${i+1}. ${level.title}`;return option;}));
+
+function draw(frame,palette){
+ const img=context.createImageData(64,64);
+ const colors=palette.map(hex=>[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]);
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++){
+  const at=(y*64+x)*4,c=colors[frame[y][x]];img.data[at]=c[0];img.data[at+1]=c[1];img.data[at+2]=c[2];img.data[at+3]=255;
+ }
+ context.putImageData(img,0,0);
+}
+function fillSwatches(id,tokens,palette,colorMap){
+ el(id).replaceChildren(...tokens.map(token=>{const swatch=document.createElement('i');swatch.style.background=palette[tokenToIndex(token,colorMap)];return swatch;}));
+}
+function drawGoalIcon(id,kind,color){
+ const c=el(id).getContext('2d');c.clearRect(0,0,7,7);
+ c.fillStyle='#FFFFFF';c.fillRect(0,0,7,7);c.fillStyle=color;
+ for(let y=0;y<7;y++)for(let x=0;x<7;x++)if(x===y||x+y===6||(kind==='crate'&&(x===0||x===6||y===0||y===6)))c.fillRect(x,y,1,1);
+}
+function drawLegend(obs,level,active){
+ const c=el('active-legend').getContext('2d'),top=1+level.cursors.indexOf(active)*9;
+ for(let y=0;y<8;y++)for(let x=0;x<12;x++){c.fillStyle=obs.palette[obs.frame[top+y][x]];c.fillRect(x,y,1,1);}
+ el('ability').textContent=active.mode==='pull'?'TRACTEUR':'POUSSEUR';
+ el('ability-note').textContent=active.mode==='pull'?'Recule pour entraîner une caisse.':'Avance contre une caisse.';
+ el('legend-explanation').textContent=active.mode==='pull'?'Le curseur sélectionné est à droite. Les murs sont à gauche, la caisse au centre, les sols dessous.':'Le curseur sélectionné est au centre. Les murs sont à gauche, la caisse à droite, les sols dessous.';
+ const paint=report=>{
+  const color=report[0]?.color||level.doors[0].color,floor=active.floor.find(token=>TOKENS.includes(token)&&token!==color)||active.floor[0];
+  const draw=(id,rows)=>{
+    const ctx=el(id).getContext('2d');
+    for(let y=0;y<7;y++)for(let x=0;x<7;x++){
+      const ch=rows[y][x];
+      ctx.fillStyle=obs.palette[tokenToIndex(ch==='S'?floor:ch==='P'?color:'W',obs.colorMap)];
+      ctx.fillRect(x,y,1,1);
+    }
+  };
+  draw('icon-plate',PLATE);draw('icon-closed',DOOR_CLOSED);draw('icon-open',DOOR_OPEN);
+ };
+ const colors=[...new Set(level.doors.map(d=>d.color))];
+ const report=colors.map(color=>{
+  const plates=(level.plates??[]).filter(p=>p.color===color);
+  const held=plates.filter(p=>game.current.actors.some(a=>a.x===p.x&&a.y===p.y)||game.current.tiles[p.y][p.x].under.length>0).length;
+  return {color,held,total:plates.length,open:held===plates.length&&plates.length>0,doors:level.doors.filter(d=>d.color===color).length};
+ });
+ paint(report);
+ el('plate-list').replaceChildren(...report.map(row=>{
+  const line=document.createElement('div');line.className='plate-row';
+  const sw=document.createElement('i');sw.className='swatch';sw.style.background=obs.palette[tokenToIndex(row.color,obs.colorMap)];
+  const b=document.createElement('b');b.textContent=`${row.held}/${row.total} · ${row.open?'ouverte'+(row.doors>1?'s':''):'fermée'+(row.doors>1?'s':'')}`;
+  line.append(sw,document.createTextNode(`${row.doors} porte${row.doors>1?'s':''}`),b);return line;
+ }));
+ el('locks').textContent=`${report.filter(row=>row.open).length}/${report.length}`;
+}
+function updateTutorial(obs,level){
+ const lesson=level.tutorial;
+ el('lesson').hidden=!lesson||obs.state==='WIN';
+ if(!lesson)return;
+ el('lesson-number').textContent=String(obs.level).padStart(2,'0');
+ el('lesson-title').textContent=lesson.title;
+ el('lesson-text').textContent=lesson.text;
+}
+function updateHUD(obs){
+ const level=LEVELS[obs.level-1],active=level.cursors.find(c=>c.id===obs.selectedId),goals=obs.goals;
+ const initial=layoutStats(level);
+ el('balance-list').replaceChildren(...initial.cursors.map((part,i)=>{
+  const row=document.createElement('div'),swatch=document.createElement('i'),text=document.createElement('span');row.className='balance-row';
+  swatch.style.background=obs.palette[tokenToIndex(part.color,obs.colorMap)];
+  const title=document.createElement('strong');title.textContent=`Curseur ${i+1} · ${part.crateCount} caisses`;
+  text.append(title,document.createElement('br'),document.createTextNode(`Sols : ${part.floorVisible} visibles · ${part.floorArea} au total`));row.append(swatch,text);return row;
+ }));
+ el('balance-summary').textContent=`${initial.crateTotal} caisses · écart de surface : ${initial.floorSpread} case${initial.floorSpread>1?'s':''}.`;
+ el('level-title').textContent=level.title;
+ el('level-count').textContent=`${obs.level} / ${obs.levelCount}`;
+ el('mode-badge').textContent=obs.mode==='practice'?'EXPLORATION':'CAMPAGNE';
+ el('progress-label').textContent=`${obs.levelsCompleted} / ${obs.levelCount} salles`;
+ el('moves').textContent=String(obs.levelActions[obs.level-1]);
+ el('pushes').textContent=String(obs.levelPushes?.[obs.level-1]??obs.pushes??0);
+ el('pulls').textContent=String(obs.levelPulls?.[obs.level-1]??0);
+ for(const [id,word] of [['pushes','poussée'],['pulls','traction'],['moves','action']])el(id+'-word').textContent=word+(Number(el(id).textContent)>1?'s':'');
+ el('level-select').value=String(obs.level-1);
+ el('cursor-index').textContent=`${level.cursors.indexOf(active)+1} / ${level.cursors.length}`;
+ el('cursor-target').textContent=active.target?'Ce curseur a une cible X.':'Ce curseur n’a pas de cible.';
+ drawLegend(obs,level,active);updateTutorial(obs,level);
+ const actor=game.current.actors.find(a=>a.id===active.id);
+ const cursorNumber=id=>level.cursors.findIndex(c=>c.id===id)+1;
+ const supports=level.cursors.filter(c=>active.floor.includes(c.color)).map(c=>'curseur '+cursorNumber(c.id));
+ el('body-floor-summary').textContent=supports.length?'Peut prendre appui sur : '+supports.join(', ')+'.':'Ce curseur ne peut prendre appui sur aucun autre. Il peut néanmoins servir de sol.';
+ const carriedActor=game.current.actors.find(a=>a.supportId===active.id);
+ const carriedCrate=game.current.tiles.some(row=>row.some(t=>t.supportId===active.id));
+ el('support-status').textContent=carriedActor?'Porte le curseur '+cursorNumber(carriedActor.id)+' : fais-le descendre pour libérer cet appui.':carriedCrate?'Une caisse repose ici : retire-la pour libérer ce curseur.':actor.supportId?'Prend appui sur le curseur '+cursorNumber(actor.supportId)+'. Le porteur peut repartir quand tu descends.':'';
+ document.title='DIM6 · '+obs.level+' / '+obs.levelCount+' · '+level.title;
+ el('undo').disabled=!obs.canUndo;
+ document.querySelectorAll('[data-action],#cycle').forEach(button=>button.disabled=obs.state==='WIN');
+ el('cursor-list').replaceChildren(...level.cursors.map((cursor,i)=>{
+  const button=document.createElement('button'),square=document.createElement('i');
+  button.className='cursor-button';button.type='button';button.setAttribute('aria-pressed',String(cursor.id===obs.selectedId));
+  const ability=cursor.mode==='pull'?'tracteur':'pousseur';
+  button.setAttribute('aria-label',`Sélectionner le curseur ${i+1}, ${ability}${cursor.target?', avec cible':', sans cible'}`);button.title=`${i+1} · ${ability}`;button.style.setProperty('--cursor-color',obs.palette[tokenToIndex(cursor.color,obs.colorMap)]);
+  const actor=game.current.actors.find(a=>a.id===cursor.id);
+  if(cursor.target&&actor.x===cursor.target[0]&&actor.y===cursor.target[1])button.classList.add('done');
+  const mode=document.createElement('span');mode.className='mode-mark';mode.textContent=cursor.mode==='pull'?'T':'P';mode.setAttribute('aria-hidden','true');
+  button.disabled=obs.state==='WIN';button.append(square,mode);
+  button.addEventListener('click',()=>{act(6,{x:cursor.mode==='pull'?10:6,y:2+i*9});focusBoard();});return button;
+ }));
+ fillSwatches('wall-colors',active.wall,obs.palette,obs.colorMap);fillSwatches('floor-colors',active.floor,obs.palette,obs.colorMap);fillSwatches('crate-colors',active.crate,obs.palette,obs.colorMap);
+ el('crate-goals').textContent=`${goals.crateFilled} / ${goals.crateTotal}`;
+ el('cursor-goals').textContent=`${goals.cursorFilled} / ${goals.cursorTotal}`;
+ const crateToken=level.crateTargets[0]?.color??active.crate[0],cursorToken=level.cursors.find(c=>c.target)?.color??active.color;
+ drawGoalIcon('crate-goal-icon','crate',obs.palette[tokenToIndex(crateToken,obs.colorMap)]);
+ drawGoalIcon('cursor-goal-icon','cursor',obs.palette[tokenToIndex(cursorToken,obs.colorMap)]);
+ if(shownLevel!==obs.level){
+  shownLevel=obs.level;el('level-problem').textContent=level.challenge||'';el('level-problem').hidden=!level.challenge;el('level-brief').textContent=level.description;el('hint').textContent=level.hint||'Garde une case libre derrière chaque caisse avant de fermer un passage.';
+  el('hint').hidden=true;el('hint-toggle').setAttribute('aria-expanded','false');el('hint-toggle').textContent='Un indice';
+ }
+ el('win').hidden=obs.state!=='WIN';
+ if(obs.state==='WIN'){
+  el('win-title').textContent=obs.mode==='campaign'?`Les ${obs.levelCount} salles sont rangées`:'Salle rangée';
+  el('win-detail').textContent='Toutes les cibles sont remplies. Les éléments sans cible restent libres. Tu peux annuler la dernière action pour reprendre le puzzle.';
+  el('win-next').hidden=obs.mode==='campaign'||obs.level>=obs.levelCount;
+ }
+ const event=obs.event;
+ const blockedReasons={'door':'La porte est fermée à l’arrivée. Toutes les plaques de sa couleur doivent rester appuyées après le pas.','pull-cannot-push':'Ce curseur tire : recule avec la caisse derrière toi, au lieu d’avancer contre elle.','pull-unsupported':'Il faut un sol compatible sous la case que la caisse prendra.','pull-loaded':'La caisse porte un élément : libère-la avant de la tirer.','support-occupied':'Ce curseur est chargé : fais descendre son passager ou retire sa caisse.','stack':'Deux couches maximum : libère cet appui avant de le rejoindre.','unsupported-origin':'Après cette poussée, il manquerait un appui sous le curseur.','actor':'Ce curseur ne fait pas partie des sols compatibles.','wall':'Cette couleur n’est pas un sol dans cette dimension.','boundary':'Le bord de la salle bloque ce déplacement.','push-destination':'La caisse doit arriver sur un sol compatible et libre.'};
+ el('status').textContent=event.blocked?(blockedReasons[event.reason]||'Action bloquée. Vérifie la dimension, l’appui et la place derrière la caisse.'):event.kind==='pull'?'Caisse tirée. Un déplacement de côté permet de la lâcher.':event.supportAssistedPush?'Caisse poussée depuis un autre curseur.':event.supportTo?'Appui pris. Le curseur du dessous attend que tu descendes.':event.advanced?'Salle terminée. La suivante est prête.':event.kind==='undo'?'Dernière action annulée.':event.kind==='reset'?'Salle recommencée.':event.kind==='palette'?'Nouvelles associations de couleurs.':event.kind==='practice'?'Exploration de cette salle.':event.kind==='restart'?'Nouvelle campagne.':obs.state==='WIN'?'Toutes les cibles sont remplies.':'';
+}
+async function display(obs){
+ const ticket=++animationSerial;busy=true;lastObservation=obs;
+ const animated=el('motion').checked,frames=animated?obs.frames:[obs.frame],times=animated?obs.frameDurationsMs:[0];
+ for(let i=0;i<frames.length;i++){
+  if(ticket!==animationSerial)return;draw(frames[i],obs.palette);
+  if(times[i]>0)await new Promise(resolve=>setTimeout(resolve,times[i]));
+ }
+ if(ticket!==animationSerial)return;updateHUD(obs);busy=false;
+ if(pending){const queued=pending;pending=null;if(!obs.event.advanced&&obs.state!=='WIN')act(queued.action,queued.data);}
+}
+function act(action,data={}){
+ if(busy){if(!lastObservation.event.advanced&&lastObservation.state!=='WIN')pending={action,data};return;}
+ try{replay.commands.push({type:'action',action,...data});display(game.step(action,data));}
+ catch(error){el('status').textContent=`Erreur : ${error.message}`;busy=false;}
+}
+function control(type,arg){
+ pending=null;animationSerial++;busy=false;
+ try{
+  let obs;
+  if(type==='practice'){replay.commands.push({type,level:arg+1});obs=game.practice(arg);}
+  else if(type==='restart'){replay.commands.push({type});obs=game.reset({full:true});}
+  else if(type==='reset'){replay.commands.push({type});obs=game.reset();}
+  else if(type==='undo'){replay.commands.push({type:'action',action:7});obs=game.step(7);}
+  else if(type==='palette'){seed=arg;el('seed').value=seed;replay.commands.push({type,seed});obs=game.setSeed(seed);}
+  display(obs);focusBoard();
+ }catch(error){el('status').textContent=`Erreur : ${error.message}`;}
+}
+canvas.addEventListener('pointerdown',event=>{
+ if(event.button!==0)return;
+ const rect=canvas.getBoundingClientRect(),x=Math.floor((event.clientX-rect.left)*64/rect.width),y=Math.floor((event.clientY-rect.top)*64/rect.height);
+ focusBoard();act(6,{x,y});
+});
+document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{act(Number(button.dataset.action));focusBoard();}));
+el('cycle').addEventListener('click',()=>{act(5);focusBoard();});
+el('undo').addEventListener('click',()=>control('undo'));
+el('reset').addEventListener('click',()=>control('reset'));
+el('restart').addEventListener('click',()=>control('restart'));
+el('win-restart').addEventListener('click',()=>control('restart'));
+el('win-next').addEventListener('click',()=>control('practice',lastObservation.level));
+el('level-select').addEventListener('change',event=>control('practice',Number(event.target.value)));
+el('recolor').addEventListener('click',()=>control('palette',freshSeed()));
+el('apply-seed').addEventListener('click',()=>control('palette',el('seed').value.trim()||freshSeed()));
+el('seed').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();control('palette',el('seed').value.trim()||freshSeed());}});
+el('hint-toggle').addEventListener('click',()=>{const show=el('hint').hidden;el('hint').hidden=!show;el('hint-toggle').setAttribute('aria-expanded',String(show));el('hint-toggle').textContent=show?'Masquer l’indice':'Un indice';});
+document.addEventListener('keydown',event=>{
+ if(event.target.matches('input,select,textarea')||event.altKey||event.metaKey)return;
+ const arrow={ArrowUp:1,ArrowDown:2,ArrowLeft:3,ArrowRight:4}[event.key];
+ if(arrow){event.preventDefault();act(arrow);return;}
+ if(event.code==='Space'){if(event.target.matches('button,summary'))return;event.preventDefault();act(5);return;}
+ if(event.key.toLowerCase()==='z'){event.preventDefault();control('undo');}
+ if(event.key.toLowerCase()==='r'&&!event.ctrlKey){event.preventDefault();control('reset');}
+});
+el('export').addEventListener('click',()=>{
+ const data={...replay,final:{level:lastObservation.level,mode:lastObservation.mode,state:lastObservation.state,levelsCompleted:lastObservation.levelsCompleted,totalActions:lastObservation.totalActions}};
+ const href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const anchor=document.createElement('a');anchor.href=href;anchor.download=`DIM6-parcours-${seed}.json`;anchor.click();setTimeout(()=>URL.revokeObjectURL(href),1000);
+ el('status').textContent='Parcours exporté avec la graine des couleurs.';
+});
+draw(lastObservation.frame,lastObservation.palette);updateHUD(lastObservation);
+
+})();
+</script>
+</body>
+</html>
