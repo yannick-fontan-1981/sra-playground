@@ -9,3 +9,7 @@ HRD-P0007,Reduction_ecart,L5,candidate,proposed
 HRD-P0008,Sous_but,L4 L5,candidate,proposed
 HRD-P0009,Raisonnement_inverse,L4,candidate,proposed
 HRD-P0010,Verification,L4,candidate,proposed
+
+HRD-P0011,Coherence_systemique,L7,candidate,proposed
+HRD-P0012,Induction_comparative,L8,candidate,proposed
+HRD-P0013,Projection_analogique,L7 L8,candidate,proposed
