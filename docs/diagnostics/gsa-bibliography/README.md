@@ -24,3 +24,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R05b
 26 références cumulées, une nouvelle vérifiée, QL relu partiellement sections 4–5. Découverte importante: rang dynamique comme mémoire sans objets nouveaux. Annexe Aho–Ullman inaccessible. Aucun banc exécuté.
+
+## R05c
+27 références primaires au registre, une nouvelle notice vérifiée par résumé éditeur. Annexe Aho–Ullman retrouvée mais lecture partielle. Source secondaire de contrôle pour séparation stratifiée. Classes K0–K4 proposées; aucun banc exécuté.
