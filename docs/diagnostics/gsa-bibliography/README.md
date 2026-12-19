@@ -15,3 +15,6 @@ Trois publications examinées (deux déjà au registre, une nouvelle); sept réf
 
 ## R04a
 19 notices cumulées au registre, trois nouvelles vérifiées par résumés et métadonnées. Antériorité EBG et chunking confirmée; banc de transfert proposé, non exécuté. Comparaison aux objectifs cognitifs, pas audit du moteur.
+
+## R04b
+22 références cumulées au registre, trois nouvelles vérifiées sur résumés primaires et métadonnées. Antériorités acquisition non déductive, ILP et modèles d'action. Banc d'identifiabilité proposé, non exécuté. Aucun audit moteur dans ce lot.
