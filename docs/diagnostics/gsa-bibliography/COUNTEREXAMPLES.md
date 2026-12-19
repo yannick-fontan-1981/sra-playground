@@ -26,3 +26,6 @@ Deux mondes déterministes M0/M1, état (position caisse x, levier l∈{0,1}), i
 
 ## R05a
 Pour toute borne k de déroulement de Reach, chemin orienté de k+1 arêtes: la paire extrême manque au tour k mais appartient au point fixe. Ce témoin réfute le déroulement borné, pas à lui seul toute formule FO; la séparation générale repose sur Aho–Ullman. Sans ordre fourni, ne pas introduire tri arbitraire. QL peut calculer des requêtes partielles sur domaine initial: cela ne suffit pas à matérialiser 2^n identifiants distincts sous arité fixe. Ne pas confondre impossibilité de sortie et impossibilité de calcul.
+
+## R05b
+D={a}, compteur QL D^k={(a,...,a)} de rang k: infinité d'états malgré un seul objet. Invariant de rang borné GSA sans S ne s'applique pas. Pour n≥2, matérialiser D^k coûte n^k tuples, ne pas présumer efficacité. F(X)=D\X sur singleton: itération brute alterne, inflationnaire atteint D. Un point fixe booléen ne garantit ni même trace ni mêmes preuves. Aucun banc exécuté.
