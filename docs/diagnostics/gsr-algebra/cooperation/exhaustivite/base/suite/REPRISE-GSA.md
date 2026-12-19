@@ -16,6 +16,10 @@ Le [registre GT01](suivi-gt01.json) contient 47 validations sur 47, sans réouve
 
 [B259](B259.md) établit les capacités de E07 seul pour les 47 requêtes selon le codage. On passe de 17 avec les lignes positives à 23 avec les polarités explicites, puis 47 avec en plus une chaîne complète. Les garanties, régimes d’arrêt et opérations admises doivent encore être comparés sur tout le catalogue.
 
+## Notation fondamentale officielle
+
+La nomenclature adoptée le 19 décembre 2026 est **𝓖 = {D̥, G̥, N̥}** (alias respectifs de `E07`, `S`, `C`). Voir [NOTATION-GSA.md](NOTATION-GSA.md). L'adoption des symboles ne clôt aucune obligation de preuve ; les identifiants historiques restent inchangés dans les contrôles et les données.
+
 ## Prompt autonome
 
 ```text
@@ -23,7 +27,8 @@ Reprends yannick-fontan-1981/sra-playground sur feat/gsa-world-models.
 Vérifie la tête distante et les AGENTS.md. Préserve les travaux étrangers.
 Dernier commit de recherche avant le bilan 020d669cf6fce3e86fbab35952fb1a5407dfd090.
 Dans docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/
-lis REPRISE-GSA.md, ETA.md, B103.md, B244.md et B259.md.
+lis REPRISE-GSA.md, ETA.md, B103.md, B244.md, B259.md et NOTATION-GSA.md.
+Dans les nouveaux documents, emploie 𝓖 = {D̥, G̥, N̥}, sans renommer E07, S, C dans les données ou le code.
 443 = 396 clôtures B104 + 47 relectures GT01. historicalScopeRechecked est acquis.
 Les trois autres obligations globales restent ouvertes. Vérifie les compteurs
 avec node eta.mjs, node eta-gt01.mjs, node consolidation.mjs et node retraits-gt01.mjs.
