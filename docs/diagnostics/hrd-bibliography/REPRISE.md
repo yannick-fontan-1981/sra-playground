@@ -2,3 +2,6 @@
 Reprendre docs/hrd-bibliography, vérifier tête et AGENTS.md. Lire R01. Maximum trois sources: Pólya How to Solve It, Newell/Simon Human Problem Solving, et une critique primaire AM/EURISKO. Distinguer heuristique normative, observation humaine et mécanisme machine. Approfondir P0001–5, ajouter seulement principes non redondants, formaliser et proposer mappings GSA avec coûts et contre-exemples. Documentation seule, push et vérification diff, aucun moteur/main/site. Bilan et prompt suivant.
 ## R03
 Vérifier tête et AGENTS.md. Étudier Gentner 1983, Lenat/Brown 1984 et Gick/Holyoak sur transfert analogique. Distinguer structure et causalité, approfondir P0004, ajouter seulement principes non redondants, proposer contrats et contre-exemples. Documentation seule.
+
+## R04
+Vérifier tête et AGENTS.md. Lire R03. Maximum deux sources sur Structure-Mapping Engine (Falkenhainer, Forbus, Gentner) et analogie causale. Formaliser génération des mappings, ambiguïté et coûts; approfondir P0004/P0011–13 avant nouveaux principes. Rapprocher catalogue 443 si accessible. Documentation seule, push/diff, aucun moteur/main/site.
