@@ -5,3 +5,6 @@ P0006 E07/C sur obligations déclarées closes; extraction sémantique non fourn
 
 ## R03
 P0011 E07 propage support relationnel, C filtre incompatibilités closes; agrégation/scoring à expliciter. P0012 E07 jointure des relations alignées et projection, S identifiants de rôles si nécessaires, C exclusions closes; génération du mapping non gratuite. P0013 E07 substitution via mapping, S identifiant hypothèse si besoin, C filtre contradictions closes. Aucun rapprochement exact avec 443 effectué.
+
+## R04
+HRD-T01: E07 jointures/projection/union des violations; C anti-jointures stratifiées pour exigences absentes et candidats valides. S absent. Diff, Req et M fournis explicitement, coût de construction non inclus. Pour n objets de chaque côté, mappings bijectifs jusqu'à n!, donc ne pas traiter génération comme gratuite. ACME scoring/optimisation et SME complet non reconstruits. Catalogue 443 non relu dans ce lot, aucun identifiant exact revendiqué.
