@@ -5,3 +5,6 @@ Vérifier tête et AGENTS.md. Étudier Gentner 1983, Lenat/Brown 1984 et Gick/Ho
 
 ## R04
 Vérifier tête et AGENTS.md. Lire R03. Maximum deux sources sur Structure-Mapping Engine (Falkenhainer, Forbus, Gentner) et analogie causale. Formaliser génération des mappings, ambiguïté et coûts; approfondir P0004/P0011–13 avant nouveaux principes. Rapprocher catalogue 443 si accessible. Documentation seule, push/diff, aucun moteur/main/site.
+
+## R05
+Vérifier tête et AGENTS.md. Lire R04 et B103/catalogue 443 sur branche scientifique sans modification. Auditer T01, rechercher identifiants exacts, définir calcul de Req depuis graphes réifiés et génération bornée des mappings sans oracle. Maximum deux nouvelles sources si utiles. Distinguer filtre structurel, score, validation causale. Documentation seule, push/diff, aucun moteur/main/site.
