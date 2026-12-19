@@ -21,3 +21,6 @@ Acquisition non déductive, induction logique, invention de prédicats et appren
 
 ## R05a
 Antériorité de l'algèbre relationnelle avec point fixe et de la minimalité relative de langages relationnels itératifs: confiance élevée. Originalité d'une base pour les 443 contrats reste indéterminée; il faut dépasser une simple adaptation de QL ou Datalog. Aucun résultat de nouveauté par absence de référence.
+
+## R05b
+Antériorité de la minimalité relative QL confirmée par théorème 4.2. Alternative de croissance par arité identifiée; menace forte pour minimalité globale non contractualisée. Aucun contre-exemple à la nécessité relative de S sous arité fixe et sortie matérialisée. Originalité des 443 toujours indéterminée.
