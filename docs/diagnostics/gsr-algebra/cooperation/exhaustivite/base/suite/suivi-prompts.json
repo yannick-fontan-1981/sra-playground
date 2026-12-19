@@ -1,6 +1,6 @@
 {
   "baseProofs": {
-    "commonRepresentation": null,
+    "commonRepresentation": "B262.md",
     "historicalScopeRechecked": "B259.md",
     "generatorLowerBounds": null,
     "smallerAlternativesExcluded": null

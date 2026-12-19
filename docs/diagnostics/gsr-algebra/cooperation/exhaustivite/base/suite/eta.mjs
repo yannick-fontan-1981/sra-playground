@@ -133,7 +133,13 @@ const obligations = ['commonRepresentation','historicalScopeRechecked',
   'generatorLowerBounds','smallerAlternativesExcluded']
 const historicalIds = [...contracts].filter(([, c]) => c.group === 'GT01').map(([id]) => id)
 const reviewed = exactReview(gt01,historicalIds)
+// Un chemin seul ne valide pas une représentation périmée ou incomplète.
+const commonPath=baseProofs.commonRepresentation
+const common=commonPath&&reviewed&&!sufficiency.remaining
+  ? (await import('./registre-commun.mjs')).registry : null
+const representationCurrent=Boolean(common?.current&&read(commonPath).includes(common.signature))
 const pending = obligations.filter(key => {
+  if(key==='commonRepresentation'&&!representationCurrent)return true
   const path = baseProofs[key]
   if (path === null || (key === 'historicalScopeRechecked' && !reviewed)) return true
   assert(read(path).trim(), key)
@@ -142,4 +148,4 @@ const pending = obligations.filter(key => {
 if (sufficiency.remaining) pending.push('integralTranslations')
 const minimum = {pending, status: pending.length ? 'open' : 'declared-proved-for-fixed-vocabulary'}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  console.log(JSON.stringify({counts, sufficiency, historicalReview: {validated:gt01.validated.length,remaining:gt01.remaining,exact:reviewed}, minimum}, null, 2))
+  console.log(JSON.stringify({counts, sufficiency, representationCurrent, historicalReview: {validated:gt01.validated.length,remaining:gt01.remaining,exact:reviewed}, minimum}, null, 2))
