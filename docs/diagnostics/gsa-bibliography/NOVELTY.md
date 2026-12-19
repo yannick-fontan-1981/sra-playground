@@ -15,3 +15,6 @@ Révision des croyances, explications d'action, modules dialectiques et contexte
 
 ## R04a
 Acquisition de règles par explication et acquisition de stratégies/macro-opérateurs ont des antériorités directes en 1986 (confiance élevée). La nouveauté de l'acquisition autonome SRA n'est pas établie; il faut comparer aussi apprentissage au niveau connaissance, induction et révision de théorie. La réduction contractuelle des 443 reste distincte. Une théorie correcte fournie et une théorie découverte ne sont pas le même contrat.
+
+## R04b
+Acquisition non déductive, induction logique, invention de prédicats et apprentissage de modèles d'action ont des antériorités directes (confiance élevée). Originalité d'une méthode GSA spécifique indéterminée. Contribution potentielle: contrat commun des 443, coût explicite et acquisition/révision de compositions avec preuves et transfert; aucune preuve de nouveauté par absence de référence.
