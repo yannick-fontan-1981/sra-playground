@@ -1,0 +1,598 @@
+[
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "oriented-delivery",
+    "cohort": "source:WA30",
+    "codes": [
+      "WA30"
+    ],
+    "start": 1,
+    "end": 9,
+    "cap": 166,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "oriented-delivery.jsonl",
+    "sha256": "84c9aec1ddd134c7436a32773e2f5567645a9b48bca21e145138c9e828a65252"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "mirror-isles",
+    "cohort": "SS01",
+    "codes": [
+      "SS01"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 120,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "mirror-isles.jsonl",
+    "sha256": "2de80dd7c5d017aa7ed975de68c88338a089fbe2905a79c694af90961aebc2e7"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "la-force-rouge",
+    "cohort": "SS02",
+    "codes": [
+      "SS02"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 160,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "la-force-rouge.jsonl",
+    "sha256": "3ce4818e9949785ffd9b090dc2494eaacc13977d86acca2f3d9c95fcca994a27"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "la-ruse-verte",
+    "cohort": "SS03",
+    "codes": [
+      "SS03"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 240,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "la-ruse-verte.jsonl",
+    "sha256": "37b5306dc3e2f5d3f3d7ccdc606fe07c8d5776303fb4254281eab2b9e4ae074d"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "l-axe-violet",
+    "cohort": "SS04",
+    "codes": [
+      "SS04"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 150,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "l-axe-violet.jsonl",
+    "sha256": "8b5512ede9d658a79bf4ca5e53cf731adf2b3a8eee9a8a2874c630ff883d2d2a"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "local-carry",
+    "cohort": "SS05",
+    "codes": [
+      "SS05"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 155,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "local-carry.jsonl",
+    "sha256": "e989ba865f960a692e53a04e304736bf7bb6e2a02669910bd3ac76033da97063"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "actor-composition",
+    "cohort": "SS06",
+    "codes": [
+      "SS06"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 125,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "actor-composition.jsonl",
+    "sha256": "8562bf5e905fa2f61a135d389aa1244dc99aa9d8a965090b02daab883af7cc04"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "destination-set",
+    "cohort": "SS07",
+    "codes": [
+      "SS07"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 180,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "destination-set.jsonl",
+    "sha256": "52d954e52ea7c101c593ceab5f34f5dc1af35f9a0c89edd97f3d9e64679c529c"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "pressure-transfer",
+    "cohort": "SS10",
+    "codes": [
+      "SS10"
+    ],
+    "start": 1,
+    "end": 7,
+    "cap": 150,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "pressure-transfer.jsonl",
+    "sha256": "4b697bf737a7a98e0e917191697e9edf3fde1d6e26b563fa98debd92f1911e1e"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "exchange-access",
+    "cohort": "SS11",
+    "codes": [
+      "SS11"
+    ],
+    "start": 1,
+    "end": 5,
+    "cap": 240,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "exchange-access.jsonl",
+    "sha256": "1ff6ef336ac4b8507d978a611bb49ad8b425da553627f48bac74b1d59aad7d86"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "projection-inquiry",
+    "cohort": "SS12",
+    "codes": [
+      "SS12"
+    ],
+    "start": 1,
+    "end": 5,
+    "cap": 240,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "projection-inquiry.jsonl",
+    "sha256": "426f0ce17edf5973164e297310edc8eeb5e8b3fc78509a8ef40da866761495d5"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "shared-crossing",
+    "cohort": "SS17",
+    "codes": [
+      "SS17"
+    ],
+    "start": 1,
+    "end": 1,
+    "cap": 240,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "shared-crossing.jsonl",
+    "sha256": "bea8c524ef35c526608dc80990301ac8d5f5aeeae93f6b1e20115cb6b049fc29"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "context-roles",
+    "cohort": "DIMS",
+    "codes": [
+      "DIMS"
+    ],
+    "start": 1,
+    "end": 7,
+    "cap": 355,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "context-roles.jsonl",
+    "sha256": "bb05d9f1e1a03faa68c043cbd131701cfbecf9e0708c5f7c88b9316737728192"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "assigned-delivery",
+    "cohort": "DIM2",
+    "codes": [
+      "DIM2"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 142,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "assigned-delivery.jsonl",
+    "sha256": "08508132acc90e2656f11f1096dbbc73c94e7220e7fd1e4ec0194f4bcda2201b"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "living-support",
+    "cohort": "DIM3",
+    "codes": [
+      "DIM3"
+    ],
+    "start": 1,
+    "end": 3,
+    "cap": 80,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "living-support.jsonl",
+    "sha256": "eafadb103d02242df7e3fd5a5428bea3f3b856b47fe495c9827c03749a61ed89"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "marked-field",
+    "cohort": "source:SIGN",
+    "codes": [
+      "SIGN"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 98,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "marked-field.jsonl",
+    "sha256": "8869acdd34f1f3f45f24e1261cf73287188b598b2ebc8a7c551967e20fc653d2"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "slot-reserve",
+    "cohort": "source:SB26",
+    "codes": [
+      "SB26"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 80,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "slot-reserve.jsonl",
+    "sha256": "2238f9fbaf632cc0bae37279b5d2d330256f17a1b442924524eacef4f78e200f"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "reactive-motion",
+    "cohort": "source:FUIT",
+    "codes": [
+      "FUIT"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 58,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "reactive-motion.jsonl",
+    "sha256": "347540e0734051472444e5e4723b28c6009e2f13d16f61c585f55617188a48da"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "timed-crossing",
+    "cohort": "source:EVAS",
+    "codes": [
+      "EVAS"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 80,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "timed-crossing.jsonl",
+    "sha256": "fcd686adca1ffc08f91f40ea0cb291e30064a077764514b6aa0d88e13a1203d0"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "cargo-transport",
+    "cohort": "source:GABA",
+    "codes": [
+      "GABA"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 128,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "cargo-transport.jsonl",
+    "sha256": "bea016b4aa32fb33a4fecd926df88e684b1e0454140f278ecad81a2f861d7f4b"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "profile-preparation",
+    "cohort": "source:LKEY",
+    "codes": [
+      "LKEY"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 36,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "profile-preparation.jsonl",
+    "sha256": "5894adbe7badbd9524f0718369c1946494cce15a73365f3ca75a147baa9b2943"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "queue-receipts",
+    "cohort": "source:COLM",
+    "codes": [
+      "COLM"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 69,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "queue-receipts.jsonl",
+    "sha256": "3c12e4a7516f8fec9cd79348935a304217996c6ac37dce1c31c00f7a4e8ac42f"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "observed-openings",
+    "cohort": "source:ESCT",
+    "codes": [
+      "ESCT"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 30,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "observed-openings.jsonl",
+    "sha256": "a6fc2e5990c224fcb3d38244ce148d24336f30e32e212c81bd22d30025470b16"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "population-preparation",
+    "cohort": "source:VOIS",
+    "codes": [
+      "VOIS"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 80,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "population-preparation.jsonl",
+    "sha256": "f5dbb7f533849413e947a7601ecd7d40900f36b28051018a98b94c9b64f4e050"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "passage-walking",
+    "cohort": "source:PORT",
+    "codes": [
+      "PORT"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 32,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "passage-walking.jsonl",
+    "sha256": "77a3844720a21f8741c0c19f88dc006416730f0a115c808778a1288b575805a9"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "workshop-phase",
+    "cohort": "source:LS20",
+    "codes": [
+      "LS20"
+    ],
+    "start": 1,
+    "end": 7,
+    "cap": 129,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "workshop-phase.jsonl",
+    "sha256": "7ea5575a576c3d0cb4d7f8a5191617a9f86b0128c63a8702da388878a041af8c"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "matching-edges",
+    "cohort": "source:GRAV",
+    "codes": [
+      "GRAV"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 57,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "matching-edges.jsonl",
+    "sha256": "e176db7e31e7675aafd765d78ad3fe2f4a65d7fb4311c2a092a1a17035a31e8a"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "public-panel",
+    "cohort": "source:DC22",
+    "codes": [
+      "DC22"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 271,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "public-panel.jsonl",
+    "sha256": "ea7f07dc27da83518536a94e95e3725ed70fecb3e21c24d1fceb54df148ae36b"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "guarded-passengers",
+    "cohort": "source:CGWL",
+    "codes": [
+      "CGWL"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 74,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "guarded-passengers.jsonl",
+    "sha256": "55962ee2cd4890312e29a98d1a99d03387b2bf851edcd60b16e9ff516a9a88a4"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "crossing-rows",
+    "cohort": "source:WEAV",
+    "codes": [
+      "WEAV"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 48,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "crossing-rows.jsonl",
+    "sha256": "efde7be0452342d9381d5c8b3a1869804fc6d11e3eceb201ed779c17fa23eab9"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "carrier-preparation",
+    "cohort": "source:LF52",
+    "codes": [
+      "LF52"
+    ],
+    "start": 1,
+    "end": 10,
+    "cap": 178,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "carrier-preparation.jsonl",
+    "sha256": "5fc32af9a4784d3c9e20747c70bbd93da363ba0ad5f965332de39afb6eebc935"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "support-selection",
+    "cohort": "source:SK48",
+    "codes": [
+      "SK48"
+    ],
+    "start": 1,
+    "end": 8,
+    "cap": 96,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "support-selection.jsonl",
+    "sha256": "f5574d8f5b5dba6eeb2124a97e867db2fd187c85c0564fe72a41667a1e9c79d9"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "surface-routes",
+    "cohort": "source:ETAG",
+    "codes": [
+      "ETAG"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 80,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "surface-routes.jsonl",
+    "sha256": "2ec03ec3cc7410748395039c27888785e3b05d7a6b59b2702dcaa0c9e7f8daeb"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "grid-navigation",
+    "cohort": "source:SNAR",
+    "codes": [
+      "SNAR"
+    ],
+    "start": 1,
+    "end": 6,
+    "cap": 44,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "grid-navigation.jsonl",
+    "sha256": "c0fcb84fb03cf8e07b831f6992923ad1daf88e6d04a3d23ca605933f8ae1d87d"
+  },
+  {
+    "schema": "sic.continuity-ci.v1",
+    "sha": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+    "runId": "50630210989",
+    "name": "native-sources",
+    "cohort": "source:AR25,HANO",
+    "codes": [
+      "AR25",
+      "HANO"
+    ],
+    "start": 1,
+    "end": 1,
+    "cap": 120,
+    "solver": "sic",
+    "parallelWorkers": 1,
+    "file": "native-sources.jsonl",
+    "sha256": "b0fd8a5177843492f3078a0d2f5631945e3e389442620d6d4c9fe76b65d8127c"
+  }
+]

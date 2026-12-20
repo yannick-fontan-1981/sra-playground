@@ -1,0 +1,2922 @@
+{
+  "pin": "57e17f004fe58b56903195cbe2eb2a2c1d1459d0",
+  "summary": {
+    "games": 137,
+    "protectedSteps": 9420,
+    "refused": 5,
+    "admitted": 5,
+    "changed": 5,
+    "weakTrials": 13498,
+    "weakRevoked": 31
+  },
+  "games": [
+    {
+      "code": "AR25",
+      "protectedSteps": 168,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 223,
+        "confirmed": 215,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "BP35",
+      "protectedSteps": 26,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 274,
+        "confirmed": 266,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "CD82",
+      "protectedSteps": 5,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 2,
+        "confirmed": 1,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:aae860b95fabcfb8"
+      }
+    },
+    {
+      "code": "CN04",
+      "protectedSteps": 113,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 178,
+        "confirmed": 172,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "DC22",
+      "protectedSteps": 131,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 169,
+        "confirmed": 164,
+        "unknown": 4,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:197:frame:d1dac3861883edf7"
+      }
+    },
+    {
+      "code": "FT09",
+      "protectedSteps": 48,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 5,
+        "confirmed": 4,
+        "unknown": 1
+      }
+    },
+    {
+      "code": "G50T",
+      "protectedSteps": 3,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 259,
+        "confirmed": 252,
+        "unknown": 7
+      }
+    },
+    {
+      "code": "KA59",
+      "protectedSteps": 120,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 263,
+        "confirmed": 258,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "LF52",
+      "protectedSteps": 177,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 450,
+        "confirmed": 449,
+        "unknown": 1
+      }
+    },
+    {
+      "code": "LP85",
+      "protectedSteps": 74,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 83,
+        "confirmed": 75,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "LS20",
+      "protectedSteps": 127,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 365,
+        "confirmed": 358,
+        "unknown": 7
+      }
+    },
+    {
+      "code": "M0R0",
+      "protectedSteps": 63,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 175,
+        "confirmed": 169,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "R11L",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 17,
+        "confirmed": 17,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "RE86",
+      "protectedSteps": 327,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 521,
+        "confirmed": 513,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "S5I5",
+      "protectedSteps": 102,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 198,
+        "confirmed": 190,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "SB26",
+      "protectedSteps": 80,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SC25",
+      "protectedSteps": 3,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 103,
+        "confirmed": 97,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "SK48",
+      "protectedSteps": 297,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 82,
+        "confirmed": 78,
+        "unknown": 3,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:96:frame:2c50c2251d2b113f"
+      }
+    },
+    {
+      "code": "SP80",
+      "protectedSteps": 46,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 69,
+        "confirmed": 69,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SU15",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 3,
+        "confirmed": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "TN36",
+      "protectedSteps": 92,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 12,
+        "confirmed": 9,
+        "unknown": 2,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:114:frame:b2098fbf5d1a7e95"
+      }
+    },
+    {
+      "code": "TR87",
+      "protectedSteps": 95,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 178,
+        "confirmed": 172,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "TU93",
+      "protectedSteps": 20,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 170,
+        "confirmed": 161,
+        "unknown": 9
+      }
+    },
+    {
+      "code": "VC33",
+      "protectedSteps": 138,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 77,
+        "confirmed": 72,
+        "unknown": 4,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:35a294e94b178a0e"
+      }
+    },
+    {
+      "code": "WA30",
+      "protectedSteps": 252,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 568,
+        "confirmed": 559,
+        "unknown": 9
+      }
+    },
+    {
+      "code": "SKBN",
+      "protectedSteps": 86,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 85,
+        "confirmed": 79,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "CLRS",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 40,
+        "confirmed": 34,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "SWCH",
+      "protectedSteps": 7,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 174,
+        "confirmed": 169,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "STCK",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 22,
+        "confirmed": 18,
+        "unknown": 4
+      }
+    },
+    {
+      "code": "HANO",
+      "protectedSteps": 30,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 47,
+        "confirmed": 43,
+        "unknown": 4
+      }
+    },
+    {
+      "code": "SEQN",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 22,
+        "confirmed": 17,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "MIND",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 63,
+        "confirmed": 57,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "MEMO",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 1,
+        "confirmed": 0,
+        "unknown": 1
+      }
+    },
+    {
+      "code": "REGN",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 19,
+        "confirmed": 16,
+        "unknown": 2,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:8627df98a4d96f6c"
+      }
+    },
+    {
+      "code": "CONN",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "DNOI",
+      "protectedSteps": 10,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SYME",
+      "protectedSteps": 22,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "GORI",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 18,
+        "confirmed": 17,
+        "unknown": 1
+      }
+    },
+    {
+      "code": "KEYD",
+      "protectedSteps": 77,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 128,
+        "confirmed": 122,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "LOGI",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 7,
+        "confirmed": 4,
+        "unknown": 3
+      }
+    },
+    {
+      "code": "PORT",
+      "protectedSteps": 65,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 89,
+        "confirmed": 83,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "FOGW",
+      "protectedSteps": 22,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 152,
+        "confirmed": 146,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "LIFE",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 24,
+        "confirmed": 24,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "VALV",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 36,
+        "confirmed": 31,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "SIGN",
+      "protectedSteps": 117,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 242,
+        "confirmed": 236,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "CASC",
+      "protectedSteps": 1,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 67,
+        "confirmed": 61,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "CRAF",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 39,
+        "confirmed": 39,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "ESCT",
+      "protectedSteps": 9,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 92,
+        "confirmed": 86,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "LS19",
+      "protectedSteps": 146,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 302,
+        "confirmed": 294,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "FITE",
+      "protectedSteps": 1,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 8,
+        "confirmed": 6,
+        "unknown": 1,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:c4eee5c429dbfb9f"
+      }
+    },
+    {
+      "code": "AS66",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 19,
+        "confirmed": 15,
+        "unknown": 3,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:00273b5b06ca0464"
+      }
+    },
+    {
+      "code": "GARE",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 6,
+        "confirmed": 5,
+        "unknown": 1
+      }
+    },
+    {
+      "code": "COLM",
+      "protectedSteps": 57,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 79,
+        "confirmed": 73,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "GABA",
+      "protectedSteps": 408,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 415,
+        "confirmed": 409,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "FUIT",
+      "protectedSteps": 46,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 158,
+        "confirmed": 152,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "ETAG",
+      "protectedSteps": 223,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 251,
+        "confirmed": 245,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "TICT",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 7,
+        "confirmed": 5,
+        "unknown": 1,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:e94456f1bd7b783f"
+      }
+    },
+    {
+      "code": "GLOB",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 8,
+        "confirmed": 5,
+        "unknown": 3
+      }
+    },
+    {
+      "code": "KATA",
+      "protectedSteps": 92,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 107,
+        "confirmed": 101,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "HOLE",
+      "protectedSteps": 44,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 3,
+        "confirmed": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "GRAV",
+      "protectedSteps": 15,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 28,
+        "confirmed": 25,
+        "unknown": 3
+      }
+    },
+    {
+      "code": "VOIS",
+      "protectedSteps": 135,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 137,
+        "confirmed": 131,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "POLA",
+      "protectedSteps": 1,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 19,
+        "confirmed": 14,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "ELAS",
+      "protectedSteps": 24,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 185,
+        "confirmed": 181,
+        "unknown": 4
+      }
+    },
+    {
+      "code": "TRIA",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 2,
+        "confirmed": 1,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:5a0587572e4697c8"
+      }
+    },
+    {
+      "code": "SERI",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 2,
+        "confirmed": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "code": "COMB",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 65,
+        "confirmed": 60,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "ISOS",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 4,
+        "confirmed": 4,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SELE",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 1,
+        "confirmed": 0,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:d056c2a1b630ccd2"
+      }
+    },
+    {
+      "code": "REWI",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 19,
+        "confirmed": 19,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "LKEY",
+      "protectedSteps": 78,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 88,
+        "confirmed": 82,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "TEQU",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 52,
+        "confirmed": 46,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "GMAP",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 50,
+        "confirmed": 44,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "CGWL",
+      "protectedSteps": 45,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 7,
+        "confirmed": 6,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:2f14e5e077234ac7"
+      }
+    },
+    {
+      "code": "WEAV",
+      "protectedSteps": 10,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 129,
+        "confirmed": 123,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "GRIL",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 36,
+        "confirmed": 34,
+        "unknown": 2
+      }
+    },
+    {
+      "code": "DICO",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 24,
+        "confirmed": 24,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "EVAS",
+      "protectedSteps": 9,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 56,
+        "confirmed": 56,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "KLOT",
+      "protectedSteps": 20,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 44,
+        "confirmed": 38,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "UPST",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 1,
+        "confirmed": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "THER",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 3,
+        "confirmed": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "ZIPP",
+      "protectedSteps": 80,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "AMZE",
+      "protectedSteps": 6,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "PIPE",
+      "protectedSteps": 48,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 25,
+        "confirmed": 21,
+        "unknown": 4
+      }
+    },
+    {
+      "code": "GIGO",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 33,
+        "confirmed": 29,
+        "unknown": 4
+      }
+    },
+    {
+      "code": "CATL",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 36,
+        "confirmed": 30,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "PRTL",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 61,
+        "confirmed": 55,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "MOTO",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "ONDE",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 7,
+        "confirmed": 4,
+        "unknown": 3
+      }
+    },
+    {
+      "code": "SNAR",
+      "protectedSteps": 42,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 138,
+        "confirmed": 132,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "TRCP",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SPOR",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 45,
+        "confirmed": 39,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "CWSE",
+      "protectedSteps": 1,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 157,
+        "confirmed": 152,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "CAVA",
+      "protectedSteps": 5,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 17,
+        "confirmed": 17,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SMLP",
+      "protectedSteps": 1,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 5,
+        "confirmed": 0,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "DAME",
+      "protectedSteps": 16,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 13,
+        "confirmed": 8,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "HPDL",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 17,
+        "confirmed": 17,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "CATR",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 24,
+        "confirmed": 23,
+        "unknown": 1
+      }
+    },
+    {
+      "code": "RECR",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 22,
+        "confirmed": 16,
+        "unknown": 6
+      }
+    },
+    {
+      "code": "RSWP",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 41,
+        "confirmed": 36,
+        "unknown": 5
+      }
+    },
+    {
+      "code": "SS01",
+      "protectedSteps": 243,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 168,
+        "confirmed": 163,
+        "unknown": 4,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:191:frame:d9f2d809f679393e"
+      }
+    },
+    {
+      "code": "SS02",
+      "protectedSteps": 439,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 514,
+        "confirmed": 506,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "SS03",
+      "protectedSteps": 424,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 459,
+        "confirmed": 451,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "SS04",
+      "protectedSteps": 374,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 108,
+        "confirmed": 104,
+        "unknown": 3,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:126:frame:47a2518f5d9ef0c7"
+      }
+    },
+    {
+      "code": "SS05",
+      "protectedSteps": 351,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 358,
+        "confirmed": 350,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "SS06",
+      "protectedSteps": 287,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 334,
+        "confirmed": 327,
+        "unknown": 7
+      }
+    },
+    {
+      "code": "SS07",
+      "protectedSteps": 437,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 480,
+        "confirmed": 472,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "SS08",
+      "protectedSteps": 285,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 85,
+        "confirmed": 82,
+        "unknown": 2,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:117:frame:edfe9f24c5aa6d5f"
+      }
+    },
+    {
+      "code": "SS09",
+      "protectedSteps": 146,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 74,
+        "confirmed": 73,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:89:frame:2deb318c30c1f0d9"
+      }
+    },
+    {
+      "code": "SS10",
+      "protectedSteps": 351,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 473,
+        "confirmed": 465,
+        "unknown": 8
+      }
+    },
+    {
+      "code": "SS11",
+      "protectedSteps": 196,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 10,
+        "confirmed": 9,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:762abb68200a9cb5"
+      }
+    },
+    {
+      "code": "SS12",
+      "protectedSteps": 27,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 73,
+        "confirmed": 73,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SS13",
+      "protectedSteps": 61,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 49,
+        "confirmed": 47,
+        "unknown": 1,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:65:frame:a97836f179407476"
+      }
+    },
+    {
+      "code": "SS14",
+      "protectedSteps": 8,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 74,
+        "confirmed": 74,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SS15",
+      "protectedSteps": 139,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 182,
+        "confirmed": 179,
+        "unknown": 3
+      }
+    },
+    {
+      "code": "SS16",
+      "protectedSteps": 39,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 66,
+        "confirmed": 66,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SS17",
+      "protectedSteps": 31,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 8,
+        "confirmed": 7,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:39961811d433a22a"
+      }
+    },
+    {
+      "code": "SS18",
+      "protectedSteps": 43,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 37,
+        "confirmed": 35,
+        "unknown": 1,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:53:frame:cbae2cc1e49ba16a"
+      }
+    },
+    {
+      "code": "SS19",
+      "protectedSteps": 30,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 64,
+        "confirmed": 64,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SS20",
+      "protectedSteps": 27,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 23,
+        "confirmed": 22,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:90cd1e140c1c18b4"
+      }
+    },
+    {
+      "code": "SS21",
+      "protectedSteps": 40,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 68,
+        "confirmed": 68,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SS22",
+      "protectedSteps": 23,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 5,
+        "confirmed": 4,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:e3e49101829b58af"
+      }
+    },
+    {
+      "code": "SS23",
+      "protectedSteps": 70,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 67,
+        "confirmed": 67,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "SS24",
+      "protectedSteps": 27,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 3,
+        "confirmed": 2,
+        "unknown": 0,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:c2cadc3a94bc86a4"
+      }
+    },
+    {
+      "code": "SS25",
+      "protectedSteps": 45,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 67,
+        "confirmed": 67,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "DIM6",
+      "protectedSteps": 60,
+      "refused": 2,
+      "admitted": 2,
+      "human": {
+        "trials": 2,
+        "confirmed": 2,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 2,
+        "confirmed": 2,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 81,
+        "confirmed": 77,
+        "unknown": 3,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:3944cc218b8d753c"
+      }
+    },
+    {
+      "code": "DIM5",
+      "protectedSteps": 59,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 94,
+        "confirmed": 91,
+        "unknown": 2,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:109:frame:67194cb4cd5739cb"
+      }
+    },
+    {
+      "code": "DIM4",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 7,
+        "confirmed": 7,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "DIM3",
+      "protectedSteps": 56,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 95,
+        "confirmed": 91,
+        "unknown": 3,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:114:frame:90a3181526eb7cdc"
+      }
+    },
+    {
+      "code": "DIM2",
+      "protectedSteps": 59,
+      "refused": 3,
+      "admitted": 3,
+      "human": {
+        "trials": 3,
+        "confirmed": 3,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 3,
+        "confirmed": 3,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 74,
+        "confirmed": 71,
+        "unknown": 2,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:87:frame:a2d9aecc61ca79fa"
+      }
+    },
+    {
+      "code": "DIMS",
+      "protectedSteps": 24,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 34,
+        "confirmed": 32,
+        "unknown": 1,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:4f343625711c4a41"
+      }
+    },
+    {
+      "code": "HDL3",
+      "protectedSteps": 107,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 136,
+        "confirmed": 132,
+        "unknown": 3,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:161:frame:bc10999c6cec6599"
+      }
+    },
+    {
+      "code": "HDL2",
+      "protectedSteps": 106,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 232,
+        "confirmed": 224,
+        "unknown": 7,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:294:frame:1214d40b628f450c"
+      }
+    },
+    {
+      "code": "HDLE",
+      "protectedSteps": 288,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 122,
+        "confirmed": 119,
+        "unknown": 2,
+        "refuted": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:141:frame:dde450bd25f8ef5b"
+      }
+    },
+    {
+      "code": "RLAI",
+      "protectedSteps": 5,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "RSRV",
+      "protectedSteps": 7,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "code": "PRSM",
+      "protectedSteps": 0,
+      "refused": 0,
+      "admitted": 0,
+      "human": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "model": {
+        "trials": 0,
+        "confirmed": 0,
+        "unknown": 0
+      },
+      "weak": {
+        "trials": 7,
+        "confirmed": 4,
+        "unknown": 3
+      }
+    }
+  ]
+}

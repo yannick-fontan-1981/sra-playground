@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSA avec SIC · Journal de décision</title>
+<style>
+*{box-sizing:border-box} body{background:#f6f5ef;color:#192e34;font:17px/1.5 system-ui;margin:3% auto;padding:0 18px;max-width:960px}h1{font-size:clamp(27px,4vw,44px);margin:0;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 8px}
+small,label{font-weight:650;color:#21645c}small{letter-spacing:.1em}article,aside{padding:18px 21px;border-radius:12px;background:white;border:1px solid #d5ded7;margin:12px 0;overflow-wrap:anywhere}
+aside{border-left:5px solid #178470;background:#e2f5ef}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:end}input,button,select{font:inherit;border:1px solid #98b3ab;padding:6px 10px;background:#fff;border-radius:8px;color:inherit;max-width:100%}button{background:#193b42;color:white;cursor:pointer}button:disabled{opacity:.4}input{width:6em}p{margin:.4em 0 .8em}pre{white-space:pre-wrap;font:15px/1.6 monospace}footer{color:#465764;font-size:14px}
+</style>
+<small>ARC 3 &nbsp; / &nbsp; JOURNAL HORS LIGNE</small>
+<h1>Quand GSA intervient dans SIC</h1>
+<p id="scope"></p>
+<nav><label>Jeu<br><select id="game"></select></label><label>Geste de la partie<br><input id="step" type="number" min="1"></label>
+<button id="prev" aria-label="Précédent">←</button><button id="next" aria-label="Suivant">→</button>
+<button id="vote">Arbitrage suivant</button><button id="memo">Conflit de prévisions suivant</button></nav>
+<p id="score"></p>
+<aside id="impact"></aside>
+<article><small id="where"></small><h2 id="played"></h2><div id="sic"></div><pre id="route"></pre><div id="decision"></div><div id="proof"></div></article>
+<article><h2>Mémoire inter-jeux · analyse après la partie</h2><div id="transfer"></div></article>
+<article><h2>Autres parcours gagnants sous retrait croisé</h2><pre id="alts"></pre></article>
+<footer id="pin"></footer>
+<script>
+const {source,summary:s,rows}=/*RECEIPTS*/;
+const el=id=>document.getElementById(id), show=(id,v)=>el(id).textContent=v;
+const effect=x=>({change:'image modifiée',still:'image inchangée',credit:'niveau validé'}[x]??x);
+show('scope',s.games+' jeux · '+s.active.actions+' gestes enregistrés. Même SIC dans les deux essais. La référence conserve les conseils GSA. L’essai actif applique aussi leur contrôle à l’admission des gestes.');
+show('pin','Source native '+source+' · Les numéros commencent au premier geste du niveau 1. Une divergence ne prouve aucun gain de niveau. Les boutons parcourent les enregistrements de tous les jeux.');
+for(const g of rows)el('game').add(new Option(g.code+(g.at?' • divergence':''),g.code));
+let game,n;
+function view(g,i){
+ game=g;n=Math.max(1,Math.min(g.moves.length,Math.trunc(i)||1));
+ el('game').value=g.code;el('step').max=g.moves.length;el('step').value=n;
+ el('prev').disabled=n===1;el('next').disabled=n===g.moves.length;
+ const [level,cmd,result,family,route,status,hash,v,m]=g.moves[n-1];
+ show('score',g.code+' · '+g.moves.length+' gestes · niveaux validés en actif '+g.score+'/'+g.total+' · référence '+g.ref+'/'+g.total+(g.timed?' · limite de temps atteinte':''));
+ show('impact',g.at?'Première divergence au geste '+g.at+(g.prior?' · référence '+g.prior+' → actif '+g.moves[g.at-1][1]:'')+'. Après ce geste les historiques diffèrent.':'Aucune divergence de geste constatée sur la partie commune.');
+ show('where','NIVEAU '+level+' / GESTE '+n+' / IMAGE '+hash);
+ show('played',cmd+' → '+effect(result));show('sic','Famille SIC · '+family);
+ show('route','Vérifications GSA · '+route+(v?'\nArbitrage · '+v[2]:''));
+ show('decision',v?'GSA préfère '+v[0]+' à '+v[1]+'. Nombre d’essais dans cette situation, dans le même ordre · '+v[3].join(' / ')+'. '+(v[5]?'Repli sur SIC.':v[0]===cmd?'Proposition exécutée.':'Proposition non suivie.'):'Aucun vote du nouvel arbitrage à ce geste ('+status+').');
+ const p=el('proof');p.replaceChildren();
+ if(v?.[6])p.append('Au même instant la référence a joué '+v[7]+' via '+v[6]+'. ',document.createElement('br'));
+ if(v){p.append('Revoir les observations qui ont motivé le vote ');for(const k of v[4]){const b=document.createElement('button');b.textContent=k;b.onclick=()=>view(g,k);p.append(b,' ')}}
+ show('transfer',m?'Sans mémoire, '+effect(m[0])+'. Avec mémoire, '+effect(m[1])+'. Retour observé, '+effect(result)+'. '+(m[3]==='prefer'?m[2]+' familles sources.':'Abstention.')+' Cette comparaison ne pilote pas le geste.':'Aucun conflit évaluable pour ce geste.');
+ show('alts',g.alternatives.map(([l,c,j,a,b])=>'L'+l+' · divergence au geste '+j+' du niveau\n'+c[0]+' gestes sans '+a+'\n'+c[1]+' gestes sans '+b).join('\n\n')||'Aucune paire répondant aux critères.');
+}
+function seek(slot){
+ const hits=rows.flatMap(g=>g.moves.flatMap((x,i)=>x[slot]?[[g,i+1]]:[]));
+ const hit=hits.find(([g,i])=>g===game?i>n:rows.indexOf(g)>rows.indexOf(game))||hits[0];
+ if(hit)view(...hit);
+}
+el('vote').onclick=()=>seek(7);el('memo').onclick=()=>seek(8);
+el('game').onchange=e=>{const g=rows.find(r=>r.code===e.target.value);view(g,g.at||1)};
+el('prev').onclick=()=>view(game,n-1);el('next').onclick=()=>view(game,n+1);
+el('step').onchange=e=>view(game,e.target.value);
+const first=rows.find(g=>g.at&&g.moves[g.at-1][7])||rows.find(g=>g.at)||rows[0];view(first,first.at||1);
+</script></html>
