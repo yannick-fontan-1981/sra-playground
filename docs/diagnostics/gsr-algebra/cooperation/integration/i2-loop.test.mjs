@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { continuityCohorts } from '../../../../../scripts/verify-sic-continuity.mjs';
 import { audit } from './i2-review.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -111,6 +113,8 @@ test('Independent ledger requires the original forecast before dispatch and the 
     (e) => (e[3][1].source = b.observation_ref),
     (e) => (e[3][1].review.refuted = []),
     (e) => (e[3][1].effect = 'still'),
+    (e) => (e[1][1].forecast.predictions[0].values[0] = 'change'),
+    (e) => (e[3][1].revision = 'repeat'),
     (e) => e.push(e[3]),
     (e) => e.reverse(),
   ]) {
@@ -129,4 +133,18 @@ test('A repeated input leaves another action and a planned series untouched', ()
   for (const plan of [[], [xs[2]], [xs[0], xs[1]], [xs[2], xs[0]]])
     assert.equal(l.propose(obs(2), xs, 0, plan), xs);
   assert.deepEqual(l.propose(obs(2), xs, 0, [xs[0]]), xs.slice(1));
+});
+
+test('Every protected cohort must run and be reconciled with its original caps', () => {
+  const yaml = readFileSync(
+    new URL('../../../../../.github/workflows/sic-continuity.yml', import.meta.url),
+    'utf8',
+  );
+  const matrix = [...yaml.matchAll(/- \{ name: ([\w-]+), cohort: '?([\w,:]+)'?, end: (\d+), cap: (\d+) \}/g)];
+  const check = [...yaml.matchAll(/\['([\w-]+)', '([\w,:]+)', (\d+), (\d+)\]/g)];
+  const expected = continuityCohorts()
+    .map(({ name, cohort, end, cap }) => [name, cohort, end, cap])
+    .sort();
+  for (const rows of [matrix, check])
+    assert.deepEqual(rows.map(([, name, cohort, end, cap]) => [name, cohort, +end, +cap]).sort(), expected);
 });

@@ -123,9 +123,9 @@ jobs:
     if: needs.scope.outputs.route == 'full' && needs.scope.outputs.complete != 'true'
     name: Continuity / ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    # Historical cohorts took up to 2m13s; retain room for WA30 and runner variance.
+    # Include the extended role campaigns, which can exceed the old 15 minute CI limit.
     # This job timeout does not change the game's action or active-time budgets.
-    timeout-minutes: 15
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -361,6 +361,9 @@ jobs:
             ['actor-composition', 'SS06', 8, 125], ['destination-set', 'SS07', 8, 180],
             ['pressure-transfer', 'SS10', 7, 150],
             ['exchange-access', 'SS11', 5, 240],
+            ['projection-inquiry', 'SS12', 5, 240], ['shared-crossing', 'SS17', 1, 240],
+            ['context-roles', 'DIMS', 7, 355], ['assigned-delivery', 'DIM2', 8, 142],
+            ['living-support', 'DIM3', 3, 80],
             ['slot-reserve', 'source:SB26', 8, 80],
             ['reactive-motion', 'source:FUIT', 6, 58],
             ['timed-crossing', 'source:EVAS', 6, 80],

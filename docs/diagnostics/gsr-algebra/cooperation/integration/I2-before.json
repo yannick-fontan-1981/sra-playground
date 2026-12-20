@@ -1,0 +1,431 @@
+{
+  "source": "973778b4138062330297cc17a698e057308edfe6",
+  "counts": {
+    "games": 137,
+    "receipts": 411,
+    "levels": 923,
+    "families": 123,
+    "proposals": 16,
+    "changes": 7,
+    "attributed": 7,
+    "redirects": [
+      "DIM3",
+      "DIM2",
+      "HDLE"
+    ],
+    "directFamilies": [
+      "sic_cavity_access",
+      "sic_test_prepared_effects",
+      "sic_public_input_exploration"
+    ],
+    "shiftsWithoutProposal": [],
+    "observerShifts": [],
+    "scoreDifferences": [
+      [
+        "LS20",
+        7,
+        5,
+        7
+      ],
+      [
+        "WA30",
+        9,
+        8,
+        9
+      ]
+    ],
+    "gains": [],
+    "losses": [],
+    "vsI1": [],
+    "changedFamilies": [
+      "sic_public_input_exploration",
+      "sic_test_prepared_effects",
+      "sic_cavity_access"
+    ]
+  },
+  "controls": {
+    "active": {
+      "actions": 23464,
+      "credits": 768,
+      "linked": 23464,
+      "learned": 17247,
+      "ms": 7624251,
+      "experiments": 114,
+      "visited": 792,
+      "timed": 2
+    },
+    "observe": {
+      "actions": 23335,
+      "credits": 765,
+      "linked": 23335,
+      "learned": 17126,
+      "ms": 7925111,
+      "experiments": 139,
+      "visited": 791,
+      "timed": 4
+    },
+    "off": {
+      "actions": 23467,
+      "credits": 768,
+      "linked": 0,
+      "learned": 0,
+      "ms": 7551929,
+      "experiments": 0,
+      "visited": 792,
+      "timed": 2
+    }
+  },
+  "admissions": {
+    "preferred": 56,
+    "retained": 6,
+    "other": 52
+  },
+  "SK48": {
+    "code": "SK48",
+    "group": "official",
+    "levels": 8,
+    "previous": 8,
+    "active": {
+      "actions": 348,
+      "credits": 8,
+      "reason": "target_levels_completed",
+      "trace": "5607f43e72f875d6035516d6d85b7d1203da9a8060d9e60e70cac8d629be4365",
+      "hashes": [
+        "910b7efcc0d5c7b110b0524244b57cbbe630b5a01675db7103426d0abbe8f6e3",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "06f3c56722a2290b0eb3def64cecea04bc9dd6c31676cb56c75d1216c2fd60a3"
+      ],
+      "seed": 4063508393,
+      "ms": 74759,
+      "levels": [
+        [
+          1,
+          true,
+          19,
+          4467,
+          "99b977093936446832060fad6f5abf416beaa1a2f13630c98f9a6e21046daa5a"
+        ],
+        [
+          2,
+          true,
+          39,
+          5652,
+          "404b3f1730634410b8a631da175e41bd38619bac90b921a8583a8f7120be5e36"
+        ],
+        [
+          3,
+          true,
+          33,
+          4541,
+          "f76d73bd1618161a8d12090d9936094b21f8a4ac99bf031d3475ec8fb306d5f4"
+        ],
+        [
+          4,
+          true,
+          33,
+          7325,
+          "196698c3633f7ed75db5aeaf4fd5e73de846694d8ef30161006cae76381cb9b5"
+        ],
+        [
+          5,
+          true,
+          33,
+          6842,
+          "043112e94e0ff28c0adadd7f447a26023198f43db3f3f8f95ce0301c78439584"
+        ],
+        [
+          6,
+          true,
+          69,
+          14912,
+          "873593ab3e247763eef024b3553f3df0bf0602bb467baa2d8a51d603d641fb8e"
+        ],
+        [
+          7,
+          true,
+          80,
+          21116,
+          "f784b207388c6ffc1893631885b0db955cf4abbdcc4203c0617dd3b2169b0839"
+        ],
+        [
+          8,
+          true,
+          42,
+          9904,
+          "5607f43e72f875d6035516d6d85b7d1203da9a8060d9e60e70cac8d629be4365"
+        ]
+      ],
+      "linked": 348,
+      "learned": 310,
+      "experiments": 1
+    },
+    "observe": {
+      "actions": 348,
+      "credits": 8,
+      "reason": "target_levels_completed",
+      "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "hashes": [
+        "5b35e774096f173b25152db8a4a131e3080c8c11c5e34640cdc23abbbdd5f7a7",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "814d737ee63cb7495d00ef320002767082b7dee2ce4e539b6306ac97b3fd71d3"
+      ],
+      "seed": 4063508393,
+      "ms": 58565,
+      "levels": [
+        [
+          1,
+          true,
+          19,
+          3306,
+          "99b977093936446832060fad6f5abf416beaa1a2f13630c98f9a6e21046daa5a"
+        ],
+        [
+          2,
+          true,
+          39,
+          4258,
+          "404b3f1730634410b8a631da175e41bd38619bac90b921a8583a8f7120be5e36"
+        ],
+        [
+          3,
+          true,
+          33,
+          3541,
+          "f76d73bd1618161a8d12090d9936094b21f8a4ac99bf031d3475ec8fb306d5f4"
+        ],
+        [
+          4,
+          true,
+          33,
+          4869,
+          "eee8504bf37c74a2a48b821e563db0149642881daedeeafd133fe3fc321be530"
+        ],
+        [
+          5,
+          true,
+          33,
+          5589,
+          "f42ef3dc8d25b076f9bde36fe8fb4b1294cef88d129d0d580ba107ff34632b6e"
+        ],
+        [
+          6,
+          true,
+          69,
+          11830,
+          "ed5c8d90ccd4abfc5d16affe6d7a7c4c4debbf698481dfb3b46af9a1db28a471"
+        ],
+        [
+          7,
+          true,
+          80,
+          16702,
+          "3b1cb31ced37489aab3bc7ee66ea91002b5470d5abf486add29caee2c8ebd97e"
+        ],
+        [
+          8,
+          true,
+          42,
+          8470,
+          "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21"
+        ]
+      ],
+      "linked": 348,
+      "learned": 310,
+      "experiments": 1
+    },
+    "off": {
+      "actions": 348,
+      "credits": 8,
+      "reason": "target_levels_completed",
+      "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "hashes": [
+        "0e6bd7d1987d71ef59bf77c01eef6256580ba0f02ac93c2ac0f82a03f27c3553",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "e4681c2cdb744c192e58b8e1642b49642d81f6b062913c7100f2f260b3eadf47"
+      ],
+      "seed": 4063508393,
+      "ms": 67569,
+      "levels": [
+        [
+          1,
+          true,
+          19,
+          3910,
+          "99b977093936446832060fad6f5abf416beaa1a2f13630c98f9a6e21046daa5a"
+        ],
+        [
+          2,
+          true,
+          39,
+          5313,
+          "404b3f1730634410b8a631da175e41bd38619bac90b921a8583a8f7120be5e36"
+        ],
+        [
+          3,
+          true,
+          33,
+          4220,
+          "f76d73bd1618161a8d12090d9936094b21f8a4ac99bf031d3475ec8fb306d5f4"
+        ],
+        [
+          4,
+          true,
+          33,
+          5984,
+          "eee8504bf37c74a2a48b821e563db0149642881daedeeafd133fe3fc321be530"
+        ],
+        [
+          5,
+          true,
+          33,
+          6323,
+          "f42ef3dc8d25b076f9bde36fe8fb4b1294cef88d129d0d580ba107ff34632b6e"
+        ],
+        [
+          6,
+          true,
+          69,
+          13869,
+          "ed5c8d90ccd4abfc5d16affe6d7a7c4c4debbf698481dfb3b46af9a1db28a471"
+        ],
+        [
+          7,
+          true,
+          80,
+          18593,
+          "3b1cb31ced37489aab3bc7ee66ea91002b5470d5abf486add29caee2c8ebd97e"
+        ],
+        [
+          8,
+          true,
+          42,
+          9357,
+          "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21"
+        ]
+      ],
+      "linked": 0,
+      "learned": 0,
+      "experiments": 0
+    },
+    "contrast": {
+      "identical": false,
+      "common": 97,
+      "changed": 98,
+      "pivot": {
+        "proposal": {
+          "n": 98,
+          "level": 4,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:2c50c2251d2b113f",
+          "status": "contrast",
+          "expected": "probe",
+          "alternatives": [
+            "still",
+            "change"
+          ],
+          "deferred": "ACTION4",
+          "proof": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:2c50c2251d2b113f",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:2c50c2251d2b113f"
+          ],
+          "peer": "ACTION1",
+          "score": 1,
+          "issued": "ACTION1",
+          "family": "sic_public_input_exploration",
+          "effect": "change"
+        },
+        "redirected": false,
+        "n": 98,
+        "level": 4,
+        "active": [
+          {
+            "id": 1
+          },
+          "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:2c50c2251d2b113f",
+          "sic_public_input_exploration"
+        ],
+        "reference": [
+          {
+            "id": 3
+          },
+          "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:2c50c2251d2b113f",
+          "sic_verify_contact_order"
+        ],
+        "before": "33208add5ac5d41c301608dd3e3b2505f77498caafb49866bd7c3306a7daeedf",
+        "activeAfter": "d5466d8d49949e57a9e973150c50d93a99e991bdf6dc8f2fcb51a3759017f37c",
+        "referenceAfter": "06f44cc321144247f94455e26011ff9390f96c363a600f586cf050728ee6ed23"
+      },
+      "firstExperiment": 98,
+      "attributed": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0,
+      "commandDelta": 0
+    },
+    "control": {
+      "identical": true,
+      "common": 348,
+      "changed": null,
+      "pivot": null,
+      "firstExperiment": 98,
+      "attributed": false,
+      "comparable": true,
+      "timed": false,
+      "delta": 0,
+      "commandDelta": 0
+    },
+    "direct": {
+      "identical": false,
+      "common": 97,
+      "changed": 98,
+      "pivot": {
+        "proposal": {
+          "n": 98,
+          "level": 4,
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:2c50c2251d2b113f",
+          "status": "contrast",
+          "expected": "probe",
+          "alternatives": [
+            "still",
+            "change"
+          ],
+          "deferred": "ACTION4",
+          "proof": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:2c50c2251d2b113f",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:2c50c2251d2b113f"
+          ],
+          "peer": "ACTION1",
+          "score": 1,
+          "issued": "ACTION1",
+          "family": "sic_public_input_exploration",
+          "effect": "change"
+        },
+        "redirected": false,
+        "n": 98,
+        "level": 4,
+        "active": [
+          {
+            "id": 1
+          },
+          "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:2c50c2251d2b113f",
+          "sic_public_input_exploration"
+        ],
+        "reference": [
+          {
+            "id": 3
+          },
+          "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:2c50c2251d2b113f",
+          "sic_verify_contact_order"
+        ],
+        "before": "33208add5ac5d41c301608dd3e3b2505f77498caafb49866bd7c3306a7daeedf",
+        "activeAfter": "d5466d8d49949e57a9e973150c50d93a99e991bdf6dc8f2fcb51a3759017f37c",
+        "referenceAfter": "06f44cc321144247f94455e26011ff9390f96c363a600f586cf050728ee6ed23"
+      },
+      "firstExperiment": 98,
+      "attributed": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0,
+      "commandDelta": 0
+    }
+  }
+}

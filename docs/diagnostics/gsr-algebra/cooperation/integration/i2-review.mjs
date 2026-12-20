@@ -8,7 +8,10 @@ import { isDeepStrictEqual as same } from 'node:util';
 import { load, compare } from './i1-review.mjs';
 import catalog from './catalog.json' with { type: 'json' };
 
-const source = '973778b4138062330297cc17a698e057308edfe6';
+const source = process.env.I2_SOURCE ?? '28cf10148ad88d5154ac282d8225eff644badd91';
+assert(
+  ['973778b4138062330297cc17a698e057308edfe6', '28cf10148ad88d5154ac282d8225eff644badd91'].includes(source),
+);
 const arms = ['active', 'observe', 'off'];
 const sum = (xs, fn) => xs.reduce((v, x) => v + fn(x), 0);
 const add = (obj, k, n = 1) => (obj[k] = (obj[k] ?? 0) + n);
@@ -18,6 +21,7 @@ export function audit(run) {
   const { events, r, meta } = run;
   const { code, arm } = meta;
   const previous = new Map(),
+    recent = new Map(),
     families = {},
     predictions = {},
     effects = {},
@@ -38,6 +42,7 @@ export function audit(run) {
         assert(!p && !applied);
         assert.equal(x, ++level);
         previous.clear();
+        recent.clear();
         break;
       case 'forecast':
         assert(arm !== 'off' && !p && !applied);
@@ -46,8 +51,23 @@ export function audit(run) {
         assert.equal(x.forecast.subject, 'public-transition');
         assert.equal(x.index, indexByTicket.get(x.ticket) ?? 0);
         indexByTicket.set(x.ticket, x.index + 1);
-        assert.equal(x.forecast.predictions[0].model, 'inertia');
-        assert.equal(x.forecast.predictions[1].model, 'response');
+        const { input: cmd, predictions: claims } = x.forecast;
+        const models = claims.map((p) => p.model);
+        assert.deepEqual(claims.slice(0, 2), [
+          { model: 'inertia', values: ['still'] },
+          { model: 'response', values: ['change'] },
+        ]);
+        assert.deepEqual(
+          models,
+          ['inertia', 'response', 'same-context', 'same-control'].filter((m) => models.includes(m)),
+        );
+        assert.equal(!!x.prior, models.includes('same-control'));
+        if (x.prior) {
+          const last = recent.get(cmd);
+          assert(last, 'no earlier sample for control');
+          assert.deepEqual(claims.at(-1).values, [last.effect]);
+          if (!models.includes('same-context')) assert.equal(x.prior, last.after);
+        }
         if (x.prior) {
           assert(previous.has(x.prior), 'missing prior ' + code + ' ' + n);
           assert.equal(previous.get(x.prior).input, x.forecast.input);
@@ -109,7 +129,21 @@ export function audit(run) {
         assert.deepEqual(x.review.compatible, compatible);
         assert.deepEqual(x.review.refuted, refuted);
         assert.equal(x.review.outside, !compatible.length);
-        if (x.revision === 'revise') assert(refuted.includes('same-context'));
+        const epoch = (ref) => ref.split(':epoch:')[1]?.split(':')[0];
+        const boundary = applied.credit === 1 || epoch(x.source) !== epoch(x.after);
+        assert.equal(
+          x.revision,
+          boundary
+            ? 'boundary'
+            : refuted.includes('same-context')
+              ? 'revise'
+              : compatible.includes('same-context')
+                ? 'repeat'
+                : 'acquire',
+        );
+        if (boundary) recent.clear();
+        else recent.set(x.input, x);
+        assert(!previous.has(x.after));
         if (x.prior) learned++;
         add(effects, x.effect);
         add(revisions, x.revision);
@@ -303,6 +337,13 @@ export function review(root, out, partial = false) {
     changes: count((g) => g.contrast.changed),
     attributed: count((g) => g.contrast.attributed),
     redirects: games.filter((g) => g.contrast.pivot?.redirected).map((g) => g.code),
+    directFamilies: [
+      ...new Set(
+        games
+          .filter((g) => g.contrast.pivot?.redirected && g.direct.pivot?.redirected)
+          .map((g) => g.contrast.pivot.active[2]),
+      ),
+    ],
     shiftsWithoutProposal: games
       .filter((g) => g.contrast.changed && !g.contrast.attributed)
       .map((g) => g.code),
@@ -483,7 +524,7 @@ export function review(root, out, partial = false) {
     assert.deepEqual(counts.shiftsWithoutProposal, []);
     assert.deepEqual(counts.observerShifts, []);
     assert(games.every((g) => g.contrast.comparable && g.control.comparable && g.direct.comparable));
-    assert(counts.attributed >= 2 && counts.changedFamilies.length >= 2, 'Need two distinct native uses');
+    assert(counts.directFamilies.length >= 2, 'Need two distinct native uses against both controls');
   }
   return report;
 }
