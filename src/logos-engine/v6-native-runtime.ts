@@ -347,7 +347,7 @@ export interface NativeFeedbackFamily extends NativeFamily {
     frames?: readonly NativeRows[]): Promise<NativeRecordResult>;
 }
 export interface NativeV6RuntimeConfiguration {
-  gsaMode?: LoopMode; gsaTransfer?: {steer:boolean;fold:number};
+  gsaMode?: LoopMode; gsaTransfer?: {steer:boolean;fold:number;useAnalogy?:boolean};
   relationMode?: RelationMode;
   sourceDigest: string; families: readonly NativeFamily[]; maxPointOccurrences: number; now?: () => number;
   /** Source DRM groups retain their order even while some implementations are pending. */
@@ -468,7 +468,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       || new Set(configuration.families.map(f => f.id)).size !== configuration.families.length
       || configuration.families.some(f => typeof f.restore !== 'function')) throw new TypeError('A native implementation identity and distinct state-restorable families are required');
     this.sourceDigest = configuration.sourceDigest;
-    if (configuration.gsaMode && configuration.gsaMode !== 'off') this.gsaLoop = new GsaActionLoop(configuration.gsaMode,true,undefined,configuration.gsaTransfer?.steer,configuration.gsaTransfer?.fold);
+    if (configuration.gsaMode && configuration.gsaMode !== 'off') this.gsaLoop = new GsaActionLoop(configuration.gsaMode,true,undefined,configuration.gsaTransfer?.steer,configuration.gsaTransfer?.fold,configuration.gsaTransfer?.useAnalogy);
     if (configuration.relationMode) this.relations = new RelationEngine(configuration.relationMode);
     this.callerStrategy = configuration.callerStrategy ? structuredClone(configuration.callerStrategy) : undefined;
     this.sicFrontier = configuration.sicFrontier;
@@ -3091,7 +3091,7 @@ export async function loadNativeV6Declarations(): Promise<NativeV6Declarations> 
 }
 /** Identifies native declarations/version, not a Python runtime or source binary. */
 export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
-  options: { gsaMode?: LoopMode; gsaTransfer?: {steer:boolean;fold:number}; now?: () => number; recovery?: import('../sic/active-recovery.ts').RecoveryPack; coherenceEvidence?: import('../sic/expected-coherence.ts').EvidenceMask; reviseLinkedSource?: boolean } = {}): Promise<NativeV6Runtime> {
+  options: { gsaMode?: LoopMode; gsaTransfer?: {steer:boolean;fold:number;useAnalogy?:boolean}; now?: () => number; recovery?: import('../sic/active-recovery.ts').RecoveryPack; coherenceEvidence?: import('../sic/expected-coherence.ts').EvidenceMask; reviseLinkedSource?: boolean } = {}): Promise<NativeV6Runtime> {
   const recovery = compileRecoveryPack(options.recovery);
   const loaded = declarations ?? await loadNativeV6Declarations();
   const symmetry = loaded.strategy.declarations[0]?.configuration.regular_field_correspondence;
@@ -3109,7 +3109,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const routeIntervention = createSicObservedRouteIntervention();
     const transportContacts = createTransportContactFamilies();
     const gsaMode = options.gsaMode ?? (withdrawPrimaryFamily ? 'off' : 'active');
-    const manifest = { implementation: NATIVE_V6_IMPLEMENTATION, solver: 'sic', gsaMode, gsaTransfer:options.gsaTransfer, revision: withdrawPrimaryFamily ? 250 : 288, coherenceEvidence: options.coherenceEvidence ?? 'all', reviseLinkedSource: options.reviseLinkedSource ?? true,
+    const manifest = { implementation: NATIVE_V6_IMPLEMENTATION, solver: 'sic', gsaMode, gsaTransfer:options.gsaTransfer, revision: withdrawPrimaryFamily ? 250 : 289, coherenceEvidence: options.coherenceEvidence ?? 'all', reviseLinkedSource: options.reviseLinkedSource ?? true,
       groups, symmetry, policy, sequence, support, recovery, compositionPrior, preparationReturns, sourceFieldRelations };
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(manifest)));
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');

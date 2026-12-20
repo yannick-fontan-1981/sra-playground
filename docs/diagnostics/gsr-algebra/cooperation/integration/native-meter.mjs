@@ -214,7 +214,11 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
               JSON.stringify(i3b || arm === 'base' ? 'active' : arm) +
               (process.env.GSA_GOAL === '1'
                 ? ',gsaTransfer:' +
-                  JSON.stringify({ steer: arm === 'active', fold: Number(process.env.GSA_FOLD) })
+                  JSON.stringify({
+                    steer: arm !== 'observe',
+                    fold: Number(process.env.GSA_FOLD),
+                    useAnalogy: arm !== 'base',
+                  })
                 : '') +
               '})',
           );

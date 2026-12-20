@@ -56,8 +56,9 @@ export class GsaActionLoop {
     routing: Routing = 'active',
     steer = true,
     fold?: number,
+    useAnalogy = true,
   ) {
-    this.goal = goalMemory(fold);
+    this.goal = goalMemory(fold, useAnalogy);
     this.steer = steer;
     this.routing = composed ? routing : 'off';
     this.composed = composed;

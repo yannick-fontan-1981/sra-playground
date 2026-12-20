@@ -69,7 +69,9 @@ if (i2 && arm === 'plan-i2') {
         (i3b
           ? process.env.GSA_ADMISSION === '1'
             ? goalFold
-              ? ['active', 'observe']
+              ? process.env.GSA_I11 === '1'
+                ? ['active', 'observe', 'base']
+                : ['active', 'observe']
               : process.env.GSA_RELAY_ONLY === '1'
                 ? ['relay']
                 : ['active', 'observe', 'relay']

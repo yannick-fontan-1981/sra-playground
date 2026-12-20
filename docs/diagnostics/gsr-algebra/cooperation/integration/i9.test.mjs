@@ -69,9 +69,9 @@ for (const [shape, color, start, buttons] of [
         return loop.returned(a, b, cmd, 'ticket', 0, matched);
       };
       loop.propose(obs(0), commands, 0, []);
-      run(0, repeat, obs(0), obs(1, 1), variant === 'match' ? true : null);
-      if (variant === 'ambiguous') run(1, other, obs(1, 1), obs(2, 2));
-      run(2, peer, obs(2, variant === 'ambiguous' ? 2 : 1), obs(3));
+      if (variant === 'ambiguous') run(0, other, obs(0, 2), obs(1, 1));
+      run(1, peer, obs(1, 1), obs(2));
+      run(2, repeat, obs(2), obs(3), variant === 'match' ? true : null);
       assert.equal(loop.propose(obs(3), commands, 0, [repeat, other]), commands);
       assert.equal(loop.propose(obs(3), commands, 0, [repeat], true), commands);
       const pick = loop.propose(obs(3), commands, Number(variant === 'reset'), [repeat]);
@@ -103,11 +103,13 @@ test('A cross-game contrast resolves a disagreement before the proposed command 
   const [original, peer, preceding] = [1, 3, 4].map((n) => ({ action_ref: 'ACTION' + n, data: {} }));
   const history = new Map(),
     recent = new Map();
-  const m = goalMemory();
+  const m = goalMemory(),
+    unassisted = goalMemory(undefined, false);
   const record = (cmd, effect, id) => {
     const evidence = { after: id, matched: null, effect };
     recent.set(cmd.action_ref, evidence);
     m.observe(cmd.action_ref, evidence);
+    unassisted.observe(cmd.action_ref, evidence);
     return evidence;
   };
   history.set(original.action_ref, { last: record(original, 'still', 'origin'), visits: 1 });
@@ -116,9 +118,28 @@ test('A cross-game contrast resolves a disagreement before the proposed command 
   record(peer, 'still', 'different');
   record(preceding, 'change', 'now');
   const proposal = m.vote([original, peer], original.action_ref, history, recent);
+  assert.equal(unassisted.vote([original, peer], original.action_ref, history, recent), undefined);
   assert.equal(proposal.proposed.question, 'still/absent/challenge');
   assert.equal(proposal.proposed.prediction, 'change');
   assert.deepEqual(proposal.proposed.evidence, ['different', 'success']);
   m.reset();
   assert.equal(m.vote([original, peer], original.action_ref, history, recent), undefined);
+});
+
+test('A more novel gesture alone never displaces a predicted change', () => {
+  const m = goalMemory();
+  const value = { after: 'r', matched: null, effect: 'change' };
+  const observed = new Map([
+    ['A', value],
+    ['B', { ...value, after: 's' }],
+  ]);
+  assert.equal(
+    m.vote(
+      [{ action_ref: 'A' }, { action_ref: 'B' }],
+      'A',
+      new Map([['A', { visits: 2, last: value }]]),
+      observed,
+    ),
+    undefined,
+  );
 });

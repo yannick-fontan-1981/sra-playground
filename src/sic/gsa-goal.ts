@@ -11,7 +11,7 @@ const weights = (t: Fold, cell: number) => {
   return groups! >= 2 && n! > 0 ? hits! / n! : undefined;
 };
 // Only the evaluation host can restrict the sources. No game or family name enters the policy.
-export function goalMemory(fold?: number) {
+export function goalMemory(fold?: number, useAnalogy = true) {
   const sources = fold === undefined ? tables : [tables[fold]!];
   if (!sources.length || !sources.every(Boolean)) throw RangeError('Missing exclusion fold');
   const pairs = new Map<string, Evidence>();
@@ -39,9 +39,9 @@ export function goalMemory(fold?: number) {
       sequence = role(pair || undefined);
     const conflict = context === 'challenge' || sequence === 'challenge';
     const question = [base.effect, context, sequence].join('/');
-    const prediction = conflict ? sources[0]!.policy[question]?.[0] : base.effect;
+    const prediction = conflict && useAnalogy ? sources[0]!.policy[question]?.[0] : base.effect;
     if (prediction !== 'change' && prediction !== 'still') return;
-    if (conflict && !sources.every((t) => t.policy[question]?.[0] === prediction)) return;
+    if (conflict && useAnalogy && !sources.every((t) => t.policy[question]?.[0] === prediction)) return;
     const cell = (prior ? 2 : 0) + Number(prediction === 'change');
     return {
       command,
@@ -70,7 +70,9 @@ export function goalMemory(fold?: number) {
     )
       return;
     const original = estimate(action, local, recent);
-    if (!original) return;
+    // A difference in average credit between fresh and repeated gestures
+    // does not distinguish two predicted movements. Preserve SIC's plan.
+    if (original?.prediction !== 'still') return;
     const candidates = [];
     for (const cmd of inputs) {
       const id = key(cmd);
