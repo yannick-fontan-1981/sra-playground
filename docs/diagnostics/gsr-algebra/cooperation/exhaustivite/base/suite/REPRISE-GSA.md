@@ -1,6 +1,6 @@
 # Reprendre GSA après B271
 
-**Priorité de Yannick — [I3 seulement](../../../integration/I3-SUIVI.md).** Les 443 fiches ont une entrée appelable et les 137 jeux exécutent la chaîne native. Onze modules ont été observés en partie sur 57 testés. Aucun nouvel effet sur les gestes joués par rapport à I2. SS09 reste bloqué. I4 à I8 restent suspendus. Conserver la distinction entre tests, usage en partie et contribution au score. Une couverture partielle ne valide pas un lot.
+**Priorité de Yannick — [I3B ouvert](../../../integration/I3B-SUIVI.md).** Les 443 fiches répondent sur banc. Sans objectif nommé, 221 sont choisies individuellement et 105 partagent une méthode sélectionnée. Il reste 117 fiches sans sélection de méthode démontrée. Les 137 jeux ont été comparés sur trois variantes. Aucun gain de niveau attribuable. SS09 bloque toujours la continuité globale. Vérifier l’admission des propositions et la pertinence pour le but avant toute généralisation. I4 à I8 restent suspendus. [Bilan I3](../../../integration/I3-SUIVI.md).
 
 [Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](couts-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/87929352c946d0757636608c8074c14dfd104030/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 

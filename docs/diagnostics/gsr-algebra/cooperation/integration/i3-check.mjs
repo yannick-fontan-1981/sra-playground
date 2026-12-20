@@ -2,12 +2,14 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { continuityCohorts } from '../../../../../scripts/verify-sic-continuity.mjs';
 
+const routing = process.argv.includes('--routing');
+const suite = routing ? 'I3B' : 'I3';
 const lab = import.meta.dirname,
   tmp = mkdtempSync(join(tmpdir(), 'gsa-i3-'));
 const read = (path) => readFileSync(join(lab, path));
@@ -15,20 +17,71 @@ const json = (path) => JSON.parse(path.endsWith('.gz') ? gunzipSync(read(path)) 
 try {
   const raw = join(tmp, 'raw'),
     out = join(tmp, 'rebuilt');
-  execFileSync(process.execPath, [join(lab, 'i1-evidence.mjs'), 'unpack', raw, join(lab, 'I3-native.br')]);
-  execFileSync(process.execPath, [join(lab, 'i3-review.mjs'), raw, out]);
-  const report = json('I3-native.json');
+  execFileSync(process.execPath, [
+    join(lab, 'i1-evidence.mjs'),
+    'unpack',
+    raw,
+    join(lab, suite + '-native.br'),
+  ]);
+  execFileSync(process.execPath, [join(lab, routing ? 'i3b-review.mjs' : 'i3-review.mjs'), raw, out]);
+  const report = json(suite + '-native.json');
   for (const ext of ['.json', '.csv', '-levels.csv']) {
     assert.equal(
       readFileSync(out + ext, 'utf8'),
-      read('I3-native' + ext)
+      read(suite + '-native' + ext)
         .toString()
         .replaceAll('\r\n', '\n'),
       ext,
     );
   }
-  const receipts = json('I3-continuity.json.gz');
-  const manifest = json('I3-continuity.json');
+  if (routing) {
+    const probe = join(tmp, 'local');
+    const local = json('I3B-local.json');
+    const root = (manifestFile) => join(raw, manifestFile.slice(0, -5));
+    const match = readdirSync(raw, { recursive: true }).filter(
+      (f) => f.endsWith('/' + local.code + '.active.json') || f.endsWith('\\' + local.code + '.active.json'),
+    );
+    assert.equal(match.length, 1);
+    execFileSync(process.execPath, [
+      join(lab, 'i1-evidence.mjs'),
+      'unpack',
+      probe,
+      join(lab, 'I3B-local.br'),
+    ]);
+    execFileSync(process.execPath, [
+      join(lab, 'i3b-local.mjs'),
+      local.code,
+      root(match[0]),
+      probe,
+      out + '.local',
+    ]);
+    assert.deepEqual(JSON.parse(readFileSync(out + '.local')), local);
+    const target = out + '.stream.json';
+    execFileSync(process.execPath, [join(lab, 'i3b-stream.mjs'), raw, target]);
+    const stream = JSON.parse(readFileSync(target));
+    assert.deepEqual(stream, json('I3B-stream.json'));
+    execFileSync(process.execPath, [join(lab, 'i3b-forecast.mjs'), out + '.predictions']);
+    assert.equal(
+      readFileSync(out + '.predictions', 'utf8'),
+      read('I3B-forecast.csv').toString().replaceAll('\r\n', '\n'),
+    );
+    assert.equal(stream.counts.actions, report.controls.active.actions);
+    const pilot = new Set(json('I3B-pilot.json').reports.map((g) => g.code));
+    const holdout = stream.reports.filter((g) => !pilot.has(g.code));
+    assert.equal(pilot.size, 40);
+    assert.equal(holdout.length, 97);
+    console.log(
+      '97 games after pilot',
+      Object.fromEntries(
+        ['conflicts', 'accepted', 'correct', 'controlCorrect'].map((k) => [
+          k,
+          holdout.reduce((s, g) => s + g[k], 0),
+        ]),
+      ),
+    );
+  }
+  const receipts = json(suite + '-continuity.json.gz');
+  const manifest = json(suite + '-continuity.json');
   const cohorts = continuityCohorts();
   assert.equal(manifest.length, cohorts.length);
   const files = cohorts.map(({ name, cohort, cap, end }, i) => {
@@ -38,7 +91,7 @@ try {
       [m.name, m.cohort, m.cap, m.end, m.file, m.sha],
       [name, cohort, cap, end, file, report.summary.source],
     );
-    assert.equal(m.runId, '50585159430');
+    assert.equal(m.runId, routing ? '50605263514' : '50585159430');
     const body = receipts[file];
     assert.equal(createHash('sha256').update(body).digest('hex'), m.sha256);
     const path = join(tmp, file);

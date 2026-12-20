@@ -1,0 +1,1203 @@
+{
+  "sha": "dcaf2b4ba30a9a4d3b688d45748b6623a6a045fb",
+  "version": "656a98f09c663b8cbe53d0f5d5830489763342a7d65dc33fa72cc7c1b3a48d30",
+  "counts": {
+    "actions": 7308,
+    "eligible": 7070,
+    "conflicts": 45,
+    "accepted": 0,
+    "correct": 0,
+    "controlCorrect": 0,
+    "all": {
+      "attempts": 5039,
+      "hits": 4939
+    },
+    "control": {
+      "attempts": 5084,
+      "hits": 4967
+    },
+    "pair": {
+      "attempts": 3503,
+      "hits": 3437
+    },
+    "local": {
+      "attempts": 84,
+      "hits": 84
+    },
+    "calls": {
+      "D02": 7070,
+      "L01": 5084,
+      "E5-14": 45,
+      "K03": 45
+    }
+  },
+  "reports": [
+    {
+      "code": "AR25",
+      "actions": 255,
+      "eligible": 247,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 215,
+        "hits": 215
+      },
+      "control": {
+        "attempts": 215,
+        "hits": 215
+      },
+      "pair": {
+        "attempts": 178,
+        "hits": 178
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 247,
+        "L01": 215
+      }
+    },
+    {
+      "code": "BP35",
+      "actions": 397,
+      "eligible": 388,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 266,
+        "hits": 266
+      },
+      "control": {
+        "attempts": 266,
+        "hits": 266
+      },
+      "pair": {
+        "attempts": 144,
+        "hits": 144
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 388,
+        "L01": 266
+      }
+    },
+    {
+      "code": "CATL",
+      "actions": 48,
+      "eligible": 42,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 30,
+        "hits": 30
+      },
+      "control": {
+        "attempts": 30,
+        "hits": 30
+      },
+      "pair": {
+        "attempts": 13,
+        "hits": 13
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 42,
+        "L01": 30
+      }
+    },
+    {
+      "code": "CD82",
+      "actions": 111,
+      "eligible": 105,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 57,
+        "hits": 44
+      },
+      "control": {
+        "attempts": 57,
+        "hits": 44
+      },
+      "pair": {
+        "attempts": 12,
+        "hits": 7
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 105,
+        "L01": 57
+      }
+    },
+    {
+      "code": "CLRS",
+      "actions": 84,
+      "eligible": 78,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 34,
+        "hits": 34
+      },
+      "control": {
+        "attempts": 34,
+        "hits": 34
+      },
+      "pair": {
+        "attempts": 2,
+        "hits": 2
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 78,
+        "L01": 34
+      }
+    },
+    {
+      "code": "COMB",
+      "actions": 85,
+      "eligible": 79,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 60,
+        "hits": 60
+      },
+      "control": {
+        "attempts": 60,
+        "hits": 60
+      },
+      "pair": {
+        "attempts": 47,
+        "hits": 47
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 79,
+        "L01": 60
+      }
+    },
+    {
+      "code": "CONN",
+      "actions": 45,
+      "eligible": 39,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "control": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "pair": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 39
+      }
+    },
+    {
+      "code": "DAME",
+      "actions": 65,
+      "eligible": 59,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 8,
+        "hits": 8
+      },
+      "control": {
+        "attempts": 8,
+        "hits": 8
+      },
+      "pair": {
+        "attempts": 1,
+        "hits": 1
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 59,
+        "L01": 8
+      }
+    },
+    {
+      "code": "DC22",
+      "actions": 630,
+      "eligible": 624,
+      "conflicts": 15,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 555,
+        "hits": 528
+      },
+      "control": {
+        "attempts": 570,
+        "hits": 536
+      },
+      "pair": {
+        "attempts": 432,
+        "hits": 407
+      },
+      "local": {
+        "attempts": 7,
+        "hits": 7
+      },
+      "calls": {
+        "D02": 624,
+        "L01": 570,
+        "E5-14": 15,
+        "K03": 15
+      }
+    },
+    {
+      "code": "DIMS",
+      "actions": 114,
+      "eligible": 113,
+      "conflicts": 7,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 69,
+        "hits": 55
+      },
+      "control": {
+        "attempts": 76,
+        "hits": 60
+      },
+      "pair": {
+        "attempts": 42,
+        "hits": 32
+      },
+      "local": {
+        "attempts": 2,
+        "hits": 2
+      },
+      "calls": {
+        "D02": 113,
+        "L01": 76,
+        "E5-14": 7,
+        "K03": 7
+      }
+    },
+    {
+      "code": "ESCT",
+      "actions": 118,
+      "eligible": 112,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 86,
+        "hits": 86
+      },
+      "control": {
+        "attempts": 86,
+        "hits": 86
+      },
+      "pair": {
+        "attempts": 48,
+        "hits": 48
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 112,
+        "L01": 86
+      }
+    },
+    {
+      "code": "FOGW",
+      "actions": 173,
+      "eligible": 167,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 146,
+        "hits": 146
+      },
+      "control": {
+        "attempts": 146,
+        "hits": 146
+      },
+      "pair": {
+        "attempts": 115,
+        "hits": 115
+      },
+      "local": {
+        "attempts": 33,
+        "hits": 33
+      },
+      "calls": {
+        "D02": 167,
+        "L01": 146
+      }
+    },
+    {
+      "code": "FT09",
+      "actions": 75,
+      "eligible": 69,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 4,
+        "hits": 4
+      },
+      "control": {
+        "attempts": 4,
+        "hits": 4
+      },
+      "pair": {
+        "attempts": 2,
+        "hits": 2
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 69,
+        "L01": 4
+      }
+    },
+    {
+      "code": "G50T",
+      "actions": 301,
+      "eligible": 294,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 259,
+        "hits": 252
+      },
+      "control": {
+        "attempts": 259,
+        "hits": 252
+      },
+      "pair": {
+        "attempts": 190,
+        "hits": 190
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 294,
+        "L01": 259
+      }
+    },
+    {
+      "code": "GRAV",
+      "actions": 80,
+      "eligible": 74,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 25,
+        "hits": 25
+      },
+      "control": {
+        "attempts": 25,
+        "hits": 25
+      },
+      "pair": {
+        "attempts": 1,
+        "hits": 1
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 74,
+        "L01": 25
+      }
+    },
+    {
+      "code": "HDLE",
+      "actions": 644,
+      "eligible": 639,
+      "conflicts": 9,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 512,
+        "hits": 494
+      },
+      "control": {
+        "attempts": 521,
+        "hits": 500
+      },
+      "pair": {
+        "attempts": 362,
+        "hits": 350
+      },
+      "local": {
+        "attempts": 29,
+        "hits": 29
+      },
+      "calls": {
+        "D02": 639,
+        "L01": 521,
+        "E5-14": 9,
+        "K03": 9
+      }
+    },
+    {
+      "code": "KEYD",
+      "actions": 153,
+      "eligible": 147,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 122,
+        "hits": 122
+      },
+      "control": {
+        "attempts": 122,
+        "hits": 122
+      },
+      "pair": {
+        "attempts": 77,
+        "hits": 77
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 147,
+        "L01": 122
+      }
+    },
+    {
+      "code": "LIFE",
+      "actions": 139,
+      "eligible": 133,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 24,
+        "hits": 24
+      },
+      "control": {
+        "attempts": 24,
+        "hits": 24
+      },
+      "pair": {
+        "attempts": 11,
+        "hits": 11
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 133,
+        "L01": 24
+      }
+    },
+    {
+      "code": "LOGI",
+      "actions": 30,
+      "eligible": 24,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 4,
+        "hits": 4
+      },
+      "control": {
+        "attempts": 4,
+        "hits": 4
+      },
+      "pair": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 24,
+        "L01": 4
+      }
+    },
+    {
+      "code": "LP85",
+      "actions": 109,
+      "eligible": 101,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 75,
+        "hits": 75
+      },
+      "control": {
+        "attempts": 75,
+        "hits": 75
+      },
+      "pair": {
+        "attempts": 48,
+        "hits": 48
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 101,
+        "L01": 75
+      }
+    },
+    {
+      "code": "LS20",
+      "actions": 393,
+      "eligible": 386,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 358,
+        "hits": 358
+      },
+      "control": {
+        "attempts": 358,
+        "hits": 358
+      },
+      "pair": {
+        "attempts": 286,
+        "hits": 286
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 386,
+        "L01": 358
+      }
+    },
+    {
+      "code": "MOTO",
+      "actions": 57,
+      "eligible": 51,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "control": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "pair": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 51
+      }
+    },
+    {
+      "code": "PIPE",
+      "actions": 84,
+      "eligible": 78,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 21,
+        "hits": 21
+      },
+      "control": {
+        "attempts": 21,
+        "hits": 21
+      },
+      "pair": {
+        "attempts": 1,
+        "hits": 1
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 78,
+        "L01": 21
+      }
+    },
+    {
+      "code": "PRSM",
+      "actions": 26,
+      "eligible": 20,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 4,
+        "hits": 4
+      },
+      "control": {
+        "attempts": 4,
+        "hits": 4
+      },
+      "pair": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 20,
+        "L01": 4
+      }
+    },
+    {
+      "code": "RE86",
+      "actions": 561,
+      "eligible": 553,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 513,
+        "hits": 513
+      },
+      "control": {
+        "attempts": 513,
+        "hits": 513
+      },
+      "pair": {
+        "attempts": 428,
+        "hits": 428
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 553,
+        "L01": 513
+      }
+    },
+    {
+      "code": "SB26",
+      "actions": 124,
+      "eligible": 116,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "control": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "pair": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 116
+      }
+    },
+    {
+      "code": "SELE",
+      "actions": 117,
+      "eligible": 111,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 62,
+        "hits": 59
+      },
+      "control": {
+        "attempts": 62,
+        "hits": 59
+      },
+      "pair": {
+        "attempts": 29,
+        "hits": 29
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 111,
+        "L01": 62
+      }
+    },
+    {
+      "code": "SEQN",
+      "actions": 46,
+      "eligible": 40,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 17,
+        "hits": 17
+      },
+      "control": {
+        "attempts": 17,
+        "hits": 17
+      },
+      "pair": {
+        "attempts": 5,
+        "hits": 5
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 40,
+        "L01": 17
+      }
+    },
+    {
+      "code": "SK48",
+      "actions": 348,
+      "eligible": 340,
+      "conflicts": 1,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 301,
+        "hits": 299
+      },
+      "control": {
+        "attempts": 302,
+        "hits": 300
+      },
+      "pair": {
+        "attempts": 203,
+        "hits": 201
+      },
+      "local": {
+        "attempts": 1,
+        "hits": 1
+      },
+      "calls": {
+        "D02": 340,
+        "L01": 302,
+        "E5-14": 1,
+        "K03": 1
+      }
+    },
+    {
+      "code": "SMLP",
+      "actions": 34,
+      "eligible": 28,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "control": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "pair": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 28
+      }
+    },
+    {
+      "code": "SNAR",
+      "actions": 163,
+      "eligible": 157,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 132,
+        "hits": 132
+      },
+      "control": {
+        "attempts": 132,
+        "hits": 132
+      },
+      "pair": {
+        "attempts": 84,
+        "hits": 84
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 157,
+        "L01": 132
+      }
+    },
+    {
+      "code": "SS02",
+      "actions": 546,
+      "eligible": 538,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 506,
+        "hits": 506
+      },
+      "control": {
+        "attempts": 506,
+        "hits": 506
+      },
+      "pair": {
+        "attempts": 420,
+        "hits": 420
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 538,
+        "L01": 506
+      }
+    },
+    {
+      "code": "SS17",
+      "actions": 80,
+      "eligible": 80,
+      "conflicts": 2,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 61,
+        "hits": 57
+      },
+      "control": {
+        "attempts": 63,
+        "hits": 59
+      },
+      "pair": {
+        "attempts": 37,
+        "hits": 33
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 80,
+        "L01": 63,
+        "E5-14": 2,
+        "K03": 2
+      }
+    },
+    {
+      "code": "SS18",
+      "actions": 121,
+      "eligible": 120,
+      "conflicts": 11,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 83,
+        "hits": 73
+      },
+      "control": {
+        "attempts": 94,
+        "hits": 79
+      },
+      "pair": {
+        "attempts": 58,
+        "hits": 51
+      },
+      "local": {
+        "attempts": 11,
+        "hits": 11
+      },
+      "calls": {
+        "D02": 120,
+        "L01": 94,
+        "E5-14": 11,
+        "K03": 11
+      }
+    },
+    {
+      "code": "SS19",
+      "actions": 80,
+      "eligible": 80,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 66,
+        "hits": 66
+      },
+      "control": {
+        "attempts": 66,
+        "hits": 66
+      },
+      "pair": {
+        "attempts": 42,
+        "hits": 42
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 80,
+        "L01": 66
+      }
+    },
+    {
+      "code": "TEQU",
+      "actions": 93,
+      "eligible": 87,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 46,
+        "hits": 46
+      },
+      "control": {
+        "attempts": 46,
+        "hits": 46
+      },
+      "pair": {
+        "attempts": 13,
+        "hits": 13
+      },
+      "local": {
+        "attempts": 1,
+        "hits": 1
+      },
+      "calls": {
+        "D02": 87,
+        "L01": 46
+      }
+    },
+    {
+      "code": "TN36",
+      "actions": 138,
+      "eligible": 131,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 26,
+        "hits": 24
+      },
+      "control": {
+        "attempts": 26,
+        "hits": 24
+      },
+      "pair": {
+        "attempts": 4,
+        "hits": 3
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 131,
+        "L01": 26
+      }
+    },
+    {
+      "code": "TRCP",
+      "actions": 240,
+      "eligible": 234,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "control": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "pair": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 234
+      }
+    },
+    {
+      "code": "TU93",
+      "actions": 205,
+      "eligible": 196,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 161,
+        "hits": 161
+      },
+      "control": {
+        "attempts": 161,
+        "hits": 161
+      },
+      "pair": {
+        "attempts": 91,
+        "hits": 91
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 196,
+        "L01": 161
+      }
+    },
+    {
+      "code": "VOIS",
+      "actions": 196,
+      "eligible": 190,
+      "conflicts": 0,
+      "accepted": 0,
+      "correct": 0,
+      "controlCorrect": 0,
+      "all": {
+        "attempts": 131,
+        "hits": 131
+      },
+      "control": {
+        "attempts": 131,
+        "hits": 131
+      },
+      "pair": {
+        "attempts": 77,
+        "hits": 77
+      },
+      "local": {
+        "attempts": 0,
+        "hits": 0
+      },
+      "calls": {
+        "D02": 190,
+        "L01": 131
+      }
+    }
+  ]
+}

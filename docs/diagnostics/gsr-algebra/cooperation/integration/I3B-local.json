@@ -1,0 +1,459 @@
+{
+  "code": "DIM2",
+  "source": "dcaf2b4ba30a9a4d3b688d45748b6623a6a045fb",
+  "reference": "a7a2ad8870ce7d0b7dca7076e5dd170cdb2d2b13d8e0aa8bee4b58ab75dfdac2",
+  "trials": {
+    "admit": {
+      "patch": "i3b-admit.patch",
+      "digest": "d792f71b64930a2b1c29e419cc71cf9ac0dd30f93821116c0e2ac1f6ec612427",
+      "meta": {
+        "source": "dcaf2b4ba30a9a4d3b688d45748b6623a6a045fb",
+        "arm": "active",
+        "seed": 3358222667,
+        "code": "DIM2",
+        "limit": "auto",
+        "started": 1797758672998,
+        "ended": 1797758789288,
+        "hashes": [
+          "86b6d94d8891921243b888dbfc512e0ee5440bc4f2f24d3c7d994f6f7b7d1385",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "8cd550b7af7bca8ad7cc435383a2a9eb77cf44d49add036968ba6793669c37cc"
+        ],
+        "modules": [
+          "alternatives",
+          "analogy",
+          "applicability",
+          "behavior",
+          "binary",
+          "case-plan",
+          "causal-contribution",
+          "causal-model",
+          "coherence-operations",
+          "conditions",
+          "contact-fields",
+          "context",
+          "contingent",
+          "continuation",
+          "contrasts",
+          "decomposition",
+          "discovery",
+          "displacement",
+          "episodes",
+          "event-clocks",
+          "exact",
+          "exceptions",
+          "experiment",
+          "factoring",
+          "field-memory",
+          "finite",
+          "formula",
+          "goal-continuations",
+          "grid-permanence",
+          "grid-tracking",
+          "hidden-states",
+          "induction",
+          "inference",
+          "inquiry",
+          "method-effect",
+          "method-memory",
+          "order-memory",
+          "parts",
+          "perspective",
+          "placement-recall",
+          "point-procedures",
+          "precedence",
+          "procedures",
+          "regression",
+          "relational-concept",
+          "relations",
+          "residual",
+          "revision",
+          "risk",
+          "schema-recall",
+          "sequence",
+          "terms",
+          "theory",
+          "timeline",
+          "transition",
+          "transitions",
+          "verified-choice"
+        ],
+        "budgets": [
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        ],
+        "version": "v24.22.3",
+        "key": "DIM2"
+      },
+      "votes": [
+        {
+          "restored": false,
+          "n": 151,
+          "level": 3,
+          "peer": "ACTION1",
+          "held": [
+            "ACTION3"
+          ],
+          "proof": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:130:frame:1f82ffe6c55123fe",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:133:frame:58302170915f38a5",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:136:frame:58302170915f38a5"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "steps": [
+            "D05",
+            "G02",
+            "S03"
+          ],
+          "issued": "ACTION5",
+          "effect": "change",
+          "fallback": false
+        }
+      ],
+      "diff": {
+        "identical": false,
+        "common": 150,
+        "changed": 151,
+        "pivot": {
+          "proposal": {
+            "n": 151,
+            "level": 3,
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:16aae5c4156477a7",
+            "status": "contrast",
+            "expected": "change",
+            "alternatives": [
+              "still",
+              "change"
+            ],
+            "deferred": "ACTION2",
+            "proof": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:132:frame:16aae5c4156477a7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:16aae5c4156477a7"
+            ],
+            "peer": "ACTION3",
+            "score": 3,
+            "route": {
+              "peer": "ACTION1",
+              "held": [
+                "ACTION3"
+              ],
+              "proof": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:130:frame:1f82ffe6c55123fe",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:133:frame:58302170915f38a5",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:136:frame:58302170915f38a5"
+              ],
+              "counts": [
+                1,
+                2
+              ],
+              "steps": [
+                "D05",
+                "G02",
+                "S03"
+              ]
+            },
+            "issued": "ACTION5",
+            "family": "sic_test_observed_compositions",
+            "effect": "change"
+          },
+          "redirected": false,
+          "n": 151,
+          "level": 3,
+          "active": [
+            {
+              "id": 5
+            },
+            "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:16aae5c4156477a7",
+            "sic_test_observed_compositions"
+          ],
+          "reference": [
+            {
+              "id": 3
+            },
+            "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:16aae5c4156477a7",
+            "sic_test_prepared_effects"
+          ],
+          "before": "c3e38135565fb0e167b2741b5a20ad2b45dbc96075c52accfbca103769fa3908",
+          "activeAfter": "7740cd5881466d731ebd5cbba77e0245c01fcdabc61c423a8397e374d690547b",
+          "referenceAfter": "b9f08a5b1378c0204b907ca10f0b7c7803a5addbf7eb223e7c35b9ce1d2cb2a1"
+        },
+        "firstExperiment": 135,
+        "attributed": true,
+        "comparable": true,
+        "timed": true,
+        "delta": 0,
+        "commandDelta": -6
+      },
+      "levels": 2,
+      "actions": 155,
+      "reason": "level_wall_time_budget"
+    },
+    "only": {
+      "patch": "i3b-only.patch",
+      "digest": "e3857d4de3b5dec0d1b3ad40e1184d86de6325b87fd4caf67b8492867bf465c1",
+      "meta": {
+        "source": "dcaf2b4ba30a9a4d3b688d45748b6623a6a045fb",
+        "arm": "active",
+        "seed": 3358222667,
+        "code": "DIM2",
+        "limit": "auto",
+        "started": 1797758825225,
+        "ended": 1797758939367,
+        "hashes": [
+          "4dad03a969550b28190b4e2a29b13874e9a29c9d4e5cdaf56373cff65a7a8635",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "fa98e917443eabfcccc651096816c750ae0c921037085b9a35e53bced8fce41b"
+        ],
+        "modules": [
+          "alternatives",
+          "analogy",
+          "applicability",
+          "behavior",
+          "binary",
+          "case-plan",
+          "causal-contribution",
+          "causal-model",
+          "coherence-operations",
+          "conditions",
+          "contact-fields",
+          "context",
+          "contingent",
+          "continuation",
+          "contrasts",
+          "decomposition",
+          "discovery",
+          "displacement",
+          "episodes",
+          "event-clocks",
+          "exact",
+          "exceptions",
+          "experiment",
+          "factoring",
+          "field-memory",
+          "finite",
+          "formula",
+          "goal-continuations",
+          "grid-permanence",
+          "grid-tracking",
+          "hidden-states",
+          "induction",
+          "inference",
+          "inquiry",
+          "method-effect",
+          "method-memory",
+          "order-memory",
+          "parts",
+          "perspective",
+          "placement-recall",
+          "point-procedures",
+          "precedence",
+          "procedures",
+          "regression",
+          "relational-concept",
+          "relations",
+          "residual",
+          "revision",
+          "risk",
+          "schema-recall",
+          "sequence",
+          "terms",
+          "theory",
+          "timeline",
+          "transition",
+          "transitions",
+          "verified-choice"
+        ],
+        "budgets": [
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        ],
+        "version": "v24.22.3",
+        "key": "DIM2"
+      },
+      "votes": [
+        {
+          "restored": false,
+          "n": 151,
+          "level": 3,
+          "peer": "ACTION1",
+          "held": [
+            "ACTION3"
+          ],
+          "proof": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:130:frame:1f82ffe6c55123fe",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:133:frame:58302170915f38a5",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:136:frame:58302170915f38a5"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "steps": [
+            "D05",
+            "G02",
+            "S03"
+          ],
+          "issued": "ACTION1",
+          "effect": "change",
+          "fallback": false
+        }
+      ],
+      "diff": {
+        "identical": false,
+        "common": 150,
+        "changed": 151,
+        "pivot": {
+          "proposal": {
+            "n": 151,
+            "level": 3,
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:16aae5c4156477a7",
+            "status": "contrast",
+            "expected": "change",
+            "alternatives": [
+              "still",
+              "change"
+            ],
+            "deferred": "ACTION2",
+            "proof": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:132:frame:16aae5c4156477a7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:16aae5c4156477a7"
+            ],
+            "peer": "ACTION3",
+            "score": 3,
+            "route": {
+              "peer": "ACTION1",
+              "held": [
+                "ACTION3"
+              ],
+              "proof": [
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:130:frame:1f82ffe6c55123fe",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:133:frame:58302170915f38a5",
+                "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:136:frame:58302170915f38a5"
+              ],
+              "counts": [
+                1,
+                2
+              ],
+              "steps": [
+                "D05",
+                "G02",
+                "S03"
+              ]
+            },
+            "issued": "ACTION1",
+            "family": "sic_test_observed_compositions",
+            "effect": "change"
+          },
+          "redirected": false,
+          "n": 151,
+          "level": 3,
+          "active": [
+            {
+              "id": 1
+            },
+            "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:16aae5c4156477a7",
+            "sic_test_observed_compositions"
+          ],
+          "reference": [
+            {
+              "id": 3
+            },
+            "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:151:frame:16aae5c4156477a7",
+            "sic_test_prepared_effects"
+          ],
+          "before": "c3e38135565fb0e167b2741b5a20ad2b45dbc96075c52accfbca103769fa3908",
+          "activeAfter": "5c26b29cb4f6e561468ea8289d78af115739924c763c6f4cbe770cde89672068",
+          "referenceAfter": "b9f08a5b1378c0204b907ca10f0b7c7803a5addbf7eb223e7c35b9ce1d2cb2a1"
+        },
+        "firstExperiment": 135,
+        "attributed": true,
+        "comparable": true,
+        "timed": true,
+        "delta": 0,
+        "commandDelta": -6
+      },
+      "levels": 2,
+      "actions": 155,
+      "reason": "level_wall_time_budget"
+    }
+  }
+}

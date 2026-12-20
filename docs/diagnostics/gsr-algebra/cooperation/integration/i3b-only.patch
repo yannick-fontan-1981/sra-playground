@@ -1,0 +1,38 @@
+diff --git a/src/logos-engine/v6-native-runtime.ts b/src/logos-engine/v6-native-runtime.ts
+index a125d0562..7038f2f0b 100644
+--- a/src/logos-engine/v6-native-runtime.ts
++++ b/src/logos-engine/v6-native-runtime.ts
+@@ -958,6 +958,8 @@ export class NativeV6Runtime implements NativeV6Backend {
+           : family.proposeInGroup
+           ? await family.proposeInGroup(group.id, this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution)
+           : await family.propose(this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution);
++        if (proposal?.status === 'proposed' && entry !== continuePreparedControlGroup &&
++          this.gsaLoop?.deferRestored(this.observation.observation_ref, proposal.actions)) proposal = null;
+         if (proposal && entry === continuePreparedControlGroup) {
+           const continuation = proposal.prepared_control_continuation;
+           const command = proposal.actions[0];
+diff --git a/src/sic/gsa-action-loop.ts b/src/sic/gsa-action-loop.ts
+index f6b44e0aa..1f0792ab6 100644
+--- a/src/sic/gsa-action-loop.ts
++++ b/src/sic/gsa-action-loop.ts
+@@ -165,7 +165,7 @@ export class GsaActionLoop {
+         if (route) {
+           this.choice.route = route;
+           if (this.mode === 'active' && this.routing === 'active') {
+-            return peersByRank.filter((x) => !route.held.includes(key(x)));
++            return peersByRank.filter((x) => route.peer === key(x));
+           }
+         }
+       }
+@@ -173,6 +173,11 @@ export class GsaActionLoop {
+     }
+     return inputs;
+   }
++  deferRestored(source: string, actions: readonly NativeCommand[]) {
++    const c = this.choice;
++    return this.mode === 'active' && this.routing === 'active' && c?.source === source &&
++      !c.fallback && actions.length === 1 && !!c.route && c.route.peer !== key(actions[0]!);
++  }
+   fallback() {
+     if (this.choice) this.choice.fallback = true;
+   }

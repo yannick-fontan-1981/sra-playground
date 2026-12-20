@@ -1,6 +1,6 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**Priorité de Yannick — [I3 seulement](I3-SUIVI.md).** Les 443 fiches ont une entrée appelable et les 137 jeux exécutent la chaîne native. Onze modules ont été observés en partie sur 57 testés. Aucun nouvel effet sur les gestes joués par rapport à I2. SS09 reste bloqué. I4 à I8 restent suspendus. Conserver la distinction entre tests, usage en partie et contribution au score. Une couverture partielle ne valide pas un lot.
+**Priorité de Yannick — [I3B ouvert](I3B-SUIVI.md).** Les 443 fiches répondent sur banc. Sans objectif nommé, 221 sont choisies individuellement et 105 partagent une méthode sélectionnée. Il reste 117 fiches sans sélection de méthode démontrée. Les 137 jeux ont été comparés sur trois variantes. Aucun gain de niveau attribuable. SS09 bloque toujours la continuité globale. Vérifier l’admission des propositions et la pertinence pour le but avant toute généralisation. I4 à I8 restent suspendus. [Bilan I3](I3-SUIVI.md).
 
 **[I1B et I3B — mesure native et relais](I1B-I3B.md)** · [I0 à I2](I1-I2.md) · [I3](I3.md) · [Catalogue historique](CATALOGUE.md). I4 à I8 restent proposés. Le résultat recherché est une décision utile, jouée, vérifiée et réutilisable dans une situation différente. La preuve de représentation des 443 contrats et les [mesures B271](../exhaustivite/base/suite/B271.md) restent des références pour la conception.
 

@@ -6,8 +6,10 @@ import { load } from './i1-review.mjs';
 import { audit, compareRuns } from './i2-review.mjs';
 import catalog from './catalog.json' with { type: 'json' };
 
-const source = 'c976851d6a8d67ac48874fb899bdb434ac90baef';
-const arms = ['active', 'base', 'observe', 'off'];
+import { routes, sha } from './i3b-audit.mjs';
+const routing = process.env.GSA_REVIEW_ROUTING === '1';
+const source = routing ? sha : 'c976851d6a8d67ac48874fb899bdb434ac90baef';
+const arms = routing ? ['active', 'base', 'observe'] : ['active', 'base', 'observe', 'off'];
 const add = (o, k, n = 1) => (o[k] = (o[k] ?? 0) + n);
 const totals = () => ({ actions: 0, linked: 0, credits: 0, visited: 0, ms: 0, timed: 0, offers: 0 });
 const [root, out, watch] = process.argv.slice(2);
@@ -35,9 +37,9 @@ for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWi
 }
 function inspect(run) {
   const { arm } = run.meta;
-  // The base variant runs the active I2 loop, without I3 composition.
-  const check = audit(arm === 'base' ? { ...run, meta: { ...run.meta, arm: 'active' } } : run);
-  const composed = arm === 'active' || arm === 'observe';
+  // I3B keeps I3 active across all arms. Only the router changes.
+  const check = audit(routing || arm === 'base' ? { ...run, meta: { ...run.meta, arm: 'active' } } : run);
+  const composed = routing || arm === 'active' || arm === 'observe';
   const counts = {},
     ops = {},
     perLevel = {};
@@ -84,9 +86,18 @@ function inspect(run) {
     }
   }
   assert.equal(i, check.linked);
-  return { check, counts, ops, perLevel };
+  return { check, counts, ops, perLevel, route: routing ? routes(run) : undefined };
 }
-const levels = [['game', 'level', 'status', 'actions', 'cycles', 'I2', 'observe', 'off']];
+const levels = [
+  [
+    'game',
+    'level',
+    'status',
+    'actions',
+    'cycles',
+    ...(routing ? ['I3', 'shadow'] : ['I2', 'observe', 'off']),
+  ],
+];
 for (const g of catalog) {
   const runs = {},
     results = {},
@@ -153,12 +164,23 @@ for (const g of catalog) {
   for (const [k, ref, act] of [
     ['increment', 'base', 'active'],
     ['intervention', 'observe', 'active'],
-    ['control', 'off', 'observe'],
-    ['total', 'off', 'active'],
+    ...(routing
+      ? [['control', 'base', 'observe']]
+      : [
+          ['control', 'off', 'observe'],
+          ['total', 'off', 'active'],
+        ]),
   ]) {
     const c = compareRuns(runs[ref], runs[act], results[act].check);
     assert(c.comparable, g.code + ' ' + k);
     if (c.changed) assert(k !== 'control' && c.attributed, g.code + ' ' + k);
+    if (routing) {
+      const vote = results[act].route.votes.find((v) => !v.fallback && c.changed && v.n <= c.changed);
+      c.attributed = !!(c.changed && k !== 'control' && vote);
+      c.direct = !!(c.attributed && vote.n === c.changed);
+      c.firstVote = vote?.n ?? null;
+      if (c.changed) assert(c.attributed, g.code + ' no earlier routed intervention');
+    }
     contrasts[k] = c;
   }
   const group = (groups[g.group] ??= {});
@@ -197,6 +219,7 @@ for (const g of catalog) {
     levels: g.levels,
     ...armsData,
     stages: a.counts,
+    ...(routing ? { route: a.route, shadowVotes: results.observe.route.votes } : {}),
     pending: !!a.check.pending,
     scores,
     changedScores: a.check.lines.slice(0, prefix).filter((row, n) => row[9] !== before.lines[n][9]).length,
@@ -223,19 +246,43 @@ const summary = {
   reinforced: games.reduce((n, g) => n + g.reinforced, 0),
   pending: select((g) => g.pending),
   creditChanges: select((g) => arms.some((k) => g[k].credits !== g.active.credits)),
+  ...(routing
+    ? {
+        probes: games.reduce((n, g) => n + g.route.probes, 0),
+        votes: games.reduce((n, g) => n + g.route.votes.length, 0),
+        restored: select((g) => g.route.votes.some((v) => v.restored)),
+        voted: select((g) => g.route.votes.length),
+        issued: select((g) => g.route.votes.some((v) => !v.fallback && v.peer === v.issued)),
+        direct: select((g) => g.contrasts.increment.direct && g.contrasts.intervention.direct),
+        gains: select((g) =>
+          ['increment', 'intervention'].every(
+            (k) => g.contrasts[k].attributed && !g.contrasts[k].timed && g.contrasts[k].delta > 0,
+          ),
+        ),
+        routed: Object.fromEntries(
+          [...new Set(games.flatMap((g) => Object.keys(g.route.counts)))].sort().map((id) => [
+            id,
+            {
+              games: games.filter((g) => g.route.counts[id]).length,
+              calls: games.reduce((s, g) => s + (g.route.counts[id] ?? 0), 0),
+            },
+          ]),
+        ),
+      }
+    : {}),
   missing: missing.length,
   errors: errors.length,
 };
 console.log({ summary, stages, controls, issues: errors.slice(0, 2) });
 if (!watch) {
   assert.equal(summary.games, 137);
-  assert.equal(summary.receipts, 548);
+  assert.equal(summary.receipts, routing ? 411 : 548);
   assert.equal(summary.levels, 923);
   assert.deepEqual(errors, []);
   assert.deepEqual(missing, []);
   for (const k of ['L01', 'V02', 'D02', 'G02', 'F02', 'V07']) assert.equal(stages[k].games, 137);
   for (const k of ['active', 'observe', 'base']) assert.equal(controls[k].actions, controls[k].linked);
-  assert.equal(controls.off.linked, 0);
+  if (!routing) assert.equal(controls.off.linked, 0);
 }
 writeFileSync(
   out + '.json',
@@ -251,16 +298,15 @@ csv('', [
     'levels',
     'visited',
     'active',
-    'I2',
-    'observe',
-    'off',
+    ...(routing ? ['I3', 'shadow'] : ['I2', 'observe', 'off']),
     'commands',
     'cycles',
     'modules',
     'offers',
-    'changed_scores_vs_I2',
-    'first_delta_I2',
+    'changed_scores_vs_' + (routing ? 'I3' : 'I2'),
+    'first_delta_' + (routing ? 'I3' : 'I2'),
     'first_delta_observe',
+    ...(routing ? ['routed_steps', 'probes', 'votes', 'direct'] : []),
     'stop',
   ],
   ...games.map((g) => [
@@ -275,6 +321,14 @@ csv('', [
     g.changedScores,
     g.contrasts.increment.changed,
     g.contrasts.intervention.changed,
+    ...(routing
+      ? [
+          Object.keys(g.route.counts).length,
+          g.route.probes,
+          g.route.votes.length,
+          g.contrasts.increment.direct,
+        ]
+      : []),
     g.active.reason,
   ]),
 ]);

@@ -1,0 +1,27 @@
+diff --git a/src/logos-engine/v6-native-runtime.ts b/src/logos-engine/v6-native-runtime.ts
+--- a/src/logos-engine/v6-native-runtime.ts
++++ b/src/logos-engine/v6-native-runtime.ts
+@@ -958,6 +958,8 @@ export class NativeV6Runtime implements NativeV6Backend {
+           : family.proposeInGroup
+           ? await family.proposeInGroup(group.id, this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution)
+           : await family.propose(this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution);
++        if (proposal?.status === 'proposed' && entry !== continuePreparedControlGroup &&
++          this.gsaLoop?.deferRestored(this.observation.observation_ref, proposal.actions)) proposal = null;
+         if (proposal && entry === continuePreparedControlGroup) {
+           const continuation = proposal.prepared_control_continuation;
+           const command = proposal.actions[0];
+diff --git a/src/sic/gsa-action-loop.ts b/src/sic/gsa-action-loop.ts
+--- a/src/sic/gsa-action-loop.ts
++++ b/src/sic/gsa-action-loop.ts
+@@ -173,6 +173,11 @@ export class GsaActionLoop {
+     }
+     return inputs;
+   }
++  deferRestored(source: string, actions: readonly NativeCommand[]) {
++    const c = this.choice;
++    return this.mode === 'active' && this.routing === 'active' && c?.source === source &&
++      !c.fallback && actions.length === 1 && c.route?.held.includes(key(actions[0]!)) === true;
++  }
+   fallback() {
+     if (this.choice) this.choice.fallback = true;
+   }
