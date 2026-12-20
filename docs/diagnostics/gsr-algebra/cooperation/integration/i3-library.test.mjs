@@ -153,11 +153,31 @@ test('Archive, conditional perspective and role projection use genuine evidence'
     asOf: 1,
     versions: [{ id: 'a', parents: [] }],
     head: 'a',
-    scope: 'test',
-    events: [{ id: 'i', version: 'a', scope: 'test', revision: 1 }],
+    scopes: ['test'],
+    events: [
+      {
+        id: 'i',
+        version: 'a',
+        scope: 'test',
+        source: 'camera',
+        revision: 1,
+        artifact: { game: 'g', family: 'f', raw: true, uses: [], claims: ['present'] },
+      },
+    ],
   };
-  assert.deepEqual(gsa.call('AA01', spec).value.facts.Record, [['i', 'a', 'test', 1]]);
-  assert.throws(() => gsa.call('AA01', { ...spec, events: [...spec.events, ...spec.events] }));
+  const view = gsa.call('D01', spec).value;
+  const lineage = gsa.call('AA01', view, {}).value;
+  assert.deepEqual(lineage('Trace'), [['i', 'i', 'a', 'test', 'camera', 1]]);
+  assert.throws(() => gsa.call('D01', { ...spec, events: [...spec.events, ...spec.events] }));
+  const rows = [
+    ['0', '0'],
+    ['0', '1'],
+    ['1', '0'],
+    ['1', '1'],
+  ].map((x) => [x, '1', x[0] === x[1]]);
+  const result = gsa.call('E24-02', { rows, query: ['0', '0'] }).value;
+  assert.deepEqual(result.before.proof('Independent'), [[]]);
+  assert.deepEqual(result.after.proof('Dependent'), [[]]);
   const graph = {
     size: 2,
     actions: ['go'],
@@ -204,4 +224,44 @@ test('Archive, conditional perspective and role projection use genuine evidence'
     1,
   );
   assert.equal(noBudget.kind, 'abstain');
+});
+
+test('D01 → B02 → B01 → E04: all candidate partitions must agree, only on the visible revision', () => {
+  const history = gsa.adapt(
+    'D01',
+    (x) => [x],
+    (x) => x,
+  );
+  const image = gsa.adapt(
+    'B02',
+    (x) => [x, 'e', { background: 0 }],
+    (x) => x,
+  );
+  const partitions = gsa.adapt(
+    'B01',
+    (x) => [x, {}, 256],
+    (x) => x.proof,
+  );
+  const decide = stage('E04', (proof) => {
+    const candidates = proof('Segmentation');
+    if (!candidates.length) return;
+    const votes = candidates.map(([h]) =>
+      proof('Together').some(([j, x, y]) => j === h && x === '[0,0]' && y === '[1,0]')
+        ? 'supported'
+        : 'refuted',
+    );
+    return [algebra.inference.quantify(votes, 'any'), algebra.inference.quantify(votes, 'all')];
+  });
+  const chain = history.then(image).then(partitions).then(decide);
+  const input = (image, asOf = 1) => ({
+    ticks: [0, 1],
+    asOf,
+    versions: [{ id: 'v', parents: [] }],
+    head: 'v',
+    scopes: ['board'],
+    events: [{ id: 'e', scope: 'board', source: 'sensor', version: 'v', revision: 1, image }],
+  });
+  assert.deepEqual(chain.run(input([[4, 4]])), ['supported', 'refuted']);
+  assert.deepEqual(chain.run(input([[4, 0, 4]])), ['refuted', 'refuted']);
+  assert.equal(chain.run(input([[4, 4]], 0)), undefined);
 });

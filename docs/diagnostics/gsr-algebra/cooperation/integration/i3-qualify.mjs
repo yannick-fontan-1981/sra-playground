@@ -66,8 +66,8 @@ for (const f of files.filter((f) => f.endsWith('.hit')).sort()) {
   assert(judges.includes(judge));
   (hits[m + '.' + k] ??= []).push(judge);
 }
-// These three are exercised directly by the standalone archive / perspective / roles test.
-const extra = ['archive.archive', 'perspective-gi06.perspective', 'motifs-gi06.align'];
+// These methods are exercised directly by the standalone archive / perspective / roles test.
+const extra = ['perspective-gi06.perspective', 'motifs-gi06.align'];
 const method = (c) => c.module + '.' + c.method;
 const entries = gsa.catalog.map((c) => ({
   ...c,

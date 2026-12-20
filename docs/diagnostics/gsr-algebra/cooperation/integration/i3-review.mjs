@@ -40,11 +40,11 @@ function inspect(run) {
   const composed = arm === 'active' || arm === 'observe';
   const counts = {},
     ops = {},
-    perLevel = {},
-    commands = [];
+    perLevel = {};
   let i = 0;
   for (const [kind, x, m] of run.events) {
     if (kind !== 'forecast' && kind !== 'revision') continue;
+    if (kind === 'forecast' && i === 0) assert(m.calls['exact/ratio'] >= 2);
     const ids = m.stages.map(([id, ok]) => {
       assert(ok, id);
       return id;
@@ -53,13 +53,18 @@ function inspect(run) {
     for (const [fn, n] of Object.entries(m.calls)) {
       const mod = fn.split('/')[0];
       assert(Object.hasOwn(modules, mod) && Number.isSafeInteger(n) && n > 0);
-      add(ops, mod, n);
+      // exact.ts initializes zero and one on import. Neither is a decision.
+      const calls = n - Number(fn === 'exact/ratio' && i === 0 && kind === 'forecast') * 2;
+      assert(calls >= 0);
+      if (calls) add(ops, mod, calls);
     }
     if (!composed) assert.deepEqual(ids, []);
     if (kind === 'forecast') {
       assert(m.calls['alternatives/forecastAlternatives']);
       if (composed) {
         assert(ids.includes('L01'));
+        if (x.score === 3) assert(ids.includes('E04') && x.prior);
+        if (x.choice.score === 3) assert(ids.includes('E04') && x.choice.expected === 'change');
         if (x.choice.status === 'contrast') assert(ids.includes('E03') && m.calls['inference/witnesses']);
         if (ids.includes('E04')) assert(m.calls['inference/quantify']);
       }
@@ -76,11 +81,10 @@ function inspect(run) {
           assert(m.calls[name], name);
         add(perLevel, level);
       }
-      commands.push(x.input);
     }
   }
   assert.equal(i, check.linked);
-  return { check, counts, ops, perLevel, commands };
+  return { check, counts, ops, perLevel };
 }
 const levels = [['game', 'level', 'status', 'actions', 'cycles', 'I2', 'observe', 'off']];
 for (const g of catalog) {
@@ -167,7 +171,17 @@ for (const g of catalog) {
     credits: armsData.active.credits,
   }))
     add(group, k, n);
-  games.push({ code: g.code, levels: g.levels, ...armsData, stages: a.counts, modules: a.ops, contrasts });
+  games.push({
+    code: g.code,
+    levels: g.levels,
+    ...armsData,
+    stages: a.counts,
+    pending: !!a.check.pending,
+    reinforced: a.check.lines.filter((row) => row[9] === 3).length,
+    reinforcedOffers: a.check.experiments.filter((e) => e.score === 3).length,
+    modules: a.ops,
+    contrasts,
+  });
 }
 const select = (f) => games.filter(f).map((g) => g.code);
 const summary = {
@@ -179,6 +193,9 @@ const summary = {
   families: Object.keys(families).length,
   increment: select((g) => g.contrasts.increment.changed),
   intervention: select((g) => g.contrasts.intervention.changed),
+  reinforcedOffers: select((g) => g.reinforcedOffers > 0),
+  reinforced: games.reduce((n, g) => n + g.reinforced, 0),
+  pending: select((g) => g.pending),
   creditChanges: select((g) => arms.some((k) => g[k].credits !== g.active.credits)),
   missing: missing.length,
   errors: errors.length,
