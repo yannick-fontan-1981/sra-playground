@@ -137,15 +137,16 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
         const kind = node.expression.expression.getText(tree).split('.')[1].replace('!', '');
         const args =
           kind === 'proposeInSubquestion' ? ',group.id,entry' : kind === 'proposeInGroup' ? ',group.id' : '';
-        const begin = arm
-          ? 'globalThis.i1Answer(globalThis.i1Ask(family.id,this.observation,' +
-            JSON.stringify(kind) +
-            args +
-            '),'
-          : '';
+        const begin =
+          arm && !plain
+            ? 'globalThis.i1Answer(globalThis.i1Ask(family.id,this.observation,' +
+              JSON.stringify(kind) +
+              args +
+              '),'
+            : '';
         edits.push(
           [node.getStart(tree), 'globalThis.gsaReply(family.id,this.observation.observation_ref,' + begin],
-          [node.end, arm ? '))' : ')'],
+          [node.end, arm && !plain ? '))' : ')'],
         );
       }
       if (!runtime) {
@@ -252,6 +253,10 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
         result.source = src.replace(anchor, anchor + 'globalThis.i3Stage(id,result!==undefined);');
       }
       if (i3 && name) result.source = instrument(String(result.source), name, false);
+      // I7 uses the light I2 event stream. Intercept proposals before
+      // returning without the heavier I1 family and ledger instrumentation.
+      if (plain && remove && url.endsWith('/v6-native-runtime.ts'))
+        result.source = instrument(String(result.source), 'runtime', true);
       if (plain) return result;
       if (name) event('loaded', name);
       if (name) result.source = instrument(String(result.source), name, false);

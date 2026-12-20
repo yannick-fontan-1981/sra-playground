@@ -66,7 +66,9 @@ if (i2 && arm === 'plan-i2') {
       batches.flatMap((b) =>
         (i3b
           ? process.env.GSA_ADMISSION === '1'
-            ? ['active', 'observe', 'relay']
+            ? process.env.GSA_RELAY_ONLY === '1'
+              ? ['relay']
+              : ['active', 'observe', 'relay']
             : ['active', 'observe', 'base']
           : i3
             ? ['active', 'observe', 'off', 'base']
