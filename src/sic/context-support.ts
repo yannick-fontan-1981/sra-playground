@@ -1,3 +1,4 @@
+import { stanceExpansion } from './stance-requirements.ts';
 import { cooperativeSuffix } from './inner-voice-viability.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { pushDistances } from './push-assignment.ts';
@@ -80,16 +81,52 @@ function estimateSupportProgress(board: Board) {
     return pushes + arrivals.filter((i) => s.positions[i] !== s.grid.roles[i]!.goal).length;
   };
 }
+function deliveryGoal(b: Board) {
+  const { targets, arrivals } = b.delivery!;
+  return (s: Board) =>
+    arrivals.every((i) => s.positions[i] === b.grid.roles[i]!.goal) &&
+    targets.every((ns, i) => ns.every((n) => s.cells[n] === b.grid.roles[i]!.load));
+}
+
+// Alternative to the single-gesture beam. A physical contact includes the
+// approach and the change of focus, both charged at their full cost.
+export async function planStances(
+  b: Board,
+  advance: (b: Board, i: Intent) => Board | undefined,
+  host?: NativeExecution,
+) {
+  if (!b.delivery || host?.signal?.aborted) return;
+  const expand = stanceExpansion(b, advance);
+  if (!expand) return;
+  const result = await cooperativeSuffix<Board, Intent[]>(
+    b,
+    {
+      key: poseKey,
+      goal: deliveryGoal(b),
+      rank: estimateSupportProgress(b),
+      expand,
+    },
+    { gestures: 128, nodes: 9216, width: 112 },
+    host,
+  );
+  if (result?.status !== 'witness') return;
+  const steps = result.path.flatMap((edge) => edge.command);
+  if (!steps.length) return;
+  const preparations = steps.filter((step, i) => step.actor !== (steps[i - 1]?.actor ?? b.active)).length;
+  return {
+    steps,
+    diagnosis: { kind: 'interleaved' as const, preparations, partial: 0 },
+    stance: { cost: result.cost, expanded: result.expanded, contacts: result.path.length },
+  };
+}
+
 export async function planSupports(
   b: Board,
   advance: (b: Board, i: Intent) => Board | undefined,
   host?: NativeExecution,
 ) {
-  const roles = b.grid.roles,
-    { targets, arrivals } = b.delivery!;
-  const goal = (s: Board) =>
-    arrivals.every((i) => s.positions[i] === roles[i]!.goal) &&
-    targets.every((ns, i) => ns.every((n) => s.cells[n] === roles[i]!.load));
+  const roles = b.grid.roles;
+  const goal = deliveryGoal(b);
   const result = await cooperativeSuffix<Board, Intent>(
     b,
     {

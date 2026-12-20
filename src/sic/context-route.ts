@@ -5,6 +5,7 @@ import type {
   NativeProposal,
   NativeRows,
 } from '../logos-engine/v6-native-types.ts';
+import { planStances } from './context-support.ts';
 import { pushable } from './context-material.ts';
 import { relayAxes } from './observed-relay-plan.ts';
 import {
@@ -33,6 +34,7 @@ export type RoleStudy = {
   confirmedSwitches?: number[];
   stopped?: boolean;
   diagnosis?: AccessDiagnosis;
+  stance?: { cost: number | undefined; expanded: number; contacts: number };
   blocked?: Record<string, number[]>;
 };
 type Step = { input: string; axis?: number; change?: boolean; probe?: boolean; push?: boolean };
@@ -193,9 +195,16 @@ export async function proposeRole(
   }
   if (study.stopped || study.ref !== ref || !confirms(study.board, rows)) return null;
   let b = study.board;
-  const delivery = !study.path.length && b.delivery ? await planDelivery(b, execution) : undefined;
+  const ordinary = !study.path.length && b.delivery ? await planDelivery(b, execution) : undefined;
+  const alternate = ordinary && !ordinary.steps?.length && b.delivery?.support
+    ? await planStances(b, advance, execution)
+    : undefined;
+  const delivery = alternate ?? ordinary;
   const path = study.path.length ? study.path : delivery ? delivery.steps : await connectRoles(b, execution);
-  if (delivery) study = { ...study, diagnosis: delivery.diagnosis };
+  if (delivery) {
+    const { stance: priorStance, ...current } = study;
+    study = { ...current, diagnosis: delivery.diagnosis, ...(alternate ? { stance: alternate.stance } : {}) };
+  }
   if (!path?.length || execution?.signal?.aborted) return null;
   const probes = directions.filter((d) => !study!.controls[d]);
   const width = b.positions.length;
