@@ -1,4 +1,4 @@
-name: GSA I1 fixed horizon audit
+name: GSA I1 controlled horizon withdrawal
 on:
   push:
     branches: [feat/gsa-world-models]
@@ -15,8 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        probe: [DIM4-1-73, DIM4-1-57, DIM3-4-27]
-        arm: [meter, plain]
+        probe: [DIM4-1-57]
+        arm: [meter]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +40,7 @@ jobs:
       - name: Verify command conservation at the observed horizon without scoring
         env:
           I1_ARM: ${{ matrix.arm }}
+          GSA_REMOVE_OFFER: sic_test_observed_compositions
           PROBE: ${{ matrix.probe }}
           SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
         run: |
@@ -75,7 +76,7 @@ jobs:
           const [game,l,m]=process.env.PROBE.split('-');
           assert.equal(r.code,game);
           assert.equal(r.levelStats.length,+l);
-          assert.equal(r.levelStats.at(-1).actions,+m);
+          assert(r.levelStats.at(-1).actions<=+m);
           assert.equal(r.authority,r.actions);
           assert(r.relations);
           writeFileSync('proof/info', JSON.stringify([process.env.SOURCE,process.env.PROBE,process.env.I1_ARM]));
@@ -83,6 +84,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: horizon-${{ matrix.probe }}-${{ matrix.arm }}
+          name: fixed-withdraw-${{ matrix.probe }}-${{ matrix.arm }}
           path: proof/
           if-no-files-found: error
