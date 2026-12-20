@@ -1,6 +1,6 @@
 # Reprendre GSA après B271
 
-**Priorité actuelle de Yannick — [I2 uniquement](../../../integration/I2-SUIVI.md).** Tous les autres lots sont suspendus. Les 411 parcours I2 sont archivés. Vérifier avec `node docs/diagnostics/gsr-algebra/cooperation/integration/i2-check.mjs`. Le contrôle global reste ouvert sur SS09, à trace identique à I1. Aucun gain de niveau attribuable à I2. Pour toute la suite du chantier, une couverture partielle interdit la clôture du lot et le passage au suivant.
+**Priorité de Yannick — [I3 seulement](../../../integration/I3-SUIVI.md).** Les 443 fiches ont une entrée appelable et les 137 jeux exécutent la chaîne native. Onze modules ont été observés en partie sur 57 testés. Aucun nouvel effet sur les gestes joués par rapport à I2. SS09 reste bloqué. I4 à I8 restent suspendus. Conserver la distinction entre tests, usage en partie et contribution au score. Une couverture partielle ne valide pas un lot.
 
 [Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](couts-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/87929352c946d0757636608c8074c14dfd104030/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 

@@ -171,12 +171,35 @@ for (const g of catalog) {
     credits: armsData.active.credits,
   }))
     add(group, k, n);
+  const prefix = contrasts.increment.common;
+  const before = results.base.check;
+  const originalByStep = new Map(before.experiments.map((e) => [e.n, e]));
+  const scores = a.check.experiments
+    .filter((e) => e.n <= prefix && originalByStep.has(e.n))
+    .flatMap((e) => {
+      const old = originalByStep.get(e.n);
+      return old.score === e.score && old.peer === e.peer
+        ? []
+        : [
+            {
+              n: e.n,
+              level: e.level,
+              previous: old.score,
+              score: e.score,
+              oldPeer: old.peer,
+              peer: e.peer,
+              issued: e.issued,
+            },
+          ];
+    });
   games.push({
     code: g.code,
     levels: g.levels,
     ...armsData,
     stages: a.counts,
     pending: !!a.check.pending,
+    scores,
+    changedScores: a.check.lines.slice(0, prefix).filter((row, n) => row[9] !== before.lines[n][9]).length,
     reinforced: a.check.lines.filter((row) => row[9] === 3).length,
     reinforcedOffers: a.check.experiments.filter((e) => e.score === 3).length,
     modules: a.ops,
@@ -193,6 +216,9 @@ const summary = {
   families: Object.keys(families).length,
   increment: select((g) => g.contrasts.increment.changed),
   intervention: select((g) => g.contrasts.intervention.changed),
+  modifiedPeers: select((g) => g.scores.some((e) => e.peer !== e.oldPeer)),
+  modifiedProposals: games.reduce((s, g) => s + g.scores.length, 0),
+  changedScores: games.reduce((s, g) => s + g.changedScores, 0),
   reinforcedOffers: select((g) => g.reinforcedOffers > 0),
   reinforced: games.reduce((n, g) => n + g.reinforced, 0),
   pending: select((g) => g.pending),
@@ -232,6 +258,7 @@ csv('', [
     'cycles',
     'modules',
     'offers',
+    'changed_scores_vs_I2',
     'first_delta_I2',
     'first_delta_observe',
     'stop',
@@ -245,6 +272,7 @@ csv('', [
     g.active.linked,
     Object.keys(g.modules).length,
     g.active.offers,
+    g.changedScores,
     g.contrasts.increment.changed,
     g.contrasts.intervention.changed,
     g.active.reason,
