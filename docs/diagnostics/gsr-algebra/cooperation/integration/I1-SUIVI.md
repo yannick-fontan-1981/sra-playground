@@ -1,6 +1,8 @@
-# I1 seul — mesure dans le joueur natif
+# I1 — mesure dans le joueur natif
 
-Décision de Yannick valable pour tous les lots. Aucune validation sur échantillon, extrapolation, simple chargement ou compteur de présence. Ne pas ouvrir le lot suivant tant qu’il manque une preuve du périmètre annoncé. I2 à I8, y compris I3B, sont suspendus.
+**Mise à jour** — Yannick a autorisé [I2 seul](I2-SUIVI.md) après ce bilan. La règle de couverture complète reste applicable.
+
+Décision de Yannick valable pour tous les lots. Aucune validation sur échantillon, extrapolation, simple chargement ou compteur de présence. Ne pas ouvrir le lot suivant tant qu’il manque une preuve du périmètre annoncé. Au moment de cette campagne, I2 à I8 étaient suspendus.
 
 **Bilan I1 — la mesure couvre les 137 jeux, les 23 465 gestes réellement exécutés et les 277 couples jeu–famille ayant piloté une commande.** [Vérification finale](I1-check.json) · [923 niveaux](I1-native.csv) · [277 retraits](I1-retraits.csv) · [Détail des comparaisons](I1-effects.json). Aucune reprise automatique du lot suivant. L’identité chronométrée complète est vérifiée sur 135 jeux. Pour les deux autres, la conservation des gestes est vérifiée à longueur égale. Aucun résultat ne couvre les niveaux non atteints ou l’effet causal d’un module isolé.
 

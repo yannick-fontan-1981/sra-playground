@@ -16,11 +16,13 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
     serial = 0;
   const count = (object, key) => (object[key] = (object[key] ?? 0) + 1);
   const arm = process.env.I1_ARM;
-  const plain = arm === 'plain';
+  const i2 = ['active', 'observe', 'off'].includes(arm);
+  const plain = arm === 'plain' || i2;
   const fd = arm && openSync(file + '.events', 'wx');
   const event = (...fields) => {
     if (arm) appendFileSync(fd, JSON.stringify(fields) + '\n');
   };
+  if (i2) globalThis.i2Record = event;
   const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
   const boardHash = (b) =>
     hash([b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds]);
@@ -191,7 +193,27 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
           if (s.split(anchor).length !== 2) throw Error(anchor);
           s = s.replace(anchor, code + anchor);
         }
+        if (i2) {
+          const anchor = 'createNativeV6Runtime({common,strategy},{recovery})';
+          if (s.split(anchor).length !== 2) throw Error(anchor);
+          s = s.replace(
+            anchor,
+            'createNativeV6Runtime({common,strategy},{recovery,gsaMode:' + JSON.stringify(arm) + '})',
+          );
+        }
         result.source = s;
+      }
+      if (i2 && arm !== 'off' && url.endsWith('/gsa-action-loop.ts')) {
+        let s = String(result.source);
+        const anchor = 'return this.pending;';
+        if (s.split(anchor).length !== 2) throw Error(anchor);
+        result.source = s.replace(anchor, "globalThis.i2Record('forecast',this.pending);" + anchor);
+      }
+      if (i2 && arm !== 'off' && url.endsWith('/v6-native-runtime.ts')) {
+        const anchor = 'prefix.witnessed.push({ command:';
+        const s = String(result.source);
+        if (s.split(anchor).length !== 2) throw Error(anchor);
+        result.source = s.replace(anchor, "globalThis.i2Record('revision',this.lastGsa);" + anchor);
       }
       if (plain) return result;
       if (name) event('loaded', name);

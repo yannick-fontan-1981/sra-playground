@@ -1,0 +1,243 @@
+import type { NativeObservation, NativeCommand } from '../logos-engine/v6-native-types.ts';
+import { observedCommandKey as key, observedCommandState as state } from './observed-command-frontier.ts';
+import { fact, witnesses } from './algebra/inference.ts';
+import { forecastAlternatives, reviewAlternatives, type ForecastSet } from './algebra/alternatives.ts';
+
+export type LoopMode = 'active' | 'observe' | 'off';
+type Effect = 'change' | 'still' | 'credit';
+type Sample = { after: string; effect: Effect; matched: boolean | null };
+type Context = { last: Sample; earlier?: Sample; exception?: string };
+type Options = {
+  source: string;
+  status: 'insufficient' | 'conflict' | 'budget' | 'no-peer' | 'contrast';
+  deferred?: string;
+  expected?: 'change' | 'probe';
+  alternatives?: readonly string[];
+  proof?: readonly string[];
+  peer?: string;
+  score?: number;
+  fallback?: boolean;
+};
+type Pending = {
+  forecast: ForecastSet;
+  ticket: string;
+  index: number;
+  family: string;
+  choice: Options;
+  prior: string | null;
+  score: number;
+};
+
+// A prediction concerns the next visible observation, never the whole hidden
+// world. Neither stasis nor movement alone is evidence of goal attainment.
+export class GsaActionLoop {
+  readonly mode: Exclude<LoopMode, 'off'>;
+  private generation = '';
+  private contexts = new Map<string, Map<string, Context>>();
+  private recent = new Map<string, Sample>();
+  private choice?: Options;
+  private pending?: Pending;
+
+  constructor(mode: Exclude<LoopMode, 'off'>) {
+    this.mode = mode;
+  }
+
+  private scope(o: NativeObservation, recovery: number) {
+    const generation = [o.level_epoch, o.levels_completed, recovery].join('/');
+    if (generation !== this.generation) {
+      this.contexts.clear();
+      this.recent.clear();
+      this.choice = undefined;
+      this.generation = generation;
+    }
+  }
+  private predict(o: NativeObservation, input: string) {
+    const source = o.observation_ref,
+      c = this.contexts.get(state(o))?.get(input),
+      transfer = this.recent.get(input);
+    const predictions = new Map<string, Effect>([
+      ['inertia', 'still'],
+      ['response', 'change'],
+    ]);
+    if (c) predictions.set('same-context', c.last.effect);
+    if (transfer) predictions.set('same-control', transfer.effect);
+    const forecast = forecastAlternatives(
+      { source, subject: 'public-transition', input },
+      [...predictions.keys()],
+      (m) => predictions.get(m) ?? null,
+    );
+    if (!forecast) throw Error('Invalid GSA forecast');
+    return forecast;
+  }
+  private score(c?: Context) {
+    // Ordinal preference for a visible response, then an untried experiment.
+    if (!c) return 1;
+    if (c.last.effect === 'change') return 2;
+    if (c.exception) return 0;
+    return c.earlier ? -2 : -1;
+  }
+  propose<T extends NativeCommand>(
+    o: NativeObservation,
+    inputs: readonly T[],
+    recovery: number,
+  ): readonly T[] {
+    this.scope(o, recovery);
+    const source = o.observation_ref,
+      local = this.contexts.get(state(o));
+    this.choice = { source, status: 'insufficient' };
+    if (!local || inputs.length < 2) return inputs;
+    for (const [action, c] of local) {
+      if (
+        !c.earlier ||
+        c.last.effect !== 'still' ||
+        c.earlier.effect !== 'still' ||
+        !inputs.some((x) => key(x) === action)
+      )
+        continue;
+      // Negation is closed only over recorded counterexamples in this session.
+      const actionVar = { variable: 'action' };
+      const proof = witnesses(
+        [
+          fact('earlierStill', { action }, c.earlier.after),
+          fact('latestStill', { action }, c.last.after),
+          ...(c.exception ? [fact('counterexample', { action }, c.exception)] : []),
+        ],
+        [
+          { predicate: 'earlierStill', pattern: { action: actionVar } },
+          { predicate: 'latestStill', pattern: { action: actionVar } },
+          { predicate: 'counterexample', pattern: { action: actionVar }, absent: true },
+        ],
+        32,
+        { closed: ['counterexample'] },
+      );
+      if (proof.status !== 'complete') {
+        this.choice = { source, status: 'budget' };
+        return inputs;
+      }
+      const witness = proof.value[0];
+      if (!witness || witness.sources.length < 2) {
+        this.choice = { source, status: 'conflict' };
+        continue;
+      }
+      const peers = inputs.filter((x) => key(x) !== action);
+      const ranked = peers
+        .map((x) => ({ x, score: this.score(local.get(key(x))) }))
+        .sort((a, b) => b.score - a.score);
+      const best = ranked[0];
+      if (!best || best.score < 1) {
+        this.choice = { source, status: 'no-peer' };
+        continue;
+      }
+      const peer = key(best.x);
+      const alternative = this.predict(o, peer);
+      if (!alternative.contrast) continue;
+      this.choice = {
+        source,
+        status: 'contrast',
+        expected: best.score === 2 ? 'change' : 'probe',
+        alternatives: alternative.partitions.map((p) => p.outcome),
+        deferred: action,
+        proof: witness.sources,
+        peer: key(best.x),
+        score: best.score,
+      };
+      return this.mode === 'active' ? ranked.map((r) => r.x) : inputs;
+    }
+    return inputs;
+  }
+  fallback() {
+    if (this.choice) this.choice.fallback = true;
+  }
+
+  release(o: NativeObservation, cmd: NativeCommand, ticket: string, index: number, family: string) {
+    const input = key(cmd),
+      source = o.observation_ref;
+    const c = this.contexts.get(state(o))?.get(input);
+    const transfer = this.recent.get(input);
+    const forecast = this.predict(o, input);
+    const choice = this.choice?.source === source ? this.choice : { source, status: 'insufficient' as const };
+    this.pending = {
+      forecast,
+      ticket,
+      index,
+      family,
+      choice,
+      prior: c?.last.after ?? transfer?.after ?? null,
+      score: this.score(c),
+    };
+    this.choice = undefined;
+    return this.pending;
+  }
+
+  returned(
+    before: NativeObservation,
+    after: NativeObservation,
+    cmd: NativeCommand,
+    ticket: string,
+    index: number,
+    matched: boolean | null,
+  ) {
+    const p = this.pending,
+      input = key(cmd);
+    if (
+      !p ||
+      p.ticket !== ticket ||
+      p.index !== index ||
+      p.forecast.source !== before.observation_ref ||
+      p.forecast.input !== input ||
+      after.observation_ref === before.observation_ref
+    )
+      return;
+    this.pending = undefined;
+    const source = state(before);
+    const effect: Effect =
+      after.levels_completed > before.levels_completed
+        ? 'credit'
+        : state(after) === source
+          ? 'still'
+          : 'change';
+    const review = reviewAlternatives(p.forecast, {
+      source: before.observation_ref,
+      input,
+      subject: p.forecast.subject,
+      after: after.observation_ref,
+      value: effect,
+    });
+    if (!review) return;
+    const sample = { after: after.observation_ref, effect, matched };
+    const local = this.contexts.get(source) ?? new Map<string, Context>(),
+      c = local.get(input);
+    // A successful waiting step or any visible effect defeats the stall rule.
+    const exception = review.refuted.includes('inertia') || matched === true ? sample.after : c?.exception;
+    if (before.level_epoch === after.level_epoch && effect !== 'credit') {
+      local.set(input, { last: sample, earlier: c?.last, exception });
+      this.contexts.set(source, local);
+      this.recent.set(input, sample);
+    }
+    return {
+      mode: this.mode,
+      source: before.observation_ref,
+      after: sample.after,
+      ticket,
+      index,
+      family: p.family,
+      input,
+      choice: p.choice,
+      prior: p.prior,
+      score: p.score,
+      predictions: p.forecast.predictions,
+      contrast: p.forecast.contrast,
+      effect,
+      review,
+      matched,
+      revision:
+        effect === 'credit' || before.level_epoch !== after.level_epoch
+          ? 'boundary'
+          : review.refuted.includes('same-context')
+            ? 'revise'
+            : c
+              ? 'repeat'
+              : 'acquire',
+    };
+  }
+}

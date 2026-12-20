@@ -1,6 +1,6 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**Consigne permanente de Yannick — I1 seul, tous les autres lots suspendus.** Aucune couverture partielle ne valide un lot. Pour la suite, figer le périmètre avant chaque lot, mesurer les lacunes, les traiter et prouver la couverture complète avant tout passage au suivant. Les résultats antérieurs restent des diagnostics. Voir le [bilan I1 et ses limites](I1-SUIVI.md), les [niveaux](I1-native.csv) et les [retraits](I1-retraits.csv). Le contrôle de référence est `node docs/diagnostics/gsr-algebra/cooperation/integration/i1-check.mjs`.
+**Consigne de Yannick — [I2 seul](I2-SUIVI.md), I3 à I8 suspendus.** Aucune couverture partielle ne valide un lot. Pour la suite, figer le périmètre avant chaque lot, mesurer les lacunes, les traiter et prouver la couverture complète avant tout passage au suivant. Les résultats antérieurs restent des diagnostics. Voir le [bilan I1 et ses limites](I1-SUIVI.md), les [niveaux](I1-native.csv) et les [retraits](I1-retraits.csv). Le contrôle de référence est `node docs/diagnostics/gsr-algebra/cooperation/integration/i1-check.mjs`.
 
 **[I1B et I3B — mesure native et relais](I1B-I3B.md)** · [I0 à I2](I1-I2.md) · [I3](I3.md) · [Catalogue historique](CATALOGUE.md). I4 à I8 restent proposés. Le résultat recherché est une décision utile, jouée, vérifiée et réutilisable dans une situation différente. La preuve de représentation des 443 contrats et les [mesures B271](../exhaustivite/base/suite/B271.md) restent des références pour la conception.
 

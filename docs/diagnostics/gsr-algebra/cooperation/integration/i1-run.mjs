@@ -10,7 +10,11 @@ import {
   historicalReplayReferences,
   replayCampaignBudgets,
 } from '../../../../../scripts/sic-replay-budgets.mjs';
-import { officialReferences } from '../../../../../scripts/sic-active-receipts.mjs';
+import {
+  officialReferences,
+  deliveryReferences,
+  deliveryBudgets,
+} from '../../../../../scripts/sic-active-receipts.mjs';
 import catalog from './catalog.json' with { type: 'json' };
 const json = (file) => JSON.parse(readFileSync(file));
 const sha = (data) => createHash('sha256').update(data).digest('hex');
@@ -32,12 +36,19 @@ const modules = readdirSync('src/sic/algebra')
   .map((n) => n.slice(0, -3))
   .sort();
 assert.equal(modules.length, 57);
+const [arm, key, root, limit = 'auto', remove] = process.argv.slice(2);
+const i2 = ['active', 'observe', 'off', 'plan-i2'].includes(arm);
+const durations = i2
+  ? JSON.parse(gunzipSync(readFileSync(new URL('./I1-native.json.gz', import.meta.url)))).games
+  : null;
 const games = catalog.map(({ code, levels, history: past }) => {
-  const budgets = replayCampaignBudgets(code, levels, history, refs);
+  const budgets = i2 ? deliveryBudgets(code, levels) : replayCampaignBudgets(code, levels, history, refs);
   const seed = parseInt(sha('I1/' + code).slice(0, 8), 16);
   const prior = past[0] && JSON.parse(gunzipSync(readFileSync(past[0].path)));
   const stats = (prior?.packet ?? prior)?.run.levelStats ?? [];
-  const weight = 5000 + stats.reduce((s, l) => s + l.ms, 0) + (stats.length < levels ? 90000 : 0);
+  const weight = i2
+    ? 5000 + durations.find((g) => g.code === code).meter.ms
+    : 5000 + stats.reduce((s, l) => s + l.ms, 0) + (stats.length < levels ? 90000 : 0);
   assert(Number.isFinite(weight));
   return { code, levels, budgets, seed, weight };
 });
@@ -47,12 +58,17 @@ for (const game of games.sort((a, b) => b.weight - a.weight)) {
   batch.games.push(game);
   batch.weight += game.weight;
 }
-const [arm, key, root, limit = 'auto', remove] = process.argv.slice(2);
+if (i2 && arm === 'plan-i2') {
+  console.log(
+    JSON.stringify(batches.flatMap((b) => ['active', 'observe', 'off'].map((arm) => ({ id: b.id, arm })))),
+  );
+  process.exit(0);
+}
 if (arm === 'plan') {
   console.log(JSON.stringify(batches.flatMap((b) => ['meter', 'plain'].map((arm) => ({ id: b.id, arm })))));
   process.exit(0);
 }
-assert(['meter', 'plain'].includes(arm));
+assert(i2 || ['meter', 'plain'].includes(arm));
 const selected = batches[Number(key)]?.games ?? games.filter((g) => g.code === key);
 assert(selected.length);
 if (!process.env.GITHUB_ACTIONS) assert(selected.length === 1, 'Local probes only');
@@ -69,7 +85,7 @@ for (const game of selected) {
       ...process.env,
       I1_ARM: arm,
       I1_SEED: String(seed),
-      SIC_REPLAY_REFERENCES: officialReferences,
+      SIC_REPLAY_REFERENCES: i2 ? deliveryReferences(code) : officialReferences,
       GSA_REMOVE_OFFER: remove ?? '',
       GSA_INTERRUPT_EXACT: '0',
     };

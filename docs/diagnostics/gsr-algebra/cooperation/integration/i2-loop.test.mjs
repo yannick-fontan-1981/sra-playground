@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { GsaActionLoop } from '../../../../../src/sic/gsa-action-loop.ts';
+const obs = (i, hash = 'grid', epoch = 1) => ({
+  level_epoch: epoch,
+  levels_completed: epoch - 1,
+  observation_ref: 'source/' + i,
+  frame_hash: hash,
+  available_action_refs: ['ACTION1', 'ACTION2', 'ACTION6'],
+});
+const dir = (n) => ({ action_ref: 'ACTION' + n, data: {} });
+const point = (x) => ({ action_ref: 'ACTION6', data: { x, y: 3 } });
+function step(l, i, cmd, a, b, matched = null) {
+  const plan = l.release(a, cmd, 'ticket', i, 'native');
+  const r = l.returned(a, b, cmd, 'ticket', i, matched);
+  assert.equal(plan.forecast.source, r.source);
+  assert.equal(r.contrast, true);
+  return r;
+}
+for (const [title, commands, hash] of [
+  ['motion', [dir(2), dir(1)], 'grid'],
+  ['point', [point(4), point(22)], 'recoloured'],
+  ['mixed', [dir(1), point(56)], 'moved'],
+]) {
+  test('Two corroborated returns can redirect ' + title, () => {
+    for (const mode of ['observe', 'active']) {
+      const l = new GsaActionLoop(mode);
+      const o = (i) => obs(i, hash);
+      for (let i = 0; i < 2; i++) {
+        assert.equal(l.propose(o(i), commands, 0), commands);
+        step(l, i, commands[0], o(i), o(i + 1));
+      }
+      const chosen = l.propose(o(2), commands, 0);
+      assert.deepEqual(chosen, mode === 'active' ? commands.slice(1) : commands);
+      const r = step(l, 2, chosen[0], o(2), o(3));
+      assert.equal(r.choice.status, 'contrast');
+      assert.deepEqual(r.choice.proof, ['source/1', 'source/2']);
+      assert.equal(l.propose(o(3), commands, 1), commands);
+    }
+  });
+}
+test('Waiting, ambiguity and revising a counterexample', () => {
+  const l = new GsaActionLoop('active'),
+    xs = [dir(1), dir(2)];
+  l.propose(obs(0), xs, 0);
+  step(l, 0, xs[0], obs(0), obs(1), true);
+  step(l, 1, xs[0], obs(1), obs(2));
+  assert.equal(l.propose(obs(2), xs, 0), xs);
+  const r = step(l, 2, xs[0], obs(2), obs(3, 'moved'));
+  assert.equal(r.revision, 'revise');
+  assert(r.review.refuted.includes('same-context'));
+  assert.equal(l.propose(obs(4), xs, 0), xs);
+  assert.equal(l.propose(obs(5, 'grid', 2), xs, 0), xs);
+  assert.equal(step(l, 0, xs[0], obs(5, 'grid', 2), obs(6, 'next', 3)).revision, 'boundary');
+});
+test('Wrong ticket, rank, action, observation and duplicate cannot train a model', () => {
+  const l = new GsaActionLoop('active'),
+    cmd = dir(1);
+  l.release(obs(0), cmd, 'ticket', 0, 'native');
+  for (const [a, b, x, t, i] of [
+    [0, 1, cmd, 'wrong', 0],
+    [0, 1, cmd, 'ticket', 1],
+    [0, 1, dir(2), 'ticket', 0],
+    [0, 0, cmd, 'ticket', 0],
+    [1, 2, cmd, 'ticket', 0],
+  ])
+    assert.equal(l.returned(obs(a), obs(b), x, t, i, null), undefined);
+  assert(l.returned(obs(0), obs(1), cmd, 'ticket', 0, null));
+  assert.equal(l.returned(obs(0), obs(1), cmd, 'ticket', 0, null), undefined);
+});
+test('Keep the last option, recover on native refusal and prefer an observed change', () => {
+  const l = new GsaActionLoop('active'),
+    xs = [dir(1), dir(2), point(42)];
+  l.propose(obs(0), xs, 0);
+  step(l, 0, xs[2], obs(0), obs(1, 'out'));
+  step(l, 1, xs[0], obs(2), obs(3));
+  step(l, 2, xs[0], obs(3), obs(4));
+  assert.deepEqual(l.propose(obs(4), [xs[0]], 0), [xs[0]]);
+  assert.deepEqual(l.propose(obs(4), xs, 0), [xs[2], xs[1]]);
+  l.fallback();
+  const r = step(l, 3, xs[0], obs(4), obs(5, 'out'));
+  assert(r.choice.fallback);
+  assert.equal(r.choice.expected, 'change');
+  assert.equal(r.revision, 'revise');
+});
