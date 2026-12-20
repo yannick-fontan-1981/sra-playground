@@ -3,6 +3,8 @@
 import { registerHooks } from 'node:module';
 import { writeFileSync, appendFileSync } from 'node:fs';
 import ts from 'typescript';
+import { openSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
   const file = process.argv[4] + '.' + process.argv[2] + '.meter';
@@ -13,6 +15,55 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
     refusals = [],
     serial = 0;
   const count = (object, key) => (object[key] = (object[key] ?? 0) + 1);
+  const arm = process.env.I1_ARM;
+  const plain = arm === 'plain';
+  const fd = arm && openSync(file + '.events', 'wx');
+  const event = (...fields) => {
+    if (arm) appendFileSync(fd, JSON.stringify(fields) + '\n');
+  };
+  const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const boardHash = (b) =>
+    hash([b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds]);
+  globalThis.i1Level = (level, b) => event('level', level, boardHash(b));
+  globalThis.i1Effect = (action, plan, before, after, card) =>
+    event(
+      'effect',
+      action,
+      plan?.id,
+      plan?.family,
+      boardHash(before),
+      boardHash(after),
+      after.levelsCompleted,
+      card?.situation,
+      card?.evidence?.length,
+    );
+  globalThis.i1Register = (families) =>
+    event(
+      'registered',
+      families.map((f) => f.id),
+    );
+  globalThis.i1Release = (p, o, a) =>
+    event(
+      'release',
+      p.family.id,
+      p.sicPlan.id,
+      p.index,
+      o.observation_ref,
+      p.proposal.proposal_id,
+      p.sicPlan.strategy,
+      a?.selected,
+      a?.mode,
+    );
+  let q = 0;
+  globalThis.i1Ask = (f, o, kind, group, entry) => {
+    event('ask', ++q, f, o.observation_ref, kind, group, entry);
+    return [q, performance.now()];
+  };
+  globalThis.i1Answer = ([id, start], p) => {
+    event('answer', id, Math.round((performance.now() - start) * 1000), !!p, p?.proposal_id, p?.status);
+    return p;
+  };
+  process.once('exit', () => event('tail', queries, proposals, refusals, calls));
   writeFileSync(file, '');
   globalThis.gsaInterrupt = () => serial >= Number(process.env.GSA_AFTER_COMMANDS ?? 0);
   globalThis.gsaCount = (id) => count(calls, id);
@@ -21,7 +72,10 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
     if (proposal) proposals.push({ family, ref, withdrawn: remove === family });
     return remove === family ? null : proposal;
   };
-  globalThis.gsaRefusal = (family, ref, reason) => refusals.push({ family, ref, reason });
+  globalThis.gsaRefusal = (family, ref, reason) => {
+    event('refused', family, ref, reason);
+    refusals.push({ family, ref, reason });
+  };
   globalThis.gsaReturn = (prefix, before, after, result, action) => {
     const { sicPlan, proposal, index } = prefix;
     const role = proposal.contextual;
@@ -63,11 +117,22 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
         runtime &&
         ts.isAwaitExpression(node) &&
         ts.isCallExpression(node.expression) &&
-        /^family\.propose(InGroup|InSubquestion)?!?$/.test(node.expression.expression.getText(tree))
+        /^family\.propose(InGroup|InSubquestion|ForRetainedComposition)?!?$/.test(
+          node.expression.expression.getText(tree),
+        )
       ) {
+        const kind = node.expression.expression.getText(tree).split('.')[1].replace('!', '');
+        const args =
+          kind === 'proposeInSubquestion' ? ',group.id,entry' : kind === 'proposeInGroup' ? ',group.id' : '';
+        const begin = arm
+          ? 'globalThis.i1Answer(globalThis.i1Ask(family.id,this.observation,' +
+            JSON.stringify(kind) +
+            args +
+            '),'
+          : '';
         edits.push(
-          [node.getStart(tree), 'globalThis.gsaReply(family.id,this.observation.observation_ref,'],
-          [node.end, ')'],
+          [node.getStart(tree), 'globalThis.gsaReply(family.id,this.observation.observation_ref,' + begin],
+          [node.end, arm ? '))' : ')'],
         );
       }
       if (!runtime) {
@@ -91,7 +156,7 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
     if (runtime)
       visit(tree.statements.find((x) => ts.isClassDeclaration(x) && x.name?.text === 'NativeV6Runtime'));
     else visit(tree);
-    if (runtime && edits.length < 2) throw Error('Missing proposal calls');
+    if (runtime && edits.length !== 46) throw Error('Missing proposal calls');
     for (const [i, text] of edits.sort((a, b) => b[0] - a[0]))
       source = source.slice(0, i) + text + source.slice(i);
     return source;
@@ -108,10 +173,37 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
           "if(globalThis.gsaInterrupt()) throw new Error('Level deadline during finite search'); " + anchor,
         );
       }
+      if (arm && url.includes('/src/games/') && url.endsWith('/backend.ts')) {
+        result.source = String(result.source).replace(
+          'const seed = crypto.getRandomValues(new Uint32Array(1))[0]!;',
+          'const seed = ' + Number(process.env.I1_SEED) + ';',
+        );
+      }
+      if (arm && url.endsWith('/check-sic-chronological.mjs')) {
+        let s = String(result.source);
+        for (const [anchor, code] of [
+          ['const before = agent.snapshot.actionCount;', 'globalThis.i1Level(level+1,board);'],
+          [
+            'effects.push([action.id,',
+            'globalThis.i1Effect(action,plan,previous,board,agent.snapshot.proposal?.sicSituationCard);',
+          ],
+        ]) {
+          if (s.split(anchor).length !== 2) throw Error(anchor);
+          s = s.replace(anchor, code + anchor);
+        }
+        result.source = s;
+      }
+      if (plain) return result;
+      if (name) event('loaded', name);
       if (name) result.source = instrument(String(result.source), name, false);
       if (url.endsWith('/v6-native-runtime.ts')) {
         let source = instrument(String(result.source), 'runtime', true);
         for (const [anchor, code] of [
+          ['this.groups = structuredClone(configuration.groups', 'globalThis.i1Register(this.families);'],
+          [
+            'this.relations?.release(this.observation,proposal,family.id,index,this.actions+1);',
+            'globalThis.i1Release(this.prefix,this.observation,this.familyAgendaReceipt);',
+          ],
           [
             'prefix.witnessed.push({ command:',
             'globalThis.gsaReturn(prefix,before,after,result,outcome.command);',

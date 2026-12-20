@@ -1,0 +1,126 @@
+// A receipt never substitutes for a live run.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { gzipSync, gunzipSync } from 'node:zlib';
+import { PLAYGROUND_GAMES } from '../../../../../src/games/playground-catalog.ts';
+import {
+  historicalReplayReferences,
+  replayCampaignBudgets,
+} from '../../../../../scripts/sic-replay-budgets.mjs';
+import { officialReferences } from '../../../../../scripts/sic-active-receipts.mjs';
+import catalog from './catalog.json' with { type: 'json' };
+const json = (file) => JSON.parse(readFileSync(file));
+const sha = (data) => createHash('sha256').update(data).digest('hex');
+const source = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+if (process.env.GITHUB_SHA) assert.equal(source, process.env.GITHUB_SHA);
+const history = historicalReplayReferences(json('docs/architecture/sic-v8-level6-campaign-7bb9f152.json'));
+const refs = json(officialReferences);
+assert.deepEqual(
+  catalog.map(({ code, levels, group }) => [code, levels, group]),
+  PLAYGROUND_GAMES.map(({ code, levels, group }) => [code, levels, group]),
+);
+assert.equal(new Set(catalog.map((x) => x.code)).size, 137);
+assert.equal(
+  catalog.reduce((s, g) => s + g.levels, 0),
+  923,
+);
+const modules = readdirSync('src/sic/algebra')
+  .filter((n) => n.endsWith('.ts'))
+  .map((n) => n.slice(0, -3))
+  .sort();
+assert.equal(modules.length, 57);
+const games = catalog.map(({ code, levels, history: past }) => {
+  const budgets = replayCampaignBudgets(code, levels, history, refs);
+  const seed = parseInt(sha('I1/' + code).slice(0, 8), 16);
+  const prior = past[0] && JSON.parse(gunzipSync(readFileSync(past[0].path)));
+  const stats = (prior?.packet ?? prior)?.run.levelStats ?? [];
+  const weight = 5000 + stats.reduce((s, l) => s + l.ms, 0) + (stats.length < levels ? 90000 : 0);
+  assert(Number.isFinite(weight));
+  return { code, levels, budgets, seed, weight };
+});
+const batches = Array.from({ length: 28 }, (_, id) => ({ id, weight: 0, games: [] }));
+for (const game of games.sort((a, b) => b.weight - a.weight)) {
+  const batch = batches.reduce((a, b) => (a.weight <= b.weight ? a : b));
+  batch.games.push(game);
+  batch.weight += game.weight;
+}
+const [arm, key, root, limit = 'auto', remove] = process.argv.slice(2);
+if (arm === 'plan') {
+  console.log(JSON.stringify(batches.flatMap((b) => ['meter', 'plain'].map((arm) => ({ id: b.id, arm })))));
+  process.exit(0);
+}
+assert(['meter', 'plain'].includes(arm));
+const selected = batches[Number(key)]?.games ?? games.filter((g) => g.code === key);
+assert(selected.length);
+if (!process.env.GITHUB_ACTIONS) assert(selected.length === 1, 'Local probes only');
+const dir = join(root, 'receipts');
+mkdirSync(dir, { recursive: true });
+let failures = 0;
+for (const game of selected) {
+  const { code, seed, budgets } = game;
+  const prefix = join(root, code + '.' + arm);
+  const file = prefix + '.' + code + '.meter';
+  const started = Date.now();
+  try {
+    const env = {
+      ...process.env,
+      I1_ARM: arm,
+      I1_SEED: String(seed),
+      SIC_REPLAY_REFERENCES: officialReferences,
+      GSA_REMOVE_OFFER: remove ?? '',
+      GSA_INTERRUPT_EXACT: '0',
+    };
+    execFileSync(
+      process.execPath,
+      [
+        '--import',
+        new URL('./native-meter.mjs', import.meta.url).href,
+        'scripts/check-sic-chronological.mjs',
+        code,
+        limit,
+        prefix,
+        '1',
+        'sic',
+      ],
+      { env, stdio: 'inherit' },
+    );
+    const run = json(prefix);
+    const files = [prefix, file, file + '.events'];
+    const hashes = files.map((f) => sha(readFileSync(f)));
+    const meta = {
+      source,
+      arm,
+      seed,
+      code,
+      limit,
+      remove,
+      started,
+      ended: Date.now(),
+      hashes,
+      modules,
+      budgets,
+      version: process.version,
+      key,
+    };
+    const stamp = join(dir, code + '.' + arm);
+    for (const [i, f] of files.entries())
+      writeFileSync(stamp + '.' + i + '.gz', gzipSync(readFileSync(f), { level: 2 }));
+    writeFileSync(stamp + '.json', JSON.stringify(meta));
+    console.log(code, arm, run.levels, run.actions, run.reason, run.message ?? '');
+    assert.equal(run.code, code);
+    assert.equal(run.target, limit === 'auto' ? game.levels : Number(limit));
+    assert.equal(run.authority, run.actions);
+    assert(run.levelStats?.length && !['error', 'harness_error'].includes(run.status));
+    run.levelStats.forEach((l, i) => {
+      assert.equal(l.level, i + 1);
+      assert.deepEqual(l.budget, budgets[i]);
+    });
+  } catch (e) {
+    failures++;
+    console.error(code, e.message);
+  }
+}
+assert.equal(failures, 0);

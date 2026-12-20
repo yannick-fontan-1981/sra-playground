@@ -1,0 +1,5 @@
+# I1 seul — mesure dans le joueur natif
+
+Décision de Yannick valable pour tous les lots. Aucune validation sur échantillon, extrapolation, simple chargement ou compteur de présence. Ne pas ouvrir le lot suivant tant qu’il manque une preuve du périmètre annoncé. I2 à I8, y compris I3B, sont suspendus.
+
+I1 reste ouvert. Référence de départ sur la branche de travail, 137 jeux, 923 niveaux déclarés. Deux parcours SIC actifs depuis L1 sur le même SHA, budgets d’origine, un seul worker. Inventorier les familles enregistrées et les modules, même silencieux. Rapprocher les demandes, offres, refus, ticket libéré, commande réelle, retour et crédit. Comparer commandes et observations publiques avec le témoin. Séparer les arrêts du moteur, les interruptions de mesure, les niveaux non atteints et les écarts de trajectoire. Vérifier les témoins historiques et les blocages de chaque groupe. Une attribution de victoire demande une comparaison par retrait. Une famille utilisée au dernier geste ne suffit pas.
