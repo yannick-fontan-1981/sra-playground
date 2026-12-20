@@ -37,7 +37,8 @@ const modules = readdirSync('src/sic/algebra')
   .sort();
 assert.equal(modules.length, 57);
 const [arm, key, root, limit = 'auto', remove] = process.argv.slice(2);
-const i2 = ['active', 'observe', 'off', 'plan-i2'].includes(arm);
+const i3 = process.env.GSA_I3 === '1';
+const i2 = ['active', 'observe', 'off', 'plan-i2'].includes(arm) || (i3 && arm === 'base');
 const durations = i2
   ? JSON.parse(gunzipSync(readFileSync(new URL('./I1-native.json.gz', import.meta.url)))).games
   : null;
@@ -52,7 +53,7 @@ const games = catalog.map(({ code, levels, history: past }) => {
   assert(Number.isFinite(weight));
   return { code, levels, budgets, seed, weight };
 });
-const batches = Array.from({ length: 28 }, (_, id) => ({ id, weight: 0, games: [] }));
+const batches = Array.from({ length: i3 ? 24 : 28 }, (_, id) => ({ id, weight: 0, games: [] }));
 for (const game of games.sort((a, b) => b.weight - a.weight)) {
   const batch = batches.reduce((a, b) => (a.weight <= b.weight ? a : b));
   batch.games.push(game);
@@ -60,7 +61,14 @@ for (const game of games.sort((a, b) => b.weight - a.weight)) {
 }
 if (i2 && arm === 'plan-i2') {
   console.log(
-    JSON.stringify(batches.flatMap((b) => ['active', 'observe', 'off'].map((arm) => ({ id: b.id, arm })))),
+    JSON.stringify(
+      batches.flatMap((b) =>
+        (i3 ? ['active', 'observe', 'off', 'base'] : ['active', 'observe', 'off']).map((arm) => ({
+          id: b.id,
+          arm,
+        })),
+      ),
+    ),
   );
   process.exit(0);
 }

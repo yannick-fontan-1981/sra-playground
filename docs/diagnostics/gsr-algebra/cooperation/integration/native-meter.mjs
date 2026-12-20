@@ -16,13 +16,23 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
     serial = 0;
   const count = (object, key) => (object[key] = (object[key] ?? 0) + 1);
   const arm = process.env.I1_ARM;
-  const i2 = ['active', 'observe', 'off'].includes(arm);
+  const i3 = process.env.GSA_I3 === '1';
+  const i2 = ['active', 'observe', 'off', 'base'].includes(arm);
   const plain = arm === 'plain' || i2;
   const fd = arm && openSync(file + '.events', 'wx');
   const event = (...fields) => {
     if (arm) appendFileSync(fd, JSON.stringify(fields) + '\n');
   };
   if (i2) globalThis.i2Record = event;
+  if (i3) {
+    let stages = [];
+    globalThis.i3Stage = (id, ok) => stages.push([id, ok]);
+    globalThis.i2Record = (kind, detail) => {
+      event(kind, detail, { stages, calls });
+      stages = [];
+      calls = {};
+    };
+  }
   const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
   const boardHash = (b) =>
     hash([b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds]);
@@ -198,13 +208,20 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
           if (s.split(anchor).length !== 2) throw Error(anchor);
           s = s.replace(
             anchor,
-            'createNativeV6Runtime({common,strategy},{recovery,gsaMode:' + JSON.stringify(arm) + '})',
+            'createNativeV6Runtime({common,strategy},{recovery,gsaMode:' +
+              JSON.stringify(arm === 'base' ? 'active' : arm) +
+              '})',
           );
         }
         result.source = s;
       }
       if (i2 && arm !== 'off' && url.endsWith('/gsa-action-loop.ts')) {
         let s = String(result.source);
+        if (arm === 'base') {
+          const flag = 'composed = true';
+          if (s.split(flag).length !== 2) throw Error(flag);
+          s = s.replace(flag, 'composed = false');
+        }
         const anchor = 'return this.pending;';
         if (s.split(anchor).length !== 2) throw Error(anchor);
         result.source = s.replace(anchor, "globalThis.i2Record('forecast',this.pending);" + anchor);
@@ -215,6 +232,13 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
         if (s.split(anchor).length !== 2) throw Error(anchor);
         result.source = s.replace(anchor, "globalThis.i2Record('revision',this.lastGsa);" + anchor);
       }
+      if (i3 && url.endsWith('/gsa-composition.ts')) {
+        const anchor = 'const result = calculate(input);';
+        const src = String(result.source);
+        if (src.split(anchor).length !== 2) throw Error(anchor);
+        result.source = src.replace(anchor, anchor + 'globalThis.i3Stage(id,result!==undefined);');
+      }
+      if (i3 && name) result.source = instrument(String(result.source), name, false);
       if (plain) return result;
       if (name) event('loaded', name);
       if (name) result.source = instrument(String(result.source), name, false);

@@ -1,3 +1,4 @@
+import { feedback, forecast as predictModels, prove, agreement } from './gsa-native-library.ts';
 import type { NativeObservation, NativeCommand } from '../logos-engine/v6-native-types.ts';
 import { observedCommandKey as key, observedCommandState as state } from './observed-command-frontier.ts';
 import { fact, witnesses } from './algebra/inference.ts';
@@ -38,7 +39,9 @@ export class GsaActionLoop {
   private choice?: Options;
   private pending?: Pending;
 
-  constructor(mode: Exclude<LoopMode, 'off'>) {
+  private readonly composed: boolean;
+  constructor(mode: Exclude<LoopMode, 'off'>, composed = true) {
+    this.composed = composed;
     this.mode = mode;
   }
 
@@ -61,18 +64,24 @@ export class GsaActionLoop {
     ]);
     if (c) predictions.set('same-context', c.last.effect);
     if (transfer) predictions.set('same-control', transfer.effect);
-    const forecast = forecastAlternatives(
+    const args: Parameters<typeof forecastAlternatives> = [
       { source, subject: 'public-transition', input },
       [...predictions.keys()],
       (m) => predictions.get(m) ?? null,
-    );
+    ];
+    const forecast = this.composed ? predictModels.run(args) : forecastAlternatives(...args);
     if (!forecast) throw Error('Invalid GSA forecast');
     return forecast;
   }
   private score(c?: Context) {
     // Ordinal preference for a visible response, then an untried experiment.
     if (!c) return 1;
-    if (c.last.effect === 'change') return 2;
+    if (c.last.effect === 'change') {
+      if (!this.composed || !c.earlier) return 2;
+      // A corroborated response outranks a single observation. A mixed
+      // response no longer outranks a genuinely untried experiment.
+      return agreement.run([c.earlier.effect, c.last.effect]) === 'supported' ? 3 : 1;
+    }
     if (c.exception) return 0;
     return c.earlier ? -2 : -1;
   }
@@ -100,7 +109,7 @@ export class GsaActionLoop {
         continue;
       // Negation is closed only over recorded counterexamples in this session.
       const actionVar = { variable: 'action' };
-      const proof = witnesses(
+      const query: Parameters<typeof witnesses> = [
         [
           fact('earlierStill', { action }, c.earlier.after),
           fact('latestStill', { action }, c.last.after),
@@ -113,8 +122,9 @@ export class GsaActionLoop {
         ],
         32,
         { closed: ['counterexample'] },
-      );
-      if (proof.status !== 'complete') {
+      ];
+      const proof = this.composed ? prove.run(query) : witnesses(...query);
+      if (!proof || proof.status !== 'complete') {
         this.choice = { source, status: 'budget' };
         return inputs;
       }
@@ -138,7 +148,7 @@ export class GsaActionLoop {
       this.choice = {
         source,
         status: 'contrast',
-        expected: best.score === 2 ? 'change' : 'probe',
+        expected: best.score >= 2 ? 'change' : 'probe',
         alternatives: alternative.partitions.map((p) => p.outcome),
         deferred: action,
         proof: witness.sources,
@@ -200,13 +210,16 @@ export class GsaActionLoop {
         : state(after) === source
           ? 'still'
           : 'change';
-    const review = reviewAlternatives(p.forecast, {
+    const receipt = {
       source: before.observation_ref,
       input,
       subject: p.forecast.subject,
       after: after.observation_ref,
       value: effect,
-    });
+    };
+    const review = this.composed
+      ? feedback.run([p.forecast, receipt])
+      : reviewAlternatives(p.forecast, receipt);
     if (!review) return;
     const sample = { after: after.observation_ref, effect, matched };
     const local = this.contexts.get(source) ?? new Map<string, Context>(),
