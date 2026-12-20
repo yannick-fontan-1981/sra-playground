@@ -1,0 +1,89 @@
+name: GSA I1 family withdrawals
+on:
+  push:
+    branches: [feat/gsa-world-models]
+    paths: ['docs/diagnostics/gsr-algebra/cooperation/integration/i1-withdraw-plan.json']
+permissions:
+  contents: read
+env:
+  SOURCE: 80da2b32803259bbd913dedc3aeb87eb66a71089
+  LAB: docs/diagnostics/gsr-algebra/cooperation/integration
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      batches: ${{ steps.plan.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/diagnostics/gsr-algebra/cooperation/integration
+      - id: plan
+        run: echo "batches=$(cat "$LAB/i1-withdraw-plan.json")" >> "$GITHUB_OUTPUT"
+  withdraw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.batches) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            experiments
+            reference/v7
+            reference/v6
+            public/python
+            docs/architecture
+            docs/diagnostics/gsr/receipts
+            docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
+            docs/diagnostics/gsr-algebra/cooperation/integration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && node scripts/prepare-python.mjs
+      - name: Withdraw one issuing family in a fresh game from L1
+        env:
+          GAMES: ${{ toJSON(matrix.games) }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          node --input-type=module <<'NODE'
+          import { deliveryReferences, officialReferences } from './scripts/sic-active-receipts.mjs';
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { spawnSync } from 'node:child_process';
+          import assert from 'node:assert/strict';
+          const standard=readFileSync(officialReferences);
+          const {LAB,GAMES,SOURCE}=process.env;
+          let failure=false;
+          for (const {code,families} of JSON.parse(GAMES)) {
+            writeFileSync(officialReferences,standard);
+            const refs=deliveryReferences(code);
+            if(refs!==officialReferences)writeFileSync(officialReferences,readFileSync(refs));
+            for(const f of families){
+              assert(/^[a-zA-Z0-9_-]+$/.test(f));
+              const dir='results/'+code+'/'+f;
+              const r=spawnSync(process.execPath,[LAB+'/i1-run.mjs','meter',code,dir,'auto',f],{stdio:'inherit',env:{...process.env,GITHUB_SHA:SOURCE}});
+              if(r.status!==0)failure=true;
+            }
+          }
+          writeFileSync(officialReferences,standard);
+          assert(!failure);
+          NODE
+          git diff --exit-code -- src scripts "$LAB" docs/architecture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: withdrawal-${{ github.run_id }}-${{ matrix.id }}
+          path: |
+            results/
+            !results/*/*/*.meter
+            !results/*/*/*.events
+            !results/*/*/*.levels
+          if-no-files-found: error
+          compression-level: 0

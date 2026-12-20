@@ -1,5 +1,7 @@
 # Reprendre GSA après B271
 
+**Priorité actuelle de Yannick — [I1 uniquement](../../../integration/I1-SUIVI.md).** Tous les autres lots sont suspendus. Pour toute la suite du chantier, une couverture partielle interdit la clôture du lot et le passage au suivant.
+
 [Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](couts-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/87929352c946d0757636608c8074c14dfd104030/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 
 | Étape | SHA |
