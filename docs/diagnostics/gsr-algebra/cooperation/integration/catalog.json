@@ -1,0 +1,3777 @@
+[
+  {
+    "code": "AR25",
+    "group": "official",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/AR25.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_reflected_placement"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/AR25.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_reflected_placement"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "dcb73927160522c26e2655d31ead221e6da6aab818037d20388bbf46e9afa1b0",
+    "tracks": 11,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "BP35",
+    "group": "official",
+    "levels": 9,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/BP35.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 9,
+        "target": 9,
+        "reason": "target_levels_completed",
+        "last": 9,
+        "dominant": "sic_protect_gravity_route"
+      }
+    ],
+    "commands": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "73ed3968e48e2ac7b6d4a41c2a408abeba6f9ce1c493ad03ce2dd512b0be55bd",
+    "tracks": 10,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CD82",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CD82.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_surface_copy"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "824ef203a4308533d58fd0b7207d4bb4396f1ac1b6ed8bf4a5160259c94a6904",
+    "tracks": 13,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CN04",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CN04.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_port_pairing"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "76e9c99bc22f6b778aa1edd6bf938de351aedb10016b72f95bb67d75490ba0e7",
+    "tracks": 8,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "DC22",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/DC22.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_remote_support_route"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/DC22.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_remote_support_route"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "frame": "3882264d7cb6462eb124e8cfc3c3920d25a499167b2b0436cf62c1d753e12d4a",
+    "tracks": 25,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "FT09",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/FT09.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_reconcile_observed_fields"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "b537cde839031c143072b1b1fd7612179a55b4a8ff85a1c485e3be3fd3b33211",
+    "tracks": 31,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "G50T",
+    "group": "official",
+    "levels": 7,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/G50T.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 7,
+        "target": 7,
+        "reason": "target_levels_completed",
+        "last": 7,
+        "dominant": "sic_verify_remote_replay"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "frame": "f79ab0e9d856fdf82c39b63b513bc997ebe8313394732f8318bd2815d639e586",
+    "tracks": 11,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "KA59",
+    "group": "official",
+    "levels": 7,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/KA59.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 7,
+        "target": 7,
+        "reason": "target_levels_completed",
+        "last": 7,
+        "dominant": "sic_translate_coupled_pieces"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "frame": "a5391f47a4b5f63feb8af396ab4b0bbdd2f80a18a0f19ffe6f128765e9d75e2c",
+    "tracks": 11,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "LF52",
+    "group": "official",
+    "levels": 10,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/LF52.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 10,
+        "target": 10,
+        "reason": "target_levels_completed",
+        "last": 10,
+        "dominant": "sic_transport_and_reduce_visible_population"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/LF52.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 10,
+        "target": 10,
+        "reason": "target_levels_completed",
+        "last": 10,
+        "dominant": "sic_transport_and_reduce_visible_population"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "8c3509a81bc0b33cdcadefd63b15f8d8259dcfc4f6f12c00a1ff598d849bc4ff",
+    "tracks": 9,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "LP85",
+    "group": "official",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/LP85.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_verify_slot_permutation"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "10d339c4ff95d67f9c94ded838ab2080df929551e32ae1443ffa888cd580632a",
+    "tracks": 37,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "LS20",
+    "group": "official",
+    "levels": 7,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/LS20.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 7,
+        "target": 7,
+        "reason": "target_levels_completed",
+        "last": 7,
+        "dominant": "sic_framed_contact"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/LS20.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 7,
+        "target": 7,
+        "reason": "target_levels_completed",
+        "last": 7,
+        "dominant": "sic_framed_contact"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frame": "f530cf6adb4a6d0fe87baa072ecf62be621169f9ef3b0baf09539904c5f4220f",
+    "tracks": 18,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "M0R0",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/M0R0.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_coupled_route"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "bb1341069e852a7c58ff55efadf07481d91af3c13f11fd3d2e791b9c061074c9",
+    "tracks": 4,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "R11L",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/R11L.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_route_by_linked_groups"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "130ccc591dbbae50cc3698a6746ac101dcfa7a83f87135ae411ed7e863358d1f",
+    "tracks": 12,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "RE86",
+    "group": "official",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/RE86.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_verify_marker_placement"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "frame": "86e77cb5586f7c726877e5b5e100f6a5e7904970a02d0be64f15550162ed399f",
+    "tracks": 23,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "S5I5",
+    "group": "official",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/S5I5.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_route_by_measured_extensions"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "0de899ef426dee32a5ae69f04d75484537ada1c8a01db97fc25b240227139335",
+    "tracks": 19,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SB26",
+    "group": "official",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SB26.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_verify_matching_slot_transfers"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SB26.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_verify_matching_slot_transfers"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "8cc17052ea2038b2a490b9e2c224d25ed1ec8a167f5f28bc0b0f2abe01ac3f01",
+    "tracks": 24,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SC25",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SC25.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_reproduce_cue"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "frame": "518653148c1631c7757a723e0e9f144e62e09fce58cdd5648881c2a8b4c8211c",
+    "tracks": 22,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SK48",
+    "group": "official",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SK48.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_verify_contact_order"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SK48.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_verify_contact_order"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "e4bbd31c5eaa4d7b7639cb3467234f506ef19f6221b357062f7f70a79936c8f2",
+    "tracks": 31,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SP80",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SP80.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_branch_alignment"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "0ba719661c41cd3db3499afa4ec373d1ae79386e50c866e2487946b59a255b1b",
+    "tracks": 7,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SU15",
+    "group": "official",
+    "levels": 9,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SU15.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 9,
+        "target": 9,
+        "reason": "target_levels_completed",
+        "last": 9,
+        "dominant": "sic_merge_to_meet_visible_demand"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "e04c9e9cd2bdb08059068a08a978791e5772f5fa4433ac90d22453b8ce96c82e",
+    "tracks": 6,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "TN36",
+    "group": "official",
+    "levels": 7,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/TN36.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 7,
+        "target": 7,
+        "reason": "target_levels_completed",
+        "last": 7,
+        "dominant": "sic_verify_program_configuration"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "3e8702e648bb97558ba2787491f62222b7148b397a9176f60c3ce18d38a62f8b",
+    "tracks": 21,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "TR87",
+    "group": "official",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/TR87.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_sequence_edits"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frame": "bf60e2953965adca1444960d2bf267bab440c2d18234c0a245ce214ea0982174",
+    "tracks": 53,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "TU93",
+    "group": "official",
+    "levels": 9,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/TU93.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 9,
+        "target": 9,
+        "reason": "target_levels_completed",
+        "last": 9,
+        "dominant": "sic_verify_connected_route"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frame": "23357766b7528ba534149f7208fb60ca49ff5ef82d5df20d3d48a4f30f3c0ad0",
+    "tracks": 6,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "VC33",
+    "group": "official",
+    "levels": 7,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/VC33.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 7,
+        "target": 7,
+        "reason": "target_levels_completed",
+        "last": 7,
+        "dominant": "sic_verify_band_transfer"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "fdde551e3fd269f62e14eb380d2244aefb8f8230f3af72741a2d89acbf1fe414",
+    "tracks": 8,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "WA30",
+    "group": "official",
+    "levels": 9,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/WA30.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 9,
+        "target": 9,
+        "reason": "target_levels_completed",
+        "last": 9,
+        "dominant": "sic_verify_oriented_delivery"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/WA30.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 9,
+        "target": 9,
+        "reason": "target_levels_completed",
+        "last": 9,
+        "dominant": "sic_verify_oriented_delivery"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "frame": "22f3ccd4739a85cebbd807dc32cee300c3e43630d38a8422ccf48e81fba53e82",
+    "tracks": 11,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SKBN",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SKBN.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_transport_contact"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "frame": "397457b492afea44a57c288c30be2deca0273bea7b0e1478c8a0050994c69316",
+    "tracks": 0,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CLRS",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CLRS.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_layered_fit"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "e2b4355c3cbb57a22e040fe0acfb5ae7a6f7b71c73584dac7a1b1b14efa03c88",
+    "tracks": 25,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SWCH",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SWCH.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_frame_contact"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "frame": "2a01379c598b3d702d63422050272988fe3438f432111386b085561b5c32d65d",
+    "tracks": 16,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "STCK",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/STCK.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_marked_collection"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "0aff2f0878f2054d021b294f4972e1450ef08479ba80af7cca138998bc341521",
+    "tracks": 45,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "HANO",
+    "group": "custom",
+    "levels": 4,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/HANO.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 4,
+        "target": 4,
+        "reason": "target_levels_completed",
+        "last": 4,
+        "dominant": "sic_ordered_support_transfer"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/HANO.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 4,
+        "target": 4,
+        "reason": "target_levels_completed",
+        "last": 4,
+        "dominant": "sic_ordered_support_transfer"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "b98de996d71bd15851a87548cec2dfe58106d84aa35339aad5963407bdbaaf2e",
+    "tracks": 25,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SEQN",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SEQN.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_parallel_symbol_prefixes"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "frame": "90b98f0d2993a9338e5446a775a38e880770aabbdf7f5ff297aed6f6c14252bc",
+    "tracks": 28,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "MIND",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/MIND.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_ordered_feedback"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "38a98b347eb0eff5c6715e6e34925f0a95bc1cb499c9865f1ddfb7fbc2011e19",
+    "tracks": 21,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "MEMO",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/MEMO.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_occurrence_from_feedback"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "27ba4cd855a64b3d790f42ff92a5a4edce4d661801613b2583acd119432c7211",
+    "tracks": 14,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "REGN",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/REGN.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      3,
+      4,
+      7
+    ],
+    "frame": "47aa13d6af55af3e0efd065ed7eacc0793512ef6c920614ef326caa1d92f6662",
+    "tracks": 29,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CONN",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CONN.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_defend_or_complete_observed_line"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "8582db376241703619ffe1d10270b7cc526be874c62085c23b4f31e89979bee7",
+    "tracks": 0,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "DNOI",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/DNOI.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_field_repair"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "fe8185baa681f8b64efdc63295c621b807d85c690745d8d564aa59e0d6c192f1",
+    "tracks": 10,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SYME",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SYME.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_field_repair"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "a8e7722fbd6f8241e802a54867e6428e28e7f7178ce3a114ddc3c7302f7294ef",
+    "tracks": 8,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "GORI",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/GORI.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_animation_contact"
+      }
+    ],
+    "commands": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "b7789fb9ae19a319ec1ea7fc4a2b5d1c2032885c185218e4bdcb3f93bf61207c",
+    "tracks": 24,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "KEYD",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/KEYD.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_inventory_transfer"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "frame": "1968dffaf6bef93353bc2796ce9df0ebb70698d8baf58f7da9b0783c6aa7f5ee",
+    "tracks": 35,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "LOGI",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/LOGI.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_display_coupling"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "93695febfcefd196d6fbbcff9f117a5ce5de86d17055a4da802b798a61030999",
+    "tracks": 48,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "PORT",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/PORT.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_paired_passage"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/PORT.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_paired_passage"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frame": "3e7e40321ad15433fc75d6adecc02c58d7d5c16546c8f49f14c2883710f9f9e3",
+    "tracks": 47,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "FOGW",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/FOGW.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_reception_access"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frame": "68605777340ade0dfabc54e2d9f94160754d942647a210b6304c914a40521910",
+    "tracks": 31,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "LIFE",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/LIFE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_material_assembly"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "9cf0321c97cd4ec754393e834b157de7e7cde599fe0974595ae4ffdba7d8ab3c",
+    "tracks": 51,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "VALV",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/VALV.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_field_isolation"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "cde1b5db276f7597a9cd17df4a7fd8b23aa162a91794fdd6d9b1d33233614cb4",
+    "tracks": 55,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SIGN",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SIGN.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_marked_lattice"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SIGN.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_marked_lattice"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "frame": "bbef948cb4925d829a7f5d95461d85ec055d1d78afa9ad728ad04f52ed3739b5",
+    "tracks": 24,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CASC",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CASC.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_gated_cascade"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "8c751a15869573d10359498d60bf0d9b344fbdbb71ecf05056fa864ae313a0b1",
+    "tracks": 31,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CRAF",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CRAF.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_follow_and_verify_visible_instruction"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "2731a599e06fc2a4c77cbcabfd56c7435bb2460502797e671265a1197286578b",
+    "tracks": 64,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "ESCT",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/ESCT.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_intervene_on_observed_route"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/ESCT.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_intervene_on_observed_route"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "frame": "cb790f27dc27d7dcc8a3d1628c47b76477a44340e54c5639fb6dee4e7c8b7bee",
+    "tracks": 33,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "LS19",
+    "group": "custom",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/LS19.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_framed_contact"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "frame": "19e99dde912cee08a4af4335e108a6e015c69930f09e3187badbee1cfce79df0",
+    "tracks": 21,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "FITE",
+    "group": "custom",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/FITE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_preserve_room_to_survive"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "frame": "d87fbc49803097ac0ba44180e25bdb74e570f659e14320faedc958eaeb4385d1",
+    "tracks": 24,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "AS66",
+    "group": "custom_2",
+    "levels": 9,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/AS66.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 9,
+        "target": 9,
+        "reason": "target_levels_completed",
+        "last": 9,
+        "dominant": "sic_cavity_access"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "frame": "39bddf2920c3e13f28141733944f4c45ff9b67f56c82a0069b7ae8064eeb01c6",
+    "tracks": 12,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "GARE",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/GARE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_follow_visible_rail_transfers"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "372d5629c8032c12bb6be9150b40108818a3af65d203882cf571cd065376ee8c",
+    "tracks": 46,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "COLM",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/COLM.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_queued_placement"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/COLM.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_queued_placement"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "frame": "9d4a4267497767523469da17ab2b360ec596e6586b14f76669f21a35ebc12ef6",
+    "tracks": 44,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "GABA",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/GABA.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_pivot_cargo"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/GABA.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_pivot_cargo"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "frame": "dad2631650c921872de1c150ac09acb85d27679acb68414d4b8b77670559c0d6",
+    "tracks": 31,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "FUIT",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/FUIT.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_reactive_motion"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/FUIT.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_reactive_motion"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "frame": "17c5c4147e1623328f2b519b60befd3f96eb71e4902ae84a542f25b597f261ed",
+    "tracks": 22,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "ETAG",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/ETAG.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_switched_surface"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/ETAG.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_switched_surface"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "frame": "bf64cd6cbf5bc15a9b00f0270ceb7ce53217119e180463a4307d97f0c9c9fc2a",
+    "tracks": 40,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "TICT",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/TICT.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_prepare_line_from_observed_responses"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "a672cd7ff15e02d16aaaed5a5afaf7fe0e4c0e6577cda214e9edeb950d15a6ae",
+    "tracks": 6,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "GLOB",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/GLOB.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "ba5d996decc75763ca4b613ce00433341e5d95f6a656a487341aacbdd92f23ae",
+    "tracks": 0,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "KATA",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/KATA.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_preview_placement"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "6b968a6e6ad21fd191e6e71b41ec2062fab66dd436551e5c7615bb8a262709de",
+    "tracks": 57,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "HOLE",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/HOLE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_legend_recolor"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "e4e1a575a19b1589791565ca108e306f748ddfaa2101cf6f0b8dd09d9c1f2577",
+    "tracks": 23,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "GRAV",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/GRAV.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_public_input_exploration"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/GRAV.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "864f1740139121cfca5655e1c6162fb94eddf1032b314ff1e81a6b30606b8193",
+    "tracks": 31,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "VOIS",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/VOIS.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_learn_reference_placement"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/VOIS.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_learn_reference_placement"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "d1bacc3cc20afcc86908da990af89337b1f06efe6851c9a1d234ce54afbede01",
+    "tracks": 51,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "POLA",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/POLA.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_reorient_observed_coupled_pair"
+      }
+    ],
+    "commands": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "c3a7becb1324bb0c32fd017492b17ca549984223997a3b0d9e9e90a4f81e9490",
+    "tracks": 25,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "ELAS",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/ELAS.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_match_observed_pattern_layout"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "56f3647e10bd9638197258bdfccd3a6050cd3f80c781e70c0f28bb80f9be0c81",
+    "tracks": 52,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "TRIA",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/TRIA.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_compose_observed_actuator_effects"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "a3db269ad73475b813151f988b54a441394e6903a148f291a88f454d4a150be7",
+    "tracks": 0,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SERI",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SERI.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "a3d9e5b6d56eb9f748d1aeb08b87e47ac5df4ebabf02c279692ba2eebecaaefe",
+    "tracks": 65,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "COMB",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/COMB.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_cover_visible_configurations"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "a188f019a6b99b2b0e8e6bdb65d91087423c62941d320a2b204edfcb1e1a17fa",
+    "tracks": 45,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "ISOS",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/ISOS.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_facet_growth"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "2213b32effda75e66db7f38caf14b276feafbd547a28086089e6000a114ffabe",
+    "tracks": 38,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SELE",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SELE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_configure_observed_relay_route"
+      }
+    ],
+    "commands": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "e0cab414a9ad4004ac9d3b63fd660f69e8e03d9d8e5112bb7c3be11dce00f1bf",
+    "tracks": 23,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "REWI",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/REWI.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_follow_stable_reference"
+      }
+    ],
+    "commands": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "470ca6d4cd27a31e2474b9d2c31e2a0b6acd5517dd84f3a80230e5a10f60a345",
+    "tracks": 114,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "LKEY",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/LKEY.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_profile_transfer"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/LKEY.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_profile_transfer"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "8d0eaeb50c797a2aa1e22d0a4ebbfc101b6b8c16ffce0d9a4fb1626689eebfc2",
+    "tracks": 78,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "TEQU",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/TEQU.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_combined_marks"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "414f03727847c86e0878f9f4b726d0594946230a299f3b138a4ae28629d874a1",
+    "tracks": 36,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "GMAP",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/GMAP.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_chart_route"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "frame": "2bcae799f4729d870ad808e3c67aabf045f134537ae6f43086139088b9bbcef7",
+    "tracks": 101,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CGWL",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/CGWL.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_carry_to_frame"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CGWL.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_carry_to_frame"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "frame": "5b9f513c36c7067d1ffb90e4c9771a8913b0d80a9fd8c47279f11f16b98b156a",
+    "tracks": 24,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "WEAV",
+    "group": "custom_2",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/WEAV.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_crossing_rows"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/WEAV.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_crossing_rows"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "af1b67ae6a394974d223dc41ee8d488064f289215c74bcdb98b97163d42ae550",
+    "tracks": 46,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "GRIL",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/GRIL.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_catalogue_comparison"
+      }
+    ],
+    "commands": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "586f549f819870203dd5c0e39249781c696f013f174149462967d1aeefcd224a",
+    "tracks": 98,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "DICO",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/DICO.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_subset_experiment"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "4c66a07b55379fb40871c5ebf6ed4908fe63b83c977c44d48c75cd73cc13bb55",
+    "tracks": 66,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "EVAS",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/EVAS.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_lit_route"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/EVAS.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_lit_route"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "ceac639fe38e32deec9e52b3735a601e68b464736e3187d5644c2854fbfd3bc5",
+    "tracks": 25,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "KLOT",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/KLOT.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_move_masked_pieces"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "b70f41cc40f08e72bc7e6b23399bf2a34a507a21b01957f126d454e1c9ea4f4b",
+    "tracks": 25,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "UPST",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/UPST.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_compartment_growth"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "97ddaef0e9538cf50e870eac5cda28e075fdc130423b1690323931649dd648a4",
+    "tracks": 29,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "THER",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/THER.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_satisfy_observed_prefix_quotas"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "e4949964e4d02658f8a3a275445fa1d2e2e46af5d370cf0269d20527e9215e54",
+    "tracks": 40,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "ZIPP",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/ZIPP.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_trace_coverage"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "32f5e9dc5ce9d135fc44aeecf95f6e6396bcb5d9a14350a3f8c13a1553c49c4d",
+    "tracks": 30,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "AMZE",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/AMZE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_indicated_jump"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "0859ffa1372ea6ac6d27ebb210802441bd8af406bafdba55073752f132375bb7",
+    "tracks": 35,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "PIPE",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/PIPE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_radial_connection"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "cc2da57812c48d52f01a6a481ab614622744023eca0d9786e1f8294e63e9adfd",
+    "tracks": 38,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "GIGO",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/GIGO.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_nested_passage"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "7e07e5696982516142d1fbbac0829a30743c0c3d9ee5364c4f90ec25d5f21519",
+    "tracks": 22,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CATL",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CATL.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_labeled_sequence"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "645b3c0a4e06f24412f2c54de3ba3c15269956e85b62fa87778d892afa269152",
+    "tracks": 33,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "PRTL",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/PRTL.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_link_openings"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "6ef4fd56acd3239f2bda6ae13a7ce1bc6e1ef9359d3876cec7b8af69b53a3d87",
+    "tracks": 35,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "MOTO",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/MOTO.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_arrange_turn_posts"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "507788fb1b628579d36689d261d4816b083c40ce51b57a387e9fa6b1042ea817",
+    "tracks": 19,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "ONDE",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/ONDE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_periodic_profile_alignment"
+      }
+    ],
+    "commands": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "frame": "f5c3dcb0500da2091d8daac7acd1cbb72aebb33c04c70c67581597b1fbbc90cd",
+    "tracks": 53,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SNAR",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SNAR.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_navigate_revealed_grid"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SNAR.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_navigate_revealed_grid"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "frame": "23a18f323d2571f2a275ba89cd389c2fb6218b9ab25972c6da613eeecbc5fac1",
+    "tracks": 26,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "TRCP",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/TRCP.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_channel_access"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "03590df58a79831a29e72b892f3a529280a4eced2dd549b81c7710887a42bda2",
+    "tracks": 37,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SPOR",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SPOR.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_follow_observed_compartment_readiness"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SPOR.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_follow_observed_compartment_readiness"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "ef7046fff5e68e4fe5410037c13726829e2670eccd87b21574aa8de5d518cd1c",
+    "tracks": 77,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CWSE",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CWSE.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_directional_reception"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "14b234e86cb071c9873aa3c65eb8cc12680afca61839eb31eccd404d5671af8f",
+    "tracks": 58,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CAVA",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CAVA.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_highlighted_route"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "3a81cada09d4393d3485a246ad461ef1d6166729c0ac6be0de0c61333c2891a0",
+    "tracks": 20,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SMLP",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SMLP.json.gz",
+        "source": "4ae31aa9676d6350512ffc8f6d7434543b49d239",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_shared_arrival_configuration"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SMLP.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_shared_arrival_configuration"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "63772d1746311d0c37da6dcd30cff4ba62157a79f1e16ec4aa08459daebc1b8c",
+    "tracks": 27,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "DAME",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/DAME.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_capture_route"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "1f154e9b119b149c01a2b34fadeb0f48516193742535984798e748a1ac85e91e",
+    "tracks": 51,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "HPDL",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/HPDL.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_window_coverage"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "a736549b36c7d3a0374e9634ba3694317e060824f7863219344ea69c4a141586",
+    "tracks": 47,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "CATR",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/CATR.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      6,
+      7
+    ],
+    "frame": "8c49c0659af32834cd35d79a00608588832424e35fc567bbd58a249652d28657",
+    "tracks": 36,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "RECR",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/RECR.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_ordered_replenishment"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "9c659d0462f191ba93ee6aa1bb8c433cdca6d890e4f69b81d28b7fa31325ff79",
+    "tracks": 59,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "RSWP",
+    "group": "custom_3",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/RSWP.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_verify_matching_panel_configuration"
+      }
+    ],
+    "commands": [
+      5,
+      6,
+      7
+    ],
+    "frame": "3e364c99f049645bdf11855e84a26fad61cb91abd02efe914b6bf78f17006256",
+    "tracks": 139,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS01",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS01.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_test_prepared_effects"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS01.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_test_prepared_effects"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "c62141ed0108269b7e12bef32062b9a3bc8db229e8db0c5952f00ae5f111602e",
+    "tracks": 18,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS02",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS02.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_public_input_exploration"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS02.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frame": "a5a8ccd4cef68201953079e9a842fd99d08b83d65df81239f63ae8b6bfe6064a",
+    "tracks": 14,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS03",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS03.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_public_input_exploration"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS03.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frame": "6f98abeead39c4e050e9d264a0f9eb988070c510dc803fa1b9f60e55c3b2bac8",
+    "tracks": 16,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS04",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS04.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_public_input_exploration"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS04.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "frame": "93e2bd8bd7b3b193d9c2842458b59942ca3728f390f62dcfdcc83e7e3cefd1d4",
+    "tracks": 28,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS05",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS05.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_public_input_exploration"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS05.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_public_input_exploration"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "frame": "4b530cd04298862a01a714ba300bef7d3a11561f1bb11323dfb62673a1675979",
+    "tracks": 24,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS06",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS06.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS06.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "4414bbe75f878963fb7e03e2d370ef697b70d13d38a1f077fe3af0130d4d7069",
+    "tracks": 42,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS07",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS07.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS07.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "cf6c8e96a81a6cc263ea67a1481f411a403275e2063833f0ffde0892b133906a",
+    "tracks": 29,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS08",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS08.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS08.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "7fc96b754c7aeda073c77c892ab5a9ab855e424e2988275c44ec36b7e47d1f2c",
+    "tracks": 27,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS09",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS09.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS09.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "fd4ab1bdeb7f3700089393bfc95c2ce1fd7de18cd96b701d7950d80666db467a",
+    "tracks": 18,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS10",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS10.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS10.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "658f1e0737f5548040927e642e6387f1da887bdb558378a290033dfebdb0c164",
+    "tracks": 23,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS11",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/SS11.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/SS11.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 8,
+        "target": 8,
+        "reason": "target_levels_completed",
+        "last": 8,
+        "dominant": "sic_observed_actor_composition"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "846a64c7027d7796bb5dc64004b76f60b3e463cabbc8aaea5a1834d8ce4387fb",
+    "tracks": 21,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS12",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "949785e8ef6a84f31b92fb415ade9cdfd0f758bd8faaf80214b77b6ea564bffb",
+    "tracks": 34,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS13",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "32aade3ff7cdb87bf292b58b9488e9e98b2d0c24eb46568cc193ecd0361c7360",
+    "tracks": 25,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS14",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "1539cb57c93ca51c227aa6d3ca693553eb7c54274659723a9ca13c79af51fd64",
+    "tracks": 23,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS15",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "b4d2c3b5742f449ec9d1c784b97fde13737332de8ca8963da999eb4c425ee56f",
+    "tracks": 10,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS16",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "4ec1c85d592cc9e24f3e2b5e99ede25b50506461f2143a0fb352d13a1b21454d",
+    "tracks": 47,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS17",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "25719d43e9a49b82455705a76af040c06fded444dd2edce49046602b1b9d5a55",
+    "tracks": 30,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS18",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "2f18b66d1a891ce9357700292fb926176abc9ecaa919e3b22065d5c3b17ae51c",
+    "tracks": 19,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS19",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "e914d6c0f1f949c4ed47b4f50e879b8092d52989bcf7575190ae9c1e3bb123d9",
+    "tracks": 46,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS20",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "401eddfd16e3cfe0fbe87f792ab21c387ae7a9b53b961a591fd17a91efd7d937",
+    "tracks": 41,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS21",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "95a931947c4bb8d689c81d16de4f987d571ecaa827f83980cfc2cf47c5f585de",
+    "tracks": 45,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS22",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "36b74943e9fbe9eb6878f4b4ac45ba2b3e469e9a656c3603c3467322dd9409f0",
+    "tracks": 46,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS23",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "163b690f028a76f29091a37c82c069e29ee2dc459686123fb2cba723163a932c",
+    "tracks": 48,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS24",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "baacb57a8d2e62e0e415fd1981e6db2734a0751a0521e51a885f0f7718fc7f02",
+    "tracks": 44,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "SS25",
+    "group": "custom_4",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "frame": "ab413889ae468801fe24b30ab273b11db4cbb667bfb8ab6b4e4bfa00721814d8",
+    "tracks": 41,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "DIM6",
+    "group": "experimental",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "ee9db91188112f6d5fc4b78d7dc8c0b9800e52b078c831523d1f6c1c7fded0a6",
+    "tracks": 73,
+    "roles": 2,
+    "model": "links"
+  },
+  {
+    "code": "DIM5",
+    "group": "experimental",
+    "levels": 6,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "dbe18a7a48f35a66ee754c705c63da40b5b068cabefdc6518d47005614725208",
+    "tracks": 65,
+    "roles": 2,
+    "model": "links"
+  },
+  {
+    "code": "DIM4",
+    "group": "experimental",
+    "levels": 6,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "302e2205af38b43ef704f6e2ad37b1f95b50a0ffef84d6203c7836d4ebb81cec",
+    "tracks": 42,
+    "roles": 2,
+    "model": "delivery"
+  },
+  {
+    "code": "DIM3",
+    "group": "experimental",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "26014ac9f5ec7b7f53fa7fb15b8aedb4c36aae2723c4d3f78fee8be2d744ce14",
+    "tracks": 49,
+    "roles": 2,
+    "model": "delivery"
+  },
+  {
+    "code": "DIM2",
+    "group": "experimental",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "8c84e174f3a90866297e6567ec8ccfa46da565d0730b68f2b129df0c210d0300",
+    "tracks": 48,
+    "roles": 2,
+    "model": "delivery"
+  },
+  {
+    "code": "DIMS",
+    "group": "experimental",
+    "levels": 9,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "c83ee41f64bbe72c678ae2941455a85048f71a6e39e23f2fae672ad8f68a5ef8",
+    "tracks": 28,
+    "roles": 2,
+    "model": "routes"
+  },
+  {
+    "code": "HDL3",
+    "group": "experimental",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "0848292751433faec64a73c1c2a841c05641f86bb3a0fac15af22815b61e130f",
+    "tracks": 26,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "HDL2",
+    "group": "experimental",
+    "levels": 8,
+    "history": [],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "503101f16ef95a664c1fafc5368bab7471944c197dac6e1a0221222e6675ec34",
+    "tracks": 35,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "HDLE",
+    "group": "experimental",
+    "levels": 8,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/HDLE.json.gz",
+        "source": "17974cb86e33683f33ea876b0eb216378cc9ce1a",
+        "levels": 5,
+        "target": 8,
+        "reason": "level_action_budget",
+        "last": 6,
+        "dominant": "sic_observed_actor_composition"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/HDLE.json.gz",
+        "source": "74d85281767194716ac3ff7a4162c741e4171e42",
+        "levels": 3,
+        "target": 8,
+        "reason": "level_action_budget",
+        "last": 4,
+        "dominant": "sic_observed_actor_composition"
+      }
+    ],
+    "commands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "frame": "025d152afe34a2193b8a72ed0da1022bc5c54b9e95bf3d222f66a58a6cb7a14b",
+    "tracks": 31,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "RLAI",
+    "group": "experimental",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/RLAI.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_compare_conditional_effects"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "7fc22af5abf8f810128c94cc673be8008537443be98cdcee4375d0da5b6b7bd7",
+    "tracks": 93,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "RSRV",
+    "group": "experimental",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/RSRV.json.gz",
+        "source": "283b1c80f08e87709e6cfa4e197feef39adfde24",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_compare_conditional_effects"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "156ef6e34901d18cbd6310fbc856b5765d78708938a5d76a98edf97ba0548a64",
+    "tracks": 123,
+    "roles": 0,
+    "model": null
+  },
+  {
+    "code": "PRSM",
+    "group": "experimental",
+    "levels": 6,
+    "history": [
+      {
+        "path": "docs/diagnostics/gsr/receipts/PRSM.json.gz",
+        "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_measure_and_match"
+      },
+      {
+        "path": "docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts/PRSM.json.gz",
+        "source": "9a8d5e14a6635e29e21bbe60bdef180c8558114b",
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "last": 6,
+        "dominant": "sic_measure_and_match"
+      }
+    ],
+    "commands": [
+      6
+    ],
+    "frame": "fc70456a20b0bbc97db57080db0003674ddee439d321350121cf8171ce60fe98",
+    "tracks": 126,
+    "roles": 0,
+    "model": null
+  }
+]

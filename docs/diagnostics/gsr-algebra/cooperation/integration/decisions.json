@@ -1,0 +1,3673 @@
+[
+  {
+    "kind": "decision",
+    "label": "P07",
+    "commands": 6928,
+    "games": [
+      "BP35",
+      "DC22",
+      "G50T",
+      "KA59",
+      "LF52",
+      "LP85",
+      "LS20",
+      "M0R0",
+      "R11L",
+      "RE86",
+      "SC25",
+      "SK48",
+      "SP80",
+      "SU15",
+      "TR87",
+      "TU93",
+      "VC33",
+      "WA30",
+      "SKBN",
+      "CLRS",
+      "SWCH",
+      "SEQN",
+      "CONN",
+      "KEYD",
+      "PORT",
+      "FOGW",
+      "SIGN",
+      "CASC",
+      "ESCT",
+      "LS19",
+      "FITE",
+      "GARE",
+      "GABA",
+      "FUIT",
+      "ETAG",
+      "KATA",
+      "GRAV",
+      "VOIS",
+      "POLA",
+      "ELAS",
+      "TRIA",
+      "WEAV",
+      "EVAS",
+      "KLOT",
+      "UPST",
+      "ZIPP",
+      "AMZE",
+      "GIGO",
+      "PRTL",
+      "MOTO",
+      "SNAR",
+      "TRCP",
+      "CWSE",
+      "CAVA",
+      "DAME"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_observed_actor_composition",
+    "commands": 3314,
+    "games": [
+      "SS06",
+      "SS07",
+      "SS08",
+      "SS09",
+      "SS10",
+      "SS11",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_public_input_exploration",
+    "commands": 2683,
+    "games": [
+      "DC22",
+      "LF52",
+      "LS20",
+      "SEQN",
+      "REGN",
+      "CONN",
+      "GORI",
+      "FITE",
+      "GLOB",
+      "GRAV",
+      "TRIA",
+      "SERI",
+      "COMB",
+      "SELE",
+      "GMAP",
+      "UPST",
+      "THER",
+      "ONDE",
+      "TRCP",
+      "SPOR",
+      "CATR",
+      "RECR",
+      "SS01",
+      "SS02",
+      "SS03",
+      "SS04",
+      "SS05",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "P05",
+    "commands": 2276,
+    "games": [
+      "BP35",
+      "CN04",
+      "DC22",
+      "FT09",
+      "G50T",
+      "KA59",
+      "LP85",
+      "LS20",
+      "M0R0",
+      "R11L",
+      "RE86",
+      "S5I5",
+      "SB26",
+      "SC25",
+      "SK48",
+      "SP80",
+      "SU15",
+      "TN36",
+      "TR87",
+      "TU93",
+      "VC33",
+      "WA30",
+      "SKBN",
+      "CLRS",
+      "SWCH",
+      "MIND",
+      "MEMO",
+      "REGN",
+      "KEYD",
+      "LOGI",
+      "PORT",
+      "FOGW",
+      "SIGN",
+      "CASC",
+      "CRAF",
+      "ESCT",
+      "LS19",
+      "AS66",
+      "GARE",
+      "COLM",
+      "GABA",
+      "FUIT",
+      "ETAG",
+      "GLOB",
+      "KATA",
+      "GRAV",
+      "VOIS",
+      "TRIA",
+      "SERI",
+      "REWI",
+      "LKEY",
+      "TEQU",
+      "GMAP",
+      "WEAV",
+      "EVAS",
+      "KLOT",
+      "UPST",
+      "ZIPP",
+      "AMZE",
+      "GIGO",
+      "PRTL",
+      "MOTO",
+      "SNAR",
+      "TRCP",
+      "CAVA",
+      "SMLP",
+      "DAME",
+      "CATR",
+      "RSWP",
+      "SS01",
+      "SS04",
+      "SS10",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "P02",
+    "commands": 1664,
+    "games": [
+      "BP35",
+      "DC22",
+      "FT09",
+      "G50T",
+      "KA59",
+      "LS20",
+      "M0R0",
+      "RE86",
+      "S5I5",
+      "SB26",
+      "SC25",
+      "SK48",
+      "SU15",
+      "TN36",
+      "WA30",
+      "SWCH",
+      "MIND",
+      "MEMO",
+      "KEYD",
+      "PORT",
+      "FOGW",
+      "SIGN",
+      "CASC",
+      "CRAF",
+      "LS19",
+      "GABA",
+      "FUIT",
+      "ETAG",
+      "GRAV",
+      "SERI",
+      "REWI",
+      "LKEY",
+      "TEQU",
+      "MOTO",
+      "CWSE",
+      "SMLP",
+      "RSWP"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_group_destination_after_access",
+    "commands": 1025,
+    "games": [
+      "SS07",
+      "SS08",
+      "SS09",
+      "SS10",
+      "SS11"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_framed_contact",
+    "commands": 734,
+    "games": [
+      "LS20",
+      "TR87",
+      "WA30",
+      "LS19"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_transport_and_reduce_visible_population",
+    "commands": 701,
+    "games": [
+      "LF52"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_test_prepared_effects",
+    "commands": 637,
+    "games": [
+      "DC22",
+      "G50T",
+      "LF52",
+      "SC25",
+      "SK48",
+      "TN36",
+      "TU93",
+      "WA30",
+      "REGN",
+      "PORT",
+      "CASC",
+      "ESCT",
+      "COLM",
+      "GABA",
+      "ETAG",
+      "TICT",
+      "GLOB",
+      "HOLE",
+      "TRIA",
+      "LKEY",
+      "TEQU",
+      "CGWL",
+      "GRIL",
+      "ZIPP",
+      "GIGO",
+      "PRTL",
+      "SPOR",
+      "CWSE",
+      "CAVA",
+      "CATR",
+      "RECR",
+      "SS01",
+      "SS04",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_oriented_delivery",
+    "commands": 597,
+    "games": [
+      "WA30"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_marker_placement",
+    "commands": 561,
+    "games": [
+      "RE86"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_public_input",
+    "commands": 555,
+    "games": [
+      "DC22",
+      "LF52",
+      "LS20",
+      "SEQN",
+      "REGN",
+      "CONN",
+      "GORI",
+      "FITE",
+      "GLOB",
+      "GRAV",
+      "TRIA",
+      "SERI",
+      "COMB",
+      "SELE",
+      "GMAP",
+      "UPST",
+      "THER",
+      "ONDE",
+      "SPOR",
+      "CATR",
+      "RECR",
+      "SS01",
+      "SS02",
+      "SS03",
+      "SS04",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_pivot_cargo",
+    "commands": 445,
+    "games": [
+      "GABA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_observed_exchange_access",
+    "commands": 377,
+    "games": [
+      "SS04"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_remote_support_route",
+    "commands": 372,
+    "games": [
+      "DC22"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "bring_objects_to_matching_outlines",
+    "commands": 372,
+    "games": [
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "investigateContactFrontier",
+    "commands": 348,
+    "games": [
+      "SC25",
+      "CASC",
+      "ESCT",
+      "SS01"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_contact_order",
+    "commands": 341,
+    "games": [
+      "SK48"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_protect_gravity_route",
+    "commands": 334,
+    "games": [
+      "BP35"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_translate_coupled_pieces",
+    "commands": 311,
+    "games": [
+      "KA59"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "construct_observed_support",
+    "commands": 311,
+    "games": [
+      "SS02"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_remote_replay",
+    "commands": 295,
+    "games": [
+      "G50T"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_preserved_intermediate",
+    "commands": 282,
+    "games": [
+      "LF52"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_switched_surface",
+    "commands": 272,
+    "games": [
+      "ETAG"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_marked_lattice",
+    "commands": 271,
+    "games": [
+      "SIGN"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_coupled_route",
+    "commands": 265,
+    "games": [
+      "CN04",
+      "M0R0",
+      "TR87",
+      "TU93",
+      "LS19",
+      "AS66",
+      "COLM",
+      "GMAP",
+      "SS01",
+      "SS04"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_reflected_placement",
+    "commands": 255,
+    "games": [
+      "AR25"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "move_carrier_into_range",
+    "commands": 251,
+    "games": [
+      "LF52"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_route_by_measured_extensions",
+    "commands": 239,
+    "games": [
+      "S5I5"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_match_observed_pattern_layout",
+    "commands": 235,
+    "games": [
+      "ELAS"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_port_pairing",
+    "commands": 222,
+    "games": [
+      "CN04"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "place_reflected_contributor",
+    "commands": 213,
+    "games": [
+      "AR25"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_crossing_rows",
+    "commands": 199,
+    "games": [
+      "WEAV"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_frame_contact",
+    "commands": 198,
+    "games": [
+      "SWCH"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_pull_pressure_access",
+    "commands": 197,
+    "games": [
+      "SS03"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_connected_route",
+    "commands": 196,
+    "games": [
+      "TU93"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_cavity_access",
+    "commands": 195,
+    "games": [
+      "CN04",
+      "DC22",
+      "WA30",
+      "FITE",
+      "AS66",
+      "TRIA",
+      "THER"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_learn_reference_placement",
+    "commands": 195,
+    "games": [
+      "VOIS"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_directional_reception",
+    "commands": 193,
+    "games": [
+      "CWSE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_band_transfer",
+    "commands": 192,
+    "games": [
+      "VC33"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reach_observed_push_destination",
+    "commands": 191,
+    "games": [
+      "SS02"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "select_actor_for_relay_plan",
+    "commands": 189,
+    "games": [
+      "SS06",
+      "SS07",
+      "SS08",
+      "SS09",
+      "SS10",
+      "SS11"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_sequence_edits",
+    "commands": 187,
+    "games": [
+      "TR87"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_channel_access",
+    "commands": 186,
+    "games": [
+      "TRCP"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_reactive_motion",
+    "commands": 182,
+    "games": [
+      "FUIT"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_reception_access",
+    "commands": 173,
+    "games": [
+      "FOGW"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_observed_local_carry",
+    "commands": 171,
+    "games": [
+      "SS05"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "witnessedPreview",
+    "commands": 168,
+    "games": [
+      "DC22",
+      "G50T",
+      "LF52",
+      "SK48",
+      "TN36",
+      "TU93",
+      "WA30",
+      "REGN",
+      "PORT",
+      "GABA",
+      "ETAG",
+      "TICT",
+      "GLOB",
+      "HOLE",
+      "LKEY",
+      "TEQU",
+      "CGWL",
+      "GRIL",
+      "ZIPP",
+      "GIGO",
+      "PRTL",
+      "SPOR",
+      "CWSE",
+      "CAVA",
+      "RECR",
+      "SS01",
+      "SS04",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_observed_object_interaction",
+    "commands": 167,
+    "games": [
+      "SS08",
+      "SS09",
+      "SS10",
+      "SS11"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_carry_to_frame",
+    "commands": 164,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_navigate_revealed_grid",
+    "commands": 163,
+    "games": [
+      "SNAR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_pull_press_relay",
+    "commands": 160,
+    "games": [
+      "SS03"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_inventory_transfer",
+    "commands": 153,
+    "games": [
+      "KEYD"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_reproduce_cue",
+    "commands": 151,
+    "games": [
+      "SC25"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_reflection_and_support_access",
+    "commands": 146,
+    "games": [
+      "SS06",
+      "SS08"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_preview_placement",
+    "commands": 144,
+    "games": [
+      "KATA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "translate_piece_for_matching",
+    "commands": 141,
+    "games": [
+      "CN04"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_material_assembly",
+    "commands": 139,
+    "games": [
+      "LIFE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_field_repair",
+    "commands": 138,
+    "games": [
+      "DNOI",
+      "SYME",
+      "TRIA"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_program_configuration",
+    "commands": 134,
+    "games": [
+      "TN36"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_test_opening_sprite_contact",
+    "commands": 134,
+    "games": [
+      "SS10"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_reachable_object_composition",
+    "commands": 133,
+    "games": [
+      "SS05",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_matching_slot_transfers",
+    "commands": 124,
+    "games": [
+      "SB26"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "align_piece_to_preview",
+    "commands": 121,
+    "games": [
+      "ELAS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_complete_destination_arrangement",
+    "commands": 120,
+    "games": [
+      "SS06",
+      "SS08",
+      "SS09",
+      "SS10",
+      "SS11"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_profile_transfer",
+    "commands": 116,
+    "games": [
+      "LKEY"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_merge_to_meet_visible_demand",
+    "commands": 115,
+    "games": [
+      "SU15"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_surface_copy",
+    "commands": 111,
+    "games": [
+      "CD82"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_branch_alignment",
+    "commands": 110,
+    "games": [
+      "SP80"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_paired_passage",
+    "commands": 110,
+    "games": [
+      "PORT"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_matching_panel_configuration",
+    "commands": 110,
+    "games": [
+      "RSWP"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_slot_permutation",
+    "commands": 109,
+    "games": [
+      "LP85"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_transport_contact",
+    "commands": 107,
+    "games": [
+      "SKBN"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_follow_and_verify_visible_instruction",
+    "commands": 106,
+    "games": [
+      "CRAF"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_compose_observed_actuator_effects",
+    "commands": 104,
+    "games": [
+      "TRIA"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_follow_observed_compartment_readiness",
+    "commands": 103,
+    "games": [
+      "SPOR"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_intervene_on_observed_route",
+    "commands": 101,
+    "games": [
+      "ESCT"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_move_masked_pieces",
+    "commands": 100,
+    "games": [
+      "KLOT"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_trace_coverage",
+    "commands": 100,
+    "games": [
+      "ZIPP"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_link_openings",
+    "commands": 100,
+    "games": [
+      "PRTL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_linked_control_effect",
+    "commands": 99,
+    "games": [
+      "SS07",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_reachable_crossing_with_support",
+    "commands": 97,
+    "games": [
+      "SS05"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "follow_supported_route",
+    "commands": 96,
+    "games": [
+      "DC22"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_local_repair",
+    "commands": 95,
+    "games": [
+      "DNOI",
+      "SYME",
+      "TRIA"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_route_by_linked_groups",
+    "commands": 94,
+    "games": [
+      "R11L"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_queued_placement",
+    "commands": 94,
+    "games": [
+      "COLM"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_access_to_slot",
+    "commands": 93,
+    "games": [
+      "DC22",
+      "WA30",
+      "FITE",
+      "AS66",
+      "TRIA"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_ordered_feedback",
+    "commands": 93,
+    "games": [
+      "MIND"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_gated_cascade",
+    "commands": 93,
+    "games": [
+      "CASC"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "approach_a_visible_transfer_alignment",
+    "commands": 92,
+    "games": [
+      "SS06",
+      "SS08",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_combined_marks",
+    "commands": 89,
+    "games": [
+      "TEQU"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_matched_pull_circuits",
+    "commands": 87,
+    "games": [
+      "SS03"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_queued_group",
+    "commands": 86,
+    "games": [
+      "COLM"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_lit_route",
+    "commands": 86,
+    "games": [
+      "EVAS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "position_carried_intermediate",
+    "commands": 84,
+    "games": [
+      "LF52"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_layered_fit",
+    "commands": 84,
+    "games": [
+      "CLRS"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_cover_visible_configurations",
+    "commands": 84,
+    "games": [
+      "COMB"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_radial_connection",
+    "commands": 83,
+    "games": [
+      "PIPE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "use_marked_compartment",
+    "commands": 82,
+    "games": [
+      "SPOR"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_configure_observed_relay_route",
+    "commands": 81,
+    "games": [
+      "SELE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_highlighted_route",
+    "commands": 81,
+    "games": [
+      "CAVA"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_legend_recolor",
+    "commands": 77,
+    "games": [
+      "HOLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "rotate_to_match_ports",
+    "commands": 77,
+    "games": [
+      "PIPE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_reconcile_observed_fields",
+    "commands": 75,
+    "games": [
+      "FT09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "cover_next_configuration",
+    "commands": 75,
+    "games": [
+      "COMB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "move_to_next_pickup",
+    "commands": 74,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "acquire_legend_pigment",
+    "commands": 73,
+    "games": [
+      "HOLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_reflection_and_linked_gate_access",
+    "commands": 73,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "cross_while_the_observed_platforms_are_held",
+    "commands": 73,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_subset_experiment",
+    "commands": 72,
+    "games": [
+      "DICO",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_catalogue_comparison",
+    "commands": 71,
+    "games": [
+      "GRIL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_observed_mobile_support_and_phase",
+    "commands": 70,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_nested_passage",
+    "commands": 68,
+    "games": [
+      "GIGO"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "follow_timed_slide",
+    "commands": 67,
+    "games": [
+      "AS66"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_reserved_loads_and_hold_crossing",
+    "commands": 67,
+    "games": [
+      "SS07",
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_push",
+    "commands": 65,
+    "games": [
+      "SKBN"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_capture_route",
+    "commands": 65,
+    "games": [
+      "DAME"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_removable_support",
+    "commands": 63,
+    "games": [
+      "BP35"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "select_piece_to_match_preview",
+    "commands": 62,
+    "games": [
+      "ELAS"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_ordered_support_transfer",
+    "commands": 60,
+    "games": [
+      "HANO"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "transfer_exposed_member",
+    "commands": 60,
+    "games": [
+      "HANO"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_occurrence_from_feedback",
+    "commands": 60,
+    "games": [
+      "MEMO"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_chart_route",
+    "commands": 60,
+    "games": [
+      "GMAP"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_test_observed_compositions",
+    "commands": 58,
+    "games": [
+      "DC22",
+      "REGN",
+      "GLOB",
+      "CATR",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_composition",
+    "commands": 58,
+    "games": [
+      "DC22",
+      "REGN",
+      "GLOB",
+      "CATR",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_field_isolation",
+    "commands": 57,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_arrange_turn_posts",
+    "commands": 57,
+    "games": [
+      "MOTO"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_reflection_and_conditional_platform_access",
+    "commands": 56,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_window_coverage",
+    "commands": 54,
+    "games": [
+      "HPDL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_bound_spatial_experiment",
+    "commands": 53,
+    "games": [
+      "SS10"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_marked_collection",
+    "commands": 52,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "load_the_platforms_for_permanent_crossing",
+    "commands": 52,
+    "games": [
+      "SS07"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_prepare_line_from_observed_responses",
+    "commands": 51,
+    "games": [
+      "TICT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "apply_measured_surface_input",
+    "commands": 48,
+    "games": [
+      "CD82"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_labeled_sequence",
+    "commands": 48,
+    "games": [
+      "CATL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "adjust_coverage_field",
+    "commands": 48,
+    "games": [
+      "HPDL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "complete_destinations_after_permanent_crossing",
+    "commands": 48,
+    "games": [
+      "SS07"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_surface_input",
+    "commands": 46,
+    "games": [
+      "CD82"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reserve_a_resource_for_reachable_access",
+    "commands": 45,
+    "games": [
+      "SS10"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_recheck_directional_controls",
+    "commands": 44,
+    "games": [
+      "REGN",
+      "GLOB",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "apply_local_repair",
+    "commands": 43,
+    "games": [
+      "DNOI",
+      "SYME"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "push_toward_matching_sites",
+    "commands": 42,
+    "games": [
+      "SKBN"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_parallel_symbol_prefixes",
+    "commands": 42,
+    "games": [
+      "SEQN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "align_relay_with_receiver",
+    "commands": 42,
+    "games": [
+      "SELE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reuse_labeled_examples",
+    "commands": 42,
+    "games": [
+      "CATL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reconfigureMechanism",
+    "commands": 41,
+    "games": [
+      "REGN",
+      "COLM",
+      "SS01",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_compartment_growth",
+    "commands": 41,
+    "games": [
+      "UPST"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_adjust_observed_shared_relations",
+    "commands": 41,
+    "games": [
+      "CATR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "adjust_shared_relation",
+    "commands": 41,
+    "games": [
+      "CATR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "plan_observed_placement",
+    "commands": 41,
+    "games": [
+      "SS03"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_follow_visible_rail_transfers",
+    "commands": 40,
+    "games": [
+      "GARE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_ordered_replenishment",
+    "commands": 39,
+    "games": [
+      "RECR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "select_piece_for_reduction",
+    "commands": 38,
+    "games": [
+      "LF52"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_reduction_landing",
+    "commands": 38,
+    "games": [
+      "LF52"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_reorient_observed_coupled_pair",
+    "commands": 38,
+    "games": [
+      "POLA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "plan_observed_exchange",
+    "commands": 37,
+    "games": [
+      "SS04"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "follow_shared_chart_direction",
+    "commands": 36,
+    "games": [
+      "GMAP"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "bring_subjects_across_observed_support",
+    "commands": 36,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_line_against_response",
+    "commands": 35,
+    "games": [
+      "TICT"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_follow_stable_reference",
+    "commands": 35,
+    "games": [
+      "REWI",
+      "UPST",
+      "CATR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "continue_to_goals_after_held_effect",
+    "commands": 35,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_preserve_room_to_survive",
+    "commands": 34,
+    "games": [
+      "FITE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_indicated_jump",
+    "commands": 34,
+    "games": [
+      "AMZE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_shared_arrival_configuration",
+    "commands": 34,
+    "games": [
+      "SMLP"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_compare_conditional_effects",
+    "commands": 34,
+    "games": [
+      "RLAI",
+      "RSRV"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_animation_contact",
+    "commands": 33,
+    "games": [
+      "GORI",
+      "PIPE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_compose_measured_supports",
+    "commands": 33,
+    "games": [
+      "ELAS"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_facet_growth",
+    "commands": 33,
+    "games": [
+      "ISOS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_reachable_pressure_composition",
+    "commands": 33,
+    "games": [
+      "SS06",
+      "SS08",
+      "SS09",
+      "SS11"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_contact_motion",
+    "commands": 33,
+    "games": [
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_defend_or_complete_observed_line",
+    "commands": 32,
+    "games": [
+      "CONN"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_settle_pieces_at_matching_edges",
+    "commands": 32,
+    "games": [
+      "GRAV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_visible_transport_destination",
+    "commands": 31,
+    "games": [
+      "SS06",
+      "SS08",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "bring_actor_to_unoccupied_destination",
+    "commands": 31,
+    "games": [
+      "SS06",
+      "SS08",
+      "SS09",
+      "SS11"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "maintain_measured_coverage_between_actors",
+    "commands": 31,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_display_coupling",
+    "commands": 30,
+    "games": [
+      "LOGI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "select_produced_piece",
+    "commands": 30,
+    "games": [
+      "LIFE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "deliver_produced_piece",
+    "commands": 30,
+    "games": [
+      "LIFE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "learn_piece_motion",
+    "commands": 29,
+    "games": [
+      "CN04"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "orient_produced_core",
+    "commands": 28,
+    "games": [
+      "LIFE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "seek_distinguishing_view",
+    "commands": 28,
+    "games": [
+      "GRIL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "calibrate_actor_action",
+    "commands": 27,
+    "games": [
+      "SS06",
+      "SS07",
+      "SS08",
+      "SS09",
+      "SS10",
+      "SS11"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_reflected_displacement",
+    "commands": 26,
+    "games": [
+      "AR25"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "cross_on_held_platforms_and_test_control",
+    "commands": 26,
+    "games": [
+      "SS07",
+      "SS08"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_measure_and_match",
+    "commands": 26,
+    "games": [
+      "PRSM"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "sic_measure_and_match",
+    "commands": 26,
+    "games": [
+      "PRSM"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "learn_slide_control",
+    "commands": 25,
+    "games": [
+      "CN04",
+      "FITE",
+      "AS66",
+      "THER"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "park_surplus_piece",
+    "commands": 25,
+    "games": [
+      "ELAS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_transfer_by_moving_reflector",
+    "commands": 25,
+    "games": [
+      "SS06",
+      "SS08",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "use_effects",
+    "commands": 25,
+    "games": [
+      "RLAI",
+      "RSRV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_observed_program",
+    "commands": 24,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "visit_visible_prerequisite",
+    "commands": 24,
+    "games": [
+      "GMAP"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "change_catalogue_subject",
+    "commands": 24,
+    "games": [
+      "GRIL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reveal_piece_connectors",
+    "commands": 23,
+    "games": [
+      "CN04"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "revisit_input_frontier",
+    "commands": 23,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "charge_storage",
+    "commands": 23,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "separate_candidates",
+    "commands": 22,
+    "games": [
+      "DICO"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_satisfy_observed_prefix_quotas",
+    "commands": 22,
+    "games": [
+      "THER"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "realize_measured_prefix_quota",
+    "commands": 22,
+    "games": [
+      "THER"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_coupled_motion",
+    "commands": 21,
+    "games": [
+      "POLA"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_pattern_choice",
+    "commands": 21,
+    "games": [
+      "SERI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "cross_with_cargo",
+    "commands": 21,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_periodic_profile_alignment",
+    "commands": 21,
+    "games": [
+      "ONDE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_reachable_object_contact",
+    "commands": 21,
+    "games": [
+      "SS06",
+      "SS08",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_element_responses",
+    "commands": 21,
+    "games": [
+      "SS08",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reveal_piece_under_stack",
+    "commands": 20,
+    "games": [
+      "ELAS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "identify_relay_control",
+    "commands": 20,
+    "games": [
+      "SELE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "confirm_candidate",
+    "commands": 20,
+    "games": [
+      "DICO",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_pattern_change",
+    "commands": 19,
+    "games": [
+      "LS20",
+      "LS19"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_unique_catalogue_match",
+    "commands": 19,
+    "games": [
+      "GRIL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "raise_trajectory_clearance",
+    "commands": 18,
+    "games": [
+      "GORI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "occupy_stance_for_joint_transfer",
+    "commands": 18,
+    "games": [
+      "SS06",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_actor_and_load_path_to_linked_control",
+    "commands": 18,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_learn_scope_effects",
+    "commands": 18,
+    "games": [
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "choose_reference_color",
+    "commands": 17,
+    "games": [
+      "CD82"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "orient_piece_for_matching",
+    "commands": 17,
+    "games": [
+      "CN04"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_pickup",
+    "commands": 17,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "align_for_next_pickup",
+    "commands": 17,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "deposit_in_receiver",
+    "commands": 17,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "recruit_for_next_encounter",
+    "commands": 17,
+    "games": [
+      "RECR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_access_to_test_linked_control",
+    "commands": 17,
+    "games": [
+      "SS07"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "select_reflected_contributor",
+    "commands": 16,
+    "games": [
+      "AR25"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_outline_service",
+    "commands": 16,
+    "games": [
+      "ESCT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "access_smaller_group",
+    "commands": 16,
+    "games": [
+      "DICO"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_ordered_encounter",
+    "commands": 16,
+    "games": [
+      "RECR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "locate_rigid_control",
+    "commands": 15,
+    "games": [
+      "LS20",
+      "TR87",
+      "WA30",
+      "LS19"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_marked_material",
+    "commands": 15,
+    "games": [
+      "LIFE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "combine_compatible_material",
+    "commands": 15,
+    "games": [
+      "LIFE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "open_replacement_material",
+    "commands": 15,
+    "games": [
+      "LIFE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_framed_reception",
+    "commands": 15,
+    "games": [
+      "GARE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "seekTerminalContact",
+    "commands": 14,
+    "games": [
+      "SC25",
+      "SK48",
+      "SS01",
+      "SS04"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "run_verified_program",
+    "commands": 14,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "testConfiguration",
+    "commands": 14,
+    "games": [
+      "GLOB",
+      "SPOR",
+      "CATR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "find_observed_relay_phase",
+    "commands": 14,
+    "games": [
+      "SELE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "learn_group_control",
+    "commands": 14,
+    "games": [
+      "DICO",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "align_profile_sums",
+    "commands": 14,
+    "games": [
+      "ONDE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_gauge_effect",
+    "commands": 13,
+    "games": [
+      "S5I5"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "select_coupled_piece",
+    "commands": 13,
+    "games": [
+      "POLA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "repeat_verified_extension",
+    "commands": 13,
+    "games": [
+      "ISOS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_piece_geometry",
+    "commands": 12,
+    "games": [
+      "CN04"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_program_origin",
+    "commands": 12,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "deliver_from_confirmed_outlet",
+    "commands": 11,
+    "games": [
+      "SPOR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_observed_hydraulic_phase",
+    "commands": 11,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "frontierRoute",
+    "commands": 10,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "advance_marked_process",
+    "commands": 10,
+    "games": [
+      "SPOR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_effect_of_independent_control",
+    "commands": 10,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "hold_relay_gate_with_observed_load",
+    "commands": 10,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_payload_under_measured_control",
+    "commands": 10,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_compare_available_controls",
+    "commands": 9,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_resized_marks",
+    "commands": 9,
+    "games": [
+      "TICT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_visible_factor_cycle",
+    "commands": 9,
+    "games": [
+      "COMB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_subject_with_linked_control",
+    "commands": 9,
+    "games": [
+      "SS07"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "distinguish_effects",
+    "commands": 9,
+    "games": [
+      "RLAI",
+      "RSRV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_remote_support_control",
+    "commands": 8,
+    "games": [
+      "DC22"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_compose_visible_reductions",
+    "commands": 8,
+    "games": [
+      "LF52"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "identify_carrier_motion",
+    "commands": 8,
+    "games": [
+      "LF52"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "unreadIndicator",
+    "commands": 8,
+    "games": [
+      "REGN",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "accompany_marked_body",
+    "commands": 8,
+    "games": [
+      "ESCT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "restore_reference_for_element_tests",
+    "commands": 8,
+    "games": [
+      "SS08",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_measured_point_access",
+    "commands": 7,
+    "games": [
+      "SU15"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "testMechanismMobility",
+    "commands": 7,
+    "games": [
+      "REGN",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "enable_pending_receiver",
+    "commands": 7,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_repeated_target",
+    "commands": 7,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "cover_piece_to_match_preview",
+    "commands": 7,
+    "games": [
+      "ELAS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "extend_visible_side_toward_reference",
+    "commands": 7,
+    "games": [
+      "ISOS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_object_with_stationary_mark",
+    "commands": 7,
+    "games": [
+      "SS06",
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "align_reflector_with_occupied_control",
+    "commands": 7,
+    "games": [
+      "SS06",
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "change_support_to_continue",
+    "commands": 6,
+    "games": [
+      "DC22"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reach_matching_pattern",
+    "commands": 6,
+    "games": [
+      "LS20"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_regulated_contact",
+    "commands": 6,
+    "games": [
+      "GORI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "activate_material_source",
+    "commands": 6,
+    "games": [
+      "LIFE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "follow_measured_slide",
+    "commands": 6,
+    "games": [
+      "AS66"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_reception_by_analogy",
+    "commands": 6,
+    "games": [
+      "GARE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_matching_surface",
+    "commands": 6,
+    "games": [
+      "ISOS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "repeat_verified_side_extension",
+    "commands": 6,
+    "games": [
+      "ISOS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "approach_matching_object",
+    "commands": 6,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_tile_rotation",
+    "commands": 6,
+    "games": [
+      "PIPE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_labeled_examples",
+    "commands": 6,
+    "games": [
+      "CATL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_configured_coverage",
+    "commands": 6,
+    "games": [
+      "HPDL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "resolve_final_ordered_encounter",
+    "commands": 6,
+    "games": [
+      "RECR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "contrast_capacity_at_a_row_of_objects",
+    "commands": 6,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "selectMarkedCursor",
+    "commands": 5,
+    "games": [
+      "DC22",
+      "GLOB",
+      "SS01",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verifyMarkedCursor",
+    "commands": 5,
+    "games": [
+      "DC22",
+      "CWSE",
+      "SS01",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "bind_program_bearer",
+    "commands": 5,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "remove_program_operator",
+    "commands": 5,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "probe_unmeasured_input",
+    "commands": 5,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "recheck_scored_switch_spacing",
+    "commands": 5,
+    "games": [
+      "LOGI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "repeat_isolated_field_effect",
+    "commands": 5,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "deliver_observed_supply",
+    "commands": 5,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_release",
+    "commands": 5,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_banded_control",
+    "commands": 5,
+    "games": [
+      "GARE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_queue_control",
+    "commands": 5,
+    "games": [
+      "COLM"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "complete_observed_line",
+    "commands": 5,
+    "games": [
+      "TICT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "launch_configured_relay_route",
+    "commands": 5,
+    "games": [
+      "SELE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reflect_loads_onto_linked_controls",
+    "commands": 5,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_displacement_on_withdrawal",
+    "commands": 5,
+    "games": [
+      "SS07"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_control_separate_from_observed_receiver",
+    "commands": 5,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "build_the_reserved_crossing",
+    "commands": 5,
+    "games": [
+      "SS10"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_alternative",
+    "commands": 4,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "approach_framed_locus",
+    "commands": 4,
+    "games": [
+      "ESCT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_direction_after_motion",
+    "commands": 4,
+    "games": [
+      "AS66"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "apply_legend_pigment",
+    "commands": 4,
+    "games": [
+      "HOLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_transport_control",
+    "commands": 4,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_collective_shift",
+    "commands": 4,
+    "games": [
+      "ONDE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "localCapacity",
+    "commands": 4,
+    "games": [
+      "CATR",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "preserve_push_passage",
+    "commands": 4,
+    "games": [
+      "SS02"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_transfer_of_control",
+    "commands": 4,
+    "games": [
+      "SS06",
+      "SS08",
+      "SS09",
+      "SS11"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_reachable_relay_control",
+    "commands": 4,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_response_when_movable_subjects_meet",
+    "commands": 4,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_payload_test_actor",
+    "commands": 4,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_the_reserved_crossing",
+    "commands": 4,
+    "games": [
+      "SS10"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_cursor_role_memory",
+    "commands": 3,
+    "games": [
+      "DC22",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reuse_observed_cursor",
+    "commands": 3,
+    "games": [
+      "DC22",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_linked_motion",
+    "commands": 3,
+    "games": [
+      "R11L"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_learn_transport_access",
+    "commands": 3,
+    "games": [
+      "SK48",
+      "SKBN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_trajectory_adjustment",
+    "commands": 3,
+    "games": [
+      "GORI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_uniform_reception",
+    "commands": 3,
+    "games": [
+      "GARE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "receive_queued_group",
+    "commands": 3,
+    "games": [
+      "COLM"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "contrast_observed_controls",
+    "commands": 3,
+    "games": [
+      "TICT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_fixed_program_trace",
+    "commands": 3,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "carry_toward_frame",
+    "commands": 3,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "return_without_cargo",
+    "commands": 3,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "select_profile_for_residual",
+    "commands": 3,
+    "games": [
+      "ONDE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "move_with_adjacent_piece",
+    "commands": 3,
+    "games": [
+      "CWSE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_independent_pressure_before_transport",
+    "commands": 3,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "transfer_subject_off_linked_control",
+    "commands": 3,
+    "games": [
+      "SS06",
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_motion_for_cooperative_coverage",
+    "commands": 3,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_control_question",
+    "commands": 3,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "confirmControl",
+    "commands": 2,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "territorialAccess",
+    "commands": 2,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "observe_transient_motion",
+    "commands": 2,
+    "games": [
+      "GORI",
+      "PIPE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_inverse_field_effect",
+    "commands": 2,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "activate_verified_relay",
+    "commands": 2,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "release_stored_supply",
+    "commands": 2,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "close_possible_loss",
+    "commands": 2,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reach_inlaid_pattern",
+    "commands": 2,
+    "games": [
+      "LS19"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_contrast_controls",
+    "commands": 2,
+    "games": [
+      "TICT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "contrast_equivalent_line_preparation",
+    "commands": 2,
+    "games": [
+      "TICT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_central_program_node",
+    "commands": 2,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_align_opposing_faces",
+    "commands": 2,
+    "games": [
+      "POLA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_repeated_marker",
+    "commands": 2,
+    "games": [
+      "ONDE",
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "orient_toward_mismatched_piece",
+    "commands": 2,
+    "games": [
+      "CWSE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_gate_release_on_blocking_object",
+    "commands": 2,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_reachable_chain_composition",
+    "commands": 2,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_extended_chain_capacity",
+    "commands": 2,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "place_weight_for_shared_gate",
+    "commands": 2,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_unmeasured_command_near_object",
+    "commands": 2,
+    "games": [
+      "SS07"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_gate_response_after_repeated_route",
+    "commands": 2,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_load_as_persistent_control",
+    "commands": 2,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_gate_retained_after_actor_leaves",
+    "commands": 2,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare",
+    "commands": 2,
+    "games": [
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_supported_translation",
+    "commands": 1,
+    "games": [
+      "DC22"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "remove_marked_member",
+    "commands": 1,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "insert_marked_contribution",
+    "commands": 1,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "run_edited_collection",
+    "commands": 1,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "probe_respondent_programs",
+    "commands": 1,
+    "games": [
+      "STCK"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "frontierProbe",
+    "commands": 1,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "confirmA",
+    "commands": 1,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "confirmB",
+    "commands": 1,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "configuredTransfer",
+    "commands": 1,
+    "games": [
+      "REGN"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_transient_contact",
+    "commands": 1,
+    "games": [
+      "GORI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_relocated_source",
+    "commands": 1,
+    "games": [
+      "GORI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "prepare_obstacle_clearance",
+    "commands": 1,
+    "games": [
+      "GORI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_obstacle_clearance",
+    "commands": 1,
+    "games": [
+      "GORI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_aligned_switch",
+    "commands": 1,
+    "games": [
+      "LOGI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "vary_coupled_switches",
+    "commands": 1,
+    "games": [
+      "LOGI"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_compact_control",
+    "commands": 1,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_repeated_field_effect",
+    "commands": 1,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "isolate_noncontributing_branch",
+    "commands": 1,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "protect_saturated_receiver",
+    "commands": 1,
+    "games": [
+      "VALV"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_outline_motion",
+    "commands": 1,
+    "games": [
+      "ESCT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_framed_operator",
+    "commands": 1,
+    "games": [
+      "ESCT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_marker_turn",
+    "commands": 1,
+    "games": [
+      "ESCT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_outline_contact",
+    "commands": 1,
+    "games": [
+      "ESCT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "reuse_measured_offset",
+    "commands": 1,
+    "games": [
+      "GARE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_probe_control_grid",
+    "commands": 1,
+    "games": [
+      "TICT"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "place_at_compatible_origin",
+    "commands": 1,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "run_from_compatible_origin",
+    "commands": 1,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_origin_for_new_instruction",
+    "commands": 1,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "place_for_node_effect_trial",
+    "commands": 1,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "run_node_effect_trial",
+    "commands": 1,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "place_for_neighbor_effect_trial",
+    "commands": 1,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "run_neighbor_effect_trial",
+    "commands": 1,
+    "games": [
+      "GLOB"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_verify_reference_placement",
+    "commands": 1,
+    "games": [
+      "VOIS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "bind_piece_in_coupled_pair",
+    "commands": 1,
+    "games": [
+      "POLA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "rotate_out_of_coupling_axis",
+    "commands": 1,
+    "games": [
+      "POLA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "confirm_outward_pair_motion",
+    "commands": 1,
+    "games": [
+      "POLA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_coupled_turn",
+    "commands": 1,
+    "games": [
+      "POLA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "control",
+    "commands": 1,
+    "games": [
+      "TRIA"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_visible_extension",
+    "commands": 1,
+    "games": [
+      "ISOS"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_transport_interaction",
+    "commands": 1,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "test_delivery_at_frame",
+    "commands": 1,
+    "games": [
+      "CGWL"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "measure_reception_displacement",
+    "commands": 1,
+    "games": [
+      "CWSE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "approach_reception_slots",
+    "commands": 1,
+    "games": [
+      "CWSE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "orient_to_move_piece",
+    "commands": 1,
+    "games": [
+      "CWSE"
+    ]
+  },
+  {
+    "kind": "family",
+    "label": "sic_trial_repeated_linear_controls",
+    "commands": 1,
+    "games": [
+      "CATR"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compose_simultaneous_observed_transfers",
+    "commands": 1,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "execute_joint_transport_through_observed_open_gates",
+    "commands": 1,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "release_tested_relay_control",
+    "commands": 1,
+    "games": [
+      "SS06"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "release_control_to_build_permanent_crossing",
+    "commands": 1,
+    "games": [
+      "SS07"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "resume_movement_measurement_after_control_test",
+    "commands": 1,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_remote_exchange_reversal",
+    "commands": 1,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "compare_control_with_distant_elements",
+    "commands": 1,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "release_peer_by_observed_cargo_exchange",
+    "commands": 1,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_distant_response_on_releasing_control",
+    "commands": 1,
+    "games": [
+      "SS08"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "verify_controller_for_cooperative_coverage",
+    "commands": 1,
+    "games": [
+      "SS09"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "activateResponse",
+    "commands": 1,
+    "games": [
+      "HDLE"
+    ]
+  },
+  {
+    "kind": "decision",
+    "label": "probe",
+    "commands": 1,
+    "games": [
+      "HDLE"
+    ]
+  }
+]

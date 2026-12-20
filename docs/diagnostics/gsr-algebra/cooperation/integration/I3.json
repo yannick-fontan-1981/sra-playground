@@ -1,0 +1,274 @@
+{
+  "engine": "785b7b761d8fd9908311c63c32661819785936bd",
+  "comparisons": [
+    {
+      "code": "DIM2",
+      "start": "d2f9010a9c8b7d9d8634927a5e30c12b7d6906869eb02c696f730e0efa724f04",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "only": {
+        "credits": 1,
+        "commands": 15,
+        "ms": 7802,
+        "reason": "target_levels_completed",
+        "returns": 15,
+        "stops": 0,
+        "links": 0,
+        "probes": 5,
+        "tracked": [],
+        "revisions": [],
+        "predictedPushes": 4,
+        "trajectory": "a833a23f231ce160d145f978a67f130b7c68d82588e263dbc9a32b84bd37c75c"
+      },
+      "withdraw": {
+        "credits": 1,
+        "commands": 15,
+        "ms": 7669,
+        "reason": "target_levels_completed",
+        "returns": 15,
+        "stops": 0,
+        "links": 0,
+        "probes": 5,
+        "tracked": [],
+        "revisions": [],
+        "predictedPushes": 3,
+        "trajectory": "1c92c01d49d1ea09f446fd7a6c1bcb9541f6527171a3b5fdfce24941f3948f12"
+      },
+      "change": 7,
+      "firstActions": [
+        2,
+        1
+      ],
+      "effectsDiffer": true,
+      "delta": 0
+    },
+    {
+      "code": "DIM3",
+      "start": "d52b2569b2fcbe4bf1bbbf25e007ea2257549bae06f5317b316ebeccf166de7d",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "only": {
+        "credits": 1,
+        "commands": 15,
+        "ms": 6615,
+        "reason": "target_levels_completed",
+        "returns": 15,
+        "stops": 0,
+        "links": 0,
+        "probes": 4,
+        "tracked": [],
+        "revisions": [],
+        "predictedPushes": 1,
+        "trajectory": "83c30992d35017caf7ef2740c292f84b43794ca2cc8b746733a09f96ab2495bf"
+      },
+      "withdraw": {
+        "credits": 1,
+        "commands": 15,
+        "ms": 7650,
+        "reason": "target_levels_completed",
+        "returns": 15,
+        "stops": 0,
+        "links": 0,
+        "probes": 4,
+        "tracked": [],
+        "revisions": [],
+        "predictedPushes": 2,
+        "trajectory": "99988011dc61be01318cdf0e5d8bdef9468debabd4633771523a1bf9ee2394d5"
+      },
+      "change": 5,
+      "firstActions": [
+        5,
+        2
+      ],
+      "effectsDiffer": true,
+      "delta": 0
+    },
+    {
+      "code": "DIM5",
+      "start": "1572821359ce07f206b9c358d8fc4f7eb29993228b227024bd808eb8021ab6a5",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "active": {
+        "credits": 1,
+        "commands": 34,
+        "ms": 14781,
+        "reason": "target_levels_completed",
+        "returns": 34,
+        "stops": 0,
+        "links": 34,
+        "probes": 5,
+        "tracked": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "revisions": [
+          [
+            4,
+            "pull"
+          ]
+        ],
+        "predictedPushes": 4,
+        "trajectory": "733b417f4555a56b3fd6a73743b0df2d7a4b37ed1419ed257fb432f53ef483ee"
+      },
+      "before-i3": {
+        "credits": 0,
+        "commands": 80,
+        "ms": 64485,
+        "reason": "session_action_budget",
+        "returns": 0,
+        "stops": 0,
+        "links": 0,
+        "probes": 0,
+        "tracked": [],
+        "revisions": [],
+        "predictedPushes": 0,
+        "trajectory": "f7a4df3542bff2212f57890792203fc3855fc8e0044ed1ea5641c37a9a971b27"
+      },
+      "change": 1,
+      "firstActions": [
+        1,
+        6
+      ],
+      "effectsDiffer": true,
+      "delta": 1,
+      "native": {
+        "commands": 34,
+        "ms": 15067,
+        "usage": {
+          "sic_verify_coupled_route": 34
+        }
+      }
+    },
+    {
+      "code": "DIM6",
+      "start": "22ec769d6c5e280f934e22139137adaf68eaf992c8b73aefc4c8a2c5df8096e1",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "active": {
+        "credits": 1,
+        "commands": 50,
+        "ms": 19494,
+        "reason": "target_levels_completed",
+        "returns": 50,
+        "stops": 0,
+        "links": 50,
+        "probes": 4,
+        "tracked": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "revisions": [],
+        "predictedPushes": 10,
+        "trajectory": "6ad5713090dc6665693ee7d3fd4b2846b17f63615b855cbaf9cfb6b18be709cb"
+      },
+      "before-i3": {
+        "credits": 0,
+        "commands": 80,
+        "ms": 85996,
+        "reason": "session_action_budget",
+        "returns": 0,
+        "stops": 0,
+        "links": 0,
+        "probes": 0,
+        "tracked": [],
+        "revisions": [],
+        "predictedPushes": 0,
+        "trajectory": "a341ef09ff651f6eb5e41080bc4ec988f360b96908ae203e8b6a63c97900cfb4"
+      },
+      "change": 1,
+      "firstActions": [
+        5,
+        1
+      ],
+      "effectsDiffer": true,
+      "delta": 1,
+      "native": {
+        "commands": 50,
+        "ms": 17114,
+        "usage": {
+          "sic_verify_coupled_route": 50
+        }
+      }
+    },
+    {
+      "code": "DIM5",
+      "start": "7d8a2b46a266d026ae574506929f2aa96136cb4d7185fb32a2d8b172c3c06ae5",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "active": {
+        "credits": 1,
+        "commands": 34,
+        "ms": 17333,
+        "reason": "target_levels_completed",
+        "returns": 34,
+        "stops": 0,
+        "links": 34,
+        "probes": 5,
+        "tracked": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "revisions": [
+          [
+            4,
+            "pull"
+          ]
+        ],
+        "predictedPushes": 4,
+        "trajectory": "733b417f4555a56b3fd6a73743b0df2d7a4b37ed1419ed257fb432f53ef483ee"
+      },
+      "no-revision": {
+        "credits": 0,
+        "commands": 80,
+        "ms": 78233,
+        "reason": "session_action_budget",
+        "returns": 4,
+        "stops": 1,
+        "links": 4,
+        "probes": 4,
+        "tracked": [
+          1,
+          2
+        ],
+        "revisions": [],
+        "predictedPushes": 0,
+        "trajectory": "725adf342cc4de83e2239573aaa9b6ea003b63f4c7cbcfa4a7e3fa157c9217b7"
+      },
+      "change": 5,
+      "firstActions": [
+        4,
+        1
+      ],
+      "effectsDiffer": true,
+      "delta": 1,
+      "native": {
+        "commands": 34,
+        "ms": 15067,
+        "usage": {
+          "sic_verify_coupled_route": 34
+        }
+      }
+    }
+  ]
+}
