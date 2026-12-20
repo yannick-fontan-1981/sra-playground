@@ -1,6 +1,6 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Bilan I3B à I8](I8-SUIVI.md)** · [443 capacités](I3C-443.csv) · [137 jeux](I8.csv). Sur banc, 232 fiches sélectionnées individuellement, 131 par une méthode commune et 80 sans sélection autonome démontrée. Les cinq votes exécutés modifient deux parties sans gain de niveau. Le rappel hors famille améliore les prévisions en rejeu. Les retraits confirment 17 doubles parcours. SS09 bloque encore la continuité globale. Poursuivre sur les intentions manquantes et la progression vers le but. [Bilan antérieur](I3B-SUIVI.md).
+**[Bilan I9 à I12](I12-SUIVI.md)** · [Mesures par jeu](I12-impact.csv) · [14 décisions](I12-votes.csv). La prévision inter-jeux intervient dans SIC. Sur les 137 jeux, sept trajectoires changent, 768 niveaux sont validés avec ou sans cette intervention. Les 35 cohortes passent, le parcours acteur SS09 échoue toujours. Prochaine question, quelle conséquence persistante rapproche réellement du sous-but quand les deux gestes modifient l’image ? [État des 443 capacités](I3C-443.csv) · [Bilan I3B à I8](I8-SUIVI.md).
 
 **[I1B et I3B — mesure native et relais](I1B-I3B.md)** · [I0 à I2](I1-I2.md) · [I3](I3.md) · [Catalogue historique](CATALOGUE.md). Le résultat recherché est une décision utile, jouée, vérifiée et réutilisable dans une situation différente. La preuve de représentation des 443 contrats et les [mesures B271](../exhaustivite/base/suite/B271.md) restent des références pour la conception.
 

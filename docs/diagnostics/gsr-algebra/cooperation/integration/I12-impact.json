@@ -1,0 +1,157 @@
+[
+  {
+    "name": "I9",
+    "source": "923373026ddff1761a9f86e155ba87428cfa17e2",
+    "interventions": 45,
+    "disagreements": 11,
+    "changed": [
+      "DC22",
+      "SK48",
+      "TR87",
+      "REGN",
+      "GORI",
+      "TRIA",
+      "TEQU",
+      "THER",
+      "DIM6",
+      "DIM5",
+      "DIM3",
+      "DIM2",
+      "HDL3",
+      "HDL2",
+      "HDLE"
+    ],
+    "gains": 0,
+    "losses": 0,
+    "moreThanI8": 0,
+    "timed": [
+      "WA30",
+      "DIM4",
+      "DIM3"
+    ],
+    "rawDelta": [
+      [
+        "WA30",
+        1,
+        true
+      ]
+    ],
+    "stepsSaved": 6,
+    "comparablePivots": 14,
+    "creditWithin8": {
+      "both": 2,
+      "onlyActive": 0,
+      "onlyWitness": 0
+    },
+    "noCreditRevisit": 22,
+    "isolatedForecasts": 131,
+    "transferCorrect": 101,
+    "lastCorrect": 56
+  },
+  {
+    "name": "I11",
+    "source": "bcd43b1f040d544b1783d2d4d64529bfcaa65daa",
+    "interventions": 16,
+    "disagreements": 8,
+    "changed": [
+      "SK48",
+      "DIM6",
+      "DIM5",
+      "DIM4",
+      "DIM3",
+      "DIM2",
+      "HDL3",
+      "HDL2",
+      "HDLE"
+    ],
+    "gains": 0,
+    "losses": 0,
+    "moreThanI8": 0,
+    "timed": [
+      "DIM4",
+      "DIM3"
+    ],
+    "rawDelta": [],
+    "stepsSaved": 1,
+    "comparablePivots": 7,
+    "creditWithin8": {
+      "both": 0,
+      "onlyActive": 0,
+      "onlyWitness": 0
+    },
+    "noCreditRevisit": 6,
+    "isolatedForecasts": 135,
+    "transferCorrect": 108,
+    "lastCorrect": 61
+  },
+  {
+    "name": "I11-recent",
+    "source": "bcd43b1f040d544b1783d2d4d64529bfcaa65daa",
+    "interventions": 16,
+    "disagreements": 8,
+    "changed": [
+      "REGN",
+      "DIM6",
+      "HDL3"
+    ],
+    "gains": 1,
+    "losses": 0,
+    "moreThanI8": 0,
+    "timed": [
+      "DIM4",
+      "DIM3"
+    ],
+    "rawDelta": [
+      [
+        "REGN",
+        1,
+        false
+      ]
+    ],
+    "stepsSaved": 0,
+    "comparablePivots": 1,
+    "creditWithin8": {
+      "both": 0,
+      "onlyActive": 0,
+      "onlyWitness": 0
+    },
+    "noCreditRevisit": 6,
+    "isolatedForecasts": 135,
+    "transferCorrect": 108,
+    "lastCorrect": 61
+  },
+  {
+    "name": "I12",
+    "source": "e91f4cf2bfd32dc199dfee03a83b1f8421df5f07",
+    "interventions": 14,
+    "disagreements": 7,
+    "changed": [
+      "DIM6",
+      "DIM5",
+      "DIM3",
+      "DIM2",
+      "HDL3",
+      "HDL2",
+      "HDLE"
+    ],
+    "gains": 0,
+    "losses": 0,
+    "moreThanI8": 0,
+    "timed": [
+      "DIM4",
+      "DIM3"
+    ],
+    "rawDelta": [],
+    "stepsSaved": 0,
+    "comparablePivots": 6,
+    "creditWithin8": {
+      "both": 0,
+      "onlyActive": 0,
+      "onlyWitness": 0
+    },
+    "noCreditRevisit": 6,
+    "isolatedForecasts": 133,
+    "transferCorrect": 107,
+    "lastCorrect": 60
+  }
+]
