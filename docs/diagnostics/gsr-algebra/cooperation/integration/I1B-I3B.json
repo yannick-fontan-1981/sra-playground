@@ -1,0 +1,2270 @@
+{
+  "totals": {
+    "families": 185,
+    "offering": 11,
+    "used": 11,
+    "asked": 9698,
+    "offered": 125,
+    "refused": 0,
+    "tickets": 125,
+    "commands": 281,
+    "confirmed": 249,
+    "contradicted": 3,
+    "other": 29
+  },
+  "paired": [
+    {
+      "code": "DIM5",
+      "active": [
+        {
+          "level": 1,
+          "actions": 34,
+          "won": true,
+          "prefixHash": "1db07abe49dffc265abf460a9aef8816ea632546e9ecf2c97bd38729dc4a4d17",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 16563
+        },
+        {
+          "level": 2,
+          "actions": 70,
+          "won": true,
+          "prefixHash": "af3105ad7ca8d4493157c29d6ed45ccb51b735fecb5f2d18b9710957ec874e9e",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 31418
+        }
+      ],
+      "fixed": [
+        {
+          "level": 1,
+          "actions": 34,
+          "won": true,
+          "prefixHash": "1db07abe49dffc265abf460a9aef8816ea632546e9ecf2c97bd38729dc4a4d17",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 15220
+        },
+        {
+          "level": 2,
+          "actions": 15,
+          "won": false,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 90015
+        }
+      ],
+      "delta": 1,
+      "changeInSecondLevel": 1,
+      "choices": [
+        2,
+        6
+      ],
+      "trial": {
+        "actor": 0,
+        "mode": "pull"
+      },
+      "unchangedCommands": 104
+    },
+    {
+      "code": "DIM6",
+      "active": [
+        {
+          "level": 1,
+          "actions": 50,
+          "won": true,
+          "prefixHash": "61534120fadbaea5e42923331a79600e1052ce3b2c40b8d0928d37695bdd84d3",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 16634
+        },
+        {
+          "level": 2,
+          "actions": 20,
+          "won": true,
+          "prefixHash": "2ea83dd0643b19943300dd38fa33eba1131780068abe3b4a9c4b77a62a9a9ff4",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 6991
+        },
+        {
+          "level": 3,
+          "actions": 25,
+          "won": true,
+          "prefixHash": "c7ee46f7cdf575bb1f2bef6b92cbee5d46fad40afa60fe87da910e6e26c51da9",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 8869
+        }
+      ],
+      "fixed": [
+        {
+          "level": 1,
+          "actions": 50,
+          "won": true,
+          "prefixHash": "61534120fadbaea5e42923331a79600e1052ce3b2c40b8d0928d37695bdd84d3",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 16174
+        },
+        {
+          "level": 2,
+          "actions": 58,
+          "won": false,
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "ms": 90006
+        }
+      ],
+      "delta": 2,
+      "changeInSecondLevel": 1,
+      "choices": [
+        3,
+        1
+      ],
+      "trial": {
+        "actor": 1,
+        "mode": "pull"
+      },
+      "unchangedCommands": 95
+    }
+  ],
+  "alternatives": [
+    {
+      "code": "SS01",
+      "test": "remove",
+      "change": 1,
+      "commands": [
+        36,
+        35
+      ],
+      "delta": 0,
+      "methods": [
+        [
+          "sic_test_prepared_effects",
+          "sic_public_input_exploration"
+        ],
+        [
+          "sic_public_input_exploration"
+        ]
+      ]
+    },
+    {
+      "code": "AMZE",
+      "test": "remove",
+      "change": null,
+      "commands": [
+        3,
+        3
+      ],
+      "delta": 0,
+      "methods": [
+        [
+          "sic_indicated_jump"
+        ],
+        [
+          "sic_learn_indicated_jump"
+        ]
+      ]
+    },
+    {
+      "code": "LOGI",
+      "test": "remove",
+      "change": 1,
+      "commands": [
+        2,
+        16
+      ],
+      "delta": 0,
+      "methods": [
+        [
+          "sic_display_coupling"
+        ],
+        [
+          "sic_public_input_exploration",
+          "sic_contrast_controls"
+        ]
+      ]
+    },
+    {
+      "code": "SKBN",
+      "test": "retry",
+      "change": 14,
+      "commands": [
+        22,
+        22
+      ],
+      "delta": 0,
+      "methods": [
+        [
+          "sic_transport_contact"
+        ],
+        [
+          "sic_transport_contact"
+        ]
+      ]
+    }
+  ],
+  "measured": [
+    {
+      "name": "measure.AMZE",
+      "levels": 1,
+      "commands": 3,
+      "tickets": 2,
+      "withdrawals": 0,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        3
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "measure.LOGI",
+      "levels": 1,
+      "commands": 2,
+      "tickets": 2,
+      "withdrawals": 0,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        2
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "measure.HANO",
+      "levels": 1,
+      "commands": 6,
+      "tickets": 3,
+      "withdrawals": 0,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        6
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "measure.SMLP",
+      "levels": 1,
+      "commands": 3,
+      "tickets": 3,
+      "withdrawals": 0,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        3
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "measure.SKBN",
+      "levels": 1,
+      "commands": 22,
+      "tickets": 5,
+      "withdrawals": 0,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        22
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "measure.SS01",
+      "levels": 1,
+      "commands": 36,
+      "tickets": 19,
+      "withdrawals": 0,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        36
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "remove.SS01",
+      "levels": 1,
+      "commands": 35,
+      "tickets": 17,
+      "withdrawals": 6,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        35
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "remove.AMZE",
+      "levels": 1,
+      "commands": 3,
+      "tickets": 2,
+      "withdrawals": 2,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        3
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "remove.LOGI",
+      "levels": 1,
+      "commands": 16,
+      "tickets": 16,
+      "withdrawals": 15,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        16
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "retry.SKBN",
+      "levels": 1,
+      "commands": 22,
+      "tickets": 5,
+      "withdrawals": 0,
+      "recovered": 22,
+      "firstRecovery": 1,
+      "actionsByLevel": [
+        22
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "handover.SKBN",
+      "levels": 2,
+      "commands": 32,
+      "tickets": 8,
+      "withdrawals": 0,
+      "recovered": 31,
+      "firstRecovery": 2,
+      "actionsByLevel": [
+        22,
+        10
+      ],
+      "reason": "target_levels_completed"
+    },
+    {
+      "name": "meter5.DIM5",
+      "levels": 2,
+      "commands": 114,
+      "tickets": 56,
+      "withdrawals": 0,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        34,
+        70,
+        10
+      ],
+      "reason": "level_wall_time_budget"
+    },
+    {
+      "name": "meter6.DIM6",
+      "levels": 3,
+      "commands": 95,
+      "tickets": 35,
+      "withdrawals": 0,
+      "recovered": 0,
+      "firstRecovery": null,
+      "actionsByLevel": [
+        50,
+        20,
+        25
+      ],
+      "reason": "target_levels_completed"
+    }
+  ],
+  "modules": {
+    "inference": 8522,
+    "relations": 2247,
+    "terms": 68596,
+    "grid-permanence": 1546,
+    "grid-tracking": 11248
+  },
+  "families": {
+    "sic_test_opening_sprite_contact": {
+      "asked": 178,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_ordered_feedback": {
+      "asked": 205,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_test_prepared_effects": {
+      "asked": 224,
+      "offered": 6,
+      "refused": 0,
+      "tickets": 6,
+      "commands": 6,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 6
+    },
+    "sic_verify_coupled_route": {
+      "asked": 220,
+      "offered": 81,
+      "refused": 0,
+      "tickets": 81,
+      "commands": 199,
+      "confirmed": 199,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_observed_actor_composition": {
+      "asked": 110,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_public_input_exploration": {
+      "asked": 122,
+      "offered": 17,
+      "refused": 0,
+      "tickets": 17,
+      "commands": 34,
+      "confirmed": 19,
+      "contradicted": 3,
+      "other": 12
+    },
+    "sic_reception_access": {
+      "asked": 99,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_intervene_on_observed_route": {
+      "asked": 110,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_transport_and_reduce_visible_population": {
+      "asked": 110,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_follow_observed_compartment_readiness": {
+      "asked": 110,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_contact_order": {
+      "asked": 110,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_navigate_revealed_grid": {
+      "asked": 137,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_legend_recolor": {
+      "asked": 81,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_marked_lattice": {
+      "asked": 81,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_marked_lattice": {
+      "asked": 81,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_catalogue_comparison": {
+      "asked": 84,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_matching_panel_configuration": {
+      "asked": 84,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_crossing_rows": {
+      "asked": 107,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_crossing_rows": {
+      "asked": 107,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_test_observed_compositions": {
+      "asked": 129,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_marked_collection": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_cover_visible_configurations": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_animation_contact": {
+      "asked": 98,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_configure_observed_relay_route": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_satisfy_observed_prefix_quotas": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_prepare_line_from_observed_responses": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_reorient_observed_coupled_pair": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_preview_placement": {
+      "asked": 77,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_transport_access": {
+      "asked": 98,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_redirect_observed_autonomous_motion": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_reception_from_motion": {
+      "asked": 95,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_inventory_transfer": {
+      "asked": 82,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_inventory_transfer": {
+      "asked": 82,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_chart_route": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_framed_contact": {
+      "asked": 103,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_route_by_measured_extensions": {
+      "asked": 98,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_reproduce_cue": {
+      "asked": 106,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_arrange_turn_posts": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_directional_reception": {
+      "asked": 95,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_paired_passage": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_remote_support_route": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_frame_contact": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_profile_transfer": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_protect_gravity_route": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_translate_coupled_pieces": {
+      "asked": 95,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_contact_access": {
+      "asked": 95,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_connected_route": {
+      "asked": 82,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_oriented_delivery": {
+      "asked": 82,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_reference_placement": {
+      "asked": 77,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_reference_placement": {
+      "asked": 77,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_channel_access": {
+      "asked": 71,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_display_coupling": {
+      "asked": 75,
+      "offered": 2,
+      "refused": 0,
+      "tickets": 2,
+      "commands": 2,
+      "confirmed": 1,
+      "contradicted": 0,
+      "other": 1
+    },
+    "sic_verify_periodic_profile_alignment": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_material_assembly": {
+      "asked": 98,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_adjust_observed_shared_relations": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_match_observed_pattern_layout": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_reactive_motion": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_switched_surface": {
+      "asked": 80,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_pivot_cargo": {
+      "asked": 95,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_compose_observed_actuator_effects": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_preserve_room_to_survive": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_corridor_advance": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_align_opposing_faces": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_observed_reorientation": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_follow_visible_rail_transfers": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_settle_pieces_at_matching_edges": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_defend_or_complete_observed_line": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_reflected_placement": {
+      "asked": 95,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_animated_cue": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_field_repair": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_contact_order": {
+      "asked": 53,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_ordered_support_transfer": {
+      "asked": 53,
+      "offered": 3,
+      "refused": 0,
+      "tickets": 3,
+      "commands": 6,
+      "confirmed": 5,
+      "contradicted": 0,
+      "other": 1
+    },
+    "sic_learn_support_moves": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_observed_supports": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_compose_visible_reductions": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_observed_reduction": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_capture_route": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_capture_route": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_subset_experiment": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_scope_effects": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_pattern_access": {
+      "asked": 50,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_transport_contact": {
+      "asked": 50,
+      "offered": 5,
+      "refused": 0,
+      "tickets": 5,
+      "commands": 22,
+      "confirmed": 21,
+      "contradicted": 0,
+      "other": 1
+    },
+    "sic_verify_combined_marks": {
+      "asked": 45,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_assemble_after_observed_mark": {
+      "asked": 45,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_animation_contact": {
+      "asked": 45,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_merge_to_meet_visible_demand": {
+      "asked": 45,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_band_transfer": {
+      "asked": 45,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_band_transfer": {
+      "asked": 45,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_shared_arrival_configuration": {
+      "asked": 45,
+      "offered": 3,
+      "refused": 0,
+      "tickets": 3,
+      "commands": 3,
+      "confirmed": 1,
+      "contradicted": 0,
+      "other": 2
+    },
+    "sic_outline_service": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_follow_observed_outline": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_carry_to_frame": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_transport_from_motion": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_branch_alignment": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_branch_alignment": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_reception_access": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_marker_placement": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_coordinate_observed_motion": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_deliver_cargo_after_observed_motion": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_move_masked_pieces": {
+      "asked": 42,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_connected_route": {
+      "asked": 29,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_remote_replay": {
+      "asked": 29,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_remote_replay": {
+      "asked": 29,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_oriented_delivery": {
+      "asked": 29,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_indicated_jump": {
+      "asked": 29,
+      "offered": 2,
+      "refused": 0,
+      "tickets": 2,
+      "commands": 3,
+      "confirmed": 2,
+      "contradicted": 0,
+      "other": 1
+    },
+    "sic_learn_indicated_jump": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_highlighted_route": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_highlighted_route": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_follow_paired_passages_after_motion": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_frame_access": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_follow_observed_surface_change": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_reactive_motion": {
+      "asked": 45,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_measured_point_access": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_linked_motion": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_route_by_linked_groups": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_removable_support": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_removable_support": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_lit_route": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_route_from_exposure": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_nested_passage": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_connect_openings_after_observed_motion": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_link_openings": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_test_visible_opening_controls": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_labeled_sequence": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_apply_consensus_after_observed_submission": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_matching_slot_transfers": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_pattern_choice": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_follow_stable_reference": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_resolve_observed_ambiguity": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_reconcile_observed_fields": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_window_relation": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_layered_fit": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_layered_fit": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_remote_access": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_occurrence_from_feedback": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_slot_permutation": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_slot_permutation": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_surface_copy": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_copy_surface_after_observed_tool_effect": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_follow_observed_links": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_program_configuration": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_program_configuration": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_program_origin": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_program_origin": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_parallel_symbol_prefixes": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_sequence_edits": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_window_coverage": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_configure_observed_receiver_fields": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_port_pairing": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_connect_pieces_after_observed_motion": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_radial_connection": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_tile_rotation": {
+      "asked": 27,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_framed_reception": {
+      "asked": 27,
+      "offered": 3,
+      "refused": 0,
+      "tickets": 3,
+      "commands": 3,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 3
+    },
+    "sic_follow_observed_framed_transfer": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_ordered_replenishment": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_prepare_ordered_encounters": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_preview_placement": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_compose_measured_supports": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_metric_selection": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_follow_and_verify_visible_instruction": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_match_visible_example": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_facet_growth": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_facet_growth": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_trace_coverage": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_queued_placement": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_place_after_observed_queue_controls": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_gated_cascade": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_reuse_propagation": {
+      "asked": 24,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_compare_conditional_effects": {
+      "asked": 23,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_cursor_role_memory": {
+      "asked": 23,
+      "offered": 1,
+      "refused": 0,
+      "tickets": 1,
+      "commands": 1,
+      "confirmed": 1,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_contrast_controls": {
+      "asked": 20,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_field_isolation": {
+      "asked": 20,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_field_isolation": {
+      "asked": 20,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_cavity_access": {
+      "asked": 20,
+      "offered": 2,
+      "refused": 0,
+      "tickets": 2,
+      "commands": 2,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 2
+    },
+    "sic_learn_correspondence": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_gauge_effect": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_gauge_effect": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_verify_compartment_growth": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_grid_access": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_selected_access": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_probe_control_grid": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_compare_available_controls": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_repeated_cells": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_learn_visible_group_effects": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    },
+    "sic_measure_and_match": {
+      "asked": 18,
+      "offered": 0,
+      "refused": 0,
+      "tickets": 0,
+      "commands": 0,
+      "confirmed": 0,
+      "contradicted": 0,
+      "other": 0
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**I0 effectué. [I1 partiel et I2 actif](I1-I2.md). [I3 en service sur deux niveaux](I3.md). [Analyse du catalogue](CATALOGUE.md). I4 à I8 restent proposés.** Le résultat recherché est une décision utile, jouée, vérifiée et réutilisable dans une situation différente. La preuve de représentation des 443 contrats et les [mesures B271](../exhaustivite/base/suite/B271.md) restent des références pour la conception.
+**[I1B et I3B — mesure native et relais](I1B-I3B.md)** · [I0 à I2](I1-I2.md) · [I3](I3.md) · [Catalogue historique](CATALOGUE.md). I4 à I8 restent proposés. Le résultat recherché est une décision utile, jouée, vérifiée et réutilisable dans une situation différente. La preuve de représentation des 443 contrats et les [mesures B271](../exhaustivite/base/suite/B271.md) restent des références pour la conception.
 
 ## Ce qui existe réellement
 
