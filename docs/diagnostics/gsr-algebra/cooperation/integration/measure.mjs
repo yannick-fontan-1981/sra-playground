@@ -10,7 +10,10 @@ import { createDim3Backend } from '../../../../../src/games/dim3/backend.ts';
 import { createDim4Backend } from '../../../../../src/games/dim4/backend.ts';
 import { gridTracking, focus } from '../../../../../src/sic/algebra/grid-tracking.ts';
 import { gridPermanence } from '../../../../../src/sic/algebra/grid-permanence.ts';
-import { advance, confirms, readBoard } from '../../../../../src/sic/context-board.ts';
+import { beforeI3 } from './before-i3.mjs';
+const control = beforeI3();
+const { advance, confirms, readBoard } = await import('../../../../../src/sic/context-board.ts');
+control.deregister();
 
 // Replay winning receipts on a fresh campaign, including focus and blocked probes.
 // The test knows the public controls. The native player had to infer them.

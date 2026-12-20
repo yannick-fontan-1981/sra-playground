@@ -1,3 +1,4 @@
+import { readLinks, linkOpen, type Links } from './role-links.ts';
 import { atSite, planSupports, supportBindings, type Support } from './context-support.ts';
 import { permitted } from './context-material.ts';
 import { pushAssignment, pushDistances } from './push-assignment.ts';
@@ -7,6 +8,8 @@ import { findRelayPlan, relayAxes, type RelayModel, type RelayState } from './ob
 import { diagnoseAccess } from './access-diagnosis.ts';
 
 export type Delivery = {
+  links?: Links;
+  pulls?: number[];
   support?: Support;
   ground: Record<number, number>;
   covered: number[];
@@ -26,6 +29,23 @@ function glyph(q: number) {
   const corners = [0, q - 1, q * q - q, q * q - 1];
   const cross = [center - 1, center + 1, center - q, center + q];
   const diagonals = [center - q - 1, center - q + 1, center + q - 1, center + q + 1];
+  // Extended glyphs repeat the interior motif up to the outer border.
+  if (q > 5) {
+    const radius = q >> 1,
+      token = [center],
+      filled = [center];
+    cross.length = diagonals.length = 0;
+    for (let i = 0; i < q * q; i++) {
+      const x = Math.abs((i % q) - radius),
+        y = Math.abs(Math.floor(i / q) - radius);
+      if (x && x === y) token.push(i);
+      if (Math.max(x, y) >= radius) continue;
+      if (x && y) diagonals.push(i);
+      if (x + y && (!x || !y || x + y === radius)) cross.push(i);
+      if (x + y && Math.max(x, y) < radius - 1) filled.push(i);
+    }
+    return { center, corners, cross, token, diagonals, filled };
+  }
   return {
     center,
     corners,
@@ -218,6 +238,14 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
         ground[n] = key.floor;
       }
     }
+    const links = readLinks(
+      map,
+      q,
+      tip,
+      tokens.map((t) => t.floor),
+      cells,
+    );
+    if (links) for (const [site, floor] of links.ground) cells[site] = ground[site] = floor;
     const stamp = only([...stamps]);
     if (
       stamp === undefined ||
@@ -246,6 +274,7 @@ export function readDelivery(rows: NativeRows, pieces: Piece[], cursors: Piece[]
       delivery: {
         owner,
         ...(support ? { support } : {}),
+        ...(links ? { links } : {}),
         ground,
         sites: sites[owner]!,
         targets: sites,
@@ -272,13 +301,65 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
       actor = atSite(b, n),
       material = roles[targets.findIndex((s) => s.includes(n))]?.load,
       goal = roles[arrivals.find((i) => roles[i]!.goal === n) ?? -1];
-    if (actor >= 0) {
+    const links = b.delivery!.links;
+    const expanded = links && q > 5;
+    if (expanded && (links.plate === n || links.door === n) && roles.some((r) => r.load === color)) {
+      const mark = links.patterns[links.plate!]![q + 1]!;
+      if (
+        !p.every((v, i) => {
+          const x = i % q,
+            y = Math.floor(i / q),
+            depth = Math.min(x, y, q - 1 - x, q - 1 - y);
+          if (links.door === n ? depth === 0 : depth === 1) return v === mark;
+          return v === (roles[b.active]!.load === color && diagonals.includes(i) ? stamp : color);
+        })
+      )
+        return false;
+    } else if (actor >= 0) {
       const ink = roles[actor]!.ink;
+      if (expanded && roles.some((r) => r.load === color)) {
+        if (
+          !p.every((v, i) => {
+            const x = i % q,
+              y = Math.floor(i / q),
+              depth = Math.min(x, y, q - 1 - x, q - 1 - y);
+            if (corners.includes(i)) return v === (goal ? tip : color);
+            if (!depth) return v === (i === center - (q >> 1) && b.active === actor ? tip : ink);
+            return v === (depth > 1 && i !== center && roles[b.active]!.load === color ? stamp : color);
+          })
+        )
+          return false;
+        continue;
+      }
       const stacked = b.positions.flatMap((site, i) => (site === n && i !== actor ? [i] : []));
       if (stacked.length) {
         const lower = stacked[0]!,
           base = roles[lower]!.ink;
         if (!b.delivery!.support || stacked.length !== 1) return false;
+        if (expanded) {
+          if (
+            !p.every((v, i) => {
+              if (corners.includes(i)) return v === (material ?? color);
+              const x = i % q,
+                y = Math.floor(i / q),
+                depth = Math.min(x, y, q - 1 - x, q - 1 - y);
+              if (!depth) return v === (i === center - (q >> 1) && b.active === lower ? tip : base);
+              return (
+                v ===
+                (i === center && b.active === actor
+                  ? tip
+                  : depth === 1 &&
+                      diagonals.includes(i) &&
+                      (x === 1 || x === q - 2) &&
+                      (y === 1 || y === q - 2)
+                    ? stamp
+                    : ink)
+              );
+            })
+          )
+            return false;
+          continue;
+        }
         const ring = p.filter((_, i) => !corners.includes(i) && !filled.includes(i));
         if (
           !corners.every((i) => p[i] === (material ?? color)) ||
@@ -301,18 +382,35 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
                 ? goal.ink === ink
                   ? tip
                   : goal.ink
-                : (material ?? color)
+                : (material ?? (links?.door === n ? links.patterns[n]![0] : color))
               : i === center
                 ? focus
                 : ink),
         )
       )
         return false;
+    } else if (b.delivery!.links?.patterns[n] && color === b.delivery!.ground[n]) {
+      const links = b.delivery!.links!;
+      const expected = links.door === n && linkOpen(b, links) ? links.open! : links.patterns[n]!;
+      if (!expected.every((v, i) => p[i] === v)) return false;
     } else if (
       material !== undefined &&
       (color === (b.delivery!.support ? b.delivery!.ground[n] : floor) || color === material)
     ) {
-      if (!matches(p, material, color === material ? filled : cross, tip)) return false;
+      if (color === material && q > 5) {
+        if (
+          !p.every(
+            (v, i) =>
+              v ===
+              (filled.includes(i)
+                ? tip
+                : material === roles[b.active]!.load && diagonals.includes(i)
+                  ? stamp
+                  : material),
+          )
+        )
+          return false;
+      } else if (!matches(p, material, color === material ? filled : cross, tip)) return false;
     } else if (goal && color === goal.floor) {
       if (!matches(p, tip, token, goal.ink)) return false;
     } else if (color === roles[b.active]!.load) {
@@ -357,15 +455,29 @@ export function exposeGround(before: Board, expected: Board, rows: NativeRows): 
 
 const walkable = (b: Board, actor: number, n: number) => permitted(b.grid.roles[actor]!, b.cells[n]);
 export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | undefined {
-  const target = b.positions[actor]! + axis,
+  const links = b.delivery!.links;
+  const entry = b.positions[actor]! + axis;
+  if (links?.door === entry && !linkOpen(b, links)) return;
+  const target = links?.exits[entry] ?? entry,
     beyond = target + axis;
   const role = b.grid.roles[actor]!;
   const occupied = atSite(b, target);
-  if (atSite(b, b.positions[actor]!) !== actor) return;
+  if (
+    atSite(b, b.positions[actor]!) !== actor ||
+    (links && b.grid.roles.some((r) => r.load === b.cells[b.positions[actor]!]))
+  )
+    return;
   const positions = b.positions.slice();
   let cells = b.cells,
     delivery = b.delivery!;
-  if (occupied >= 0) {
+  if (delivery.pulls?.includes(actor)) {
+    if (!walkable(b, actor, target) || occupied >= 0 || cells[entry] === role.load) return;
+    const from = b.positions[actor]!,
+      behind = from - axis;
+    if (cells[behind] === role.load) {
+      cells = { ...cells, [behind]: delivery.ground[behind]!, [from]: role.load };
+    }
+  } else if (occupied >= 0 && (!links || cells[target] !== role.load)) {
     if (
       b.positions.filter((n) => n === target).length > 1 ||
       !delivery.support?.pairs.some(([rider, carrier]) => rider === actor && carrier === occupied)
@@ -376,12 +488,27 @@ export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | unde
       support: { ...delivery.support, above: [actor, ...delivery.support.above.filter((i) => i !== actor)] },
     };
   } else if (cells[target] === role.load) {
-    if (!walkable(b, actor, beyond) || positions.includes(beyond)) return;
+    if (links?.door === beyond && !linkOpen(b, links)) return;
+    const carrier = positions.indexOf(beyond);
+    if (
+      carrier >= 0
+        ? !links || !delivery.support?.pairs.some(([r, c]) => r === actor && c === carrier)
+        : !walkable(b, actor, beyond)
+    )
+      return;
     // Restore the material the load was standing on, even when it was
     // itself a movable object. Rendering the top layer cannot erase a peer.
     const layers = { ...delivery.layers };
     const source = layers[target] ?? [];
     const exposed = source.at(-1) ?? delivery.ground[target]!;
+    if (occupied >= 0 && delivery.support)
+      delivery = {
+        ...delivery,
+        support: {
+          ...delivery.support,
+          above: [actor, ...delivery.support.above.filter((i) => i !== actor)],
+        },
+      };
     if (source.length > 1) layers[target] = source.slice(0, -1);
     else delete layers[target];
     if (cells[beyond] !== delivery.ground[beyond])

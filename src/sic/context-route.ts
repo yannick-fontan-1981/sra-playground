@@ -5,6 +5,7 @@ import type {
   NativeProposal,
   NativeRows,
 } from '../logos-engine/v6-native-types.ts';
+import { observedContact } from './contact-library.ts';
 import { planStances } from './context-support.ts';
 import { pushable } from './context-material.ts';
 import { relayAxes } from './observed-relay-plan.ts';
@@ -35,6 +36,7 @@ export type RoleStudy = {
   stopped?: boolean;
   diagnosis?: AccessDiagnosis;
   stance?: { cost: number | undefined; expanded: number; contacts: number };
+  contact?: { actor: number; axis: number; mode?: 'push' | 'pull'; ref: string };
   blocked?: Record<string, number[]>;
 };
 type Step = { input: string; axis?: number; change?: boolean; probe?: boolean; push?: boolean };
@@ -69,7 +71,7 @@ export function admitRole(p: RoleProposal, i: number, rows: NativeRows, o: Nativ
     confirms(b, rows)
   );
 }
-export function readRole(p: RoleProposal, i: number, rows: NativeRows) {
+export function readRole(p: RoleProposal, i: number, rows: NativeRows, before?: NativeRows) {
   const b = pose(p, i),
     t = p.motions[i];
   if (!b || !t) return;
@@ -83,6 +85,25 @@ export function readRole(p: RoleProposal, i: number, rows: NativeRows) {
       }
     }
     if (expected && confirms(expected, rows)) return { board: expected, axis: t.axis };
+    return;
+  }
+  if (b.delivery?.links && before) {
+    const observation = observedContact(b, before, rows);
+    if (observation) {
+      const { contact, board } = observation;
+      const axis = contact.axis;
+      if (!relayAxes.some((d) => d === axis)) return;
+      const moved = advance(board, { actor: board.active, axis });
+      if (moved && confirms(moved, rows)) return { board: moved, axis, contact };
+      return;
+    }
+    if (!confirms(b, rows)) return;
+    // A blocked command cannot disambiguate the two contact laws.
+    const rival = { ...b, delivery: { ...b.delivery, pulls: [b.active] } };
+    const blocked = relayAxes.filter((axis) =>
+      [b, rival].some((s) => !advance(s, { actor: b.active, axis })),
+    );
+    if (blocked.length) return { board: b, axis: undefined, blocked };
     return;
   }
   const outcomes = relayAxes.flatMap((axis) => {
@@ -104,10 +125,11 @@ export function recordRole(
   after: NativeObservation,
   rows: NativeRows,
   previous?: RoleStudy,
+  before?: NativeRows,
 ) {
   const study = i === 0 ? p.contextual : previous;
   const t = p.motions[i]!;
-  const result = readRole(p, i, rows);
+  const result = readRole(p, i, rows, before);
   if (
     !study ||
     !result ||
@@ -142,6 +164,16 @@ export function recordRole(
     ...study,
     controls,
     ...(blocked ? { blocked } : {}),
+    ...('contact' in result && result.contact
+      ? {
+          contact: {
+            actor: result.contact.actor,
+            axis: result.contact.axis,
+            ...(result.contact.mode ? { mode: result.contact.mode } : {}),
+            ref: after.observation_ref,
+          },
+        }
+      : {}),
     board: result.board,
     ref: after.observation_ref,
     path,
@@ -195,18 +227,28 @@ export async function proposeRole(
   }
   if (study.stopped || study.ref !== ref || !confirms(study.board, rows)) return null;
   let b = study.board;
-  const ordinary = !study.path.length && b.delivery ? await planDelivery(b, execution) : undefined;
-  const alternate = ordinary && !ordinary.steps?.length && b.delivery?.support
-    ? await planStances(b, advance, execution)
-    : undefined;
+  const probes = directions.filter((d) => !study!.controls[d]);
+  const untested = probes.filter((d) => !study!.blocked?.[d]);
+  const testing = b.delivery?.links && untested.length && (study.proofs.length || study.selected);
+  const ordinary =
+    !testing && !study.path.length && b.delivery ? await planDelivery(b, execution) : undefined;
+  const alternate =
+    ordinary && !ordinary.steps?.length && b.delivery?.support
+      ? await planStances(b, advance, execution)
+      : undefined;
   const delivery = alternate ?? ordinary;
-  const path = study.path.length ? study.path : delivery ? delivery.steps : await connectRoles(b, execution);
+  const path = testing
+    ? []
+    : study.path.length
+      ? study.path
+      : delivery
+        ? (delivery.steps ?? [])
+        : ((await connectRoles(b, execution)) ?? []);
   if (delivery) {
     const { stance: priorStance, ...current } = study;
     study = { ...current, diagnosis: delivery.diagnosis, ...(alternate ? { stance: alternate.stance } : {}) };
   }
-  if (!path?.length || execution?.signal?.aborted) return null;
-  const probes = directions.filter((d) => !study!.controls[d]);
+  if ((!path.length && !(b.delivery?.links && untested.length)) || execution?.signal?.aborted) return null;
   const width = b.positions.length;
   const changes = path.reduce(
     (n, s, i) => n + ((s.actor - (path[i - 1]?.actor ?? b.active) + width) % width),
@@ -214,8 +256,10 @@ export async function proposeRole(
   );
   if (path.length + changes + probes.length > remaining) return null;
   const motions: Step[] = [];
-  const untested = probes.filter((d) => !study!.blocked?.[d]);
-  if (untested.length) motions.push({ input: untested[0]!, probe: true });
+  // Do not move an uncalibrated actor across a potentially irreversible
+  // contact when the verified preparation starts with another actor.
+  const switchFirst = b.delivery?.links && path.length && path[0]!.actor !== b.active;
+  if (untested.length && !switchFirst) motions.push({ input: untested[0]!, probe: true });
   else if (path[0]!.actor !== b.active) {
     // A validated cycle can cross intermediate actors. Never predict
     // through an unmeasured edge. The native guard checks each focus.

@@ -487,7 +487,9 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       decide = await registry.registerProgram(chooseLanding, {}, await landingModule());
     },
     async proposeInSubquestion(_group, question, observation, rows, _inputs, remaining, execution) {
-      if (question !== continueBoundRoles || !roleTransfer) return null;
+      const committed = role?.board.delivery?.links && role.path.length && !role.stopped &&
+        role.epoch === observation.level_epoch && role.ref === observation.observation_ref;
+      if (question !== continueBoundRoles || (!roleTransfer && !committed)) return null;
       // The controls have receipts, but the scene and plan still have to
       // bind to the current public observation. Unknown cases pass through.
       const next = await proposeRole(verifyCoupledRouteId, decide, role, observation, rows, remaining, execution, roleTransfer);
@@ -684,7 +686,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (contextual(proposal)) {
-        const outcome = before.level_epoch === after.level_epoch && readRole(proposal, index, second);
+        const outcome = before.level_epoch === after.level_epoch && readRole(proposal, index, second, first);
         const matched = !!outcome;
         return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
           reason: !outcome ? 'contextual_prediction_refuted' : 'blocked' in outcome ? 'observed_contextual_obstruction'
@@ -729,7 +731,7 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       if (contextual(proposal)) {
         const aligned = proposal.motions[index]?.input === command.action_ref;
         role = !aligned ? { ...proposal.contextual, stopped: true }
-          : won ? undefined : recordRole(proposal, index, before, after, second, role);
+          : won ? undefined : recordRole(proposal, index, before, after, second, role, first);
         if (won || role?.stopped) roleTransfer = won && aligned ? retainControls(proposal.contextual) : undefined;
         return { events: [] };
       }

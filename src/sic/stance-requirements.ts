@@ -57,7 +57,7 @@ export function stanceExpansion(initial: Board, advance: Step) {
             const support = needs.some(({ values: v }) => v.carrier === actor && v.surface === b.cells[site] &&
               relayAxes.some(d => permitted(roles[Number(v.rider)]!, b.cells[site + d]) ||
                 b.cells[site + d] === roles[Number(v.rider)]!.load));
-            if (!goal && !support) continue;
+            if (!goal && !support && b.delivery?.links?.plate !== site) continue;
           }
           yield { after, command, cost: gap + command.length };
         }

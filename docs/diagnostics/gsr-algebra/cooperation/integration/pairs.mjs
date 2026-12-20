@@ -1,6 +1,7 @@
 // I1/I2. Même transport public et superviseur que universal/paired-native.mjs.
 // L'enfant ne connaît ni le nom du donneur ni les commandes de l'autre bras.
 import assert from 'node:assert/strict';
+import { beforeI3 } from './before-i3.mjs';
 import { registerHooks } from 'node:module';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
@@ -30,7 +31,9 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
   const runner='scripts/check-sic-chronological.mjs',route='sic/context-route.ts';
   patch(runner,'const game=request=>games.dispatch(request);','const game=globalThis.gsaGame;');
   patch(runner,'const previous=board;','globalThis.gsaTicket(plan);const previous=board;');
-  if(arm==='withdraw')patch(route,'const alternate = ordinary &&','const alternate = false && ordinary &&');
+  if(arm==='before-i3')beforeI3();
+  if(arm==='no-revision')patch('sic/contact-library.ts','if (!b.delivery || !contact.mode)', 'if (true || !b.delivery || !contact.mode)');
+  if(arm==='withdraw')patch(route,'ordinary && !ordinary.steps?.length','false && ordinary && !ordinary.steps?.length');
   if(arm==='only'){
     patch(route,'? await planDelivery(b, execution) : undefined;', '? {} : undefined;');
     patch(route,'!ordinary.steps?.length && b.delivery?.support','!ordinary.steps?.length && b.delivery');
@@ -43,7 +46,7 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
     globalThis.gsaProof({stage:'record',ref:before.observation_ref,after:after.observation_ref,
       action:command.action_ref,aligned,win:won,stopped:!!role?.stopped,
       method:proposal.contextual.stance?'stance':'ordinary',index,
-      motion:proposal.motions[index]});
+      contact:role?.contact?.ref===after.observation_ref?role.contact:undefined,linked:!!proposal.contextual.board.delivery?.links,motion:proposal.motions[index]});
     if (won || role?.stopped) roleTransfer`);
 } else if(import.meta.main) {
   const [code,out,list='active,withdraw',target='1']=process.argv.slice(2);
@@ -77,7 +80,7 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
   const arms={};
   process.execArgv.push('--import',import.meta.url);
   for(const name of list.split(',')){
-    assert(['active','withdraw','only','no-support'].includes(name));
+    assert(['active','withdraw','only','no-support','before-i3','no-revision'].includes(name));
     log=[];events=[];process.env.GSA_ARM=name;
     const r=await superviseSicReplay(resolve('scripts/check-sic-chronological.mjs'),
       [code,target,out+'.'+name,'1','sic'],code);
@@ -101,7 +104,7 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
       previous=e.at;
     }
     const result={reason:r.reason,levels:r.levels,actions:r.actions,authority:r.authority,
-      budget:level.budget,stats:r.levelStats.map(({level,actions,won,prefixHash})=>({level,actions,won,prefixHash})),
+      ms:level.ms,budget:level.budget,stats:r.levelStats.map(({level,actions,won,prefixHash})=>({level,actions,won,prefixHash})),
       records:record.length,stance:record.filter(x=>x.method==='stance').length,stops:record.filter(x=>x.stopped).length};
     console.log(code,name,JSON.stringify(result));
     arms[name]={...result,log,events};
