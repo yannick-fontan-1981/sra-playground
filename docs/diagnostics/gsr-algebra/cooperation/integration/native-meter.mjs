@@ -212,6 +212,10 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
             anchor,
             'createNativeV6Runtime({common,strategy},{recovery,gsaMode:' +
               JSON.stringify(i3b || arm === 'base' ? 'active' : arm) +
+              (process.env.GSA_GOAL === '1'
+                ? ',gsaTransfer:' +
+                  JSON.stringify({ steer: arm === 'active', fold: Number(process.env.GSA_FOLD) })
+                : '') +
               '})',
           );
         }
@@ -223,13 +227,15 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
           const flag = "routing: Routing = 'active'";
           if (s.split(flag).length !== 2) throw Error(flag);
           const mode =
-            arm === 'base'
-              ? 'off'
-              : arm === 'observe'
-                ? process.env.GSA_ADMISSION === '1'
-                  ? 'advisory'
-                  : 'shadow'
-                : 'active';
+            process.env.GSA_GOAL === '1'
+              ? 'active'
+              : arm === 'base'
+                ? 'off'
+                : arm === 'observe'
+                  ? process.env.GSA_ADMISSION === '1'
+                    ? 'advisory'
+                    : 'shadow'
+                  : 'active';
           s = s.replace(flag, "routing: Routing = '" + mode + "'");
         } else if (arm === 'base') {
           const flag = 'composed = true';

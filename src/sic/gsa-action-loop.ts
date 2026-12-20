@@ -1,3 +1,4 @@
+import { goalMemory, type GoalVote } from './gsa-goal.ts';
 import { preserve, alternative as probeRule } from './gsa-principles.ts';
 import { routedFeedback, suggest, type Routing } from './gsa-native-router.ts';
 import { feedback, forecast as predictModels, prove, agreement } from './gsa-native-library.ts';
@@ -22,6 +23,8 @@ type Options = {
   fallback?: boolean;
   admission?: { principles: string[]; rejected: number };
   route?: ReturnType<typeof suggest>;
+  analogy?: GoalVote['original'];
+  goal?: GoalVote & { active: boolean; rejected: number };
 };
 type Pending = {
   forecast: ForecastSet;
@@ -45,7 +48,17 @@ export class GsaActionLoop {
 
   private readonly composed: boolean;
   private readonly routing: Routing;
-  constructor(mode: Exclude<LoopMode, 'off'>, composed = true, routing: Routing = 'active') {
+  private readonly goal: ReturnType<typeof goalMemory>;
+  private readonly steer: boolean;
+  constructor(
+    mode: Exclude<LoopMode, 'off'>,
+    composed = true,
+    routing: Routing = 'active',
+    steer = true,
+    fold?: number,
+  ) {
+    this.goal = goalMemory(fold);
+    this.steer = steer;
     this.routing = composed ? routing : 'off';
     this.composed = composed;
     this.mode = mode;
@@ -56,6 +69,7 @@ export class GsaActionLoop {
     if (generation !== this.generation) {
       this.contexts.clear();
       this.recent.clear();
+      this.goal.reset();
       this.choice = undefined;
       this.generation = generation;
     }
@@ -96,6 +110,7 @@ export class GsaActionLoop {
     inputs: readonly T[],
     recovery: number,
     planned: readonly NativeCommand[],
+    committed = false,
   ): readonly T[] {
     this.scope(o, recovery);
     const source = o.observation_ref,
@@ -103,7 +118,14 @@ export class GsaActionLoop {
     this.choice = { source, status: 'insufficient' };
     // Intervene only on the actual isolated command. A repeated but unused
     // input is not a reason to hide it from a longer native construction.
-    if (!local || inputs.length < 2 || planned.length !== 1) return inputs;
+    if (!local || inputs.length < 2 || planned.length !== 1 || committed) return inputs;
+    if (this.routing === 'active' && this.mode === 'active') {
+      const vote = this.goal.vote(inputs, key(planned[0]!), local, this.recent);
+      if (vote) {
+        this.choice.goal = { ...vote, active: this.steer, rejected: 0 };
+        if (this.steer) return inputs.filter((x) => key(x) === vote.proposed.command);
+      }
+    }
     for (const [action, c] of local) {
       if (
         key(planned[0]!) !== action ||
@@ -152,6 +174,7 @@ export class GsaActionLoop {
       const alternative = this.predict(o, peer);
       if (!alternative.contrast) continue;
       this.choice = {
+        ...(this.choice.goal ? { goal: this.choice.goal } : {}),
         source,
         status: 'contrast',
         expected: best.score >= 2 ? 'change' : 'probe',
@@ -190,6 +213,17 @@ export class GsaActionLoop {
   deferRestored(source: string, actions: readonly NativeCommand[], committed = false) {
     const c = this.choice;
     if (
+      c?.goal?.active &&
+      !c.fallback &&
+      source === c.source &&
+      actions.length === 1 &&
+      !committed &&
+      key(actions[0]!) !== c.goal.proposed.command
+    ) {
+      c.goal.rejected++;
+      return true;
+    }
+    if (
       !c?.admission ||
       !c.route ||
       c.fallback ||
@@ -215,6 +249,10 @@ export class GsaActionLoop {
     const transfer = this.recent.get(input);
     const forecast = this.predict(o, input);
     const choice = this.choice?.source === source ? this.choice : { source, status: 'insufficient' as const };
+    if (this.routing === 'active' && index === 0 && !input.includes(':')) {
+      const prediction = this.goal.estimate(input, this.contexts.get(state(o)) ?? new Map(), this.recent);
+      if (prediction?.conflict) choice.analogy = prediction;
+    }
     this.pending = {
       forecast,
       ticket,
@@ -279,6 +317,7 @@ export class GsaActionLoop {
       local.set(input, { visits: (c?.visits ?? 0) + 1, last: sample, earlier: c?.last, exception });
       this.contexts.set(source, local);
       this.recent.set(input, sample);
+      this.goal.observe(input, sample);
     }
     return {
       mode: this.mode,

@@ -347,7 +347,7 @@ export interface NativeFeedbackFamily extends NativeFamily {
     frames?: readonly NativeRows[]): Promise<NativeRecordResult>;
 }
 export interface NativeV6RuntimeConfiguration {
-  gsaMode?: LoopMode;
+  gsaMode?: LoopMode; gsaTransfer?: {steer:boolean;fold:number};
   relationMode?: RelationMode;
   sourceDigest: string; families: readonly NativeFamily[]; maxPointOccurrences: number; now?: () => number;
   /** Source DRM groups retain their order even while some implementations are pending. */
@@ -468,7 +468,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       || new Set(configuration.families.map(f => f.id)).size !== configuration.families.length
       || configuration.families.some(f => typeof f.restore !== 'function')) throw new TypeError('A native implementation identity and distinct state-restorable families are required');
     this.sourceDigest = configuration.sourceDigest;
-    if (configuration.gsaMode && configuration.gsaMode !== 'off') this.gsaLoop = new GsaActionLoop(configuration.gsaMode);
+    if (configuration.gsaMode && configuration.gsaMode !== 'off') this.gsaLoop = new GsaActionLoop(configuration.gsaMode,true,undefined,configuration.gsaTransfer?.steer,configuration.gsaTransfer?.fold);
     if (configuration.relationMode) this.relations = new RelationEngine(configuration.relationMode);
     this.callerStrategy = configuration.callerStrategy ? structuredClone(configuration.callerStrategy) : undefined;
     this.sicFrontier = configuration.sicFrontier;
@@ -698,7 +698,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     // Keep multi-step commitments intact. A counterproposal competes only
     // with an isolated action for which SIC actually requested admission.
     const planned = selected?.proposal.status === 'proposed' ? selected.proposal.actions : [];
-    const preferred = this.gsaLoop?.propose(observation, inputs, this.recoveryCount, planned) ?? inputs;
+    const preferred = this.gsaLoop?.propose(observation, inputs, this.recoveryCount, planned, !!selected?.proposal.prepared_control_continuation) ?? inputs;
     if (preferred !== inputs) {
       this.restoreFamilies();
       this.authority?.restore();
@@ -3091,7 +3091,7 @@ export async function loadNativeV6Declarations(): Promise<NativeV6Declarations> 
 }
 /** Identifies native declarations/version, not a Python runtime or source binary. */
 export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
-  options: { gsaMode?: LoopMode; now?: () => number; recovery?: import('../sic/active-recovery.ts').RecoveryPack; coherenceEvidence?: import('../sic/expected-coherence.ts').EvidenceMask; reviseLinkedSource?: boolean } = {}): Promise<NativeV6Runtime> {
+  options: { gsaMode?: LoopMode; gsaTransfer?: {steer:boolean;fold:number}; now?: () => number; recovery?: import('../sic/active-recovery.ts').RecoveryPack; coherenceEvidence?: import('../sic/expected-coherence.ts').EvidenceMask; reviseLinkedSource?: boolean } = {}): Promise<NativeV6Runtime> {
   const recovery = compileRecoveryPack(options.recovery);
   const loaded = declarations ?? await loadNativeV6Declarations();
   const symmetry = loaded.strategy.declarations[0]?.configuration.regular_field_correspondence;
@@ -3109,7 +3109,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const routeIntervention = createSicObservedRouteIntervention();
     const transportContacts = createTransportContactFamilies();
     const gsaMode = options.gsaMode ?? (withdrawPrimaryFamily ? 'off' : 'active');
-    const manifest = { implementation: NATIVE_V6_IMPLEMENTATION, solver: 'sic', gsaMode, revision: withdrawPrimaryFamily ? 250 : 287, coherenceEvidence: options.coherenceEvidence ?? 'all', reviseLinkedSource: options.reviseLinkedSource ?? true,
+    const manifest = { implementation: NATIVE_V6_IMPLEMENTATION, solver: 'sic', gsaMode, gsaTransfer:options.gsaTransfer, revision: withdrawPrimaryFamily ? 250 : 288, coherenceEvidence: options.coherenceEvidence ?? 'all', reviseLinkedSource: options.reviseLinkedSource ?? true,
       groups, symmetry, policy, sequence, support, recovery, compositionPrior, preparationReturns, sourceFieldRelations };
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(manifest)));
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
@@ -3131,7 +3131,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
       createSicOrderedReplenishment(), createSicOrderedReplenishment(learnOrderedReplenishmentId, true), createSicVerifyPreviewPlacement(), createSicVerifyPreviewPlacement(learnPreviewPlacementId), createSicSymbolContribution(), createSicVerifyMarkedLattice(), createSicVerifyMarkedLattice(learnMarkedLatticeId),
       createSicQueuedPlacement(), createSicQueuedPlacement(learnQueuedPlacementId), createSicLegendRecolor(), createSicLegendRecolor(matchExampleId), createSicVerifyPatternChoice(), createSicFacetGrowth(), createSicFacetGrowth(learnFacetGrowthId, true), createSicChartRoute(), createSicChartRoute(learnChartRouteId), createSicVerifyReferencePlacement(), createSicVerifyReferencePlacement(learnReferencePlacementId, true), createSicCarryToFrame(), createSicCarryToFrame(learnCarryToFrameId), createSicPortPairing(), createSicPortPairing(learnPortPairingId), createSicFollowStableReference(), createSicVerifySequenceEdits(), createSicDisplayCoupling(), createSicContrastControls(), createSicFieldIsolation(), createSicFieldIsolation(learnFieldIsolationId), createSicDirectionalReception(), createSicDirectionalReception(learnDirectionalReceptionId, true), createSicWindowCoverage(), createSicWindowCoverage(learnWindowCoverageId), createSicVerifyPanelConfiguration(), createSicVerifyCrossingRows(), createSicVerifyCrossingRows(learnCrossingRowsId, true), createSicVerifyTraceCoverage(), createSicRadialConnection(), createSicRadialConnection(learnRadialConnectionId), createSicVerifyCaptureRoute(), createSicVerifyCaptureRoute(learnCaptureRouteId), createSicVerifyBranchAlignment(), createSicVerifyBranchAlignment(learnBranchAlignmentId), createSicVerifyOrderedFeedback(), createSicCatalogueComparison(), createSicCatalogueComparison(revealedExampleId), createSicReceptionAccess(), createSicVerifyMarkerPlacement(), createSicFramedReception(), createSicFramedReception(learnFramedReceptionId), createSicWindowRelation(), createSicWindowRelation(learnWindowRelationId), createSicAnimationContact(), createSicAnimationContact(learnAnimationContactId, true), createSicReflectedPlacement(), createSicReflectedPlacement(coordinateObservedMotionId), createSicMaterialAssembly(), createSicMaterialAssembly(learnMaterialAssemblyId), createSicTranslateCoupledPieces(), createSicVerifyCoupledRoute(), createSicVerifyConnectedRoute(), createSicVerifyConnectedRoute(learnConnectedRouteId), createSicVerifyInventoryTransfer(), createSicVerifyInventoryTransfer(learnInventoryTransferId), createSicVerifyRemoteReplay(), createSicVerifyRemoteReplay(learnRemoteReplayId), createSicVerifyOrientedDelivery(), createSicVerifyOrientedDelivery(learnOrientedDeliveryId), createSicIndicatedJump(), createSicIndicatedJump(learnIndicatedJumpId), createSicHighlightedRoute(), createSicHighlightedRoute(learnHighlightedRouteId), createSicPairedPassage(), createSicPairedPassage(learnPairedPassageId, true), createSicVerifyFrameContact(), createSicVerifyFrameContact(learnFrameAccessId, true), createSicSwitchedSurface(), createSicSwitchedSurface(learnSwitchedSurfaceId, true), createSicVerifyGaugeEffect(), createSicVerifyGaugeEffect(learnGaugeEffectId), createSicCoupledGaugeRoute(), createSicVerifyReactiveMotion(), createSicVerifyReactiveMotion(learnReactiveMotionId), createSicVerifyChannelAccess(), createSicVerifyCompartmentGrowth(), createSicVerifyPointAccess(), createSicMergeForDemand(), createSicVerifyLinkedMotion(), createSicLinkedGroupRoute(), createSicVerifyRemovableSupport(), createSicVerifyRemovableSupport(learnRemovableSupportId), createSicProtectGravityRoute(), createSicGatedCascade(), createSicGatedCascade(learnCascadeId), createSicLayeredFit(), createSicLayeredFit(learnLayeredFitId), createSicLitRoute(), createSicLitRoute(learnLitRouteId), createSicPivotCargo(), createSicPivotCargo(learnPivotCargoId, true), createSicMoveMaskedPieces(), createSicNestedPassage(), createSicNestedPassage(learnNestedPassageId), createSicLinkOpenings(), createSicLinkOpenings(learnLinkOpeningsId), createSicReproduceCue(), createSicReproduceCue(learnAnimatedCueId, true), createSicNavigateRevealedGrid(), createSicArrangeTurnPosts(), createSicArrangeTurnPosts(learnTurnPostsId), createSicCavityAccess(), createSicLearnCorrespondence(), createSicLearnCorrespondence(learnRepeatedCellsId), createSicCompareAvailableControls(), createSicPublicInputExploration(true), createSicRecheckDirectionalControls(), createSicTrialRepeatedLinearControls(), createSicContrastControls(contrastProbeId),
     ],
-      authorityPolicy: loaded.common, familyAgenda: 'active', withdrawPrimaryFamily, relationMode: recovery.relationMode, gsaMode,
+      authorityPolicy: loaded.common, familyAgenda: 'active', withdrawPrimaryFamily, relationMode: recovery.relationMode, gsaMode, gsaTransfer:options.gsaTransfer,
       informationPreference: recovery.informationPreference,
       adaptiveReasoning: true, maxPointOccurrences: loaded.common.input_domain.max_point_occurrences,
       ...(options.now ? { now: options.now } : {}) });

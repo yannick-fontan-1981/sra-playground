@@ -37,6 +37,8 @@ const modules = readdirSync('src/sic/algebra')
   .sort();
 assert.equal(modules.length, 57);
 const [arm, key, root, limit = 'auto', remove] = process.argv.slice(2);
+const goalFold =
+  process.env.GSA_GOAL === '1' ? json(new URL('./I9-training.json', import.meta.url)).index : null;
 const i3b = process.env.GSA_ROUTING === '1';
 const i3 = process.env.GSA_I3 === '1';
 const i2 = ['active', 'observe', 'off', 'plan-i2'].includes(arm) || (i3 && arm === 'base');
@@ -66,9 +68,11 @@ if (i2 && arm === 'plan-i2') {
       batches.flatMap((b) =>
         (i3b
           ? process.env.GSA_ADMISSION === '1'
-            ? process.env.GSA_RELAY_ONLY === '1'
-              ? ['relay']
-              : ['active', 'observe', 'relay']
+            ? goalFold
+              ? ['active', 'observe']
+              : process.env.GSA_RELAY_ONLY === '1'
+                ? ['relay']
+                : ['active', 'observe', 'relay']
             : ['active', 'observe', 'base']
           : i3
             ? ['active', 'observe', 'off', 'base']
@@ -106,6 +110,8 @@ for (const game of selected) {
     const env = {
       ...process.env,
       I1_ARM: arm,
+      ...(goalFold ? { GSA_FOLD: String(goalFold[code]) } : {}),
+
       I1_SEED: String(seed),
       SIC_REPLAY_REFERENCES: i2 ? deliveryReferences(code) : officialReferences,
       GSA_REMOVE_OFFER: remove ?? '',
@@ -131,6 +137,7 @@ for (const game of selected) {
     const meta = {
       source,
       arm,
+      ...(goalFold ? { fold: goalFold[code] } : {}),
       seed,
       code,
       limit,
