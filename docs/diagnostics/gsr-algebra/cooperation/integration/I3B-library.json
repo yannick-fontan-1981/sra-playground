@@ -1,0 +1,7243 @@
+{
+  "summary": {
+    "capabilities": 443,
+    "shared": 163,
+    "methods": 293,
+    "formulas": 47,
+    "modules": 57,
+    "judges": 122,
+    "unitTests": 235,
+    "libraryTests": 11,
+    "ledgerTests": 18
+  },
+  "sha256": "3b37fa7f2dfca8233b3eccd1ffe9b97024b8f742f330c5f43ff78ebd9750d346",
+  "modules": {
+    "alternatives": [
+      "forecastAlternatives",
+      "reviewAlternatives"
+    ],
+    "analogy": [
+      "abstractEpisode",
+      "combine",
+      "encode",
+      "groups",
+      "probeByAnalogy",
+      "relationalMemory",
+      "role"
+    ],
+    "applicability": [
+      "applyApplicability",
+      "guards",
+      "learnApplicability",
+      "matches",
+      "unanimous"
+    ],
+    "behavior": [
+      "close",
+      "counterexample",
+      "discoverBehavior",
+      "halt",
+      "key",
+      "metrics",
+      "observe",
+      "row",
+      "separate",
+      "simulate",
+      "spend"
+    ],
+    "binary": [
+      "solveParity"
+    ],
+    "case-plan": [
+      "ground",
+      "key",
+      "observed",
+      "rememberChanges",
+      "symbol"
+    ],
+    "causal-contribution": [
+      "agenda",
+      "contributions",
+      "jointObjective",
+      "prefer"
+    ],
+    "causal-model": [
+      "accepts",
+      "worlds"
+    ],
+    "coherence-operations": [
+      "coherenceOperations",
+      "instantiate"
+    ],
+    "conditions": [
+      "accessConditions.effects",
+      "induce",
+      "predict"
+    ],
+    "contact-fields": [
+      "contactFields"
+    ],
+    "context": [
+      "linkContext",
+      "seen",
+      "temporalFields"
+    ],
+    "contingent": [
+      "contingentPlan",
+      "search"
+    ],
+    "continuation": [
+      "proposeContinuation",
+      "validateContinuation"
+    ],
+    "contrasts": [
+      "compare",
+      "contrasts",
+      "recordTrial",
+      "restrict"
+    ],
+    "decomposition": [
+      "decompose",
+      "expand",
+      "goal",
+      "holds",
+      "interchangeable",
+      "key",
+      "rank",
+      "visible"
+    ],
+    "discovery": [
+      "assess",
+      "choices",
+      "diversity",
+      "effects",
+      "forecast",
+      "infer",
+      "investigate",
+      "key",
+      "project",
+      "solveChallenge",
+      "verifiedTrial"
+    ],
+    "displacement": [
+      "inferDisplacement",
+      "observeContinuation",
+      "projectDisplacement",
+      "recallContinuation",
+      "sameImage",
+      "slide"
+    ],
+    "episodes": [
+      "episodes",
+      "keys",
+      "matches",
+      "prefix"
+    ],
+    "event-clocks": [
+      "achieved",
+      "advanceClock",
+      "available",
+      "inferClocks",
+      "key",
+      "names",
+      "observePulse",
+      "planPulse",
+      "predictPulse",
+      "project",
+      "report",
+      "ticks",
+      "transition"
+    ],
+    "exact": [
+      "at",
+      "certifySum",
+      "crossing",
+      "difference",
+      "divide",
+      "grade",
+      "minus",
+      "normal",
+      "plus",
+      "quotient",
+      "ratio",
+      "simplifyRatio",
+      "times",
+      "valueAt"
+    ],
+    "exceptions": [
+      "decide",
+      "learnExceptions",
+      "selectProcedure"
+    ],
+    "experiment": [
+      "chooseExperiment",
+      "projectConditions",
+      "reviewExperiment"
+    ],
+    "factoring": [
+      "factorHistories",
+      "local",
+      "predict"
+    ],
+    "field-memory": [
+      "forecast",
+      "learnField",
+      "predict",
+      "sampleField"
+    ],
+    "finite": [
+      "assign",
+      "check",
+      "diagnoseConstraints",
+      "distinct",
+      "modelsOf",
+      "product",
+      "search",
+      "spend",
+      "weight"
+    ],
+    "formula": [
+      "atom",
+      "conjunction",
+      "disjunction",
+      "evaluateFormula",
+      "group",
+      "parseFormula",
+      "take"
+    ],
+    "goal-continuations": [
+      "goalContinuation",
+      "missing",
+      "options"
+    ],
+    "grid-permanence": [
+      "begin",
+      "centre",
+      "compatible",
+      "detail",
+      "discontinuous",
+      "focus",
+      "gridPermanence",
+      "length",
+      "link",
+      "local",
+      "locate",
+      "motionExamples",
+      "reset"
+    ],
+    "grid-tracking": [
+      "contains",
+      "dx",
+      "dy",
+      "focus",
+      "forcedPairs",
+      "gridTracking",
+      "groups",
+      "locate",
+      "marked",
+      "reset"
+    ],
+    "hidden-states": [
+      "advanceBelief"
+    ],
+    "induction": [
+      "accepts",
+      "deficits",
+      "edge",
+      "inferObjectives",
+      "learnReachability"
+    ],
+    "inference": [
+      "add",
+      "all",
+      "bounded",
+      "database",
+      "fact",
+      "infer",
+      "matches",
+      "no",
+      "quantify",
+      "read",
+      "signature",
+      "strata",
+      "subset",
+      "supports",
+      "truth",
+      "unique",
+      "validate",
+      "variables",
+      "witnesses",
+      "yes"
+    ],
+    "inquiry": [
+      "accept",
+      "achieved",
+      "available",
+      "distinguish",
+      "inquire",
+      "key",
+      "legal",
+      "project"
+    ],
+    "method-effect": [
+      "arm",
+      "avg",
+      "credit",
+      "mean",
+      "methodEffects",
+      "sign"
+    ],
+    "method-memory": [
+      "methodMemory"
+    ],
+    "order-memory": [
+      "chooseOrder",
+      "compareEffects",
+      "evidence",
+      "key",
+      "lookup",
+      "orderMemory",
+      "shape"
+    ],
+    "parts": [
+      "ancestry",
+      "convert",
+      "owners"
+    ],
+    "perspective": [
+      "believes",
+      "key",
+      "strategies",
+      "updateViews"
+    ],
+    "placement-recall": [
+      "placementFacts",
+      "placementRecall",
+      "prefersAssignment",
+      "structured"
+    ],
+    "point-procedures": [
+      "applyPoints",
+      "checkPoints",
+      "coefficients",
+      "evaluate",
+      "learnPoints",
+      "trees"
+    ],
+    "precedence": [
+      "precedence"
+    ],
+    "procedures": [
+      "forecastPlan",
+      "runForecast"
+    ],
+    "regression": [
+      "backwardPlan",
+      "regress"
+    ],
+    "relational-concept": [
+      "agrees",
+      "inventRelation",
+      "relations"
+    ],
+    "relations": [
+      "checkBudget",
+      "columns",
+      "distinct",
+      "groupBy",
+      "join",
+      "project",
+      "row",
+      "select"
+    ],
+    "residual": [
+      "arrival",
+      "directed",
+      "fires",
+      "learnResidual",
+      "matches",
+      "offsets",
+      "patches",
+      "plus",
+      "position",
+      "predict",
+      "same",
+      "shifted",
+      "signature"
+    ],
+    "revision": [
+      "arbitrate",
+      "revise"
+    ],
+    "risk": [
+      "condition",
+      "dot",
+      "mean",
+      "repeatTest",
+      "risk",
+      "scorePredictions",
+      "sum",
+      "valid"
+    ],
+    "schema-recall": [
+      "premises",
+      "schemaRecall"
+    ],
+    "sequence": [
+      "achieved",
+      "after",
+      "agrees",
+      "assessSequence",
+      "available",
+      "key",
+      "measure",
+      "nextExperiment",
+      "possible",
+      "project"
+    ],
+    "terms": [
+      "bind",
+      "fields",
+      "instantiate",
+      "scalar",
+      "variableName"
+    ],
+    "theory": [
+      "byCases",
+      "common",
+      "conflicts",
+      "revise",
+      "union",
+      "variant"
+    ],
+    "timeline": [
+      "and",
+      "due",
+      "holds",
+      "monitor",
+      "or",
+      "relativeTime"
+    ],
+    "transition": [
+      "projectTransition",
+      "session"
+    ],
+    "transitions": [
+      "compareState",
+      "compose",
+      "finish",
+      "reviewStep"
+    ],
+    "verified-choice": [
+      "achieved",
+      "add",
+      "available",
+      "key",
+      "nextComparison",
+      "planComparison",
+      "project",
+      "read",
+      "score",
+      "verifiedChoice"
+    ]
+  },
+  "judges": [
+    "controle-actes-ga04",
+    "controle-agenda-ga06",
+    "controle-analogies-gi01",
+    "controle-analyse-ga02",
+    "controle-applications-ga03",
+    "controle-apprentissage-traces",
+    "controle-arbitrage-ga10",
+    "controle-archives",
+    "controle-arret-ga03",
+    "controle-audit-ga01",
+    "controle-audit-gi03",
+    "controle-base-ga03",
+    "controle-bornage-ga02",
+    "controle-bornes-ga02",
+    "controle-canaux-ga09",
+    "controle-capteurs-ga05",
+    "controle-cardinalites-ga03",
+    "controle-cellules-ga03",
+    "controle-chemins-gi02",
+    "controle-citation-gi07",
+    "controle-clauses-ga03",
+    "controle-collectif-ga01",
+    "controle-comptes-ga01",
+    "controle-contraintes-ga01",
+    "controle-contraintes-gi04",
+    "controle-contrastes-ga08",
+    "controle-contributions-ga01",
+    "controle-conversions",
+    "controle-correspondances-gi01",
+    "controle-courbure-ga02",
+    "controle-decisions-ga06",
+    "controle-definitions-ga01",
+    "controle-deformations-ga02",
+    "controle-dependances-ga07",
+    "controle-dialogue-ga04",
+    "controle-dualite-ga02",
+    "controle-dynamique-ga02",
+    "controle-enquetes-ga08",
+    "controle-epreuves-gi01",
+    "controle-equations-ga01",
+    "controle-essais-gi06",
+    "controle-evenements-ga01",
+    "controle-experiences-ga11",
+    "controle-expressivite-gi08",
+    "controle-fixes-gi02",
+    "controle-flux-ga05",
+    "controle-fractions-ga03",
+    "controle-gardes-gi04",
+    "controle-horloges-ga01",
+    "controle-incertitude-ga02",
+    "controle-indices-ga05",
+    "controle-induction-ga03",
+    "controle-induction-gi08",
+    "controle-information-ga01",
+    "controle-integrales-ga02",
+    "controle-interfaces-gi01",
+    "controle-langages-gi04",
+    "controle-lectures-ga04",
+    "controle-limites-ga02",
+    "controle-limites-ga03",
+    "controle-logique-gi01",
+    "controle-lois-ga01",
+    "controle-lois-ga03",
+    "controle-lois-ga07",
+    "controle-machines-gi02",
+    "controle-marginales-ga01",
+    "controle-markov-ga02",
+    "controle-memoire-gi03",
+    "controle-methodes-ga03",
+    "controle-modeles-ga01",
+    "controle-modeles-gi03",
+    "controle-mondes-gi01",
+    "controle-motifs-gi06",
+    "controle-necessite-ga03",
+    "controle-noyau-ga03",
+    "controle-objectifs-ga01",
+    "controle-opinions-ga02",
+    "controle-ordres-gi01",
+    "controle-permanence-gi01",
+    "controle-perspective-gi06",
+    "controle-phases-ga02",
+    "controle-plans-ga03",
+    "controle-politiques-gi01",
+    "controle-portee-gi07",
+    "controle-preuves-gi05",
+    "controle-procedures-ga08",
+    "controle-processus-ga01",
+    "controle-quantification-ga04",
+    "controle-quotients-gi01",
+    "controle-racines-ga02",
+    "controle-recherche-ga06",
+    "controle-recollement-ga03",
+    "controle-regions-ga02",
+    "controle-regles-gi02",
+    "controle-relevements-ga01",
+    "controle-reperes-ga01",
+    "controle-repliques-ga03",
+    "controle-reseau-temps-ga03",
+    "controle-reseaux-ga03",
+    "controle-retraits-plans",
+    "controle-revision-ga01",
+    "controle-revision-gi05",
+    "controle-risque-ga01",
+    "controle-roles-ga07",
+    "controle-rosser-ga03",
+    "controle-routage-ga06",
+    "controle-scrutins-ga01",
+    "controle-segments-ga01",
+    "controle-sources-gi05",
+    "controle-strategies-ga01",
+    "controle-structures-ga02",
+    "controle-synthese-gi04",
+    "controle-tables-ga01",
+    "controle-tables-gi01",
+    "controle-temps-gi02",
+    "controle-termes",
+    "controle-termes-traces",
+    "controle-trajectoires-ga02",
+    "controle-trajectoires-gi01",
+    "controle-types-ga03",
+    "controle-unification-gi07",
+    "controle-vision-ga05"
+  ],
+  "hits": {
+    "actes-ga04.acts": [
+      "controle-actes-ga04"
+    ],
+    "agenda-ga06.recallCost": [
+      "controle-agenda-ga06"
+    ],
+    "agenda-ga06.review": [
+      "controle-agenda-ga06"
+    ],
+    "agenda-ga06.schedule": [
+      "controle-agenda-ga06"
+    ],
+    "memoire-gi03.view": [
+      "controle-agenda-ga06",
+      "controle-analogies-gi01",
+      "controle-audit-ga01",
+      "controle-audit-gi03",
+      "controle-capteurs-ga05",
+      "controle-contributions-ga01",
+      "controle-dependances-ga07",
+      "controle-essais-gi06",
+      "controle-flux-ga05",
+      "controle-incertitude-ga02",
+      "controle-indices-ga05",
+      "controle-lois-ga07",
+      "controle-memoire-gi03",
+      "controle-modeles-ga01",
+      "controle-modeles-gi03",
+      "controle-motifs-gi06",
+      "controle-perspective-gi06",
+      "controle-preuves-gi05",
+      "controle-revision-gi05",
+      "controle-sources-gi05",
+      "controle-vision-ga05"
+    ],
+    "analogies-gi01.instantiate": [
+      "controle-analogies-gi01"
+    ],
+    "analogies-gi01.structure": [
+      "controle-analogies-gi01"
+    ],
+    "analyse-ga02.local": [
+      "controle-analyse-ga02"
+    ],
+    "analyse-ga02.quadrature": [
+      "controle-analyse-ga02"
+    ],
+    "analyse-ga02.sensitivity": [
+      "controle-analyse-ga02"
+    ],
+    "applications-ga03.adjunction": [
+      "controle-applications-ga03"
+    ],
+    "applications-ga03.homomorphism": [
+      "controle-applications-ga03",
+      "controle-base-ga03"
+    ],
+    "applications-ga03.lists": [
+      "controle-applications-ga03"
+    ],
+    "applications-ga03.pullback": [
+      "controle-applications-ga03",
+      "controle-base-ga03"
+    ],
+    "apprentissage-traces.memories": [
+      "controle-apprentissage-traces"
+    ],
+    "apprentissage-traces.periods": [
+      "controle-apprentissage-traces"
+    ],
+    "apprentissage-traces.strategies": [
+      "controle-apprentissage-traces"
+    ],
+    "regles-gi02.consequences": [
+      "controle-apprentissage-traces",
+      "controle-regles-gi02"
+    ],
+    "arbitrage-ga10.priorities": [
+      "controle-arbitrage-ga10"
+    ],
+    "arbitrage-ga10.standardize": [
+      "controle-arbitrage-ga10"
+    ],
+    "clotures.distributed": [
+      "controle-archives"
+    ],
+    "fenetres-archive.contexts": [
+      "controle-archives"
+    ],
+    "paires-archive.pairs": [
+      "controle-archives"
+    ],
+    "arret-ga03.optional": [
+      "controle-arret-ga03"
+    ],
+    "audit-ga01.coverage": [
+      "controle-audit-ga01"
+    ],
+    "audit-ga01.reliability": [
+      "controle-audit-ga01"
+    ],
+    "audit-gi03.audit": [
+      "controle-audit-gi03"
+    ],
+    "recollement-ga03.gluing": [
+      "controle-base-ga03",
+      "controle-recollement-ga03"
+    ],
+    "bornage-ga02.heuristic": [
+      "controle-bornage-ga02"
+    ],
+    "bornage-ga02.interrogation": [
+      "controle-bornage-ga02"
+    ],
+    "bornes-ga02.budget": [
+      "controle-bornes-ga02"
+    ],
+    "bornes-ga02.interval": [
+      "controle-bornes-ga02"
+    ],
+    "conservation-ga02.inspect": [
+      "controle-bornes-ga02"
+    ],
+    "conservation-ga02.shortage": [
+      "controle-bornes-ga02"
+    ],
+    "rationnels-ga02.exact": [
+      "controle-bornes-ga02",
+      "controle-fractions-ga03"
+    ],
+    "rationnels-ga02.outward": [
+      "controle-bornes-ga02"
+    ],
+    "canaux-ga09.interpret": [
+      "controle-canaux-ga09"
+    ],
+    "canaux-ga09.observe": [
+      "controle-canaux-ga09"
+    ],
+    "capteurs-ga05.design": [
+      "controle-capteurs-ga05"
+    ],
+    "capteurs-ga05.discover": [
+      "controle-capteurs-ga05"
+    ],
+    "cardinalites-ga03.endomorphism": [
+      "controle-cardinalites-ga03"
+    ],
+    "cardinalites-ga03.spectra": [
+      "controle-cardinalites-ga03"
+    ],
+    "cardinalites-ga03.successorAt": [
+      "controle-cardinalites-ga03"
+    ],
+    "cellules-ga03.topology": [
+      "controle-cellules-ga03"
+    ],
+    "corps-ga02.field": [
+      "controle-cellules-ga03"
+    ],
+    "chemins-gi02.graphProof": [
+      "controle-chemins-gi02"
+    ],
+    "chemins-gi02.gridProof": [
+      "controle-chemins-gi02"
+    ],
+    "chemins-gi02.temporalProof": [
+      "controle-chemins-gi02"
+    ],
+    "citation-gi07.reify": [
+      "controle-citation-gi07"
+    ],
+    "citations.forget": [
+      "controle-citation-gi07"
+    ],
+    "clauses-ga03.reason": [
+      "controle-clauses-ga03"
+    ],
+    "clauses-ga03.synthesize": [
+      "controle-clauses-ga03"
+    ],
+    "contrats-ga03.extensions": [
+      "controle-clauses-ga03"
+    ],
+    "contrats-ga03.pipeline": [
+      "controle-clauses-ga03"
+    ],
+    "collectif-ga01.diffusion": [
+      "controle-collectif-ga01"
+    ],
+    "collectif-ga01.marginal": [
+      "controle-collectif-ga01"
+    ],
+    "comptes-ga01.election": [
+      "controle-comptes-ga01"
+    ],
+    "comptes-ga01.groups": [
+      "controle-comptes-ga01"
+    ],
+    "residus-ga01.residues": [
+      "controle-comptes-ga01"
+    ],
+    "contraintes-ga01.enumerate": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-ga01.flow": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-ga01.maximum": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-ga01.relax": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-ga01.schedule": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-gi04.assign": [
+      "controle-contraintes-gi04"
+    ],
+    "contraintes-gi04.cancellation": [
+      "controle-contraintes-gi04"
+    ],
+    "contraintes-gi04.interpolate": [
+      "controle-contraintes-gi04"
+    ],
+    "contraintes-gi04.victory": [
+      "controle-contraintes-gi04"
+    ],
+    "contrastes-ga08.contrast": [
+      "controle-contrastes-ga08"
+    ],
+    "contrastes-ga08.factorial": [
+      "controle-contrastes-ga08"
+    ],
+    "contributions-ga01.contributions": [
+      "controle-contributions-ga01"
+    ],
+    "limites-ga03.diagonal": [
+      "controle-conversions",
+      "controle-limites-ga03"
+    ],
+    "limites-ga03.lamp": [
+      "controle-conversions",
+      "controle-limites-ga03"
+    ],
+    "correspondances-gi01.match": [
+      "controle-correspondances-gi01"
+    ],
+    "correspondances-gi01.stable": [
+      "controle-correspondances-gi01"
+    ],
+    "courbure-ga02.geodesic": [
+      "controle-courbure-ga02"
+    ],
+    "courbure-ga02.triangle": [
+      "controle-courbure-ga02"
+    ],
+    "decisions-ga06.decide": [
+      "controle-decisions-ga06"
+    ],
+    "definitions-ga01.definitions": [
+      "controle-definitions-ga01"
+    ],
+    "deformations-ga02.covering": [
+      "controle-deformations-ga02"
+    ],
+    "deformations-ga02.principal": [
+      "controle-deformations-ga02"
+    ],
+    "dependances-ga07.inventRelation": [
+      "controle-dependances-ga07"
+    ],
+    "dialogue-ga04.dialogue": [
+      "controle-dialogue-ga04"
+    ],
+    "combinaison-ga02.mixed": [
+      "controle-dualite-ga02"
+    ],
+    "dualite-ga02.linearProgram": [
+      "controle-dualite-ga02"
+    ],
+    "dynamique-ga02.autonomous": [
+      "controle-dynamique-ga02"
+    ],
+    "dynamique-ga02.relaxation": [
+      "controle-dynamique-ga02"
+    ],
+    "enquetes-ga08.investigate": [
+      "controle-enquetes-ga08"
+    ],
+    "enquetes-ga08.learn": [
+      "controle-enquetes-ga08"
+    ],
+    "epreuves-gi01.experiments": [
+      "controle-epreuves-gi01"
+    ],
+    "epreuves-gi01.reduce": [
+      "controle-epreuves-gi01"
+    ],
+    "equations-ga01.dimensions": [
+      "controle-equations-ga01"
+    ],
+    "equations-ga01.recurrence": [
+      "controle-equations-ga01"
+    ],
+    "variations-ga01.variations": [
+      "controle-equations-ga01"
+    ],
+    "essais-gi06.generalize": [
+      "controle-essais-gi06"
+    ],
+    "essais-gi06.transferAudit": [
+      "controle-essais-gi06"
+    ],
+    "motifs-gi06.library": [
+      "controle-essais-gi06"
+    ],
+    "plan-gi06.prepare": [
+      "controle-essais-gi06",
+      "controle-motifs-gi06",
+      "controle-perspective-gi06"
+    ],
+    "evenements-ga01.events": [
+      "controle-evenements-ga01"
+    ],
+    "evenements-ga01.independent": [
+      "controle-evenements-ga01"
+    ],
+    "experiences-ga11.explore": [
+      "controle-experiences-ga11"
+    ],
+    "experiences-ga11.repeat": [
+      "controle-experiences-ga11"
+    ],
+    "expressivite-gi08.expressive": [
+      "controle-expressivite-gi08"
+    ],
+    "domaines-gi02.cascade": [
+      "controle-fixes-gi02"
+    ],
+    "domaines-gi02.inherit": [
+      "controle-fixes-gi02"
+    ],
+    "domaines-gi02.propagate": [
+      "controle-fixes-gi02"
+    ],
+    "domaines-gi02.reduceProduct": [
+      "controle-fixes-gi02"
+    ],
+    "fixes-gi02.fixed": [
+      "controle-fixes-gi02"
+    ],
+    "fixes-gi02.grounded": [
+      "controle-fixes-gi02"
+    ],
+    "flux-ga05.audit": [
+      "controle-flux-ga05"
+    ],
+    "flux-ga05.guard": [
+      "controle-flux-ga05"
+    ],
+    "flux-ga05.roll": [
+      "controle-flux-ga05"
+    ],
+    "fractions-ga03.rational": [
+      "controle-fractions-ga03"
+    ],
+    "gardes-gi04.action": [
+      "controle-gardes-gi04"
+    ],
+    "gardes-gi04.procedures": [
+      "controle-gardes-gi04"
+    ],
+    "gardes-gi04.relations": [
+      "controle-gardes-gi04"
+    ],
+    "gardes-gi04.rule": [
+      "controle-gardes-gi04"
+    ],
+    "gardes-gi04.symptoms": [
+      "controle-gardes-gi04"
+    ],
+    "horloges-ga01.infer": [
+      "controle-horloges-ga01"
+    ],
+    "horloges-ga01.receive": [
+      "controle-horloges-ga01"
+    ],
+    "horloges-ga01.synchronize": [
+      "controle-horloges-ga01"
+    ],
+    "incertitude-ga02.recallRisk": [
+      "controle-incertitude-ga02"
+    ],
+    "incertitude-ga02.recover": [
+      "controle-incertitude-ga02"
+    ],
+    "incertitude-ga02.robust": [
+      "controle-incertitude-ga02"
+    ],
+    "indices-ga05.compare": [
+      "controle-indices-ga05"
+    ],
+    "indices-ga05.legend": [
+      "controle-indices-ga05"
+    ],
+    "indices-ga05.roles": [
+      "controle-indices-ga05"
+    ],
+    "induction-ga03.experiments": [
+      "controle-induction-ga03",
+      "controle-machines-gi02"
+    ],
+    "induction-ga03.induction": [
+      "controle-induction-ga03"
+    ],
+    "induction-ga03.verifyCut": [
+      "controle-induction-ga03"
+    ],
+    "induction-gi08.learn": [
+      "controle-induction-gi08"
+    ],
+    "information-ga01.information": [
+      "controle-information-ga01"
+    ],
+    "integrales-ga02.exchange": [
+      "controle-integrales-ga02"
+    ],
+    "integrales-ga02.variation": [
+      "controle-integrales-ga02"
+    ],
+    "interfaces-gi01.coherence": [
+      "controle-interfaces-gi01"
+    ],
+    "interfaces-gi01.granularity": [
+      "controle-interfaces-gi01"
+    ],
+    "interfaces-gi01.hom": [
+      "controle-interfaces-gi01"
+    ],
+    "langages-gi04.grammars": [
+      "controle-langages-gi04"
+    ],
+    "langages-gi04.refine": [
+      "controle-langages-gi04"
+    ],
+    "langages-gi04.widen": [
+      "controle-langages-gi04"
+    ],
+    "alternatives-ga04.alternatives": [
+      "controle-lectures-ga04"
+    ],
+    "lectures-ga04.interpret": [
+      "controle-lectures-ga04"
+    ],
+    "modalites-ga04.transfer": [
+      "controle-lectures-ga04"
+    ],
+    "extinction-ga02.extinction": [
+      "controle-limites-ga02"
+    ],
+    "limites-ga02.modes": [
+      "controle-limites-ga02"
+    ],
+    "limites-ga02.stopping": [
+      "controle-limites-ga02"
+    ],
+    "limites-ga02.tail": [
+      "controle-limites-ga02"
+    ],
+    "limites-ga03.finiteLamp": [
+      "controle-limites-ga03"
+    ],
+    "logique-gi01.abduce": [
+      "controle-logique-gi01"
+    ],
+    "logique-gi01.diagnose": [
+      "controle-logique-gi01"
+    ],
+    "logique-gi01.extensions": [
+      "controle-logique-gi01"
+    ],
+    "logique-gi01.solve": [
+      "controle-logique-gi01"
+    ],
+    "lois-ga01.bayes": [
+      "controle-lois-ga01"
+    ],
+    "lois-ga01.repetitions": [
+      "controle-lois-ga01"
+    ],
+    "lois-ga01.selection": [
+      "controle-lois-ga01"
+    ],
+    "lois-ga03.departure": [
+      "controle-lois-ga03"
+    ],
+    "lois-ga03.exactSequence": [
+      "controle-lois-ga03"
+    ],
+    "lois-ga03.unfold": [
+      "controle-lois-ga03"
+    ],
+    "lois-ga07.abstraction": [
+      "controle-lois-ga07"
+    ],
+    "lois-ga07.identify": [
+      "controle-lois-ga07"
+    ],
+    "lois-ga07.transport": [
+      "controle-lois-ga07"
+    ],
+    "mecanismes-ga07.calculate": [
+      "controle-lois-ga07"
+    ],
+    "mecanismes-ga07.causes": [
+      "controle-lois-ga07"
+    ],
+    "machines-gi02.behavior": [
+      "controle-machines-gi02"
+    ],
+    "machines-gi02.strategy": [
+      "controle-machines-gi02"
+    ],
+    "marginales-ga01.couple": [
+      "controle-marginales-ga01"
+    ],
+    "markov-ga02.longRun": [
+      "controle-markov-ga02"
+    ],
+    "markov-ga02.passage": [
+      "controle-markov-ga02"
+    ],
+    "memoire-gi03.changes": [
+      "controle-memoire-gi03"
+    ],
+    "memoire-gi03.recall": [
+      "controle-memoire-gi03"
+    ],
+    "memoire-gi03.repair": [
+      "controle-memoire-gi03"
+    ],
+    "methodes-ga03.inert": [
+      "controle-methodes-ga03"
+    ],
+    "methodes-ga03.method": [
+      "controle-methodes-ga03"
+    ],
+    "compression-ga01.compress": [
+      "controle-modeles-ga01"
+    ],
+    "memoire-ga01.invent": [
+      "controle-modeles-ga01"
+    ],
+    "synthese-gi04.synthesize": [
+      "controle-modeles-ga01",
+      "controle-synthese-gi04"
+    ],
+    "modeles-gi03.announcements": [
+      "controle-modeles-gi03"
+    ],
+    "modeles-gi03.search": [
+      "controle-modeles-gi03"
+    ],
+    "temps-gi02.temporal": [
+      "controle-modeles-gi03",
+      "controle-temps-gi02"
+    ],
+    "mondes-gi01.invent": [
+      "controle-mondes-gi01"
+    ],
+    "mondes-gi01.models": [
+      "controle-mondes-gi01"
+    ],
+    "plan-gi06.plan": [
+      "controle-motifs-gi06",
+      "controle-perspective-gi06"
+    ],
+    "mots-ga03.normalize": [
+      "controle-necessite-ga03",
+      "controle-reseaux-ga03"
+    ],
+    "reseaux-ga03.reductions": [
+      "controle-necessite-ga03",
+      "controle-reseaux-ga03"
+    ],
+    "noyau-ga03.eliminate": [
+      "controle-noyau-ga03"
+    ],
+    "noyau-ga03.replay": [
+      "controle-noyau-ga03"
+    ],
+    "objectifs-ga01.objective": [
+      "controle-objectifs-ga01"
+    ],
+    "objectifs-ga01.probe": [
+      "controle-objectifs-ga01"
+    ],
+    "objectifs-ga01.reflect": [
+      "controle-objectifs-ga01"
+    ],
+    "opinions-ga02.opinions": [
+      "controle-opinions-ga02"
+    ],
+    "ordres-gi01.linearize": [
+      "controle-ordres-gi01"
+    ],
+    "ordres-gi01.partial": [
+      "controle-ordres-gi01"
+    ],
+    "permanence-gi01.follow": [
+      "controle-permanence-gi01"
+    ],
+    "phases-ga02.basins": [
+      "controle-phases-ga02"
+    ],
+    "phases-ga02.fold": [
+      "controle-phases-ga02"
+    ],
+    "phases-ga02.section": [
+      "controle-phases-ga02"
+    ],
+    "echange-ga03.exchange": [
+      "controle-plans-ga03"
+    ],
+    "plans-ga03.guarantees": [
+      "controle-plans-ga03"
+    ],
+    "plans-ga03.transfer": [
+      "controle-plans-ga03"
+    ],
+    "politiques-gi01.policies": [
+      "controle-politiques-gi01"
+    ],
+    "portee-gi07.abstractions": [
+      "controle-portee-gi07"
+    ],
+    "portee-gi07.compareTerms": [
+      "controle-portee-gi07"
+    ],
+    "portee-gi07.substitute": [
+      "controle-portee-gi07"
+    ],
+    "preuves-gi05.derive": [
+      "controle-preuves-gi05"
+    ],
+    "preuves-gi05.revise": [
+      "controle-preuves-gi05",
+      "controle-sources-gi05"
+    ],
+    "procedures-ga08.perform": [
+      "controle-procedures-ga08"
+    ],
+    "procedures-ga08.replay": [
+      "controle-procedures-ga08"
+    ],
+    "procedures-ga08.retain": [
+      "controle-procedures-ga08"
+    ],
+    "processus-ga01.aggregate": [
+      "controle-processus-ga01"
+    ],
+    "processus-ga01.encounters": [
+      "controle-processus-ga01"
+    ],
+    "processus-ga01.race": [
+      "controle-processus-ga01"
+    ],
+    "processus-ga01.residual": [
+      "controle-processus-ga01"
+    ],
+    "liaisons-ga04.distribution": [
+      "controle-quantification-ga04"
+    ],
+    "liaisons-ga04.ellipse": [
+      "controle-quantification-ga04"
+    ],
+    "quantification-ga04.quantify": [
+      "controle-quantification-ga04"
+    ],
+    "quotients-gi01.categories": [
+      "controle-quotients-gi01"
+    ],
+    "quotients-gi01.symmetries": [
+      "controle-quotients-gi01",
+      "controle-reseau-temps-ga03"
+    ],
+    "completion-ga02.completeRoot": [
+      "controle-racines-ga02"
+    ],
+    "completion-ga02.modulus": [
+      "controle-racines-ga02"
+    ],
+    "sturm-ga02.isolate": [
+      "controle-racines-ga02"
+    ],
+    "recherche-ga06.anytime": [
+      "controle-recherche-ga06"
+    ],
+    "recherche-ga06.explore": [
+      "controle-recherche-ga06"
+    ],
+    "recollement-ga03.potential": [
+      "controle-recollement-ga03"
+    ],
+    "regions-ga02.hull": [
+      "controle-regions-ga02"
+    ],
+    "regions-ga02.strip": [
+      "controle-regions-ga02"
+    ],
+    "regions-ga02.voronoi": [
+      "controle-regions-ga02"
+    ],
+    "relevements-ga01.lift": [
+      "controle-relevements-ga01"
+    ],
+    "relevements-ga01.orientLoop": [
+      "controle-relevements-ga01"
+    ],
+    "reperes-ga01.change": [
+      "controle-reperes-ga01"
+    ],
+    "reperes-ga01.crossRatio": [
+      "controle-reperes-ga01"
+    ],
+    "reperes-ga01.orient": [
+      "controle-reperes-ga01"
+    ],
+    "reperes-ga01.parallel": [
+      "controle-reperes-ga01"
+    ],
+    "repliques-ga03.reconfigure": [
+      "controle-repliques-ga03"
+    ],
+    "repliques-ga03.replicas": [
+      "controle-repliques-ga03"
+    ],
+    "oral-ga03.broadcast": [
+      "controle-reseau-temps-ga03"
+    ],
+    "reseau-temps-ga03.flp": [
+      "controle-reseau-temps-ga03"
+    ],
+    "reseau-temps-ga03.propagate": [
+      "controle-reseau-temps-ga03"
+    ],
+    "reseau-temps-ga03.protocol": [
+      "controle-reseau-temps-ga03"
+    ],
+    "reseaux-ga03.invariant": [
+      "controle-reseaux-ga03"
+    ],
+    "reseaux-ga03.network": [
+      "controle-reseaux-ga03"
+    ],
+    "retraits-plans.cuts": [
+      "controle-retraits-plans"
+    ],
+    "retraits-plans.repair": [
+      "controle-retraits-plans"
+    ],
+    "retraits-plans.stable": [
+      "controle-retraits-plans"
+    ],
+    "revision-ga01.merge": [
+      "controle-revision-ga01"
+    ],
+    "revision-ga01.revise": [
+      "controle-revision-ga01"
+    ],
+    "revision-gi05.recheck": [
+      "controle-revision-gi05"
+    ],
+    "revision-gi05.reconcile": [
+      "controle-revision-gi05"
+    ],
+    "revision-gi05.reconsider": [
+      "controle-revision-gi05"
+    ],
+    "risque-ga01.policies": [
+      "controle-risque-ga01"
+    ],
+    "roles-ga07.analogy": [
+      "controle-roles-ga07"
+    ],
+    "roles-ga07.combinations": [
+      "controle-roles-ga07"
+    ],
+    "rosser-ga03.rosser": [
+      "controle-rosser-ga03"
+    ],
+    "routage-ga06.dispatch": [
+      "controle-routage-ga06"
+    ],
+    "routage-ga06.norms": [
+      "controle-routage-ga06"
+    ],
+    "scrutins-ga01.cascade": [
+      "controle-scrutins-ga01"
+    ],
+    "scrutins-ga01.judgment": [
+      "controle-scrutins-ga01"
+    ],
+    "segments-ga01.subdivide": [
+      "controle-segments-ga01"
+    ],
+    "segments-ga01.visibility": [
+      "controle-segments-ga01"
+    ],
+    "sources-gi05.inspect": [
+      "controle-sources-gi05"
+    ],
+    "sources-gi05.training": [
+      "controle-sources-gi05"
+    ],
+    "strategies-ga01.credit": [
+      "controle-strategies-ga01"
+    ],
+    "strategies-ga01.incentives": [
+      "controle-strategies-ga01"
+    ],
+    "structures-ga02.extend": [
+      "controle-structures-ga02"
+    ],
+    "structures-ga02.realize": [
+      "controle-structures-ga02"
+    ],
+    "structures-ga02.rigidity": [
+      "controle-structures-ga02"
+    ],
+    "tables-ga01.conditional": [
+      "controle-tables-ga01"
+    ],
+    "tables-ga01.prudence": [
+      "controle-tables-ga01"
+    ],
+    "unites-ga01.quantities": [
+      "controle-tables-ga01"
+    ],
+    "tables-gi01.concepts": [
+      "controle-tables-gi01"
+    ],
+    "tables-gi01.determinants": [
+      "controle-tables-gi01"
+    ],
+    "tables-gi01.group": [
+      "controle-tables-gi01"
+    ],
+    "tables-gi01.partition": [
+      "controle-tables-gi01"
+    ],
+    "demonstrations.explain": [
+      "controle-termes-traces"
+    ],
+    "demonstrations.replay": [
+      "controle-termes-traces"
+    ],
+    "termes-versions.records": [
+      "controle-termes-traces"
+    ],
+    "termes-versions.terms": [
+      "controle-termes-traces"
+    ],
+    "generalise.generalize": [
+      "controle-termes",
+      "controle-unification-gi07"
+    ],
+    "generalise.replayPositions": [
+      "controle-termes",
+      "controle-unification-gi07"
+    ],
+    "trajectoires-ga02.hybrid": [
+      "controle-trajectoires-ga02"
+    ],
+    "trajectoires-ga02.maximal": [
+      "controle-trajectoires-ga02"
+    ],
+    "trajectoires-ga02.reachable": [
+      "controle-trajectoires-ga02"
+    ],
+    "trajectoires-ga02.zeno": [
+      "controle-trajectoires-ga02"
+    ],
+    "trajectoires-gi01.infer": [
+      "controle-trajectoires-gi01"
+    ],
+    "trajectoires-gi01.joint": [
+      "controle-trajectoires-gi01"
+    ],
+    "trajectoires-gi01.local": [
+      "controle-trajectoires-gi01"
+    ],
+    "trajectoires-gi01.simulate": [
+      "controle-trajectoires-gi01"
+    ],
+    "types-ga03.dependent": [
+      "controle-types-ga03"
+    ],
+    "unification-gi07.unifyPositive": [
+      "controle-unification-gi07"
+    ],
+    "vision-ga05.motion": [
+      "controle-vision-ga05"
+    ],
+    "vision-ga05.scene": [
+      "controle-vision-ga05"
+    ],
+    "vision-ga05.segment": [
+      "controle-vision-ga05"
+    ]
+  },
+  "entries": [
+    {
+      "id": "B05",
+      "name": "Comparer bord, centre et parties",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "analogies-gi01",
+      "method": "structure",
+      "signature": "{left,right,source=[],target=[],mode='iso',waive=[], leftValues=[],rightValues=[],requireTarget=[],transforms,allowed,leave=[],enter=[],constraints=[]},budget=4096",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "C01",
+      "name": "Associer deux observations",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "correspondances-gi01",
+      "method": "match",
+      "signature": "{left,right,allowed,leave=[],enter=[],constraints=[]},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "C02",
+      "name": "Occultation et réapparition",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "permanence-gi01",
+      "method": "follow",
+      "signature": "{tokens,states,frames,initial,moves,forbidden=[],constraints=[],question},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "C03",
+      "name": "Transformation et saut discontinu",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "permanence-gi01",
+      "method": "follow",
+      "signature": "{tokens,states,frames,initial,moves,forbidden=[],constraints=[],question},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "C04",
+      "name": "Ambiguïté d’identité",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "correspondances-gi01",
+      "method": "match",
+      "signature": "{left,right,allowed,leave=[],enter=[],constraints=[]},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "C08",
+      "name": "Persistance de propriétés cachées",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "permanence-gi01",
+      "method": "follow",
+      "signature": "{tokens,states,frames,initial,moves,forbidden=[],constraints=[],question},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "F06",
+      "name": "Ensembles minimaux incompatibles",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "logique-gi01",
+      "method": "diagnose",
+      "signature": "{variables,base=[],observations=[],groups},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "G02",
+      "name": "Sélection, projection et regroupement",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "tables-gi01",
+      "method": "group",
+      "signature": "{rows,keys,pattern}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "H03",
+      "name": "Chemins avec obstacles mobiles",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "trajectoires-gi01",
+      "method": "joint",
+      "signature": "{variables,actors,domain,constraints,start,goal,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "H08",
+      "name": "Action de groupe et réduction par symétrie",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "quotients-gi01",
+      "method": "symmetries",
+      "signature": "{states,actions,edges,goals,generators}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "H09",
+      "name": "Isomorphisme et motifs de graphes",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "analogies-gi01",
+      "method": "structure",
+      "signature": "{left,right,source=[],target=[],mode='iso',waive=[], leftValues=[],rightValues=[],requireTarget=[],transforms,allowed,leave=[],enter=[],constraints=[]},budget=4096",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "K04",
+      "name": "Décision conditionnelle au résultat",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "politiques-gi01",
+      "method": "policies",
+      "signature": "{states,agents,actions,initial,goals,edges,view,project,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "L03",
+      "name": "Abduction de prémisses manquantes",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "logique-gi01",
+      "method": "abduce",
+      "signature": "{variables,base=[],observations,candidates},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "L05",
+      "name": "Diagnostic par ensembles minimaux de défauts",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "logique-gi01",
+      "method": "diagnose",
+      "signature": "{variables,base=[],observations=[],groups},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "L08",
+      "name": "Prédictions nouvelles d’une explication",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "epreuves-gi01",
+      "method": "experiments",
+      "signature": "{states,actions,moves,left,right,past=[],horizon},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "M01",
+      "name": "Déterminants et conditions suffisantes observées",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "tables-gi01",
+      "method": "determinants",
+      "signature": "{attributes,rows,target},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "N04",
+      "name": "Division et fusion de catégories",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "tables-gi01",
+      "method": "partition",
+      "signature": "{items,must=[],apart=[],edges=[],features},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "N05",
+      "name": "Catégorie fonctionnelle indépendante de la forme",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "quotients-gi01",
+      "method": "categories",
+      "signature": "spec,{objects,contexts,starts}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "O03",
+      "name": "Réinstancier un rôle connu",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "analogies-gi01",
+      "method": "instantiate",
+      "signature": "view,reserve,spec,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "O05",
+      "name": "Aligner des structures de tailles différentes",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "analogies-gi01",
+      "method": "structure",
+      "signature": "{left,right,source=[],target=[],mode='iso',waive=[], leftValues=[],rightValues=[],requireTarget=[],transforms,allowed,leave=[],enter=[],constraints=[]},budget=4096",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "O06",
+      "name": "Analogie de structures relationnelles",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "analogies-gi01",
+      "method": "structure",
+      "signature": "{left,right,source=[],target=[],mode='iso',waive=[], leftValues=[],rightValues=[],requireTarget=[],transforms,allowed,leave=[],enter=[],constraints=[]},budget=4096",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "P01",
+      "name": "Déclencher une cohérence sur des faits reliés",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "interfaces-gi01",
+      "method": "coherence",
+      "signature": "{entities,anchors,trigger,roles,requirements,separate=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "P09",
+      "name": "Détecter un objectif de substitution trompeur",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "trajectoires-gi01",
+      "method": "infer",
+      "signature": "{edges,start,goals=[],targets=[],observed=[],scores=[],ranks=[],horizon},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "Q02",
+      "name": "Affecter des acteurs à des cibles",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "correspondances-gi01",
+      "method": "match",
+      "signature": "{left,right,allowed,leave=[],enter=[],constraints=[]},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "Q06",
+      "name": "Satisfaction booléenne et apprentissage de conflits",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "logique-gi01",
+      "method": "solve",
+      "signature": "{variables,clauses,assumptions=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "R03",
+      "name": "Coordination entre acteurs dépendants",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "trajectoires-gi01",
+      "method": "joint",
+      "signature": "{variables,actors,domain,constraints,start,goal,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "R04",
+      "name": "Arbre de plans conditionnels",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "politiques-gi01",
+      "method": "policies",
+      "signature": "{states,agents,actions,initial,goals,edges,view,project,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "R06",
+      "name": "Planification partiellement ordonnée",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "ordres-gi01",
+      "method": "partial",
+      "signature": "{events,initial,needs,effects,goal,require=[],forbid=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "S07",
+      "name": "Simulation abstraite puis raffinement",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "trajectoires-gi01",
+      "method": "simulate",
+      "signature": "{classes,edges,start,goals,horizon=classes.length-1},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "S10",
+      "name": "Recherche locale et retour sur erreur",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "trajectoires-gi01",
+      "method": "local",
+      "signature": "{scores,ranks,start,edges,detours}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "V06",
+      "name": "Sous-modèles locaux et traduction",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "interfaces-gi01",
+      "method": "hom",
+      "signature": "{left,right,source,target,symbols,shared=[],constraints=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "V08",
+      "name": "Choisir la granularité utile",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "interfaces-gi01",
+      "method": "granularity",
+      "signature": "{items,labels,edges,apart=[],must=[],columns},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "X07",
+      "name": "Contre-exemple minimal et tests métamorphiques",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "epreuves-gi01",
+      "method": "reduce",
+      "signature": "{variables,reference,system,initial,permutation,invert=false},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Y01",
+      "name": "Coordonner des acteurs contrôlés par un décideur",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "trajectoires-gi01",
+      "method": "joint",
+      "signature": "{variables,actors,domain,constraints,start,goal,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "Y02",
+      "name": "Reconnaissance de plans et d’intentions",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "trajectoires-gi01",
+      "method": "infer",
+      "signature": "{edges,start,goals=[],targets=[],observed=[],scores=[],ranks=[],horizon},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "Y06",
+      "name": "Décision collective et communication",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "politiques-gi01",
+      "method": "policies",
+      "signature": "{states,agents,actions,initial,goals,edges,view,project,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z11",
+      "name": "Raisonnement par modèles et génération de mondes",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "mondes-gi01",
+      "method": "models",
+      "signature": "{signature,sentences,query,min=0,max},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "AA06",
+      "name": "Alignement injectif avec rôles libres",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "analogies-gi01",
+      "method": "structure",
+      "signature": "{left,right,source=[],target=[],mode='iso',waive=[], leftValues=[],rightValues=[],requireTarget=[],transforms,allowed,leave=[],enter=[],constraints=[]},budget=4096",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E2-01",
+      "name": "Satisfiabilité d’une classe",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "mondes-gi01",
+      "method": "models",
+      "signature": "{signature,sentences,query,min=0,max},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E3-03",
+      "name": "Fermeture d’un ensemble d’attributs",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "tables-gi01",
+      "method": "concepts",
+      "signature": "spec,budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E3-04",
+      "name": "Treillis de concepts formels",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "tables-gi01",
+      "method": "concepts",
+      "signature": "spec,budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E4-02",
+      "name": "Acceptation sceptique et crédule",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "logique-gi01",
+      "method": "extensions",
+      "signature": "nodes,attacks,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E8-08",
+      "name": "Stabilité d’une affectation",
+      "group": "GI01",
+      "contract": "B182",
+      "proof": "B183",
+      "verdict": "B184",
+      "module": "correspondances-gi01",
+      "method": "stable",
+      "signature": "{people,places,proposal},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E14-05",
+      "name": "Linéarisabilité d’une histoire",
+      "group": "GI01",
+      "contract": "B188",
+      "proof": "B189",
+      "verdict": "B190",
+      "module": "ordres-gi01",
+      "method": "linearize",
+      "signature": "{history,start,spec},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E25-02",
+      "name": "Inventer un opérateur en fonction d’un contrat",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "mondes-gi01",
+      "method": "invent",
+      "signature": "{domain,arity,base=[],variables,equations},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E25-04",
+      "name": "Inventer une distinction qui répare une composition",
+      "group": "GI01",
+      "contract": "B185",
+      "proof": "B186",
+      "verdict": "B187",
+      "module": "tables-gi01",
+      "method": "partition",
+      "signature": "{items,must=[],apart=[],edges=[],features},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "A07",
+      "name": "Sous-types, héritage et exceptions de type",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "domaines-gi02",
+      "method": "inherit",
+      "signature": "{instances,subtypes,defaults,closed}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E07",
+      "name": "Chaînage avant jusqu’au point fixe",
+      "group": "GI02",
+      "contract": "B140",
+      "proof": "B141",
+      "verdict": "B142",
+      "module": "regles-gi02",
+      "method": "consequences",
+      "signature": "spec, {positive=false, budget=Number.MAX_SAFE_INTEGER}={}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E09",
+      "name": "Règles récursives et négation stratifiée",
+      "group": "GI02",
+      "contract": "B140",
+      "proof": "B141",
+      "verdict": "B142",
+      "module": "regles-gi02",
+      "method": "consequences",
+      "signature": "spec, {positive=false, budget=Number.MAX_SAFE_INTEGER}={}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "H01",
+      "name": "Voisinage, alignement et connexité",
+      "group": "GI02",
+      "contract": "B140",
+      "proof": "B141",
+      "verdict": "B142",
+      "module": "chemins-gi02",
+      "method": "gridProof",
+      "signature": "rows",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "I08",
+      "name": "Automates et mémoire minimale du passé",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "machines-gi02",
+      "method": "behavior",
+      "signature": "spec",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "I09",
+      "name": "Sémantique temporelle des buts",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "temps-gi02",
+      "method": "temporal",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "J08",
+      "name": "Inertie et effets indirects en cascade",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "domaines-gi02",
+      "method": "cascade",
+      "signature": "{atoms,before,add,remove,rules,closed}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "N08",
+      "name": "Abstraction par équivalence de comportement",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "machines-gi02",
+      "method": "behavior",
+      "signature": "spec",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "P04",
+      "name": "Préserver une continuation après une action",
+      "group": "GI02",
+      "contract": "B140",
+      "proof": "B141",
+      "verdict": "B142",
+      "module": "chemins-gi02",
+      "method": "graphProof",
+      "signature": "{size,allowed,initial,goals,safe,actions,responses,prefix=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "P08",
+      "name": "Objectifs de maintien, d’évitement et de connaissance",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "temps-gi02",
+      "method": "temporal",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "Q04",
+      "name": "Domaines et propagation de contraintes",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "domaines-gi02",
+      "method": "propagate",
+      "signature": "{variables,constraints,closed}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "R02",
+      "name": "Recherche avant sur transitions",
+      "group": "GI02",
+      "contract": "B140",
+      "proof": "B141",
+      "verdict": "B142",
+      "module": "chemins-gi02",
+      "method": "graphProof",
+      "signature": "{size,allowed,initial,goals,safe,actions,responses,prefix=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "R10",
+      "name": "Reconnaissance des impasses et irréversibilité",
+      "group": "GI02",
+      "contract": "B140",
+      "proof": "B141",
+      "verdict": "B142",
+      "module": "chemins-gi02",
+      "method": "graphProof",
+      "signature": "{size,allowed,initial,goals,safe,actions,responses,prefix=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "X06",
+      "name": "Vérification exhaustive sur modèle fini",
+      "group": "GI02",
+      "contract": "B140",
+      "proof": "B141",
+      "verdict": "B142",
+      "module": "chemins-gi02",
+      "method": "graphProof",
+      "signature": "{size,allowed,initial,goals,safe,actions,responses,prefix=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "Y05",
+      "name": "Raisonnement stratégique et jeux adversariaux",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "machines-gi02",
+      "method": "strategy",
+      "signature": "spec",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E2-06",
+      "name": "Temps ramifié",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "temps-gi02",
+      "method": "temporal",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E2-07",
+      "name": "Connaissance commune",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "temps-gi02",
+      "method": "temporal",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E3-11",
+      "name": "Plus petit et plus grand points fixes",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "fixes-gi02",
+      "method": "fixed",
+      "signature": "equations,{ranked=false}={}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E4-01",
+      "name": "Défense d’un argument attaqué",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "fixes-gi02",
+      "method": "grounded",
+      "signature": "{nodes,attacks,closed}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E4-06",
+      "name": "Coinduction par bisimulation",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "machines-gi02",
+      "method": "behavior",
+      "signature": "spec",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "E5-15",
+      "name": "Observabilité et contrôlabilité",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "machines-gi02",
+      "method": "behavior",
+      "signature": "spec",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "E15-04",
+      "name": "Réduction mutuelle d’abstractions",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "domaines-gi02",
+      "method": "reduceProduct",
+      "signature": "{universe,components,closed}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E15-15",
+      "name": "Temps → connaissance et choix des modalités",
+      "group": "GI02",
+      "contract": "B158",
+      "proof": "B159",
+      "verdict": "B160",
+      "module": "temps-gi02",
+      "method": "temporal",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E23-01",
+      "name": "Chemin respectant les dates",
+      "group": "GI02",
+      "contract": "B140",
+      "proof": "B141",
+      "verdict": "B142",
+      "module": "chemins-gi02",
+      "method": "temporalProof",
+      "signature": "{size,times,birth,contacts}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "A05",
+      "name": "Origine et portée d’une assertion",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "view",
+      "signature": "spec",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "C06",
+      "name": "Création, destruction, fusion et scission",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "changes",
+      "signature": "{p,tables,requireTogether}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "C07",
+      "name": "Identité de groupe et relation partie-tout",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "changes",
+      "signature": "{p,tables,requireTogether}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "D01",
+      "name": "Mémoire épisodique indexée",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "view",
+      "signature": "spec",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "D03",
+      "name": "Paires de traces contrastées",
+      "group": "GI03",
+      "contract": "B137",
+      "proof": "B138",
+      "verdict": "B139",
+      "module": "paires-archive",
+      "method": "pairs",
+      "signature": "spec",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "D05",
+      "name": "Rappel sous conditions",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "recall",
+      "signature": "{p,tables},{ban=[],exclude=[],context=[],ask=[],want=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "D06",
+      "name": "Attention guidée par une question",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "recall",
+      "signature": "{p,tables},{ban=[],exclude=[],context=[],ask=[],want=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "I02",
+      "name": "Contexte temporel construit",
+      "group": "GI03",
+      "contract": "B137",
+      "proof": "B138",
+      "verdict": "B139",
+      "module": "fenetres-archive",
+      "method": "contexts",
+      "signature": "spec",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "S06",
+      "name": "Dominance et table de transpositions",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "modeles-gi03",
+      "method": "search",
+      "signature": "{p,tables,requireTogether},spec,model,question",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "S09",
+      "name": "Recherche bidirectionnelle ou réutilisation de frontière",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "modeles-gi03",
+      "method": "search",
+      "signature": "{p,tables,requireTogether},spec,model,question",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "X03",
+      "name": "Retraits simples et croisés hors ligne",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "audit-gi03",
+      "method": "audit",
+      "signature": "{p,tables,requireTogether,visible},scale",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "X04",
+      "name": "Non-régression et contrôle des préfixes",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "audit-gi03",
+      "method": "audit",
+      "signature": "{p,tables,requireTogether,visible},scale",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "X08",
+      "name": "Détection de fuite et dépendance au futur",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "audit-gi03",
+      "method": "audit",
+      "signature": "{p,tables,requireTogether,visible},scale",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "AA05",
+      "name": "Rappel de sous-épisodes pertinents",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "recall",
+      "signature": "{p,tables},{ban=[],exclude=[],context=[],ask=[],want=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "AA08",
+      "name": "Contre-analogie et mémoire des échecs",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "recall",
+      "signature": "{p,tables},{ban=[],exclude=[],context=[],ask=[],want=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB02",
+      "name": "Identifier le mécanisme et sa version",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "audit-gi03",
+      "method": "audit",
+      "signature": "{p,tables,requireTogether,visible},scale",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB04",
+      "name": "Apprendre un avantage par comparaison appariée",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "audit-gi03",
+      "method": "audit",
+      "signature": "{p,tables,requireTogether,visible},scale",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E8-02",
+      "name": "Obligation de réparation",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "memoire-gi03",
+      "method": "repair",
+      "signature": "{p,tables}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E16-08",
+      "name": "LD · Annonce qui change sa propre vérité",
+      "group": "GI03",
+      "contract": "B161",
+      "proof": "B162",
+      "verdict": "B163",
+      "module": "modeles-gi03",
+      "method": "announcements",
+      "signature": "{visible}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E16-10",
+      "name": "DX · Complétude d’une fenêtre distribuée",
+      "group": "GI03",
+      "contract": "B137",
+      "proof": "B138",
+      "verdict": "B139",
+      "module": "clotures",
+      "method": "distributed",
+      "signature": "spec",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "D04",
+      "name": "Extraire une régularité de plusieurs épisodes",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "gardes-gi04",
+      "method": "rule",
+      "signature": "rows,{held=[],signed=true}={}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "F04",
+      "name": "Défaut avec exception apprise",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "gardes-gi04",
+      "method": "rule",
+      "signature": "rows,{held=[],signed=true}={}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "J02",
+      "name": "Préconditions, effets et préservation",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "gardes-gi04",
+      "method": "action",
+      "signature": "rows,held=[]",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "K09",
+      "name": "Monde hors modèle",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "langages-gi04",
+      "method": "widen",
+      "signature": "rows,labels",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "L04",
+      "name": "Génération de causes latentes",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "langages-gi04",
+      "method": "refine",
+      "signature": "grammar,{edges,facts=[],start,goals,task,horizon}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "M05",
+      "name": "Exceptions et sélection de procédures",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "gardes-gi04",
+      "method": "procedures",
+      "signature": "ranks,observed,queries",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "M10",
+      "name": "Apprentissage de modèles d’action",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "gardes-gi04",
+      "method": "action",
+      "signature": "rows,held=[]",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "N01",
+      "name": "Inventer un critère entre parties",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "gardes-gi04",
+      "method": "relations",
+      "signature": "rows,held=[]",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "P05",
+      "name": "Inférer la règle de victoire parmi plusieurs",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "contraintes-gi04",
+      "method": "victory",
+      "signature": "actors,places,hypotheses,observations,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "P06",
+      "name": "Apprendre depuis des quasi-succès",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "gardes-gi04",
+      "method": "rule",
+      "signature": "rows,{held=[],signed=true}={}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "Q03",
+      "name": "Affecter des symboles sous règles",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "contraintes-gi04",
+      "method": "assign",
+      "signature": "variables,domain,constraints=[],injective=false,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "R05",
+      "name": "Planification hiérarchique et décomposition",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "langages-gi04",
+      "method": "refine",
+      "signature": "grammar,{edges,facts=[],start,goals,task,horizon}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "U02",
+      "name": "Découvrir les arguments d’une opération",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "synthese-gi04",
+      "method": "synthesize",
+      "signature": "{arity,operations,examples,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "U05",
+      "name": "Synthèse de programmes depuis des exemples",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "synthese-gi04",
+      "method": "synthesize",
+      "signature": "{arity,operations,examples,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "U08",
+      "name": "Synthèse guidée par contre-exemples",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "synthese-gi04",
+      "method": "synthesize",
+      "signature": "{arity,operations,examples,horizon},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z03",
+      "name": "Programmes sur chaînes et langages formels",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "langages-gi04",
+      "method": "grammars",
+      "signature": "{alphabet,samples,queries,states,old=1},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB01",
+      "name": "Décrire le blocage indépendamment du jeu",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "gardes-gi04",
+      "method": "symptoms",
+      "signature": "rows",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E3-02",
+      "name": "Interpolation entre deux théories",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "contraintes-gi04",
+      "method": "interpolate",
+      "signature": "left,right,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E25-08",
+      "name": "Inventer les conditions latérales d’une règle",
+      "group": "GI04",
+      "contract": "B179",
+      "proof": "B180",
+      "verdict": "B181",
+      "module": "contraintes-gi04",
+      "method": "cancellation",
+      "signature": "domains",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "D08",
+      "name": "Oubli sélectif et récupération",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "sources-gi05",
+      "method": "inspect",
+      "signature": "{visible,p},{games=[],families=[],withdraw=[],context=[],separate=[]}={}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "F01",
+      "name": "Provenance des faits",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "preuves-gi05",
+      "method": "derive",
+      "signature": "{facts,rules,arguments:args=[],higher=[],compare=[]},{Train,Support},assume=[]",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "F02",
+      "name": "Réfuter une explication par son retour",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "revision-gi05",
+      "method": "reconsider",
+      "signature": "view,policy,theory",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "F03",
+      "name": "Révision limitée à un sujet et un épisode",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "revision-gi05",
+      "method": "reconsider",
+      "signature": "view,policy,theory",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "F05",
+      "name": "Justifications multiples et rétraction sélective",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "preuves-gi05",
+      "method": "revise",
+      "signature": "view,policy,theory",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "F07",
+      "name": "Raisonnement non monotone et priorités",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "preuves-gi05",
+      "method": "derive",
+      "signature": "{facts,rules,arguments:args=[],higher=[],compare=[]},{Train,Support},assume=[]",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "L02",
+      "name": "Réexaminer une hypothèse après blocage",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "revision-gi05",
+      "method": "reconsider",
+      "signature": "view,policy,theory",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "L06",
+      "name": "Explication contrastive",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "preuves-gi05",
+      "method": "derive",
+      "signature": "{facts,rules,arguments:args=[],higher=[],compare=[]},{Train,Support},assume=[]",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "V01",
+      "name": "Réouvrir une lecture après une impasse",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "revision-gi05",
+      "method": "reconsider",
+      "signature": "view,policy,theory",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "W06",
+      "name": "Détection des raisonnements circulaires",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "preuves-gi05",
+      "method": "derive",
+      "signature": "{facts,rules,arguments:args=[],higher=[],compare=[]},{Train,Support},assume=[]",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "W07",
+      "name": "Indépendance des preuves",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "sources-gi05",
+      "method": "inspect",
+      "signature": "{visible,p},{games=[],families=[],withdraw=[],context=[],separate=[]}={}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "AA01",
+      "name": "Archivage d’épisodes avec provenance vérifiable",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "sources-gi05",
+      "method": "inspect",
+      "signature": "{visible,p},{games=[],families=[],withdraw=[],context=[],separate=[]}={}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "AA02",
+      "name": "Exclusion du jeu cible avant tout apprentissage",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "sources-gi05",
+      "method": "training",
+      "signature": "view,params",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "AA03",
+      "name": "Exclusion d’une famille entière",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "sources-gi05",
+      "method": "training",
+      "signature": "view,params",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB10",
+      "name": "Réévaluation après changement du moteur",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "revision-gi05",
+      "method": "recheck",
+      "signature": "view,scale,current",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E14-14",
+      "name": "Sémantique d’une suppression concurrente",
+      "group": "GI05",
+      "contract": "B164",
+      "proof": "B165",
+      "verdict": "B166",
+      "module": "revision-gi05",
+      "method": "reconcile",
+      "signature": "{p,tables}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "O02",
+      "name": "Rappel d’un rôle fonctionnel",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "motifs-gi06",
+      "method": "align",
+      "signature": "records,{objects,links,holds},graph,budget",
+      "shared": 2,
+      "exercise": "direct"
+    },
+    {
+      "id": "O04",
+      "name": "Transmettre une commande sous conditions",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "plan-gi06",
+      "method": "plan",
+      "signature": "env,{steps=[],start,ticks,probe=false,actual=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "O08",
+      "name": "Adaptation d’un cas mémorisé",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "plan-gi06",
+      "method": "prepare",
+      "signature": "view,reserve,spec,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "O09",
+      "name": "Détection du transfert négatif",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "essais-gi06",
+      "method": "transferAudit",
+      "signature": "log,scale,{start,world,seed,budget,engine,axis,memories}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "O10",
+      "name": "Généralisation systématique",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "essais-gi06",
+      "method": "generalize",
+      "signature": "env,{width,start,ticks}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "V04",
+      "name": "Choisir entre changement de loi et état invisible",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "plan-gi06",
+      "method": "plan",
+      "signature": "env,{steps=[],start,ticks,probe=false,actual=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "Y03",
+      "name": "Théorie de l’esprit et fausse croyance",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "perspective-gi06",
+      "method": "perspective",
+      "signature": "spec,budget",
+      "shared": 1,
+      "exercise": "direct"
+    },
+    {
+      "id": "AA04",
+      "name": "Indexation par motifs relationnels",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "motifs-gi06",
+      "method": "library",
+      "signature": "view,{target,families=[],withdraw=[],context=[]}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "AA07",
+      "name": "Projection sélective et adaptation",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "motifs-gi06",
+      "method": "align",
+      "signature": "records,{objects,links,holds},graph,budget",
+      "shared": 2,
+      "exercise": "direct"
+    },
+    {
+      "id": "AA09",
+      "name": "Composition de plusieurs souvenirs",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "plan-gi06",
+      "method": "plan",
+      "signature": "env,{steps=[],start,ticks,probe=false,actual=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "E6-09",
+      "name": "Transfert sous observabilité réduite",
+      "group": "GI06",
+      "contract": "B167",
+      "proof": "B168",
+      "verdict": "B169",
+      "module": "plan-gi06",
+      "method": "plan",
+      "signature": "env,{steps=[],start,ticks,probe=false,actual=[]}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "A02",
+      "name": "Substitution et unification",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "unification-gi07",
+      "method": "unifyPositive",
+      "signature": "left,right,{shared=false}={}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "A09",
+      "name": "Représentations équivalentes",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "portee-gi07",
+      "method": "compareTerms",
+      "signature": "a,b",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "M06",
+      "name": "Anti-unification et généralisation structurelle",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "generalise",
+      "method": "generalize",
+      "signature": "left,right",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "N03",
+      "name": "Conjonction, abstraction et prédicat intermédiaire",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "portee-gi07",
+      "method": "abstractions",
+      "signature": "laws",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "O01",
+      "name": "Rejouer une relation sur de nouveaux sites",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "generalise",
+      "method": "replayPositions",
+      "signature": "{Fun,Var,Bind,Edge,Root,Next}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E3-01",
+      "name": "Oubli logique exact",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "citations",
+      "method": "forget",
+      "signature": "term,name",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E3-08",
+      "name": "Substitution sans capture",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "portee-gi07",
+      "method": "substitute",
+      "signature": "term,entries",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E7-01",
+      "name": "Réification des règles de raisonnement",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "citation-gi07",
+      "method": "reify",
+      "signature": "{premise,head,swap},facts,run=[]",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E8-05",
+      "name": "Pertinence logique d’une implication",
+      "group": "GI07",
+      "contract": "B170",
+      "proof": "B171",
+      "verdict": "B172",
+      "module": "portee-gi07",
+      "method": "compareTerms",
+      "signature": "a,b",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "M07",
+      "name": "Induction logique relationnelle récursive",
+      "group": "GI08",
+      "contract": "B173",
+      "proof": "B174",
+      "verdict": "B175",
+      "module": "induction-gi08",
+      "method": "learn",
+      "signature": "{grammar,structures},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E25-01",
+      "name": "Diagnostiquer l’insuffisance du calcul disponible",
+      "group": "GI08",
+      "contract": "B173",
+      "proof": "B174",
+      "verdict": "B175",
+      "module": "expressivite-gi08",
+      "method": "expressive",
+      "signature": "{domain,arity,operations,target},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E25-10",
+      "name": "Évaluer la complétude relative d’une bibliothèque",
+      "group": "GI08",
+      "contract": "B173",
+      "proof": "B174",
+      "verdict": "B175",
+      "module": "expressivite-gi08",
+      "method": "expressive",
+      "signature": "{domain,arity,operations,target},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "A06",
+      "name": "Objets, propriétés et événements réifiés",
+      "group": "GI09",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "termes-versions",
+      "method": "records",
+      "signature": "spec,{to,decl,map}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "V05",
+      "name": "Versions, migration et retour arrière",
+      "group": "GI09",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "termes-versions",
+      "method": "records",
+      "signature": "spec,{to,decl,map}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "E2-11",
+      "name": "Niveaux de langage et citation",
+      "group": "GI09",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "termes-versions",
+      "method": "records",
+      "signature": "spec,{to,decl,map}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "H02",
+      "name": "Passage critique et composantes",
+      "group": "GI10",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "retraits-plans",
+      "method": "cuts",
+      "signature": "vertices,edges,{directed=false,budget=4096}={}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E4-03",
+      "name": "Modèles stables avec négation cyclique",
+      "group": "GI10",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "retraits-plans",
+      "method": "stable",
+      "signature": "atoms,rules,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "R08",
+      "name": "Réparation locale et reprise incrémentale",
+      "group": "GI11",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "retraits-plans",
+      "method": "repair",
+      "signature": "{states,start,goals,plan,arcs,holds=[],budget}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "W03",
+      "name": "Localiser automatiquement la première rupture",
+      "group": "GI11",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "retraits-plans",
+      "method": "repair",
+      "signature": "{states,start,goals,plan,arcs,holds=[],budget}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "D09",
+      "name": "Révision rétrospective des traces",
+      "group": "GI12",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "demonstrations",
+      "method": "replay",
+      "signature": "spec,versions,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "M09",
+      "name": "Apprentissage à partir d’une démonstration expliquée",
+      "group": "GI12",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "demonstrations",
+      "method": "explain",
+      "signature": "{domain,steps,goal},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "N02",
+      "name": "Construire une propriété historique",
+      "group": "GI13",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "apprentissage-traces",
+      "method": "memories",
+      "signature": "states,alphabet,letters,expected,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "W08",
+      "name": "Apprentissage du choix de stratégie",
+      "group": "GI13",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "apprentissage-traces",
+      "method": "strategies",
+      "signature": "methods,contexts,held,trials,limit",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "A01",
+      "name": "Symboles, constantes, variables et types",
+      "group": "GI14",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "termes-versions",
+      "method": "terms",
+      "signature": "{trees,signature:decl,variables=[],opaque=[],equal=[],truth='bool'}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "A03",
+      "name": "Prédicats à plusieurs arguments",
+      "group": "GI14",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "termes-versions",
+      "method": "terms",
+      "signature": "{trees,signature:decl,variables=[],opaque=[],equal=[],truth='bool'}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "M08",
+      "name": "Apprentissage incrémental et dérive de loi",
+      "group": "GI15",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "apprentissage-traces",
+      "method": "periods",
+      "signature": "keys,outputs,observations,penalty,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11",
+      "name": "Raisonnement équationnel et congruence",
+      "group": "GI16",
+      "contract": "B176",
+      "proof": "B177",
+      "verdict": "B178",
+      "module": "termes-versions",
+      "method": "terms",
+      "signature": "{trees,signature:decl,variables=[],opaque=[],equal=[],truth='bool'}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "A08",
+      "name": "Niveaux de description et unités",
+      "group": "GA01",
+      "contract": "B143",
+      "proof": "B144",
+      "verdict": "B145",
+      "module": "unites-ga01",
+      "method": "quantities",
+      "signature": "spec",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "D07",
+      "name": "Consolidation et compression",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "compression-ga01",
+      "method": "compress",
+      "signature": "view,grammar,budget",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "F09",
+      "name": "Révision minimale et retour à une ancienne théorie",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "revision-ga01",
+      "method": "revise",
+      "signature": "spec,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "G01",
+      "name": "Comptage, ordre et extrema",
+      "group": "GA01",
+      "contract": "B143",
+      "proof": "B144",
+      "verdict": "B145",
+      "module": "comptes-ga01",
+      "method": "groups",
+      "signature": "{groups,values,entries,strict,closed}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "G04",
+      "name": "Ensembles, multisets et multiplicité",
+      "group": "GA01",
+      "contract": "B143",
+      "proof": "B144",
+      "verdict": "B145",
+      "module": "comptes-ga01",
+      "method": "groups",
+      "signature": "{groups,values,entries,strict,closed}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "G06",
+      "name": "Congruences, parité et périodicité",
+      "group": "GA01",
+      "contract": "B143",
+      "proof": "B144",
+      "verdict": "B145",
+      "module": "residus-ga01",
+      "method": "residues",
+      "signature": "{positions,words}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "G09",
+      "name": "Suites, récurrences et fonctions par morceaux",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "equations-ga01",
+      "method": "recurrence",
+      "signature": "{initial,steps,branches}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "G10",
+      "name": "Calcul combinatoire et dénombrement",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "contraintes-ga01",
+      "method": "enumerate",
+      "signature": "{variables,domain,constraints,injective,project=variables},budget",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "H04",
+      "name": "Orientation et réflexion",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "reperes-ga01",
+      "method": "orient",
+      "signature": "{allowed,pairs,direction}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "H06",
+      "name": "Repères locaux et changement de référentiel",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "reperes-ga01",
+      "method": "change",
+      "signature": "{from,to,coordinates,vector=false}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "H10",
+      "name": "Géométrie métrique et visibilité",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "segments-ga01",
+      "method": "visibility",
+      "signature": "{from,to,layer,radius,obstacles}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "I03",
+      "name": "Estimation de phase et période",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "horloges-ga01",
+      "method": "infer",
+      "signature": "{actions,history,maximum},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "I06",
+      "name": "Horloges multiples et synchronisation",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "horloges-ga01",
+      "method": "synchronize",
+      "signature": "clocks,horizon",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "J01",
+      "name": "Contribution à un critère observé",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "contributions-ga01",
+      "method": "contributions",
+      "signature": "view,scale,criteria",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "J10",
+      "name": "Lois quantitatives et dépendances qualitatives",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "variations-ga01",
+      "method": "variations",
+      "signature": "{observations,unit,...spec}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "K06",
+      "name": "Probabilités et mise à jour bayésienne",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "lois-ga01",
+      "method": "bayes",
+      "signature": "rows",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "L07",
+      "name": "Parcimonie et longueur de description",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "compression-ga01",
+      "method": "compress",
+      "signature": "view,grammar,budget",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "N07",
+      "name": "Invention d’une variable d’état ou d’un compteur",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "memoire-ga01",
+      "method": "invent",
+      "signature": "{actions,episodes,maximum},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "P02",
+      "name": "Composer un objectif et sa mesure",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "objectifs-ga01",
+      "method": "objective",
+      "signature": "{criteria,records}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Q05",
+      "name": "Contraintes globales et couplage maximal",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "contraintes-ga01",
+      "method": "maximum",
+      "signature": "actors,targets,allowed",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Q08",
+      "name": "Optimisation discrète et flot à coût minimum",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "contraintes-ga01",
+      "method": "flow",
+      "signature": "{balances,arcs},budget",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Q09",
+      "name": "Noyau insatisfaisable et relaxation minimale",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "contraintes-ga01",
+      "method": "relax",
+      "signature": "spec,budget",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "R07",
+      "name": "Planification temporelle et ordonnancement",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "contraintes-ga01",
+      "method": "schedule",
+      "signature": "{jobs,prior=[],horizon},budget",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "R09",
+      "name": "Plan robuste, politique cyclique ou sous risque",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "risque-ga01",
+      "method": "policies",
+      "signature": "{states,actions,start,goals,moves},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "T02",
+      "name": "Valeur de l’information",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "information-ga01",
+      "method": "information",
+      "signature": "{actions,outcomes,joint,returns,preparation,measurement}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "T06",
+      "name": "Choix minimax d’une expérience",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "objectifs-ga01",
+      "method": "probe",
+      "signature": "{hypotheses,probes,replies}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "W01",
+      "name": "Comparer deux budgets de réflexion",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "objectifs-ga01",
+      "method": "reflect",
+      "signature": "{short,long,gains,price}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "W04",
+      "name": "Auto-évaluation et calibration",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "audit-ga01",
+      "method": "coverage",
+      "signature": "{cases,unit,threshold}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "Y07",
+      "name": "Équilibre, négociation et incitations",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "strategies-ga01",
+      "method": "incentives",
+      "signature": "{players,actions,profiles}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z10",
+      "name": "Apprentissage d’une stratégie par récompense différée",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "strategies-ga01",
+      "method": "credit",
+      "signature": "{features,episodes,options}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB03",
+      "name": "Enregistrer le coût, les prérequis et la décision changée",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "contributions-ga01",
+      "method": "contributions",
+      "signature": "view,scale,criteria",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB05",
+      "name": "Apprendre les interactions entre méthodes",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "contributions-ga01",
+      "method": "contributions",
+      "signature": "view,scale,criteria",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB06",
+      "name": "Séparer fréquence et fiabilité",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "audit-ga01",
+      "method": "reliability",
+      "signature": "view,{samples,separate=[]}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E2-10",
+      "name": "Dépendance et indépendance conditionnelle",
+      "group": "GA01",
+      "contract": "B143",
+      "proof": "B144",
+      "verdict": "B145",
+      "module": "tables-ga01",
+      "method": "conditional",
+      "signature": "{xs,ys,zs,masses}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E4-04",
+      "name": "Fusion symétrique sous contrainte",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "revision-ga01",
+      "method": "merge",
+      "signature": "spec,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E5-03",
+      "name": "Biais de sélection par effet commun",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "lois-ga01",
+      "method": "selection",
+      "signature": "{rows,query}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E5-07",
+      "name": "Incertitude du modèle et variabilité du monde",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "lois-ga01",
+      "method": "repetitions",
+      "signature": "{signals,models,horizon},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E5-12",
+      "name": "Regret maximal et choix prudent",
+      "group": "GA01",
+      "contract": "B143",
+      "proof": "B144",
+      "verdict": "B145",
+      "module": "tables-ga01",
+      "method": "prudence",
+      "signature": "{options,scenarios,gains,unit,criterion=null}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E8-03",
+      "name": "Cycle collectif de préférences",
+      "group": "GA01",
+      "contract": "B143",
+      "proof": "B144",
+      "verdict": "B145",
+      "module": "comptes-ga01",
+      "method": "election",
+      "signature": "{candidates,voters,ballots}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E8-10",
+      "name": "Cohérence dimensionnelle d’une loi inconnue",
+      "group": "GA01",
+      "contract": "B215",
+      "proof": "B216",
+      "verdict": "B217",
+      "module": "equations-ga01",
+      "method": "dimensions",
+      "signature": "{inputs,target}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-05",
+      "name": "Invariants projectifs",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "reperes-ga01",
+      "method": "crossRatio",
+      "signature": "left,right",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-08",
+      "name": "Subdivision par intersections",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "segments-ga01",
+      "method": "subdivide",
+      "signature": "segments",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-13",
+      "name": "Relèvement d’un chemin périodique",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "relevements-ga01",
+      "method": "lift",
+      "signature": "{period,readings,bound=null}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E14-02",
+      "name": "Reconstruction par horloges vectorielles",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "horloges-ga01",
+      "method": "receive",
+      "signature": "local,message,recipient",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E15-07",
+      "name": "Preuves multiples → poids probabiliste",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "evenements-ga01",
+      "method": "independent",
+      "signature": "theory,sources,budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E15-08",
+      "name": "Probabilité → nécessité logique",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "evenements-ga01",
+      "method": "events",
+      "signature": "theory,rows",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E19-03",
+      "name": "Transport parallèle dépendant du chemin",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "reperes-ga01",
+      "method": "parallel",
+      "signature": "{path,tangent}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-02",
+      "name": "Agrégation markovienne exacte",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "processus-ga01",
+      "method": "aggregate",
+      "signature": "{states,blocks,weights}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-06",
+      "name": "Dépendance à l’âge d’une attente",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "processus-ga01",
+      "method": "residual",
+      "signature": "{law,parameter,age,delay}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-07",
+      "name": "Compétition entre événements aléatoires",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "processus-ga01",
+      "method": "race",
+      "signature": "{clocks,shocks}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E23-07",
+      "name": "Agrégation sous contrainte logique",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "scrutins-ga01",
+      "method": "judgment",
+      "signature": "{variables,clauses,ballots,priority},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E23-08",
+      "name": "Cascade d’information et observation des actions",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "scrutins-ga01",
+      "method": "cascade",
+      "signature": "{states,prior,signals,weights,tie,observations}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E23-10",
+      "name": "Seuil de diffusion et masse critique",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "collectif-ga01",
+      "method": "diffusion",
+      "signature": "{vertices,edges,limits,target=vertices},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E23-12",
+      "name": "Valeur marginale d’une coalition",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "collectif-ga01",
+      "method": "marginal",
+      "signature": "{players,values},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E24-01",
+      "name": "Marginales → couplage → existence d’un monde",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "marginales-ga01",
+      "method": "couple",
+      "signature": "{variables,domain,marginals},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E24-02",
+      "name": "Indépendance → agrégation → prédiction",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "lois-ga01",
+      "method": "selection",
+      "signature": "{rows,query}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E24-04",
+      "name": "Prédiction → sélection adaptative → garantie",
+      "group": "GA01",
+      "contract": "B206",
+      "proof": "B207",
+      "verdict": "B208",
+      "module": "audit-ga01",
+      "method": "coverage",
+      "signature": "{cases,unit,threshold}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E25-05",
+      "name": "Choisir entre puissance expressive et coût de preuve",
+      "group": "GA01",
+      "contract": "B212",
+      "proof": "B213",
+      "verdict": "B214",
+      "module": "definitions-ga01",
+      "method": "definitions",
+      "signature": "{facts,rules,cases,fresh},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E26-03",
+      "name": "GSD · Rencontres stochastiques sur un espace partagé",
+      "group": "GA01",
+      "contract": "B218",
+      "proof": "B219",
+      "verdict": "B220",
+      "module": "processus-ga01",
+      "method": "encounters",
+      "signature": "{domain,left,right,relation},budget",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E26-07",
+      "name": "GMD · Reconstitution de repères modulo symétrie",
+      "group": "GA01",
+      "contract": "B209",
+      "proof": "B210",
+      "verdict": "B211",
+      "module": "relevements-ga01",
+      "method": "orientLoop",
+      "signature": "{half,edges},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "G05",
+      "name": "Arithmétique entière, rationnelle et intervalles",
+      "group": "GA02",
+      "contract": "B146",
+      "proof": "B147",
+      "verdict": "B148",
+      "module": "rationnels-ga02",
+      "method": "exact",
+      "signature": "",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "G07",
+      "name": "Algèbre linéaire et corps finis",
+      "group": "GA02",
+      "contract": "B146",
+      "proof": "B147",
+      "verdict": "B148",
+      "module": "corps-ga02",
+      "method": "field",
+      "signature": "{elements,zero,one,add,mul}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "G08",
+      "name": "Conservation, bornes et monotonie",
+      "group": "GA02",
+      "contract": "B146",
+      "proof": "B147",
+      "verdict": "B148",
+      "module": "conservation-ga02",
+      "method": "inspect",
+      "signature": "{states,agents,start,edges,closed,values,limits,need,unit}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "J09",
+      "name": "Dynamique autonome, équilibre et saturation",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "dynamique-ga02",
+      "method": "autonomous",
+      "signature": "{states,start,next,fields=[],values=states.map((",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "K07",
+      "name": "Incertitude imprécise et décision robuste",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "incertitude-ga02",
+      "method": "robust",
+      "signature": "{scenarios,losses,laws}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Q07",
+      "name": "Théories combinées et contraintes numériques",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "combinaison-ga02",
+      "method": "mixed",
+      "signature": "{sorts,variables,tables=[],same=[],distinct=[],applications=[],tests=[],cost=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "S05",
+      "name": "Heuristiques admissibles et bornes",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "bornage-ga02",
+      "method": "heuristic",
+      "signature": "{states,edges,goals,h,path}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z07",
+      "name": "Systèmes hybrides et dynamique continue",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "trajectoires-ga02",
+      "method": "hybrid",
+      "signature": "{modes,start,initial,horizon},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB07",
+      "name": "Estimer l’incertitude du rappel",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "incertitude-ga02",
+      "method": "recallRisk",
+      "signature": "view,{target,question,cohort,commonBernoulli=false,epsilon,alpha,threshold,...policy}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E5-02",
+      "name": "Récupérabilité d’une statistique",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "incertitude-ga02",
+      "method": "recover",
+      "signature": "rows",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E7-08",
+      "name": "Borne de complexité sur toute stratégie",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "bornage-ga02",
+      "method": "interrogation",
+      "signature": "{hypotheses,arity,questions},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-02",
+      "name": "Réalisation d’un réseau de distances",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "structures-ga02",
+      "method": "realize",
+      "signature": "{squared,dimension,distinct=false}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-03",
+      "name": "Rigidité et degrés de liberté",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "structures-ga02",
+      "method": "rigidity",
+      "signature": "{points,bars}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-09",
+      "name": "Enveloppe convexe et hyperplan séparateur",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "regions-ga02",
+      "method": "hull",
+      "signature": "{points,target},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-10",
+      "name": "Décomposition en régions de proximité",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "regions-ga02",
+      "method": "voronoi",
+      "signature": "sites",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-11",
+      "name": "Espace des configurations d’un corps étendu",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "regions-ga02",
+      "method": "strip",
+      "signature": "{length,width,from,to,directed=true}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-02",
+      "name": "Arrondi vers l’extérieur et certificat numérique",
+      "group": "GA02",
+      "contract": "B146",
+      "proof": "B147",
+      "verdict": "B148",
+      "module": "rationnels-ga02",
+      "method": "outward",
+      "signature": "x,k",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-03",
+      "name": "Existence, nombre et isolement des racines",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "sturm-ga02",
+      "method": "isolate",
+      "signature": "{poly,left,right},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-05",
+      "name": "Limite et valeur atteinte",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "dynamique-ga02",
+      "method": "relaxation",
+      "signature": "{limit,amplitude,rate,law,epsilon}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-06",
+      "name": "Continuité et module de précision",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "completion-ga02",
+      "method": "modulus",
+      "signature": "{order,factor,epsilon}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-07",
+      "name": "Différentiabilité et analyse locale",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "analyse-ga02",
+      "method": "local",
+      "signature": "{left,right,value}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-08",
+      "name": "Accumulation continue avec erreur bornée",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "analyse-ga02",
+      "method": "quadrature",
+      "signature": "{poly,nodes}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-10",
+      "name": "Horizon maximal de solution",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "trajectoires-ga02",
+      "method": "maximal",
+      "signature": "{initial,center=0,coefficient,power,time}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-11",
+      "name": "Stabilité et attraction",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "phases-ga02",
+      "method": "basins",
+      "signature": "{factor,roots,interval}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-13",
+      "name": "Enveloppe des trajectoires accessibles",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "trajectoires-ga02",
+      "method": "reachable",
+      "signature": "{initial,segments,target}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-14",
+      "name": "Accumulation de sauts en temps fini",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "trajectoires-ga02",
+      "method": "zeno",
+      "signature": "{block,ratio,cycles,time,continuation}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-15",
+      "name": "Sensibilité et conditionnement",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "analyse-ga02",
+      "method": "sensitivity",
+      "signature": "{matrix,rhs,delta}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E15-14",
+      "name": "Séquence de transformations → budget d’erreur",
+      "group": "GA02",
+      "contract": "B146",
+      "proof": "B147",
+      "verdict": "B148",
+      "module": "bornes-ga02",
+      "method": "budget",
+      "signature": "mode,steps,{initial=zero,margin}={}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E16-07",
+      "name": "CX · Permutation d’une limite et d’une intégrale",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "integrales-ga02",
+      "method": "exchange",
+      "signature": "{terms=[],amplitude,p,q,n}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E19-01",
+      "name": "Tester la géométrie par défaut angulaire",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "courbure-ga02",
+      "method": "triangle",
+      "signature": "{angles,curvature}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E19-02",
+      "name": "Construire une géodésique dans une carte courbe",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "courbure-ga02",
+      "method": "geodesic",
+      "signature": "a,b",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E19-07",
+      "name": "Distinguer retournement local et recouvrement global",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "deformations-ga02",
+      "method": "covering",
+      "signature": "{inner,outer,degree,scale=[1,0],offset=[0,0],conjugate=false}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E19-08",
+      "name": "Étirement anisotrope et changement de repère",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "deformations-ga02",
+      "method": "principal",
+      "signature": "matrix",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E19-10",
+      "name": "Prolonger des contraintes de déformation",
+      "group": "GA02",
+      "contract": "B227",
+      "proof": "B228",
+      "verdict": "B229",
+      "module": "structures-ga02",
+      "method": "extend",
+      "signature": "{size,width=1,edges,anchors}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-03",
+      "name": "Stationnarité, convergence et moyenne temporelle",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "markov-ga02",
+      "method": "longRun",
+      "signature": "{states,weights,initial},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-04",
+      "name": "Premier passage et temps moyen",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "markov-ga02",
+      "method": "passage",
+      "signature": "{states,weights,start,goals,horizon},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-05",
+      "name": "Queue lourde et attente infinie",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "limites-ga02",
+      "method": "tail",
+      "signature": "{shift,exponent,terms}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-09",
+      "name": "Extinction par plus petit point fixe",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "extinction-ga02",
+      "method": "extinction",
+      "signature": "weights,bits=8",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-10",
+      "name": "Variation quadratique et règle de calcul",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "integrales-ga02",
+      "method": "variation",
+      "signature": "{times,variance,slope,theta,tolerance,sample}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-12",
+      "name": "Bifurcation d’un équilibre",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "phases-ga02",
+      "method": "fold",
+      "signature": "{a,b,c,d,mu}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-13",
+      "name": "Cycle limite et section de retour",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "phases-ga02",
+      "method": "section",
+      "signature": "{growth,damping,omega,radius}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-14",
+      "name": "Bassins d’attraction et séparatrice",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "phases-ga02",
+      "method": "basins",
+      "signature": "{factor,roots,interval}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-06",
+      "name": "Classes de cycles modulo les bords",
+      "group": "GA02",
+      "contract": "B146",
+      "proof": "B147",
+      "verdict": "B148",
+      "module": "corps-ga02",
+      "method": "field",
+      "signature": "{elements,zero,one,add,mul}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-07",
+      "name": "Dualité et certificat d’optimalité",
+      "group": "GA02",
+      "contract": "B230",
+      "proof": "B231",
+      "verdict": "B232",
+      "module": "dualite-ga02",
+      "method": "linearProgram",
+      "signature": "{A,b,c},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-13",
+      "name": "Différents modes de convergence",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "limites-ga02",
+      "method": "modes",
+      "signature": "{terms,radius,point,n}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-15",
+      "name": "Construction sur un espace complet",
+      "group": "GA02",
+      "contract": "B224",
+      "proof": "B225",
+      "verdict": "B226",
+      "module": "completion-ga02",
+      "method": "completeRoot",
+      "signature": "value,digits",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E23-04",
+      "name": "Consensus et quantité conservée",
+      "group": "GA02",
+      "contract": "B146",
+      "proof": "B147",
+      "verdict": "B148",
+      "module": "conservation-ga02",
+      "method": "shortage",
+      "signature": "{actions,effects,initial,need,unit,closed}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E23-05",
+      "name": "Polarisation par interaction sélective",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "opinions-ga02",
+      "method": "opinions",
+      "signature": "{agents,initial,radius},budget=256",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E24-06",
+      "name": "Probabilités → exécution conditionnelle → budget global",
+      "group": "GA02",
+      "contract": "B146",
+      "proof": "B147",
+      "verdict": "B148",
+      "module": "bornes-ga02",
+      "method": "interval",
+      "signature": "a,op,b",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E26-18",
+      "name": "SMX · Échanger arrêt aléatoire et espérance",
+      "group": "GA02",
+      "contract": "B221",
+      "proof": "B222",
+      "verdict": "B223",
+      "module": "limites-ga02",
+      "method": "stopping",
+      "signature": "{failure,base,cost,gain,n}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E08",
+      "name": "Résolution, réfutation et preuve par cas",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "clauses-ga03",
+      "method": "reason",
+      "signature": "{variables,scopes,goal,limit=1024}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E10",
+      "name": "Preuve inductive ou par invariant",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "induction-ga03",
+      "method": "induction",
+      "signature": "{size,initial,goals,safe,actions,responses,candidate}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12",
+      "name": "Raisonnement hypothétique et décharge",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "clauses-ga03",
+      "method": "reason",
+      "signature": "{variables,scopes,goal,limit=1024}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "H11",
+      "name": "Réduction d’un problème à un autre",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "induction-ga03",
+      "method": "verifyCut",
+      "signature": "p,Claim,Member",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "K08",
+      "name": "Identifiabilité et équivalence observationnelle",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "induction-ga03",
+      "method": "experiments",
+      "signature": "{states,actions,responses}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "N09",
+      "name": "Changement de langage de description",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "reseaux-ga03",
+      "method": "network",
+      "signature": "rows,law",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "U06",
+      "name": "Boucles, branchements et conditions d’arrêt",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "induction-ga03",
+      "method": "induction",
+      "signature": "{size,initial,goals,safe,actions,responses,candidate}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "U09",
+      "name": "Réécriture équationnelle et formes normales",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "mots-ga03",
+      "method": "normalize",
+      "signature": "{states,alphabet,labels,delta,rules,word},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "X05",
+      "name": "Explication fidèle et certificat de décision",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "noyau-ga03",
+      "method": "replay",
+      "signature": "spec",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z04",
+      "name": "Preuve mathématique structurée",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "reseaux-ga03",
+      "method": "invariant",
+      "signature": "spec,claim",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z05",
+      "name": "Types dépendants et logique d’ordre supérieur",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "types-ga03",
+      "method": "dependent",
+      "signature": "{types,term,goal},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z06",
+      "name": "Logiques de ressources et séparation",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "noyau-ga03",
+      "method": "replay",
+      "signature": "spec",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z08",
+      "name": "Calcul symbolique exact",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "fractions-ga03",
+      "method": "rational",
+      "signature": "expression,constants={}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E2-13",
+      "name": "Contraintes sur les modèles finis et infinis",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "cardinalites-ga03",
+      "method": "endomorphism",
+      "signature": "domain,images",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E3-10",
+      "name": "Réécriture avec preuve de confluence",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "reseaux-ga03",
+      "method": "reductions",
+      "signature": "terms,rules",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E4-07",
+      "name": "Préservation par homomorphisme",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "applications-ga03",
+      "method": "homomorphism",
+      "signature": "{X,Y,F,source,target,queries=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E4-12",
+      "name": "Preuve compositionnelle par contrats",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "contrats-ga03",
+      "method": "pipeline",
+      "signature": "{variables,initial,stages,post,limit=1024}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E4-13",
+      "name": "Conservativité d’une extension de théorie",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "contrats-ga03",
+      "method": "extensions",
+      "signature": "{variables,base,modules,fresh=false,limit=1024}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E5-11",
+      "name": "Synthèse et preuve d’un plan paramétrique",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "plans-ga03",
+      "method": "guarantees",
+      "signature": "{atoms,base,rules,goals},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E7-02",
+      "name": "Synthèse d’une règle dérivée avec obligations",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "clauses-ga03",
+      "method": "synthesize",
+      "signature": "{variables,clauses,candidates,goal,limit=1024}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E7-03",
+      "name": "Vérification séparée d’une tactique inventée",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "noyau-ga03",
+      "method": "replay",
+      "signature": "spec",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "E7-04",
+      "name": "Validité et complétude d’une méthode",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "methodes-ga03",
+      "method": "method",
+      "signature": "{variables,queries,answers,closed},budget=1024",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E7-07",
+      "name": "Limite de décision par réduction",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "limites-ga03",
+      "method": "lamp",
+      "signature": "run,input",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E7-10",
+      "name": "Décider, énumérer ou attendre",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "limites-ga03",
+      "method": "finiteLamp",
+      "signature": "{size,start,lit,actions,responses}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E11-14",
+      "name": "Topologie selon la dimension",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "cellules-ga03",
+      "method": "topology",
+      "signature": "d,cubes",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E12-09",
+      "name": "Existence et unicité d’une dynamique",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "lois-ga03",
+      "method": "departure",
+      "signature": "{coefficient,p,q,wait=0}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E14-07",
+      "name": "Sécurité d’un changement de configuration",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "repliques-ga03",
+      "method": "reconfigure",
+      "signature": "{old,next,commits,fenced,installed},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E14-09",
+      "name": "Consensus et hypothèses de progrès",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "reseau-temps-ga03",
+      "method": "protocol",
+      "signature": "{size,initial,goals,safe,actions,responses,fair=[]}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E14-10",
+      "name": "Accord malgré équivoque",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "oral-ga03",
+      "method": "broadcast",
+      "signature": "{nodes,commander,order,f,faults=[],messages=[],synchronous,oral,complete},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E14-11",
+      "name": "Convergence de répliques par fusion",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "repliques-ga03",
+      "method": "replicas",
+      "signature": "{states,merge,updates=[],replicas=[],events=[],received=[]}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E14-15",
+      "name": "Impossibilité de briser une symétrie anonyme",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "reseau-temps-ga03",
+      "method": "flp",
+      "signature": "{processes,asynchronous,reliable,deterministic,nontrivial,agreement,crashPossible}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E15-02",
+      "name": "Compatibilité des domaines de deux théories",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "cardinalites-ga03",
+      "method": "spectra",
+      "signature": "{sorts,modules,last=null}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E15-03",
+      "name": "Échange disjonctif entre solveurs",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "echange-ga03",
+      "method": "exchange",
+      "signature": "{domain,origin=0,width,applications,same=[],apart=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E15-11",
+      "name": "Hypothèses réciproques → preuve globale",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "plans-ga03",
+      "method": "transfer",
+      "signature": "{weights,moves}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E19-05",
+      "name": "Obstruction à un dépliage isométrique",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "lois-ga03",
+      "method": "unfold",
+      "signature": "{polynomial,harmonic}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E19-09",
+      "name": "Compatibilité d’un champ de déformation",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "recollement-ga03",
+      "method": "potential",
+      "signature": "P,Q",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E20-08",
+      "name": "Information licite à l’arrêt",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "arret-ga03",
+      "method": "optional",
+      "signature": "paths",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-02",
+      "name": "Propriété universelle et factorisation unique",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "applications-ga03",
+      "method": "pullback",
+      "signature": "{X,Y,Z,F,G,T=[],U=[],V=[]}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-03",
+      "name": "Naturalité entre traductions",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "applications-ga03",
+      "method": "adjunction",
+      "signature": "{X,Y,F,A,B}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-04",
+      "name": "Recollement local et unicité",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "recollement-ga03",
+      "method": "gluing",
+      "signature": "charts",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-05",
+      "name": "Exactitude et obstruction algébrique",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "lois-ga03",
+      "method": "exactSequence",
+      "signature": "k,m",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-08",
+      "name": "Compacité logique et limite de finitude",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "cardinalites-ga03",
+      "method": "successorAt",
+      "signature": "i",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-09",
+      "name": "Théorie incomplète et indépendance effective",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "rosser-ga03",
+      "method": "rosser",
+      "signature": "{axioms,calculus,extension,assumeConsistency=false,question}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-11",
+      "name": "Construction diagonale contre une énumération",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "limites-ga03",
+      "method": "diagonal",
+      "signature": "read",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E21-12",
+      "name": "Structure induite par un adjoint",
+      "group": "GA03",
+      "contract": "B239",
+      "proof": "B240",
+      "verdict": "B241",
+      "module": "applications-ga03",
+      "method": "lists",
+      "signature": "{X,Y,F,input,indices}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E23-03",
+      "name": "Connexité conjointe et propagation répétée",
+      "group": "GA03",
+      "contract": "B236",
+      "proof": "B237",
+      "verdict": "B238",
+      "module": "reseau-temps-ga03",
+      "method": "propagate",
+      "signature": "{size,windows,directed=false}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E25-06",
+      "name": "Distinguer admissibilité et dérivabilité",
+      "group": "GA03",
+      "contract": "B242",
+      "proof": "B243",
+      "verdict": "B244",
+      "module": "methodes-ga03",
+      "method": "inert",
+      "signature": "{axioms,premises,conclusion},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E25-09",
+      "name": "Préserver les preuves lors d’un changement de calcul",
+      "group": "GA03",
+      "contract": "B233",
+      "proof": "B234",
+      "verdict": "B235",
+      "module": "noyau-ga03",
+      "method": "eliminate",
+      "signature": "{rules,facts,term,goal}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E26-31",
+      "name": "MXI · Composer des extensions conservatrices",
+      "group": "GA03",
+      "contract": "B149",
+      "proof": "B150",
+      "verdict": "B151",
+      "module": "contrats-ga03",
+      "method": "pipeline",
+      "signature": "{variables,initial,stages,post,limit=1024}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "O07",
+      "name": "Transfert intermodal",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "modalites-ga04",
+      "method": "transfer",
+      "signature": "{rows,palette,nodes,links,map,text,closed}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z01",
+      "name": "Analyse syntaxique et sémantique compositionnelle",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "lectures-ga04",
+      "method": "interpret",
+      "signature": "{tokens,lexicon,rules,start},domain",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z02",
+      "name": "Référence, contexte et dialogue",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "dialogue-ga04",
+      "method": "dialogue",
+      "signature": "{ticks,asOf,frames,here,entities,traits,mentions, facts=[],needs=[],prototypes=[],want=[],previous=false,repair=false,closed}",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E8-01",
+      "name": "Implicature annulable",
+      "group": "GA04",
+      "contract": "B155",
+      "proof": "B156",
+      "verdict": "B157",
+      "module": "actes-ga04",
+      "method": "acts",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-03",
+      "name": "Présupposition et projection",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "dialogue-ga04",
+      "method": "dialogue",
+      "signature": "{ticks,asOf,frames,here,entities,traits,mentions, facts=[],needs=[],prototypes=[],want=[],previous=false,repair=false,closed}",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-04",
+      "name": "Réparation du contexte présupposé",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "dialogue-ga04",
+      "method": "dialogue",
+      "signature": "{ticks,asOf,frames,here,entities,traits,mentions, facts=[],needs=[],prototypes=[],want=[],previous=false,repair=false,closed}",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-05",
+      "name": "Accessibilité des référents de discours",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "dialogue-ga04",
+      "method": "dialogue",
+      "signature": "{ticks,asOf,frames,here,entities,traits,mentions, facts=[],needs=[],prototypes=[],want=[],previous=false,repair=false,closed}",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-08",
+      "name": "Monotonie des quantificateurs généralisés",
+      "group": "GA04",
+      "contract": "B155",
+      "proof": "B156",
+      "verdict": "B157",
+      "module": "quantification-ga04",
+      "method": "quantify",
+      "signature": "{population,formulas}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-09",
+      "name": "Lecture collective et distributive",
+      "group": "GA04",
+      "contract": "B155",
+      "proof": "B156",
+      "verdict": "B157",
+      "module": "liaisons-ga04",
+      "method": "distribution",
+      "signature": "{groups,people,predicates,members,evidence,closed}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-10",
+      "name": "Force illocutoire et engagement",
+      "group": "GA04",
+      "contract": "B155",
+      "proof": "B156",
+      "verdict": "B157",
+      "module": "actes-ga04",
+      "method": "acts",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-11",
+      "name": "Résolution sémantique d’une question",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "alternatives-ga04",
+      "method": "alternatives",
+      "signature": "{scene,source,translations=[],dimensions,labels,only}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-12",
+      "name": "Lecture intentionnelle et existence",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "dialogue-ga04",
+      "method": "dialogue",
+      "signature": "{ticks,asOf,frames,here,entities,traits,mentions, facts=[],needs=[],prototypes=[],want=[],previous=false,repair=false,closed}",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-14",
+      "name": "Ellipse et reconstruction des liaisons",
+      "group": "GA04",
+      "contract": "B155",
+      "proof": "B156",
+      "verdict": "B157",
+      "module": "liaisons-ga04",
+      "method": "ellipse",
+      "signature": "{term,subject,oldActor,newActor,slots}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E13-16",
+      "name": "Aspect lexical et achèvement",
+      "group": "GA04",
+      "contract": "B155",
+      "proof": "B156",
+      "verdict": "B157",
+      "module": "actes-ga04",
+      "method": "acts",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E22-01",
+      "name": "Traduire une distinction absente de la source",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "alternatives-ga04",
+      "method": "alternatives",
+      "signature": "{scene,source,translations=[],dimensions,labels,only}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "E22-02",
+      "name": "Conserver la source de savoir à travers la traduction",
+      "group": "GA04",
+      "contract": "B155",
+      "proof": "B156",
+      "verdict": "B157",
+      "module": "actes-ga04",
+      "method": "acts",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E22-04",
+      "name": "Concordance négative interlinguistique",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "lectures-ga04",
+      "method": "interpret",
+      "signature": "{tokens,lexicon,rules,start},domain",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "E22-05",
+      "name": "Équivalence asymétrique de traduction",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "alternatives-ga04",
+      "method": "alternatives",
+      "signature": "{scene,source,translations=[],dimensions,labels,only}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "E22-07",
+      "name": "Alternance des langues et portée locale",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "lectures-ga04",
+      "method": "interpret",
+      "signature": "{tokens,lexicon,rules,start},domain",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "E22-09",
+      "name": "Engagement public et terrain commun",
+      "group": "GA04",
+      "contract": "B155",
+      "proof": "B156",
+      "verdict": "B157",
+      "module": "actes-ga04",
+      "method": "acts",
+      "signature": "spec",
+      "shared": 5,
+      "exercise": "judge"
+    },
+    {
+      "id": "E22-13",
+      "name": "Question en discussion et focalisation",
+      "group": "GA04",
+      "contract": "B152",
+      "proof": "B153",
+      "verdict": "B154",
+      "module": "alternatives-ga04",
+      "method": "alternatives",
+      "signature": "{scene,source,translations=[],dimensions,labels,only}",
+      "shared": 4,
+      "exercise": "judge"
+    },
+    {
+      "id": "B01",
+      "name": "Décomposer la scène en composantes",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "vision-ga05",
+      "method": "segment",
+      "signature": "frame,{must=[],apart=[]}={},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "B02",
+      "name": "Inférer la grille et les motifs",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "vision-ga05",
+      "method": "scene",
+      "signature": "{visible},id,{background,classes,diagonal=false}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "B03",
+      "name": "Lire une légende et son domaine",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "indices-ga05",
+      "method": "legend",
+      "signature": "{tables},{domain,signs,objects,injective=false},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "B04",
+      "name": "Confronter deux indices",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "indices-ga05",
+      "method": "compare",
+      "signature": "{tables},left,right",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "B06",
+      "name": "Segmentations concurrentes",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "vision-ga05",
+      "method": "segment",
+      "signature": "frame,{must=[],apart=[]}={},budget=4096",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "B07",
+      "name": "Séparer interface, décor et entités actives",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "indices-ga05",
+      "method": "roles",
+      "signature": "{tables}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "B08",
+      "name": "Définir un nouveau capteur symbolique",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "capteurs-ga05",
+      "method": "discover",
+      "signature": "view,{grammar,learn,reserve,separate=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "B09",
+      "name": "Regrouper par mouvement commun",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "vision-ga05",
+      "method": "motion",
+      "signature": "{tables},{frames,tracks,size}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "S02",
+      "name": "Valider chaque prédiction réelle",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "flux-ga05",
+      "method": "guard",
+      "signature": "view,{plan,length}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "S08",
+      "name": "Planification continue et horizon glissant",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "flux-ga05",
+      "method": "roll",
+      "signature": "view,{model,horizon}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "T05",
+      "name": "Conception active d’un capteur",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "capteurs-ga05",
+      "method": "design",
+      "signature": "{tables},{grammar,worlds,tariffs},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "X01",
+      "name": "Vérification en ligne",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "flux-ga05",
+      "method": "audit",
+      "signature": "view,{model,episodes,fields,horizon,separate=[]}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "X09",
+      "name": "Comparaison indépendante entre simulateur et réalité",
+      "group": "GA05",
+      "contract": "B191",
+      "proof": "B192",
+      "verdict": "B193",
+      "module": "flux-ga05",
+      "method": "audit",
+      "signature": "view,{model,episodes,fields,horizon,separate=[]}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "D10",
+      "name": "Mémoire prospective",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "agenda-ga06",
+      "method": "schedule",
+      "signature": "view,{tasks,threshold}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "S03",
+      "name": "Exploration bornée de trajectoires",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "recherche-ga06",
+      "method": "explore",
+      "signature": "{states,start,goals,forbidden=[],edges,energy,incumbent},rounds",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "S04",
+      "name": "Changer le budget d’une recherche bloquée",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "agenda-ga06",
+      "method": "review",
+      "signature": "view,{focus,levels,limit}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "S11",
+      "name": "Stratégie de recherche en temps limité",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "recherche-ga06",
+      "method": "anytime",
+      "signature": "spec,limit",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "T01",
+      "name": "Expérience qui change la décision",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "decisions-ga06",
+      "method": "decide",
+      "signature": "{states,initial,goals,forbidden=[],acts,probes,moves,limit},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "T09",
+      "name": "Expérience sûre sous budget irréversible",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "decisions-ga06",
+      "method": "decide",
+      "signature": "{states,initial,goals,forbidden=[],acts,probes,moves,limit},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "W02",
+      "name": "Arbitrer entre approfondir et agir",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "decisions-ga06",
+      "method": "decide",
+      "signature": "{states,initial,goals,forbidden=[],acts,probes,moves,limit},budget=4096",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "W05",
+      "name": "Routage des questions entre capacités",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "routage-ga06",
+      "method": "dispatch",
+      "signature": "{known,question,inputs=[],modules},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "W09",
+      "name": "Gestion des coûts et famine des sous-problèmes",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "agenda-ga06",
+      "method": "schedule",
+      "signature": "view,{tasks,threshold}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "Y08",
+      "name": "Normes, permissions et engagements",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "routage-ga06",
+      "method": "norms",
+      "signature": "{options,results,permit=[],ban=[],due=[],hard=[],holds=[],prefer=[]}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z12",
+      "name": "Contraintes de sécurité et de préférence",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "routage-ga06",
+      "method": "norms",
+      "signature": "{options,results,permit=[],ban=[],due=[],hard=[],holds=[],prefer=[]}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB09",
+      "name": "Gestion des coûts du rappel",
+      "group": "GA06",
+      "contract": "B194",
+      "proof": "B195",
+      "verdict": "B196",
+      "module": "agenda-ga06",
+      "method": "recallCost",
+      "signature": "view,{question,direct,limit,policy={}}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "I05",
+      "name": "Effets différés et attribution temporelle",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "mecanismes-ga07",
+      "method": "causes",
+      "signature": "view,spec,{target,queries,times=[],at}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "J04",
+      "name": "Causes concurrentes d’un changement",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "mecanismes-ga07",
+      "method": "causes",
+      "signature": "view,spec,{target,queries,times=[],at}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "J05",
+      "name": "Causalité structurelle et intervention",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "mecanismes-ga07",
+      "method": "calculate",
+      "signature": "{models,contexts},{Scenario,Force=[],replace=[],Pin=[]}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "J06",
+      "name": "Contrefactuel individuel",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "mecanismes-ga07",
+      "method": "calculate",
+      "signature": "{models,contexts},{Scenario,Force=[],replace=[],Pin=[]}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "J07",
+      "name": "Causes conjointes et causes redondantes",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "roles-ga07",
+      "method": "combinations",
+      "signature": "spec,{controls,output,goal},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "N06",
+      "name": "Invention d’une relation de dépendance",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "dependances-ga07",
+      "method": "inventRelation",
+      "signature": "view,{target,grammar,settings},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "V03",
+      "name": "Réviser la structure causale",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "mecanismes-ga07",
+      "method": "calculate",
+      "signature": "{models,contexts},{Scenario,Force=[],replace=[],Pin=[]}",
+      "shared": 3,
+      "exercise": "judge"
+    },
+    {
+      "id": "E5-05",
+      "name": "Identifiabilité d’un effet causal",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "lois-ga07",
+      "method": "identify",
+      "signature": "actual,{observed,target}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E6-02",
+      "name": "Analogie d’un objet vers un mécanisme composé",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "roles-ga07",
+      "method": "analogy",
+      "signature": "target,{source,control,signal}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E6-05",
+      "name": "Compatibilité entre niveaux d’abstraction causale",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "lois-ga07",
+      "method": "abstraction",
+      "signature": "actual,variable",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E6-07",
+      "name": "Certificat de non-transportabilité",
+      "group": "GA07",
+      "contract": "B197",
+      "proof": "B198",
+      "verdict": "B199",
+      "module": "lois-ga07",
+      "method": "transport",
+      "signature": "{strata,source,target=[],units,constraints=[]},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "J11",
+      "name": "Séparer action, attente et réaction du monde",
+      "group": "GA08",
+      "contract": "B200",
+      "proof": "B201",
+      "verdict": "B202",
+      "module": "contrastes-ga08",
+      "method": "contrast",
+      "signature": "io,{initial,action,window,limit=3}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "M03",
+      "name": "Découverte expérimentale de lois",
+      "group": "GA08",
+      "contract": "B200",
+      "proof": "B201",
+      "verdict": "B202",
+      "module": "enquetes-ga08",
+      "method": "learn",
+      "signature": "io,{grammar,cases,limit},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "T03",
+      "name": "Essai différentiel",
+      "group": "GA08",
+      "contract": "B200",
+      "proof": "B201",
+      "verdict": "B202",
+      "module": "contrastes-ga08",
+      "method": "contrast",
+      "signature": "io,{initial,action,window,limit=3}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "T04",
+      "name": "Enquête à plusieurs étapes",
+      "group": "GA08",
+      "contract": "B200",
+      "proof": "B201",
+      "verdict": "B202",
+      "module": "enquetes-ga08",
+      "method": "investigate",
+      "signature": "io,{states,initial,forbidden=[],commands,moves,answers,limit},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "T07",
+      "name": "Plan factoriel et effets d’interaction",
+      "group": "GA08",
+      "contract": "B200",
+      "proof": "B201",
+      "verdict": "B202",
+      "module": "contrastes-ga08",
+      "method": "factorial",
+      "signature": "io,{factors,limit,bound=1},budget=4096",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "U01",
+      "name": "Prévoir et exécuter une procédure apprise",
+      "group": "GA08",
+      "contract": "B200",
+      "proof": "B201",
+      "verdict": "B202",
+      "module": "procedures-ga08",
+      "method": "perform",
+      "signature": "io,{mode,steps,bindings,memory,goal,...options}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "X02",
+      "name": "Rejeu extérieur à la décision",
+      "group": "GA08",
+      "contract": "B200",
+      "proof": "B201",
+      "verdict": "B202",
+      "module": "procedures-ga08",
+      "method": "replay",
+      "signature": "io,original,options",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "AA10",
+      "name": "Confirmation et rétention d’un nouveau cas",
+      "group": "GA08",
+      "contract": "B200",
+      "proof": "B201",
+      "verdict": "B202",
+      "module": "procedures-ga08",
+      "method": "retain",
+      "signature": "original,...replays",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "Z09",
+      "name": "Représentation graduelle des propriétés",
+      "group": "GA09",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "canaux-ga09",
+      "method": "interpret",
+      "signature": "{top,atoms,expressions,worlds}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E22-11",
+      "name": "Raisonnement sur le choix des mots du locuteur",
+      "group": "GA09",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "canaux-ga09",
+      "method": "interpret",
+      "signature": "{top,atoms,expressions,worlds}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E6-06",
+      "name": "Transport causal avec recomposition",
+      "group": "GA10",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "arbitrage-ga10",
+      "method": "standardize",
+      "signature": "{arms,target,pre,stable,comparable,kind,rows}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "E24-03",
+      "name": "Sélection → agrégation → intervention",
+      "group": "GA10",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "arbitrage-ga10",
+      "method": "standardize",
+      "signature": "{arms,target,pre,stable,comparable,kind,rows}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "T08",
+      "name": "Répétition avec bruit et arrêt statistique",
+      "group": "GA11",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "experiences-ga11",
+      "method": "repeat",
+      "signature": "io,{probe,low,high,A,B,limit}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "AB08",
+      "name": "Exploration et correction du biais de sélection",
+      "group": "GA12",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "experiences-ga11",
+      "method": "explore",
+      "signature": "io,{methods,favorites,bonus,limit}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "P07",
+      "name": "Contraintes dures, objectifs souples et priorités",
+      "group": "GA13",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "arbitrage-ga10",
+      "method": "priorities",
+      "signature": "{options,results,hard,holds,levels,terms}",
+      "shared": 1,
+      "exercise": "judge"
+    },
+    {
+      "id": "E5-01",
+      "name": "Modèle du processus de visibilité",
+      "group": "GA14",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "canaux-ga09",
+      "method": "observe",
+      "signature": "{priors,signals,support,reading,law=[],samples=[]}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "K05",
+      "name": "Modèle de bruit et d’erreur de lecture",
+      "group": "GA15",
+      "contract": "B203",
+      "proof": "B204",
+      "verdict": "B205",
+      "module": "canaux-ga09",
+      "method": "observe",
+      "signature": "{priors,signals,support,reading,law=[],samples=[]}",
+      "shared": 2,
+      "exercise": "judge"
+    },
+    {
+      "id": "A04",
+      "name": "Rôles relatifs au contexte",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "A04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "C05",
+      "name": "Séparer instance et rôle",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "C05",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "D02",
+      "name": "Mémoire relationnelle",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "D02",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E01",
+      "name": "Conjonction et jointure avec égalités",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "E01",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E02",
+      "name": "Disjonction des moyens, conjonction des besoins",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "E02",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E03",
+      "name": "Variables partagées et témoins",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "E03",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E04",
+      "name": "Quantification universelle et existentielle",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "E04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E05",
+      "name": "Négation explicite et monde ouvert",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "E05",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E06",
+      "name": "Implication, équivalence et nécessité",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "E06",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "F08",
+      "name": "Paraconsistance locale",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "F08",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "G03",
+      "name": "Différence et intersection de descriptions",
+      "group": "GT01",
+      "contract": "B248",
+      "proof": "B249",
+      "verdict": "B250",
+      "module": "requetes",
+      "method": "G03",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "H05",
+      "name": "Contacts et positions relatives",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "H05",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "H07",
+      "name": "Inclusion, chevauchement et frontières",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "H07",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "I01",
+      "name": "Ordre et antériorité",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "I01",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "I04",
+      "name": "Durées et intervalles qualitatifs",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "I04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "I07",
+      "name": "Ordre partiel et indépendance d’événements",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "I07",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "J03",
+      "name": "Effets dépendants du rôle",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "J03",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "K01",
+      "name": "Ensemble de mondes compatibles",
+      "group": "GT01",
+      "contract": "B245",
+      "proof": "B246",
+      "verdict": "B247",
+      "module": "requetes",
+      "method": "K01",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "K02",
+      "name": "Prévision manquante",
+      "group": "GT01",
+      "contract": "B245",
+      "proof": "B246",
+      "verdict": "B247",
+      "module": "requetes",
+      "method": "K02",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "K03",
+      "name": "Action commune à plusieurs mondes",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "K03",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "L01",
+      "name": "Comparer des explications proposées",
+      "group": "GT01",
+      "contract": "B245",
+      "proof": "B246",
+      "verdict": "B247",
+      "module": "requetes",
+      "method": "L01",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "M02",
+      "name": "Exemples positifs et contre-exemples",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "M02",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "M04",
+      "name": "Domaine de validité",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "M04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "P03",
+      "name": "Créer des sous-buts nécessaires",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "P03",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "Q01",
+      "name": "Unifier des valeurs liées",
+      "group": "GT01",
+      "contract": "B251",
+      "proof": "B252",
+      "verdict": "B253",
+      "module": "requetes",
+      "method": "Q01",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "R01",
+      "name": "Régression de buts positifs",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "R01",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "S01",
+      "name": "Composer plusieurs effets",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "S01",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "U03",
+      "name": "Préconditions et applicabilité",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "U03",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "U04",
+      "name": "Concurrence entre procédures",
+      "group": "GT01",
+      "contract": "B245",
+      "proof": "B246",
+      "verdict": "B247",
+      "module": "requetes",
+      "method": "U04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "U07",
+      "name": "Macros hiérarchiques avec effets garantis",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "U07",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "V02",
+      "name": "Comparer plusieurs modèles sur le même retour",
+      "group": "GT01",
+      "contract": "B245",
+      "proof": "B246",
+      "verdict": "B247",
+      "module": "requetes",
+      "method": "V02",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "V07",
+      "name": "Détecter que toute la famille est fausse",
+      "group": "GT01",
+      "contract": "B245",
+      "proof": "B246",
+      "verdict": "B247",
+      "module": "requetes",
+      "method": "V07",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "Y04",
+      "name": "Logique épistémique dynamique",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "Y04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E2-04",
+      "name": "Accessibilité entre mondes",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "E2-04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E2-08",
+      "name": "Connaissance distribuée",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "E2-08",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E3-07",
+      "name": "Résiduation de relations",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "E3-07",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E4-05",
+      "name": "Révision contre mise à jour du monde",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "E4-05",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E5-09",
+      "name": "Ordre des mises à jour simultanées",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "E5-09",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E5-14",
+      "name": "Frontière des compromis",
+      "group": "GT01",
+      "contract": "B254",
+      "proof": "B255",
+      "verdict": "B256",
+      "module": "requetes",
+      "method": "E5-14",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E6-04",
+      "name": "Compatibilité de composition",
+      "group": "GT01",
+      "contract": "B257",
+      "proof": "B258",
+      "verdict": "B259",
+      "module": "requetes",
+      "method": "E6-04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E6-12",
+      "name": "Cohérence d’un cycle de traductions",
+      "group": "GT01",
+      "contract": "B257",
+      "proof": "B258",
+      "verdict": "B259",
+      "module": "requetes",
+      "method": "E6-12",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E14-03",
+      "name": "Coupe globalement cohérente",
+      "group": "GT01",
+      "contract": "B257",
+      "proof": "B258",
+      "verdict": "B259",
+      "module": "requetes",
+      "method": "E14-03",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E14-04",
+      "name": "Terminaison répartie",
+      "group": "GT01",
+      "contract": "B257",
+      "proof": "B258",
+      "verdict": "B259",
+      "module": "requetes",
+      "method": "E14-04",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E14-12",
+      "name": "Conservation d’un invariant après fusion",
+      "group": "GT01",
+      "contract": "B257",
+      "proof": "B258",
+      "verdict": "B259",
+      "module": "requetes",
+      "method": "E14-12",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E15-13",
+      "name": "Approximation → transfert d’un verdict",
+      "group": "GT01",
+      "contract": "B257",
+      "proof": "B258",
+      "verdict": "B259",
+      "module": "requetes",
+      "method": "E15-13",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E21-01",
+      "name": "Bonne définition sur un quotient",
+      "group": "GT01",
+      "contract": "B257",
+      "proof": "B258",
+      "verdict": "B259",
+      "module": "requetes",
+      "method": "E21-01",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    },
+    {
+      "id": "E25-03",
+      "name": "Extraire un calcul relationnel depuis des témoins",
+      "group": "GT01",
+      "contract": "B257",
+      "proof": "B258",
+      "verdict": "B259",
+      "module": "requetes",
+      "method": "E25-03",
+      "signature": "domain,tables",
+      "shared": 1,
+      "exercise": "formula"
+    }
+  ]
+}

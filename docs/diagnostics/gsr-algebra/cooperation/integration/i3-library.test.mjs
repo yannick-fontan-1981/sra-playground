@@ -6,7 +6,7 @@ import { build } from '../exhaustivite/base/suite/requetes.mjs';
 import { model } from '../exhaustivite/base/noyau.mjs';
 import { registry } from '../exhaustivite/base/suite/registre-commun.mjs';
 import { library } from '../../../../../src/sic/gsa-library.ts';
-const { gsa, stage, requiredRelations, native, algebra } = await import(
+const { gsa, routing, stage, requiredRelations, native, algebra } = await import(
   process.env.I3_BUNDLE ? pathToFileURL(process.env.I3_BUNDLE).href : '../../../../../src/sic/gsa-catalog.mjs'
 );
 
@@ -70,7 +70,12 @@ test('47 finite formula families against the independent interpreter', () => {
           h++;
         }
         const check = model(domain, original);
-        const result = gsa.call(id, domain, tables);
+        const result = process.env.I3B
+          ? routing.solve(
+              { domain, ...tables },
+              routing.candidates({ domain, ...tables }).length === 1 ? undefined : gsa.describe(id).name,
+            ).outcome
+          : gsa.call(id, domain, tables);
         assert.equal(result.kind, 'answer', id);
         assert.equal(result.value.length, formulas.length);
         result.value.forEach(({ columns, rows }, i) => {
@@ -209,6 +214,41 @@ test('Archive, conditional perspective and role projection use genuine evidence'
       p.value.p,
       128,
     );
+  if (process.env.I3B) {
+    const facts = {
+      perspective: graph,
+      budget: 128,
+      records: [{ id: 'm', skill }],
+      situation: {
+        objects: ['left', 'right'],
+        links: [['near', 'left', 'right']],
+        holds: [[1, 'on', 'left', 'right']],
+      },
+    };
+    assert.equal(routing.solve(facts).status, 'ambiguous');
+    const shared = routing.dispatch(facts);
+    assert.equal(shared.method, 'motifs-gi06.align');
+    assert.equal(shared.choices.length, 2);
+    assert.deepEqual(
+      shared.value('Local').map(([m, , u, a]) => [m, u, a]),
+      [['m', 0, 'go']],
+    );
+    assert.equal(routing.solve({ perspective: graph, budget: 128 }).status, 'answer');
+    const answer = routing.solve(facts, 'Projection sélective et adaptation');
+    assert.deepEqual(
+      routing.solve(facts, 'Rappel d’un rôle fonctionnel').value('Local'),
+      answer.value('Local'),
+    );
+    assert.deepEqual(answer.steps, ['Y03', 'project/perspectiveGraph', 'AA07']);
+    assert.deepEqual(
+      answer.value('Local').map(([m, , u, a]) => [m, u, a]),
+      [['m', 0, 'go']],
+    );
+    assert.equal(
+      routing.solve({ ...facts, budget: 1 }, 'Projection sélective et adaptation').status,
+      'abstain',
+    );
+  }
   const projection = trial([[1, 'on', 'left', 'right']]);
   assert.equal(projection.kind, 'answer');
   assert.deepEqual(

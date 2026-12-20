@@ -26,8 +26,10 @@ function tests(args, env = {}) {
   return count;
 }
 console.log(run([path('i3-build.mjs'), bundle]).trim());
-const { gsa, algebra } = await import(pathToFileURL(bundle));
-const lib = tests([path('i3-library.test.mjs')], { I3_BUNDLE: bundle });
+const { gsa, algebra, routing } = await import(pathToFileURL(bundle));
+const lib = tests([path('i3-library.test.mjs'), ...(process.env.I3B ? [path('i3b-routing.test.mjs')] : [])], {
+  I3_BUNDLE: bundle,
+});
 const loop = tests([path('i1-review.test.mjs'), path('i2-loop.test.mjs')]);
 const units = tests(
   [
@@ -77,6 +79,78 @@ const entries = gsa.catalog.map((c) => ({
 }));
 assert.equal(entries.length, 443);
 assert(entries.every((c) => c.exercise));
+if (process.env.I3B) {
+  const receipts = new Map();
+  function collect() {
+    for (const f of readdirSync(out).filter((f) => f.endsWith('.routed'))) {
+      const [judge, id] = f.split('.');
+      assert(judges.includes(judge));
+      if (readFileSync(dest(f), 'utf8') === 'answer') receipts.set(id, judge);
+    }
+  }
+  collect();
+  let retries = 0;
+  for (const c of entries) {
+    if (c.exercise !== 'judge' || receipts.has(c.id)) continue;
+    for (const judge of hits[method(c)]) {
+      // Fresh judge process for a shared binding with fewer calls than labels.
+      run([path('i3-samples.mjs'), out, judge], { I3B_FOCUS: c.id });
+      retries++;
+      collect();
+      if (receipts.has(c.id)) break;
+    }
+  }
+  const sharedMethods = new Set(
+    readdirSync(out)
+      .filter((f) => f.endsWith('.shared'))
+      .map((f) => f.slice(f.indexOf('.') + 1, -7)),
+  );
+  const auto = new Set(
+    readdirSync(out)
+      .filter((f) => f.endsWith('.free'))
+      .map((f) => f.split('.')[1]),
+  );
+  const matrix = routing.queries.map((q) => {
+    const c = entries.find((e) => e.id === q.id);
+    const tested = c.exercise !== 'judge' ? c.exercise : receipts.get(q.id);
+    assert(tested, 'No successful route ' + q.id);
+    const roles = q.required;
+    const peers = routing.candidates(Object.fromEntries(roles.map((k) => [k, true]))).map((q) => q.id);
+    const automatic =
+      c.exercise === 'formula'
+        ? peers.length === 1
+        : c.exercise === 'direct'
+          ? c.id === 'Y03'
+          : auto.has(c.id);
+    const byMethod = automatic || sharedMethods.has(q.method) || q.method === 'motifs-gi06.align';
+    return {
+      id: c.id,
+      goal: q.goal,
+      method: q.method,
+      shared: c.shared,
+      roles,
+      peers,
+      tested,
+      automatic,
+      byMethod,
+    };
+  });
+  const single = matrix.filter((row) => row.peers.length === 1 && row.peers[0] === row.id).length;
+  console.log({
+    routed: matrix.length,
+    single,
+    retries,
+    methodsWithoutGoal: new Set(matrix.filter((x) => x.byMethod).map((x) => x.method)).size,
+    automatic: matrix.filter((x) => x.automatic).length,
+  });
+  const fields = Object.keys(matrix[0]);
+  writeFileSync(
+    dest('I3B-routes.csv'),
+    [fields, ...matrix.map((row) => fields.map((k) => row[k]))]
+      .map((row) => row.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(','))
+      .join('\n') + '\n',
+  );
+}
 const methods = new Set(entries.filter((c) => c.group !== 'GT01').map(method));
 const modules = Object.fromEntries([...invoked.keys()].sort().map((k) => [k, [...invoked.get(k)].sort()]));
 const summary = {
