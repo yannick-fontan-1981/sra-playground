@@ -89,3 +89,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D006a
 [Langage contrôlé et requêtes symboliques](D006a.md). Reprendre D006b : grammaires, anaphores, paraphrases et licences.
+
+## Reprise D006b
+[Analyse, portée et verbalisation](D006b.md). Reprendre D006c : SHRDLU, TRAINS/TRIPS et dialogue ancré.
