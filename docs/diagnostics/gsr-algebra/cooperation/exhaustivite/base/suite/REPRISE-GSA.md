@@ -1,6 +1,6 @@
 # Reprendre GSA après B271
 
-**Priorité actuelle de Yannick — [I2 uniquement](../../../integration/I2-SUIVI.md).** Tous les autres lots sont suspendus. Pour toute la suite du chantier, une couverture partielle interdit la clôture du lot et le passage au suivant.
+**Priorité actuelle de Yannick — [I2 uniquement](../../../integration/I2-SUIVI.md).** Tous les autres lots sont suspendus. Les 411 parcours I2 sont archivés. Vérifier avec `node docs/diagnostics/gsr-algebra/cooperation/integration/i2-check.mjs`. Le contrôle global reste ouvert sur SS09, à trace identique à I1. Aucun gain de niveau attribuable à I2. Pour toute la suite du chantier, une couverture partielle interdit la clôture du lot et le passage au suivant.
 
 [Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](couts-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/87929352c946d0757636608c8074c14dfd104030/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
 

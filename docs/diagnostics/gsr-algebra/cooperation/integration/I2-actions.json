@@ -1,0 +1,1881 @@
+{
+  "runs": [
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-20T02:40:17Z",
+      "headSha": "973778b4138062330297cc17a698e057308edfe6",
+      "name": "SIC continuity",
+      "status": "completed",
+      "updatedAt": "2026-12-20T03:06:47Z",
+      "id": "50571558096",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50571558096",
+      "batches": 32,
+      "peak": 9,
+      "jobSeconds": 5646,
+      "wallSeconds": 1590,
+      "jobs": [
+        {
+          "databaseId": 156044468988,
+          "name": "Classify delivery and verify existing games",
+          "startedAt": "2026-12-20T02:40:23Z",
+          "completedAt": "2026-12-20T02:41:29Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781403,
+          "name": "Complete actor campaign / SS09",
+          "startedAt": "2026-12-20T02:44:17Z",
+          "completedAt": "2026-12-20T02:47:12Z",
+          "conclusion": "failure"
+        },
+        {
+          "databaseId": 156044781445,
+          "name": "Complete actor campaign / SS08",
+          "startedAt": "2026-12-20T02:44:20Z",
+          "completedAt": "2026-12-20T02:47:43Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781751,
+          "name": "Continuity / local-carry",
+          "startedAt": "2026-12-20T02:44:53Z",
+          "completedAt": "2026-12-20T02:48:03Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781764,
+          "name": "Continuity / l-axe-violet",
+          "startedAt": "2026-12-20T02:45:30Z",
+          "completedAt": "2026-12-20T02:47:42Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781766,
+          "name": "Continuity / la-force-rouge",
+          "startedAt": "2026-12-20T02:45:42Z",
+          "completedAt": "2026-12-20T02:48:59Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781767,
+          "name": "Continuity / la-ruse-verte",
+          "startedAt": "2026-12-20T02:46:36Z",
+          "completedAt": "2026-12-20T02:49:13Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781775,
+          "name": "Continuity / oriented-delivery",
+          "startedAt": "2026-12-20T02:45:57Z",
+          "completedAt": "2026-12-20T02:50:36Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781780,
+          "name": "Continuity / actor-composition",
+          "startedAt": "2026-12-20T02:45:42Z",
+          "completedAt": "2026-12-20T02:49:11Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781787,
+          "name": "Continuity / mirror-isles",
+          "startedAt": "2026-12-20T02:45:40Z",
+          "completedAt": "2026-12-20T02:48:43Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781817,
+          "name": "Continuity / destination-set",
+          "startedAt": "2026-12-20T02:47:45Z",
+          "completedAt": "2026-12-20T02:51:06Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781855,
+          "name": "Continuity / exchange-access",
+          "startedAt": "2026-12-20T02:48:06Z",
+          "completedAt": "2026-12-20T02:50:38Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781861,
+          "name": "Continuity / pressure-transfer",
+          "startedAt": "2026-12-20T02:47:45Z",
+          "completedAt": "2026-12-20T02:50:36Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781862,
+          "name": "Continuity / reactive-motion",
+          "startedAt": "2026-12-20T02:49:56Z",
+          "completedAt": "2026-12-20T02:51:26Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781866,
+          "name": "Continuity / slot-reserve",
+          "startedAt": "2026-12-20T02:49:31Z",
+          "completedAt": "2026-12-20T02:51:29Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781867,
+          "name": "Continuity / timed-crossing",
+          "startedAt": "2026-12-20T02:50:40Z",
+          "completedAt": "2026-12-20T02:52:18Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781893,
+          "name": "Continuity / marked-field",
+          "startedAt": "2026-12-20T02:49:16Z",
+          "completedAt": "2026-12-20T02:51:45Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781902,
+          "name": "Continuity / queue-receipts",
+          "startedAt": "2026-12-20T02:51:32Z",
+          "completedAt": "2026-12-20T02:53:09Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781923,
+          "name": "Continuity / observed-openings",
+          "startedAt": "2026-12-20T02:52:08Z",
+          "completedAt": "2026-12-20T02:54:48Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781929,
+          "name": "Continuity / cargo-transport",
+          "startedAt": "2026-12-20T02:50:46Z",
+          "completedAt": "2026-12-20T02:52:53Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044781939,
+          "name": "Continuity / profile-preparation",
+          "startedAt": "2026-12-20T02:51:29Z",
+          "completedAt": "2026-12-20T02:53:28Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044782913,
+          "name": "Continuity / population-preparation",
+          "startedAt": "2026-12-20T02:52:36Z",
+          "completedAt": "2026-12-20T02:54:34Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044782956,
+          "name": "New game compilation and initial load",
+          "startedAt": "2026-12-20T02:41:29Z",
+          "completedAt": "2026-12-20T02:41:29Z",
+          "conclusion": "skipped"
+        },
+        {
+          "databaseId": 156044783062,
+          "name": "Continuity / matching-edges",
+          "startedAt": "2026-12-20T02:53:47Z",
+          "completedAt": "2026-12-20T02:55:25Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044783064,
+          "name": "Continuity / carrier-preparation",
+          "startedAt": "2026-12-20T02:56:00Z",
+          "completedAt": "2026-12-20T03:04:36Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044783068,
+          "name": "Continuity / public-panel",
+          "startedAt": "2026-12-20T02:54:18Z",
+          "completedAt": "2026-12-20T03:02:30Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044783072,
+          "name": "Continuity / passage-walking",
+          "startedAt": "2026-12-20T02:52:56Z",
+          "completedAt": "2026-12-20T02:55:57Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044783075,
+          "name": "Continuity / crossing-rows",
+          "startedAt": "2026-12-20T02:55:35Z",
+          "completedAt": "2026-12-20T02:58:12Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044783087,
+          "name": "Continuity / workshop-phase",
+          "startedAt": "2026-12-20T02:53:11Z",
+          "completedAt": "2026-12-20T02:57:08Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044783146,
+          "name": "Continuity / guarded-passengers",
+          "startedAt": "2026-12-20T02:55:04Z",
+          "completedAt": "2026-12-20T02:57:31Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044783212,
+          "name": "Continuity / support-selection",
+          "startedAt": "2026-12-20T02:57:15Z",
+          "completedAt": "2026-12-20T02:59:33Z",
+          "conclusion": "failure"
+        },
+        {
+          "databaseId": 156044783263,
+          "name": "Continuity / surface-routes",
+          "startedAt": "2026-12-20T02:57:34Z",
+          "completedAt": "2026-12-20T02:59:56Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044784068,
+          "name": "Continuity / grid-navigation",
+          "startedAt": "2026-12-20T02:59:11Z",
+          "completedAt": "2026-12-20T03:01:26Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044784282,
+          "name": "Continuity / native-sources",
+          "startedAt": "2026-12-20T02:59:23Z",
+          "completedAt": "2026-12-20T03:00:41Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156050978404,
+          "name": "Executed series and final reconciliation",
+          "startedAt": "2026-12-20T03:06:41Z",
+          "completedAt": "2026-12-20T03:06:46Z",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-20T02:40:18Z",
+      "headSha": "973778b4138062330297cc17a698e057308edfe6",
+      "name": "GSA I2 native loop",
+      "status": "completed",
+      "updatedAt": "2026-12-20T03:11:41Z",
+      "id": "50571558976",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50571558976",
+      "batches": 84,
+      "peak": 20,
+      "jobSeconds": 26355,
+      "wallSeconds": 1883,
+      "jobs": [
+        {
+          "databaseId": 156044461137,
+          "name": "plan",
+          "startedAt": "2026-12-20T02:40:21Z",
+          "completedAt": "2026-12-20T02:40:33Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525546,
+          "name": "replay (2, observe)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:44:51Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525561,
+          "name": "replay (1, observe)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:47:40Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525564,
+          "name": "replay (0, observe)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:49:54Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525569,
+          "name": "replay (1, off)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:46:33Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525571,
+          "name": "replay (1, active)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:46:27Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525577,
+          "name": "replay (0, off)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:48:13Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525596,
+          "name": "replay (0, active)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:49:57Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525622,
+          "name": "replay (2, active)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:45:13Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525637,
+          "name": "replay (3, active)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:45:54Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525672,
+          "name": "replay (6, observe)",
+          "startedAt": "2026-12-20T02:45:15Z",
+          "completedAt": "2026-12-20T02:49:28Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525708,
+          "name": "replay (7, off)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:46:33Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525711,
+          "name": "replay (2, off)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:44:17Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525727,
+          "name": "replay (7, active)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:45:39Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525731,
+          "name": "replay (8, off)",
+          "startedAt": "2026-12-20T02:46:30Z",
+          "completedAt": "2026-12-20T02:50:39Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525733,
+          "name": "replay (6, active)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:44:15Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525739,
+          "name": "replay (7, observe)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:45:32Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525743,
+          "name": "replay (3, observe)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:45:27Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525755,
+          "name": "replay (8, active)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:46:51Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525757,
+          "name": "replay (4, observe)",
+          "startedAt": "2026-12-20T02:46:58Z",
+          "completedAt": "2026-12-20T02:53:44Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525769,
+          "name": "replay (9, active)",
+          "startedAt": "2026-12-20T02:45:35Z",
+          "completedAt": "2026-12-20T02:50:30Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525779,
+          "name": "replay (6, off)",
+          "startedAt": "2026-12-20T02:41:31Z",
+          "completedAt": "2026-12-20T02:45:40Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525780,
+          "name": "replay (5, active)",
+          "startedAt": "2026-12-20T02:46:36Z",
+          "completedAt": "2026-12-20T02:51:36Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525785,
+          "name": "replay (5, off)",
+          "startedAt": "2026-12-20T02:50:39Z",
+          "completedAt": "2026-12-20T02:55:42Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525798,
+          "name": "replay (4, off)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:46:55Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525802,
+          "name": "replay (11, observe)",
+          "startedAt": "2026-12-20T02:40:36Z",
+          "completedAt": "2026-12-20T02:45:06Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525807,
+          "name": "replay (4, active)",
+          "startedAt": "2026-12-20T02:50:00Z",
+          "completedAt": "2026-12-20T02:55:26Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525833,
+          "name": "replay (5, observe)",
+          "startedAt": "2026-12-20T02:49:02Z",
+          "completedAt": "2026-12-20T02:54:16Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525847,
+          "name": "replay (3, off)",
+          "startedAt": "2026-12-20T03:00:26Z",
+          "completedAt": "2026-12-20T03:04:44Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525848,
+          "name": "replay (9, off)",
+          "startedAt": "2026-12-20T02:40:37Z",
+          "completedAt": "2026-12-20T02:45:38Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525856,
+          "name": "replay (10, active)",
+          "startedAt": "2026-12-20T02:45:09Z",
+          "completedAt": "2026-12-20T02:49:53Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525861,
+          "name": "replay (8, observe)",
+          "startedAt": "2026-12-20T02:46:53Z",
+          "completedAt": "2026-12-20T02:52:05Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525892,
+          "name": "replay (14, active)",
+          "startedAt": "2026-12-20T02:50:39Z",
+          "completedAt": "2026-12-20T02:55:32Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525899,
+          "name": "replay (14, off)",
+          "startedAt": "2026-12-20T02:47:42Z",
+          "completedAt": "2026-12-20T02:52:54Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525912,
+          "name": "replay (13, observe)",
+          "startedAt": "2026-12-20T02:57:10Z",
+          "completedAt": "2026-12-20T03:02:06Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525915,
+          "name": "replay (9, observe)",
+          "startedAt": "2026-12-20T02:52:57Z",
+          "completedAt": "2026-12-20T02:59:20Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525917,
+          "name": "replay (10, observe)",
+          "startedAt": "2026-12-20T02:55:55Z",
+          "completedAt": "2026-12-20T03:00:58Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525926,
+          "name": "replay (12, off)",
+          "startedAt": "2026-12-20T02:51:08Z",
+          "completedAt": "2026-12-20T02:55:36Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525931,
+          "name": "replay (13, active)",
+          "startedAt": "2026-12-20T02:48:45Z",
+          "completedAt": "2026-12-20T02:52:33Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525945,
+          "name": "replay (10, off)",
+          "startedAt": "2026-12-20T02:49:56Z",
+          "completedAt": "2026-12-20T02:54:33Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525947,
+          "name": "replay (11, active)",
+          "startedAt": "2026-12-20T02:50:42Z",
+          "completedAt": "2026-12-20T02:55:52Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525984,
+          "name": "replay (17, active)",
+          "startedAt": "2026-12-20T02:54:36Z",
+          "completedAt": "2026-12-20T02:58:51Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525985,
+          "name": "replay (12, observe)",
+          "startedAt": "2026-12-20T02:47:14Z",
+          "completedAt": "2026-12-20T02:50:44Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525990,
+          "name": "replay (16, observe)",
+          "startedAt": "2026-12-20T02:51:47Z",
+          "completedAt": "2026-12-20T02:57:07Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525993,
+          "name": "replay (15, active)",
+          "startedAt": "2026-12-20T02:53:30Z",
+          "completedAt": "2026-12-20T02:59:08Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044525998,
+          "name": "replay (11, off)",
+          "startedAt": "2026-12-20T02:50:33Z",
+          "completedAt": "2026-12-20T02:56:48Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526030,
+          "name": "replay (12, active)",
+          "startedAt": "2026-12-20T03:00:50Z",
+          "completedAt": "2026-12-20T03:05:28Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526038,
+          "name": "replay (15, off)",
+          "startedAt": "2026-12-20T02:51:39Z",
+          "completedAt": "2026-12-20T02:57:12Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526039,
+          "name": "replay (14, observe)",
+          "startedAt": "2026-12-20T02:59:59Z",
+          "completedAt": "2026-12-20T03:04:53Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526045,
+          "name": "replay (21, active)",
+          "startedAt": "2026-12-20T02:49:13Z",
+          "completedAt": "2026-12-20T02:55:02Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526054,
+          "name": "replay (18, active)",
+          "startedAt": "2026-12-20T02:53:59Z",
+          "completedAt": "2026-12-20T03:00:23Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526068,
+          "name": "replay (18, off)",
+          "startedAt": "2026-12-20T03:00:48Z",
+          "completedAt": "2026-12-20T03:05:51Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526072,
+          "name": "replay (13, off)",
+          "startedAt": "2026-12-20T02:54:36Z",
+          "completedAt": "2026-12-20T02:58:32Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526081,
+          "name": "replay (19, observe)",
+          "startedAt": "2026-12-20T02:57:10Z",
+          "completedAt": "2026-12-20T03:01:47Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526087,
+          "name": "replay (19, active)",
+          "startedAt": "2026-12-20T02:48:16Z",
+          "completedAt": "2026-12-20T02:53:57Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526091,
+          "name": "replay (20, off)",
+          "startedAt": "2026-12-20T02:52:21Z",
+          "completedAt": "2026-12-20T02:57:18Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526101,
+          "name": "replay (20, active)",
+          "startedAt": "2026-12-20T02:54:50Z",
+          "completedAt": "2026-12-20T02:59:57Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526125,
+          "name": "replay (17, off)",
+          "startedAt": "2026-12-20T02:55:28Z",
+          "completedAt": "2026-12-20T02:59:53Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526126,
+          "name": "replay (18, observe)",
+          "startedAt": "2026-12-20T02:58:15Z",
+          "completedAt": "2026-12-20T03:03:42Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526128,
+          "name": "replay (15, observe)",
+          "startedAt": "2026-12-20T03:00:43Z",
+          "completedAt": "2026-12-20T03:06:24Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526129,
+          "name": "replay (17, observe)",
+          "startedAt": "2026-12-20T02:57:21Z",
+          "completedAt": "2026-12-20T03:01:56Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526136,
+          "name": "replay (16, active)",
+          "startedAt": "2026-12-20T02:55:45Z",
+          "completedAt": "2026-12-20T03:00:48Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526141,
+          "name": "replay (16, off)",
+          "startedAt": "2026-12-20T02:55:39Z",
+          "completedAt": "2026-12-20T03:02:00Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526142,
+          "name": "replay (20, observe)",
+          "startedAt": "2026-12-20T02:58:34Z",
+          "completedAt": "2026-12-20T03:03:09Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044526152,
+          "name": "replay (19, off)",
+          "startedAt": "2026-12-20T02:55:29Z",
+          "completedAt": "2026-12-20T03:00:46Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528091,
+          "name": "replay (21, off)",
+          "startedAt": "2026-12-20T03:01:49Z",
+          "completedAt": "2026-12-20T03:07:52Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528096,
+          "name": "replay (21, observe)",
+          "startedAt": "2026-12-20T03:04:47Z",
+          "completedAt": "2026-12-20T03:10:37Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528098,
+          "name": "replay (24, observe)",
+          "startedAt": "2026-12-20T03:02:22Z",
+          "completedAt": "2026-12-20T03:08:03Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528101,
+          "name": "replay (22, off)",
+          "startedAt": "2026-12-20T03:02:33Z",
+          "completedAt": "2026-12-20T03:06:43Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528111,
+          "name": "replay (25, observe)",
+          "startedAt": "2026-12-20T03:01:59Z",
+          "completedAt": "2026-12-20T03:06:39Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528113,
+          "name": "replay (26, off)",
+          "startedAt": "2026-12-20T03:04:39Z",
+          "completedAt": "2026-12-20T03:10:06Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528119,
+          "name": "replay (24, off)",
+          "startedAt": "2026-12-20T03:03:45Z",
+          "completedAt": "2026-12-20T03:07:21Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528125,
+          "name": "replay (23, observe)",
+          "startedAt": "2026-12-20T03:00:56Z",
+          "completedAt": "2026-12-20T03:07:07Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528130,
+          "name": "replay (26, active)",
+          "startedAt": "2026-12-20T03:02:02Z",
+          "completedAt": "2026-12-20T03:07:16Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528135,
+          "name": "replay (23, off)",
+          "startedAt": "2026-12-20T03:01:01Z",
+          "completedAt": "2026-12-20T03:05:54Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528139,
+          "name": "replay (22, observe)",
+          "startedAt": "2026-12-20T03:02:09Z",
+          "completedAt": "2026-12-20T03:06:55Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528140,
+          "name": "replay (26, observe)",
+          "startedAt": "2026-12-20T03:03:12Z",
+          "completedAt": "2026-12-20T03:08:44Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528144,
+          "name": "replay (27, observe)",
+          "startedAt": "2026-12-20T03:01:29Z",
+          "completedAt": "2026-12-20T03:07:29Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528148,
+          "name": "replay (25, active)",
+          "startedAt": "2026-12-20T03:05:54Z",
+          "completedAt": "2026-12-20T03:10:45Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528151,
+          "name": "replay (25, off)",
+          "startedAt": "2026-12-20T03:01:49Z",
+          "completedAt": "2026-12-20T03:07:42Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528155,
+          "name": "replay (22, active)",
+          "startedAt": "2026-12-20T03:05:57Z",
+          "completedAt": "2026-12-20T03:10:34Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528161,
+          "name": "replay (27, active)",
+          "startedAt": "2026-12-20T03:02:12Z",
+          "completedAt": "2026-12-20T03:06:59Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528164,
+          "name": "replay (24, active)",
+          "startedAt": "2026-12-20T03:05:30Z",
+          "completedAt": "2026-12-20T03:09:52Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528180,
+          "name": "replay (27, off)",
+          "startedAt": "2026-12-20T03:04:56Z",
+          "completedAt": "2026-12-20T03:10:13Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156044528196,
+          "name": "replay (23, active)",
+          "startedAt": "2026-12-20T03:06:26Z",
+          "completedAt": "2026-12-20T03:11:41Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-20T02:53:34Z",
+      "headSha": "acd6763feac77d678c749539e5d78f61eeca7183",
+      "name": "GSA I2 supplemental continuity",
+      "status": "completed",
+      "updatedAt": "2026-12-20T03:14:18Z",
+      "id": "50572690969",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50572690969",
+      "batches": 5,
+      "peak": 5,
+      "jobSeconds": 1570,
+      "wallSeconds": 1244,
+      "jobs": [
+        {
+          "databaseId": 156048037199,
+          "name": "protected (assigned-delivery, DIM2, 8, 142)",
+          "startedAt": "2026-12-20T02:56:51Z",
+          "completedAt": "2026-12-20T03:00:53Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156048037384,
+          "name": "protected (context-roles, DIMS, 7, 355)",
+          "startedAt": "2026-12-20T02:58:54Z",
+          "completedAt": "2026-12-20T03:14:18Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156048037412,
+          "name": "protected (projection-inquiry, SS12, 5, 240)",
+          "startedAt": "2026-12-20T02:59:35Z",
+          "completedAt": "2026-12-20T03:02:19Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156048037447,
+          "name": "protected (shared-crossing, SS17, 1, 240)",
+          "startedAt": "2026-12-20T03:00:00Z",
+          "completedAt": "2026-12-20T03:01:47Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156048037469,
+          "name": "protected (living-support, DIM3, 3, 80)",
+          "startedAt": "2026-12-20T02:59:56Z",
+          "completedAt": "2026-12-20T03:02:09Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-20T03:06:08Z",
+      "headSha": "28cf10148ad88d5154ac282d8225eff644badd91",
+      "name": "GSA I2 native loop after admission",
+      "status": "completed",
+      "updatedAt": "2026-12-20T03:40:31Z",
+      "id": "50573774001",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50573774001",
+      "batches": 84,
+      "peak": 20,
+      "jobSeconds": 26190,
+      "wallSeconds": 2063,
+      "jobs": [
+        {
+          "databaseId": 156051414552,
+          "name": "plan",
+          "startedAt": "2026-12-20T03:06:46Z",
+          "completedAt": "2026-12-20T03:07:02Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666136,
+          "name": "replay (0, observe)",
+          "startedAt": "2026-12-20T03:07:05Z",
+          "completedAt": "2026-12-20T03:16:19Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666149,
+          "name": "replay (1, observe)",
+          "startedAt": "2026-12-20T03:10:40Z",
+          "completedAt": "2026-12-20T03:16:35Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666157,
+          "name": "replay (0, active)",
+          "startedAt": "2026-12-20T03:07:19Z",
+          "completedAt": "2026-12-20T03:15:30Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666164,
+          "name": "replay (1, active)",
+          "startedAt": "2026-12-20T03:10:47Z",
+          "completedAt": "2026-12-20T03:17:01Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666173,
+          "name": "replay (2, off)",
+          "startedAt": "2026-12-20T03:07:06Z",
+          "completedAt": "2026-12-20T03:12:42Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666198,
+          "name": "replay (0, off)",
+          "startedAt": "2026-12-20T03:10:16Z",
+          "completedAt": "2026-12-20T03:19:46Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666200,
+          "name": "replay (1, off)",
+          "startedAt": "2026-12-20T03:07:33Z",
+          "completedAt": "2026-12-20T03:13:07Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666207,
+          "name": "replay (2, observe)",
+          "startedAt": "2026-12-20T03:07:23Z",
+          "completedAt": "2026-12-20T03:12:42Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666237,
+          "name": "replay (3, off)",
+          "startedAt": "2026-12-20T03:13:05Z",
+          "completedAt": "2026-12-20T03:17:29Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666252,
+          "name": "replay (8, off)",
+          "startedAt": "2026-12-20T03:11:44Z",
+          "completedAt": "2026-12-20T03:17:58Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666278,
+          "name": "replay (4, observe)",
+          "startedAt": "2026-12-20T03:07:45Z",
+          "completedAt": "2026-12-20T03:13:22Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666283,
+          "name": "replay (2, active)",
+          "startedAt": "2026-12-20T03:29:57Z",
+          "completedAt": "2026-12-20T03:35:24Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666285,
+          "name": "replay (9, off)",
+          "startedAt": "2026-12-20T03:08:06Z",
+          "completedAt": "2026-12-20T03:13:08Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666292,
+          "name": "replay (9, active)",
+          "startedAt": "2026-12-20T03:17:32Z",
+          "completedAt": "2026-12-20T03:23:47Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666296,
+          "name": "replay (3, active)",
+          "startedAt": "2026-12-20T03:07:06Z",
+          "completedAt": "2026-12-20T03:11:09Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666307,
+          "name": "replay (6, active)",
+          "startedAt": "2026-12-20T03:07:06Z",
+          "completedAt": "2026-12-20T03:11:07Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666310,
+          "name": "replay (5, off)",
+          "startedAt": "2026-12-20T03:10:08Z",
+          "completedAt": "2026-12-20T03:15:39Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666320,
+          "name": "replay (4, active)",
+          "startedAt": "2026-12-20T03:07:09Z",
+          "completedAt": "2026-12-20T03:13:03Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666327,
+          "name": "replay (10, observe)",
+          "startedAt": "2026-12-20T03:09:55Z",
+          "completedAt": "2026-12-20T03:15:54Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666334,
+          "name": "replay (13, observe)",
+          "startedAt": "2026-12-20T03:09:44Z",
+          "completedAt": "2026-12-20T03:13:52Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666337,
+          "name": "replay (8, observe)",
+          "startedAt": "2026-12-20T03:21:38Z",
+          "completedAt": "2026-12-20T03:26:21Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666343,
+          "name": "replay (6, observe)",
+          "startedAt": "2026-12-20T03:14:00Z",
+          "completedAt": "2026-12-20T03:18:44Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666345,
+          "name": "replay (11, observe)",
+          "startedAt": "2026-12-20T03:07:55Z",
+          "completedAt": "2026-12-20T03:13:02Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666346,
+          "name": "replay (4, off)",
+          "startedAt": "2026-12-20T03:12:45Z",
+          "completedAt": "2026-12-20T03:19:36Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666359,
+          "name": "replay (7, off)",
+          "startedAt": "2026-12-20T03:10:37Z",
+          "completedAt": "2026-12-20T03:15:31Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666363,
+          "name": "replay (10, off)",
+          "startedAt": "2026-12-20T03:17:36Z",
+          "completedAt": "2026-12-20T03:22:05Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666367,
+          "name": "replay (9, observe)",
+          "startedAt": "2026-12-20T03:22:59Z",
+          "completedAt": "2026-12-20T03:27:35Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666373,
+          "name": "replay (7, active)",
+          "startedAt": "2026-12-20T03:17:20Z",
+          "completedAt": "2026-12-20T03:22:09Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666388,
+          "name": "replay (5, observe)",
+          "startedAt": "2026-12-20T03:19:08Z",
+          "completedAt": "2026-12-20T03:25:09Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666398,
+          "name": "replay (3, observe)",
+          "startedAt": "2026-12-20T03:21:06Z",
+          "completedAt": "2026-12-20T03:25:15Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666401,
+          "name": "replay (12, observe)",
+          "startedAt": "2026-12-20T03:25:12Z",
+          "completedAt": "2026-12-20T03:31:02Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666402,
+          "name": "replay (14, active)",
+          "startedAt": "2026-12-20T03:21:58Z",
+          "completedAt": "2026-12-20T03:26:52Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666407,
+          "name": "replay (6, off)",
+          "startedAt": "2026-12-20T03:23:10Z",
+          "completedAt": "2026-12-20T03:28:23Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666408,
+          "name": "replay (13, active)",
+          "startedAt": "2026-12-20T03:19:24Z",
+          "completedAt": "2026-12-20T03:24:01Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666413,
+          "name": "replay (10, active)",
+          "startedAt": "2026-12-20T03:17:03Z",
+          "completedAt": "2026-12-20T03:21:55Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666428,
+          "name": "replay (11, off)",
+          "startedAt": "2026-12-20T03:13:55Z",
+          "completedAt": "2026-12-20T03:19:08Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666429,
+          "name": "replay (11, active)",
+          "startedAt": "2026-12-20T03:27:38Z",
+          "completedAt": "2026-12-20T03:34:23Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666431,
+          "name": "replay (12, off)",
+          "startedAt": "2026-12-20T03:28:26Z",
+          "completedAt": "2026-12-20T03:32:55Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666439,
+          "name": "replay (7, observe)",
+          "startedAt": "2026-12-20T03:29:39Z",
+          "completedAt": "2026-12-20T03:34:34Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666443,
+          "name": "replay (13, off)",
+          "startedAt": "2026-12-20T03:18:00Z",
+          "completedAt": "2026-12-20T03:23:56Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666448,
+          "name": "replay (5, active)",
+          "startedAt": "2026-12-20T03:26:44Z",
+          "completedAt": "2026-12-20T03:31:03Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666452,
+          "name": "replay (12, active)",
+          "startedAt": "2026-12-20T03:14:47Z",
+          "completedAt": "2026-12-20T03:19:05Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666454,
+          "name": "replay (16, active)",
+          "startedAt": "2026-12-20T03:13:06Z",
+          "completedAt": "2026-12-20T03:17:24Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666470,
+          "name": "replay (8, active)",
+          "startedAt": "2026-12-20T03:28:23Z",
+          "completedAt": "2026-12-20T03:32:10Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666481,
+          "name": "replay (21, active)",
+          "startedAt": "2026-12-20T03:18:44Z",
+          "completedAt": "2026-12-20T03:23:12Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666483,
+          "name": "replay (14, off)",
+          "startedAt": "2026-12-20T03:18:21Z",
+          "completedAt": "2026-12-20T03:23:28Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666485,
+          "name": "replay (14, observe)",
+          "startedAt": "2026-12-20T03:23:18Z",
+          "completedAt": "2026-12-20T03:27:59Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666489,
+          "name": "replay (15, off)",
+          "startedAt": "2026-12-20T03:21:58Z",
+          "completedAt": "2026-12-20T03:26:47Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666499,
+          "name": "replay (16, observe)",
+          "startedAt": "2026-12-20T03:22:14Z",
+          "completedAt": "2026-12-20T03:27:24Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666502,
+          "name": "replay (20, off)",
+          "startedAt": "2026-12-20T03:28:01Z",
+          "completedAt": "2026-12-20T03:32:24Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666503,
+          "name": "replay (18, active)",
+          "startedAt": "2026-12-20T03:26:54Z",
+          "completedAt": "2026-12-20T03:33:54Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666512,
+          "name": "replay (15, observe)",
+          "startedAt": "2026-12-20T03:27:27Z",
+          "completedAt": "2026-12-20T03:32:10Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666516,
+          "name": "replay (20, active)",
+          "startedAt": "2026-12-20T03:19:53Z",
+          "completedAt": "2026-12-20T03:23:49Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666525,
+          "name": "replay (18, observe)",
+          "startedAt": "2026-12-20T03:30:11Z",
+          "completedAt": "2026-12-20T03:36:02Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666527,
+          "name": "replay (17, off)",
+          "startedAt": "2026-12-20T03:15:32Z",
+          "completedAt": "2026-12-20T03:19:50Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666530,
+          "name": "replay (15, active)",
+          "startedAt": "2026-12-20T03:25:36Z",
+          "completedAt": "2026-12-20T03:31:20Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666536,
+          "name": "replay (19, active)",
+          "startedAt": "2026-12-20T03:26:23Z",
+          "completedAt": "2026-12-20T03:31:44Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666538,
+          "name": "replay (16, off)",
+          "startedAt": "2026-12-20T03:29:57Z",
+          "completedAt": "2026-12-20T03:34:54Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666552,
+          "name": "replay (18, off)",
+          "startedAt": "2026-12-20T03:18:46Z",
+          "completedAt": "2026-12-20T03:23:07Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666557,
+          "name": "replay (20, observe)",
+          "startedAt": "2026-12-20T03:23:49Z",
+          "completedAt": "2026-12-20T03:28:21Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666565,
+          "name": "replay (19, off)",
+          "startedAt": "2026-12-20T03:23:52Z",
+          "completedAt": "2026-12-20T03:29:37Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666600,
+          "name": "replay (17, observe)",
+          "startedAt": "2026-12-20T03:26:18Z",
+          "completedAt": "2026-12-20T03:30:37Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666610,
+          "name": "replay (17, active)",
+          "startedAt": "2026-12-20T03:25:12Z",
+          "completedAt": "2026-12-20T03:29:55Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051666613,
+          "name": "replay (19, observe)",
+          "startedAt": "2026-12-20T03:29:10Z",
+          "completedAt": "2026-12-20T03:34:22Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668842,
+          "name": "replay (22, observe)",
+          "startedAt": "2026-12-20T03:32:29Z",
+          "completedAt": "2026-12-20T03:37:30Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668869,
+          "name": "replay (23, off)",
+          "startedAt": "2026-12-20T03:30:52Z",
+          "completedAt": "2026-12-20T03:36:31Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668871,
+          "name": "replay (22, active)",
+          "startedAt": "2026-12-20T03:31:47Z",
+          "completedAt": "2026-12-20T03:37:56Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668880,
+          "name": "replay (23, observe)",
+          "startedAt": "2026-12-20T03:34:36Z",
+          "completedAt": "2026-12-20T03:39:32Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668881,
+          "name": "replay (21, observe)",
+          "startedAt": "2026-12-20T03:33:12Z",
+          "completedAt": "2026-12-20T03:39:02Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668906,
+          "name": "replay (24, off)",
+          "startedAt": "2026-12-20T03:32:13Z",
+          "completedAt": "2026-12-20T03:36:55Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668908,
+          "name": "replay (21, off)",
+          "startedAt": "2026-12-20T03:33:56Z",
+          "completedAt": "2026-12-20T03:38:24Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668917,
+          "name": "replay (26, active)",
+          "startedAt": "2026-12-20T03:34:57Z",
+          "completedAt": "2026-12-20T03:39:49Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668921,
+          "name": "replay (25, active)",
+          "startedAt": "2026-12-20T03:31:06Z",
+          "completedAt": "2026-12-20T03:35:07Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668938,
+          "name": "replay (26, off)",
+          "startedAt": "2026-12-20T03:32:27Z",
+          "completedAt": "2026-12-20T03:37:30Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668943,
+          "name": "replay (23, active)",
+          "startedAt": "2026-12-20T03:31:24Z",
+          "completedAt": "2026-12-20T03:36:18Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668945,
+          "name": "replay (27, observe)",
+          "startedAt": "2026-12-20T03:32:13Z",
+          "completedAt": "2026-12-20T03:37:57Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668951,
+          "name": "replay (24, observe)",
+          "startedAt": "2026-12-20T03:31:04Z",
+          "completedAt": "2026-12-20T03:35:50Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668958,
+          "name": "replay (25, off)",
+          "startedAt": "2026-12-20T03:35:09Z",
+          "completedAt": "2026-12-20T03:40:31Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668968,
+          "name": "replay (27, active)",
+          "startedAt": "2026-12-20T03:32:58Z",
+          "completedAt": "2026-12-20T03:37:35Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668978,
+          "name": "replay (26, observe)",
+          "startedAt": "2026-12-20T03:33:50Z",
+          "completedAt": "2026-12-20T03:38:05Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668979,
+          "name": "replay (27, off)",
+          "startedAt": "2026-12-20T03:12:45Z",
+          "completedAt": "2026-12-20T03:17:33Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668990,
+          "name": "replay (22, off)",
+          "startedAt": "2026-12-20T03:30:40Z",
+          "completedAt": "2026-12-20T03:35:16Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051668995,
+          "name": "replay (25, observe)",
+          "startedAt": "2026-12-20T03:34:30Z",
+          "completedAt": "2026-12-20T03:38:34Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156051669025,
+          "name": "replay (24, active)",
+          "startedAt": "2026-12-20T03:34:25Z",
+          "completedAt": "2026-12-20T03:39:51Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-20T03:08:14Z",
+      "headSha": "28cf10148ad88d5154ac282d8225eff644badd91",
+      "name": "SIC continuity",
+      "status": "completed",
+      "updatedAt": "2026-12-20T03:34:28Z",
+      "id": "50573957433",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50573957433",
+      "batches": 37,
+      "peak": 8,
+      "jobSeconds": 7104,
+      "wallSeconds": 1574,
+      "jobs": [
+        {
+          "databaseId": 156052005849,
+          "name": "Classify delivery and verify existing games",
+          "startedAt": "2026-12-20T03:08:47Z",
+          "completedAt": "2026-12-20T03:09:41Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052406672,
+          "name": "Complete actor campaign / SS09",
+          "startedAt": "2026-12-20T03:11:12Z",
+          "completedAt": "2026-12-20T03:14:43Z",
+          "conclusion": "failure"
+        },
+        {
+          "databaseId": 156052406684,
+          "name": "Complete actor campaign / SS08",
+          "startedAt": "2026-12-20T03:11:09Z",
+          "completedAt": "2026-12-20T03:13:57Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407205,
+          "name": "Continuity / la-force-rouge",
+          "startedAt": "2026-12-20T03:13:24Z",
+          "completedAt": "2026-12-20T03:16:48Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407217,
+          "name": "Continuity / pressure-transfer",
+          "startedAt": "2026-12-20T03:16:38Z",
+          "completedAt": "2026-12-20T03:19:22Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407218,
+          "name": "Continuity / exchange-access",
+          "startedAt": "2026-12-20T03:16:50Z",
+          "completedAt": "2026-12-20T03:18:18Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407219,
+          "name": "Continuity / actor-composition",
+          "startedAt": "2026-12-20T03:13:11Z",
+          "completedAt": "2026-12-20T03:17:17Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407223,
+          "name": "Continuity / destination-set",
+          "startedAt": "2026-12-20T03:14:21Z",
+          "completedAt": "2026-12-20T03:17:51Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407224,
+          "name": "Continuity / oriented-delivery",
+          "startedAt": "2026-12-20T03:15:45Z",
+          "completedAt": "2026-12-20T03:20:34Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407227,
+          "name": "Continuity / mirror-isles",
+          "startedAt": "2026-12-20T03:15:42Z",
+          "completedAt": "2026-12-20T03:18:41Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407229,
+          "name": "Continuity / l-axe-violet",
+          "startedAt": "2026-12-20T03:13:10Z",
+          "completedAt": "2026-12-20T03:15:43Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407234,
+          "name": "Continuity / marked-field",
+          "startedAt": "2026-12-20T03:19:39Z",
+          "completedAt": "2026-12-20T03:22:12Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407247,
+          "name": "Continuity / context-roles",
+          "startedAt": "2026-12-20T03:17:54Z",
+          "completedAt": "2026-12-20T03:33:10Z",
+          "conclusion": "cancelled"
+        },
+        {
+          "databaseId": 156052407250,
+          "name": "Continuity / slot-reserve",
+          "startedAt": "2026-12-20T03:19:43Z",
+          "completedAt": "2026-12-20T03:21:23Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407251,
+          "name": "Continuity / la-ruse-verte",
+          "startedAt": "2026-12-20T03:16:22Z",
+          "completedAt": "2026-12-20T03:18:50Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407253,
+          "name": "Continuity / projection-inquiry",
+          "startedAt": "2026-12-20T03:17:27Z",
+          "completedAt": "2026-12-20T03:19:53Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407254,
+          "name": "Continuity / local-carry",
+          "startedAt": "2026-12-20T03:15:57Z",
+          "completedAt": "2026-12-20T03:17:50Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407255,
+          "name": "Continuity / shared-crossing",
+          "startedAt": "2026-12-20T03:17:53Z",
+          "completedAt": "2026-12-20T03:19:40Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407258,
+          "name": "Continuity / assigned-delivery",
+          "startedAt": "2026-12-20T03:18:53Z",
+          "completedAt": "2026-12-20T03:22:57Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407272,
+          "name": "Continuity / living-support",
+          "startedAt": "2026-12-20T03:19:11Z",
+          "completedAt": "2026-12-20T03:21:03Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052407356,
+          "name": "Continuity / reactive-motion",
+          "startedAt": "2026-12-20T03:19:48Z",
+          "completedAt": "2026-12-20T03:21:35Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408452,
+          "name": "Continuity / timed-crossing",
+          "startedAt": "2026-12-20T03:19:56Z",
+          "completedAt": "2026-12-20T03:21:55Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408567,
+          "name": "Continuity / population-preparation",
+          "startedAt": "2026-12-20T03:23:15Z",
+          "completedAt": "2026-12-20T03:25:09Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408582,
+          "name": "Continuity / observed-openings",
+          "startedAt": "2026-12-20T03:22:12Z",
+          "completedAt": "2026-12-20T03:24:18Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408601,
+          "name": "Continuity / profile-preparation",
+          "startedAt": "2026-12-20T03:21:26Z",
+          "completedAt": "2026-12-20T03:23:15Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408617,
+          "name": "Continuity / cargo-transport",
+          "startedAt": "2026-12-20T03:20:37Z",
+          "completedAt": "2026-12-20T03:23:21Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408659,
+          "name": "Continuity / queue-receipts",
+          "startedAt": "2026-12-20T03:22:08Z",
+          "completedAt": "2026-12-20T03:24:05Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408677,
+          "name": "Continuity / passage-walking",
+          "startedAt": "2026-12-20T03:23:24Z",
+          "completedAt": "2026-12-20T03:25:17Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408739,
+          "name": "Continuity / public-panel",
+          "startedAt": "2026-12-20T03:24:03Z",
+          "completedAt": "2026-12-20T03:32:27Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408751,
+          "name": "Continuity / matching-edges",
+          "startedAt": "2026-12-20T03:23:58Z",
+          "completedAt": "2026-12-20T03:25:34Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052408754,
+          "name": "Continuity / workshop-phase",
+          "startedAt": "2026-12-20T03:23:31Z",
+          "completedAt": "2026-12-20T03:26:15Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052409578,
+          "name": "Continuity / guarded-passengers",
+          "startedAt": "2026-12-20T03:24:08Z",
+          "completedAt": "2026-12-20T03:26:07Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052409640,
+          "name": "New game compilation and initial load",
+          "startedAt": "2026-12-20T03:09:42Z",
+          "completedAt": "2026-12-20T03:09:41Z",
+          "conclusion": "skipped"
+        },
+        {
+          "databaseId": 156052409846,
+          "name": "Continuity / carrier-preparation",
+          "startedAt": "2026-12-20T03:25:17Z",
+          "completedAt": "2026-12-20T03:33:47Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052409869,
+          "name": "Continuity / crossing-rows",
+          "startedAt": "2026-12-20T03:24:20Z",
+          "completedAt": "2026-12-20T03:26:41Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052409947,
+          "name": "Continuity / support-selection",
+          "startedAt": "2026-12-20T03:25:20Z",
+          "completedAt": "2026-12-20T03:30:09Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052409953,
+          "name": "Continuity / grid-navigation",
+          "startedAt": "2026-12-20T03:26:49Z",
+          "completedAt": "2026-12-20T03:29:07Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052409955,
+          "name": "Continuity / native-sources",
+          "startedAt": "2026-12-20T03:28:35Z",
+          "completedAt": "2026-12-20T03:29:54Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156052409959,
+          "name": "Continuity / surface-routes",
+          "startedAt": "2026-12-20T03:26:09Z",
+          "completedAt": "2026-12-20T03:28:33Z",
+          "conclusion": "success"
+        },
+        {
+          "databaseId": 156059146750,
+          "name": "Executed series and final reconciliation",
+          "startedAt": "2026-12-20T03:34:25Z",
+          "completedAt": "2026-12-20T03:34:28Z",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-20T03:14:07Z",
+      "headSha": "865828a87d105d0592543ab1889fdf9b6fe95f35",
+      "name": "GSA I2 extended continuity",
+      "status": "completed",
+      "updatedAt": "2026-12-20T03:30:50Z",
+      "id": "50574485101",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50574485101",
+      "batches": 1,
+      "peak": 1,
+      "jobSeconds": 915,
+      "wallSeconds": 1003,
+      "jobs": [
+        {
+          "databaseId": 156053676151,
+          "name": "protected (context-roles, DIMS, 7, 355)",
+          "startedAt": "2026-12-20T03:15:34Z",
+          "completedAt": "2026-12-20T03:30:49Z",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "whole": {
+    "batches": 243,
+    "peak": 20,
+    "jobSeconds": 67780,
+    "wallSeconds": 3614
+  },
+  "corrected": {
+    "batches": 122,
+    "peak": 20,
+    "jobSeconds": 34209,
+    "wallSeconds": 2063
+  },
+  "nativeLevelMs": {
+    "before": {
+      "active": 7624251,
+      "observe": 7925111,
+      "off": 7551929
+    },
+    "after": {
+      "active": 7543340,
+      "observe": 7627202,
+      "off": 7725169
+    }
+  }
+}
