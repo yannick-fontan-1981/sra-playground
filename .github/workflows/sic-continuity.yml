@@ -141,6 +141,11 @@ jobs:
           - { name: destination-set, cohort: SS07, end: 8, cap: 180 }
           - { name: pressure-transfer, cohort: SS10, end: 7, cap: 150 }
           - { name: exchange-access, cohort: SS11, end: 5, cap: 240 }
+          - { name: projection-inquiry, cohort: SS12, end: 5, cap: 240 }
+          - { name: shared-crossing, cohort: SS17, end: 1, cap: 240 }
+          - { name: context-roles, cohort: DIMS, end: 7, cap: 355 }
+          - { name: assigned-delivery, cohort: DIM2, end: 8, cap: 142 }
+          - { name: living-support, cohort: DIM3, end: 3, cap: 80 }
           - { name: marked-field, cohort: 'source:SIGN', end: 6, cap: 98 }
           - { name: slot-reserve, cohort: 'source:SB26', end: 8, cap: 80 }
           - { name: reactive-motion, cohort: 'source:FUIT', end: 6, cap: 58 }

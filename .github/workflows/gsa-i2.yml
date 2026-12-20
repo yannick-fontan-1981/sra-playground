@@ -1,4 +1,4 @@
-name: GSA I2 native loop
+name: GSA I2 native loop after admission
 on:
   push:
     branches: [feat/gsa-world-models]

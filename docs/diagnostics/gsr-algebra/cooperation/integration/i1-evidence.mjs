@@ -16,7 +16,7 @@ import { createBrotliCompress, createBrotliDecompress, constants, gzipSync, gunz
 const [mode, folder, file] = process.argv.slice(2);
 function* entries() {
   for (const f of readdirSync(folder, { recursive: true }).sort()) {
-    if (!/\.(plain|meter)\.(json|[012]\.gz)$/.test(f)) continue;
+    if (!/\.(plain|meter|active|observe|off)\.(json|[012]\.gz)$/.test(f)) continue;
     const bytes = readFileSync(join(folder, f));
     const raw = f.endsWith('.gz') ? gunzipSync(bytes) : bytes;
     yield JSON.stringify([f.replaceAll('\\', '/'), raw.toString('utf8')]) + '\n';
@@ -33,7 +33,7 @@ if (mode === 'pack') {
   const input = createReadStream(file).pipe(createBrotliDecompress());
   for await (const line of createInterface({ input })) {
     const [name, raw] = JSON.parse(line);
-    assert(/^(?:[a-zA-Z0-9_-]+\/)+[A-Z0-9]+\.(plain|meter)\.(json|[012]\.gz)$/.test(name), name);
+    assert(/^(?:[a-zA-Z0-9_-]+\/)+[A-Z0-9]+\.(plain|meter|active|observe|off)\.(json|[012]\.gz)$/.test(name), name);
     const path = join(folder, name);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, name.endsWith('.gz') ? gzipSync(raw, { level: 1 }) : raw, { flag: 'wx' });

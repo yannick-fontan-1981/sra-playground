@@ -93,6 +93,7 @@ export function audit(run) {
           const ok = claim.values[0] === x.effect;
           (ok ? compatible : refuted).push(claim.model);
           const rec = (predictions[claim.model] ??= { confirmed: 0, refuted: 0, creditOutside: 0 });
+          if (!applied.credit && x.effect === 'change') add(rec, 'constantChangeHits');
           if (applied.credit) rec.creditOutside++;
           else if (ok) rec.confirmed++;
           else rec.refuted++;
@@ -306,8 +307,29 @@ export function review(root, out, partial = false) {
       .filter((g) => g.contrast.changed && !g.contrast.attributed)
       .map((g) => g.code),
     observerShifts: games.filter((g) => g.control.changed).map((g) => g.code),
-    gains: games.filter((g) => g.contrast.delta > 0).map((g) => g.code),
-    losses: games.filter((g) => g.contrast.delta < 0).map((g) => g.code),
+    scoreDifferences: games
+      .filter((g) => g.contrast.delta || g.direct.delta)
+      .map((g) => [g.code, g.off.credits, g.observe.credits, g.active.credits]),
+    gains: games
+      .filter(
+        (g) =>
+          g.contrast.attributed &&
+          g.contrast.delta > 0 &&
+          g.direct.delta > 0 &&
+          !g.contrast.timed &&
+          !g.direct.timed,
+      )
+      .map((g) => g.code),
+    losses: games
+      .filter(
+        (g) =>
+          g.contrast.attributed &&
+          g.contrast.delta < 0 &&
+          g.direct.delta < 0 &&
+          !g.contrast.timed &&
+          !g.direct.timed,
+      )
+      .map((g) => g.code),
     vsI1: games
       .filter((g) => g.previous !== g.active.credits)
       .map((g) => [g.code, g.previous, g.active.credits]),
@@ -315,7 +337,52 @@ export function review(root, out, partial = false) {
       ...new Set(games.filter((g) => g.contrast.attributed).map((g) => g.contrast.pivot.active[2])),
     ],
   };
-  const report = { source, counts, controls, families, predictions, missing, errors, games };
+  const revisions = {},
+    observations = {},
+    admissions = {},
+    groups = {};
+  for (const { active: a } of trials) {
+    for (const [k, n] of Object.entries(a.revisions)) add(revisions, k, n);
+    for (const [k, n] of Object.entries(a.effects)) add(observations, k, n);
+    for (const e of a.experiments) {
+      const status = e.fallback
+        ? 'fallback'
+        : e.issued === e.deferred
+          ? 'retained'
+          : e.issued === e.peer
+            ? 'preferred'
+            : 'other';
+      add(admissions, status);
+    }
+  }
+  for (const g of games) {
+    const totals = (groups[g.group] ??= {});
+    for (const [key, n] of Object.entries({
+      games: 1,
+      levels: g.levels,
+      visited: g.active.levels.length,
+      credits: g.active.credits,
+      actions: g.active.actions,
+      linked: g.active.linked,
+      proposals: g.active.experiments,
+      changed: Number(!!g.contrast.changed),
+    }))
+      add(totals, key, n);
+  }
+  const report = {
+    source,
+    counts,
+    controls,
+    groups,
+    families,
+    predictions,
+    revisions,
+    observations,
+    admissions,
+    missing,
+    errors,
+    games,
+  };
   console.log(
     JSON.stringify({
       counts,
@@ -365,12 +432,54 @@ export function review(root, out, partial = false) {
       g.active.reason,
     ]);
   writeFileSync(out + '.csv', csv.map((r) => r.join(',')).join('\n') + '\n');
+  const table = [
+    [
+      'jeu',
+      'niveau',
+      'statut',
+      'gestes',
+      'boucles',
+      'avec_memoire',
+      'contrastes',
+      'retours_inchanges',
+      'revisions',
+      'score_sans',
+      'score_observation',
+    ],
+  ];
+  for (const [i, g] of games.entries()) {
+    const a = trials[i].active;
+    for (let level = 1; level <= g.levels; level++) {
+      const l = g.active.levels[level - 1];
+      const steps = a.lines.filter((row) => row[1] === level);
+      if (l) assert.equal(steps.length, l[2]);
+      table.push([
+        g.code,
+        level,
+        !l ? 'non_atteint' : l[1] ? 'credit' : g.active.reason,
+        l?.[2],
+        l ? steps.length : null,
+        l ? steps.filter((row) => row[8]).length : null,
+        l ? a.experiments.filter((e) => e.level === level).length : null,
+        l ? steps.filter((row) => row[10] === 'still').length : null,
+        l ? steps.filter((row) => row[11] === 'revise').length : null,
+        g.off.levels[level - 1]?.[1],
+        g.observe.levels[level - 1]?.[1],
+      ]);
+    }
+  }
+  writeFileSync(out + '-levels.csv', table.map((r) => r.join(',')).join('\n') + '\n');
   if (!partial) {
     assert.deepEqual(missing, []);
     assert.deepEqual(errors, []);
     assert.equal(counts.games, catalog.length);
     assert.equal(counts.receipts, 3 * catalog.length);
     for (const k of ['active', 'observe']) assert.equal(controls[k].linked, controls[k].actions);
+    for (const g of games) {
+      assert.equal(g.active.linked, g.active.actions);
+      assert.equal(g.observe.linked, g.observe.actions);
+      assert.equal(g.off.linked, 0);
+    }
     assert.deepEqual(counts.shiftsWithoutProposal, []);
     assert.deepEqual(counts.observerShifts, []);
     assert(games.every((g) => g.contrast.comparable && g.control.comparable && g.direct.comparable));

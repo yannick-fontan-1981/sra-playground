@@ -694,13 +694,21 @@ export class NativeV6Runtime implements NativeV6Backend {
       ? candidates.filter(command => !this.fatalCommands.has(this.fatalCommandKey(observation, command))) : candidates;
     if (candidates.length && !inputs.length) { this.stop('observed_fatal_choices_exhausted'); return; }
     const obligations = (await Promise.all(this.families.map(family => family.preservationObligations?.(this.observation!, this.current!.frame_rows) ?? []))).flat();
-    // A proposal narrows only the first selection attempt. Native admission,
-    // commitments, point bindings and the guards still own the actual action.
-    const preferredInputs = this.gsaLoop?.propose(observation, inputs, this.recoveryCount) ?? inputs;
-    let selected = await this.selectAdmittedFamily(execution, preferredInputs);
-    if (!selected && preferredInputs !== inputs) {
-      this.gsaLoop?.fallback();
-      selected = await this.selectAdmittedFamily(execution, inputs);
+    let selected = await this.selectAdmittedFamily(execution, inputs);
+    // Keep multi-step commitments intact. A counterproposal competes only
+    // with an isolated action for which SIC actually requested admission.
+    const planned = selected?.proposal.status === 'proposed' ? selected.proposal.actions : [];
+    const preferred = this.gsaLoop?.propose(observation, inputs, this.recoveryCount, planned) ?? inputs;
+    if (preferred !== inputs) {
+      this.restoreFamilies();
+      this.authority?.restore();
+      selected = await this.selectAdmittedFamily(execution, preferred);
+      if (!selected || selected.proposal.status !== 'proposed') {
+        this.gsaLoop?.fallback();
+        this.restoreFamilies();
+        this.authority?.restore();
+        selected = await this.selectAdmittedFamily(execution, inputs);
+      }
     }
     if (this.withdrawPrimaryFamily && !this.withdrawnPrimaryFamily && selected?.proposal.status === 'proposed'
       && selected.family.id !== publicInputExplorationId && selected.family.id !== compositionFamily && selected.family.id !== preparedEffectsId) {
@@ -3098,7 +3106,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const routeIntervention = createSicObservedRouteIntervention();
     const transportContacts = createTransportContactFamilies();
     const gsaMode = options.gsaMode ?? (withdrawPrimaryFamily ? 'off' : 'active');
-    const manifest = { implementation: NATIVE_V6_IMPLEMENTATION, solver: 'sic', gsaMode, revision: withdrawPrimaryFamily ? 250 : 286, coherenceEvidence: options.coherenceEvidence ?? 'all', reviseLinkedSource: options.reviseLinkedSource ?? true,
+    const manifest = { implementation: NATIVE_V6_IMPLEMENTATION, solver: 'sic', gsaMode, revision: withdrawPrimaryFamily ? 250 : 287, coherenceEvidence: options.coherenceEvidence ?? 'all', reviseLinkedSource: options.reviseLinkedSource ?? true,
       groups, symmetry, policy, sequence, support, recovery, compositionPrior, preparationReturns, sourceFieldRelations };
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(manifest)));
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');

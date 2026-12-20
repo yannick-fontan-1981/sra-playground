@@ -80,14 +80,18 @@ export class GsaActionLoop {
     o: NativeObservation,
     inputs: readonly T[],
     recovery: number,
+    planned: readonly NativeCommand[],
   ): readonly T[] {
     this.scope(o, recovery);
     const source = o.observation_ref,
       local = this.contexts.get(state(o));
     this.choice = { source, status: 'insufficient' };
-    if (!local || inputs.length < 2) return inputs;
+    // Intervene only on the actual isolated command. A repeated but unused
+    // input is not a reason to hide it from a longer native construction.
+    if (!local || inputs.length < 2 || planned.length !== 1) return inputs;
     for (const [action, c] of local) {
       if (
+        key(planned[0]!) !== action ||
         !c.earlier ||
         c.last.effect !== 'still' ||
         c.earlier.effect !== 'still' ||
