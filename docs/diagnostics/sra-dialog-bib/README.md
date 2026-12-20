@@ -83,3 +83,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D005e
 [Invention de prédicats et métarègles](D005e.md). Reprendre D005f : minimisation des métarègles, Playgol et FCA interactive.
+
+## Reprise D005f
+[Réduction des métarègles et Playgol](D005f.md). Prochain lot D006a : CHAT-80 et Attempto ; approfondissements mémoire ouverts.
