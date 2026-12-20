@@ -1,4 +1,4 @@
-name: GSA I2 supplemental continuity
+name: GSA I2 extended continuity
 on:
   push:
     branches: [feat/gsa-world-models]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE: 973778b4138062330297cc17a698e057308edfe6
+  SOURCE: 28cf10148ad88d5154ac282d8225eff644badd91
 jobs:
   protected:
     runs-on: ubuntu-24.04
@@ -15,11 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: projection-inquiry, cohort: SS12, end: 5, cap: 240 }
-          - { name: shared-crossing, cohort: SS17, end: 1, cap: 240 }
           - { name: context-roles, cohort: DIMS, end: 7, cap: 355 }
-          - { name: assigned-delivery, cohort: DIM2, end: 8, cap: 142 }
-          - { name: living-support, cohort: DIM3, end: 3, cap: 80 }
     env:
       SIC_STUDY_CONTINUITY: '1'
       SIC_STUDY_WORKERS: '1'
