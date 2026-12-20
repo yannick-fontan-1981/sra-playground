@@ -1,3 +1,4 @@
+import { transportStances } from './transport-stance.ts';
 import { checkRestoration, checkWitness, mayUseTest, type Restoration, type ReadyTest } from './inner-voice-restoration.ts';
 import { restoration, transportQuestions, type Transition } from './interaction-questions.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
@@ -207,7 +208,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
       const proposal=await this.propose(observation,rows,inputs,remaining,execution);
       return group===observedMechanicsGroup&&!proposal?.contactBasis ? null : proposal;
     },
-    propose(observation, rows, inputs, remaining, execution) {
+    async propose(observation, rows, inputs, remaining, execution) {
       const local = state.epoch === observation.level_epoch ? state : empty(observation.level_epoch);
       const actions = inputs.filter(input => Object.hasOwn(directions, input.action_ref));
       if (actions.length !== 4 || remaining < 1 || local.refuted.length >= 8) return null;
@@ -232,6 +233,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
       const interactions = transportQuestions(observation.observation_ref, current, directions,
         observation.available_action_refs, previousStep);
       let route: TransportPath, starts: TransportStart[] = [];
+      let resumed = false;
       try {
         if (induced) route = induced.route;
         else {
@@ -239,8 +241,14 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
           route = searched.path;
           starts = searched.consideredStarts;
         }
-      } catch {
-        return null;
+      } catch (err) {
+        // Respect the outer deadline and avoid retrying an exhaustive rejection.
+        if (!(err instanceof Error) || err.message !== 'Level deadline during finite search' ||
+            execution?.signal?.aborted || clock() >= (execution?.deadlineMs ?? Infinity)) return null;
+        const replacement = await transportStances(scene,directions,execution);
+        if (!replacement) return null;
+        route = replacement;
+        resumed = true;
       }
       if (!route.length || route.length > remaining) return null;
       const [action, plannedPush, [player, positions]] = route[0]!;
@@ -295,19 +303,19 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         commands.push(nextCommand);
       }
       const returnTest = transportTest(previousStep, interactions);
-      return { status: 'proposed', kind: family, actions: commands, geometry, interactions, route: legs, needId: need.id,
+      return { status: 'proposed', kind: family, actions: commands, geometry, interactions, route: legs, ...(resumed ? { stanceRecovery:true } : {}), needId: need.id,
         ...(returnTest?.action === commands[0]?.action_ref ? { returnTest } : {}),
         ...(induced?{contactBasis:induced.model}:{}),
         ...(usesRetainedAppearance ? { usesRetainedAppearance: true } : {}),
         steps: commands.map((action, index) => {
           const nextPush = route.slice(index).findIndex(([, pushing]) => pushing);
           const explanation = explainTransportStep(geometry, legs[index]!, nextPush,
-            nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && index === 0 ? route.length : undefined);
+            nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && !resumed && index === 0 ? route.length : undefined);
           const onlyStart = index === 0 && alternatives.length && alternatives.every(option => option.result === 'no_plan');
           const pushPlan = nextPush >= 0 ? pushes.get(index + nextPush) : undefined;
           const choice = transportContactChoice({ push: legs[index]!.push, occupied: sitesOccupied(geometry, legs[index]!.before[1]),
             projected: sitesOccupied(geometry, legs[index]!.predicted[1]), targets: geometry.targets.length,
-            nextPush: !!pushPlan, movesToPush: nextPush, shortest: !induced ? route.length - index : null,
+            nextPush: !!pushPlan, movesToPush: nextPush, shortest: !induced && !resumed ? route.length - index : null,
             onlyStart: !!onlyStart, learned: !!local.pushRef || !!retainedDirection,
             vacates: sitesOccupied(geometry, legs[index]!.predicted[1]) < sitesOccupied(geometry, legs[index]!.before[1]),
             stance: pushPlan?.stance ?? null, from: pushPlan?.from ?? null, to: pushPlan?.to ?? null,

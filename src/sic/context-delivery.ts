@@ -317,7 +317,7 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
         return false;
     } else if (actor >= 0) {
       const ink = roles[actor]!.ink;
-      if (expanded && roles.some((r) => r.load === color)) {
+      if (expanded && !permitted(roles[actor]!, color) && roles.some((r) => r.load === color)) {
         if (
           !p.every((v, i) => {
             const x = i % q,
@@ -339,7 +339,7 @@ export function confirmsDelivery(b: Board, rows: NativeRows) {
         if (expanded) {
           if (
             !p.every((v, i) => {
-              if (corners.includes(i)) return v === (material ?? color);
+              if (corners.includes(i)) return v === (goal?.ink === base ? tip : (material ?? color));
               const x = i % q,
                 y = Math.floor(i / q),
                 depth = Math.min(x, y, q - 1 - x, q - 1 - y);
@@ -464,18 +464,38 @@ export function advanceDelivery(b: Board, { actor, axis }: Intent): Board | unde
   const occupied = atSite(b, target);
   if (
     atSite(b, b.positions[actor]!) !== actor ||
-    (links && b.grid.roles.some((r) => r.load === b.cells[b.positions[actor]!]))
+    (links &&
+      !permitted(role, b.cells[b.positions[actor]!]) &&
+      b.grid.roles.some((r) => r.load === b.cells[b.positions[actor]!]))
   )
     return;
   const positions = b.positions.slice();
   let cells = b.cells,
     delivery = b.delivery!;
   if (delivery.pulls?.includes(actor)) {
-    if (!walkable(b, actor, target) || occupied >= 0 || cells[entry] === role.load) return;
+    if (cells[entry] === role.load) return;
+    if (occupied >= 0) {
+      const support = delivery.support;
+      if (
+        !support?.pairs.some(([r, c]) => r === actor && c === occupied) ||
+        b.positions.filter((n) => n === target).length !== 1
+      )
+        return;
+      delivery = {
+        ...delivery,
+        support: { ...support, above: [actor, ...support.above.filter((i) => i !== actor)] },
+      };
+    } else if (!walkable(b, actor, target)) return;
     const from = b.positions[actor]!,
       behind = from - axis;
     if (cells[behind] === role.load) {
-      cells = { ...cells, [behind]: delivery.ground[behind]!, [from]: role.load };
+      const destination = links?.exits[from] ?? from;
+      if (
+        destination !== from &&
+        (positions.includes(destination) || cells[destination] !== delivery.ground[destination])
+      )
+        return;
+      cells = { ...cells, [behind]: delivery.ground[behind]!, [destination]: role.load };
     }
   } else if (occupied >= 0 && (!links || cells[target] !== role.load)) {
     if (

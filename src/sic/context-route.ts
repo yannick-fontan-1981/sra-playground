@@ -5,7 +5,7 @@ import type {
   NativeProposal,
   NativeRows,
 } from '../logos-engine/v6-native-types.ts';
-import { observedContact } from './contact-library.ts';
+import { contactLibrary, observedContact } from './contact-library.ts';
 import { planStances } from './context-support.ts';
 import { pushable } from './context-material.ts';
 import { relayAxes } from './observed-relay-plan.ts';
@@ -34,6 +34,7 @@ export type RoleStudy = {
   selected?: string;
   confirmedSwitches?: number[];
   stopped?: boolean;
+  trial?: { actor: number; mode: 'push' | 'pull' };
   diagnosis?: AccessDiagnosis;
   stance?: { cost: number | undefined; expanded: number; contacts: number };
   contact?: { actor: number; axis: number; mode?: 'push' | 'pull'; ref: string };
@@ -85,6 +86,16 @@ export function readRole(p: RoleProposal, i: number, rows: NativeRows, before?: 
       }
     }
     if (expected && confirms(expected, rows)) return { board: expected, axis: t.axis };
+    // A displaced role can contradict the proposed contact without
+    // invalidating every calibrated command. Rebind only after full replay.
+    if (before && b.delivery?.links && t.axis !== undefined) {
+      const rival = observedContact(b, before, rows);
+      if (rival?.contact.mode && rival.contact.axis === t.axis) {
+        const changed = advance(rival.board, { actor: b.active, axis: t.axis });
+        if (changed && confirms(changed, rows))
+          return { board: changed, axis: t.axis, contact: rival.contact, revised: true };
+      }
+    }
     return;
   }
   if (b.delivery?.links && before) {
@@ -155,13 +166,17 @@ export function recordRole(
         }
       : study.blocked;
   let path = t.change ? study.path : t.probe ? [] : study.path.slice(1);
-  if ('revised' in result && result.revised) {
+  const revisedContact = 'revised' in result && result.revised && 'contact' in result && result.contact;
+  const { trial, ...current } = study;
+  if (revisedContact) path = [];
+  else if ('revised' in result && result.revised) {
     let cursor: Board | undefined = result.board;
     for (const step of path) cursor = cursor && advance(cursor, step);
     if (!cursor) path = [];
   }
   return {
-    ...study,
+    ...current,
+    ...(trial && !revisedContact ? { trial } : {}),
     controls,
     ...(blocked ? { blocked } : {}),
     ...('contact' in result && result.contact
@@ -185,7 +200,7 @@ export function recordRole(
       : {}),
     pushes: t.push ? [...new Set([...study.pushes, study.board.active])] : study.pushes,
     proofs:
-      t.probe || t.change || t.push
+      t.probe || t.change || t.push || revisedContact
         ? [...study.proofs, o.observation_ref, after.observation_ref]
         : study.proofs,
   };
@@ -232,11 +247,33 @@ export async function proposeRole(
   const testing = b.delivery?.links && untested.length && (study.proofs.length || study.selected);
   const ordinary =
     !testing && !study.path.length && b.delivery ? await planDelivery(b, execution) : undefined;
-  const alternate =
+  let alternate =
     ordinary && !ordinary.steps?.length && b.delivery?.support
       ? await planStances(b, advance, execution)
       : undefined;
-  const delivery = alternate ?? ordinary;
+  // A cut is not a refutation. Search the nearest rival models without
+  // inventing a contact observation or changing the other actors' roles.
+  let replacement;
+  if (ordinary && !ordinary.steps?.length && !alternate && b.delivery?.links && !probes.length) {
+    const rivals = b.positions.flatMap((_, actor) => {
+      if (study?.contact?.actor === actor && study.contact.mode) return [];
+      const mode = b.delivery!.pulls?.includes(actor) ? ('push' as const) : ('pull' as const);
+      const trial = { actor, mode };
+      return [{ trial, candidate: contactLibrary.revise.run(b, trial) }];
+    });
+    // Try the short search for every actor before paying for macro expansion.
+    retry: for (const grouped of [false, true])
+      for (const { trial, candidate } of rivals) {
+        if (execution?.signal?.aborted) return null;
+        if (grouped) alternate = await planStances(candidate, advance, execution);
+        else replacement = await planDelivery(candidate, execution);
+        if (!alternate?.steps?.length && !replacement?.steps?.length) continue;
+        b = candidate;
+        study = { ...study, board: b, trial };
+        break retry;
+      }
+  }
+  const delivery = alternate ?? (replacement?.steps?.length ? replacement : ordinary);
   const path = testing
     ? []
     : study.path.length
@@ -287,7 +324,8 @@ export async function proposeRole(
       // A co-located actor is the bearing surface. Its underlying
       // material has not moved and cannot establish a push capability.
       const push =
-        !b.positions.includes(destination) && pushable(b.grid.roles[b.active]!, b.cells[destination]);
+        (!b.positions.includes(destination) || !!b.delivery?.links) &&
+        pushable(b.grid.roles[b.active]!, b.cells[destination]);
       if (push && !study.pushes.includes(b.active) && motions.length) break;
       motions.push({ input, axis: intent.axis, push });
       b = next;

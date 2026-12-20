@@ -7,14 +7,19 @@ import { relayAxes } from './observed-relay-plan.ts';
 // the explicit access table of this hypothesis, never the observation.
 export function stanceRequirements(board: Board) {
   const roles = board.grid.roles;
-  const rider = { variable: 'rider' }, carrier = { variable: 'carrier' }, surface = { variable: 'surface' };
+  const rider = { variable: 'rider' },
+    carrier = { variable: 'carrier' },
+    surface = { variable: 'surface' };
   const result = witnesses(
     [
       ...(board.delivery?.support?.pairs ?? []).map(([rider, carrier]) =>
-        fact('supports', { rider, carrier }, 'observed-pair/' + rider + '/' + carrier)),
+        fact('supports', { rider, carrier }, 'observed-pair/' + rider + '/' + carrier),
+      ),
       ...roles.flatMap((r, carrier) =>
-        [...new Set([r.floor, ...(r.surfaces ?? []), ...(r.pass === undefined ? [] : [r.pass])])].map(surface =>
-          fact('access', { carrier, surface }, 'role-key/' + carrier))),
+        [...new Set([r.floor, ...(r.surfaces ?? []), ...(r.pass === undefined ? [] : [r.pass])])].map(
+          (surface) => fact('access', { carrier, surface }, 'role-key/' + carrier),
+        ),
+      ),
     ],
     [
       { predicate: 'supports', pattern: { rider, carrier } },
@@ -45,8 +50,12 @@ export function stanceExpansion(initial: Board, advance: Step) {
       for (const { state, steps } of queue) {
         for (const axis of relayAxes) {
           const intent = { actor, axis };
-          const site = state.positions[actor]! + axis;
-          if (seen.has(site)) continue;
+          const entry = state.positions[actor]! + axis;
+          const site = b.delivery?.links?.exits[entry] ?? entry;
+          const pulling =
+            state.delivery?.pulls?.includes(actor) &&
+            state.cells[state.positions[actor]! - axis] === roles[actor]!.load;
+          if (!pulling && seen.has(site)) continue;
           const after = advance(state, intent);
           if (!after) continue;
           const command = [...steps, intent];
@@ -54,9 +63,16 @@ export function stanceExpansion(initial: Board, advance: Step) {
             seen.add(site);
             queue.push({ state: after, steps: command });
             const goal = arrivals.includes(actor) && roles[actor]!.goal === site;
-            const support = needs.some(({ values: v }) => v.carrier === actor && v.surface === b.cells[site] &&
-              relayAxes.some(d => permitted(roles[Number(v.rider)]!, b.cells[site + d]) ||
-                b.cells[site + d] === roles[Number(v.rider)]!.load));
+            const support = needs.some(
+              ({ values: v }) =>
+                v.carrier === actor &&
+                v.surface === b.cells[site] &&
+                relayAxes.some(
+                  (d) =>
+                    permitted(roles[Number(v.rider)]!, b.cells[site + d]) ||
+                    b.cells[site + d] === roles[Number(v.rider)]!.load,
+                ),
+            );
             if (!goal && !support && b.delivery?.links?.plate !== site) continue;
           }
           yield { after, command, cost: gap + command.length };

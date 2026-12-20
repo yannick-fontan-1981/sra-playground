@@ -61,7 +61,7 @@ function classify(board: Board, traces: Trace[]): Contact | undefined {
   return { actor, axis, tracks: traces, ...(value === 'pull' || value === 'push' ? { mode: value } : {}) };
 }
 
-function revise(b: Board, contact: Contact): Board {
+function revise(b: Board, contact: Pick<Contact, 'actor' | 'mode'>): Board {
   if (!b.delivery || !contact.mode) return b;
   const pulls = new Set(b.delivery.pulls);
   if (contact.mode === 'pull') pulls.add(contact.actor);

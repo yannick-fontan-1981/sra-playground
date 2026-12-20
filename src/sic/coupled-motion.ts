@@ -688,8 +688,9 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       if (contextual(proposal)) {
         const outcome = before.level_epoch === after.level_epoch && readRole(proposal, index, second, first);
         const matched = !!outcome;
-        return { matched, seal_prefix: !matched || index + 1 === proposal.actions.length,
-          reason: !outcome ? 'contextual_prediction_refuted' : 'blocked' in outcome ? 'observed_contextual_obstruction'
+        const revisedContact = !!outcome && 'contact' in outcome && 'revised' in outcome && !!outcome.revised;
+        return { matched, seal_prefix: !matched || revisedContact || index + 1 === proposal.actions.length,
+          reason: !outcome ? 'contextual_prediction_refuted' : revisedContact ? 'revised_contextual_contact' : 'blocked' in outcome ? 'observed_contextual_obstruction'
             : 'revised' in outcome && outcome.revised ? 'observed_contextual_substrate'
             : (outcome.board.delivery || outcome.board.positions.length > 2) && proposal.motions[index]?.change ? 'observed_contextual_switch' : 'observed_contextual_translation' };
       }

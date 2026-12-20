@@ -32,6 +32,7 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
   patch(runner,'const game=request=>games.dispatch(request);','const game=globalThis.gsaGame;');
   patch(runner,'const previous=board;','globalThis.gsaTicket(plan);const previous=board;');
   if(arm==='before-i3')beforeI3();
+  if(arm==='fixed-contact')patch(route, '&& !alternate && b.delivery?.links && !probes.length','&& !alternate && false && b.delivery?.links && !probes.length');
   if(arm==='no-revision')patch('sic/contact-library.ts','if (!b.delivery || !contact.mode)', 'if (true || !b.delivery || !contact.mode)');
   if(arm==='withdraw')patch(route,'ordinary && !ordinary.steps?.length','false && ordinary && !ordinary.steps?.length');
   if(arm==='only'){
@@ -39,20 +40,36 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
     patch(route,'!ordinary.steps?.length && b.delivery?.support','!ordinary.steps?.length && b.delivery');
   }
   if(arm==='no-support')patch('sic/stance-requirements.ts','const support = needs.some','const support = false && needs.some');
-  patch(route,'const delivery = alternate ?? ordinary;',`
+  const anchor=arm==='before-i3'?'const delivery = alternate ?? ordinary;':'const delivery = alternate ?? (replacement?.steps?.length ? replacement : ordinary);';
+  patch(route,anchor,`
     if(ordinary) globalThis.gsaProof({stage:'search',ref,old:ordinary.steps?.length??null,alternative:alternate?.stance});
-    const delivery = alternate ?? ordinary;`);
+    ${anchor}`);
   patch('sic/coupled-motion.ts','if (won || role?.stopped) roleTransfer',`
     globalThis.gsaProof({stage:'record',ref:before.observation_ref,after:after.observation_ref,
       action:command.action_ref,aligned,win:won,stopped:!!role?.stopped,
       method:proposal.contextual.stance?'stance':'ordinary',index,
-      contact:role?.contact?.ref===after.observation_ref?role.contact:undefined,linked:!!proposal.contextual.board.delivery?.links,motion:proposal.motions[index]});
+      trial:proposal.contextual.trial,contact:role?.contact?.ref===after.observation_ref?role.contact:undefined,linked:!!proposal.contextual.board.delivery?.links,motion:proposal.motions[index]});
     if (won || role?.stopped) roleTransfer`);
 } else if(import.meta.main) {
   const [code,out,list='active,withdraw',target='1']=process.argv.slice(2);
   const {requireExecutionAllowed}=await import('../../../../../scripts/sic-active-receipts.mjs');
   requireExecutionAllowed(code);
   const {createGameDispatcher}=await import('../../../../../src/runtime/native-game-dispatcher.ts');
+  // selectLevel creates a practice run ending at the first credit.
+  // For multi-level comparisons share only the random palette seed, then
+  // require identical public openings on two fresh chronological loads.
+  const campaign=Number(target)>1;
+  if(campaign){
+    const seed=crypto.getRandomValues(new Uint32Array(1))[0];
+    registerHooks({load(url,ctx,next){
+      const r=next(url,ctx);
+      if(url.includes('/src/games/') && url.endsWith('/backend.ts')){
+        const line='const seed = crypto.getRandomValues(new Uint32Array(1))[0]!;';
+        r.source=String(r.source).replace(line,'const seed = '+seed+';');
+      }
+      return r;
+    }});
+  }
   const games=createGameDispatcher();
   let initial,log,events;
   globalThis.gsaServe=async(child,m)=>{
@@ -62,8 +79,13 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
       let board;
       if(r.type==='load'){
         assert(!log.length&&r.level===1&&r.code===code);
-        initial??=await games.dispatch(r);
-        board=await games.dispatch({type:'selectLevel',level:1});
+        if(campaign){
+          board=await games.dispatch(r);
+          initial??=board;
+        }else{
+          initial??=await games.dispatch(r);
+          board=await games.dispatch({type:'selectLevel',level:1});
+        }
         assert.equal(hash(board),hash(initial));
       }else{
         assert.equal(r.type,'action');
@@ -80,11 +102,12 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
   const arms={};
   process.execArgv.push('--import',import.meta.url);
   for(const name of list.split(',')){
-    assert(['active','withdraw','only','no-support','before-i3','no-revision'].includes(name));
+    assert(['active','withdraw','only','no-support','before-i3','no-revision','fixed-contact'].includes(name));
     log=[];events=[];process.env.GSA_ARM=name;
     const r=await superviseSicReplay(resolve('scripts/check-sic-chronological.mjs'),
       [code,target,out+'.'+name,'1','sic'],code);
     assert.equal(r.status,'stopped',r.message??r.reason);
+    assert(!campaign||r.reason!=='native_win'||r.levels>=Number(target));
     assert.equal(log.length,r.actions+1);
     assert.equal(r.authority,r.actions);
     assert.equal(log.at(-1).credits,r.levels);
@@ -104,7 +127,7 @@ if (process.env.SIC_REPLAY_CHILD==='1') {
       previous=e.at;
     }
     const result={reason:r.reason,levels:r.levels,actions:r.actions,authority:r.authority,
-      ms:level.ms,budget:level.budget,stats:r.levelStats.map(({level,actions,won,prefixHash})=>({level,actions,won,prefixHash})),
+      ms:level.ms,budget:level.budget,stats:r.levelStats.map(({level,actions,won,prefixHash,budget,ms})=>({level,actions,won,prefixHash,budget,ms})),
       records:record.length,stance:record.filter(x=>x.method==='stance').length,stops:record.filter(x=>x.stopped).length};
     console.log(code,name,JSON.stringify(result));
     arms[name]={...result,log,events};
