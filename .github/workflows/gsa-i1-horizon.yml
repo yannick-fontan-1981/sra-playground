@@ -1,0 +1,88 @@
+name: GSA I1 fixed horizon audit
+on:
+  push:
+    branches: [feat/gsa-world-models]
+    paths: ['.github/workflows/gsa-i1-horizon.yml']
+permissions:
+  contents: read
+env:
+  SOURCE: 80da2b32803259bbd913dedc3aeb87eb66a71089
+  LAB: docs/diagnostics/gsr-algebra/cooperation/integration
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        probe: [DIM4-1-73, DIM4-1-57, DIM3-4-27]
+        arm: [meter, plain]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            experiments
+            reference/v7
+            reference/v6
+            public/python
+            docs/architecture
+            docs/diagnostics/gsr/receipts
+            docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
+            docs/diagnostics/gsr-algebra/cooperation/integration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && node scripts/prepare-python.mjs
+      - name: Verify command conservation at the observed horizon without scoring
+        env:
+          I1_ARM: ${{ matrix.arm }}
+          PROBE: ${{ matrix.probe }}
+          SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          IFS=- read -r game level moves <<< "$PROBE"
+          export I1_SEED=$(node -e "console.log(parseInt(require('crypto').createHash('sha256').update('I1/$game').digest('hex').slice(0,8),16))")
+          cat > horizon.mjs <<'NODE'
+          import {registerHooks} from 'node:module';
+          import assert from 'node:assert/strict';
+          const [,level,horizon]=process.env.PROBE.split('-').map(Number);
+          if(process.env.SIC_REPLAY_CHILD==='1')registerHooks({
+            load(url,ctx,next){
+              const r=next(url,ctx);
+              if(!url.endsWith('/check-sic-chronological.mjs'))return r;
+              let s=String(r.source);
+              for(const [a,b] of [
+                ['const recoveries =', 'levelBudgets['+(level-1)+'].activeTimeMs *= 4; const recoveries ='],
+                ['const actionCap=levelBudgets[level].actions;', 'const actionCap=level==='+ (level-1)+' ? '+horizon+' : levelBudgets[level].actions;'],
+                ['agent.run(Math.min(actionCap,V6_MAX_RUN_ACTIONS))','agent.run(Math.min(actionCap-(priorActions-before),V6_MAX_RUN_ACTIONS))']
+              ]){
+                assert.equal(s.split(a).length,2);s=s.replace(a,b);
+              }
+              return {...r,source:s};
+            }
+          });
+          NODE
+          mkdir proof
+          node --import "./$LAB/native-meter.mjs" --import ./horizon.mjs scripts/check-sic-chronological.mjs "$game" auto proof/run 1 sic
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(readFileSync('proof/run'));
+          const [game,l,m]=process.env.PROBE.split('-');
+          assert.equal(r.code,game);
+          assert.equal(r.levelStats.length,+l);
+          assert.equal(r.levelStats.at(-1).actions,+m);
+          assert.equal(r.authority,r.actions);
+          assert(r.relations);
+          writeFileSync('proof/info', JSON.stringify([process.env.SOURCE,process.env.PROBE,process.env.I1_ARM]));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horizon-${{ matrix.probe }}-${{ matrix.arm }}
+          path: proof/
+          if-no-files-found: error

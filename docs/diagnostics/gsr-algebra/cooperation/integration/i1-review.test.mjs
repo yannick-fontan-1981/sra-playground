@@ -1,3 +1,4 @@
+import { withdrawal } from './i1-effects.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { measure, compare, aggregate } from './i1-review.mjs';
@@ -95,4 +96,30 @@ test('Action, public effect, owner, start and termination are separate checks', 
     change(a);
     assert(!compare(a, trial()).identical);
   }
+});
+
+test('A real withdrawal can change ownership while keeping the same actions and score', () => {
+  const base = trial(),
+    alt = trial();
+  base.meta = alt.meta = { code: 'probe' };
+  for (const effect of alt.effects) effect[3] = 'idle';
+  const result = withdrawal(base, alt, 'one');
+  assert.deepEqual(result.issues, []);
+  assert.equal(result.firstOwner, 1);
+  assert.equal(result.firstAction, null);
+  assert.equal(result.delta, 0);
+  alt.effects[0][4] = 'wrong';
+  assert(withdrawal(base, alt, 'one').issues.includes('prefix return'));
+  assert(withdrawal(base, base, 'one').issues.includes('still selected'));
+});
+test('A discontinuity requires both a recorded reset and the initial frame', () => {
+  const a = trial();
+  a.rows[0].ref = a.events[2][3] = a.events[4][4] = 'a:revision:1:frame:first';
+  a.rows[0].after = 'a:revision:2:frame:second';
+  a.rows[1].ref = a.events[6][4] = 'a:revision:3:frame:first';
+  assert.equal(measure(a).levels[0].discontinuities, 1);
+  a.r.recoveries = { reset: 1, undo: 0 };
+  assert.equal(measure(a).resets.length, 1);
+  a.rows[1].ref = a.events[6][4] = 'a:revision:3:frame:unknown';
+  assert(measure(a).missing.length);
 });
