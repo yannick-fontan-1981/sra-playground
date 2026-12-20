@@ -200,7 +200,7 @@ export function audit(run) {
   };
 }
 
-function compareRuns(reference, active, decisions) {
+export function compareRuns(reference, active, decisions) {
   const d = compare(reference, active);
   assert(same(reference.starts[0], active.starts[0]));
   const common = Math.min(reference.r.actions, active.r.actions, (d.action ?? Infinity) - 1);

@@ -148,3 +148,21 @@ test('Every protected cohort must run and be reconciled with its original caps',
   for (const rows of [matrix, check])
     assert.deepEqual(rows.map(([, name, cohort, end, cap]) => [name, cohort, +end, +cap]).sort(), expected);
 });
+
+test('I3 distinguishes a repeated response from a single positive sample without overriding a series', () => {
+  const [blocked, single, confirmed] = [dir(1), dir(2), point(11)];
+  const candidates = [blocked, single, confirmed];
+  for (const composed of [false, true]) {
+    const l = new GsaActionLoop('active', composed);
+    l.propose(obs(0), candidates, 0, []);
+    for (const [i, cmd] of [single, confirmed, confirmed, blocked, blocked].entries()) {
+      step(l, i, cmd, obs(2 * i), obs(2 * i + 1, i < 3 ? 'other' : 'grid'));
+    }
+    assert.equal(l.propose(obs(10), candidates, 0, [blocked, single]), candidates);
+    const options = l.propose(obs(10), candidates, 0, [blocked]);
+    assert.deepEqual(options, composed ? [confirmed, single] : [single, confirmed]);
+    const receipt = step(l, 5, options[0], obs(10), obs(11, 'other'));
+    assert.equal(receipt.choice.score, composed ? 3 : 2);
+    assert.equal(receipt.choice.expected, 'change');
+  }
+});
