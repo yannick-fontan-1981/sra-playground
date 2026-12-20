@@ -1,3 +1,4 @@
+import { audit } from './i2-review.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GsaActionLoop } from '../../../../../src/sic/gsa-action-loop.ts';
@@ -82,4 +83,39 @@ test('Keep the last option, recover on native refusal and prefer an observed cha
   assert(r.choice.fallback);
   assert.equal(r.choice.expected, 'change');
   assert.equal(r.revision, 'revise');
+});
+
+test('Independent ledger requires the original forecast before dispatch and the official return', () => {
+  const loop = new GsaActionLoop('active');
+  const a = { ...obs(1), observation_ref: '1:frame:a' },
+    b = { ...obs(2, 'other'), observation_ref: '2:frame:b' };
+  const allowed = loop.propose(a, [dir(1), dir(2)], 0);
+  const p = loop.release(a, allowed[0], 't', 0, 'f');
+  const r = loop.returned(a, b, allowed[0], 't', 0, null);
+  const log = {
+    meta: { code: 'example', arm: 'active' },
+    r: { actions: 1 },
+    events: [
+      ['level', 1, 'a'],
+      ['forecast', p],
+      ['effect', { id: 1 }, 't', 'f', 'a', 'b', 0],
+      ['revision', r],
+    ],
+  };
+  assert.equal(audit(log).linked, 1);
+  for (const corrupt of [
+    (e) => e.pop(),
+    (e) => e.splice(1, 1),
+    (e) => (e[2][1].id = 2),
+    (e) => (e[2][2] = 'wrong'),
+    (e) => (e[3][1].source = b.observation_ref),
+    (e) => (e[3][1].review.refuted = []),
+    (e) => (e[3][1].effect = 'still'),
+    (e) => e.push(e[3]),
+    (e) => e.reverse(),
+  ]) {
+    const bad = structuredClone(log);
+    corrupt(bad.events);
+    assert.throws(() => audit(bad));
+  }
 });

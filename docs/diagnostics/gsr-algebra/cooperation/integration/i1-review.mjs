@@ -23,12 +23,12 @@ const position = (xs, ys, match = same) => {
   const i = xs.findIndex((x, i) => i >= ys.length || !match(x, ys[i]));
   return i >= 0 ? i + 1 : xs.length === ys.length ? null : xs.length + 1;
 };
-export function load(prefix, game, arm, control = false, remove) {
+export function load(prefix, game, arm, control = false, remove, pinned = source) {
   const meta = JSON.parse(readFileSync(prefix + '.json'));
   const { code, levels } = game;
   assert.deepEqual(
     [meta.code, meta.source, meta.arm, meta.seed, meta.limit, meta.remove],
-    [code, source, arm, parseInt(hash('I1/' + code).slice(0, 8), 16), 'auto', remove],
+    [code, pinned, arm, parseInt(hash('I1/' + code).slice(0, 8), 16), 'auto', remove],
   );
   assert.deepEqual(meta.modules, algebra);
   assert.deepEqual(meta.budgets, (control ? deliveryBudgets : budgetList)(code, levels));
