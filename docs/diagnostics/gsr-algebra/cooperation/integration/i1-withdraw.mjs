@@ -25,7 +25,7 @@ export function schedule(root, prior = []) {
     const elapsed = r.levelStats.reduce((s, l) => s + l.ms, 0);
     for (const f of families) tasks.push({ code, families: [f], weight: Math.max(90000, elapsed) + 5000 });
   }
-  const batches = Array.from({ length: Math.min(28, Math.ceil(tasks.length / 3)) }, (_, id) => ({
+  const batches = Array.from({ length: Math.min(tasks.length > 100 ? 40 : 28, Math.ceil(tasks.length / 3)) }, (_, id) => ({
     id,
     weight: 0,
     games: [],
