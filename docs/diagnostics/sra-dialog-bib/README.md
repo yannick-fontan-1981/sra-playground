@@ -86,3 +86,6 @@ Lecture architecturale sauvegardée dans [D002a.md](D002a.md). D002 reste ouvert
 
 ## Reprise D005f
 [Réduction des métarègles et Playgol](D005f.md). Prochain lot D006a : CHAT-80 et Attempto ; approfondissements mémoire ouverts.
+
+## Reprise D006a
+[Langage contrôlé et requêtes symboliques](D006a.md). Reprendre D006b : grammaires, anaphores, paraphrases et licences.
