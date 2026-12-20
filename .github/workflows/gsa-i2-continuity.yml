@@ -1,0 +1,78 @@
+name: GSA I2 supplemental continuity
+on:
+  push:
+    branches: [feat/gsa-world-models]
+    paths: ['.github/workflows/gsa-i2-continuity.yml']
+permissions:
+  contents: read
+env:
+  SOURCE: 973778b4138062330297cc17a698e057308edfe6
+jobs:
+  protected:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: projection-inquiry, cohort: SS12, end: 5, cap: 240 }
+          - { name: shared-crossing, cohort: SS17, end: 1, cap: 240 }
+          - { name: context-roles, cohort: DIMS, end: 7, cap: 355 }
+          - { name: assigned-delivery, cohort: DIM2, end: 8, cap: 142 }
+          - { name: living-support, cohort: DIM3, end: 3, cap: 80 }
+    env:
+      SIC_STUDY_CONTINUITY: '1'
+      SIC_STUDY_WORKERS: '1'
+      SIC_STUDY_SOLVER: sic
+      COHORT_NAME: ${{ matrix.name }}
+      COHORT: ${{ matrix.cohort }}
+      LAST_LEVEL: ${{ matrix.end }}
+      ACTION_CAP: ${{ matrix.cap }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Replay one complete cohort from level one
+        run: |
+          node scripts/prepare-python.mjs
+          mkdir -p continuity
+          node scripts/compare-source100.mjs . . "continuity/$COHORT_NAME.jsonl" "${SIC_MISSING_COHORT:-$COHORT}" 1 "$LAST_LEVEL" "$ACTION_CAP"
+      - name: Validate cohort and bind evidence to the checkout
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { checkRun } from './scripts/verify-sic-continuity.mjs';
+          const { COHORT_NAME: name, COHORT: cohort, SOURCE: sha } = process.env;
+          assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), sha);
+          const file = `${name}.jsonl`, raw = readFileSync(`continuity/${file}`);
+          const runs = raw.toString().trim().split(/\r?\n/).map(JSON.parse);
+          const codes = cohort.replace(/^source:/, '').split(',').sort();
+          assert.deepEqual(runs.map(run => run.code).sort(), codes);
+          for (const run of runs) {
+            assert.equal(run.start, 1); assert.equal(run.initialCompleted, 0);
+            assert.equal(run.finish, Number(process.env.LAST_LEVEL));
+            assert.equal(run.cap, Number(process.env.ACTION_CAP));
+            assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic'); assert.equal(run.relationMode, 'active');
+            checkRun(run);
+          }
+          const origin = process.env.REUSE_SIC_ORIGIN;
+          const manifest = { ...(origin ? { reusedFrom: JSON.parse(origin) } : {}), schema: 'sic.continuity-ci.v1', sha, runId: process.env.GITHUB_RUN_ID,
+            name, cohort, codes, start: 1, end: Number(process.env.LAST_LEVEL), cap: Number(process.env.ACTION_CAP),
+            solver: 'sic', parallelWorkers: 1, file, sha256: createHash('sha256').update(raw).digest('hex') };
+          writeFileSync(`continuity/${name}.manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
+          NODE
+      - name: Retain executed evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-continuity-${{ env.SOURCE }}-${{ matrix.name }}
+          path: continuity/
+          if-no-files-found: error
