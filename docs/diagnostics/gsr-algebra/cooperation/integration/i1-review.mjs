@@ -117,6 +117,8 @@ export function measure(run) {
     }
   };
   const gap = (kind, step = n + 1) => missing.push({ kind, step });
+  const commands = [],
+    unclassifiedReasons = {};
   const proposals = new Map();
   const openings = new Map(),
     resets = [];
@@ -210,6 +212,28 @@ export function measure(run) {
           calls(row.calls);
           const key =
             row.matched === true ? 'matched' : row.matched === false ? 'contradicted' : 'unclassified';
+          const q = t.question;
+          commands.push([
+            row.n,
+            row.level,
+            row.ref,
+            row.after,
+            q?.query,
+            q?.kind,
+            q?.group,
+            q?.entry,
+            c,
+            row.decision,
+            b,
+            row.index,
+            a,
+            row.matched,
+            row.reason,
+            row.credit,
+            pending[7],
+            pending[8],
+          ]);
+          if (row.matched == null) inc(unclassifiedReasons, row.reason ?? 'no_reason');
           inc(fam(c), key);
           inc(level, key);
           if (row.matched === false)
@@ -245,6 +269,8 @@ export function measure(run) {
     family,
     loaded: [...loaded],
     resets,
+    commands,
+    unclassifiedReasons,
     impact: r.relations?.impact ?? null,
     modules,
     functions,
@@ -364,6 +390,7 @@ export function aggregate(games) {
   const groups = {},
     family = {},
     coherences = {},
+    unclassifiedReasons = {},
     modules = Object.fromEntries(algebra.map((m) => [m, { loaded: 0, games: 0, calls: 0 }]));
   const pending = [],
     risks = [];
@@ -392,6 +419,7 @@ export function aggregate(games) {
       counts.reports++;
       for (const [key, n] of Object.entries(row)) inc(counts, key, n);
     }
+    for (const [key, n] of Object.entries(a.unclassifiedReasons)) inc(unclassifiedReasons, key, n);
     const issues = [];
     if (!a.impact) issues.push('impact');
     if (a.levels.some((l) => l.discontinuities)) issues.push('continuity');
@@ -439,7 +467,18 @@ export function aggregate(games) {
   const missingCohorts = Object.entries(groups)
     .filter(([, v]) => !v.blocked || !v.credited)
     .map(([k]) => k);
-  return { source, counts, groups, modules, family, coherences, pending, missingCohorts, risks };
+  return {
+    source,
+    counts,
+    groups,
+    modules,
+    family,
+    coherences,
+    unclassifiedReasons,
+    pending,
+    missingCohorts,
+    risks,
+  };
 }
 export function review(root, out, diagnostic = false) {
   const index = new Map();

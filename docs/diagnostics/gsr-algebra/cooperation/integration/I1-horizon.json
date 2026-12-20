@@ -1,0 +1,689 @@
+[
+  {
+    "code": "DIM4",
+    "label": "DIM4-1-57",
+    "strictPlain": 73,
+    "strictMeter": 57,
+    "verified": 57,
+    "linked": 57,
+    "interrupted": [
+      {
+        "f": "sic_verify_coupled_route",
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:58:frame:d1cdda15ecbf609c",
+        "kind": "proposeInGroup",
+        "group": "coordinate_visible_motion",
+        "entry": null
+      }
+    ],
+    "trace": "ea30f792040801b43c8047e247a9d9d5e9995a819e74441621e945f81620b425",
+    "impact": {
+      "counts": {
+        "C01": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C02": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C03": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C04": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C05": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C06": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C07": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C08": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C09": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C10": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C11": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C12": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C13": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C14": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C15": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C16": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C17": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C18": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C19": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C20": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C21": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C22": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C23": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C24": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C25": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C26": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C27": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C28": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        }
+      },
+      "contrasts": {
+        "available": 0,
+        "selected": 0,
+        "readable": 0,
+        "fixed": 0,
+        "differsFromFixed": 0
+      },
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0,
+      "decisions": []
+    }
+  },
+  {
+    "code": "DIM4",
+    "label": "DIM4-1-73",
+    "strictPlain": 73,
+    "strictMeter": 57,
+    "verified": 73,
+    "linked": 73,
+    "interrupted": [
+      {
+        "f": "sic_verify_coupled_route",
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:58:frame:d1cdda15ecbf609c",
+        "kind": "proposeInGroup",
+        "group": "coordinate_visible_motion",
+        "entry": null
+      }
+    ],
+    "trace": "7158ef4e801eb8d6a37dc47b9d02987eb8b3233b58ac6ffd5002f4ad97906c1c",
+    "impact": {
+      "counts": {
+        "C01": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C02": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C03": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C04": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C05": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C06": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C07": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C08": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C09": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C10": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C11": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C12": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C13": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C14": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C15": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C16": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C17": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C18": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C19": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C20": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C21": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C22": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C23": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C24": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C25": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C26": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C27": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C28": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        }
+      },
+      "contrasts": {
+        "available": 0,
+        "selected": 0,
+        "readable": 0,
+        "fixed": 0,
+        "differsFromFixed": 0
+      },
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0,
+      "decisions": []
+    }
+  },
+  {
+    "code": "DIM3",
+    "label": "DIM3-4-27",
+    "strictPlain": 133,
+    "strictMeter": 136,
+    "verified": 136,
+    "linked": 136,
+    "interrupted": [
+      {
+        "f": "sic_verify_coupled_route",
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:137:frame:f7c97923e7be9944",
+        "kind": "proposeInGroup",
+        "group": "coordinate_visible_motion",
+        "entry": null
+      }
+    ],
+    "trace": "264c9c2844dbe2d7a22c5d3333860aa2661229bff0dc05af29a801d2a1c4dd4a",
+    "impact": {
+      "counts": {
+        "C01": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C02": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C03": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C04": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C05": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C06": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C07": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C08": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C09": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C10": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C11": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C12": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C13": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C14": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C15": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C16": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C17": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C18": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C19": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C20": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C21": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C22": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C23": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C24": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C25": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C26": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C27": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        },
+        "C28": {
+          "read": 0,
+          "proposed": 0,
+          "executed": 0,
+          "compared": 0,
+          "decisive": 0
+        }
+      },
+      "contrasts": {
+        "available": 0,
+        "selected": 0,
+        "readable": 0,
+        "fixed": 0,
+        "differsFromFixed": 0
+      },
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0,
+      "decisions": []
+    }
+  }
+]

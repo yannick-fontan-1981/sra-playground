@@ -1,0 +1,2861 @@
+{
+  "source": "80da2b32803259bbd913dedc3aeb87eb66a71089",
+  "counts": {
+    "games": 137,
+    "levels": 923,
+    "visited": 792,
+    "credits": 768,
+    "stops": 24,
+    "pairs": 135,
+    "witnesses": 152,
+    "withHistory": 115,
+    "commands": 23465,
+    "impactReports": 135,
+    "impactExecuted": 495,
+    "impactCompared": 55,
+    "impactDecisive": 47,
+    "linked": 23465,
+    "matched": 20431,
+    "contradicted": 303,
+    "unclassified": 2731,
+    "registered": 187,
+    "queried": 187,
+    "offered": 123,
+    "chosen": 123,
+    "consulted": 1242303,
+    "answered": 1242301,
+    "offers": 14073,
+    "tickets": 14045,
+    "resets": 8,
+    "loaded": 18,
+    "called": 11,
+    "replayMs": 15596680
+  },
+  "groups": {
+    "official": {
+      "games": 25,
+      "levels": 183,
+      "attempted": 183,
+      "credited": 183,
+      "blocked": 0
+    },
+    "custom": {
+      "games": 25,
+      "levels": 150,
+      "attempted": 150,
+      "credited": 150,
+      "blocked": 0
+    },
+    "custom_2": {
+      "games": 25,
+      "levels": 153,
+      "attempted": 153,
+      "credited": 153,
+      "blocked": 0
+    },
+    "custom_3": {
+      "games": 25,
+      "levels": 150,
+      "attempted": 150,
+      "credited": 150,
+      "blocked": 0
+    },
+    "custom_4": {
+      "games": 25,
+      "levels": 200,
+      "attempted": 103,
+      "credited": 88,
+      "blocked": 15
+    },
+    "experimental": {
+      "games": 12,
+      "levels": 87,
+      "attempted": 53,
+      "credited": 44,
+      "blocked": 9
+    }
+  },
+  "modules": {
+    "alternatives": {
+      "loaded": 137,
+      "games": 5,
+      "calls": 404
+    },
+    "analogy": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "applicability": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "behavior": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "binary": {
+      "loaded": 137,
+      "games": 1,
+      "calls": 8
+    },
+    "case-plan": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "causal-contribution": {
+      "loaded": 137,
+      "games": 4,
+      "calls": 232
+    },
+    "causal-model": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "coherence-operations": {
+      "loaded": 137,
+      "games": 4,
+      "calls": 58
+    },
+    "conditions": {
+      "loaded": 137,
+      "games": 0,
+      "calls": 0
+    },
+    "contact-fields": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "context": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "contingent": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "continuation": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "contrasts": {
+      "loaded": 137,
+      "games": 0,
+      "calls": 0
+    },
+    "decomposition": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "discovery": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "displacement": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "episodes": {
+      "loaded": 137,
+      "games": 0,
+      "calls": 0
+    },
+    "event-clocks": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "exact": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "exceptions": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "experiment": {
+      "loaded": 137,
+      "games": 0,
+      "calls": 0
+    },
+    "factoring": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "field-memory": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "finite": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "formula": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "goal-continuations": {
+      "loaded": 137,
+      "games": 1,
+      "calls": 4
+    },
+    "grid-permanence": {
+      "loaded": 137,
+      "games": 2,
+      "calls": 1546
+    },
+    "grid-tracking": {
+      "loaded": 137,
+      "games": 2,
+      "calls": 11248
+    },
+    "hidden-states": {
+      "loaded": 137,
+      "games": 1,
+      "calls": 2
+    },
+    "induction": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "inference": {
+      "loaded": 137,
+      "games": 5,
+      "calls": 46621
+    },
+    "inquiry": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "method-effect": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "method-memory": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "order-memory": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "parts": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "perspective": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "placement-recall": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "point-procedures": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "precedence": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "procedures": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "regression": {
+      "loaded": 137,
+      "games": 0,
+      "calls": 0
+    },
+    "relational-concept": {
+      "loaded": 137,
+      "games": 0,
+      "calls": 0
+    },
+    "relations": {
+      "loaded": 137,
+      "games": 9,
+      "calls": 22726
+    },
+    "residual": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "revision": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "risk": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "schema-recall": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "sequence": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "terms": {
+      "loaded": 137,
+      "games": 8,
+      "calls": 325896
+    },
+    "theory": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "timeline": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "transition": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    },
+    "transitions": {
+      "loaded": 137,
+      "games": 0,
+      "calls": 0
+    },
+    "verified-choice": {
+      "loaded": 0,
+      "games": 0,
+      "calls": 0
+    }
+  },
+  "family": {
+    "sic_measure_and_match": {
+      "games": 137,
+      "queried": 34,
+      "chosen": 1,
+      "queries": 976,
+      "microseconds": 71299,
+      "offers": 26,
+      "tickets": 26,
+      "matched": 24,
+      "commands": 26,
+      "credits": 6,
+      "contradicted": 2
+    },
+    "sic_test_opening_sprite_contact": {
+      "games": 137,
+      "queried": 137,
+      "chosen": 2,
+      "queries": 23998,
+      "microseconds": 1138263,
+      "offers": 56,
+      "tickets": 56,
+      "unclassified": 54,
+      "commands": 135,
+      "credits": 2,
+      "matched": 81
+    },
+    "sic_test_observed_compositions": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 9,
+      "queries": 14136,
+      "microseconds": 866851,
+      "offers": 94,
+      "tickets": 93,
+      "unclassified": 49,
+      "commands": 93,
+      "credits": 1,
+      "matched": 31,
+      "contradicted": 13
+    },
+    "sic_test_prepared_effects": {
+      "games": 137,
+      "queried": 137,
+      "chosen": 42,
+      "queries": 26709,
+      "microseconds": 36256890,
+      "offers": 614,
+      "tickets": 604,
+      "unclassified": 540,
+      "commands": 830,
+      "credits": 12,
+      "matched": 271,
+      "contradicted": 19
+    },
+    "sic_cursor_role_memory": {
+      "games": 137,
+      "queried": 42,
+      "chosen": 7,
+      "queries": 1424,
+      "microseconds": 40066,
+      "offers": 7,
+      "tickets": 7,
+      "matched": 10,
+      "commands": 10,
+      "credits": 0
+    },
+    "sic_observed_actor_composition": {
+      "games": 137,
+      "queried": 137,
+      "chosen": 23,
+      "queries": 23723,
+      "microseconds": 163946364,
+      "offers": 2027,
+      "tickets": 2027,
+      "matched": 4608,
+      "commands": 4749,
+      "credits": 61,
+      "contradicted": 138,
+      "refused": 112,
+      "unclassified": 3
+    },
+    "sic_field_repair": {
+      "games": 137,
+      "queried": 114,
+      "chosen": 3,
+      "queries": 5822,
+      "microseconds": 2891336,
+      "offers": 106,
+      "tickets": 106,
+      "matched": 125,
+      "commands": 138,
+      "credits": 12,
+      "unclassified": 12,
+      "contradicted": 1
+    },
+    "sic_verify_contact_order": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 16540,
+      "microseconds": 26019535,
+      "offers": 44,
+      "tickets": 44,
+      "unclassified": 12,
+      "commands": 341,
+      "credits": 8,
+      "matched": 327,
+      "contradicted": 2
+    },
+    "sic_learn_contact_order": {
+      "games": 137,
+      "queried": 111,
+      "chosen": 0,
+      "queries": 5686,
+      "microseconds": 20921582
+    },
+    "sic_ordered_support_transfer": {
+      "games": 137,
+      "queried": 111,
+      "chosen": 1,
+      "queries": 5686,
+      "microseconds": 13661093,
+      "offers": 30,
+      "tickets": 30,
+      "matched": 56,
+      "commands": 60,
+      "credits": 4,
+      "unclassified": 4
+    },
+    "sic_learn_support_moves": {
+      "games": 137,
+      "queried": 110,
+      "chosen": 0,
+      "queries": 5656,
+      "microseconds": 9153658
+    },
+    "sic_learn_observed_supports": {
+      "games": 137,
+      "queried": 110,
+      "chosen": 0,
+      "queries": 5656,
+      "microseconds": 5024383
+    },
+    "sic_verify_parallel_symbol_prefixes": {
+      "games": 137,
+      "queried": 61,
+      "chosen": 1,
+      "queries": 2579,
+      "microseconds": 47015,
+      "offers": 42,
+      "tickets": 42,
+      "matched": 42,
+      "commands": 42,
+      "credits": 5
+    },
+    "sic_verify_periodic_profile_alignment": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 6726,
+      "microseconds": 66354,
+      "offers": 21,
+      "tickets": 21,
+      "matched": 21,
+      "commands": 21,
+      "credits": 4
+    },
+    "sic_learn_grid_access": {
+      "games": 137,
+      "queried": 36,
+      "chosen": 0,
+      "queries": 1011,
+      "microseconds": 651082
+    },
+    "sic_learn_selected_access": {
+      "games": 137,
+      "queried": 36,
+      "chosen": 0,
+      "queries": 1011,
+      "microseconds": 445898
+    },
+    "sic_learn_contact_access": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 0,
+      "queries": 11889,
+      "microseconds": 2204581
+    },
+    "sic_compare_conditional_effects": {
+      "games": 137,
+      "queried": 44,
+      "chosen": 2,
+      "queries": 1446,
+      "microseconds": 123039,
+      "offers": 22,
+      "tickets": 22,
+      "matched": 24,
+      "commands": 34,
+      "credits": 12,
+      "unclassified": 10
+    },
+    "sic_subset_experiment": {
+      "games": 137,
+      "queried": 108,
+      "chosen": 2,
+      "queries": 5579,
+      "microseconds": 9339338,
+      "offers": 77,
+      "tickets": 72,
+      "unclassified": 72,
+      "commands": 72,
+      "credits": 6
+    },
+    "sic_learn_scope_effects": {
+      "games": 137,
+      "queried": 107,
+      "chosen": 1,
+      "queries": 5502,
+      "microseconds": 1162809,
+      "offers": 18,
+      "tickets": 18,
+      "unclassified": 18,
+      "commands": 18,
+      "credits": 0
+    },
+    "sic_learn_visible_group_effects": {
+      "games": 137,
+      "queried": 35,
+      "chosen": 0,
+      "queries": 1001,
+      "microseconds": 208121
+    },
+    "sic_framed_contact": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 4,
+      "queries": 14801,
+      "microseconds": 27675729,
+      "offers": 461,
+      "tickets": 461,
+      "unclassified": 29,
+      "commands": 734,
+      "credits": 14,
+      "matched": 701,
+      "contradicted": 4
+    },
+    "sic_learn_pattern_access": {
+      "games": 137,
+      "queried": 107,
+      "chosen": 0,
+      "queries": 5414,
+      "microseconds": 6617879
+    },
+    "sic_learn_reception_access": {
+      "games": 137,
+      "queried": 97,
+      "chosen": 0,
+      "queries": 4830,
+      "microseconds": 1645171
+    },
+    "sic_learn_transport_access": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 2,
+      "queries": 14802,
+      "microseconds": 5169253,
+      "offers": 3,
+      "tickets": 3,
+      "contradicted": 1,
+      "commands": 3,
+      "credits": 1,
+      "matched": 1,
+      "unclassified": 1
+    },
+    "sic_verify_combined_marks": {
+      "games": 137,
+      "queried": 106,
+      "chosen": 1,
+      "queries": 5393,
+      "microseconds": 3534493,
+      "offers": 89,
+      "tickets": 89,
+      "matched": 89,
+      "commands": 89,
+      "credits": 6
+    },
+    "sic_transport_contact": {
+      "games": 137,
+      "queried": 107,
+      "chosen": 1,
+      "queries": 5414,
+      "microseconds": 5637573,
+      "offers": 21,
+      "tickets": 21,
+      "matched": 102,
+      "commands": 107,
+      "credits": 5,
+      "unclassified": 5
+    },
+    "sic_verify_band_transfer": {
+      "games": 137,
+      "queried": 104,
+      "chosen": 1,
+      "queries": 5134,
+      "microseconds": 4090233,
+      "offers": 54,
+      "tickets": 54,
+      "unclassified": 5,
+      "commands": 192,
+      "credits": 7,
+      "matched": 184,
+      "contradicted": 3
+    },
+    "sic_learn_band_transfer": {
+      "games": 137,
+      "queried": 103,
+      "chosen": 0,
+      "queries": 5080,
+      "microseconds": 105397
+    },
+    "sic_verify_shared_arrival_configuration": {
+      "games": 137,
+      "queried": 103,
+      "chosen": 1,
+      "queries": 5080,
+      "microseconds": 2919881,
+      "offers": 33,
+      "tickets": 33,
+      "unclassified": 11,
+      "commands": 34,
+      "credits": 6,
+      "matched": 23
+    },
+    "sic_outline_service": {
+      "games": 137,
+      "queried": 102,
+      "chosen": 1,
+      "queries": 5047,
+      "microseconds": 10116142,
+      "offers": 15,
+      "tickets": 15,
+      "matched": 16,
+      "commands": 16,
+      "credits": 1
+    },
+    "sic_follow_observed_outline": {
+      "games": 137,
+      "queried": 101,
+      "chosen": 0,
+      "queries": 5032,
+      "microseconds": 4770779
+    },
+    "sic_intervene_on_observed_route": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 17436,
+      "microseconds": 372827,
+      "offers": 93,
+      "tickets": 93,
+      "matched": 98,
+      "commands": 101,
+      "credits": 4,
+      "unclassified": 3
+    },
+    "sic_preserve_room_to_survive": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 6005,
+      "microseconds": 2033061,
+      "offers": 33,
+      "tickets": 33,
+      "matched": 31,
+      "commands": 34,
+      "credits": 4,
+      "contradicted": 3
+    },
+    "sic_learn_corridor_advance": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 0,
+      "queries": 5972,
+      "microseconds": 9425
+    },
+    "sic_compose_measured_supports": {
+      "games": 137,
+      "queried": 53,
+      "chosen": 1,
+      "queries": 2138,
+      "microseconds": 818827,
+      "offers": 9,
+      "tickets": 9,
+      "matched": 30,
+      "commands": 33,
+      "credits": 3,
+      "contradicted": 3
+    },
+    "sic_learn_metric_selection": {
+      "games": 137,
+      "queried": 52,
+      "chosen": 0,
+      "queries": 2129,
+      "microseconds": 3844
+    },
+    "sic_compose_visible_reductions": {
+      "games": 137,
+      "queried": 109,
+      "chosen": 1,
+      "queries": 5629,
+      "microseconds": 4911071,
+      "offers": 1,
+      "tickets": 1,
+      "matched": 8,
+      "commands": 8,
+      "credits": 1
+    },
+    "sic_learn_observed_reduction": {
+      "games": 137,
+      "queried": 109,
+      "chosen": 0,
+      "queries": 5628,
+      "microseconds": 2135130
+    },
+    "sic_align_opposing_faces": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 5972,
+      "microseconds": 127015,
+      "offers": 1,
+      "tickets": 1,
+      "matched": 2,
+      "commands": 2,
+      "credits": 1
+    },
+    "sic_learn_observed_reorientation": {
+      "games": 137,
+      "queried": 115,
+      "chosen": 0,
+      "queries": 5971,
+      "microseconds": 8228
+    },
+    "sic_follow_visible_rail_transfers": {
+      "games": 137,
+      "queried": 115,
+      "chosen": 1,
+      "queries": 5971,
+      "microseconds": 305885,
+      "offers": 40,
+      "tickets": 40,
+      "matched": 40,
+      "commands": 40,
+      "credits": 4
+    },
+    "sic_settle_pieces_at_matching_edges": {
+      "games": 137,
+      "queried": 115,
+      "chosen": 1,
+      "queries": 5931,
+      "microseconds": 462309,
+      "offers": 17,
+      "tickets": 17,
+      "matched": 32,
+      "commands": 32,
+      "credits": 4
+    },
+    "sic_defend_or_complete_observed_line": {
+      "games": 137,
+      "queried": 115,
+      "chosen": 1,
+      "queries": 5914,
+      "microseconds": 1130339,
+      "offers": 32,
+      "tickets": 32,
+      "matched": 32,
+      "commands": 32,
+      "credits": 4
+    },
+    "sic_labeled_sequence": {
+      "games": 137,
+      "queried": 73,
+      "chosen": 1,
+      "queries": 3205,
+      "microseconds": 3906506,
+      "offers": 48,
+      "tickets": 48,
+      "unclassified": 42,
+      "commands": 48,
+      "credits": 6,
+      "matched": 6
+    },
+    "sic_apply_consensus_after_observed_submission": {
+      "games": 137,
+      "queried": 72,
+      "chosen": 0,
+      "queries": 3157,
+      "microseconds": 3527419
+    },
+    "sic_marked_collection": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 13075,
+      "microseconds": 3871259,
+      "offers": 52,
+      "tickets": 52,
+      "matched": 52,
+      "commands": 52,
+      "credits": 6
+    },
+    "sic_cover_visible_configurations": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9869,
+      "microseconds": 160980,
+      "offers": 84,
+      "tickets": 84,
+      "matched": 84,
+      "commands": 84,
+      "credits": 6
+    },
+    "sic_follow_observed_compartment_readiness": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 20610,
+      "microseconds": 1268004,
+      "offers": 103,
+      "tickets": 103,
+      "matched": 102,
+      "commands": 103,
+      "credits": 5,
+      "contradicted": 1
+    },
+    "sic_configure_observed_relay_route": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9653,
+      "microseconds": 372190,
+      "offers": 81,
+      "tickets": 81,
+      "matched": 81,
+      "commands": 81,
+      "credits": 5
+    },
+    "sic_satisfy_observed_prefix_quotas": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9572,
+      "microseconds": 178085,
+      "offers": 22,
+      "tickets": 22,
+      "matched": 22,
+      "commands": 22,
+      "credits": 5
+    },
+    "sic_transport_and_reduce_visible_population": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 20888,
+      "microseconds": 74452537,
+      "offers": 531,
+      "tickets": 531,
+      "unclassified": 8,
+      "commands": 701,
+      "credits": 9,
+      "matched": 691,
+      "contradicted": 2
+    },
+    "sic_prepare_line_from_observed_responses": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9532,
+      "microseconds": 244963,
+      "offers": 51,
+      "tickets": 51,
+      "matched": 49,
+      "commands": 51,
+      "credits": 5,
+      "unclassified": 2
+    },
+    "sic_reorient_observed_coupled_pair": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9481,
+      "microseconds": 725149,
+      "offers": 38,
+      "tickets": 38,
+      "matched": 38,
+      "commands": 38,
+      "credits": 5
+    },
+    "sic_adjust_observed_shared_relations": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 6580,
+      "microseconds": 191988,
+      "offers": 41,
+      "tickets": 41,
+      "matched": 41,
+      "commands": 41,
+      "credits": 5
+    },
+    "sic_match_observed_pattern_layout": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 6539,
+      "microseconds": 428122,
+      "offers": 235,
+      "tickets": 235,
+      "matched": 235,
+      "commands": 235,
+      "credits": 3
+    },
+    "sic_compose_observed_actuator_effects": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 6112,
+      "microseconds": 1330368,
+      "offers": 104,
+      "tickets": 104,
+      "matched": 104,
+      "commands": 104,
+      "credits": 5
+    },
+    "sic_verify_matching_slot_transfers": {
+      "games": 137,
+      "queried": 71,
+      "chosen": 1,
+      "queries": 3154,
+      "microseconds": 197296,
+      "offers": 44,
+      "tickets": 44,
+      "matched": 124,
+      "commands": 124,
+      "credits": 8
+    },
+    "sic_remote_support_route": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 11315,
+      "microseconds": 20336806,
+      "offers": 321,
+      "tickets": 321,
+      "matched": 371,
+      "commands": 372,
+      "credits": 5,
+      "contradicted": 1
+    },
+    "sic_learn_remote_access": {
+      "games": 137,
+      "queried": 65,
+      "chosen": 0,
+      "queries": 2861,
+      "microseconds": 954691
+    },
+    "sic_verify_occurrence_from_feedback": {
+      "games": 137,
+      "queried": 65,
+      "chosen": 1,
+      "queries": 2861,
+      "microseconds": 2186591,
+      "offers": 60,
+      "tickets": 60,
+      "matched": 60,
+      "commands": 60,
+      "credits": 6
+    },
+    "sic_verify_slot_permutation": {
+      "games": 137,
+      "queried": 64,
+      "chosen": 1,
+      "queries": 2806,
+      "microseconds": 17784231,
+      "offers": 35,
+      "tickets": 35,
+      "unclassified": 26,
+      "commands": 109,
+      "credits": 8,
+      "matched": 83
+    },
+    "sic_learn_slot_permutation": {
+      "games": 137,
+      "queried": 63,
+      "chosen": 0,
+      "queries": 2771,
+      "microseconds": 17213215
+    },
+    "sic_surface_copy": {
+      "games": 137,
+      "queried": 63,
+      "chosen": 1,
+      "queries": 2771,
+      "microseconds": 462755,
+      "offers": 106,
+      "tickets": 106,
+      "unclassified": 40,
+      "commands": 111,
+      "credits": 6,
+      "matched": 71
+    },
+    "sic_copy_surface_after_observed_tool_effect": {
+      "games": 137,
+      "queried": 62,
+      "chosen": 0,
+      "queries": 2665,
+      "microseconds": 57495
+    },
+    "sic_verify_program_configuration": {
+      "games": 137,
+      "queried": 62,
+      "chosen": 1,
+      "queries": 2633,
+      "microseconds": 893419,
+      "offers": 42,
+      "tickets": 42,
+      "unclassified": 3,
+      "commands": 134,
+      "credits": 7,
+      "matched": 131
+    },
+    "sic_learn_program_configuration": {
+      "games": 137,
+      "queried": 61,
+      "chosen": 0,
+      "queries": 2591,
+      "microseconds": 112980
+    },
+    "sic_program_origin": {
+      "games": 137,
+      "queried": 61,
+      "chosen": 1,
+      "queries": 2591,
+      "microseconds": 630158,
+      "offers": 12,
+      "tickets": 12,
+      "matched": 10,
+      "commands": 12,
+      "credits": 4,
+      "unclassified": 2
+    },
+    "sic_learn_program_origin": {
+      "games": 137,
+      "queried": 61,
+      "chosen": 0,
+      "queries": 2579,
+      "microseconds": 84826
+    },
+    "sic_verify_profile_transfer": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 10352,
+      "microseconds": 2202727,
+      "offers": 38,
+      "tickets": 38,
+      "matched": 116,
+      "commands": 116,
+      "credits": 6
+    },
+    "sic_ordered_replenishment": {
+      "games": 137,
+      "queried": 55,
+      "chosen": 1,
+      "queries": 2196,
+      "microseconds": 3333555,
+      "offers": 39,
+      "tickets": 39,
+      "matched": 39,
+      "commands": 39,
+      "credits": 6
+    },
+    "sic_prepare_ordered_encounters": {
+      "games": 137,
+      "queried": 55,
+      "chosen": 0,
+      "queries": 2157,
+      "microseconds": 26125
+    },
+    "sic_verify_preview_placement": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 11600,
+      "microseconds": 3254687,
+      "offers": 52,
+      "tickets": 52,
+      "matched": 134,
+      "commands": 144,
+      "credits": 6,
+      "unclassified": 10
+    },
+    "sic_learn_preview_placement": {
+      "games": 137,
+      "queried": 54,
+      "chosen": 0,
+      "queries": 2139,
+      "microseconds": 891752
+    },
+    "sic_follow_and_verify_visible_instruction": {
+      "games": 137,
+      "queried": 52,
+      "chosen": 1,
+      "queries": 2129,
+      "microseconds": 2474065,
+      "offers": 106,
+      "tickets": 106,
+      "matched": 106,
+      "commands": 106,
+      "credits": 6
+    },
+    "sic_verify_marked_lattice": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 12636,
+      "microseconds": 296167,
+      "offers": 154,
+      "tickets": 154,
+      "matched": 250,
+      "commands": 271,
+      "credits": 6,
+      "unclassified": 21
+    },
+    "sic_learn_marked_lattice": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 0,
+      "queries": 12482,
+      "microseconds": 61675
+    },
+    "sic_queued_placement": {
+      "games": 137,
+      "queried": 47,
+      "chosen": 1,
+      "queries": 1927,
+      "microseconds": 1341580,
+      "offers": 37,
+      "tickets": 37,
+      "unclassified": 31,
+      "commands": 94,
+      "credits": 6,
+      "matched": 63
+    },
+    "sic_place_after_observed_queue_controls": {
+      "games": 137,
+      "queried": 46,
+      "chosen": 0,
+      "queries": 1890,
+      "microseconds": 3916
+    },
+    "sic_legend_recolor": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 12722,
+      "microseconds": 51951078,
+      "offers": 33,
+      "tickets": 33,
+      "matched": 77,
+      "commands": 77,
+      "credits": 6
+    },
+    "sic_match_visible_example": {
+      "games": 137,
+      "queried": 50,
+      "chosen": 0,
+      "queries": 1991,
+      "microseconds": 13202127
+    },
+    "sic_verify_pattern_choice": {
+      "games": 137,
+      "queried": 70,
+      "chosen": 1,
+      "queries": 3110,
+      "microseconds": 1607470,
+      "offers": 21,
+      "tickets": 21,
+      "matched": 21,
+      "commands": 21,
+      "credits": 5
+    },
+    "sic_facet_growth": {
+      "games": 137,
+      "queried": 50,
+      "chosen": 1,
+      "queries": 1991,
+      "microseconds": 4451453,
+      "offers": 33,
+      "tickets": 33,
+      "matched": 33,
+      "commands": 33,
+      "credits": 6
+    },
+    "sic_learn_facet_growth": {
+      "games": 137,
+      "queried": 49,
+      "chosen": 0,
+      "queries": 1958,
+      "microseconds": 78810
+    },
+    "sic_chart_route": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 12010,
+      "microseconds": 6373217,
+      "offers": 60,
+      "tickets": 60,
+      "unclassified": 54,
+      "commands": 60,
+      "credits": 6,
+      "matched": 6
+    },
+    "sic_follow_observed_links": {
+      "games": 137,
+      "queried": 62,
+      "chosen": 0,
+      "queries": 2633,
+      "microseconds": 5910620
+    },
+    "sic_verify_reference_placement": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9125,
+      "microseconds": 2387784,
+      "offers": 1,
+      "tickets": 1,
+      "matched": 1,
+      "commands": 1,
+      "credits": 0
+    },
+    "sic_learn_reference_placement": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9124,
+      "microseconds": 2694197,
+      "offers": 60,
+      "tickets": 60,
+      "matched": 195,
+      "commands": 195,
+      "credits": 6
+    },
+    "sic_carry_to_frame": {
+      "games": 137,
+      "queried": 101,
+      "chosen": 1,
+      "queries": 5032,
+      "microseconds": 245135,
+      "offers": 119,
+      "tickets": 119,
+      "unclassified": 9,
+      "commands": 164,
+      "credits": 6,
+      "contradicted": 3,
+      "matched": 152,
+      "refused": 1
+    },
+    "sic_learn_transport_from_motion": {
+      "games": 137,
+      "queried": 100,
+      "chosen": 0,
+      "queries": 4913,
+      "microseconds": 4319979
+    },
+    "sic_port_pairing": {
+      "games": 137,
+      "queried": 57,
+      "chosen": 1,
+      "queries": 2361,
+      "microseconds": 14465038,
+      "offers": 109,
+      "tickets": 109,
+      "unclassified": 46,
+      "commands": 222,
+      "credits": 6,
+      "matched": 176
+    },
+    "sic_connect_pieces_after_observed_motion": {
+      "games": 137,
+      "queried": 57,
+      "chosen": 0,
+      "queries": 2252,
+      "microseconds": 998649
+    },
+    "sic_follow_stable_reference": {
+      "games": 137,
+      "queried": 70,
+      "chosen": 4,
+      "queries": 3089,
+      "microseconds": 3832446,
+      "offers": 36,
+      "tickets": 36,
+      "unclassified": 6,
+      "commands": 36,
+      "credits": 6,
+      "matched": 25,
+      "contradicted": 5
+    },
+    "sic_verify_sequence_edits": {
+      "games": 137,
+      "queried": 61,
+      "chosen": 1,
+      "queries": 2537,
+      "microseconds": 336251,
+      "offers": 92,
+      "tickets": 92,
+      "unclassified": 70,
+      "commands": 187,
+      "credits": 6,
+      "matched": 117
+    },
+    "sic_display_coupling": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 8157,
+      "microseconds": 501760,
+      "offers": 30,
+      "tickets": 30,
+      "unclassified": 4,
+      "commands": 30,
+      "credits": 6,
+      "matched": 26
+    },
+    "sic_contrast_controls": {
+      "games": 137,
+      "queried": 41,
+      "chosen": 1,
+      "queries": 1401,
+      "microseconds": 24133,
+      "offers": 2,
+      "tickets": 2,
+      "matched": 2,
+      "commands": 2,
+      "credits": 1
+    },
+    "sic_field_isolation": {
+      "games": 137,
+      "queried": 41,
+      "chosen": 1,
+      "queries": 1399,
+      "microseconds": 436077,
+      "offers": 57,
+      "tickets": 57,
+      "unclassified": 5,
+      "commands": 57,
+      "credits": 6,
+      "matched": 52
+    },
+    "sic_learn_field_isolation": {
+      "games": 137,
+      "queried": 40,
+      "chosen": 0,
+      "queries": 1342,
+      "microseconds": 166224
+    },
+    "sic_directional_reception": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 13548,
+      "microseconds": 6455801,
+      "offers": 192,
+      "tickets": 192,
+      "unclassified": 3,
+      "commands": 193,
+      "credits": 5,
+      "matched": 190
+    },
+    "sic_learn_reception_from_motion": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 0,
+      "queries": 14312,
+      "microseconds": 2889396
+    },
+    "sic_window_coverage": {
+      "games": 137,
+      "queried": 60,
+      "chosen": 1,
+      "queries": 2445,
+      "microseconds": 16457902,
+      "offers": 54,
+      "tickets": 54,
+      "matched": 54,
+      "commands": 54,
+      "credits": 6
+    },
+    "sic_configure_observed_receiver_fields": {
+      "games": 137,
+      "queried": 59,
+      "chosen": 0,
+      "queries": 2391,
+      "microseconds": 1106666
+    },
+    "sic_verify_matching_panel_configuration": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 12911,
+      "microseconds": 5389629,
+      "offers": 110,
+      "tickets": 110,
+      "matched": 110,
+      "commands": 110,
+      "credits": 6
+    },
+    "sic_verify_crossing_rows": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 16085,
+      "microseconds": 5984249,
+      "offers": 189,
+      "tickets": 189,
+      "unclassified": 44,
+      "commands": 199,
+      "credits": 6,
+      "matched": 150,
+      "contradicted": 5
+    },
+    "sic_learn_crossing_rows": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 0,
+      "queries": 15896,
+      "microseconds": 1825803
+    },
+    "sic_verify_trace_coverage": {
+      "games": 137,
+      "queried": 49,
+      "chosen": 1,
+      "queries": 1958,
+      "microseconds": 2216666,
+      "offers": 20,
+      "tickets": 20,
+      "matched": 100,
+      "commands": 100,
+      "credits": 6
+    },
+    "sic_radial_connection": {
+      "games": 137,
+      "queried": 57,
+      "chosen": 1,
+      "queries": 2252,
+      "microseconds": 4777868,
+      "offers": 35,
+      "tickets": 35,
+      "matched": 83,
+      "commands": 83,
+      "credits": 6,
+      "refused": 1
+    },
+    "sic_verify_tile_rotation": {
+      "games": 137,
+      "queried": 56,
+      "chosen": 0,
+      "queries": 2217,
+      "microseconds": 2620019
+    },
+    "sic_verify_capture_route": {
+      "games": 137,
+      "queried": 109,
+      "chosen": 1,
+      "queries": 5628,
+      "microseconds": 11184970,
+      "offers": 49,
+      "tickets": 49,
+      "matched": 65,
+      "commands": 65,
+      "credits": 6
+    },
+    "sic_learn_capture_route": {
+      "games": 137,
+      "queried": 108,
+      "chosen": 0,
+      "queries": 5579,
+      "microseconds": 3509564
+    },
+    "sic_verify_branch_alignment": {
+      "games": 137,
+      "queried": 99,
+      "chosen": 1,
+      "queries": 4906,
+      "microseconds": 6322298,
+      "offers": 64,
+      "tickets": 64,
+      "unclassified": 8,
+      "commands": 110,
+      "credits": 6,
+      "matched": 102
+    },
+    "sic_learn_branch_alignment": {
+      "games": 137,
+      "queried": 98,
+      "chosen": 0,
+      "queries": 4842,
+      "microseconds": 1054586
+    },
+    "sic_verify_ordered_feedback": {
+      "games": 137,
+      "queried": 137,
+      "chosen": 1,
+      "queries": 26482,
+      "microseconds": 704168,
+      "offers": 93,
+      "tickets": 93,
+      "matched": 81,
+      "commands": 93,
+      "credits": 6,
+      "unclassified": 12
+    },
+    "sic_catalogue_comparison": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 13600,
+      "microseconds": 7409789,
+      "offers": 71,
+      "tickets": 71,
+      "matched": 48,
+      "commands": 71,
+      "credits": 6,
+      "unclassified": 23
+    },
+    "sic_resolve_observed_ambiguity": {
+      "games": 137,
+      "queried": 67,
+      "chosen": 0,
+      "queries": 3009,
+      "microseconds": 1187507
+    },
+    "sic_reception_access": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 16409,
+      "microseconds": 2008648,
+      "offers": 151,
+      "tickets": 151,
+      "unclassified": 16,
+      "commands": 173,
+      "credits": 6,
+      "matched": 152,
+      "contradicted": 5
+    },
+    "sic_verify_marker_placement": {
+      "games": 137,
+      "queried": 97,
+      "chosen": 1,
+      "queries": 4830,
+      "microseconds": 7528268,
+      "offers": 234,
+      "tickets": 234,
+      "unclassified": 58,
+      "commands": 561,
+      "credits": 8,
+      "matched": 502,
+      "contradicted": 1
+    },
+    "sic_framed_reception": {
+      "games": 137,
+      "queried": 56,
+      "chosen": 3,
+      "queries": 2217,
+      "microseconds": 22204571,
+      "offers": 21,
+      "tickets": 21,
+      "unclassified": 19,
+      "commands": 21,
+      "credits": 2,
+      "matched": 2
+    },
+    "sic_follow_observed_framed_transfer": {
+      "games": 137,
+      "queried": 55,
+      "chosen": 0,
+      "queries": 2196,
+      "microseconds": 7260197
+    },
+    "sic_reconcile_observed_fields": {
+      "games": 137,
+      "queried": 67,
+      "chosen": 1,
+      "queries": 3009,
+      "microseconds": 1644637,
+      "offers": 27,
+      "tickets": 27,
+      "unclassified": 10,
+      "commands": 75,
+      "credits": 6,
+      "matched": 65
+    },
+    "sic_learn_window_relation": {
+      "games": 137,
+      "queried": 66,
+      "chosen": 0,
+      "queries": 2982,
+      "microseconds": 499532
+    },
+    "sic_animation_contact": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 2,
+      "queries": 14973,
+      "microseconds": 1030677,
+      "offers": 33,
+      "tickets": 33,
+      "unclassified": 2,
+      "commands": 33,
+      "credits": 5,
+      "matched": 26,
+      "contradicted": 5
+    },
+    "sic_learn_animation_contact": {
+      "games": 137,
+      "queried": 104,
+      "chosen": 0,
+      "queries": 5287,
+      "microseconds": 18744202
+    },
+    "sic_reflected_placement": {
+      "games": 137,
+      "queried": 115,
+      "chosen": 1,
+      "queries": 10478,
+      "microseconds": 5535602,
+      "offers": 87,
+      "tickets": 87,
+      "unclassified": 4,
+      "commands": 255,
+      "credits": 8,
+      "matched": 251
+    },
+    "sic_coordinate_observed_motion": {
+      "games": 137,
+      "queried": 95,
+      "chosen": 0,
+      "queries": 4550,
+      "microseconds": 602635
+    },
+    "sic_material_assembly": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 12009,
+      "microseconds": 12476370,
+      "offers": 139,
+      "tickets": 139,
+      "unclassified": 99,
+      "commands": 139,
+      "credits": 6,
+      "matched": 40
+    },
+    "sic_assemble_after_observed_mark": {
+      "games": 137,
+      "queried": 104,
+      "chosen": 0,
+      "queries": 5290,
+      "microseconds": 2533927
+    },
+    "sic_translate_coupled_pieces": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 12080,
+      "microseconds": 6508876,
+      "offers": 191,
+      "tickets": 191,
+      "matched": 295,
+      "commands": 311,
+      "credits": 7,
+      "unclassified": 16
+    },
+    "sic_verify_coupled_route": {
+      "games": 137,
+      "queried": 137,
+      "chosen": 16,
+      "queries": 25720,
+      "microseconds": 160678322,
+      "offers": 385,
+      "tickets": 385,
+      "unclassified": 86,
+      "commands": 704,
+      "credits": 18,
+      "matched": 618
+    },
+    "sic_verify_connected_route": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 11729,
+      "microseconds": 4086794,
+      "offers": 176,
+      "tickets": 176,
+      "unclassified": 14,
+      "commands": 196,
+      "credits": 9,
+      "matched": 182
+    },
+    "sic_learn_connected_route": {
+      "games": 137,
+      "queried": 89,
+      "chosen": 0,
+      "queries": 4132,
+      "microseconds": 780794
+    },
+    "sic_verify_inventory_transfer": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 13538,
+      "microseconds": 21835126,
+      "offers": 76,
+      "tickets": 76,
+      "unclassified": 2,
+      "commands": 153,
+      "credits": 6,
+      "matched": 150,
+      "contradicted": 1
+    },
+    "sic_learn_inventory_transfer": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 0,
+      "queries": 13462,
+      "microseconds": 18470299
+    },
+    "sic_verify_remote_replay": {
+      "games": 137,
+      "queried": 88,
+      "chosen": 1,
+      "queries": 4117,
+      "microseconds": 589210,
+      "offers": 292,
+      "tickets": 292,
+      "unclassified": 16,
+      "commands": 295,
+      "credits": 7,
+      "matched": 279
+    },
+    "sic_learn_remote_replay": {
+      "games": 137,
+      "queried": 87,
+      "chosen": 0,
+      "queries": 3825,
+      "microseconds": 159556
+    },
+    "sic_verify_oriented_delivery": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 11110,
+      "microseconds": 1695410,
+      "offers": 345,
+      "tickets": 345,
+      "unclassified": 18,
+      "commands": 597,
+      "credits": 9,
+      "matched": 565,
+      "contradicted": 14,
+      "refused": 4
+    },
+    "sic_learn_oriented_delivery": {
+      "games": 137,
+      "queried": 87,
+      "chosen": 0,
+      "queries": 3779,
+      "microseconds": 25588
+    },
+    "sic_indicated_jump": {
+      "games": 137,
+      "queried": 87,
+      "chosen": 1,
+      "queries": 3779,
+      "microseconds": 1192749,
+      "offers": 28,
+      "tickets": 28,
+      "unclassified": 6,
+      "commands": 34,
+      "credits": 6,
+      "matched": 28
+    },
+    "sic_learn_indicated_jump": {
+      "games": 137,
+      "queried": 86,
+      "chosen": 0,
+      "queries": 3751,
+      "microseconds": 1038426
+    },
+    "sic_highlighted_route": {
+      "games": 137,
+      "queried": 86,
+      "chosen": 1,
+      "queries": 3751,
+      "microseconds": 1351209,
+      "offers": 76,
+      "tickets": 76,
+      "matched": 81,
+      "commands": 81,
+      "credits": 6
+    },
+    "sic_learn_highlighted_route": {
+      "games": 137,
+      "queried": 85,
+      "chosen": 0,
+      "queries": 3675,
+      "microseconds": 958668
+    },
+    "sic_paired_passage": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 12125,
+      "microseconds": 1058977,
+      "offers": 45,
+      "tickets": 45,
+      "matched": 110,
+      "commands": 110,
+      "credits": 6
+    },
+    "sic_follow_paired_passages_after_motion": {
+      "games": 137,
+      "queried": 84,
+      "chosen": 0,
+      "queries": 3663,
+      "microseconds": 634945
+    },
+    "sic_verify_frame_contact": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 11796,
+      "microseconds": 864773,
+      "offers": 191,
+      "tickets": 191,
+      "matched": 167,
+      "commands": 198,
+      "credits": 6,
+      "contradicted": 6,
+      "unclassified": 25
+    },
+    "sic_learn_frame_access": {
+      "games": 137,
+      "queried": 83,
+      "chosen": 0,
+      "queries": 3625,
+      "microseconds": 550643
+    },
+    "sic_switched_surface": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9809,
+      "microseconds": 774722,
+      "offers": 49,
+      "tickets": 49,
+      "matched": 271,
+      "commands": 272,
+      "credits": 6,
+      "contradicted": 1
+    },
+    "sic_follow_observed_surface_change": {
+      "games": 137,
+      "queried": 82,
+      "chosen": 0,
+      "queries": 3620,
+      "microseconds": 546793
+    },
+    "sic_verify_gauge_effect": {
+      "games": 137,
+      "queried": 37,
+      "chosen": 1,
+      "queries": 1056,
+      "microseconds": 242430,
+      "offers": 4,
+      "tickets": 4,
+      "matched": 13,
+      "commands": 13,
+      "credits": 1
+    },
+    "sic_learn_gauge_effect": {
+      "games": 137,
+      "queried": 36,
+      "chosen": 0,
+      "queries": 1052,
+      "microseconds": 106958
+    },
+    "sic_route_by_measured_extensions": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 14213,
+      "microseconds": 7799695,
+      "offers": 146,
+      "tickets": 146,
+      "unclassified": 11,
+      "commands": 239,
+      "credits": 7,
+      "matched": 228
+    },
+    "sic_verify_reactive_motion": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 9924,
+      "microseconds": 2151848,
+      "offers": 136,
+      "tickets": 136,
+      "contradicted": 5,
+      "commands": 182,
+      "credits": 6,
+      "matched": 177
+    },
+    "sic_learn_reactive_motion": {
+      "games": 137,
+      "queried": 81,
+      "chosen": 1,
+      "queries": 4605,
+      "microseconds": 1292157,
+      "offers": 25,
+      "tickets": 25,
+      "matched": 11,
+      "commands": 25,
+      "credits": 0,
+      "contradicted": 14
+    },
+    "sic_verify_channel_access": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 7978,
+      "microseconds": 20194458,
+      "offers": 186,
+      "tickets": 186,
+      "matched": 186,
+      "commands": 186,
+      "credits": 4
+    },
+    "sic_verify_compartment_growth": {
+      "games": 137,
+      "queried": 36,
+      "chosen": 1,
+      "queries": 1052,
+      "microseconds": 186568,
+      "offers": 41,
+      "tickets": 41,
+      "matched": 41,
+      "commands": 41,
+      "credits": 5
+    },
+    "sic_verify_measured_point_access": {
+      "games": 137,
+      "queried": 81,
+      "chosen": 1,
+      "queries": 3604,
+      "microseconds": 937228,
+      "offers": 7,
+      "tickets": 7,
+      "matched": 7,
+      "commands": 7,
+      "credits": 1
+    },
+    "sic_merge_to_meet_visible_demand": {
+      "games": 137,
+      "queried": 104,
+      "chosen": 1,
+      "queries": 5249,
+      "microseconds": 947818,
+      "offers": 115,
+      "tickets": 115,
+      "matched": 110,
+      "commands": 115,
+      "credits": 8,
+      "contradicted": 5
+    },
+    "sic_verify_linked_motion": {
+      "games": 137,
+      "queried": 80,
+      "chosen": 1,
+      "queries": 3597,
+      "microseconds": 954894,
+      "offers": 3,
+      "tickets": 3,
+      "matched": 3,
+      "commands": 3,
+      "credits": 1
+    },
+    "sic_route_by_linked_groups": {
+      "games": 137,
+      "queried": 80,
+      "chosen": 1,
+      "queries": 3594,
+      "microseconds": 1269499,
+      "offers": 94,
+      "tickets": 94,
+      "matched": 93,
+      "commands": 94,
+      "credits": 5,
+      "contradicted": 1
+    },
+    "sic_verify_removable_support": {
+      "games": 137,
+      "queried": 79,
+      "chosen": 1,
+      "queries": 3500,
+      "microseconds": 220238,
+      "offers": 37,
+      "tickets": 37,
+      "matched": 63,
+      "commands": 63,
+      "credits": 2
+    },
+    "sic_learn_removable_support": {
+      "games": 137,
+      "queried": 78,
+      "chosen": 0,
+      "queries": 3463,
+      "microseconds": 26206
+    },
+    "sic_protect_gravity_route": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 7953,
+      "microseconds": 38290422,
+      "offers": 334,
+      "tickets": 334,
+      "matched": 333,
+      "commands": 334,
+      "credits": 7,
+      "contradicted": 1
+    },
+    "sic_gated_cascade": {
+      "games": 137,
+      "queried": 46,
+      "chosen": 1,
+      "queries": 1890,
+      "microseconds": 2097078,
+      "offers": 92,
+      "tickets": 92,
+      "matched": 93,
+      "commands": 93,
+      "credits": 6
+    },
+    "sic_reuse_propagation": {
+      "games": 137,
+      "queried": 45,
+      "chosen": 0,
+      "queries": 1798,
+      "microseconds": 939798
+    },
+    "sic_layered_fit": {
+      "games": 137,
+      "queried": 66,
+      "chosen": 1,
+      "queries": 2982,
+      "microseconds": 1797313,
+      "offers": 84,
+      "tickets": 84,
+      "matched": 84,
+      "commands": 84,
+      "credits": 6
+    },
+    "sic_learn_layered_fit": {
+      "games": 137,
+      "queried": 65,
+      "chosen": 0,
+      "queries": 2898,
+      "microseconds": 22237
+    },
+    "sic_lit_route": {
+      "games": 137,
+      "queried": 78,
+      "chosen": 1,
+      "queries": 3463,
+      "microseconds": 673789,
+      "offers": 77,
+      "tickets": 77,
+      "matched": 82,
+      "commands": 86,
+      "credits": 6,
+      "contradicted": 4,
+      "refused": 2
+    },
+    "sic_learn_route_from_exposure": {
+      "games": 137,
+      "queried": 77,
+      "chosen": 0,
+      "queries": 3386,
+      "microseconds": 267990
+    },
+    "sic_pivot_cargo": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 10690,
+      "microseconds": 2501190,
+      "offers": 37,
+      "tickets": 37,
+      "matched": 445,
+      "commands": 445,
+      "credits": 6
+    },
+    "sic_deliver_cargo_after_observed_motion": {
+      "games": 137,
+      "queried": 94,
+      "chosen": 0,
+      "queries": 4541,
+      "microseconds": 436299
+    },
+    "sic_move_masked_pieces": {
+      "games": 137,
+      "queried": 94,
+      "chosen": 1,
+      "queries": 4541,
+      "microseconds": 4087686,
+      "offers": 80,
+      "tickets": 80,
+      "unclassified": 34,
+      "commands": 100,
+      "credits": 6,
+      "matched": 66
+    },
+    "sic_nested_passage": {
+      "games": 137,
+      "queried": 77,
+      "chosen": 1,
+      "queries": 3386,
+      "microseconds": 17740711,
+      "offers": 68,
+      "tickets": 68,
+      "matched": 68,
+      "commands": 68,
+      "credits": 6
+    },
+    "sic_connect_openings_after_observed_motion": {
+      "games": 137,
+      "queried": 76,
+      "chosen": 0,
+      "queries": 3318,
+      "microseconds": 1708868
+    },
+    "sic_link_openings": {
+      "games": 137,
+      "queried": 76,
+      "chosen": 1,
+      "queries": 3318,
+      "microseconds": 2330665,
+      "offers": 100,
+      "tickets": 100,
+      "matched": 100,
+      "commands": 100,
+      "credits": 6
+    },
+    "sic_test_visible_opening_controls": {
+      "games": 137,
+      "queried": 75,
+      "chosen": 0,
+      "queries": 3218,
+      "microseconds": 1983506
+    },
+    "sic_reproduce_cue": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 14659,
+      "microseconds": 3669665,
+      "offers": 148,
+      "tickets": 148,
+      "unclassified": 5,
+      "commands": 151,
+      "credits": 5,
+      "matched": 146
+    },
+    "sic_learn_animated_cue": {
+      "games": 137,
+      "queried": 114,
+      "chosen": 0,
+      "queries": 5822,
+      "microseconds": 933969
+    },
+    "sic_navigate_revealed_grid": {
+      "games": 137,
+      "queried": 118,
+      "chosen": 1,
+      "queries": 20168,
+      "microseconds": 1877254,
+      "offers": 121,
+      "tickets": 121,
+      "matched": 124,
+      "commands": 163,
+      "credits": 6,
+      "unclassified": 31,
+      "contradicted": 8
+    },
+    "sic_arrange_turn_posts": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 1,
+      "queries": 11897,
+      "microseconds": 3105680,
+      "offers": 57,
+      "tickets": 57,
+      "unclassified": 1,
+      "commands": 57,
+      "credits": 6,
+      "matched": 56
+    },
+    "sic_redirect_observed_autonomous_motion": {
+      "games": 137,
+      "queried": 116,
+      "chosen": 0,
+      "queries": 12611,
+      "microseconds": 612006
+    },
+    "sic_cavity_access": {
+      "games": 137,
+      "queried": 40,
+      "chosen": 12,
+      "queries": 1342,
+      "microseconds": 2432175,
+      "offers": 286,
+      "tickets": 286,
+      "unclassified": 207,
+      "commands": 286,
+      "credits": 10,
+      "contradicted": 6,
+      "matched": 73
+    },
+    "sic_learn_correspondence": {
+      "games": 137,
+      "queried": 37,
+      "chosen": 0,
+      "queries": 1056,
+      "microseconds": 48924
+    },
+    "sic_learn_repeated_cells": {
+      "games": 137,
+      "queried": 35,
+      "chosen": 0,
+      "queries": 1001,
+      "microseconds": 174640
+    },
+    "sic_compare_available_controls": {
+      "games": 137,
+      "queried": 35,
+      "chosen": 1,
+      "queries": 1010,
+      "microseconds": 151866,
+      "offers": 9,
+      "tickets": 9,
+      "unclassified": 8,
+      "commands": 9,
+      "credits": 1,
+      "matched": 1
+    },
+    "sic_public_input_exploration": {
+      "games": 137,
+      "queried": 119,
+      "chosen": 34,
+      "queries": 15998,
+      "microseconds": 157512833,
+      "offers": 1133,
+      "tickets": 1121,
+      "matched": 2105,
+      "commands": 2817,
+      "credits": 56,
+      "unclassified": 692,
+      "contradicted": 20
+    },
+    "sic_recheck_directional_controls": {
+      "games": 137,
+      "queried": 5,
+      "chosen": 4,
+      "queries": 65,
+      "microseconds": 174287,
+      "offers": 53,
+      "tickets": 53,
+      "unclassified": 53,
+      "commands": 53,
+      "credits": 0
+    },
+    "sic_trial_repeated_linear_controls": {
+      "games": 137,
+      "queried": 2,
+      "chosen": 1,
+      "queries": 12,
+      "microseconds": 3350,
+      "offers": 1,
+      "tickets": 1,
+      "unclassified": 1,
+      "commands": 1,
+      "credits": 0
+    },
+    "sic_probe_control_grid": {
+      "games": 137,
+      "queried": 36,
+      "chosen": 1,
+      "queries": 1011,
+      "microseconds": 14733,
+      "offers": 1,
+      "tickets": 1,
+      "matched": 1,
+      "commands": 1,
+      "credits": 0
+    }
+  },
+  "coherences": {
+    "C01": {
+      "reports": 135,
+      "read": 847,
+      "proposed": 32,
+      "executed": 27,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C02": {
+      "reports": 135,
+      "read": 729,
+      "proposed": 3,
+      "executed": 3,
+      "compared": 3,
+      "decisive": 3
+    },
+    "C03": {
+      "reports": 135,
+      "read": 3,
+      "proposed": 3,
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C04": {
+      "reports": 135,
+      "read": 138,
+      "proposed": 138,
+      "executed": 90,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C05": {
+      "reports": 135,
+      "read": 40,
+      "proposed": 40,
+      "executed": 40,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C06": {
+      "reports": 135,
+      "read": 16,
+      "proposed": 16,
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C07": {
+      "reports": 135,
+      "read": 20,
+      "proposed": 20,
+      "executed": 5,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C08": {
+      "reports": 135,
+      "read": 33,
+      "proposed": 33,
+      "executed": 3,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C09": {
+      "reports": 135,
+      "read": 15,
+      "proposed": 15,
+      "executed": 5,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C10": {
+      "reports": 135,
+      "read": 6,
+      "proposed": 6,
+      "executed": 6,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C11": {
+      "reports": 135,
+      "read": 85,
+      "proposed": 85,
+      "executed": 85,
+      "compared": 1,
+      "decisive": 1
+    },
+    "C12": {
+      "reports": 135,
+      "read": 55,
+      "proposed": 55,
+      "executed": 8,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C13": {
+      "reports": 135,
+      "read": 224,
+      "proposed": 221,
+      "executed": 187,
+      "compared": 55,
+      "decisive": 47
+    },
+    "C14": {
+      "reports": 135,
+      "read": 33,
+      "proposed": 33,
+      "executed": 11,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C15": {
+      "reports": 135,
+      "read": 14,
+      "proposed": 14,
+      "executed": 14,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C16": {
+      "reports": 135,
+      "read": 3,
+      "proposed": 3,
+      "executed": 3,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C17": {
+      "reports": 135,
+      "read": 0,
+      "proposed": 0,
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C18": {
+      "reports": 135,
+      "read": 23,
+      "proposed": 23,
+      "executed": 58,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C19": {
+      "reports": 135,
+      "read": 18,
+      "proposed": 18,
+      "executed": 1,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C20": {
+      "reports": 135,
+      "read": 58,
+      "proposed": 58,
+      "executed": 57,
+      "compared": 3,
+      "decisive": 3
+    },
+    "C21": {
+      "reports": 135,
+      "read": 106,
+      "proposed": 106,
+      "executed": 53,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C22": {
+      "reports": 135,
+      "read": 0,
+      "proposed": 0,
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C23": {
+      "reports": 135,
+      "read": 8,
+      "proposed": 8,
+      "executed": 5,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C24": {
+      "reports": 135,
+      "read": 246,
+      "proposed": 245,
+      "executed": 265,
+      "compared": 4,
+      "decisive": 4
+    },
+    "C25": {
+      "reports": 135,
+      "read": 3,
+      "proposed": 3,
+      "executed": 0,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C26": {
+      "reports": 135,
+      "read": 43,
+      "proposed": 43,
+      "executed": 13,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C27": {
+      "reports": 135,
+      "read": 26,
+      "proposed": 26,
+      "executed": 21,
+      "compared": 0,
+      "decisive": 0
+    },
+    "C28": {
+      "reports": 135,
+      "read": 148,
+      "proposed": 148,
+      "executed": 61,
+      "compared": 0,
+      "decisive": 0
+    }
+  },
+  "unclassifiedReasons": {
+    "compare_reflected_placement_return": 4,
+    "observe_surface_effect": 40,
+    "compare_visible_rigid_piece_poses": 46,
+    "compare_both_piece_returns": 78,
+    "observe_slide_and_stop": 201,
+    "measure_prepared_return": 540,
+    "sequence_return_observed": 49,
+    "panel_control_displaced_piece_from_marker": 5,
+    "revealed_control_left_visible_state_unchanged": 13,
+    "observed_public_input_return": 622,
+    "input_changed_playing_surface": 2,
+    "revealed_control_changed_visible_state": 9,
+    "official_boundary": 87,
+    "compare_local_cell_return": 10,
+    "compare_replayed_motion_and_remote_return": 9,
+    "check_linked_activation_across_return_frames": 7,
+    "measure_actuator_phases_and_actual_controlled_pose": 16,
+    "measure_carrier_direction": 8,
+    "observe_slot_rearrangement": 26,
+    "observe_the_contact_or_displacement": 15,
+    "measure_both_displacements_on_the_current_board": 8,
+    "compare_frozen_joint_supports": 58,
+    "compare_marker_and_linked_piece_positions": 8,
+    "compare_quarter_turn_and_carried_bars": 3,
+    "check_intermediate_frames_for_cue": 1,
+    "check_projectile_and_linked_opening_in_frames": 4,
+    "control_effect_awaits_measurement": 4,
+    "support_control_awaits_measurement": 3,
+    "compare_contributor_return": 8,
+    "observe_program_trace": 3,
+    "compare_local_edit_and_cursor_return": 36,
+    "compare_rule_sides_cursor_and_fixed_words": 34,
+    "compare_piece_displacement_and_contact": 14,
+    "observed_band_return": 2,
+    "compare_carrier_orientation_and_part_positions": 18,
+    "dark_tile_confirmed_by_movement": 18,
+    "dark_tile_refused_from_observed_position": 7,
+    "measure_entry_or_feedback_return": 12,
+    "observe_response_to_available_input": 8,
+    "control_left_interface_unchanged": 36,
+    "control_changed_interface": 17,
+    "inspect_ordered_return_before_next_aim": 2,
+    "compare_carrier_and_inventory_return": 2,
+    "measure_switch_and_remote_indicators": 4,
+    "compare_carrier_and_support_return": 6,
+    "carrier_position_unconfirmed": 10,
+    "compare_material_and_frame_return": 99,
+    "compare_linked_fields_and_control": 5,
+    "marker_field_tested": 19,
+    "marker_rendezvous_tested": 2,
+    "intervention_covered_by_mobile": 3,
+    "compare_framed_displacement_and_reception": 19,
+    "observe_queued_control_or_reception": 5,
+    "queued_arrival_observed": 26,
+    "observed_return_to_initial_arrangement": 2,
+    "observe_fixed_program_trace": 2,
+    "observe_preview_control_return": 10,
+    "input_left_playing_surface_unchanged": 13,
+    "compare_framed_view_return": 6,
+    "compare_chart_scene_inventory_and_returned_boundary": 54,
+    "observe_completed_motion_or_transport_interaction": 9,
+    "prefix_selection": 44,
+    "compare_partial_view_and_catalogue": 18,
+    "catalogue_view_still_ambiguous": 5,
+    "acquire_transient_scope_feedback": 67,
+    "selection_pending_directional_evidence": 34,
+    "compare_observed_indicator_position": 6,
+    "observe_next_submission_context": 42,
+    "check_autonomous_trajectory_frames": 1,
+    "observe_obstacle_phase": 26,
+    "check_directional_marker_landing": 5,
+    "remeasure_piece_receiver_and_orientation": 3,
+    "observe_route_or_arrival_return": 5,
+    "click_changed_interface": 1,
+    "local_carry_probe_observed": 4,
+    "measure_cooperative_control_effect": 2,
+    "observe_response_to_joint_subject_motion": 1,
+    "actor_pattern_at_target_cell": 1,
+    "actor_observed_on_trial_cell": 4,
+    "mark_entered_without_other_cell_changes": 1,
+    "target_displaced_by_contact": 2,
+    "trial_cell_not_occupied_by_actor": 2,
+    "control_highlight_transferred": 12,
+    "crate_followed_retreating_actor": 20,
+    "crate_displaced_by_contact": 6,
+    "crate_formed_crossing_foothold": 2,
+    "aligned_actor_reached_goal": 1,
+    "other_visible_contact_return": 1,
+    "check_view_and_animation_separately": 18,
+    "reassess_observed_effects": 10
+  },
+  "pending": [
+    {
+      "code": "DIM4",
+      "issues": [
+        "impact",
+        "passive",
+        "interrupted",
+        "tail"
+      ]
+    },
+    {
+      "code": "DIM3",
+      "issues": [
+        "impact",
+        "passive",
+        "interrupted",
+        "tail"
+      ]
+    }
+  ],
+  "missingCohorts": [
+    "official",
+    "custom",
+    "custom_2",
+    "custom_3"
+  ],
+  "risks": [
+    "SS09"
+  ],
+  "absent": [],
+  "standardOverrides": [
+    {
+      "code": "SS10",
+      "plain": {
+        "levels": 6,
+        "actions": 407,
+        "reason": "level_action_budget",
+        "status": "stopped",
+        "trace": "660ee07b3855c4df3a3859d99005d7728035908ce1679bd20777824361d8a769",
+        "ms": 97176,
+        "started": 1797730377431,
+        "ended": 1797730477004,
+        "hashes": [
+          "de926ff6cc3b7d09f9df208159c283cc3f8866c608f60e765b4a8ec9f8353189",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "0f43bca13bd0e4a78bf1093a648c39ab2e9dd459bbfa8969c4933b5b5d65dc5e"
+        ]
+      },
+      "meter": {
+        "levels": 6,
+        "actions": 407,
+        "reason": "level_action_budget",
+        "status": "stopped",
+        "trace": "660ee07b3855c4df3a3859d99005d7728035908ce1679bd20777824361d8a769",
+        "ms": 105839,
+        "started": 1797730372559,
+        "ended": 1797730480957,
+        "hashes": [
+          "0a2d43753e89d99974c3dfcf652464ef70293ca65511e0dc2ef77408425ec31a",
+          "3da7000d3f0f127e88898431724fb43b0e2ddac888d2d25b9b7e177d5a259ca8",
+          "6b966beb1db9330ff829f3e6c16274c4c555ebec3191dd8411101dae378c4974"
+        ]
+      },
+      "passive": {
+        "action": null,
+        "observation": null,
+        "owner": null,
+        "opening": null,
+        "terminal": true,
+        "identical": true
+      }
+    },
+    {
+      "code": "SS11",
+      "plain": {
+        "levels": 8,
+        "actions": 325,
+        "reason": "target_levels_completed",
+        "status": "stopped",
+        "trace": "8ba1d4d5fded052772e84109d0551f85d1e7ec540a07f00c683d2c8ba1dc2542",
+        "ms": 60133,
+        "started": 1797730458231,
+        "ended": 1797730520199,
+        "hashes": [
+          "7198237b823a8da94adbeb926671a061998314503de636671747bfe6be9165dc",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "106b8065e90005e95c7d4d94cb369b88957a54a699d102ff0ff9ea093aecc222"
+        ]
+      },
+      "meter": {
+        "levels": 8,
+        "actions": 325,
+        "reason": "target_levels_completed",
+        "status": "stopped",
+        "trace": "8ba1d4d5fded052772e84109d0551f85d1e7ec540a07f00c683d2c8ba1dc2542",
+        "ms": 93697,
+        "started": 1797730818522,
+        "ended": 1797730915359,
+        "hashes": [
+          "a8cf074d9b4e58693ff20af44a01319f6d12eb6534a5c0a8f3db7bafea58f5b0",
+          "a0f42f8971a8cbb25295ef49258916e2b9612b6ed7d8a63d93037963ca3afba7",
+          "685ab5edbf4b9f84b924cf4b3504b3f656984d13018133186468e6420182cc64"
+        ]
+      },
+      "passive": {
+        "action": null,
+        "observation": null,
+        "owner": null,
+        "opening": null,
+        "terminal": true,
+        "identical": true
+      }
+    },
+    {
+      "code": "HDLE",
+      "plain": {
+        "levels": 0,
+        "actions": 80,
+        "reason": "level_action_budget",
+        "status": "stopped",
+        "trace": "f0264a55bf530bbf620ad007f2da87ae3052808c728115a047dedf3bf00c7aae",
+        "ms": 14953,
+        "started": 1797730371925,
+        "ended": 1797730388879,
+        "hashes": [
+          "1070f233dfa42af3a1e0b208be13423019339ebbb7a66bf6d4f1ff9bdfd4b241",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "15c965867256d74c8aee4b5babd1a8e3467e6f5796714bce4b9ebfcf51f270c0"
+        ]
+      },
+      "meter": {
+        "levels": 0,
+        "actions": 80,
+        "reason": "level_action_budget",
+        "status": "stopped",
+        "trace": "f0264a55bf530bbf620ad007f2da87ae3052808c728115a047dedf3bf00c7aae",
+        "ms": 15888,
+        "started": 1797730377390,
+        "ended": 1797730395518,
+        "hashes": [
+          "280bb0adc8498ab69ed0bb71f1491b15a1aebdf6f92aef68222640690cf6170b",
+          "18564d267e7601083cab8ccf0c55dfe35cc754d3526da74b59fb9153263edb8c",
+          "724680832352b062ed6e81adde3f36d02304e645697fd8df0942b32d926dab5e"
+        ]
+      },
+      "passive": {
+        "action": null,
+        "observation": null,
+        "owner": null,
+        "opening": null,
+        "terminal": true,
+        "identical": true
+      }
+    }
+  ]
+}
