@@ -60,6 +60,7 @@ export function goalMemory(fold?: number, useAnalogy = true) {
     action: string,
     local: ReadonlyMap<string, History>,
     recent: ReadonlyMap<string, Evidence>,
+    experiment = false,
   ) {
     const prior = local.get(action);
     if (
@@ -83,6 +84,9 @@ export function goalMemory(fold?: number, useAnalogy = true) {
     }
     // A witnessed sequence can discriminate, but input order cannot resolve a tie.
     const paired = candidates.filter((c) => c.question.split('/')[2] !== 'absent');
+    // An ongoing experiment has a local purpose even when its current
+    // ticket is only one action. Require a witnessed command pair to displace it.
+    if (experiment && !paired.length) return;
     const options = paired.length ? paired : candidates;
     if (options.length !== 1) return;
     const proposed = options[0]!;
@@ -93,7 +97,14 @@ export function goalMemory(fold?: number, useAnalogy = true) {
       if (p === undefined || q === undefined || p <= q) return;
       margin = Math.min(margin, p - q);
     }
-    return { original, proposed, margin, horizon: memory.horizon, alternatives: candidates.length };
+    return {
+      original,
+      proposed,
+      margin,
+      horizon: memory.horizon,
+      experiment,
+      alternatives: candidates.length,
+    };
   }
   return { observe, reset, vote, estimate };
 }

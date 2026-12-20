@@ -698,7 +698,8 @@ export class NativeV6Runtime implements NativeV6Backend {
     // Keep multi-step commitments intact. A counterproposal competes only
     // with an isolated action for which SIC actually requested admission.
     const planned = selected?.proposal.status === 'proposed' ? selected.proposal.actions : [];
-    const preferred = this.gsaLoop?.propose(observation, inputs, this.recoveryCount, planned, !!selected?.proposal.prepared_control_continuation) ?? inputs;
+    const preferred = this.gsaLoop?.propose(observation, inputs, this.recoveryCount, planned, !!selected?.proposal.prepared_control_continuation,
+      !!selected?.proposal.experiment) ?? inputs;
     if (preferred !== inputs) {
       this.restoreFamilies();
       this.authority?.restore();
@@ -3109,7 +3110,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const routeIntervention = createSicObservedRouteIntervention();
     const transportContacts = createTransportContactFamilies();
     const gsaMode = options.gsaMode ?? (withdrawPrimaryFamily ? 'off' : 'active');
-    const manifest = { implementation: NATIVE_V6_IMPLEMENTATION, solver: 'sic', gsaMode, gsaTransfer:options.gsaTransfer, revision: withdrawPrimaryFamily ? 250 : 289, coherenceEvidence: options.coherenceEvidence ?? 'all', reviseLinkedSource: options.reviseLinkedSource ?? true,
+    const manifest = { implementation: NATIVE_V6_IMPLEMENTATION, solver: 'sic', gsaMode, gsaTransfer:options.gsaTransfer, revision: withdrawPrimaryFamily ? 250 : 290, coherenceEvidence: options.coherenceEvidence ?? 'all', reviseLinkedSource: options.reviseLinkedSource ?? true,
       groups, symmetry, policy, sequence, support, recovery, compositionPrior, preparationReturns, sourceFieldRelations };
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(manifest)));
     const sourceDigest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');

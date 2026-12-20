@@ -74,6 +74,7 @@ for (const [shape, color, start, buttons] of [
       run(2, repeat, obs(2), obs(3), variant === 'match' ? true : null);
       assert.equal(loop.propose(obs(3), commands, 0, [repeat, other]), commands);
       assert.equal(loop.propose(obs(3), commands, 0, [repeat], true), commands);
+      assert.equal(loop.propose(obs(3), commands, 0, [repeat], false, true), commands);
       const pick = loop.propose(obs(3), commands, Number(variant === 'reset'), [repeat]);
       const steer = ['apply', 'fallback', 'contradiction'].includes(variant);
       assert.deepEqual(pick, steer ? [peer] : commands);
@@ -119,6 +120,7 @@ test('A cross-game contrast resolves a disagreement before the proposed command 
   record(preceding, 'change', 'now');
   const proposal = m.vote([original, peer], original.action_ref, history, recent);
   assert.equal(unassisted.vote([original, peer], original.action_ref, history, recent), undefined);
+  assert.equal(m.vote([original, peer], original.action_ref, history, recent, true).experiment, true);
   assert.equal(proposal.proposed.question, 'still/absent/challenge');
   assert.equal(proposal.proposed.prediction, 'change');
   assert.deepEqual(proposal.proposed.evidence, ['different', 'success']);

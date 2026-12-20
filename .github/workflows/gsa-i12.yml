@@ -1,0 +1,66 @@
+name: GSA I12 preserve prepared experiments
+on:
+  push:
+    branches: [feat/gsa-world-models]
+    paths: ['.github/workflows/gsa-i12.yml']
+permissions:
+  contents: read
+env:
+  GSA_GOAL: '1'
+  GSA_ADMISSION: '1'
+  GSA_ROUTING: '1'
+  GSA_I3: '1'
+  LAB: docs/diagnostics/gsr-algebra/cooperation/integration
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      batches: ${{ steps.plan.outputs.batches }}
+    steps:
+      - &checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            experiments
+            reference/v7
+            reference/v6
+            public/python
+            docs/architecture
+            docs/diagnostics/gsr/receipts
+            docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
+            docs/diagnostics/gsr-algebra/cooperation/integration
+      - &node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: plan
+        run: |
+          node "$LAB/i1-run.mjs" plan-i2 > batches.json
+          echo "batches=$(cat batches.json)" >> "$GITHUB_OUTPUT"
+  replay:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.batches) }}
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci --ignore-scripts && node scripts/prepare-python.mjs
+      - run: node "$LAB/i1-run.mjs" "$ARM" "$BATCH" qualification
+        env:
+          ARM: ${{ matrix.arm }}
+          BATCH: ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i12-${{ matrix.arm }}-${{ matrix.id }}
+          path: qualification/receipts/
+          if-no-files-found: error
+          compression-level: 0

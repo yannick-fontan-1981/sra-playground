@@ -112,6 +112,7 @@ export class GsaActionLoop {
     recovery: number,
     planned: readonly NativeCommand[],
     committed = false,
+    experiment = false,
   ): readonly T[] {
     this.scope(o, recovery);
     const source = o.observation_ref,
@@ -121,7 +122,7 @@ export class GsaActionLoop {
     // input is not a reason to hide it from a longer native construction.
     if (!local || inputs.length < 2 || planned.length !== 1 || committed) return inputs;
     if (this.routing === 'active' && this.mode === 'active') {
-      const vote = this.goal.vote(inputs, key(planned[0]!), local, this.recent);
+      const vote = this.goal.vote(inputs, key(planned[0]!), local, this.recent, experiment);
       if (vote) {
         this.choice.goal = { ...vote, active: this.steer, rejected: 0 };
         if (this.steer) return inputs.filter((x) => key(x) === vote.proposed.command);
