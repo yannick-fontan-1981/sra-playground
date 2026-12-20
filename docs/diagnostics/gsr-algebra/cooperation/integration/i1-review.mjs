@@ -119,7 +119,8 @@ export function measure(run) {
   const gap = (kind, step = n + 1) => missing.push({ kind, step });
   const commands = [],
     unclassifiedReasons = {};
-  const proposals = new Map();
+  const proposals = new Map(),
+    repeated = [];
   const openings = new Map(),
     resets = [];
   const frame = (ref) => ref?.split(':frame:')[1];
@@ -154,7 +155,8 @@ export function measure(run) {
           offers++;
           level.offers++;
           inc(fam(q.f), 'offers');
-          proposals.set(q.f + '@' + q.ref, { ...q, query: a });
+          const key = q.f + '@' + q.ref;
+          proposals.set(key, { ...q, query: a, candidates: [...(proposals.get(key)?.candidates ?? []), a] });
         }
         break;
       }
@@ -167,6 +169,8 @@ export function measure(run) {
         if (!tickets.has(b)) {
           const q = proposals.get(a + '@' + d);
           if (!q) gap('offer missing on issuing observation');
+          if (q?.candidates.length > 1)
+            repeated.push({ command: n + 1, ref: d, family: a, query: q.query, candidates: q.candidates });
           tickets.set(b, { family: a, index: c, question: q });
           inc(fam(a), 'tickets');
         }
@@ -269,6 +273,7 @@ export function measure(run) {
     family,
     loaded: [...loaded],
     resets,
+    repeated,
     commands,
     unclassifiedReasons,
     impact: r.relations?.impact ?? null,

@@ -1,0 +1,1051 @@
+{
+  "source": "80da2b32803259bbd913dedc3aeb87eb66a71089",
+  "observedGames": 137,
+  "strictIdentical": 135,
+  "fixedHorizon": [
+    "DIM4",
+    "DIM3"
+  ],
+  "cohorts": {
+    "official": {
+      "success": "AR25",
+      "controlledStop": [
+        "BP35",
+        "sic_protect_gravity_route",
+        "level_action_budget"
+      ]
+    },
+    "custom": {
+      "success": "SKBN",
+      "controlledStop": [
+        "SKBN",
+        "sic_transport_contact",
+        "native_game_over"
+      ]
+    },
+    "custom_2": {
+      "success": "AS66",
+      "controlledStop": [
+        "AS66",
+        "sic_cavity_access",
+        "level_action_budget"
+      ]
+    },
+    "custom_3": {
+      "success": "GRIL",
+      "controlledStop": [
+        "GRIL",
+        "sic_catalogue_comparison",
+        "level_action_budget"
+      ]
+    },
+    "custom_4": {
+      "success": "SS01",
+      "nativeStop": "SS09",
+      "controlledStop": [
+        "SS01",
+        "sic_public_input_exploration",
+        "level_action_budget"
+      ]
+    },
+    "experimental": {
+      "success": "DIM6",
+      "nativeStop": "DIM6",
+      "controlledStop": [
+        "DIM6",
+        "sic_verify_coupled_route",
+        "level_action_budget"
+      ]
+    }
+  },
+  "commands": 23465,
+  "unreached": 131,
+  "withdrawals": 277,
+  "censoredBeforeOffer": 3,
+  "marginals": {
+    "sic_reflected_placement": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_protect_gravity_route": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_removable_support": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_surface_copy": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_cavity_access": {
+      "games": 12,
+      "changed": 11,
+      "positive": 2,
+      "neutral": 10,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_port_pairing": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_coupled_route": {
+      "games": 16,
+      "changed": 16,
+      "positive": 7,
+      "neutral": 9,
+      "negative": 0,
+      "timed": 2
+    },
+    "sic_cursor_role_memory": {
+      "games": 7,
+      "changed": 7,
+      "positive": 0,
+      "neutral": 7,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_public_input_exploration": {
+      "games": 34,
+      "changed": 26,
+      "positive": 8,
+      "neutral": 26,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_remote_support_route": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_test_observed_compositions": {
+      "games": 9,
+      "changed": 9,
+      "positive": 2,
+      "neutral": 7,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_test_prepared_effects": {
+      "games": 42,
+      "changed": 38,
+      "positive": 2,
+      "neutral": 40,
+      "negative": 0,
+      "timed": 3
+    },
+    "sic_reconcile_observed_fields": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_remote_replay": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_translate_coupled_pieces": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_compose_visible_reductions": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_transport_and_reduce_visible_population": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_verify_slot_permutation": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_framed_contact": {
+      "games": 4,
+      "changed": 4,
+      "positive": 2,
+      "neutral": 2,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_route_by_linked_groups": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_linked_motion": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_marker_placement": {
+      "games": 1,
+      "changed": 0,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_route_by_measured_extensions": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_gauge_effect": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_matching_slot_transfers": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_reproduce_cue": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_learn_transport_access": {
+      "games": 2,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 2,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_contact_order": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_verify_branch_alignment": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_merge_to_meet_visible_demand": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_measured_point_access": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_program_configuration": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_sequence_edits": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_connected_route": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_band_transfer": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_oriented_delivery": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_transport_contact": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_layered_fit": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_frame_contact": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_marked_collection": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_ordered_support_transfer": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_parallel_symbol_prefixes": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_ordered_feedback": {
+      "games": 1,
+      "changed": 0,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_verify_occurrence_from_feedback": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_compare_available_controls": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_recheck_directional_controls": {
+      "games": 4,
+      "changed": 4,
+      "positive": 0,
+      "neutral": 4,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_defend_or_complete_observed_line": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_field_repair": {
+      "games": 3,
+      "changed": 2,
+      "positive": 1,
+      "neutral": 2,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_animation_contact": {
+      "games": 2,
+      "changed": 2,
+      "positive": 1,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_inventory_transfer": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_display_coupling": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_paired_passage": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_reception_access": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_material_assembly": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_field_isolation": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_marked_lattice": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_gated_cascade": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_follow_and_verify_visible_instruction": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_intervene_on_observed_route": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_outline_service": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_preserve_room_to_survive": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_follow_visible_rail_transfers": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_framed_reception": {
+      "games": 3,
+      "changed": 3,
+      "positive": 0,
+      "neutral": 3,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_queued_placement": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_pivot_cargo": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_reactive_motion": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_switched_surface": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_contrast_controls": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_prepare_line_from_observed_responses": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_probe_control_grid": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_program_origin": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_preview_placement": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_legend_recolor": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_settle_pieces_at_matching_edges": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_learn_reference_placement": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_reference_placement": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_align_opposing_faces": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_reorient_observed_coupled_pair": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_compose_measured_supports": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_match_observed_pattern_layout": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_compose_observed_actuator_effects": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_verify_pattern_choice": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_cover_visible_configurations": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_facet_growth": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_configure_observed_relay_route": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_follow_stable_reference": {
+      "games": 4,
+      "changed": 4,
+      "positive": 0,
+      "neutral": 4,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_profile_transfer": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_combined_marks": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_chart_route": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_carry_to_frame": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_crossing_rows": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_catalogue_comparison": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_subset_experiment": {
+      "games": 2,
+      "changed": 2,
+      "positive": 0,
+      "neutral": 2,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_lit_route": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_move_masked_pieces": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_compartment_growth": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_satisfy_observed_prefix_quotas": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_trace_coverage": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_indicated_jump": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_radial_connection": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_nested_passage": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_labeled_sequence": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_link_openings": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_arrange_turn_posts": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_periodic_profile_alignment": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_navigate_revealed_grid": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_verify_channel_access": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 1
+    },
+    "sic_follow_observed_compartment_readiness": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_directional_reception": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_highlighted_route": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_shared_arrival_configuration": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_capture_route": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_window_coverage": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_adjust_observed_shared_relations": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_trial_repeated_linear_controls": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_ordered_replenishment": {
+      "games": 1,
+      "changed": 0,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_verify_matching_panel_configuration": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_observed_actor_composition": {
+      "games": 23,
+      "changed": 23,
+      "positive": 12,
+      "neutral": 11,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_test_opening_sprite_contact": {
+      "games": 2,
+      "changed": 2,
+      "positive": 1,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_learn_reactive_motion": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_learn_scope_effects": {
+      "games": 1,
+      "changed": 1,
+      "positive": 0,
+      "neutral": 1,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_compare_conditional_effects": {
+      "games": 2,
+      "changed": 2,
+      "positive": 2,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    },
+    "sic_measure_and_match": {
+      "games": 1,
+      "changed": 1,
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "timed": 0
+    }
+  }
+}

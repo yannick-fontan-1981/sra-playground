@@ -83,12 +83,13 @@ export function reconcile(raw, withdrawals, out) {
   const trials = new Map();
   for (const file of readdirSync(withdrawals, { recursive: true }).filter((f) => f.endsWith('.meter.json'))) {
     const path = join(withdrawals, file);
-    const { code, remove } = JSON.parse(readFileSync(path));
+    const { code, remove, started } = JSON.parse(readFileSync(path));
     const key = code + '/' + remove;
-    assert(!trials.has(key), key);
-    trials.set(key, path.slice(0, -5));
+    if (!trials.has(key)) trials.set(key, []);
+    trials.get(key).push({ started, path: path.slice(0, -5) });
   }
   const results = [],
+    censored = [],
     missing = [],
     errors = [],
     expected = new Set();
@@ -106,14 +107,26 @@ export function reconcile(raw, withdrawals, out) {
     for (const f of [...new Set(base.effects.map((e) => e[3]))].sort()) {
       const key = code + '/' + f;
       expected.add(key);
-      const path = trials.get(key);
-      if (!path) {
+      const attempts = trials.get(key);
+      if (!attempts) {
         missing.push(key);
         continue;
       }
       try {
-        const alt = load(path, game, 'meter', true, f);
-        results.push(withdrawal(base, alt, f));
+        attempts.sort((a, b) => a.started - b.started);
+        for (const [i, { path }] of attempts.entries()) {
+          const alt = load(path, game, 'meter', true, f);
+          const result = withdrawal(base, alt, f);
+          if (i < attempts.length - 1) {
+            // Never replace an observed intervention, even if it failed.
+            assert.equal(alt.r.reason, 'level_wall_time_budget');
+            assert.deepEqual(result.issues, ['no withdrawal observed']);
+            assert.equal(result.prefix, alt.r.actions);
+            assert.deepEqual(alt.effects, base.effects.slice(0, result.prefix));
+            assert(result.selected > result.prefix);
+            censored.push(result);
+          } else results.push(result);
+        }
       } catch (e) {
         errors.push([key, e.message.slice(0, 240)]);
       }
@@ -128,19 +141,21 @@ export function reconcile(raw, withdrawals, out) {
     validated: valid.length,
     families: new Set(valid.map((x) => x.remove)).size,
     games: new Set(valid.map((x) => x.code)).size,
-    changed: count((x) => x.firstAction),
+    changed: count((x) => x.firstChanged?.every(Boolean)),
+    lengthOnly: count((x) => x.firstChanged?.some((c) => !c)),
+    censoredBeforeOffer: censored.length,
     positive: count((x) => x.delta > 0),
     negative: count((x) => x.delta < 0),
     neutral: count((x) => !x.delta),
     timed: count((x) => x.timed),
     faster: count((x) => x.actionDelta > 0),
     slower: count((x) => x.actionDelta < 0),
-    replayMs: results.reduce((s, x) => s + x.without.ms, 0),
+    replayMs: [...results, ...censored].reduce((s, x) => s + x.without.ms, 0),
   };
   const issues = results.filter((r) => r.issues.length).map((r) => [r.code, r.remove, r.issues]);
   writeFileSync(
     out + '.json',
-    JSON.stringify({ summary, missing, errors, issues, unexpected, results }, null, 2) + '\n',
+    JSON.stringify({ summary, missing, errors, issues, unexpected, censored, results }, null, 2) + '\n',
   );
   console.log({
     summary,

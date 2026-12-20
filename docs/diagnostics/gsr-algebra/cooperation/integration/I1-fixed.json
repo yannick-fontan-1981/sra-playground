@@ -1,0 +1,52 @@
+{
+  "code": "DIM4",
+  "remove": "sic_test_observed_compositions",
+  "selected": 48,
+  "offers": 2,
+  "firstOffer": 48,
+  "prefix": 47,
+  "firstOwner": 48,
+  "firstAction": 48,
+  "firstChanged": [
+    [
+      {
+        "id": 2
+      },
+      "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:48:frame:8a9afd5bc1064990",
+      "sic_test_observed_compositions"
+    ],
+    [
+      {
+        "id": 6,
+        "data": {
+          "x": 38,
+          "y": 18
+        }
+      },
+      "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:48:frame:8a9afd5bc1064990",
+      "sic_recheck_directional_controls"
+    ]
+  ],
+  "base": {
+    "actions": 57,
+    "credits": 0,
+    "reason": null,
+    "ms": 76100
+  },
+  "without": {
+    "actions": 57,
+    "credits": 0,
+    "reason": null,
+    "ms": 78605
+  },
+  "delta": 0,
+  "actionDelta": 0,
+  "creditDeltas": [
+    0
+  ],
+  "timed": false,
+  "issues": [],
+  "source": "80da2b32803259bbd913dedc3aeb87eb66a71089",
+  "label": "DIM4-1-57",
+  "diagnostic": true
+}
