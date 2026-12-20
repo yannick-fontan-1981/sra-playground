@@ -145,3 +145,38 @@ test('A more novel gesture alone never displaces a predicted change', () => {
     undefined,
   );
 });
+
+test('The deployed consensus and all held-out folds agree on the two eligibility gates', () => {
+  // Exhaust the finite contexts, independently of the command names. A retained
+  // command must have a local sample. A candidate must lack one. Abstention and
+  // predicted motion both keep the original SIC command on the first gate.
+  for (const effect of ['change', 'still'])
+    for (const context of ['absent', 'support', 'challenge'])
+      for (const pair of ['absent', 'support', 'challenge']) {
+        const example = (role) => ({
+          after: role,
+          matched: null,
+          effect: role === 'support' ? effect : effect === 'change' ? 'still' : 'change',
+        });
+        const classify = (selector) => {
+          const local = new Map(),
+            recent = new Map([['k', example('support')]]);
+          if (context !== 'absent') local.set('k', { last: example(context), visits: 1 });
+          selector.observe('p', example('support'));
+          if (pair !== 'absent') {
+            selector.observe('k', example(pair));
+            selector.observe('p', example('support'));
+          }
+          const answer = selector.estimate('k', local, recent);
+          return context === 'absent' ? answer?.prediction === 'change' : answer?.prediction === 'still';
+        };
+        const expected = classify(goalMemory());
+        for (const fold of memory.tables.keys())
+          assert.equal(classify(goalMemory(fold)), expected, [effect, context, pair, fold].join('/'));
+      }
+  for (const { rates } of memory.tables) {
+    const [a, b, sources] = rates[1],
+      [c, d, others] = rates[2];
+    assert(sources >= 2 && others >= 2 && b > 0 && d > 0 && a * d > c * b);
+  }
+});

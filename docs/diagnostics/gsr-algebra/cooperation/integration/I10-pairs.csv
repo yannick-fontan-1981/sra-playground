@@ -1,0 +1,16 @@
+game,level,step,from,to,active_actions,reference_actions,both_won,comparable,timed,total_delta
+DC22,6,384,ACTION3,ACTION1,265,258,true,true,false,0
+SK48,4,97,ACTION4,ACTION1,32,33,true,true,false,0
+TR87,6,162,ACTION2,ACTION1,46,49,true,true,false,0
+REGN,2,5,ACTION3,ACTION4,5,7,true,true,false,0
+GORI,5,31,ACTION4,ACTION3,26,25,true,true,false,0
+TRIA,1,10,ACTION4,ACTION3,15,15,true,true,false,0
+TEQU,4,47,ACTION2,ACTION1,19,18,true,true,false,0
+THER,1,7,ACTION2,ACTION4,28,25,true,true,false,0
+DIM6,4,106,ACTION4,ACTION3,80,80,false,true,false,0
+DIM5,3,130,ACTION1,ACTION2,80,80,false,true,false,0
+DIM3,4,115,ACTION3,ACTION4,25,38,false,false,true,0
+DIM2,3,94,ACTION3,ACTION4,80,80,false,true,false,0
+HDL3,4,190,ACTION2,ACTION4,80,80,false,true,false,0
+HDL2,8,299,ACTION2,ACTION1,80,80,false,true,false,0
+HDLE,6,421,ACTION2,ACTION3,240,240,false,true,false,0

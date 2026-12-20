@@ -17,14 +17,22 @@ aside{border-left:5px solid #178470;background:#e2f5ef}nav{display:flex;gap:8px;
 <p id="score"></p>
 <aside id="impact"></aside>
 <article><small id="where"></small><h2 id="played"></h2><div id="sic"></div><pre id="route"></pre><div id="decision"></div><div id="proof"></div></article>
-<article><h2>Mémoire inter-jeux · analyse après la partie</h2><div id="transfer"></div></article>
-<article><h2>Autres parcours gagnants sous retrait croisé</h2><pre id="alts"></pre></article>
+<article><h2 id="memoryTitle">Mémoire inter-jeux · analyse après la partie</h2><div id="transfer"></div></article>
+<article><h2 id="altsTitle">Autres parcours gagnants sous retrait croisé</h2><pre id="alts"></pre></article>
 <footer id="pin"></footer>
 <script>
 const {source,summary:s,rows}=/*RECEIPTS*/;
+const hasGoals=s.active.credit8!==undefined;
+const pct=n=>new Intl.NumberFormat('fr-FR',{style:'percent',maximumFractionDigits:1}).format(n);
 const el=id=>document.getElementById(id), show=(id,v)=>el(id).textContent=v;
 const effect=x=>({change:'image modifiée',still:'image inchangée',credit:'niveau validé'}[x]??x);
 show('scope',s.games+' jeux · '+s.active.actions+' gestes enregistrés. Même SIC dans les deux essais. La référence conserve les conseils GSA. L’essai actif applique aussi leur contrôle à l’admission des gestes.');
+if(hasGoals){
+ show('scope',s.games+' jeux · '+s.active.actions+' gestes. SIC et ses raisonnements habituels restent actifs. Seule la variante expérimentale peut appliquer la préférence inter-jeux. Le score est une fréquence historique de validation en huit gestes. Il ne mesure pas un gain causal.');
+ if(s.witness==='base')show('scope',s.games+' jeux · '+s.active.actions+' gestes. Les deux variantes utilisent la même estimation de progression. Le témoin tranche les désaccords par le dernier résultat de la commande. Le moteur testé utilise les observations de familles de jeux distinctes.');
+ show('memoryTitle','Mémoire inter-jeux · avant le geste');
+ show('altsTitle','Progression vers le but');
+}
 show('pin','Source native '+source+' · Les numéros commencent au premier geste du niveau 1. Une divergence ne prouve aucun gain de niveau. Les boutons parcourent les enregistrements de tous les jeux.');
 for(const g of rows)el('game').add(new Option(g.code+(g.at?' • divergence':''),g.code));
 let game,n;
@@ -38,10 +46,18 @@ function view(g,i){
  show('where','NIVEAU '+level+' / GESTE '+n+' / IMAGE '+hash);
  show('played',cmd+' → '+effect(result));show('sic','Famille SIC · '+family);
  show('route','Vérifications GSA · '+route+(v?'\nArbitrage · '+v[2]:''));
- show('decision',v?'GSA préfère '+v[0]+' à '+v[1]+'. Nombre d’essais dans cette situation, dans le même ordre · '+v[3].join(' / ')+'. '+(v[5]?'Repli sur SIC.':v[0]===cmd?'Proposition exécutée.':'Proposition non suivie.'):'Aucun vote du nouvel arbitrage à ce geste ('+status+').');
+ if(hasGoals){
+ show('decision',v?'GSA propose '+v[0]+' à la place de '+v[1]+'. '+(v[5]?'Repli sur SIC.':v[0]===cmd?'Proposition exécutée.':'Proposition non suivie.'):(s.witness==='base'&&n===g.at&&m&&m[0]!==m[1]?'Le score seul aurait dévié le geste. La prévision inter-jeux conserve la proposition de SIC.':'Aucune préférence inter-jeux à ce geste.'));
+ }else show('decision',v?'GSA préfère '+v[0]+' à '+v[1]+'. Nombre d’essais dans cette situation, dans le même ordre · '+v[3].join(' / ')+'. '+(v[5]?'Repli sur SIC.':v[0]===cmd?'Proposition exécutée.':'Proposition non suivie.'):'Aucun vote du nouvel arbitrage à ce geste ('+status+').');
  const p=el('proof');p.replaceChildren();
  if(v?.[6])p.append('Au même instant la référence a joué '+v[7]+' via '+v[6]+'. ',document.createElement('br'));
  if(v){p.append('Revoir les observations qui ont motivé le vote ');for(const k of v[4]){const b=document.createElement('button');b.textContent=k;b.onclick=()=>view(g,k);p.append(b,' ')}}
+ if(hasGoals){
+ show('transfer',m?'Commande seule, '+effect(m[0])+'. Analogie, '+effect(m[1])+'. Retour observé, '+effect(result)+'.':v?'Prévision de la commande initiale, '+effect(v[8].prior)+'. Pour la proposition, '+effect(v[8].prediction)+'.':'Aucun conflit résolu pour ce geste.');
+ const a=v?.[8];
+ show('alts',a?a.original+' · '+pct(a.before)+'  →  '+a.proposed+' · '+pct(a.after)+'\n'+(!a.played?'Proposition non évaluée.':a.credit?'Niveau validé dans les huit gestes.':a.censored?'Fin du parcours avant huit gestes.':'Aucune validation dans les huit gestes.')+(a.back?' Retour à la même image.':''):'Aucune intervention à évaluer.');
+ return;
+ }
  show('transfer',m?'Sans mémoire, '+effect(m[0])+'. Avec mémoire, '+effect(m[1])+'. Retour observé, '+effect(result)+'. '+(m[3]==='prefer'?m[2]+' familles sources.':'Abstention.')+' Cette comparaison ne pilote pas le geste.':'Aucun conflit évaluable pour ce geste.');
  show('alts',g.alternatives.map(([l,c,j,a,b])=>'L'+l+' · divergence au geste '+j+' du niveau\n'+c[0]+' gestes sans '+a+'\n'+c[1]+' gestes sans '+b).join('\n\n')||'Aucune paire répondant aux critères.');
 }
@@ -54,5 +70,5 @@ el('vote').onclick=()=>seek(7);el('memo').onclick=()=>seek(8);
 el('game').onchange=e=>{const g=rows.find(r=>r.code===e.target.value);view(g,g.at||1)};
 el('prev').onclick=()=>view(game,n-1);el('next').onclick=()=>view(game,n+1);
 el('step').onchange=e=>view(game,e.target.value);
-const first=rows.find(g=>g.at&&g.moves[g.at-1][7])||rows.find(g=>g.at)||rows[0];view(first,first.at||1);
+const first=rows.find(g=>g.score>g.ref&&g.at&&!g.timed)||rows.find(g=>g.at&&g.moves[g.at-1][7]?.[8]?.conflict)||rows.find(g=>g.at&&g.moves[g.at-1][7])||rows.find(g=>g.at)||rows[0];view(first,first.at||1);
 </script></html>

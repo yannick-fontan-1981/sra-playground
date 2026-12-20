@@ -17,7 +17,7 @@ const sum = (xs, fn) => xs.reduce((v, x) => v + fn(x), 0);
 const add = (obj, k, n = 1) => (obj[k] = (obj[k] ?? 0) + n);
 const input = (a) => (a.id === 6 ? 'ACTION6:' + a.data.x + ',' + a.data.y : 'ACTION' + a.id);
 const frame = (ref) => ref.split(':frame:')[1];
-export function audit(run) {
+export function audit(run, allowTerminalTimeout = false) {
   const { events, r, meta } = run;
   const { code, arm } = meta;
   const previous = new Map(),
@@ -180,9 +180,13 @@ export function audit(run) {
         throw Error(kind);
     }
   }
-  assert(!applied, code + ' lost a return');
+  // Optional only for the terminal action at an explicit wall deadline. It
+  // still needs a matched forecast, ticket, issued input and physical receipt.
+  if (applied) assert(allowTerminalTimeout === true && p && applied.n === n &&
+    r.reason === 'level_wall_time_budget' && applied.credit === 0 &&
+    events.at(-1)[0] === 'effect', code + ' lost a return');
   assert.equal(n, r.actions);
-  assert.equal(linked, arm === 'off' ? 0 : r.actions);
+  assert.equal(linked, arm === 'off' ? 0 : r.actions - Number(!!applied));
   if (p) assert(r.reason.includes('time'), 'unexpected pending forecast');
   return {
     arm,

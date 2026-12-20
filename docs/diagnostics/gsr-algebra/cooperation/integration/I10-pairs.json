@@ -1,0 +1,1372 @@
+{
+  "source": "923373026ddff1761a9f86e155ba87428cfa17e2",
+  "version": "credit-or-level-cost/v1",
+  "summary": {
+    "games": 137,
+    "changed": 15,
+    "comparable": 14,
+    "alternative": 8,
+    "faster": 3,
+    "slower": 4,
+    "firstWon": 0,
+    "firstLost": 0,
+    "preferences": 0
+  },
+  "comparisons": [
+    {
+      "code": "DC22",
+      "level": 6,
+      "n": 384,
+      "from": "ACTION3",
+      "to": "ACTION1",
+      "cost": [
+        265,
+        258
+      ],
+      "won": [
+        true,
+        true
+      ],
+      "alternative": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "SK48",
+      "level": 4,
+      "n": 97,
+      "from": "ACTION4",
+      "to": "ACTION1",
+      "cost": [
+        32,
+        33
+      ],
+      "won": [
+        true,
+        true
+      ],
+      "alternative": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "TR87",
+      "level": 6,
+      "n": 162,
+      "from": "ACTION2",
+      "to": "ACTION1",
+      "cost": [
+        46,
+        49
+      ],
+      "won": [
+        true,
+        true
+      ],
+      "alternative": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "REGN",
+      "level": 2,
+      "n": 5,
+      "from": "ACTION3",
+      "to": "ACTION4",
+      "cost": [
+        5,
+        7
+      ],
+      "won": [
+        true,
+        true
+      ],
+      "alternative": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "GORI",
+      "level": 5,
+      "n": 31,
+      "from": "ACTION4",
+      "to": "ACTION3",
+      "cost": [
+        26,
+        25
+      ],
+      "won": [
+        true,
+        true
+      ],
+      "alternative": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "TRIA",
+      "level": 1,
+      "n": 10,
+      "from": "ACTION4",
+      "to": "ACTION3",
+      "cost": [
+        15,
+        15
+      ],
+      "won": [
+        true,
+        true
+      ],
+      "alternative": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "TEQU",
+      "level": 4,
+      "n": 47,
+      "from": "ACTION2",
+      "to": "ACTION1",
+      "cost": [
+        19,
+        18
+      ],
+      "won": [
+        true,
+        true
+      ],
+      "alternative": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "THER",
+      "level": 1,
+      "n": 7,
+      "from": "ACTION2",
+      "to": "ACTION4",
+      "cost": [
+        28,
+        25
+      ],
+      "won": [
+        true,
+        true
+      ],
+      "alternative": true,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "DIM6",
+      "level": 4,
+      "n": 106,
+      "from": "ACTION4",
+      "to": "ACTION3",
+      "cost": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "alternative": false,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "DIM5",
+      "level": 3,
+      "n": 130,
+      "from": "ACTION1",
+      "to": "ACTION2",
+      "cost": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "alternative": false,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "DIM3",
+      "level": 4,
+      "n": 115,
+      "from": "ACTION3",
+      "to": "ACTION4",
+      "cost": [
+        25,
+        38
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "alternative": false,
+      "comparable": false,
+      "timed": true,
+      "delta": 0
+    },
+    {
+      "code": "DIM2",
+      "level": 3,
+      "n": 94,
+      "from": "ACTION3",
+      "to": "ACTION4",
+      "cost": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "alternative": false,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "HDL3",
+      "level": 4,
+      "n": 190,
+      "from": "ACTION2",
+      "to": "ACTION4",
+      "cost": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "alternative": false,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "HDL2",
+      "level": 8,
+      "n": 299,
+      "from": "ACTION2",
+      "to": "ACTION1",
+      "cost": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "alternative": false,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    },
+    {
+      "code": "HDLE",
+      "level": 6,
+      "n": 421,
+      "from": "ACTION2",
+      "to": "ACTION3",
+      "cost": [
+        240,
+        240
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "alternative": false,
+      "comparable": true,
+      "timed": false,
+      "delta": 0
+    }
+  ],
+  "samples": [
+    {
+      "code": "DC22",
+      "group": "d3eb7a292afd00cd7e26ac009aa8c95df24a2c5474cec4abf37add9485800ee2",
+      "prefix": "ffd9ccaa9f49f2373a99408f1febf7d44badc69676500de4c583e498feb0b457",
+      "receipt": "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "yes"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": 265,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": 258,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "SK48",
+      "group": "d3eb7a292afd00cd7e26ac009aa8c95df24a2c5474cec4abf37add9485800ee2",
+      "prefix": "d7ce185062ce70a44c4c39dce180daef25f3da99432c20aa124df34962230cfa",
+      "receipt": "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+      "role": "goal",
+      "facts": {
+        "expected": "still",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": 32,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": 33,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "TR87",
+      "group": "d3eb7a292afd00cd7e26ac009aa8c95df24a2c5474cec4abf37add9485800ee2",
+      "prefix": "e9ef4f6f49d66f492416767ae646334a0fecd4f21d5dd031336261398d7ddd88",
+      "receipt": "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": 46,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": 49,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "REGN",
+      "group": "5f42c4a22be988023aa3f1e35c2bdd62bcf4d22344020c62688a5f52d4faec7d",
+      "prefix": "9155254b807d8b6cced42fe424b834e06da2aa53c8c5d684f22bded2308269b3",
+      "receipt": "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": 5,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": 7,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "GORI",
+      "group": "735ab09213d11f902f328a528b5ee3753a64ff6046611ef098017dbcd3a22861",
+      "prefix": "e4d311d6238352a5eb89d2c9000bf0172f1e873e075ab9429c0c8648e8acf560",
+      "receipt": "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": 26,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": 25,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "TRIA",
+      "group": "cf03301e2b791b88a14a45ed522682e6fd1deaccb8e62cc45fa59fc834d9b2e2",
+      "prefix": "8c85c17b2171353914976ee321c14cea5c50eafd5a8428fe85a31741923b1f28",
+      "receipt": "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": 15,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": 15,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "TEQU",
+      "group": "c44b6aa4fa0db5e1e42378f3eb38d50cb9b95a626b36efc59bc6be5a12d26cdf",
+      "prefix": "6c0fa01b11c49c09cb71d11ebe72cc7da4475595364f5547411a882ba9513368",
+      "receipt": "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": 19,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": 18,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "THER",
+      "group": "7b26bbee2c047538377913c88f8bccf05d3d3069537fce39f452c953bc2f362d",
+      "prefix": "f3e29fc20b17f92fcbab6cd950ac63cef4470d0e690726f1f228e4eada338b2e",
+      "receipt": "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": 28,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": 25,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "DIM6",
+      "group": "dbceda38765e80823e541b0910317b472c50c909a43ef9a94e8063fed8462192",
+      "prefix": "9e43dfce9098e182802a0696e385ded2965679e87184a158f6d5301899d2cb7b",
+      "receipt": "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": null,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": null,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "DIM5",
+      "group": "dbceda38765e80823e541b0910317b472c50c909a43ef9a94e8063fed8462192",
+      "prefix": "0e978e68196acd56b7662bbc1427ce6e9ff84834a34f78df8886a91279b664da",
+      "receipt": "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+      "role": "goal",
+      "facts": {
+        "expected": "still",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": null,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": null,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "DIM2",
+      "group": "dbceda38765e80823e541b0910317b472c50c909a43ef9a94e8063fed8462192",
+      "prefix": "6ffbf5cb6e46a3ab8c40d173436ac91a3384967c440bdb1166879d762d1d3bf2",
+      "receipt": "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": null,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": null,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "HDL3",
+      "group": "29a900fefbd6b4274d25ac0f5db78564cdf2d4041d1e35df6d8bd10936606de1",
+      "prefix": "18d8d3266bdb4af00133483322ef653fd0900dc2e949464bff17a47f70933567",
+      "receipt": "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+      "role": "goal",
+      "facts": {
+        "expected": "still",
+        "conflict": "yes"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": null,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": null,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "HDL2",
+      "group": "29a900fefbd6b4274d25ac0f5db78564cdf2d4041d1e35df6d8bd10936606de1",
+      "prefix": "499d0d00e5ce055e96e77b64bf22411589227397bfed7d11eff93bc1618f64fc",
+      "receipt": "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+      "role": "goal",
+      "facts": {
+        "expected": "change",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": null,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": null,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "code": "HDLE",
+      "group": "29a900fefbd6b4274d25ac0f5db78564cdf2d4041d1e35df6d8bd10936606de1",
+      "prefix": "4f1479d110265e707f8588b264509d4efe64ddc6b1e7cf73958702caf52ddbd7",
+      "receipt": "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161",
+      "role": "goal",
+      "facts": {
+        "expected": "still",
+        "conflict": "no"
+      },
+      "version": "credit-or-level-cost/v1",
+      "attempts": [
+        {
+          "method": "transfer",
+          "length": null,
+          "expanded": 1
+        },
+        {
+          "method": "baseline",
+          "length": null,
+          "expanded": 1
+        }
+      ],
+      "limit": 1
+    }
+  ],
+  "recalls": [
+    {
+      "code": "DC22",
+      "specific": {
+        "status": "abstain",
+        "reason": "support",
+        "groups": 0,
+        "pairs": 0,
+        "receipts": [],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.42857142857142855,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "SK48",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 2,
+        "pairs": 2,
+        "receipts": [
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": 0,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.42857142857142855,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "TR87",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 8,
+        "receipts": [
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.42857142857142855,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.42857142857142855,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "REGN",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 8,
+        "receipts": [
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": -0.2857142857142857,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 13,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": -0.8571428571428571,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "GORI",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 8,
+        "receipts": [
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": 0.14285714285714285,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 13,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": -0.42857142857142855,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "TRIA",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 8,
+        "receipts": [
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": 0,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 13,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": -0.5714285714285714,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "TEQU",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 8,
+        "receipts": [
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": 0.14285714285714285,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 13,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": -0.42857142857142855,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "THER",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 8,
+        "receipts": [
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": 0.42857142857142855,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 13,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 13,
+        "delta": {
+          "credit": 0,
+          "cost": -0.14285714285714285,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "DIM6",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 7,
+        "receipts": [
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": 0,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.5714285714285714,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "DIM5",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 2,
+        "pairs": 2,
+        "receipts": [
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": 0.5,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.5714285714285714,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "DIM2",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 7,
+        "receipts": [
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": 0,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "e3f250c312c1c81ad26cda8cd0084b24c0da4ef5e5662004e8763ff86a5ccaa9",
+          "0b103b31642c47e4cb72e89e7e25cec9b301c13c6ef395485a200631cb74a75d",
+          "04dcc9c830fde09b1e17c2bf92e20a9bcfabab11a56afbe2549395836b99d161"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.5714285714285714,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "HDL3",
+      "specific": {
+        "status": "abstain",
+        "reason": "support",
+        "groups": 0,
+        "pairs": 0,
+        "receipts": [],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.5714285714285714,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "HDL2",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 8,
+        "receipts": [
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": 0,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.5714285714285714,
+          "work": 0
+        },
+        "spread": 0
+      }
+    },
+    {
+      "code": "HDLE",
+      "specific": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 2,
+        "pairs": 2,
+        "receipts": [
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": 0.5,
+          "work": 0
+        },
+        "spread": 0
+      },
+      "general": {
+        "status": "abstain",
+        "reason": "disagreement",
+        "groups": 7,
+        "pairs": 11,
+        "receipts": [
+          "af998ae474280a33c76617affc816f2b27f9f4f0811abe5cae0407e32a0a1045",
+          "32370dfbcf4b0b6dc86a216db660ca00721197a729d81f664fa253c566dfe088",
+          "60dc76aa5b5f9d71b529806b8efe75bb03aea3774d42f00150bb4a78664dd95b",
+          "93891e007febb64c40e6b360945db6620c0b41d1c906be540afab5be52c2a3c9",
+          "ad6fc193b9cae076387698ddbb23325b40149d745254b4e0812271b344e969be",
+          "10d9725f536b79ae20291b1c010088308aad446c2434d6fd2fcea0a57da3e313",
+          "bad7feb784e100596e7a214e61ebd9f72e28a2c62c0e3c6c413de9c1248b4d91",
+          "b2c37c7addb547278ce0b4a9c45c359016ce7603f7646f00ecf0f3d800d424b7",
+          "7426268feeec5f5f1e370afe285d49c3aaedb1114db137909c35fb61d22d96fa",
+          "c44e9452defe11aa9158702d4d864c719b74d067e44589a15b35a2b358141ce6",
+          "ae2704caf788765876bad79bc739442e6763809aea5e84e75b32770b94412dac"
+        ],
+        "version": "credit-or-level-cost/v1",
+        "lookups": 11,
+        "delta": {
+          "credit": 0,
+          "cost": -0.5714285714285714,
+          "work": 0
+        },
+        "spread": 0
+      }
+    }
+  ]
+}
