@@ -958,6 +958,9 @@ export class NativeV6Runtime implements NativeV6Backend {
           : family.proposeInGroup
           ? await family.proposeInGroup(group.id, this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution)
           : await family.propose(this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution);
+        if (proposal?.status === 'proposed' && this.gsaLoop?.deferRestored(
+          this.observation.observation_ref, proposal.actions, entry === continuePreparedControlGroup ||
+          !!proposal.prepared_control_continuation)) proposal = null;
         if (proposal && entry === continuePreparedControlGroup) {
           const continuation = proposal.prepared_control_continuation;
           const command = proposal.actions[0];

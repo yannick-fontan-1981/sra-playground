@@ -1,0 +1,964 @@
+{
+ "AMZE": [
+  "sic_indicated_jump",
+  [
+   "sic_indicated_jump"
+  ]
+ ],
+ "AR25": [
+  "sic_reflected_placement",
+  [
+   "sic_reflected_placement"
+  ]
+ ],
+ "AS66": [
+  "sic_verify_coupled_route",
+  [
+   "sic_cavity_access",
+   "sic_verify_coupled_route"
+  ]
+ ],
+ "BP35": [
+  "sic_verify_removable_support",
+  [
+   "sic_verify_removable_support",
+   "sic_protect_gravity_route"
+  ]
+ ],
+ "CASC": [
+  "sic_test_prepared_effects",
+  [
+   "sic_gated_cascade",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "CATL": [
+  "sic_labeled_sequence",
+  [
+   "sic_labeled_sequence"
+  ]
+ ],
+ "CATR": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_test_prepared_effects",
+   "sic_adjust_observed_shared_relations",
+   "sic_follow_stable_reference",
+   "sic_trial_repeated_linear_controls",
+   "sic_test_observed_compositions"
+  ]
+ ],
+ "CAVA": [
+  "sic_test_prepared_effects",
+  [
+   "sic_highlighted_route",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "CD82": [
+  "sic_surface_copy",
+  [
+   "sic_surface_copy"
+  ]
+ ],
+ "CGWL": [
+  "sic_test_prepared_effects",
+  [
+   "sic_carry_to_frame",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "CLRS": [
+  "sic_layered_fit",
+  [
+   "sic_layered_fit"
+  ]
+ ],
+ "CN04": [
+  "sic_verify_coupled_route",
+  [
+   "sic_port_pairing",
+   "sic_verify_coupled_route",
+   "sic_cavity_access"
+  ]
+ ],
+ "COLM": [
+  "sic_verify_coupled_route",
+  [
+   "sic_queued_placement",
+   "sic_verify_coupled_route",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "COMB": [
+  "sic_cover_visible_configurations",
+  [
+   "sic_public_input_exploration",
+   "sic_cover_visible_configurations"
+  ]
+ ],
+ "CONN": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_defend_or_complete_observed_line"
+  ]
+ ],
+ "CRAF": [
+  "sic_follow_and_verify_visible_instruction",
+  [
+   "sic_follow_and_verify_visible_instruction"
+  ]
+ ],
+ "CWSE": [
+  "sic_test_prepared_effects",
+  [
+   "sic_directional_reception",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "DAME": [
+  "sic_verify_capture_route",
+  [
+   "sic_verify_capture_route"
+  ]
+ ],
+ "DC22": [
+  "sic_test_prepared_effects",
+  [
+   "sic_remote_support_route",
+   "sic_test_prepared_effects",
+   "sic_cursor_role_memory",
+   "sic_cavity_access",
+   "sic_test_observed_compositions",
+   "sic_public_input_exploration"
+  ]
+ ],
+ "DICO": [
+  "sic_subset_experiment",
+  [
+   "sic_subset_experiment"
+  ]
+ ],
+ "DIM2": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_coupled_route",
+   "sic_test_prepared_effects",
+   "sic_framed_reception",
+   "sic_cursor_role_memory",
+   "sic_cavity_access",
+   "sic_learn_reactive_motion"
+  ]
+ ],
+ "DIM3": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_coupled_route",
+   "sic_test_prepared_effects",
+   "sic_cursor_role_memory",
+   "sic_cavity_access",
+   "sic_public_input_exploration"
+  ]
+ ],
+ "DIM4": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_recheck_directional_controls",
+   "sic_test_prepared_effects",
+   "sic_test_observed_compositions"
+  ]
+ ],
+ "DIM5": [
+  "sic_framed_reception",
+  [
+   "sic_verify_coupled_route",
+   "sic_framed_reception",
+   "sic_test_prepared_effects",
+   "sic_cursor_role_memory",
+   "sic_public_input_exploration",
+   "sic_test_observed_compositions"
+  ]
+ ],
+ "DIM6": [
+  "sic_cursor_role_memory",
+  [
+   "sic_verify_coupled_route",
+   "sic_cursor_role_memory",
+   "sic_public_input_exploration",
+   "sic_test_prepared_effects",
+   "sic_follow_stable_reference",
+   "sic_cavity_access"
+  ]
+ ],
+ "DIMS": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_coupled_route",
+   "sic_test_prepared_effects",
+   "sic_cursor_role_memory",
+   "sic_cavity_access",
+   "sic_public_input_exploration",
+   "sic_test_observed_compositions"
+  ]
+ ],
+ "DNOI": [
+  "sic_field_repair",
+  [
+   "sic_field_repair"
+  ]
+ ],
+ "ELAS": [
+  "sic_match_observed_pattern_layout",
+  [
+   "sic_compose_measured_supports",
+   "sic_match_observed_pattern_layout"
+  ]
+ ],
+ "ESCT": [
+  "sic_test_prepared_effects",
+  [
+   "sic_outline_service",
+   "sic_intervene_on_observed_route",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "ETAG": [
+  "sic_switched_surface",
+  [
+   "sic_switched_surface",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "EVAS": [
+  "sic_lit_route",
+  [
+   "sic_lit_route"
+  ]
+ ],
+ "FITE": [
+  "sic_cavity_access",
+  [
+   "sic_public_input_exploration",
+   "sic_preserve_room_to_survive",
+   "sic_cavity_access"
+  ]
+ ],
+ "FOGW": [
+  "sic_reception_access",
+  [
+   "sic_reception_access"
+  ]
+ ],
+ "FT09": [
+  "sic_reconcile_observed_fields",
+  [
+   "sic_reconcile_observed_fields"
+  ]
+ ],
+ "FUIT": [
+  "sic_verify_reactive_motion",
+  [
+   "sic_verify_reactive_motion"
+  ]
+ ],
+ "G50T": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_remote_replay",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "GABA": [
+  "sic_pivot_cargo",
+  [
+   "sic_pivot_cargo",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "GARE": [
+  "sic_framed_reception",
+  [
+   "sic_framed_reception",
+   "sic_follow_visible_rail_transfers"
+  ]
+ ],
+ "GIGO": [
+  "sic_test_prepared_effects",
+  [
+   "sic_nested_passage",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "GLOB": [
+  "sic_program_origin",
+  [
+   "sic_program_origin",
+   "sic_test_prepared_effects",
+   "sic_public_input_exploration",
+   "sic_recheck_directional_controls",
+   "sic_test_observed_compositions"
+  ]
+ ],
+ "GMAP": [
+  "sic_verify_coupled_route",
+  [
+   "sic_chart_route",
+   "sic_verify_coupled_route",
+   "sic_public_input_exploration"
+  ]
+ ],
+ "GORI": [
+  "sic_public_input_exploration",
+  [
+   "sic_animation_contact",
+   "sic_public_input_exploration"
+  ]
+ ],
+ "GRAV": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_settle_pieces_at_matching_edges"
+  ]
+ ],
+ "GRIL": [
+  "sic_test_prepared_effects",
+  [
+   "sic_catalogue_comparison",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "HANO": [
+  "sic_ordered_support_transfer",
+  [
+   "sic_ordered_support_transfer"
+  ]
+ ],
+ "HDL2": [
+  "sic_test_prepared_effects",
+  [
+   "sic_observed_actor_composition",
+   "sic_public_input_exploration",
+   "sic_test_prepared_effects",
+   "sic_test_observed_compositions"
+  ]
+ ],
+ "HDL3": [
+  "sic_test_prepared_effects",
+  [
+   "sic_observed_actor_composition",
+   "sic_verify_coupled_route",
+   "sic_test_prepared_effects",
+   "sic_cavity_access",
+   "sic_public_input_exploration"
+  ]
+ ],
+ "HDLE": [
+  "sic_test_prepared_effects",
+  [
+   "sic_observed_actor_composition",
+   "sic_test_prepared_effects",
+   "sic_cursor_role_memory",
+   "sic_public_input_exploration",
+   "sic_test_observed_compositions",
+   "sic_recheck_directional_controls",
+   "sic_subset_experiment",
+   "sic_learn_scope_effects"
+  ]
+ ],
+ "HOLE": [
+  "sic_test_prepared_effects",
+  [
+   "sic_legend_recolor",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "HPDL": [
+  "sic_window_coverage",
+  [
+   "sic_window_coverage"
+  ]
+ ],
+ "ISOS": [
+  "sic_facet_growth",
+  [
+   "sic_facet_growth"
+  ]
+ ],
+ "KA59": [
+  "sic_translate_coupled_pieces",
+  [
+   "sic_translate_coupled_pieces"
+  ]
+ ],
+ "KATA": [
+  "sic_verify_preview_placement",
+  [
+   "sic_verify_preview_placement"
+  ]
+ ],
+ "KEYD": [
+  "sic_verify_inventory_transfer",
+  [
+   "sic_verify_inventory_transfer"
+  ]
+ ],
+ "KLOT": [
+  "sic_move_masked_pieces",
+  [
+   "sic_move_masked_pieces"
+  ]
+ ],
+ "LF52": [
+  "sic_test_prepared_effects",
+  [
+   "sic_compose_visible_reductions",
+   "sic_transport_and_reduce_visible_population",
+   "sic_test_prepared_effects",
+   "sic_public_input_exploration"
+  ]
+ ],
+ "LIFE": [
+  "sic_material_assembly",
+  [
+   "sic_material_assembly"
+  ]
+ ],
+ "LKEY": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_profile_transfer",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "LOGI": [
+  "sic_display_coupling",
+  [
+   "sic_display_coupling"
+  ]
+ ],
+ "LP85": [
+  "sic_verify_slot_permutation",
+  [
+   "sic_verify_slot_permutation"
+  ]
+ ],
+ "LS19": [
+  "sic_verify_coupled_route",
+  [
+   "sic_framed_contact",
+   "sic_verify_coupled_route"
+  ]
+ ],
+ "LS20": [
+  "sic_framed_contact",
+  [
+   "sic_framed_contact",
+   "sic_public_input_exploration"
+  ]
+ ],
+ "M0R0": [
+  "sic_verify_coupled_route",
+  [
+   "sic_verify_coupled_route"
+  ]
+ ],
+ "MEMO": [
+  "sic_verify_occurrence_from_feedback",
+  [
+   "sic_verify_occurrence_from_feedback"
+  ]
+ ],
+ "MIND": [
+  "sic_verify_ordered_feedback",
+  [
+   "sic_verify_ordered_feedback"
+  ]
+ ],
+ "MOTO": [
+  "sic_arrange_turn_posts",
+  [
+   "sic_arrange_turn_posts"
+  ]
+ ],
+ "ONDE": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_verify_periodic_profile_alignment"
+  ]
+ ],
+ "PIPE": [
+  "sic_animation_contact",
+  [
+   "sic_radial_connection",
+   "sic_animation_contact"
+  ]
+ ],
+ "POLA": [
+  "sic_align_opposing_faces",
+  [
+   "sic_align_opposing_faces",
+   "sic_reorient_observed_coupled_pair"
+  ]
+ ],
+ "PORT": [
+  "sic_paired_passage",
+  [
+   "sic_paired_passage",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "PRSM": [
+  "sic_measure_and_match",
+  [
+   "sic_measure_and_match"
+  ]
+ ],
+ "PRTL": [
+  "sic_test_prepared_effects",
+  [
+   "sic_link_openings",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "R11L": [
+  "sic_verify_linked_motion",
+  [
+   "sic_verify_linked_motion",
+   "sic_route_by_linked_groups"
+  ]
+ ],
+ "RE86": [
+  "sic_verify_marker_placement",
+  [
+   "sic_verify_marker_placement"
+  ]
+ ],
+ "RECR": [
+  "sic_public_input_exploration",
+  [
+   "sic_ordered_replenishment",
+   "sic_public_input_exploration",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "REGN": [
+  "sic_compare_available_controls",
+  [
+   "sic_compare_available_controls",
+   "sic_test_prepared_effects",
+   "sic_public_input_exploration",
+   "sic_test_observed_compositions"
+  ]
+ ],
+ "REWI": [
+  "sic_follow_stable_reference",
+  [
+   "sic_follow_stable_reference"
+  ]
+ ],
+ "RLAI": [
+  "sic_compare_conditional_effects",
+  [
+   "sic_compare_conditional_effects"
+  ]
+ ],
+ "RSRV": [
+  "sic_compare_conditional_effects",
+  [
+   "sic_compare_conditional_effects"
+  ]
+ ],
+ "RSWP": [
+  "sic_verify_matching_panel_configuration",
+  [
+   "sic_verify_matching_panel_configuration"
+  ]
+ ],
+ "S5I5": [
+  "sic_route_by_measured_extensions",
+  [
+   "sic_verify_gauge_effect",
+   "sic_route_by_measured_extensions"
+  ]
+ ],
+ "SB26": [
+  "sic_verify_matching_slot_transfers",
+  [
+   "sic_verify_matching_slot_transfers"
+  ]
+ ],
+ "SC25": [
+  "sic_reproduce_cue",
+  [
+   "sic_reproduce_cue",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "SELE": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_configure_observed_relay_route"
+  ]
+ ],
+ "SEQN": [
+  "sic_verify_parallel_symbol_prefixes",
+  [
+   "sic_public_input_exploration",
+   "sic_verify_parallel_symbol_prefixes"
+  ]
+ ],
+ "SERI": [
+  "sic_verify_pattern_choice",
+  [
+   "sic_verify_pattern_choice",
+   "sic_public_input_exploration"
+  ]
+ ],
+ "SIGN": [
+  "sic_verify_marked_lattice",
+  [
+   "sic_verify_marked_lattice"
+  ]
+ ],
+ "SK48": [
+  "sic_learn_transport_access",
+  [
+   "sic_verify_contact_order",
+   "sic_learn_transport_access",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "SKBN": [
+  "sic_transport_contact",
+  [
+   "sic_transport_contact",
+   "sic_learn_transport_access"
+  ]
+ ],
+ "SMLP": [
+  "sic_verify_shared_arrival_configuration",
+  [
+   "sic_verify_shared_arrival_configuration"
+  ]
+ ],
+ "SNAR": [
+  "sic_navigate_revealed_grid",
+  [
+   "sic_navigate_revealed_grid"
+  ]
+ ],
+ "SP80": [
+  "sic_verify_branch_alignment",
+  [
+   "sic_verify_branch_alignment"
+  ]
+ ],
+ "SPOR": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_test_prepared_effects",
+   "sic_follow_observed_compartment_readiness"
+  ]
+ ],
+ "SS01": [
+  "sic_verify_coupled_route",
+  [
+   "sic_test_prepared_effects",
+   "sic_public_input_exploration",
+   "sic_verify_coupled_route"
+  ]
+ ],
+ "SS02": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration"
+  ]
+ ],
+ "SS03": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration"
+  ]
+ ],
+ "SS04": [
+  "sic_verify_coupled_route",
+  [
+   "sic_public_input_exploration",
+   "sic_verify_coupled_route",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "SS05": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration"
+  ]
+ ],
+ "SS06": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS07": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS08": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS09": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS10": [
+  "sic_observed_actor_composition",
+  [
+   "sic_test_opening_sprite_contact",
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS11": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS12": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS13": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS14": [
+  "sic_test_opening_sprite_contact",
+  [
+   "sic_test_opening_sprite_contact",
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS15": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS16": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS17": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS18": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS19": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS20": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS21": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS22": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS23": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS24": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "SS25": [
+  "sic_observed_actor_composition",
+  [
+   "sic_observed_actor_composition"
+  ]
+ ],
+ "STCK": [
+  "sic_marked_collection",
+  [
+   "sic_marked_collection"
+  ]
+ ],
+ "SU15": [
+  "sic_merge_to_meet_visible_demand",
+  [
+   "sic_verify_measured_point_access",
+   "sic_merge_to_meet_visible_demand"
+  ]
+ ],
+ "SWCH": [
+  "sic_verify_frame_contact",
+  [
+   "sic_verify_frame_contact"
+  ]
+ ],
+ "SYME": [
+  "sic_field_repair",
+  [
+   "sic_field_repair"
+  ]
+ ],
+ "TEQU": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_combined_marks",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "THER": [
+  "sic_cavity_access",
+  [
+   "sic_cavity_access",
+   "sic_public_input_exploration",
+   "sic_satisfy_observed_prefix_quotas"
+  ]
+ ],
+ "TICT": [
+  "sic_probe_control_grid",
+  [
+   "sic_probe_control_grid",
+   "sic_contrast_controls",
+   "sic_prepare_line_from_observed_responses",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "TN36": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_program_configuration",
+   "sic_test_prepared_effects"
+  ]
+ ],
+ "TR87": [
+  "sic_framed_contact",
+  [
+   "sic_framed_contact",
+   "sic_verify_sequence_edits",
+   "sic_verify_coupled_route"
+  ]
+ ],
+ "TRCP": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_verify_channel_access"
+  ]
+ ],
+ "TRIA": [
+  "sic_public_input_exploration",
+  [
+   "sic_field_repair",
+   "sic_cavity_access",
+   "sic_public_input_exploration",
+   "sic_test_prepared_effects",
+   "sic_compose_observed_actuator_effects"
+  ]
+ ],
+ "TU93": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_connected_route",
+   "sic_test_prepared_effects",
+   "sic_verify_coupled_route"
+  ]
+ ],
+ "UPST": [
+  "sic_public_input_exploration",
+  [
+   "sic_public_input_exploration",
+   "sic_verify_compartment_growth",
+   "sic_follow_stable_reference"
+  ]
+ ],
+ "VALV": [
+  "sic_field_isolation",
+  [
+   "sic_field_isolation"
+  ]
+ ],
+ "VC33": [
+  "sic_verify_band_transfer",
+  [
+   "sic_verify_band_transfer"
+  ]
+ ],
+ "VOIS": [
+  "sic_learn_reference_placement",
+  [
+   "sic_verify_reference_placement",
+   "sic_learn_reference_placement"
+  ]
+ ],
+ "WA30": [
+  "sic_test_prepared_effects",
+  [
+   "sic_verify_oriented_delivery",
+   "sic_test_prepared_effects",
+   "sic_framed_contact",
+   "sic_cavity_access"
+  ]
+ ],
+ "WEAV": [
+  "sic_verify_crossing_rows",
+  [
+   "sic_verify_crossing_rows"
+  ]
+ ],
+ "ZIPP": [
+  "sic_verify_trace_coverage",
+  [
+   "sic_verify_trace_coverage",
+   "sic_test_prepared_effects"
+  ]
+ ]
+}

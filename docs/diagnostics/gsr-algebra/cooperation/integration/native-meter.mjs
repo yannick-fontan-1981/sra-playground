@@ -221,7 +221,14 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
         if (i3b) {
           const flag = "routing: Routing = 'active'";
           if (s.split(flag).length !== 2) throw Error(flag);
-          const mode = arm === 'base' ? 'off' : arm === 'observe' ? 'shadow' : 'active';
+          const mode =
+            arm === 'base'
+              ? 'off'
+              : arm === 'observe'
+                ? process.env.GSA_ADMISSION === '1'
+                  ? 'advisory'
+                  : 'shadow'
+                : 'active';
           s = s.replace(flag, "routing: Routing = '" + mode + "'");
         } else if (arm === 'base') {
           const flag = 'composed = true';

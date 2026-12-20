@@ -1,3 +1,4 @@
+import { preserve, alternative as probeRule } from './gsa-principles.ts';
 import { routedFeedback, suggest, type Routing } from './gsa-native-router.ts';
 import { feedback, forecast as predictModels, prove, agreement } from './gsa-native-library.ts';
 import type { NativeObservation, NativeCommand } from '../logos-engine/v6-native-types.ts';
@@ -19,6 +20,7 @@ type Options = {
   peer?: string;
   score?: number;
   fallback?: boolean;
+  admission?: { principles: string[]; rejected: number };
   route?: ReturnType<typeof suggest>;
 };
 type Pending = {
@@ -164,14 +166,43 @@ export class GsaActionLoop {
         const route = suggest(peersByRank, local);
         if (route) {
           this.choice.route = route;
-          if (this.mode === 'active' && this.routing === 'active') {
+          if (this.mode === 'active' && this.routing === 'advisory')
             return peersByRank.filter((x) => !route.held.includes(key(x)));
+          if (
+            this.mode === 'active' &&
+            this.routing === 'active' &&
+            probeRule.test({
+              witnessed: route.proof.length >= 3,
+              repeated: route.held.length > 0,
+              lessTried: route.counts.slice(1).every((n) => n > route.counts[0]!),
+            }) === 'supported'
+          ) {
+            this.choice.admission = { principles: [preserve.text, probeRule.text], rejected: 0 };
+            return peersByRank.filter((x) => key(x) === route.peer);
           }
         }
       }
       return this.mode === 'active' ? peersByRank : inputs;
     }
     return inputs;
+  }
+  // Only during the second admission pass. No command is constructed here.
+  deferRestored(source: string, actions: readonly NativeCommand[], committed = false) {
+    const c = this.choice;
+    if (
+      !c?.admission ||
+      !c.route ||
+      c.fallback ||
+      preserve.test({
+        current: c.source === source,
+        isolated: actions.length === 1,
+        notCommitted: !committed,
+      }) !== 'supported' ||
+      c.route.peer === key(actions[0]!)
+    )
+      return false;
+    c.admission.rejected++;
+    return true;
   }
   fallback() {
     if (this.choice) this.choice.fallback = true;

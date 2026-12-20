@@ -65,7 +65,9 @@ if (i2 && arm === 'plan-i2') {
     JSON.stringify(
       batches.flatMap((b) =>
         (i3b
-          ? ['active', 'observe', 'base']
+          ? process.env.GSA_ADMISSION === '1'
+            ? ['active', 'observe', 'relay']
+            : ['active', 'observe', 'base']
           : i3
             ? ['active', 'observe', 'off', 'base']
             : ['active', 'observe', 'off']
@@ -76,6 +78,10 @@ if (i2 && arm === 'plan-i2') {
       ),
     ),
   );
+  process.exit(0);
+}
+if (arm === 'active' && process.env.GSA_BATCH_CODES === '1') {
+  console.log(JSON.stringify(batches[Number(key)].games.map((x) => x.code)));
   process.exit(0);
 }
 if (arm === 'plan') {

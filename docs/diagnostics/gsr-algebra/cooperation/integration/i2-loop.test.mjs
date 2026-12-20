@@ -189,6 +189,12 @@ test('Route a repeated transition only against an observed alternative in the sa
       options,
       variant === 'active' ? [rare] : variant === 'reset' ? candidates : [frequent, rare],
     );
+    const ref = obs(10).observation_ref;
+    assert.equal(l.deferRestored(ref, [frequent]), variant === 'active');
+    assert.equal(l.deferRestored(ref, [rare]), false);
+    assert.equal(l.deferRestored(ref, [frequent], true), false);
+    assert.equal(l.deferRestored(ref, [frequent, rare]), false);
+    assert.equal(l.deferRestored('stale', [frequent]), false);
     const r = step(l, 5, options[0], obs(10), obs(11, 'other'));
     assert.equal(!!r.choice.route, ['shadow', 'active'].includes(variant));
     if (r.choice.route) assert.deepEqual(r.choice.route.steps, ['D05', 'G02', 'S03']);

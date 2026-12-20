@@ -4,7 +4,7 @@ import { feedbackParts, type Review } from './gsa-native-library.ts';
 import type { NativeCommand } from '../logos-engine/v6-native-types.ts';
 import { observedCommandKey as key } from './observed-command-frontier.ts';
 
-export type Routing = 'active' | 'shadow' | 'off';
+export type Routing = 'active' | 'shadow' | 'advisory' | 'off';
 export type Evidence = { after: string; effect: string; matched: boolean | null; destination?: string };
 type Experience = { last: Evidence; earlier?: Evidence; visits: number };
 type Receipt = Parameters<typeof algebra.alternatives.reviewAlternatives>;
