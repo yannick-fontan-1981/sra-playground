@@ -1,0 +1,61 @@
+name: GSA I1 historical controls
+on:
+  push:
+    branches: [feat/gsa-world-models]
+    paths: ['.github/workflows/gsa-i1-controls.yml']
+permissions:
+  contents: read
+env:
+  SOURCE: 80da2b32803259bbd913dedc3aeb87eb66a71089
+  LAB: docs/diagnostics/gsr-algebra/cooperation/integration
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [HDLE, SS10, SS11]
+        arm: [meter, plain]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            experiments
+            reference/v7
+            reference/v6
+            public/python
+            docs/architecture
+            docs/diagnostics/gsr/receipts
+            docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
+            docs/diagnostics/gsr-algebra/cooperation/integration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts && node scripts/prepare-python.mjs
+      - name: Supply the original control budget file to the pinned runner
+        env:
+          GAME: ${{ matrix.game }}
+          ARM: ${{ matrix.arm }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          node --input-type=module <<'NODE'
+          import { deliveryReferences, controlReferences, officialReferences } from './scripts/sic-active-receipts.mjs';
+          import { copyFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+          assert.equal(deliveryReferences(process.env.GAME),controlReferences);
+          copyFileSync(controlReferences,officialReferences);
+          NODE
+          git diff --exit-code -- src scripts "$LAB"
+          GITHUB_SHA="$SOURCE" node "$LAB/i1-run.mjs" "$ARM" "$GAME" qualification
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i1-${{ matrix.arm }}-${{ matrix.game }}
+          path: qualification/receipts/
+          if-no-files-found: error
+          compression-level: 0
