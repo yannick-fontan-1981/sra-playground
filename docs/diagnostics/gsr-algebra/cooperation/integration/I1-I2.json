@@ -1,0 +1,465 @@
+{
+  "shadow": {
+    "first-active.DIM4": {
+      "frames": 86,
+      "parsed": 75,
+      "changed": 85,
+      "focusOnly": 59,
+      "focusWithMemory": 59
+    },
+    "base.DIM5": {
+      "frames": 80,
+      "parsed": 0,
+      "changed": 26,
+      "focusOnly": 19,
+      "focusWithMemory": 19
+    },
+    "base.DIM6": {
+      "frames": 80,
+      "parsed": 0,
+      "changed": 59,
+      "focusOnly": 45,
+      "focusWithMemory": 45
+    }
+  },
+  "comparisonsByLevel": {
+    "additionalCredits": [
+      "DIM4/L1"
+    ],
+    "losses": [],
+    "distinctWinningRoutes": [
+      "DIM2/L1",
+      "DIM3/L1"
+    ],
+    "deliverySearchNotCalled": [
+      "DIM5/L1",
+      "DIM6/L1"
+    ]
+  },
+  "engine": "8155616efdccf99ae3113368571b239ead8c56c0",
+  "scout": [
+    {
+      "code": "DIM6",
+      "levels": 0,
+      "reason": "level_action_budget",
+      "actionsByLevel": [
+        80
+      ],
+      "lastBudget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "code": "DIM5",
+      "levels": 0,
+      "reason": "level_action_budget",
+      "actionsByLevel": [
+        80
+      ],
+      "lastBudget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "code": "DIM4",
+      "levels": 0,
+      "reason": "level_wall_time_budget",
+      "actionsByLevel": [
+        49
+      ],
+      "lastBudget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "code": "DIM2",
+      "levels": 2,
+      "reason": "level_wall_time_budget",
+      "actionsByLevel": [
+        15,
+        66,
+        76
+      ],
+      "lastBudget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "code": "DIM3",
+      "levels": 3,
+      "reason": "level_wall_time_budget",
+      "actionsByLevel": [
+        15,
+        44,
+        50,
+        14
+      ],
+      "lastBudget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "code": "DIMS",
+      "levels": 5,
+      "reason": "level_wall_time_budget",
+      "actionsByLevel": [
+        34,
+        107,
+        171,
+        198,
+        123,
+        44
+      ],
+      "lastBudget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    }
+  ],
+  "uninstrumented": {
+    "code": "DIM4",
+    "levels": 1,
+    "actions": 86,
+    "ms": 37405,
+    "usage": {
+      "sic_verify_coupled_route": 86
+    }
+  },
+  "pairs": [
+    {
+      "code": "DIM2",
+      "start": "3abac9d045ea87c8c26fbcd4c237d245e2adf9be963dc1637a12473be31baedd",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "only": {
+        "replay": {
+          "pushes": 5,
+          "pushOrder": "37e245f57554a5529e669baeb9245947656de10fb4d3acb132ef338e9cc7dfa7",
+          "mounts": []
+        },
+        "levels": 1,
+        "reason": "target_levels_completed",
+        "actions": 15,
+        "searches": 6,
+        "firstPlan": {
+          "cost": 12,
+          "expanded": 211,
+          "contacts": 6
+        },
+        "roleReceipts": 15,
+        "stance": 15,
+        "stops": 0,
+        "probes": 5,
+        "predictedPushes": 4,
+        "commandsHash": "a833a23f231ce160d145f978a67f130b7c68d82588e263dbc9a32b84bd37c75c"
+      },
+      "withdraw": {
+        "replay": {
+          "pushes": 4,
+          "pushOrder": "9df2da24957d43197e8b0ac295db18325edb59bddd2ce683b22066678fc1e5c6",
+          "mounts": []
+        },
+        "levels": 1,
+        "reason": "target_levels_completed",
+        "actions": 15,
+        "searches": 6,
+        "roleReceipts": 15,
+        "stance": 0,
+        "stops": 0,
+        "probes": 5,
+        "predictedPushes": 3,
+        "commandsHash": "1c92c01d49d1ea09f446fd7a6c1bcb9541f6527171a3b5fdfce24941f3948f12"
+      },
+      "divergence": {
+        "at": 7,
+        "before": "0dbe326cde7187b8b4ab7cead7688aeb3c084c11248ca405361288254044c0b6",
+        "choices": [
+          2,
+          1
+        ],
+        "effects": [
+          "c781f25b4eef8437863159caed5802551cf67cb4ed353d14e18ffd2eae3ec88f",
+          "aecfdcbad46356b2006621278e875072d0efba11432abfddcfd4a4b7e7a46205"
+        ]
+      },
+      "creditDelta": 0
+    },
+    {
+      "code": "DIM3",
+      "start": "4b4a35843f7f5ccbac727b256c52f04cad915bfc9cad01ac44cbdd2199999188",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "only": {
+        "replay": {
+          "pushes": 1,
+          "pushOrder": "b52d3aea3fb9f03c57a4ceefc2b463aece218e56eaec4a4787f4d388fd4a7976",
+          "mounts": [
+            3,
+            6,
+            11
+          ]
+        },
+        "levels": 1,
+        "reason": "target_levels_completed",
+        "actions": 15,
+        "searches": 5,
+        "firstPlan": {
+          "cost": 12,
+          "expanded": 422,
+          "contacts": 4
+        },
+        "roleReceipts": 15,
+        "stance": 15,
+        "stops": 0,
+        "probes": 4,
+        "predictedPushes": 1,
+        "commandsHash": "83c30992d35017caf7ef2740c292f84b43794ca2cc8b746733a09f96ab2495bf"
+      },
+      "withdraw": {
+        "replay": {
+          "pushes": 2,
+          "pushOrder": "7f722447267f8fc3b78fc7be33d0375aa6ed8dcb21dfa3165efe2618f95cc231",
+          "mounts": [
+            3,
+            8,
+            11
+          ]
+        },
+        "levels": 1,
+        "reason": "target_levels_completed",
+        "actions": 15,
+        "searches": 5,
+        "roleReceipts": 15,
+        "stance": 0,
+        "stops": 0,
+        "probes": 4,
+        "predictedPushes": 2,
+        "commandsHash": "99988011dc61be01318cdf0e5d8bdef9468debabd4633771523a1bf9ee2394d5"
+      },
+      "divergence": {
+        "at": 5,
+        "before": "0861916f3a8b8a093c080ace00ca01959286bd6bc4f13f2ffef7af07293c7dcd",
+        "choices": [
+          5,
+          2
+        ],
+        "effects": [
+          "d8d75ff4501b90e4b1be56519cac1676f86bc68a4f28fac8c035a7cf09d64afd",
+          "08341a9f6446761dcf0f8e8addde479ebf295a9874595fd864a0d1751c5c635b"
+        ]
+      },
+      "creditDelta": 0
+    },
+    {
+      "code": "DIM4",
+      "start": "6a945d67d4bd7b79dee0e95e65f95dccc68bf9e3872ce4f055308883955e42ec",
+      "budget": {
+        "actions": 99,
+        "activeTimeMs": 167000,
+        "source": "public-dispatch-replay-I2",
+        "timeBasis": "estimated_from_actions"
+      },
+      "active": {
+        "replay": {
+          "pushes": 24,
+          "pushOrder": "99392e33234431d3a25a57b9d7a60daeeb01ba168578f8459b5014121375b783",
+          "mounts": [
+            28,
+            41,
+            59,
+            85
+          ]
+        },
+        "levels": 1,
+        "reason": "target_levels_completed",
+        "actions": 86,
+        "searches": 5,
+        "firstPlan": {
+          "cost": 82,
+          "expanded": 8440,
+          "contacts": 26
+        },
+        "roleReceipts": 86,
+        "stance": 86,
+        "stops": 0,
+        "probes": 4,
+        "predictedPushes": 24,
+        "commandsHash": "6f6b20e1478e91c1a53979f2225056dec0aba948803f2f0acad994f52e21cb49"
+      },
+      "withdraw": {
+        "levels": 0,
+        "reason": "level_wall_time_budget",
+        "actions": 84,
+        "searches": 83,
+        "roleReceipts": 0,
+        "stance": 0,
+        "stops": 0,
+        "probes": 0,
+        "predictedPushes": 0,
+        "commandsHash": "7b118742cf38fec7e799c6e9fe495db4b6fcd262105ce1a3aeaaadb2ce8b8116"
+      },
+      "divergence": {
+        "at": 2,
+        "before": "70fd7e23f1474a571469f59064d0f8fdab1a4a4d81387a68bee5acfc4860c7fe",
+        "choices": [
+          2,
+          3
+        ],
+        "effects": [
+          "f8f5afd3b7917cf90ad063bdc2d3666873f158d4b7f95e1192283583854bf528",
+          "32d0de5b802de62b8b51b30b4c1bc4dc3f448d52efce6a431269d0ea4b562e0e"
+        ]
+      },
+      "creditDelta": 1
+    },
+    {
+      "code": "DIM4",
+      "start": "e0d64ed4cbe6f0f263ca97edf4c1792641d24b9e0e703298a96bd6974b719c52",
+      "budget": {
+        "actions": 99,
+        "activeTimeMs": 167000,
+        "source": "public-dispatch-replay-I2",
+        "timeBasis": "estimated_from_actions"
+      },
+      "active": {
+        "replay": {
+          "pushes": 24,
+          "pushOrder": "99392e33234431d3a25a57b9d7a60daeeb01ba168578f8459b5014121375b783",
+          "mounts": [
+            28,
+            41,
+            59,
+            85
+          ]
+        },
+        "levels": 1,
+        "reason": "target_levels_completed",
+        "actions": 86,
+        "searches": 5,
+        "firstPlan": {
+          "cost": 82,
+          "expanded": 8440,
+          "contacts": 26
+        },
+        "roleReceipts": 86,
+        "stance": 86,
+        "stops": 0,
+        "probes": 4,
+        "predictedPushes": 24,
+        "commandsHash": "6f6b20e1478e91c1a53979f2225056dec0aba948803f2f0acad994f52e21cb49"
+      },
+      "no-support": {
+        "levels": 0,
+        "reason": "level_wall_time_budget",
+        "actions": 41,
+        "searches": 41,
+        "roleReceipts": 0,
+        "stance": 0,
+        "stops": 0,
+        "probes": 0,
+        "predictedPushes": 0,
+        "commandsHash": "a85278dfde12b13dc7ef93f9e4dc85d9703d8fb761a7c8b113f5e1d74d387a6d"
+      },
+      "divergence": {
+        "at": 2,
+        "before": "8a9a3950dc3cbd9503483d974eca5a8875a50a785acb38f33d226e0d8eb0dbee",
+        "choices": [
+          2,
+          3
+        ],
+        "effects": [
+          "b5b56cc75e569057177a66f8fc8b02a5da39ac3aeaae54ffadb0f156c55f5ee8",
+          "144a652bb86afbb230515769f6b0697c1f0d2afcc7d41a683fabb666998497de"
+        ]
+      },
+      "creditDelta": 1
+    },
+    {
+      "code": "DIM5",
+      "start": "fc5888ffa44d71b0fb896143c9c62263029e0d745d2b45be9301890b87392f9c",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "active": {
+        "levels": 0,
+        "reason": "session_action_budget",
+        "actions": 80,
+        "searches": 0,
+        "roleReceipts": 0,
+        "stance": 0,
+        "stops": 0,
+        "probes": 0,
+        "predictedPushes": 0,
+        "commandsHash": "f7a4df3542bff2212f57890792203fc3855fc8e0044ed1ea5641c37a9a971b27"
+      },
+      "withdraw": {
+        "levels": 0,
+        "reason": "session_action_budget",
+        "actions": 80,
+        "searches": 0,
+        "roleReceipts": 0,
+        "stance": 0,
+        "stops": 0,
+        "probes": 0,
+        "predictedPushes": 0,
+        "commandsHash": "f7a4df3542bff2212f57890792203fc3855fc8e0044ed1ea5641c37a9a971b27"
+      },
+      "divergence": null,
+      "creditDelta": 0
+    },
+    {
+      "code": "DIM6",
+      "start": "102e89e0deaa731b1b001b84f55548af0f13af87a289e6a1b29704b1ff232015",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "active": {
+        "levels": 0,
+        "reason": "session_action_budget",
+        "actions": 80,
+        "searches": 0,
+        "roleReceipts": 0,
+        "stance": 0,
+        "stops": 0,
+        "probes": 0,
+        "predictedPushes": 0,
+        "commandsHash": "a341ef09ff651f6eb5e41080bc4ec988f360b96908ae203e8b6a63c97900cfb4"
+      },
+      "withdraw": {
+        "levels": 0,
+        "reason": "session_action_budget",
+        "actions": 80,
+        "searches": 0,
+        "roleReceipts": 0,
+        "stance": 0,
+        "stops": 0,
+        "probes": 0,
+        "predictedPushes": 0,
+        "commandsHash": "a341ef09ff651f6eb5e41080bc4ec988f360b96908ae203e8b6a63c97900cfb4"
+      },
+      "divergence": null,
+      "creditDelta": 0
+    }
+  ]
+}

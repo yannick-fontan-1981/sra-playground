@@ -1,6 +1,6 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**I0 — état des lieux effectué. I1 à I8 sont proposés.** Le résultat recherché est une décision utile, jouée, vérifiée et réutilisable dans une situation différente. La preuve de représentation des 443 contrats et les [mesures B271](../exhaustivite/base/suite/B271.md) restent des références pour la conception.
+**I0 effectué. [I1 et I2 mesurés sur la famille DIM](I1-I2.md). I3 à I8 restent proposés.** Le résultat recherché est une décision utile, jouée, vérifiée et réutilisable dans une situation différente. La preuve de représentation des 443 contrats et les [mesures B271](../exhaustivite/base/suite/B271.md) restent des références pour la conception.
 
 ## Ce qui existe réellement
 

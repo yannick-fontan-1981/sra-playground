@@ -1,0 +1,18 @@
+{
+  "frame": "462d10f5f34e18fb48ffde5bca8edbf64e0ca2348a1526a99d04dc31294745e0",
+  "legacyLimits": "gestures: 128, nodes: 78257, width: 1024",
+  "stanceLimits": "gestures: 128, nodes: 9216, width: 112",
+  "calls": {
+    "planSupports": {
+      "probes": 626056,
+      "steps": null
+    },
+    "planStances": {
+      "probes": 626052,
+      "steps": 80,
+      "cost": 82,
+      "expanded": 8440,
+      "contacts": 26
+    }
+  }
+}
