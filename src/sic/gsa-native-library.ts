@@ -3,7 +3,7 @@ import { stage } from './gsa-composition.ts';
 import type { Truth } from './algebra/inference.ts';
 import type { Relation } from './algebra/relations.ts';
 
-type Review = NonNullable<ReturnType<typeof algebra.alternatives.reviewAlternatives>>;
+export type Review = NonNullable<ReturnType<typeof algebra.alternatives.reviewAlternatives>>;
 const { row, select, project } = algebra.relations;
 const { quantify } = algebra.inference;
 
@@ -32,6 +32,7 @@ const outside = stage('V07', ({ review, refuted }: { review: Review; refuted: st
   refuted,
   outside: !review.compatible.length && !review.unknown.length,
 }));
+export const feedbackParts = { compare, ledger, negative, counterexamples, outside };
 export const feedback = compare.then(ledger).then(negative).then(counterexamples).then(outside);
 export const forecast = stage('L01', (args: Parameters<typeof algebra.alternatives.forecastAlternatives>) =>
   algebra.alternatives.forecastAlternatives(...args),

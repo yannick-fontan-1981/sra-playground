@@ -1,3 +1,4 @@
+import { routedFeedback, suggest, type Routing } from './gsa-native-router.ts';
 import { feedback, forecast as predictModels, prove, agreement } from './gsa-native-library.ts';
 import type { NativeObservation, NativeCommand } from '../logos-engine/v6-native-types.ts';
 import { observedCommandKey as key, observedCommandState as state } from './observed-command-frontier.ts';
@@ -6,8 +7,8 @@ import { forecastAlternatives, reviewAlternatives, type ForecastSet } from './al
 
 export type LoopMode = 'active' | 'observe' | 'off';
 type Effect = 'change' | 'still' | 'credit';
-type Sample = { after: string; effect: Effect; matched: boolean | null };
-type Context = { last: Sample; earlier?: Sample; exception?: string };
+type Sample = { destination?: string; after: string; effect: Effect; matched: boolean | null };
+type Context = { visits: number; last: Sample; earlier?: Sample; exception?: string };
 type Options = {
   source: string;
   status: 'insufficient' | 'conflict' | 'budget' | 'no-peer' | 'contrast';
@@ -18,6 +19,7 @@ type Options = {
   peer?: string;
   score?: number;
   fallback?: boolean;
+  route?: ReturnType<typeof suggest>;
 };
 type Pending = {
   forecast: ForecastSet;
@@ -40,7 +42,9 @@ export class GsaActionLoop {
   private pending?: Pending;
 
   private readonly composed: boolean;
-  constructor(mode: Exclude<LoopMode, 'off'>, composed = true) {
+  private readonly routing: Routing;
+  constructor(mode: Exclude<LoopMode, 'off'>, composed = true, routing: Routing = 'active') {
+    this.routing = composed ? routing : 'off';
     this.composed = composed;
     this.mode = mode;
   }
@@ -155,7 +159,17 @@ export class GsaActionLoop {
         peer: key(best.x),
         score: best.score,
       };
-      return this.mode === 'active' ? ranked.map((r) => r.x) : inputs;
+      const peersByRank = ranked.map((r) => r.x);
+      if (this.routing !== 'off') {
+        const route = suggest(peersByRank, local);
+        if (route) {
+          this.choice.route = route;
+          if (this.mode === 'active' && this.routing === 'active') {
+            return peersByRank.filter((x) => !route.held.includes(key(x)));
+          }
+        }
+      }
+      return this.mode === 'active' ? peersByRank : inputs;
     }
     return inputs;
   }
@@ -217,22 +231,27 @@ export class GsaActionLoop {
       after: after.observation_ref,
       value: effect,
     };
-    const review = this.composed
-      ? feedback.run([p.forecast, receipt])
-      : reviewAlternatives(p.forecast, receipt);
+    const routed = this.routing !== 'off' ? routedFeedback([p.forecast, receipt]) : undefined;
+    const review =
+      this.routing !== 'off'
+        ? routed?.review
+        : this.composed
+          ? feedback.run([p.forecast, receipt])
+          : reviewAlternatives(p.forecast, receipt);
     if (!review) return;
-    const sample = { after: after.observation_ref, effect, matched };
+    const sample = { after: after.observation_ref, destination: state(after), effect, matched };
     const local = this.contexts.get(source) ?? new Map<string, Context>(),
       c = local.get(input);
     // A successful waiting step or any visible effect defeats the stall rule.
     const exception = review.refuted.includes('inertia') || matched === true ? sample.after : c?.exception;
     if (before.level_epoch === after.level_epoch && effect !== 'credit') {
-      local.set(input, { last: sample, earlier: c?.last, exception });
+      local.set(input, { visits: (c?.visits ?? 0) + 1, last: sample, earlier: c?.last, exception });
       this.contexts.set(source, local);
       this.recent.set(input, sample);
     }
     return {
       mode: this.mode,
+      ...(routed ? { route: routed.steps } : {}),
       source: before.observation_ref,
       after: sample.after,
       ticket,

@@ -37,6 +37,7 @@ const modules = readdirSync('src/sic/algebra')
   .sort();
 assert.equal(modules.length, 57);
 const [arm, key, root, limit = 'auto', remove] = process.argv.slice(2);
+const i3b = process.env.GSA_ROUTING === '1';
 const i3 = process.env.GSA_I3 === '1';
 const i2 = ['active', 'observe', 'off', 'plan-i2'].includes(arm) || (i3 && arm === 'base');
 const durations = i2
@@ -63,7 +64,12 @@ if (i2 && arm === 'plan-i2') {
   console.log(
     JSON.stringify(
       batches.flatMap((b) =>
-        (i3 ? ['active', 'observe', 'off', 'base'] : ['active', 'observe', 'off']).map((arm) => ({
+        (i3b
+          ? ['active', 'observe', 'base']
+          : i3
+            ? ['active', 'observe', 'off', 'base']
+            : ['active', 'observe', 'off']
+        ).map((arm) => ({
           id: b.id,
           arm,
         })),

@@ -16,6 +16,7 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
     serial = 0;
   const count = (object, key) => (object[key] = (object[key] ?? 0) + 1);
   const arm = process.env.I1_ARM;
+  const i3b = process.env.GSA_ROUTING === '1';
   const i3 = process.env.GSA_I3 === '1';
   const i2 = ['active', 'observe', 'off', 'base'].includes(arm);
   const plain = arm === 'plain' || i2;
@@ -209,7 +210,7 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
           s = s.replace(
             anchor,
             'createNativeV6Runtime({common,strategy},{recovery,gsaMode:' +
-              JSON.stringify(arm === 'base' ? 'active' : arm) +
+              JSON.stringify(i3b || arm === 'base' ? 'active' : arm) +
               '})',
           );
         }
@@ -217,7 +218,12 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
       }
       if (i2 && arm !== 'off' && url.endsWith('/gsa-action-loop.ts')) {
         let s = String(result.source);
-        if (arm === 'base') {
+        if (i3b) {
+          const flag = "routing: Routing = 'active'";
+          if (s.split(flag).length !== 2) throw Error(flag);
+          const mode = arm === 'base' ? 'off' : arm === 'observe' ? 'shadow' : 'active';
+          s = s.replace(flag, "routing: Routing = '" + mode + "'");
+        } else if (arm === 'base') {
           const flag = 'composed = true';
           if (s.split(flag).length !== 2) throw Error(flag);
           s = s.replace(flag, 'composed = false');

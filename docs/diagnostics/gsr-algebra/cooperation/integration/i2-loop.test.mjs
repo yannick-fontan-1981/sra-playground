@@ -153,7 +153,7 @@ test('I3 distinguishes a repeated response from a single positive sample without
   const [blocked, single, confirmed] = [dir(1), dir(2), point(11)];
   const candidates = [blocked, single, confirmed];
   for (const composed of [false, true]) {
-    const l = new GsaActionLoop('active', composed);
+    const l = new GsaActionLoop('active', composed, 'off');
     l.propose(obs(0), candidates, 0, []);
     for (const [i, cmd] of [single, confirmed, confirmed, blocked, blocked].entries()) {
       step(l, i, cmd, obs(2 * i), obs(2 * i + 1, i < 3 ? 'other' : 'grid'));
@@ -164,5 +164,34 @@ test('I3 distinguishes a repeated response from a single positive sample without
     const receipt = step(l, 5, options[0], obs(10), obs(11, 'other'));
     assert.equal(receipt.choice.score, composed ? 3 : 2);
     assert.equal(receipt.choice.expected, 'change');
+  }
+});
+
+test('Route a repeated transition only against an observed alternative in the same context', () => {
+  const [blocked, rare, frequent] = [dir(1), dir(2), point(11)];
+  const candidates = [blocked, rare, frequent];
+  for (const variant of ['off', 'shadow', 'active', 'different', 'protected', 'reset']) {
+    const l = new GsaActionLoop('active', true, ['off', 'shadow'].includes(variant) ? variant : 'active');
+    l.propose(obs(0), candidates, 0, []);
+    for (const [i, cmd] of [rare, frequent, frequent, blocked, blocked].entries()) {
+      step(
+        l,
+        i,
+        cmd,
+        obs(2 * i),
+        obs(2 * i + 1, i > 2 ? 'grid' : i === 1 && variant === 'different' ? 'diverged' : 'elsewhere'),
+        variant === 'protected' && i === 1 ? true : null,
+      );
+    }
+    assert.equal(l.propose(obs(10), candidates, 0, [blocked, rare]), candidates);
+    const options = l.propose(obs(10), candidates, variant === 'reset' ? 1 : 0, [blocked]);
+    assert.deepEqual(
+      options,
+      variant === 'active' ? [rare] : variant === 'reset' ? candidates : [frequent, rare],
+    );
+    const r = step(l, 5, options[0], obs(10), obs(11, 'other'));
+    assert.equal(!!r.choice.route, ['shadow', 'active'].includes(variant));
+    if (r.choice.route) assert.deepEqual(r.choice.route.steps, ['D05', 'G02', 'S03']);
+    if (variant !== 'off') assert.equal(r.route.includes('S02'), variant !== 'reset');
   }
 });
