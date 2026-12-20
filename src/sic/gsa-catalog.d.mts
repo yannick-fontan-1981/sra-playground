@@ -5,3 +5,8 @@ export function requiredRelations(id: string): Record<string, number>;
 export const machinePrograms: Readonly<Record<string, unknown>>;
 export const routing: ReturnType<typeof import('./gsa-catalog-router.ts').catalogRouter>;
 export function observationStream(): ReturnType<typeof import('./gsa-stream.ts').stream>;
+export function evidenceRouter(): ReturnType<typeof import('./gsa-evidence.ts').evidence>;
+export { shapeOf, shapeIndex, learnedDispatch } from './gsa-shapes.ts';
+export { principle, preserve, alternative } from './gsa-principles.ts';
+export { monitor } from './gsa-principle-review.ts';
+export { recall, conflict, protocol } from './gsa-transfer.ts';

@@ -1,0 +1,1482 @@
+{
+  "sha256": "53a5b107ad135b3dd482d4be9289955d0d92c7fc6dff992c1a4b2bfccd33b03b",
+  "summary": {
+    "capabilities": 443,
+    "shared": 163,
+    "methods": 293,
+    "formulas": 47,
+    "modules": 57,
+    "judges": 122,
+    "unitTests": 235,
+    "libraryTests": 11,
+    "ledgerTests": 21
+  },
+  "judges": [
+    "controle-actes-ga04",
+    "controle-agenda-ga06",
+    "controle-analogies-gi01",
+    "controle-analyse-ga02",
+    "controle-applications-ga03",
+    "controle-apprentissage-traces",
+    "controle-arbitrage-ga10",
+    "controle-archives",
+    "controle-arret-ga03",
+    "controle-audit-ga01",
+    "controle-audit-gi03",
+    "controle-base-ga03",
+    "controle-bornage-ga02",
+    "controle-bornes-ga02",
+    "controle-canaux-ga09",
+    "controle-capteurs-ga05",
+    "controle-cardinalites-ga03",
+    "controle-cellules-ga03",
+    "controle-chemins-gi02",
+    "controle-citation-gi07",
+    "controle-clauses-ga03",
+    "controle-collectif-ga01",
+    "controle-comptes-ga01",
+    "controle-contraintes-ga01",
+    "controle-contraintes-gi04",
+    "controle-contrastes-ga08",
+    "controle-contributions-ga01",
+    "controle-conversions",
+    "controle-correspondances-gi01",
+    "controle-courbure-ga02",
+    "controle-decisions-ga06",
+    "controle-definitions-ga01",
+    "controle-deformations-ga02",
+    "controle-dependances-ga07",
+    "controle-dialogue-ga04",
+    "controle-dualite-ga02",
+    "controle-dynamique-ga02",
+    "controle-enquetes-ga08",
+    "controle-epreuves-gi01",
+    "controle-equations-ga01",
+    "controle-essais-gi06",
+    "controle-evenements-ga01",
+    "controle-experiences-ga11",
+    "controle-expressivite-gi08",
+    "controle-fixes-gi02",
+    "controle-flux-ga05",
+    "controle-fractions-ga03",
+    "controle-gardes-gi04",
+    "controle-horloges-ga01",
+    "controle-incertitude-ga02",
+    "controle-indices-ga05",
+    "controle-induction-ga03",
+    "controle-induction-gi08",
+    "controle-information-ga01",
+    "controle-integrales-ga02",
+    "controle-interfaces-gi01",
+    "controle-langages-gi04",
+    "controle-lectures-ga04",
+    "controle-limites-ga02",
+    "controle-limites-ga03",
+    "controle-logique-gi01",
+    "controle-lois-ga01",
+    "controle-lois-ga03",
+    "controle-lois-ga07",
+    "controle-machines-gi02",
+    "controle-marginales-ga01",
+    "controle-markov-ga02",
+    "controle-memoire-gi03",
+    "controle-methodes-ga03",
+    "controle-modeles-ga01",
+    "controle-modeles-gi03",
+    "controle-mondes-gi01",
+    "controle-motifs-gi06",
+    "controle-necessite-ga03",
+    "controle-noyau-ga03",
+    "controle-objectifs-ga01",
+    "controle-opinions-ga02",
+    "controle-ordres-gi01",
+    "controle-permanence-gi01",
+    "controle-perspective-gi06",
+    "controle-phases-ga02",
+    "controle-plans-ga03",
+    "controle-politiques-gi01",
+    "controle-portee-gi07",
+    "controle-preuves-gi05",
+    "controle-procedures-ga08",
+    "controle-processus-ga01",
+    "controle-quantification-ga04",
+    "controle-quotients-gi01",
+    "controle-racines-ga02",
+    "controle-recherche-ga06",
+    "controle-recollement-ga03",
+    "controle-regions-ga02",
+    "controle-regles-gi02",
+    "controle-relevements-ga01",
+    "controle-reperes-ga01",
+    "controle-repliques-ga03",
+    "controle-reseau-temps-ga03",
+    "controle-reseaux-ga03",
+    "controle-retraits-plans",
+    "controle-revision-ga01",
+    "controle-revision-gi05",
+    "controle-risque-ga01",
+    "controle-roles-ga07",
+    "controle-rosser-ga03",
+    "controle-routage-ga06",
+    "controle-scrutins-ga01",
+    "controle-segments-ga01",
+    "controle-sources-gi05",
+    "controle-strategies-ga01",
+    "controle-structures-ga02",
+    "controle-synthese-gi04",
+    "controle-tables-ga01",
+    "controle-tables-gi01",
+    "controle-temps-gi02",
+    "controle-termes",
+    "controle-termes-traces",
+    "controle-trajectoires-ga02",
+    "controle-trajectoires-gi01",
+    "controle-types-ga03",
+    "controle-unification-gi07",
+    "controle-vision-ga05"
+  ],
+  "modules": {
+    "alternatives": [
+      "forecastAlternatives",
+      "reviewAlternatives"
+    ],
+    "analogy": [
+      "abstractEpisode",
+      "combine",
+      "encode",
+      "groups",
+      "probeByAnalogy",
+      "relationalMemory",
+      "role"
+    ],
+    "applicability": [
+      "applyApplicability",
+      "guards",
+      "learnApplicability",
+      "matches",
+      "unanimous"
+    ],
+    "behavior": [
+      "close",
+      "counterexample",
+      "discoverBehavior",
+      "halt",
+      "key",
+      "metrics",
+      "observe",
+      "row",
+      "separate",
+      "simulate",
+      "spend"
+    ],
+    "binary": [
+      "solveParity"
+    ],
+    "case-plan": [
+      "ground",
+      "key",
+      "observed",
+      "rememberChanges",
+      "symbol"
+    ],
+    "causal-contribution": [
+      "agenda",
+      "contributions",
+      "jointObjective",
+      "prefer"
+    ],
+    "causal-model": [
+      "accepts",
+      "worlds"
+    ],
+    "coherence-operations": [
+      "coherenceOperations",
+      "instantiate"
+    ],
+    "conditions": [
+      "accessConditions.effects",
+      "induce",
+      "predict"
+    ],
+    "contact-fields": [
+      "contactFields"
+    ],
+    "context": [
+      "linkContext",
+      "seen",
+      "temporalFields"
+    ],
+    "contingent": [
+      "contingentPlan",
+      "search"
+    ],
+    "continuation": [
+      "proposeContinuation",
+      "validateContinuation"
+    ],
+    "contrasts": [
+      "compare",
+      "contrasts",
+      "recordTrial",
+      "restrict"
+    ],
+    "decomposition": [
+      "decompose",
+      "expand",
+      "goal",
+      "holds",
+      "interchangeable",
+      "key",
+      "rank",
+      "visible"
+    ],
+    "discovery": [
+      "assess",
+      "choices",
+      "diversity",
+      "effects",
+      "forecast",
+      "infer",
+      "investigate",
+      "key",
+      "project",
+      "solveChallenge",
+      "verifiedTrial"
+    ],
+    "displacement": [
+      "inferDisplacement",
+      "observeContinuation",
+      "projectDisplacement",
+      "recallContinuation",
+      "sameImage",
+      "slide"
+    ],
+    "episodes": [
+      "episodes",
+      "keys",
+      "matches",
+      "prefix"
+    ],
+    "event-clocks": [
+      "achieved",
+      "advanceClock",
+      "available",
+      "inferClocks",
+      "key",
+      "names",
+      "observePulse",
+      "planPulse",
+      "predictPulse",
+      "project",
+      "report",
+      "ticks",
+      "transition"
+    ],
+    "exact": [
+      "at",
+      "certifySum",
+      "crossing",
+      "difference",
+      "divide",
+      "grade",
+      "minus",
+      "normal",
+      "plus",
+      "quotient",
+      "ratio",
+      "simplifyRatio",
+      "times",
+      "valueAt"
+    ],
+    "exceptions": [
+      "decide",
+      "learnExceptions",
+      "selectProcedure"
+    ],
+    "experiment": [
+      "chooseExperiment",
+      "projectConditions",
+      "reviewExperiment"
+    ],
+    "factoring": [
+      "factorHistories",
+      "local",
+      "predict"
+    ],
+    "field-memory": [
+      "forecast",
+      "learnField",
+      "predict",
+      "sampleField"
+    ],
+    "finite": [
+      "assign",
+      "check",
+      "diagnoseConstraints",
+      "distinct",
+      "modelsOf",
+      "product",
+      "search",
+      "spend",
+      "weight"
+    ],
+    "formula": [
+      "atom",
+      "conjunction",
+      "disjunction",
+      "evaluateFormula",
+      "group",
+      "parseFormula",
+      "take"
+    ],
+    "goal-continuations": [
+      "goalContinuation",
+      "missing",
+      "options"
+    ],
+    "grid-permanence": [
+      "begin",
+      "centre",
+      "compatible",
+      "detail",
+      "discontinuous",
+      "focus",
+      "gridPermanence",
+      "length",
+      "link",
+      "local",
+      "locate",
+      "motionExamples",
+      "reset"
+    ],
+    "grid-tracking": [
+      "contains",
+      "dx",
+      "dy",
+      "focus",
+      "forcedPairs",
+      "gridTracking",
+      "groups",
+      "locate",
+      "marked",
+      "reset"
+    ],
+    "hidden-states": [
+      "advanceBelief"
+    ],
+    "induction": [
+      "accepts",
+      "deficits",
+      "edge",
+      "inferObjectives",
+      "learnReachability"
+    ],
+    "inference": [
+      "add",
+      "all",
+      "bounded",
+      "database",
+      "fact",
+      "infer",
+      "matches",
+      "no",
+      "quantify",
+      "read",
+      "signature",
+      "strata",
+      "subset",
+      "supports",
+      "truth",
+      "unique",
+      "validate",
+      "variables",
+      "witnesses",
+      "yes"
+    ],
+    "inquiry": [
+      "accept",
+      "achieved",
+      "available",
+      "distinguish",
+      "inquire",
+      "key",
+      "legal",
+      "project"
+    ],
+    "method-effect": [
+      "arm",
+      "avg",
+      "credit",
+      "mean",
+      "methodEffects",
+      "sign"
+    ],
+    "method-memory": [
+      "methodMemory"
+    ],
+    "order-memory": [
+      "chooseOrder",
+      "compareEffects",
+      "evidence",
+      "key",
+      "lookup",
+      "orderMemory",
+      "shape"
+    ],
+    "parts": [
+      "ancestry",
+      "convert",
+      "owners"
+    ],
+    "perspective": [
+      "believes",
+      "key",
+      "strategies",
+      "updateViews"
+    ],
+    "placement-recall": [
+      "placementFacts",
+      "placementRecall",
+      "prefersAssignment",
+      "structured"
+    ],
+    "point-procedures": [
+      "applyPoints",
+      "checkPoints",
+      "coefficients",
+      "evaluate",
+      "learnPoints",
+      "trees"
+    ],
+    "precedence": [
+      "precedence"
+    ],
+    "procedures": [
+      "forecastPlan",
+      "runForecast"
+    ],
+    "regression": [
+      "backwardPlan",
+      "regress"
+    ],
+    "relational-concept": [
+      "agrees",
+      "inventRelation",
+      "relations"
+    ],
+    "relations": [
+      "checkBudget",
+      "columns",
+      "distinct",
+      "groupBy",
+      "join",
+      "project",
+      "row",
+      "select"
+    ],
+    "residual": [
+      "arrival",
+      "directed",
+      "fires",
+      "learnResidual",
+      "matches",
+      "offsets",
+      "patches",
+      "plus",
+      "position",
+      "predict",
+      "same",
+      "shifted",
+      "signature"
+    ],
+    "revision": [
+      "arbitrate",
+      "revise"
+    ],
+    "risk": [
+      "condition",
+      "dot",
+      "mean",
+      "repeatTest",
+      "risk",
+      "scorePredictions",
+      "sum",
+      "valid"
+    ],
+    "schema-recall": [
+      "premises",
+      "schemaRecall"
+    ],
+    "sequence": [
+      "achieved",
+      "after",
+      "agrees",
+      "assessSequence",
+      "available",
+      "key",
+      "measure",
+      "nextExperiment",
+      "possible",
+      "project"
+    ],
+    "terms": [
+      "bind",
+      "fields",
+      "instantiate",
+      "scalar",
+      "variableName"
+    ],
+    "theory": [
+      "byCases",
+      "common",
+      "conflicts",
+      "revise",
+      "union",
+      "variant"
+    ],
+    "timeline": [
+      "and",
+      "due",
+      "holds",
+      "monitor",
+      "or",
+      "relativeTime"
+    ],
+    "transition": [
+      "projectTransition",
+      "session"
+    ],
+    "transitions": [
+      "compareState",
+      "compose",
+      "finish",
+      "reviewStep"
+    ],
+    "verified-choice": [
+      "achieved",
+      "add",
+      "available",
+      "key",
+      "nextComparison",
+      "planComparison",
+      "project",
+      "read",
+      "score",
+      "verifiedChoice"
+    ]
+  },
+  "hits": {
+    "actes-ga04.acts": [
+      "controle-actes-ga04"
+    ],
+    "agenda-ga06.recallCost": [
+      "controle-agenda-ga06"
+    ],
+    "agenda-ga06.review": [
+      "controle-agenda-ga06"
+    ],
+    "agenda-ga06.schedule": [
+      "controle-agenda-ga06"
+    ],
+    "memoire-gi03.view": [
+      "controle-agenda-ga06",
+      "controle-analogies-gi01",
+      "controle-audit-ga01",
+      "controle-audit-gi03",
+      "controle-capteurs-ga05",
+      "controle-contributions-ga01",
+      "controle-dependances-ga07",
+      "controle-essais-gi06",
+      "controle-flux-ga05",
+      "controle-incertitude-ga02",
+      "controle-indices-ga05",
+      "controle-lois-ga07",
+      "controle-memoire-gi03",
+      "controle-modeles-ga01",
+      "controle-modeles-gi03",
+      "controle-motifs-gi06",
+      "controle-perspective-gi06",
+      "controle-preuves-gi05",
+      "controle-revision-gi05",
+      "controle-sources-gi05",
+      "controle-vision-ga05"
+    ],
+    "analogies-gi01.instantiate": [
+      "controle-analogies-gi01"
+    ],
+    "analogies-gi01.structure": [
+      "controle-analogies-gi01"
+    ],
+    "analyse-ga02.local": [
+      "controle-analyse-ga02"
+    ],
+    "analyse-ga02.quadrature": [
+      "controle-analyse-ga02"
+    ],
+    "analyse-ga02.sensitivity": [
+      "controle-analyse-ga02"
+    ],
+    "applications-ga03.adjunction": [
+      "controle-applications-ga03"
+    ],
+    "applications-ga03.homomorphism": [
+      "controle-applications-ga03",
+      "controle-base-ga03"
+    ],
+    "applications-ga03.lists": [
+      "controle-applications-ga03"
+    ],
+    "applications-ga03.pullback": [
+      "controle-applications-ga03",
+      "controle-base-ga03"
+    ],
+    "apprentissage-traces.memories": [
+      "controle-apprentissage-traces"
+    ],
+    "apprentissage-traces.periods": [
+      "controle-apprentissage-traces"
+    ],
+    "apprentissage-traces.strategies": [
+      "controle-apprentissage-traces"
+    ],
+    "regles-gi02.consequences": [
+      "controle-apprentissage-traces",
+      "controle-regles-gi02"
+    ],
+    "arbitrage-ga10.priorities": [
+      "controle-arbitrage-ga10"
+    ],
+    "arbitrage-ga10.standardize": [
+      "controle-arbitrage-ga10"
+    ],
+    "clotures.distributed": [
+      "controle-archives"
+    ],
+    "fenetres-archive.contexts": [
+      "controle-archives"
+    ],
+    "paires-archive.pairs": [
+      "controle-archives"
+    ],
+    "arret-ga03.optional": [
+      "controle-arret-ga03"
+    ],
+    "audit-ga01.coverage": [
+      "controle-audit-ga01"
+    ],
+    "audit-ga01.reliability": [
+      "controle-audit-ga01"
+    ],
+    "audit-gi03.audit": [
+      "controle-audit-gi03"
+    ],
+    "recollement-ga03.gluing": [
+      "controle-base-ga03",
+      "controle-recollement-ga03"
+    ],
+    "bornage-ga02.heuristic": [
+      "controle-bornage-ga02"
+    ],
+    "bornage-ga02.interrogation": [
+      "controle-bornage-ga02"
+    ],
+    "bornes-ga02.budget": [
+      "controle-bornes-ga02"
+    ],
+    "bornes-ga02.interval": [
+      "controle-bornes-ga02"
+    ],
+    "conservation-ga02.inspect": [
+      "controle-bornes-ga02"
+    ],
+    "conservation-ga02.shortage": [
+      "controle-bornes-ga02"
+    ],
+    "rationnels-ga02.exact": [
+      "controle-bornes-ga02",
+      "controle-fractions-ga03"
+    ],
+    "rationnels-ga02.outward": [
+      "controle-bornes-ga02"
+    ],
+    "canaux-ga09.interpret": [
+      "controle-canaux-ga09"
+    ],
+    "canaux-ga09.observe": [
+      "controle-canaux-ga09"
+    ],
+    "capteurs-ga05.design": [
+      "controle-capteurs-ga05"
+    ],
+    "capteurs-ga05.discover": [
+      "controle-capteurs-ga05"
+    ],
+    "cardinalites-ga03.endomorphism": [
+      "controle-cardinalites-ga03"
+    ],
+    "cardinalites-ga03.spectra": [
+      "controle-cardinalites-ga03"
+    ],
+    "cardinalites-ga03.successorAt": [
+      "controle-cardinalites-ga03"
+    ],
+    "cellules-ga03.topology": [
+      "controle-cellules-ga03"
+    ],
+    "corps-ga02.field": [
+      "controle-cellules-ga03"
+    ],
+    "chemins-gi02.graphProof": [
+      "controle-chemins-gi02"
+    ],
+    "chemins-gi02.gridProof": [
+      "controle-chemins-gi02"
+    ],
+    "chemins-gi02.temporalProof": [
+      "controle-chemins-gi02"
+    ],
+    "citation-gi07.reify": [
+      "controle-citation-gi07"
+    ],
+    "citations.forget": [
+      "controle-citation-gi07"
+    ],
+    "clauses-ga03.reason": [
+      "controle-clauses-ga03"
+    ],
+    "clauses-ga03.synthesize": [
+      "controle-clauses-ga03"
+    ],
+    "contrats-ga03.extensions": [
+      "controle-clauses-ga03"
+    ],
+    "contrats-ga03.pipeline": [
+      "controle-clauses-ga03"
+    ],
+    "collectif-ga01.diffusion": [
+      "controle-collectif-ga01"
+    ],
+    "collectif-ga01.marginal": [
+      "controle-collectif-ga01"
+    ],
+    "comptes-ga01.election": [
+      "controle-comptes-ga01"
+    ],
+    "comptes-ga01.groups": [
+      "controle-comptes-ga01"
+    ],
+    "residus-ga01.residues": [
+      "controle-comptes-ga01"
+    ],
+    "contraintes-ga01.enumerate": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-ga01.flow": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-ga01.maximum": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-ga01.relax": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-ga01.schedule": [
+      "controle-contraintes-ga01"
+    ],
+    "contraintes-gi04.assign": [
+      "controle-contraintes-gi04"
+    ],
+    "contraintes-gi04.cancellation": [
+      "controle-contraintes-gi04"
+    ],
+    "contraintes-gi04.interpolate": [
+      "controle-contraintes-gi04"
+    ],
+    "contraintes-gi04.victory": [
+      "controle-contraintes-gi04"
+    ],
+    "contrastes-ga08.contrast": [
+      "controle-contrastes-ga08"
+    ],
+    "contrastes-ga08.factorial": [
+      "controle-contrastes-ga08"
+    ],
+    "contributions-ga01.contributions": [
+      "controle-contributions-ga01"
+    ],
+    "limites-ga03.diagonal": [
+      "controle-conversions",
+      "controle-limites-ga03"
+    ],
+    "limites-ga03.lamp": [
+      "controle-conversions",
+      "controle-limites-ga03"
+    ],
+    "correspondances-gi01.match": [
+      "controle-correspondances-gi01"
+    ],
+    "correspondances-gi01.stable": [
+      "controle-correspondances-gi01"
+    ],
+    "courbure-ga02.geodesic": [
+      "controle-courbure-ga02"
+    ],
+    "courbure-ga02.triangle": [
+      "controle-courbure-ga02"
+    ],
+    "decisions-ga06.decide": [
+      "controle-decisions-ga06"
+    ],
+    "definitions-ga01.definitions": [
+      "controle-definitions-ga01"
+    ],
+    "deformations-ga02.covering": [
+      "controle-deformations-ga02"
+    ],
+    "deformations-ga02.principal": [
+      "controle-deformations-ga02"
+    ],
+    "dependances-ga07.inventRelation": [
+      "controle-dependances-ga07"
+    ],
+    "dialogue-ga04.dialogue": [
+      "controle-dialogue-ga04"
+    ],
+    "combinaison-ga02.mixed": [
+      "controle-dualite-ga02"
+    ],
+    "dualite-ga02.linearProgram": [
+      "controle-dualite-ga02"
+    ],
+    "dynamique-ga02.autonomous": [
+      "controle-dynamique-ga02"
+    ],
+    "dynamique-ga02.relaxation": [
+      "controle-dynamique-ga02"
+    ],
+    "enquetes-ga08.investigate": [
+      "controle-enquetes-ga08"
+    ],
+    "enquetes-ga08.learn": [
+      "controle-enquetes-ga08"
+    ],
+    "epreuves-gi01.experiments": [
+      "controle-epreuves-gi01"
+    ],
+    "epreuves-gi01.reduce": [
+      "controle-epreuves-gi01"
+    ],
+    "equations-ga01.dimensions": [
+      "controle-equations-ga01"
+    ],
+    "equations-ga01.recurrence": [
+      "controle-equations-ga01"
+    ],
+    "variations-ga01.variations": [
+      "controle-equations-ga01"
+    ],
+    "essais-gi06.generalize": [
+      "controle-essais-gi06"
+    ],
+    "essais-gi06.transferAudit": [
+      "controle-essais-gi06"
+    ],
+    "motifs-gi06.library": [
+      "controle-essais-gi06"
+    ],
+    "plan-gi06.prepare": [
+      "controle-essais-gi06",
+      "controle-motifs-gi06",
+      "controle-perspective-gi06"
+    ],
+    "evenements-ga01.events": [
+      "controle-evenements-ga01"
+    ],
+    "evenements-ga01.independent": [
+      "controle-evenements-ga01"
+    ],
+    "experiences-ga11.explore": [
+      "controle-experiences-ga11"
+    ],
+    "experiences-ga11.repeat": [
+      "controle-experiences-ga11"
+    ],
+    "expressivite-gi08.expressive": [
+      "controle-expressivite-gi08"
+    ],
+    "domaines-gi02.cascade": [
+      "controle-fixes-gi02"
+    ],
+    "domaines-gi02.inherit": [
+      "controle-fixes-gi02"
+    ],
+    "domaines-gi02.propagate": [
+      "controle-fixes-gi02"
+    ],
+    "domaines-gi02.reduceProduct": [
+      "controle-fixes-gi02"
+    ],
+    "fixes-gi02.fixed": [
+      "controle-fixes-gi02"
+    ],
+    "fixes-gi02.grounded": [
+      "controle-fixes-gi02"
+    ],
+    "flux-ga05.audit": [
+      "controle-flux-ga05"
+    ],
+    "flux-ga05.guard": [
+      "controle-flux-ga05"
+    ],
+    "flux-ga05.roll": [
+      "controle-flux-ga05"
+    ],
+    "fractions-ga03.rational": [
+      "controle-fractions-ga03"
+    ],
+    "gardes-gi04.action": [
+      "controle-gardes-gi04"
+    ],
+    "gardes-gi04.procedures": [
+      "controle-gardes-gi04"
+    ],
+    "gardes-gi04.relations": [
+      "controle-gardes-gi04"
+    ],
+    "gardes-gi04.rule": [
+      "controle-gardes-gi04"
+    ],
+    "gardes-gi04.symptoms": [
+      "controle-gardes-gi04"
+    ],
+    "horloges-ga01.infer": [
+      "controle-horloges-ga01"
+    ],
+    "horloges-ga01.receive": [
+      "controle-horloges-ga01"
+    ],
+    "horloges-ga01.synchronize": [
+      "controle-horloges-ga01"
+    ],
+    "incertitude-ga02.recallRisk": [
+      "controle-incertitude-ga02"
+    ],
+    "incertitude-ga02.recover": [
+      "controle-incertitude-ga02"
+    ],
+    "incertitude-ga02.robust": [
+      "controle-incertitude-ga02"
+    ],
+    "indices-ga05.compare": [
+      "controle-indices-ga05"
+    ],
+    "indices-ga05.legend": [
+      "controle-indices-ga05"
+    ],
+    "indices-ga05.roles": [
+      "controle-indices-ga05"
+    ],
+    "induction-ga03.experiments": [
+      "controle-induction-ga03",
+      "controle-machines-gi02"
+    ],
+    "induction-ga03.induction": [
+      "controle-induction-ga03"
+    ],
+    "induction-ga03.verifyCut": [
+      "controle-induction-ga03"
+    ],
+    "induction-gi08.learn": [
+      "controle-induction-gi08"
+    ],
+    "information-ga01.information": [
+      "controle-information-ga01"
+    ],
+    "integrales-ga02.exchange": [
+      "controle-integrales-ga02"
+    ],
+    "integrales-ga02.variation": [
+      "controle-integrales-ga02"
+    ],
+    "interfaces-gi01.coherence": [
+      "controle-interfaces-gi01"
+    ],
+    "interfaces-gi01.granularity": [
+      "controle-interfaces-gi01"
+    ],
+    "interfaces-gi01.hom": [
+      "controle-interfaces-gi01"
+    ],
+    "langages-gi04.grammars": [
+      "controle-langages-gi04"
+    ],
+    "langages-gi04.refine": [
+      "controle-langages-gi04"
+    ],
+    "langages-gi04.widen": [
+      "controle-langages-gi04"
+    ],
+    "alternatives-ga04.alternatives": [
+      "controle-lectures-ga04"
+    ],
+    "lectures-ga04.interpret": [
+      "controle-lectures-ga04"
+    ],
+    "modalites-ga04.transfer": [
+      "controle-lectures-ga04"
+    ],
+    "extinction-ga02.extinction": [
+      "controle-limites-ga02"
+    ],
+    "limites-ga02.modes": [
+      "controle-limites-ga02"
+    ],
+    "limites-ga02.stopping": [
+      "controle-limites-ga02"
+    ],
+    "limites-ga02.tail": [
+      "controle-limites-ga02"
+    ],
+    "limites-ga03.finiteLamp": [
+      "controle-limites-ga03"
+    ],
+    "logique-gi01.abduce": [
+      "controle-logique-gi01"
+    ],
+    "logique-gi01.diagnose": [
+      "controle-logique-gi01"
+    ],
+    "logique-gi01.extensions": [
+      "controle-logique-gi01"
+    ],
+    "logique-gi01.solve": [
+      "controle-logique-gi01"
+    ],
+    "lois-ga01.bayes": [
+      "controle-lois-ga01"
+    ],
+    "lois-ga01.repetitions": [
+      "controle-lois-ga01"
+    ],
+    "lois-ga01.selection": [
+      "controle-lois-ga01"
+    ],
+    "lois-ga03.departure": [
+      "controle-lois-ga03"
+    ],
+    "lois-ga03.exactSequence": [
+      "controle-lois-ga03"
+    ],
+    "lois-ga03.unfold": [
+      "controle-lois-ga03"
+    ],
+    "lois-ga07.abstraction": [
+      "controle-lois-ga07"
+    ],
+    "lois-ga07.identify": [
+      "controle-lois-ga07"
+    ],
+    "lois-ga07.transport": [
+      "controle-lois-ga07"
+    ],
+    "mecanismes-ga07.calculate": [
+      "controle-lois-ga07"
+    ],
+    "mecanismes-ga07.causes": [
+      "controle-lois-ga07"
+    ],
+    "machines-gi02.behavior": [
+      "controle-machines-gi02"
+    ],
+    "machines-gi02.strategy": [
+      "controle-machines-gi02"
+    ],
+    "marginales-ga01.couple": [
+      "controle-marginales-ga01"
+    ],
+    "markov-ga02.longRun": [
+      "controle-markov-ga02"
+    ],
+    "markov-ga02.passage": [
+      "controle-markov-ga02"
+    ],
+    "memoire-gi03.changes": [
+      "controle-memoire-gi03"
+    ],
+    "memoire-gi03.recall": [
+      "controle-memoire-gi03"
+    ],
+    "memoire-gi03.repair": [
+      "controle-memoire-gi03"
+    ],
+    "methodes-ga03.inert": [
+      "controle-methodes-ga03"
+    ],
+    "methodes-ga03.method": [
+      "controle-methodes-ga03"
+    ],
+    "compression-ga01.compress": [
+      "controle-modeles-ga01"
+    ],
+    "memoire-ga01.invent": [
+      "controle-modeles-ga01"
+    ],
+    "synthese-gi04.synthesize": [
+      "controle-modeles-ga01",
+      "controle-synthese-gi04"
+    ],
+    "modeles-gi03.announcements": [
+      "controle-modeles-gi03"
+    ],
+    "modeles-gi03.search": [
+      "controle-modeles-gi03"
+    ],
+    "temps-gi02.temporal": [
+      "controle-modeles-gi03",
+      "controle-temps-gi02"
+    ],
+    "mondes-gi01.invent": [
+      "controle-mondes-gi01"
+    ],
+    "mondes-gi01.models": [
+      "controle-mondes-gi01"
+    ],
+    "plan-gi06.plan": [
+      "controle-motifs-gi06",
+      "controle-perspective-gi06"
+    ],
+    "mots-ga03.normalize": [
+      "controle-necessite-ga03",
+      "controle-reseaux-ga03"
+    ],
+    "reseaux-ga03.reductions": [
+      "controle-necessite-ga03",
+      "controle-reseaux-ga03"
+    ],
+    "noyau-ga03.eliminate": [
+      "controle-noyau-ga03"
+    ],
+    "noyau-ga03.replay": [
+      "controle-noyau-ga03"
+    ],
+    "objectifs-ga01.objective": [
+      "controle-objectifs-ga01"
+    ],
+    "objectifs-ga01.probe": [
+      "controle-objectifs-ga01"
+    ],
+    "objectifs-ga01.reflect": [
+      "controle-objectifs-ga01"
+    ],
+    "opinions-ga02.opinions": [
+      "controle-opinions-ga02"
+    ],
+    "ordres-gi01.linearize": [
+      "controle-ordres-gi01"
+    ],
+    "ordres-gi01.partial": [
+      "controle-ordres-gi01"
+    ],
+    "permanence-gi01.follow": [
+      "controle-permanence-gi01"
+    ],
+    "phases-ga02.basins": [
+      "controle-phases-ga02"
+    ],
+    "phases-ga02.fold": [
+      "controle-phases-ga02"
+    ],
+    "phases-ga02.section": [
+      "controle-phases-ga02"
+    ],
+    "echange-ga03.exchange": [
+      "controle-plans-ga03"
+    ],
+    "plans-ga03.guarantees": [
+      "controle-plans-ga03"
+    ],
+    "plans-ga03.transfer": [
+      "controle-plans-ga03"
+    ],
+    "politiques-gi01.policies": [
+      "controle-politiques-gi01"
+    ],
+    "portee-gi07.abstractions": [
+      "controle-portee-gi07"
+    ],
+    "portee-gi07.compareTerms": [
+      "controle-portee-gi07"
+    ],
+    "portee-gi07.substitute": [
+      "controle-portee-gi07"
+    ],
+    "preuves-gi05.derive": [
+      "controle-preuves-gi05"
+    ],
+    "preuves-gi05.revise": [
+      "controle-preuves-gi05",
+      "controle-sources-gi05"
+    ],
+    "procedures-ga08.perform": [
+      "controle-procedures-ga08"
+    ],
+    "procedures-ga08.replay": [
+      "controle-procedures-ga08"
+    ],
+    "procedures-ga08.retain": [
+      "controle-procedures-ga08"
+    ],
+    "processus-ga01.aggregate": [
+      "controle-processus-ga01"
+    ],
+    "processus-ga01.encounters": [
+      "controle-processus-ga01"
+    ],
+    "processus-ga01.race": [
+      "controle-processus-ga01"
+    ],
+    "processus-ga01.residual": [
+      "controle-processus-ga01"
+    ],
+    "liaisons-ga04.distribution": [
+      "controle-quantification-ga04"
+    ],
+    "liaisons-ga04.ellipse": [
+      "controle-quantification-ga04"
+    ],
+    "quantification-ga04.quantify": [
+      "controle-quantification-ga04"
+    ],
+    "quotients-gi01.categories": [
+      "controle-quotients-gi01"
+    ],
+    "quotients-gi01.symmetries": [
+      "controle-quotients-gi01",
+      "controle-reseau-temps-ga03"
+    ],
+    "completion-ga02.completeRoot": [
+      "controle-racines-ga02"
+    ],
+    "completion-ga02.modulus": [
+      "controle-racines-ga02"
+    ],
+    "sturm-ga02.isolate": [
+      "controle-racines-ga02"
+    ],
+    "recherche-ga06.anytime": [
+      "controle-recherche-ga06"
+    ],
+    "recherche-ga06.explore": [
+      "controle-recherche-ga06"
+    ],
+    "recollement-ga03.potential": [
+      "controle-recollement-ga03"
+    ],
+    "regions-ga02.hull": [
+      "controle-regions-ga02"
+    ],
+    "regions-ga02.strip": [
+      "controle-regions-ga02"
+    ],
+    "regions-ga02.voronoi": [
+      "controle-regions-ga02"
+    ],
+    "relevements-ga01.lift": [
+      "controle-relevements-ga01"
+    ],
+    "relevements-ga01.orientLoop": [
+      "controle-relevements-ga01"
+    ],
+    "reperes-ga01.change": [
+      "controle-reperes-ga01"
+    ],
+    "reperes-ga01.crossRatio": [
+      "controle-reperes-ga01"
+    ],
+    "reperes-ga01.orient": [
+      "controle-reperes-ga01"
+    ],
+    "reperes-ga01.parallel": [
+      "controle-reperes-ga01"
+    ],
+    "repliques-ga03.reconfigure": [
+      "controle-repliques-ga03"
+    ],
+    "repliques-ga03.replicas": [
+      "controle-repliques-ga03"
+    ],
+    "oral-ga03.broadcast": [
+      "controle-reseau-temps-ga03"
+    ],
+    "reseau-temps-ga03.flp": [
+      "controle-reseau-temps-ga03"
+    ],
+    "reseau-temps-ga03.propagate": [
+      "controle-reseau-temps-ga03"
+    ],
+    "reseau-temps-ga03.protocol": [
+      "controle-reseau-temps-ga03"
+    ],
+    "reseaux-ga03.invariant": [
+      "controle-reseaux-ga03"
+    ],
+    "reseaux-ga03.network": [
+      "controle-reseaux-ga03"
+    ],
+    "retraits-plans.cuts": [
+      "controle-retraits-plans"
+    ],
+    "retraits-plans.repair": [
+      "controle-retraits-plans"
+    ],
+    "retraits-plans.stable": [
+      "controle-retraits-plans"
+    ],
+    "revision-ga01.merge": [
+      "controle-revision-ga01"
+    ],
+    "revision-ga01.revise": [
+      "controle-revision-ga01"
+    ],
+    "revision-gi05.recheck": [
+      "controle-revision-gi05"
+    ],
+    "revision-gi05.reconcile": [
+      "controle-revision-gi05"
+    ],
+    "revision-gi05.reconsider": [
+      "controle-revision-gi05"
+    ],
+    "risque-ga01.policies": [
+      "controle-risque-ga01"
+    ],
+    "roles-ga07.analogy": [
+      "controle-roles-ga07"
+    ],
+    "roles-ga07.combinations": [
+      "controle-roles-ga07"
+    ],
+    "rosser-ga03.rosser": [
+      "controle-rosser-ga03"
+    ],
+    "routage-ga06.dispatch": [
+      "controle-routage-ga06"
+    ],
+    "routage-ga06.norms": [
+      "controle-routage-ga06"
+    ],
+    "scrutins-ga01.cascade": [
+      "controle-scrutins-ga01"
+    ],
+    "scrutins-ga01.judgment": [
+      "controle-scrutins-ga01"
+    ],
+    "segments-ga01.subdivide": [
+      "controle-segments-ga01"
+    ],
+    "segments-ga01.visibility": [
+      "controle-segments-ga01"
+    ],
+    "sources-gi05.inspect": [
+      "controle-sources-gi05"
+    ],
+    "sources-gi05.training": [
+      "controle-sources-gi05"
+    ],
+    "strategies-ga01.credit": [
+      "controle-strategies-ga01"
+    ],
+    "strategies-ga01.incentives": [
+      "controle-strategies-ga01"
+    ],
+    "structures-ga02.extend": [
+      "controle-structures-ga02"
+    ],
+    "structures-ga02.realize": [
+      "controle-structures-ga02"
+    ],
+    "structures-ga02.rigidity": [
+      "controle-structures-ga02"
+    ],
+    "tables-ga01.conditional": [
+      "controle-tables-ga01"
+    ],
+    "tables-ga01.prudence": [
+      "controle-tables-ga01"
+    ],
+    "unites-ga01.quantities": [
+      "controle-tables-ga01"
+    ],
+    "tables-gi01.concepts": [
+      "controle-tables-gi01"
+    ],
+    "tables-gi01.determinants": [
+      "controle-tables-gi01"
+    ],
+    "tables-gi01.group": [
+      "controle-tables-gi01"
+    ],
+    "tables-gi01.partition": [
+      "controle-tables-gi01"
+    ],
+    "demonstrations.explain": [
+      "controle-termes-traces"
+    ],
+    "demonstrations.replay": [
+      "controle-termes-traces"
+    ],
+    "termes-versions.records": [
+      "controle-termes-traces"
+    ],
+    "termes-versions.terms": [
+      "controle-termes-traces"
+    ],
+    "generalise.generalize": [
+      "controle-termes",
+      "controle-unification-gi07"
+    ],
+    "generalise.replayPositions": [
+      "controle-termes",
+      "controle-unification-gi07"
+    ],
+    "trajectoires-ga02.hybrid": [
+      "controle-trajectoires-ga02"
+    ],
+    "trajectoires-ga02.maximal": [
+      "controle-trajectoires-ga02"
+    ],
+    "trajectoires-ga02.reachable": [
+      "controle-trajectoires-ga02"
+    ],
+    "trajectoires-ga02.zeno": [
+      "controle-trajectoires-ga02"
+    ],
+    "trajectoires-gi01.infer": [
+      "controle-trajectoires-gi01"
+    ],
+    "trajectoires-gi01.joint": [
+      "controle-trajectoires-gi01"
+    ],
+    "trajectoires-gi01.local": [
+      "controle-trajectoires-gi01"
+    ],
+    "trajectoires-gi01.simulate": [
+      "controle-trajectoires-gi01"
+    ],
+    "types-ga03.dependent": [
+      "controle-types-ga03"
+    ],
+    "unification-gi07.unifyPositive": [
+      "controle-unification-gi07"
+    ],
+    "vision-ga05.motion": [
+      "controle-vision-ga05"
+    ],
+    "vision-ga05.scene": [
+      "controle-vision-ga05"
+    ],
+    "vision-ga05.segment": [
+      "controle-vision-ga05"
+    ]
+  }
+}

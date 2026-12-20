@@ -1,3 +1,4 @@
+import { score } from './i3c-schemas.mjs';
 // Node 24 at the repository root. Outputs the portable library, matrix and receipts to a NEW directory.
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -11,6 +12,7 @@ mkdirSync(out);
 const path = (f) => join(lab, f);
 const dest = (f) => join(out, f);
 const bundle = dest('library.mjs');
+if (process.env.I3C) process.env.I3C = out;
 function run(args, env = {}) {
   return execFileSync(process.execPath, args, {
     maxBuffer: 8 * 1024 * 1024,
@@ -105,6 +107,32 @@ if (process.env.I3B) {
       .filter((f) => f.endsWith('.shared'))
       .map((f) => f.slice(f.indexOf('.') + 1, -7)),
   );
+  if (process.env.I3C) {
+    score(out, routing.queries);
+    const cues = new Map();
+    for (const file of readdirSync(out)
+      .filter((f) => f.endsWith('.cue'))
+      .sort()) {
+      const r = JSON.parse(readFileSync(dest(file)));
+      if ((cues.get(r.id)?.wants?.length ?? 100) > (r.wants?.length ?? 99)) cues.set(r.id, r);
+    }
+    const covered = routing.queries.filter((q) => q.intents.length);
+    assert.equal(covered.length, 222);
+    const cases = covered.map((q) => {
+      const r = cues.get(q.id);
+      assert(r, 'No real task ' + q.id);
+      return { ...r, goal: q.goal, method: q.method };
+    });
+    writeFileSync(dest('I3C-tasks.json'), JSON.stringify(cases, null, 2) + '\n');
+    console.log(
+      'real tasks',
+      cases.length,
+      'unassisted',
+      cases.filter((x) => !x.wants?.length && x.wants).length,
+      'unresolved',
+      cases.filter((x) => !x.wants).length,
+    );
+  }
   const auto = new Set(
     readdirSync(out)
       .filter((f) => f.endsWith('.free'))

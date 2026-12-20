@@ -201,3 +201,71 @@ test('Route a repeated transition only against an observed alternative in the sa
     if (variant !== 'off') assert.equal(r.route.includes('S02'), variant !== 'reset');
   }
 });
+
+// Only hashes of these re-encoded public scenes reach the action loop.
+import { createHash } from 'node:crypto';
+for (const [sprite, colour, x, y, keys] of [
+  [[[0, 0]], 5, 2, 1, [1, 2]],
+  [
+    [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+    ],
+    8,
+    6,
+    3,
+    [3, 4],
+  ],
+  [
+    [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [1, 1],
+    ],
+    2,
+    1,
+    6,
+    [4, 1],
+  ],
+]) {
+  test('Arbitration uses witnessed responses under public recoding ' + colour, () => {
+    const [blocked, rare] = keys.map(dir);
+    const frequent = { action_ref: 'ACTION6', data: { x, y } };
+    const commands = [frequent, blocked, rare];
+    function view(i, dx = 0) {
+      const grid = Array.from({ length: 10 }, () => Array(10).fill(0));
+      for (const [a, b] of sprite) grid[y + b][x + a + dx] = colour;
+      return {
+        ...obs(i, createHash('sha256').update(JSON.stringify(grid)).digest('hex')),
+        available_action_refs: commands.map((c) => c.action_ref),
+      };
+    }
+    for (const variant of ['confirmed', 'contradiction', 'tie', 'fallback']) {
+      const loop = new GsaActionLoop('active');
+      loop.propose(view(0), commands, 0, []);
+      const actions = [rare, frequent, frequent, ...(variant === 'tie' ? [rare] : []), blocked, blocked];
+      for (const [i, cmd] of actions.entries()) {
+        step(
+          loop,
+          0,
+          cmd,
+          view(2 * i),
+          view(2 * i + 1, cmd === blocked ? 0 : i === 1 && variant === 'contradiction' ? 2 : 1),
+        );
+      }
+      const source = view(20);
+      const chosen = loop.propose(source, commands, 0, [blocked]);
+      const vote = ['confirmed', 'fallback'].includes(variant);
+      if (vote) assert.deepEqual(chosen, [rare]);
+      else assert.equal(chosen.length, 2);
+      if (variant === 'fallback') loop.fallback();
+      assert.equal(loop.deferRestored(source.observation_ref, [frequent]), variant === 'confirmed');
+      const r = step(loop, 0, variant === 'fallback' ? frequent : chosen[0], source, view(21, 1));
+      assert.equal(!!r.choice.admission, vote);
+      if (vote) assert.deepEqual(r.choice.route.proof, ['source/1', 'source/3', 'source/5']);
+      assert.equal(!!r.choice.fallback, variant === 'fallback');
+    }
+  });
+}

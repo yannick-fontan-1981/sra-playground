@@ -1,6 +1,9 @@
 // Full opt-in library for SIC. No judge, stored answer or game in the runtime path.
+import { evidence } from './gsa-evidence.ts';
+export { shapeOf, shapeIndex, learnedDispatch } from './gsa-shapes.ts';
 import { stream } from './gsa-stream.ts';
 import { catalogRouter } from './gsa-catalog-router.ts';
+import intents from '../../docs/diagnostics/gsr-algebra/cooperation/integration/i3c-intents.json' with { type: 'json' };
 import signatures from '../../docs/diagnostics/gsr-algebra/cooperation/integration/i3b-ports.json' with { type: 'json' };
 import bindings from '../../docs/diagnostics/gsr-algebra/cooperation/integration/i3-bindings.json' with { type: 'json' };
 import { modules } from '../../docs/diagnostics/gsr-algebra/cooperation/integration/i3-links.mjs';
@@ -58,5 +61,9 @@ export function requiredRelations(id) {
 // Machine descriptors are indexed by identity. Construct them in the same module as the evaluator.
 export * as machinePrograms from '../../docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/piles.mjs';
 
-export const routing = catalogRouter(gsa, signatures, requiredRelations);
+export const routing = catalogRouter(gsa, signatures, requiredRelations, intents);
 export const observationStream = () => stream(routing);
+export const evidenceRouter = () => evidence(routing);
+export { principle, preserve, alternative } from './gsa-principles.ts';
+export { monitor } from './gsa-principle-review.ts';
+export { recall, conflict, protocol } from './gsa-transfer.ts';

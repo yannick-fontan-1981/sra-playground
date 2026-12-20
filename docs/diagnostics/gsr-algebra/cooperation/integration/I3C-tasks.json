@@ -1,0 +1,2680 @@
+[
+  {
+    "id": "B05",
+    "judge": "controle-analogies-gi01",
+    "wants": [
+      "espace"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Comparer bord, centre et parties",
+    "method": "analogies-gi01.structure"
+  },
+  {
+    "id": "C01",
+    "judge": "controle-correspondances-gi01",
+    "wants": [
+      "identité",
+      "correspondance"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Associer deux observations",
+    "method": "correspondances-gi01.match"
+  },
+  {
+    "id": "C02",
+    "judge": "controle-permanence-gi01",
+    "wants": [
+      "rappel"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Occultation et réapparition",
+    "method": "permanence-gi01.follow"
+  },
+  {
+    "id": "C03",
+    "judge": "controle-permanence-gi01",
+    "wants": [
+      "transformation"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Transformation et saut discontinu",
+    "method": "permanence-gi01.follow"
+  },
+  {
+    "id": "C04",
+    "judge": "controle-correspondances-gi01",
+    "wants": [
+      "ambiguïté"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Ambiguïté d’identité",
+    "method": "correspondances-gi01.match"
+  },
+  {
+    "id": "C08",
+    "judge": "controle-permanence-gi01",
+    "wants": [
+      "propriété"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Persistance de propriétés cachées",
+    "method": "permanence-gi01.follow"
+  },
+  {
+    "id": "F06",
+    "judge": "controle-logique-gi01",
+    "wants": [
+      "contraintes"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Ensembles minimaux incompatibles",
+    "method": "logique-gi01.diagnose"
+  },
+  {
+    "id": "H03",
+    "judge": "controle-trajectoires-gi01",
+    "wants": [
+      "chemin"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Chemins avec obstacles mobiles",
+    "method": "trajectoires-gi01.joint"
+  },
+  {
+    "id": "H09",
+    "judge": "controle-analogies-gi01",
+    "wants": [
+      "structure",
+      "équivalence"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Isomorphisme et motifs de graphes",
+    "method": "analogies-gi01.structure"
+  },
+  {
+    "id": "K04",
+    "judge": "controle-politiques-gi01",
+    "wants": [
+      "condition"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Décision conditionnelle au résultat",
+    "method": "politiques-gi01.policies"
+  },
+  {
+    "id": "L05",
+    "judge": "controle-logique-gi01",
+    "wants": [
+      "défaut"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Diagnostic par ensembles minimaux de défauts",
+    "method": "logique-gi01.diagnose"
+  },
+  {
+    "id": "N04",
+    "judge": "controle-tables-gi01",
+    "wants": [
+      "transformation"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Division et fusion de catégories",
+    "method": "tables-gi01.partition"
+  },
+  {
+    "id": "O03",
+    "judge": "controle-analogies-gi01",
+    "wants": [
+      "rôle"
+    ],
+    "methods": 2,
+    "choices": 2,
+    "shared": false,
+    "goal": "Réinstancier un rôle connu",
+    "method": "analogies-gi01.instantiate"
+  },
+  {
+    "id": "O05",
+    "judge": "controle-analogies-gi01",
+    "wants": [
+      "structure",
+      "correspondance"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Aligner des structures de tailles différentes",
+    "method": "analogies-gi01.structure"
+  },
+  {
+    "id": "O06",
+    "judge": "controle-analogies-gi01",
+    "wants": [
+      "structure",
+      "transfert"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Analogie de structures relationnelles",
+    "method": "analogies-gi01.structure"
+  },
+  {
+    "id": "P09",
+    "judge": "controle-trajectoires-gi01",
+    "wants": [
+      "objectif"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Détecter un objectif de substitution trompeur",
+    "method": "trajectoires-gi01.infer"
+  },
+  {
+    "id": "Q02",
+    "judge": "controle-correspondances-gi01",
+    "wants": [
+      "acteur"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Affecter des acteurs à des cibles",
+    "method": "correspondances-gi01.match"
+  },
+  {
+    "id": "R03",
+    "judge": "controle-trajectoires-gi01",
+    "wants": [
+      "acteur",
+      "dépendance"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Coordination entre acteurs dépendants",
+    "method": "trajectoires-gi01.joint"
+  },
+  {
+    "id": "R04",
+    "judge": "controle-politiques-gi01",
+    "wants": [
+      "décomposition"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Arbre de plans conditionnels",
+    "method": "politiques-gi01.policies"
+  },
+  {
+    "id": "V08",
+    "judge": "controle-interfaces-gi01",
+    "wants": [
+      "sélection"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Choisir la granularité utile",
+    "method": "interfaces-gi01.granularity"
+  },
+  {
+    "id": "Y01",
+    "judge": "controle-trajectoires-gi01",
+    "wants": [
+      "acteur",
+      "décision"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Coordonner des acteurs contrôlés par un décideur",
+    "method": "trajectoires-gi01.joint"
+  },
+  {
+    "id": "Y02",
+    "judge": "controle-trajectoires-gi01",
+    "wants": [
+      "plan",
+      "identification"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Reconnaissance de plans et d’intentions",
+    "method": "trajectoires-gi01.infer"
+  },
+  {
+    "id": "Y06",
+    "judge": "controle-politiques-gi01",
+    "wants": [
+      "communication"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Décision collective et communication",
+    "method": "politiques-gi01.policies"
+  },
+  {
+    "id": "Z11",
+    "judge": "controle-mondes-gi01",
+    "wants": [
+      "construction"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Raisonnement par modèles et génération de mondes",
+    "method": "mondes-gi01.models"
+  },
+  {
+    "id": "AA06",
+    "judge": "controle-analogies-gi01",
+    "wants": [
+      "rôle"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Alignement injectif avec rôles libres",
+    "method": "analogies-gi01.structure"
+  },
+  {
+    "id": "E2-01",
+    "judge": "controle-mondes-gi01",
+    "wants": [
+      "existence"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Satisfiabilité d’une classe",
+    "method": "mondes-gi01.models"
+  },
+  {
+    "id": "E3-03",
+    "judge": "controle-tables-gi01",
+    "wants": [
+      "propriété"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Fermeture d’un ensemble d’attributs",
+    "method": "tables-gi01.concepts"
+  },
+  {
+    "id": "E3-04",
+    "judge": "controle-tables-gi01",
+    "wants": [
+      "catégorie"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Treillis de concepts formels",
+    "method": "tables-gi01.concepts"
+  },
+  {
+    "id": "E8-08",
+    "judge": "controle-correspondances-gi01",
+    "wants": [
+      "affectation"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Stabilité d’une affectation",
+    "method": "correspondances-gi01.stable"
+  },
+  {
+    "id": "E25-04",
+    "judge": "controle-tables-gi01",
+    "wants": [
+      "composition"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Inventer une distinction qui répare une composition",
+    "method": "tables-gi01.partition"
+  },
+  {
+    "id": "E07",
+    "judge": "controle-apprentissage-traces",
+    "wants": [
+      "règle"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Chaînage avant jusqu’au point fixe",
+    "method": "regles-gi02.consequences"
+  },
+  {
+    "id": "E09",
+    "judge": "controle-apprentissage-traces",
+    "wants": [
+      "négation"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Règles récursives et négation stratifiée",
+    "method": "regles-gi02.consequences"
+  },
+  {
+    "id": "H01",
+    "judge": "controle-chemins-gi02",
+    "wants": [
+      "espace"
+    ],
+    "methods": 7,
+    "choices": 10,
+    "shared": false,
+    "goal": "Voisinage, alignement et connexité",
+    "method": "chemins-gi02.gridProof"
+  },
+  {
+    "id": "I08",
+    "judge": "controle-machines-gi02",
+    "wants": [
+      "compression"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Automates et mémoire minimale du passé",
+    "method": "machines-gi02.behavior"
+  },
+  {
+    "id": "I09",
+    "judge": "controle-modeles-gi03",
+    "wants": [
+      "objectif",
+      "temps"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Sémantique temporelle des buts",
+    "method": "temps-gi02.temporal"
+  },
+  {
+    "id": "N08",
+    "judge": "controle-machines-gi02",
+    "wants": [
+      "comportement",
+      "équivalence"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Abstraction par équivalence de comportement",
+    "method": "machines-gi02.behavior"
+  },
+  {
+    "id": "P04",
+    "judge": "controle-chemins-gi02",
+    "wants": [
+      "action"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Préserver une continuation après une action",
+    "method": "chemins-gi02.graphProof"
+  },
+  {
+    "id": "P08",
+    "judge": "controle-modeles-gi03",
+    "wants": [
+      "persistance"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Objectifs de maintien, d’évitement et de connaissance",
+    "method": "temps-gi02.temporal"
+  },
+  {
+    "id": "R02",
+    "judge": "controle-chemins-gi02",
+    "wants": [
+      "chemin"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Recherche avant sur transitions",
+    "method": "chemins-gi02.graphProof"
+  },
+  {
+    "id": "R10",
+    "judge": "controle-chemins-gi02",
+    "wants": [
+      "blocage"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Reconnaissance des impasses et irréversibilité",
+    "method": "chemins-gi02.graphProof"
+  },
+  {
+    "id": "X06",
+    "judge": "controle-chemins-gi02",
+    "wants": [
+      "monde"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Vérification exhaustive sur modèle fini",
+    "method": "chemins-gi02.graphProof"
+  },
+  {
+    "id": "Y05",
+    "judge": "controle-machines-gi02",
+    "wants": [
+      "adversaire"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Raisonnement stratégique et jeux adversariaux",
+    "method": "machines-gi02.strategy"
+  },
+  {
+    "id": "E2-06",
+    "judge": "controle-modeles-gi03",
+    "wants": [
+      "alternatives"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Temps ramifié",
+    "method": "temps-gi02.temporal"
+  },
+  {
+    "id": "E2-07",
+    "judge": "controle-modeles-gi03",
+    "wants": [
+      "connaissance",
+      "groupe"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Connaissance commune",
+    "method": "temps-gi02.temporal"
+  },
+  {
+    "id": "E4-06",
+    "judge": "controle-machines-gi02",
+    "wants": [
+      "transition"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Coinduction par bisimulation",
+    "method": "machines-gi02.behavior"
+  },
+  {
+    "id": "E5-15",
+    "judge": "controle-machines-gi02",
+    "wants": [
+      "contrôle"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Observabilité et contrôlabilité",
+    "method": "machines-gi02.behavior"
+  },
+  {
+    "id": "E15-15",
+    "judge": "controle-modeles-gi03",
+    "wants": [
+      "temps",
+      "connaissance"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Temps → connaissance et choix des modalités",
+    "method": "temps-gi02.temporal"
+  },
+  {
+    "id": "A05",
+    "judge": "controle-agenda-ga06",
+    "wants": [
+      "assertion"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Origine et portée d’une assertion",
+    "method": "memoire-gi03.view"
+  },
+  {
+    "id": "C06",
+    "judge": "controle-memoire-gi03",
+    "wants": [
+      "composition"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Création, destruction, fusion et scission",
+    "method": "memoire-gi03.changes"
+  },
+  {
+    "id": "C07",
+    "judge": "controle-memoire-gi03",
+    "wants": [
+      "groupe"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Identité de groupe et relation partie-tout",
+    "method": "memoire-gi03.changes"
+  },
+  {
+    "id": "D01",
+    "judge": "controle-agenda-ga06",
+    "wants": [
+      "épisode"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Mémoire épisodique indexée",
+    "method": "memoire-gi03.view"
+  },
+  {
+    "id": "D03",
+    "judge": "controle-archives",
+    "wants": [
+      "épisode"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Paires de traces contrastées",
+    "method": "paires-archive.pairs"
+  },
+  {
+    "id": "D05",
+    "judge": "controle-memoire-gi03",
+    "wants": [
+      "condition"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Rappel sous conditions",
+    "method": "memoire-gi03.recall"
+  },
+  {
+    "id": "D06",
+    "judge": "controle-memoire-gi03",
+    "wants": [
+      "question"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Attention guidée par une question",
+    "method": "memoire-gi03.recall"
+  },
+  {
+    "id": "I02",
+    "judge": "controle-archives",
+    "wants": [
+      "contexte"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Contexte temporel construit",
+    "method": "fenetres-archive.contexts"
+  },
+  {
+    "id": "S06",
+    "judge": "controle-modeles-gi03",
+    "wants": [
+      "dominance"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Dominance et table de transpositions",
+    "method": "modeles-gi03.search"
+  },
+  {
+    "id": "S09",
+    "judge": "controle-modeles-gi03",
+    "wants": [
+      "continuation"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Recherche bidirectionnelle ou réutilisation de frontière",
+    "method": "modeles-gi03.search"
+  },
+  {
+    "id": "X03",
+    "judge": "controle-audit-gi03",
+    "wants": [
+      "retrait"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Retraits simples et croisés hors ligne",
+    "method": "audit-gi03.audit"
+  },
+  {
+    "id": "X04",
+    "judge": "controle-audit-gi03",
+    "wants": [
+      "préfixe"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Non-régression et contrôle des préfixes",
+    "method": "audit-gi03.audit"
+  },
+  {
+    "id": "X08",
+    "judge": "controle-audit-gi03",
+    "wants": [
+      "temps"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Détection de fuite et dépendance au futur",
+    "method": "audit-gi03.audit"
+  },
+  {
+    "id": "AA05",
+    "judge": "controle-memoire-gi03",
+    "wants": [
+      "épisode",
+      "rappel"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Rappel de sous-épisodes pertinents",
+    "method": "memoire-gi03.recall"
+  },
+  {
+    "id": "AA08",
+    "judge": "controle-memoire-gi03",
+    "wants": [
+      "échec"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Contre-analogie et mémoire des échecs",
+    "method": "memoire-gi03.recall"
+  },
+  {
+    "id": "AB02",
+    "judge": "controle-audit-gi03",
+    "wants": [
+      "identification"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Identifier le mécanisme et sa version",
+    "method": "audit-gi03.audit"
+  },
+  {
+    "id": "AB04",
+    "judge": "controle-audit-gi03",
+    "wants": [
+      "comparaison"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Apprendre un avantage par comparaison appariée",
+    "method": "audit-gi03.audit"
+  },
+  {
+    "id": "E8-02",
+    "judge": "controle-memoire-gi03",
+    "wants": [
+      "obligation"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Obligation de réparation",
+    "method": "memoire-gi03.repair"
+  },
+  {
+    "id": "E16-08",
+    "judge": "controle-modeles-gi03",
+    "wants": [
+      "annonce"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "LD · Annonce qui change sa propre vérité",
+    "method": "modeles-gi03.announcements"
+  },
+  {
+    "id": "E16-10",
+    "judge": "controle-archives",
+    "wants": [
+      "complétude"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "DX · Complétude d’une fenêtre distribuée",
+    "method": "clotures.distributed"
+  },
+  {
+    "id": "D04",
+    "judge": "controle-gardes-gi04",
+    "wants": [
+      "épisode"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Extraire une régularité de plusieurs épisodes",
+    "method": "gardes-gi04.rule"
+  },
+  {
+    "id": "F04",
+    "judge": "controle-gardes-gi04",
+    "wants": [
+      "défaut"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Défaut avec exception apprise",
+    "method": "gardes-gi04.rule"
+  },
+  {
+    "id": "J02",
+    "judge": "controle-gardes-gi04",
+    "wants": [
+      "condition"
+    ],
+    "methods": 2,
+    "choices": 3,
+    "shared": false,
+    "goal": "Préconditions, effets et préservation",
+    "method": "gardes-gi04.action"
+  },
+  {
+    "id": "L04",
+    "judge": "controle-langages-gi04",
+    "wants": [
+      "cause"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Génération de causes latentes",
+    "method": "langages-gi04.refine"
+  },
+  {
+    "id": "M10",
+    "judge": "controle-gardes-gi04",
+    "wants": [
+      "apprentissage"
+    ],
+    "methods": 2,
+    "choices": 3,
+    "shared": false,
+    "goal": "Apprentissage de modèles d’action",
+    "method": "gardes-gi04.action"
+  },
+  {
+    "id": "N01",
+    "judge": "controle-gardes-gi04",
+    "wants": [
+      "catégorie"
+    ],
+    "methods": 2,
+    "choices": 3,
+    "shared": false,
+    "goal": "Inventer un critère entre parties",
+    "method": "gardes-gi04.relations"
+  },
+  {
+    "id": "P06",
+    "judge": "controle-gardes-gi04",
+    "wants": [
+      "échec"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Apprendre depuis des quasi-succès",
+    "method": "gardes-gi04.rule"
+  },
+  {
+    "id": "Q03",
+    "judge": "controle-contraintes-gi04",
+    "wants": [],
+    "methods": 1,
+    "choices": 1,
+    "shared": false,
+    "goal": "Affecter des symboles sous règles",
+    "method": "contraintes-gi04.assign"
+  },
+  {
+    "id": "R05",
+    "judge": "controle-langages-gi04",
+    "wants": [
+      "plan"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Planification hiérarchique et décomposition",
+    "method": "langages-gi04.refine"
+  },
+  {
+    "id": "U02",
+    "judge": "controle-modeles-ga01",
+    "wants": [
+      "procédure"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Découvrir les arguments d’une opération",
+    "method": "synthese-gi04.synthesize"
+  },
+  {
+    "id": "U05",
+    "judge": "controle-modeles-ga01",
+    "wants": [
+      "exemple"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Synthèse de programmes depuis des exemples",
+    "method": "synthese-gi04.synthesize"
+  },
+  {
+    "id": "U08",
+    "judge": "controle-modeles-ga01",
+    "wants": [
+      "réfutation",
+      "construction"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Synthèse guidée par contre-exemples",
+    "method": "synthese-gi04.synthesize"
+  },
+  {
+    "id": "AB01",
+    "judge": "controle-gardes-gi04",
+    "wants": [
+      "blocage"
+    ],
+    "methods": 7,
+    "choices": 10,
+    "shared": false,
+    "goal": "Décrire le blocage indépendamment du jeu",
+    "method": "gardes-gi04.symptoms"
+  },
+  {
+    "id": "E3-02",
+    "judge": "controle-contraintes-gi04",
+    "wants": [
+      "théorie"
+    ],
+    "methods": 4,
+    "choices": 4,
+    "shared": false,
+    "goal": "Interpolation entre deux théories",
+    "method": "contraintes-gi04.interpolate"
+  },
+  {
+    "id": "D08",
+    "judge": "controle-sources-gi05",
+    "wants": [
+      "mémoire"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Oubli sélectif et récupération",
+    "method": "sources-gi05.inspect"
+  },
+  {
+    "id": "F01",
+    "judge": "controle-preuves-gi05",
+    "wants": [
+      "fait"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Provenance des faits",
+    "method": "preuves-gi05.derive"
+  },
+  {
+    "id": "F02",
+    "judge": "controle-revision-gi05",
+    "wants": [
+      "retour"
+    ],
+    "methods": 2,
+    "choices": 5,
+    "shared": false,
+    "goal": "Réfuter une explication par son retour",
+    "method": "revision-gi05.reconsider"
+  },
+  {
+    "id": "F03",
+    "judge": "controle-revision-gi05",
+    "wants": [
+      "épisode"
+    ],
+    "methods": 2,
+    "choices": 5,
+    "shared": false,
+    "goal": "Révision limitée à un sujet et un épisode",
+    "method": "revision-gi05.reconsider"
+  },
+  {
+    "id": "F05",
+    "judge": "controle-preuves-gi05",
+    "wants": [
+      "preuve"
+    ],
+    "methods": 2,
+    "choices": 5,
+    "shared": false,
+    "goal": "Justifications multiples et rétraction sélective",
+    "method": "preuves-gi05.revise"
+  },
+  {
+    "id": "F07",
+    "judge": "controle-preuves-gi05",
+    "wants": [
+      "règle"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Raisonnement non monotone et priorités",
+    "method": "preuves-gi05.derive"
+  },
+  {
+    "id": "L02",
+    "judge": "controle-revision-gi05",
+    "wants": [
+      "hypothèse"
+    ],
+    "methods": 2,
+    "choices": 5,
+    "shared": false,
+    "goal": "Réexaminer une hypothèse après blocage",
+    "method": "revision-gi05.reconsider"
+  },
+  {
+    "id": "L06",
+    "judge": "controle-preuves-gi05",
+    "wants": [
+      "cause"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Explication contrastive",
+    "method": "preuves-gi05.derive"
+  },
+  {
+    "id": "V01",
+    "judge": "controle-revision-gi05",
+    "wants": [
+      "interprétation"
+    ],
+    "methods": 2,
+    "choices": 5,
+    "shared": false,
+    "goal": "Réouvrir une lecture après une impasse",
+    "method": "revision-gi05.reconsider"
+  },
+  {
+    "id": "W06",
+    "judge": "controle-preuves-gi05",
+    "wants": [
+      "cycle"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Détection des raisonnements circulaires",
+    "method": "preuves-gi05.derive"
+  },
+  {
+    "id": "W07",
+    "judge": "controle-sources-gi05",
+    "wants": [
+      "preuve"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Indépendance des preuves",
+    "method": "sources-gi05.inspect"
+  },
+  {
+    "id": "AA01",
+    "judge": "controle-sources-gi05",
+    "wants": [
+      "épisode"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Archivage d’épisodes avec provenance vérifiable",
+    "method": "sources-gi05.inspect"
+  },
+  {
+    "id": "AA02",
+    "judge": "controle-sources-gi05",
+    "wants": [
+      "jeu"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Exclusion du jeu cible avant tout apprentissage",
+    "method": "sources-gi05.training"
+  },
+  {
+    "id": "AA03",
+    "judge": "controle-sources-gi05",
+    "wants": [
+      "famille"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Exclusion d’une famille entière",
+    "method": "sources-gi05.training"
+  },
+  {
+    "id": "E14-14",
+    "judge": "controle-revision-gi05",
+    "wants": [
+      "concurrence"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Sémantique d’une suppression concurrente",
+    "method": "revision-gi05.reconcile"
+  },
+  {
+    "id": "O02",
+    "judge": "direct",
+    "wants": [
+      "rappel"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Rappel d’un rôle fonctionnel",
+    "method": "motifs-gi06.align"
+  },
+  {
+    "id": "O04",
+    "judge": "controle-motifs-gi06",
+    "wants": [
+      "action"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Transmettre une commande sous conditions",
+    "method": "plan-gi06.plan"
+  },
+  {
+    "id": "O08",
+    "judge": "controle-essais-gi06",
+    "wants": [
+      "épisode"
+    ],
+    "methods": 2,
+    "choices": 2,
+    "shared": false,
+    "goal": "Adaptation d’un cas mémorisé",
+    "method": "plan-gi06.prepare"
+  },
+  {
+    "id": "V04",
+    "judge": "controle-motifs-gi06",
+    "wants": [
+      "hypothèse"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Choisir entre changement de loi et état invisible",
+    "method": "plan-gi06.plan"
+  },
+  {
+    "id": "AA07",
+    "judge": "direct",
+    "wants": [
+      "sélection"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Projection sélective et adaptation",
+    "method": "motifs-gi06.align"
+  },
+  {
+    "id": "AA09",
+    "judge": "controle-motifs-gi06",
+    "wants": [
+      "mémoire"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Composition de plusieurs souvenirs",
+    "method": "plan-gi06.plan"
+  },
+  {
+    "id": "E6-09",
+    "judge": "controle-motifs-gi06",
+    "wants": [
+      "visibilité"
+    ],
+    "methods": 1,
+    "choices": 4,
+    "shared": true,
+    "goal": "Transfert sous observabilité réduite",
+    "method": "plan-gi06.plan"
+  },
+  {
+    "id": "A09",
+    "judge": "controle-portee-gi07",
+    "wants": [
+      "représentation"
+    ],
+    "methods": 2,
+    "choices": 3,
+    "shared": false,
+    "goal": "Représentations équivalentes",
+    "method": "portee-gi07.compareTerms"
+  },
+  {
+    "id": "M06",
+    "judge": "controle-termes",
+    "wants": [
+      "structure"
+    ],
+    "methods": 4,
+    "choices": 4,
+    "shared": false,
+    "goal": "Anti-unification et généralisation structurelle",
+    "method": "generalise.generalize"
+  },
+  {
+    "id": "E8-05",
+    "judge": "controle-portee-gi07",
+    "wants": [
+      "implication"
+    ],
+    "methods": 2,
+    "choices": 3,
+    "shared": false,
+    "goal": "Pertinence logique d’une implication",
+    "method": "portee-gi07.compareTerms"
+  },
+  {
+    "id": "E25-01",
+    "judge": "controle-expressivite-gi08",
+    "wants": [
+      "diagnostic"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Diagnostiquer l’insuffisance du calcul disponible",
+    "method": "expressivite-gi08.expressive"
+  },
+  {
+    "id": "E25-10",
+    "judge": "controle-expressivite-gi08",
+    "wants": [
+      "complétude"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Évaluer la complétude relative d’une bibliothèque",
+    "method": "expressivite-gi08.expressive"
+  },
+  {
+    "id": "A06",
+    "judge": "controle-termes-traces",
+    "wants": [
+      "événement"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Objets, propriétés et événements réifiés",
+    "method": "termes-versions.records"
+  },
+  {
+    "id": "V05",
+    "judge": "controle-termes-traces",
+    "wants": [
+      "version"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Versions, migration et retour arrière",
+    "method": "termes-versions.records"
+  },
+  {
+    "id": "E2-11",
+    "judge": "controle-termes-traces",
+    "wants": [
+      "langage"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Niveaux de langage et citation",
+    "method": "termes-versions.records"
+  },
+  {
+    "id": "R08",
+    "judge": "controle-retraits-plans",
+    "wants": [
+      "réparation"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Réparation locale et reprise incrémentale",
+    "method": "retraits-plans.repair"
+  },
+  {
+    "id": "W03",
+    "judge": "controle-retraits-plans",
+    "wants": [
+      "diagnostic"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Localiser automatiquement la première rupture",
+    "method": "retraits-plans.repair"
+  },
+  {
+    "id": "A01",
+    "judge": "controle-termes-traces",
+    "wants": [
+      "type"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Symboles, constantes, variables et types",
+    "method": "termes-versions.terms"
+  },
+  {
+    "id": "A03",
+    "judge": "controle-termes-traces",
+    "wants": [
+      "relation"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Prédicats à plusieurs arguments",
+    "method": "termes-versions.terms"
+  },
+  {
+    "id": "E11",
+    "judge": "controle-termes-traces",
+    "wants": [
+      "équivalence"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Raisonnement équationnel et congruence",
+    "method": "termes-versions.terms"
+  },
+  {
+    "id": "A08",
+    "judge": "controle-tables-ga01",
+    "wants": [
+      "quantité"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Niveaux de description et unités",
+    "method": "unites-ga01.quantities"
+  },
+  {
+    "id": "D07",
+    "judge": "controle-modeles-ga01",
+    "wants": [
+      "mémoire"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Consolidation et compression",
+    "method": "compression-ga01.compress"
+  },
+  {
+    "id": "F09",
+    "judge": "controle-revision-ga01",
+    "wants": [
+      "révision"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Révision minimale et retour à une ancienne théorie",
+    "method": "revision-ga01.revise"
+  },
+  {
+    "id": "G01",
+    "judge": "controle-comptes-ga01",
+    "wants": [
+      "ordre"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Comptage, ordre et extrema",
+    "method": "comptes-ga01.groups"
+  },
+  {
+    "id": "G04",
+    "judge": "controle-comptes-ga01",
+    "wants": [
+      "ensemble"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Ensembles, multisets et multiplicité",
+    "method": "comptes-ga01.groups"
+  },
+  {
+    "id": "G10",
+    "judge": "controle-contraintes-ga01",
+    "wants": [
+      "affectation"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Calcul combinatoire et dénombrement",
+    "method": "contraintes-ga01.enumerate"
+  },
+  {
+    "id": "J01",
+    "judge": "controle-contributions-ga01",
+    "wants": [
+      "critère"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Contribution à un critère observé",
+    "method": "contributions-ga01.contributions"
+  },
+  {
+    "id": "J10",
+    "judge": "controle-equations-ga01",
+    "wants": [
+      "quantité"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Lois quantitatives et dépendances qualitatives",
+    "method": "variations-ga01.variations"
+  },
+  {
+    "id": "K06",
+    "judge": "controle-lois-ga01",
+    "wants": [
+      "probabilité"
+    ],
+    "methods": 7,
+    "choices": 10,
+    "shared": false,
+    "goal": "Probabilités et mise à jour bayésienne",
+    "method": "lois-ga01.bayes"
+  },
+  {
+    "id": "L07",
+    "judge": "controle-modeles-ga01",
+    "wants": [
+      "modèle"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Parcimonie et longueur de description",
+    "method": "compression-ga01.compress"
+  },
+  {
+    "id": "Q09",
+    "judge": "controle-contraintes-ga01",
+    "wants": [
+      "contraintes"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Noyau insatisfaisable et relaxation minimale",
+    "method": "contraintes-ga01.relax"
+  },
+  {
+    "id": "W04",
+    "judge": "controle-audit-ga01",
+    "wants": [
+      "prédiction"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Auto-évaluation et calibration",
+    "method": "audit-ga01.coverage"
+  },
+  {
+    "id": "AB03",
+    "judge": "controle-contributions-ga01",
+    "wants": [
+      "décision"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Enregistrer le coût, les prérequis et la décision changée",
+    "method": "contributions-ga01.contributions"
+  },
+  {
+    "id": "AB05",
+    "judge": "controle-contributions-ga01",
+    "wants": [
+      "méthode"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Apprendre les interactions entre méthodes",
+    "method": "contributions-ga01.contributions"
+  },
+  {
+    "id": "E4-04",
+    "judge": "controle-revision-ga01",
+    "wants": [
+      "composition"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Fusion symétrique sous contrainte",
+    "method": "revision-ga01.merge"
+  },
+  {
+    "id": "E5-03",
+    "judge": "controle-lois-ga01",
+    "wants": [
+      "sélection",
+      "dépendance"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Biais de sélection par effet commun",
+    "method": "lois-ga01.selection"
+  },
+  {
+    "id": "E11-05",
+    "judge": "controle-reperes-ga01",
+    "wants": [
+      "espace"
+    ],
+    "methods": 4,
+    "choices": 4,
+    "shared": false,
+    "goal": "Invariants projectifs",
+    "method": "reperes-ga01.crossRatio"
+  },
+  {
+    "id": "E24-02",
+    "judge": "controle-lois-ga01",
+    "wants": [
+      "indépendance"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Indépendance → agrégation → prédiction",
+    "method": "lois-ga01.selection"
+  },
+  {
+    "id": "E24-04",
+    "judge": "controle-audit-ga01",
+    "wants": [
+      "sélection"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Prédiction → sélection adaptative → garantie",
+    "method": "audit-ga01.coverage"
+  },
+  {
+    "id": "G05",
+    "judge": "controle-bornes-ga02",
+    "wants": [
+      "quantité"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Arithmétique entière, rationnelle et intervalles",
+    "method": "rationnels-ga02.exact"
+  },
+  {
+    "id": "G07",
+    "judge": "controle-cellules-ga03",
+    "wants": [
+      "structure"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Algèbre linéaire et corps finis",
+    "method": "corps-ga02.field"
+  },
+  {
+    "id": "K07",
+    "judge": "controle-incertitude-ga02",
+    "wants": [
+      "incertitude"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Incertitude imprécise et décision robuste",
+    "method": "incertitude-ga02.robust"
+  },
+  {
+    "id": "S05",
+    "judge": "controle-bornage-ga02",
+    "wants": [
+      "recherche"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Heuristiques admissibles et bornes",
+    "method": "bornage-ga02.heuristic"
+  },
+  {
+    "id": "AB07",
+    "judge": "controle-incertitude-ga02",
+    "wants": [
+      "incertitude"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Estimer l’incertitude du rappel",
+    "method": "incertitude-ga02.recallRisk"
+  },
+  {
+    "id": "E5-02",
+    "judge": "controle-incertitude-ga02",
+    "wants": [
+      "quantité"
+    ],
+    "methods": 7,
+    "choices": 10,
+    "shared": false,
+    "goal": "Récupérabilité d’une statistique",
+    "method": "incertitude-ga02.recover"
+  },
+  {
+    "id": "E7-08",
+    "judge": "controle-bornage-ga02",
+    "wants": [
+      "stratégie"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Borne de complexité sur toute stratégie",
+    "method": "bornage-ga02.interrogation"
+  },
+  {
+    "id": "E12-11",
+    "judge": "controle-phases-ga02",
+    "wants": [
+      "stabilité"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Stabilité et attraction",
+    "method": "phases-ga02.basins"
+  },
+  {
+    "id": "E12-14",
+    "judge": "controle-trajectoires-ga02",
+    "wants": [
+      "dynamique"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Accumulation de sauts en temps fini",
+    "method": "trajectoires-ga02.zeno"
+  },
+  {
+    "id": "E19-02",
+    "judge": "controle-courbure-ga02",
+    "wants": [
+      "géométrie"
+    ],
+    "methods": 2,
+    "choices": 3,
+    "shared": false,
+    "goal": "Construire une géodésique dans une carte courbe",
+    "method": "courbure-ga02.geodesic"
+  },
+  {
+    "id": "E20-14",
+    "judge": "controle-phases-ga02",
+    "wants": [
+      "partition"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Bassins d’attraction et séparatrice",
+    "method": "phases-ga02.basins"
+  },
+  {
+    "id": "E21-06",
+    "judge": "controle-cellules-ga03",
+    "wants": [
+      "cycle"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Classes de cycles modulo les bords",
+    "method": "corps-ga02.field"
+  },
+  {
+    "id": "E08",
+    "judge": "controle-clauses-ga03",
+    "wants": [
+      "réfutation"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Résolution, réfutation et preuve par cas",
+    "method": "clauses-ga03.reason"
+  },
+  {
+    "id": "E10",
+    "judge": "controle-induction-ga03",
+    "wants": [
+      "invariant"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Preuve inductive ou par invariant",
+    "method": "induction-ga03.induction"
+  },
+  {
+    "id": "E12",
+    "judge": "controle-clauses-ga03",
+    "wants": [
+      "hypothèse"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Raisonnement hypothétique et décharge",
+    "method": "clauses-ga03.reason"
+  },
+  {
+    "id": "U06",
+    "judge": "controle-induction-ga03",
+    "wants": [
+      "procédure"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Boucles, branchements et conditions d’arrêt",
+    "method": "induction-ga03.induction"
+  },
+  {
+    "id": "X05",
+    "judge": "controle-noyau-ga03",
+    "wants": [
+      "décision",
+      "preuve"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Explication fidèle et certificat de décision",
+    "method": "noyau-ga03.replay"
+  },
+  {
+    "id": "Z04",
+    "judge": "controle-reseaux-ga03",
+    "wants": [
+      "structure"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Preuve mathématique structurée",
+    "method": "reseaux-ga03.invariant"
+  },
+  {
+    "id": "Z06",
+    "judge": "controle-noyau-ga03",
+    "wants": [
+      "ressource"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Logiques de ressources et séparation",
+    "method": "noyau-ga03.replay"
+  },
+  {
+    "id": "E4-12",
+    "judge": "controle-clauses-ga03",
+    "wants": [
+      "composition"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Preuve compositionnelle par contrats",
+    "method": "contrats-ga03.pipeline"
+  },
+  {
+    "id": "E7-03",
+    "judge": "controle-noyau-ga03",
+    "wants": [
+      "stratégie"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Vérification séparée d’une tactique inventée",
+    "method": "noyau-ga03.replay"
+  },
+  {
+    "id": "E19-05",
+    "judge": "controle-lois-ga03",
+    "wants": [
+      "géométrie"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Obstruction à un dépliage isométrique",
+    "method": "lois-ga03.unfold"
+  },
+  {
+    "id": "E21-09",
+    "judge": "controle-rosser-ga03",
+    "wants": [
+      "théorie"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Théorie incomplète et indépendance effective",
+    "method": "rosser-ga03.rosser"
+  },
+  {
+    "id": "E21-12",
+    "judge": "controle-applications-ga03",
+    "wants": [],
+    "methods": 1,
+    "choices": 1,
+    "shared": false,
+    "goal": "Structure induite par un adjoint",
+    "method": "applications-ga03.lists"
+  },
+  {
+    "id": "E26-31",
+    "judge": "controle-clauses-ga03",
+    "wants": [
+      "théorie"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "MXI · Composer des extensions conservatrices",
+    "method": "contrats-ga03.pipeline"
+  },
+  {
+    "id": "Z01",
+    "judge": "controle-lectures-ga04",
+    "wants": [
+      "composition"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Analyse syntaxique et sémantique compositionnelle",
+    "method": "lectures-ga04.interpret"
+  },
+  {
+    "id": "Z02",
+    "judge": "controle-dialogue-ga04",
+    "wants": [
+      "contexte"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Référence, contexte et dialogue",
+    "method": "dialogue-ga04.dialogue"
+  },
+  {
+    "id": "E8-01",
+    "judge": "controle-actes-ga04",
+    "wants": [
+      "dialogue"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Implicature annulable",
+    "method": "actes-ga04.acts"
+  },
+  {
+    "id": "E13-03",
+    "judge": "controle-dialogue-ga04",
+    "wants": [
+      "condition"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Présupposition et projection",
+    "method": "dialogue-ga04.dialogue"
+  },
+  {
+    "id": "E13-04",
+    "judge": "controle-dialogue-ga04",
+    "wants": [
+      "réparation"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Réparation du contexte présupposé",
+    "method": "dialogue-ga04.dialogue"
+  },
+  {
+    "id": "E13-05",
+    "judge": "controle-dialogue-ga04",
+    "wants": [
+      "accessibilité"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Accessibilité des référents de discours",
+    "method": "dialogue-ga04.dialogue"
+  },
+  {
+    "id": "E13-10",
+    "judge": "controle-actes-ga04",
+    "wants": [
+      "langage",
+      "engagement"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Force illocutoire et engagement",
+    "method": "actes-ga04.acts"
+  },
+  {
+    "id": "E13-11",
+    "judge": "controle-lectures-ga04",
+    "wants": [
+      "résolution"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Résolution sémantique d’une question",
+    "method": "alternatives-ga04.alternatives"
+  },
+  {
+    "id": "E13-12",
+    "judge": "controle-dialogue-ga04",
+    "wants": [
+      "existence"
+    ],
+    "methods": 1,
+    "choices": 5,
+    "shared": true,
+    "goal": "Lecture intentionnelle et existence",
+    "method": "dialogue-ga04.dialogue"
+  },
+  {
+    "id": "E13-16",
+    "judge": "controle-actes-ga04",
+    "wants": [
+      "langage",
+      "temps"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Aspect lexical et achèvement",
+    "method": "actes-ga04.acts"
+  },
+  {
+    "id": "E22-01",
+    "judge": "controle-lectures-ga04",
+    "wants": [
+      "construction"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Traduire une distinction absente de la source",
+    "method": "alternatives-ga04.alternatives"
+  },
+  {
+    "id": "E22-02",
+    "judge": "controle-actes-ga04",
+    "wants": [
+      "traduction"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Conserver la source de savoir à travers la traduction",
+    "method": "actes-ga04.acts"
+  },
+  {
+    "id": "E22-04",
+    "judge": "controle-lectures-ga04",
+    "wants": [
+      "négation"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Concordance négative interlinguistique",
+    "method": "lectures-ga04.interpret"
+  },
+  {
+    "id": "E22-05",
+    "judge": "controle-lectures-ga04",
+    "wants": [
+      "traduction",
+      "équivalence"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Équivalence asymétrique de traduction",
+    "method": "alternatives-ga04.alternatives"
+  },
+  {
+    "id": "E22-07",
+    "judge": "controle-lectures-ga04",
+    "wants": [
+      "contexte"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Alternance des langues et portée locale",
+    "method": "lectures-ga04.interpret"
+  },
+  {
+    "id": "E22-09",
+    "judge": "controle-actes-ga04",
+    "wants": [
+      "groupe",
+      "engagement"
+    ],
+    "methods": 15,
+    "choices": 30,
+    "shared": false,
+    "goal": "Engagement public et terrain commun",
+    "method": "actes-ga04.acts"
+  },
+  {
+    "id": "E22-13",
+    "judge": "controle-lectures-ga04",
+    "wants": [
+      "contexte"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Question en discussion et focalisation",
+    "method": "alternatives-ga04.alternatives"
+  },
+  {
+    "id": "B01",
+    "judge": "controle-vision-ga05",
+    "wants": [
+      "décomposition"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Décomposer la scène en composantes",
+    "method": "vision-ga05.segment"
+  },
+  {
+    "id": "B02",
+    "judge": "controle-vision-ga05",
+    "wants": [],
+    "methods": 1,
+    "choices": 1,
+    "shared": false,
+    "goal": "Inférer la grille et les motifs",
+    "method": "vision-ga05.scene"
+  },
+  {
+    "id": "B03",
+    "judge": "controle-indices-ga05",
+    "wants": [
+      "symbole"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Lire une légende et son domaine",
+    "method": "indices-ga05.legend"
+  },
+  {
+    "id": "B04",
+    "judge": "controle-indices-ga05",
+    "wants": [
+      "indice"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Confronter deux indices",
+    "method": "indices-ga05.compare"
+  },
+  {
+    "id": "B06",
+    "judge": "controle-vision-ga05",
+    "wants": [
+      "alternatives"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Segmentations concurrentes",
+    "method": "vision-ga05.segment"
+  },
+  {
+    "id": "B07",
+    "judge": "controle-indices-ga05",
+    "wants": [
+      "espace"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Séparer interface, décor et entités actives",
+    "method": "indices-ga05.roles"
+  },
+  {
+    "id": "B09",
+    "judge": "controle-vision-ga05",
+    "wants": [
+      "mouvement"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Regrouper par mouvement commun",
+    "method": "vision-ga05.motion"
+  },
+  {
+    "id": "T05",
+    "judge": "controle-capteurs-ga05",
+    "wants": [
+      "observation"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Conception active d’un capteur",
+    "method": "capteurs-ga05.design"
+  },
+  {
+    "id": "X01",
+    "judge": "controle-flux-ga05",
+    "wants": [
+      "observation"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Vérification en ligne",
+    "method": "flux-ga05.audit"
+  },
+  {
+    "id": "X09",
+    "judge": "controle-flux-ga05",
+    "wants": [
+      "simulation"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Comparaison indépendante entre simulateur et réalité",
+    "method": "flux-ga05.audit"
+  },
+  {
+    "id": "D10",
+    "judge": "controle-agenda-ga06",
+    "wants": [
+      "continuation"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Mémoire prospective",
+    "method": "agenda-ga06.schedule"
+  },
+  {
+    "id": "S03",
+    "judge": "controle-recherche-ga06",
+    "wants": [
+      "recherche"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Exploration bornée de trajectoires",
+    "method": "recherche-ga06.explore"
+  },
+  {
+    "id": "T01",
+    "judge": "controle-decisions-ga06",
+    "wants": [
+      "décision",
+      "expérience"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Expérience qui change la décision",
+    "method": "decisions-ga06.decide"
+  },
+  {
+    "id": "T09",
+    "judge": "controle-decisions-ga06",
+    "wants": [
+      "sécurité"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Expérience sûre sous budget irréversible",
+    "method": "decisions-ga06.decide"
+  },
+  {
+    "id": "W02",
+    "judge": "controle-decisions-ga06",
+    "wants": [
+      "sélection"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Arbitrer entre approfondir et agir",
+    "method": "decisions-ga06.decide"
+  },
+  {
+    "id": "W09",
+    "judge": "controle-agenda-ga06",
+    "wants": [
+      "recherche"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Gestion des coûts et famine des sous-problèmes",
+    "method": "agenda-ga06.schedule"
+  },
+  {
+    "id": "Y08",
+    "judge": "controle-routage-ga06",
+    "wants": [
+      "engagement"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Normes, permissions et engagements",
+    "method": "routage-ga06.norms"
+  },
+  {
+    "id": "Z12",
+    "judge": "controle-routage-ga06",
+    "wants": [
+      "sécurité"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Contraintes de sécurité et de préférence",
+    "method": "routage-ga06.norms"
+  },
+  {
+    "id": "I05",
+    "judge": "controle-lois-ga07",
+    "wants": [
+      "temps"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Effets différés et attribution temporelle",
+    "method": "mecanismes-ga07.causes"
+  },
+  {
+    "id": "J04",
+    "judge": "controle-lois-ga07",
+    "wants": [
+      "alternatives"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Causes concurrentes d’un changement",
+    "method": "mecanismes-ga07.causes"
+  },
+  {
+    "id": "J05",
+    "judge": "controle-lois-ga07",
+    "wants": [
+      "intervention"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Causalité structurelle et intervention",
+    "method": "mecanismes-ga07.calculate"
+  },
+  {
+    "id": "J06",
+    "judge": "controle-lois-ga07",
+    "wants": [
+      "simulation"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Contrefactuel individuel",
+    "method": "mecanismes-ga07.calculate"
+  },
+  {
+    "id": "V03",
+    "judge": "controle-lois-ga07",
+    "wants": [
+      "révision"
+    ],
+    "methods": 1,
+    "choices": 3,
+    "shared": true,
+    "goal": "Réviser la structure causale",
+    "method": "mecanismes-ga07.calculate"
+  },
+  {
+    "id": "J11",
+    "judge": "controle-contrastes-ga08",
+    "wants": [
+      "action"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Séparer action, attente et réaction du monde",
+    "method": "contrastes-ga08.contrast"
+  },
+  {
+    "id": "T03",
+    "judge": "controle-contrastes-ga08",
+    "wants": [
+      "expérience"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Essai différentiel",
+    "method": "contrastes-ga08.contrast"
+  },
+  {
+    "id": "U01",
+    "judge": "controle-procedures-ga08",
+    "wants": [
+      "procédure"
+    ],
+    "methods": 0,
+    "choices": 0,
+    "shared": false,
+    "goal": "Prévoir et exécuter une procédure apprise",
+    "method": "procedures-ga08.perform"
+  },
+  {
+    "id": "Z09",
+    "judge": "controle-canaux-ga09",
+    "wants": [
+      "propriété"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Représentation graduelle des propriétés",
+    "method": "canaux-ga09.interpret"
+  },
+  {
+    "id": "E22-11",
+    "judge": "controle-canaux-ga09",
+    "wants": [
+      "langage"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Raisonnement sur le choix des mots du locuteur",
+    "method": "canaux-ga09.interpret"
+  },
+  {
+    "id": "E6-06",
+    "judge": "controle-arbitrage-ga10",
+    "wants": [
+      "cause"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Transport causal avec recomposition",
+    "method": "arbitrage-ga10.standardize"
+  },
+  {
+    "id": "E24-03",
+    "judge": "controle-arbitrage-ga10",
+    "wants": [
+      "intervention"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Sélection → agrégation → intervention",
+    "method": "arbitrage-ga10.standardize"
+  },
+  {
+    "id": "E5-01",
+    "judge": "controle-canaux-ga09",
+    "wants": [
+      "visibilité"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Modèle du processus de visibilité",
+    "method": "canaux-ga09.observe"
+  },
+  {
+    "id": "K05",
+    "judge": "controle-canaux-ga09",
+    "wants": [
+      "observation"
+    ],
+    "methods": 1,
+    "choices": 2,
+    "shared": true,
+    "goal": "Modèle de bruit et d’erreur de lecture",
+    "method": "canaux-ga09.observe"
+  },
+  {
+    "id": "E01",
+    "judge": "formula",
+    "wants": [
+      "composition"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Conjonction et jointure avec égalités",
+    "method": "requetes.E01"
+  },
+  {
+    "id": "E03",
+    "judge": "formula",
+    "wants": [
+      "preuve"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Variables partagées et témoins",
+    "method": "requetes.E03"
+  },
+  {
+    "id": "E05",
+    "judge": "formula",
+    "wants": [
+      "connaissance"
+    ],
+    "methods": 2,
+    "choices": 2,
+    "shared": false,
+    "goal": "Négation explicite et monde ouvert",
+    "method": "requetes.E05"
+  },
+  {
+    "id": "F08",
+    "judge": "formula",
+    "wants": [
+      "conflit"
+    ],
+    "methods": 2,
+    "choices": 2,
+    "shared": false,
+    "goal": "Paraconsistance locale",
+    "method": "requetes.F08"
+  },
+  {
+    "id": "G03",
+    "judge": "formula",
+    "wants": [
+      "ensemble"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Différence et intersection de descriptions",
+    "method": "requetes.G03"
+  },
+  {
+    "id": "I07",
+    "judge": "formula",
+    "wants": [
+      "événement"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Ordre partiel et indépendance d’événements",
+    "method": "requetes.I07"
+  },
+  {
+    "id": "K01",
+    "judge": "formula",
+    "wants": [
+      "monde"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Ensemble de mondes compatibles",
+    "method": "requetes.K01"
+  },
+  {
+    "id": "V02",
+    "judge": "formula",
+    "wants": [
+      "comparaison"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Comparer plusieurs modèles sur le même retour",
+    "method": "requetes.V02"
+  },
+  {
+    "id": "V07",
+    "judge": "formula",
+    "wants": [
+      "réfutation"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Détecter que toute la famille est fausse",
+    "method": "requetes.V07"
+  },
+  {
+    "id": "Y04",
+    "judge": "formula",
+    "wants": [
+      "connaissance"
+    ],
+    "methods": 2,
+    "choices": 2,
+    "shared": false,
+    "goal": "Logique épistémique dynamique",
+    "method": "requetes.Y04"
+  },
+  {
+    "id": "E2-04",
+    "judge": "formula",
+    "wants": [
+      "monde"
+    ],
+    "methods": 2,
+    "choices": 2,
+    "shared": false,
+    "goal": "Accessibilité entre mondes",
+    "method": "requetes.E2-04"
+  },
+  {
+    "id": "E3-07",
+    "judge": "formula",
+    "wants": [
+      "condition"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Résiduation de relations",
+    "method": "requetes.E3-07"
+  },
+  {
+    "id": "E5-09",
+    "judge": "formula",
+    "wants": [
+      "concurrence"
+    ],
+    "methods": 3,
+    "choices": 3,
+    "shared": false,
+    "goal": "Ordre des mises à jour simultanées",
+    "method": "requetes.E5-09"
+  }
+]

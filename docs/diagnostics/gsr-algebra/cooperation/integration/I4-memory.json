@@ -1,0 +1,2220 @@
+{
+  "protocol": "predict-public-change/v1",
+  "sha": "dcaf2b4ba30a9a4d3b688d45748b6623a6a045fb",
+  "roster": "efd9070df100686ba1be9bf51ec84a2db0c05a37859ae6fa58dd7e28217aaaf8",
+  "episodes": [
+    {
+      "source": "DC22",
+      "step": 210,
+      "proof": "7c4e766c5d966b08dd15092f549c93e0b67b803b9f97a931d48d7061861bb209",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DC22",
+      "step": 214,
+      "proof": "30ba7a6ed66214eb2a90dfab0c530087b99797275fa9ad252dbfe0590ae81ed2",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 236,
+      "proof": "14fea781cf979dba226dfa2e1112ef4fa9e5e2550f13441573abfd3738e34d8b",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 269,
+      "proof": "5057f9af81e4c6d4f32fdd763dc351995bb34c39ac8e3af43b5cd2310b503acf",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 347,
+      "proof": "52ce254149a3ddd88cea66b2c456d4e8aba8b6f057ee724c4d677c34a6bfd37f",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 383,
+      "proof": "59da1dc9da76ef53f1fada8026e307a26321e5280ab3d28a5a37127d45f8619f",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 393,
+      "proof": "0382addbc8bc884bd19813910e1a7e0523910c794bb7f11e7afa3d8e072161eb",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 445,
+      "proof": "69bae701807eb9410f0dce8cec98b08a46c142ba41e9c6c10d5fbff6d40bff68",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 521,
+      "proof": "81787c04a6aef8c7a01acf9ec04063b536ed4f3788ce1e0107ee98900b54ca4c",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DC22",
+      "step": 524,
+      "proof": "0e36b72498b0241836817c8f191076230f1b86467b0507f5ed3b74e3f95f6bfd",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 535,
+      "proof": "3af0c90cc6669ea4119c49eeb48a2b6ce9011db2ac4a63b974db4f49a1f8c6c5",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 602,
+      "proof": "e213877070ba2e69d404f204a6b9268efda34ed191561cbf5552cfb361f46c80",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DC22",
+      "step": 617,
+      "proof": "4866203af1cef4aebfdd75dd12ed332da8831954082f7e0d8190b9587a3bdd87",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 618,
+      "proof": "f242c8aa7af732e792b3868ef7550120249294e2c93729a89fa74612554c6342",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DC22",
+      "step": 619,
+      "proof": "e059da319c53833b5789e2f6b91ef8a220079912aeaff736a4b0f094721d5247",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SK48",
+      "step": 109,
+      "proof": "6e355564529612ff2cb338e2d84f320b25347e39ee266d08cd17574b83671fa4",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "REGN",
+      "step": 27,
+      "proof": "ad2a87d5723633b252a6450ecd6dfa15e07cfee074c008715c3040452a9ae533",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "REGN",
+      "step": 31,
+      "proof": "7e357404a6c77cb21ec1bdf3e9cfb60e5a19beefea58c79b7266162c1a7e9b6c",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "REGN",
+      "step": 34,
+      "proof": "4a491be6cafc2ed04be3b34eafc8f618ed1ad383c92787bcad7e1ea6f8cdf05a",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "REGN",
+      "step": 35,
+      "proof": "b2d1f4bacff9a532efcd0eb2981f3f7efb87e9480c48c490c3acfa777f4ed882",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "REGN",
+      "step": 56,
+      "proof": "f62d290f066a0a2a0df3716046a4c08ce867eb3b792fd51a37aab0b84612942f",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "REGN",
+      "step": 66,
+      "proof": "851b1927627ec73c0285507fb306b6a0e9510e7e0c053182c0e500f749e4fee3",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "REGN",
+      "step": 69,
+      "proof": "8c724fd89f572e0a01e9222afa436c6fdf4c09e6cc21f6991fc5dc8ba48f4496",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "REGN",
+      "step": 70,
+      "proof": "cb63c0a1457f3421bc9f729b859f6568273c5b2056709cefb1aaaf08b75e89c0",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "REGN",
+      "step": 83,
+      "proof": "71fb58074f435c990831a839f4f8a8e95f8bf445d06bd0632a830846a6029465",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "REGN",
+      "step": 86,
+      "proof": "350fbb83d93c4766214ed6641766f8404b761d2d1c3e15c7161951836dcd69a7",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "REGN",
+      "step": 100,
+      "proof": "1150644b1b67fc2ff16782e291ebd2b92461cea310dda40f6d51405cab05ac99",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "AS66",
+      "step": 37,
+      "proof": "053f37409a325017dc30d4bcb5afb2b65466ff29a023b89c79b5b3c76aa812d8",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "GABA",
+      "step": 368,
+      "proof": "57477f0f799750b4291f8af3d1c2bf1b7778bcc3ec4dda7e6bcc0d9bc6db4e31",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "CGWL",
+      "step": 134,
+      "proof": "bb0d236770e707f052d2b3333ca0d21db899b396b9d9df2cc78f9d38380de367",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS01",
+      "step": 209,
+      "proof": "4226c2c945af2c61f31da298af8ad3a1e43060af791c07a91f1ac49f16132636",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS01",
+      "step": 281,
+      "proof": "91fe6c0841892bd3d6c7fa5deaa7a6bb1515c872414b4bbc6a59812dc730abe5",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS01",
+      "step": 298,
+      "proof": "69536a154b99881e342510260ea35585e454defb61d5f640c3faff029df6a1b8",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS01",
+      "step": 323,
+      "proof": "983e5a403ae668cd42313df15a12a97e2a5608cc18b77722f1f63cbc49a02127",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS04",
+      "step": 134,
+      "proof": "bc26ff61bf591b07bee61532524feb78a438c9b884e75b8cfb03936b104be6e7",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS08",
+      "step": 139,
+      "proof": "5bc1a7d655b2c40af2149a616b706caa9bf4feae1258668dc6cef75a38bc53c1",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS08",
+      "step": 141,
+      "proof": "8e9ce0c1670a11fe6bfeadd13272451385eb274443aee16a471069c1b1187bf1",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS09",
+      "step": 89,
+      "proof": "4fc5bd94ebc44caa01ca5b70caa7676bb4a253f5b1dec5bde510682137c1c72b",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS09",
+      "step": 97,
+      "proof": "f86908847bb33088a72cd05028520accbd99d916ca9f288d7578e18134bb9a84",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS11",
+      "step": 38,
+      "proof": "02742e3e0d959e0624a295948811de16e8750a2ec603fb220a036d55a85946ed",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS13",
+      "step": 70,
+      "proof": "b6e9054128f15919637a51bf074e213aab42046d9a43d2546a013e378617f6c2",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS13",
+      "step": 73,
+      "proof": "f5cf4e3003597e04d395dea7560078b3ed86f81c8ecd8c5ad575dd14982bdd80",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS13",
+      "step": 99,
+      "proof": "3ce75552e50e54e12e4399b3ed9637986e50ba908aa023262ebf3fe7f0613d87",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS13",
+      "step": 109,
+      "proof": "330821cc492717fa89a2dca611280b94d2a3962fbe5206a21e88dab3138040a7",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS13",
+      "step": 126,
+      "proof": "2a85e570e2d5c77c44ed5c08d417547eb19cf393a6ef5f16088b2396abd97828",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS17",
+      "step": 29,
+      "proof": "3de729bba98c943b7885d4bd20ae7463022e221b264afe0d6602e4c364c77e88",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS17",
+      "step": 73,
+      "proof": "cd085107e95653fe4c01e4bd7b1ec4d5ef1fc86b406a04e140c22816e0a798c2",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS18",
+      "step": 65,
+      "proof": "e26ad5886ebadaf96ef0cdf4a0ed7af5b392a145b10fa67e24780fd53d192050",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS18",
+      "step": 86,
+      "proof": "383e48300dca01cb439da34084421dac63b0ee70ef9772fa7fc8fea14d9a3d7a",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS18",
+      "step": 88,
+      "proof": "b3b3083978d1ffff8158fcf71460ffe4660abea8c9fcc10a1919876cbc10da48",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS18",
+      "step": 93,
+      "proof": "ead282f8785345f73722a156bebad59b5aa3c39e3ab939b9d07c86c4f3084db6",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS18",
+      "step": 96,
+      "proof": "9621394db5a355a2d6f73908bb344fae1dad701a08abeaae9f0ff406e72a45a3",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS18",
+      "step": 99,
+      "proof": "b220f969f50f47a611351a8c9ce82962e5d56e0948dff0be83bbc30f070b34d1",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS18",
+      "step": 102,
+      "proof": "57cab5c085707e862e488e766c5436ba09cd0a995da4a7e7dcb6d5d0d139daea",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS18",
+      "step": 105,
+      "proof": "b4c4b69cf99f1d1b99cc4e26e3d2ea47219b81064b118fb189f2e4653b8e6e1e",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS18",
+      "step": 106,
+      "proof": "cb5f642a931144ba3d848f9e8e13466c862aced33b30d92bfde88c9ab20278f9",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS18",
+      "step": 109,
+      "proof": "6939c441fdb621f63ff106d263a50af0e4cc9e180b79fd60345fa7aa550eaa14",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS18",
+      "step": 112,
+      "proof": "d03bd71728cf4c513a6b1a2c6aad444e0fc8c21164bc29aa64f1fe042a0828ea",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS20",
+      "step": 32,
+      "proof": "5eb885d35ae5b651590cce8662ea21d8be75419a825a2c07edf4d4a288c9df1a",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS20",
+      "step": 49,
+      "proof": "f9e5ef19a926775a8d4b31a13502d2740c37a31a18e6c61e989feb6116d57fcd",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "absent"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS20",
+      "step": 51,
+      "proof": "958a245c6caf6d89ebc246ca65cd730d4c48bfbe7b65adf363e90e1e2ceaab97",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS22",
+      "step": 48,
+      "proof": "e58d8e09f1a41610ae1acce343ab6f5263bd8559b5765b2f051b558bdbc026d5",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS22",
+      "step": 51,
+      "proof": "3a66307fcdb65e5bfdf7de40ef55ee8a441764ad8b33643fbb7edfcdd8304d54",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS24",
+      "step": 12,
+      "proof": "3f9255cba753b54ca3d9ec6de84d41e1e0fc3ce68f304ff59159ed416832b97d",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "SS24",
+      "step": 16,
+      "proof": "8ec424a429034cd76eb6611eb3ba4303e5881a3f8cde2646d4193c887d3606b1",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "SS24",
+      "step": 30,
+      "proof": "8c4b778883374aacd3af301d51f813e56c11244ec15f074e39cab11019cd3d15",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 104,
+      "proof": "1ae234aa1e3bd937dc67c82aeee90d8a4687007339a3374a86c00e75345acae0",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "absent"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 129,
+      "proof": "f07ebfb56b504f19abd937afb98bb9d267979bf44e439880cba20b07ef3b10c0",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 130,
+      "proof": "97abbc442c7531b1d1109670cecb48fc7c9faded32157b603d84209272559c22",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 133,
+      "proof": "ce13ddd02cd916953381767f8e1690ed61b8b9a5a1598f1138d8283e60054e75",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 134,
+      "proof": "8a9c61acad42247186655692f139ba8da3bc3641663cad861044b9924043c74e",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 137,
+      "proof": "a4754d0fb24f77350fac92a48f6dec18a9712ce9a1c32c24dd2a74f426e90aab",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 138,
+      "proof": "c1543b9c1c5e3d5c22a9b820b50de19973eb9491b0495a1ee35dd6620596db22",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 139,
+      "proof": "a4b52c2b81cc7267840c3ae1da258bfbfa4966e401ae5a39d3b5752b3fa1e5d3",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 141,
+      "proof": "101611d183e28d18cb6d60a269023757f3c2d127615dc62e2226a34603ca93d0",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM6",
+      "step": 142,
+      "proof": "88b16743f57e29a3e28d2fe523e6cab1362db9926b03031efa8e7b9793eb76a6",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 146,
+      "proof": "f9b24f019105fa6eb0989bad2dff193a57987d0c8dd3c7e5f0fb55e6bfbfacd0",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 147,
+      "proof": "fead44ea55bf926f2c9384f43666c54f4f53f02cbd67406722356e2754db34fd",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 148,
+      "proof": "d5fe53a354714d2329ffb0d7db94be5079350c30ea616ac89a623784210f1c0e",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM6",
+      "step": 152,
+      "proof": "82ef6b3ffd528d50c1452937766807e8ac8d311c9138db6eba771b58e6dc191c",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 155,
+      "proof": "09cd9413ba80eb6e6543ae4b738daad7ccaf98488d3ddd5f5032b23ce0ab5c75",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 158,
+      "proof": "b82e09c07e6d7e2b1bcd815a201af2366c8c4532558e65521918a06ff22fd839",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 164,
+      "proof": "cfcf901376dc8de2cd509ea92aec13c321428f791667f218a4edd17734750a91",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 166,
+      "proof": "5cbd126e3d5324d605603bcc44a9646d88220178ea76a0508b26e157ccea170e",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM6",
+      "step": 168,
+      "proof": "53761f9618880f3e18fe11cfd7aaa2862e615fe15e9226c43f198ea05d0da124",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 169,
+      "proof": "b3ce161a8eb61ee02a414f9efa7738d25d5f49ac379206b4bad59b573739a6bf",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 171,
+      "proof": "745d39b78c9b0c8638e21a361af91e565fbc09f8fcdd3c3407457fc9ca53a3e0",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 174,
+      "proof": "b86711a0556199c6b32c25c2b3e4d5bc91d4f91c64aa9fbf76a096d384a5dba9",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM6",
+      "step": 175,
+      "proof": "a08ea07d0f589349ec83785f4e12bc49ba79d674c55fec9e7c1adac660c6376e",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 119,
+      "proof": "cfee03594b2c351020c92d57d3b5a044c690f73f50ea0e512bdeb3cfebb3bd44",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 148,
+      "proof": "befe5293231f79af945fb519f3af2f2de51d2c60c96d500ed4d0ff6c8e3e98cf",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 161,
+      "proof": "4e87ef11f346d7f5d7653d4991a8bf89abb238763564f982680c8d115c903520",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 163,
+      "proof": "0dd1bcf6e45cc33c4788a30c46d6e0ed696b5c5582edcf30e43edb4fecaebb1d",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 164,
+      "proof": "5c035b6a7ce17b795c9efc4d42940f6d318ca4fcb7eb9115b952de333321ef52",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 168,
+      "proof": "74b751f996d70cc401b0f7f765cb8f7f071f553e9110117a708ef6fece6a2cc9",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 169,
+      "proof": "973a623aa4cc805bed5dfba1ecda3f3ee42fe6721254aeb188a0ea8bd4af2895",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 174,
+      "proof": "0b1afe51d80249564df6365c5dc9e6a611cf1ad74fa681074d4b35955848a9dd",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM5",
+      "step": 177,
+      "proof": "c0640827d7c3dd9539d4cdd4021cde587309933a561398b8921db3c4bb36a254",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM3",
+      "step": 120,
+      "proof": "99baed6d467a1c714b1cb9fde923e243152f4c2f0fd816331060f4248d7d75f9",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "absent"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM3",
+      "step": 122,
+      "proof": "3d442386e892e81ceb06aefafaf512779b21d3f3dbb6d47601265c164fc3fe98",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM3",
+      "step": 125,
+      "proof": "5996be5be765d4463d208e1367dae174079cdb37b9fc1d0aebbc0ddc16b66f8f",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM3",
+      "step": 127,
+      "proof": "07ad5abff2e3dec49088c7857df7b89a8c839060874d5ca79977abebb8c2ba6d",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM3",
+      "step": 136,
+      "proof": "85c737e9fd42aa7495fd922009f7ed181f4194ee9d188806df996e4051c5d025",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM3",
+      "step": 140,
+      "proof": "7f48996428ee1045340b40484099b0dfbb48b3d4aa2817f9c9a5f77dd15142ed",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM3",
+      "step": 142,
+      "proof": "0e06a5f9291e83e1788787ebf7ebfbabe59ee7676ba980a93d4704c9958aabf7",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM3",
+      "step": 143,
+      "proof": "4a6a0f0f0a0ac6b7863a727582e417baa78e7aa5f6399fae13108ec4387afe73",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM3",
+      "step": 144,
+      "proof": "881732ea05bd75aabbfbf4130d1a0f4ac973f5ef8e495201ebf124ecf63e4ac5",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM2",
+      "step": 105,
+      "proof": "f220f1a8b7cd8c6406ca0d230fa395348df8720afa51a0e4d800b37904b6d46a",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM2",
+      "step": 108,
+      "proof": "9dcec46c4d0773cafeb11b616f94c686d3f946f7d9d0b4f6491710596ecea74d",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM2",
+      "step": 124,
+      "proof": "501e652815fedc6f48484bcc0ac9d9d335196386b2fc102dff2fc7b32e5546be",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM2",
+      "step": 130,
+      "proof": "761cbb240b718d42fd9fd58ff8ca93e57f9c3dc46777440b24a77d133cd39eaf",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM2",
+      "step": 131,
+      "proof": "462ef42864ad08b27854fdcba3d9d9ecf74311be8602672ae74110662fd6df41",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM2",
+      "step": 134,
+      "proof": "d5e4da005e4643f113f29d920e5fd14c192a055d0e31855b400d78d747d30eea",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM2",
+      "step": 137,
+      "proof": "9e94349fa4b1a3d0bef2273791079f0208f076c7c274cef648da586b9210442e",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM2",
+      "step": 143,
+      "proof": "8e078daa530bfaaf92cd735c50a214aa88acbb8a9b0bf980de3650a10aa85783",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM2",
+      "step": 150,
+      "proof": "ce17956ab314fc36b0deeec95fa6a96bfc43eef979c5ef888a1f969e2d95c79d",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIM2",
+      "step": 154,
+      "proof": "4567155dcad45c6f19a40c01c62b0bb43901b3ed17b94d1c0bedfd247c073c46",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIM2",
+      "step": 159,
+      "proof": "ac27d5697349fbfd131a55d1b09dad8d88e24aa9a9af9e9c0564e0f3d8c8e76d",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIMS",
+      "step": 48,
+      "proof": "817c164b733e02206f3c9abde909cb229d54169c8d78a2b3acb7f92583427882",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIMS",
+      "step": 57,
+      "proof": "cb6a85c9a4eaf9c0ada214191ba17072dba6d0317205f4e096f3f283379ddcd1",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIMS",
+      "step": 58,
+      "proof": "6248900fc959877736fcc99d6872e4c35bec16353bdafe87f5e141978817de43",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIMS",
+      "step": 60,
+      "proof": "fcef7abb09bf0f5f654adf83d4597c7751d65979b62d6be3f5ced77bf5092c63",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "DIMS",
+      "step": 91,
+      "proof": "1b460ca2fa51c3c98acd5dec373785fc1fdb9fed6c6c3a962f1b2c4847dacf3f",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIMS",
+      "step": 92,
+      "proof": "331aede9599319c7eee10d3a98220f85e293f0fef8f70dc5c85b07104e8eb1ed",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "DIMS",
+      "step": 95,
+      "proof": "193c04ffd26b3dda1b6d4f9b47c8259471dd8413fe54a54dbe15e52a5d6430d7",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "HDL3",
+      "step": 163,
+      "proof": "d223373c19eeb4bc65d4e19fa9004b79fd078489e44495fb5382f0f44c28cc2e",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 181,
+      "proof": "59dff1f3f51f227fe8a407ef2ea3989605699ff72316892bcbd4f714b1c14eb4",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "HDL3",
+      "step": 186,
+      "proof": "0c7b47ec07aa862db046ee722ad9d571097088c0613a489498519b4d422c4b69",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 188,
+      "proof": "86dfc654aa223522ca3c00956cabeb476f01a54ee2a998f712440460c05f59fb",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "HDL3",
+      "step": 190,
+      "proof": "4f2631ad5858aa1c71f53e678c920ab5099a99a3b8ff7e20ff931212a20cdaa3",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "HDL3",
+      "step": 191,
+      "proof": "62ff9fa3e391b1ec730f905a369211ca8b11cd2d33e800642d3b00695b7a4622",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 192,
+      "proof": "23a0d14f0f6a9b8e2b89fe8a557d4fb54e8cd64eb37eaed0620653b401f69ad9",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "challenge",
+        "sequence": "support"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "HDL3",
+      "step": 193,
+      "proof": "6d0eb8cdfd5208dc873b41baa29bb94b2cbf56bd9bb5ccbdb7f2f3b154c35638",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 194,
+      "proof": "4569fdd6a0c9110c5ff68db51c6a8966bacca952cde978ca34c264ebdd48bf5f",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 196,
+      "proof": "d8ef81bc6bec81b25229c7e337a2a4298c8f25017f33b4f82acfdc5528962d42",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "challenge",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 197,
+      "proof": "925dc000ff571794e17ee76057fc4081a7ef5551a87fbef2f0c800d00588b204",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 199,
+      "proof": "d0ee04962f5761da8a2d2952925d251fccfdbb2097a0a7c1fa1a0877cca846b9",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 204,
+      "proof": "b4060e81124af70497bbc374b0d72d0c6b187b1377177f55f9b11daee0c63811",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL3",
+      "step": 206,
+      "proof": "cf64dd3fd845f1b930db46769c7c7db6e7d0557a3967eddbef16ba7730d4dbbb",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 306,
+      "proof": "f3c43839b61d5882e3eb865fdaa283915ddde1492ddc9081ca4b0d87649b4370",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 319,
+      "proof": "de1c8c3bf9b36dfdb34f3c80e5d595ec26e42be0c11857ead73b319dfadab408",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 325,
+      "proof": "c32f44ad2f1e4058f2dc6f991ad355ee9752738b50432b07aaaad34ed04d5228",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 327,
+      "proof": "3773b3e3e0d310dccc984d007791b1a5286e346972b3bcdd08b237a84cdf8d4b",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 334,
+      "proof": "b3d20edb84268f728e43b5e3340cd32efbc117edfcf0747f69b45de711491095",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 338,
+      "proof": "4e79b7118ad381db005b97413df557f63ab471822d298337cc9725033816ad90",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 341,
+      "proof": "3b2205f875a43c9c6ebd84d2c80d0f001667e9a66ff4f4ec5954cbb06e2f0552",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 342,
+      "proof": "c14d2a144ccb529b8798944368f0b40b5ef06654dbc2f6339adf134cc2d8a039",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "HDL2",
+      "step": 351,
+      "proof": "c9870a584ed0d53f848a6d9b4ba13c05197e02618b4ee6ebe11b0ce5ce43b742",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDL2",
+      "step": 358,
+      "proof": "ad364696bfaf374864106302c5da3f9cab2e848a002ee8e28102f407a8e3bdbd",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDLE",
+      "step": 163,
+      "proof": "d49b8e693457664f8e3c50a69f00a32dafef63eb96b79240a7d31332b50cd606",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDLE",
+      "step": 433,
+      "proof": "ccf4105fe343037b634478e8d8d252d9628cf2a9831334543360a33ca2d93e4e",
+      "control": "still",
+      "challenger": "change",
+      "local": "still",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDLE",
+      "step": 436,
+      "proof": "75eb9090312421b263c844be1165cd53b7996cbece2fe32e25ee9c0ad750a6b2",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDLE",
+      "step": 438,
+      "proof": "72aab583eff126ae3be05b4ec776456c5c410cbfd01d37865f7b2620c34fee1a",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDLE",
+      "step": 485,
+      "proof": "d5f0d5e58d5e79a8cdfeb347453fdd759310d1c5bea6b486187d0d7facab41fe",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDLE",
+      "step": 505,
+      "proof": "bba73e8bc9fe147714477fed2fd98fcae2ae4edb57b956fd00b20a8f82a73990",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "still"
+    },
+    {
+      "source": "HDLE",
+      "step": 512,
+      "proof": "4f6645c3bbe73157e687222927a85e2343edcd6811ae07f070558a2f6928f7e6",
+      "control": "still",
+      "challenger": "change",
+      "local": "change",
+      "facts": {
+        "expected": "still",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDLE",
+      "step": 616,
+      "proof": "d76a56249b7482e5ec82c11fd88d009c09260b6e8a0aff44b29df934d0c55609",
+      "control": "change",
+      "challenger": "still",
+      "local": "still",
+      "facts": {
+        "expected": "change",
+        "context": "absent",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    },
+    {
+      "source": "HDLE",
+      "step": 621,
+      "proof": "59e730e8e4a1291b1da3c4c13458d4342c36b4abe9f4388dd79478317a8c41ce",
+      "control": "change",
+      "challenger": "still",
+      "local": "change",
+      "facts": {
+        "expected": "change",
+        "context": "support",
+        "sequence": "challenge"
+      },
+      "effect": "change"
+    }
+  ],
+  "checksum": "a4a95d9e553bd2a1ab07f34bdc2da52cc17146a5184f67d138cfed8cb254139a"
+}

@@ -1,3 +1,5 @@
+import { schemaSample } from './i3c-schemas.mjs';
+import { task } from './i3c-tasks.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -70,13 +72,18 @@ test('47 finite formula families against the independent interpreter', () => {
           h++;
         }
         const check = model(domain, original);
-        const result = process.env.I3B
-          ? routing.solve(
-              { domain, ...tables },
-              routing.candidates({ domain, ...tables }).length === 1 ? undefined : gsa.describe(id).name,
-            ).outcome
-          : gsa.call(id, domain, tables);
+        const spec = routing.queries.find((q) => q.id === id);
+        const result =
+          process.env.I3C && spec.intents.length
+            ? task(routing, spec, [domain, tables], process.env.I3C, 'formula').outcome
+            : process.env.I3B
+              ? routing.solve(
+                  { domain, ...tables },
+                  routing.candidates({ domain, ...tables }).length === 1 ? undefined : gsa.describe(id).name,
+                ).outcome
+              : gsa.call(id, domain, tables);
         assert.equal(result.kind, 'answer', id);
+        if (process.env.I3C) schemaSample(process.env.I3C, 'formula', spec.method, [domain, tables]);
         assert.equal(result.value.length, formulas.length);
         result.value.forEach(({ columns, rows }, i) => {
           const actual = new Set(rows.map(JSON.stringify));
@@ -229,6 +236,17 @@ test('Archive, conditional perspective and role projection use genuine evidence'
     const shared = routing.dispatch(facts);
     assert.equal(shared.method, 'motifs-gi06.align');
     assert.equal(shared.choices.length, 2);
+    if (process.env.I3C)
+      for (const spec of routing.queries.filter((q) => q.method === shared.method)) {
+        const result = task(
+          routing,
+          spec,
+          [facts.records, facts.situation, p.value.p, facts.budget],
+          process.env.I3C,
+          'direct',
+        );
+        assert.deepEqual(result.value('Local'), shared.value('Local'));
+      }
     assert.deepEqual(
       shared.value('Local').map(([m, , u, a]) => [m, u, a]),
       [['m', 0, 'go']],

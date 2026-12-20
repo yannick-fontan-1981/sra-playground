@@ -1,0 +1,1059 @@
+{
+  "summary": {
+    "judges": 122,
+    "methods": 111,
+    "distinct": 9588
+  },
+  "results": {
+    "actes-ga04.acts": {
+      "ids": [
+        "E8-01",
+        "E13-10",
+        "E13-16",
+        "E22-02",
+        "E22-09"
+      ],
+      "witness": "markers",
+      "example": "97f32e6647af5b13189c1c671dd6aac9b9d424d5ee1e5d7989ebfac8ee59be28",
+      "judge": "controle-actes-ga04",
+      "distinct": 237
+    },
+    "analogies-gi01.structure": {
+      "ids": [
+        "B05",
+        "H09",
+        "O05",
+        "O06",
+        "AA06"
+      ],
+      "witness": "mode",
+      "example": "82d08edbcc7c0974dc4a99642f37edf47d36c4242aabedaf3d64749c5fe8bf3e",
+      "judge": "controle-analogies-gi01",
+      "distinct": 89
+    },
+    "analyse-ga02.local": {
+      "ids": [
+        "E12-07"
+      ],
+      "witness": "value",
+      "example": "9ae217491d3e432d44f10a14396ac774eb736ead8c3b4226ae8e6a9aa3e82362",
+      "judge": "controle-analyse-ga02",
+      "distinct": 3
+    },
+    "analyse-ga02.sensitivity": {
+      "ids": [
+        "E12-15"
+      ],
+      "witness": "matrix",
+      "example": "9c8ecde5504b25e424c4a6aac5f9dc57d6f9ce2e4dc59a50cd29e78247a05db3",
+      "judge": "controle-analyse-ga02",
+      "distinct": 1
+    },
+    "applications-ga03.pullback": {
+      "ids": [
+        "E21-02"
+      ],
+      "witness": "U",
+      "example": "8c877294c7047deb1b5feb119a57f2786ac0092cdd6135b45a6865d47a12ee95",
+      "judge": "controle-applications-ga03",
+      "distinct": 144
+    },
+    "applications-ga03.lists": {
+      "ids": [
+        "E21-12"
+      ],
+      "witness": "indices",
+      "example": "ae62fe49d7f5e17e8acb4faf63fbaba9529798331fdb3c9a439b1d8a1ff63700",
+      "judge": "controle-applications-ga03",
+      "distinct": 24
+    },
+    "arbitrage-ga10.standardize": {
+      "ids": [
+        "E6-06",
+        "E24-03"
+      ],
+      "witness": "arms",
+      "example": "b20b6bdf0d0f380b0ae125f9f8179bbf5c6a271199f2a648923aeb51180a7dd3",
+      "judge": "controle-arbitrage-ga10",
+      "distinct": 4
+    },
+    "bornage-ga02.interrogation": {
+      "ids": [
+        "E7-08"
+      ],
+      "witness": "questions",
+      "example": "a1ae4287b0eb181de9d8161238becdec22ae9270644d068a78278b08cae4fb9c",
+      "judge": "controle-bornage-ga02",
+      "distinct": 1
+    },
+    "bornes-ga02.budget": {
+      "ids": [
+        "E15-14"
+      ],
+      "witness": "margin",
+      "example": "f08ba7430a684e58fc04936e26dcc4960e19bb6886041d066e54a51b57954ae9",
+      "judge": "controle-bornes-ga02",
+      "distinct": 6
+    },
+    "canaux-ga09.interpret": {
+      "ids": [
+        "Z09",
+        "E22-11"
+      ],
+      "witness": "expressions",
+      "example": "f5cce5cf3bbfe2a051631e5656452939fdfd988cb36c4a1f5bbe099904c1590b",
+      "judge": "controle-canaux-ga09",
+      "distinct": 5
+    },
+    "canaux-ga09.observe": {
+      "ids": [
+        "E5-01",
+        "K05"
+      ],
+      "witness": "priors",
+      "example": "ac282e15b6b288d99aa98d4fcc83b0d8375535db6521b68e4945e7e78ac83742",
+      "judge": "controle-canaux-ga09",
+      "distinct": 9
+    },
+    "chemins-gi02.graphProof": {
+      "ids": [
+        "P04",
+        "R02",
+        "R10",
+        "X06"
+      ],
+      "witness": "prefix",
+      "example": "9eaa3a7501920414433cc5fdf396dc0b30980b3629375dfa8dc1dd799d716d8f",
+      "judge": "controle-chemins-gi02",
+      "distinct": 276
+    },
+    "chemins-gi02.temporalProof": {
+      "ids": [
+        "E23-01"
+      ],
+      "witness": "birth",
+      "example": "96f4090ecd42327034abdca8a8507c8721b8c4e82525c5855bdeda8b04223b62",
+      "judge": "controle-chemins-gi02",
+      "distinct": 746
+    },
+    "contrats-ga03.pipeline": {
+      "ids": [
+        "E4-12",
+        "E26-31"
+      ],
+      "witness": "post",
+      "example": "dd33db5b99f58cd5705280ac9c9630cf227360c734106fe3908a2d16233b304b",
+      "judge": "controle-clauses-ga03",
+      "distinct": 128
+    },
+    "collectif-ga01.diffusion": {
+      "ids": [
+        "E23-10"
+      ],
+      "witness": "vertices",
+      "example": "8e6ddf01cd688b2ea62d34218447425744eb2f44464bdf57a596fa96dfbaa06a",
+      "judge": "controle-collectif-ga01",
+      "distinct": 30
+    },
+    "comptes-ga01.groups": {
+      "ids": [
+        "G01",
+        "G04"
+      ],
+      "witness": "entries",
+      "example": "82da18fb808c8a5c23ceafec5eca54c50389ca637e51b4fe6130fec400fd0869",
+      "judge": "controle-comptes-ga01",
+      "distinct": 37
+    },
+    "comptes-ga01.election": {
+      "ids": [
+        "E8-03"
+      ],
+      "witness": "voters",
+      "example": "c5b76ae0e1950006bb4551ee9645d4f1915c8d40acf9a3b75e507a109ab82801",
+      "judge": "controle-comptes-ga01",
+      "distinct": 132
+    },
+    "residus-ga01.residues": {
+      "ids": [
+        "G06"
+      ],
+      "witness": "words",
+      "example": "f7b3ab7a3378627bc4a6c798d469ad26d33daa99f7e639a0623b8c1488305cf0",
+      "judge": "controle-comptes-ga01",
+      "distinct": 8
+    },
+    "contraintes-ga01.flow": {
+      "ids": [
+        "Q08"
+      ],
+      "witness": "balances",
+      "example": "da7fc8986dbf4d232c7be45c1306d25d47ee37b8f16ca16f55f31d4ba24cbef3",
+      "judge": "controle-contraintes-ga01",
+      "distinct": 8
+    },
+    "contraintes-ga01.schedule": {
+      "ids": [
+        "R07"
+      ],
+      "witness": "jobs",
+      "example": "e8328270fab0d775f0cfe45554c27f73c0c3b0ac06afaca40a971f1e97fb8f9e",
+      "judge": "controle-contraintes-ga01",
+      "distinct": 9
+    },
+    "contraintes-gi04.interpolate": {
+      "ids": [
+        "E3-02"
+      ],
+      "witness": "gates",
+      "example": "8c64e04c01b302574feff9aacbb8d688631a111ad2375bd152ecf871c75a731d",
+      "judge": "controle-contraintes-gi04",
+      "distinct": 114
+    },
+    "correspondances-gi01.stable": {
+      "ids": [
+        "E8-08"
+      ],
+      "witness": "places",
+      "example": "a261eac97aa502a5b1f6c00b797edc71e06b755cd78920f3bb43bd5203c06213",
+      "judge": "controle-correspondances-gi01",
+      "distinct": 627
+    },
+    "courbure-ga02.triangle": {
+      "ids": [
+        "E19-01"
+      ],
+      "witness": "angles",
+      "example": "a4978786a8ed579d982b3edafbfd0961b1430a546216ddd6a460b6955cbdf6e7",
+      "judge": "controle-courbure-ga02",
+      "distinct": 3
+    },
+    "decisions-ga06.decide": {
+      "ids": [
+        "T01",
+        "T09",
+        "W02"
+      ],
+      "witness": "acts",
+      "example": "b39db2eca1e0ba976b735d9837bd107e4fd585576b32c133e676797977e29889",
+      "judge": "controle-decisions-ga06",
+      "distinct": 94
+    },
+    "deformations-ga02.covering": {
+      "ids": [
+        "E19-07"
+      ],
+      "witness": "conjugate",
+      "example": "c68f0fab9656e7a57119d36414fffd09d0f7d174d8ec08392731f74c98711562",
+      "judge": "controle-deformations-ga02",
+      "distinct": 3
+    },
+    "dialogue-ga04.dialogue": {
+      "ids": [
+        "Z02",
+        "E13-03",
+        "E13-04",
+        "E13-05",
+        "E13-12"
+      ],
+      "witness": "here",
+      "example": "984577772c4417f68508e58378f147e1a9ebbc5f3e425f5d4ebe95080a9663d5",
+      "judge": "controle-dialogue-ga04",
+      "distinct": 368
+    },
+    "combinaison-ga02.mixed": {
+      "ids": [
+        "Q07"
+      ],
+      "witness": "tests",
+      "example": "d2c1aa66991f8b222632a2f8cf309f712756c73496dba585615b69d575eb6435",
+      "judge": "controle-dualite-ga02",
+      "distinct": 2
+    },
+    "dynamique-ga02.relaxation": {
+      "ids": [
+        "E12-05"
+      ],
+      "witness": "rate",
+      "example": "c1c9fd9c57f2e8ca53e078126652c9f3dca8a8f682a8b6fdc7b821f0a46f5125",
+      "judge": "controle-dynamique-ga02",
+      "distinct": 5
+    },
+    "epreuves-gi01.reduce": {
+      "ids": [
+        "X07"
+      ],
+      "witness": "permutation",
+      "example": "87e9fe1857f4f122236f5cc8a46fe5c1987e44969239ccd7202c0edb2d6fa642",
+      "judge": "controle-epreuves-gi01",
+      "distinct": 10
+    },
+    "epreuves-gi01.experiments": {
+      "ids": [
+        "L08"
+      ],
+      "witness": "past",
+      "example": "a9f465fcff3feb06a3b125afa1a207ba8ff9e5c760a3dfd2706a1617af7da06d",
+      "judge": "controle-epreuves-gi01",
+      "distinct": 125
+    },
+    "fixes-gi02.fixed": {
+      "ids": [
+        "E3-11"
+      ],
+      "witness": "ranked",
+      "example": "b4c48f79f515ceed2403abd27433420aeb46d165e55c3479afcc9b92c2e90f5f",
+      "judge": "controle-fixes-gi02",
+      "distinct": 655
+    },
+    "fixes-gi02.grounded": {
+      "ids": [
+        "E4-01"
+      ],
+      "witness": "attacks",
+      "example": "f966a775edbeb4fb4478762ede4871e2d4567479fd201c0f022e8ee6522f6bbc",
+      "judge": "controle-fixes-gi02",
+      "distinct": 238
+    },
+    "domaines-gi02.reduceProduct": {
+      "ids": [
+        "E15-04"
+      ],
+      "witness": "components",
+      "example": "f1db76aac2bcce3488782bf7ca29acc9b4a5f13d2d8692d71f7b8052e127e9a8",
+      "judge": "controle-fixes-gi02",
+      "distinct": 30
+    },
+    "domaines-gi02.inherit": {
+      "ids": [
+        "A07"
+      ],
+      "witness": "defaults",
+      "example": "bb50a93be2b90d19d57d4a0757550381d7a5cc6907363f2586af65f7104c1912",
+      "judge": "controle-fixes-gi02",
+      "distinct": 29
+    },
+    "domaines-gi02.cascade": {
+      "ids": [
+        "J08"
+      ],
+      "witness": "before",
+      "example": "edc7061e39b96326115c993233287d767271031475fdd5e69c927c9ccdbbdd69",
+      "judge": "controle-fixes-gi02",
+      "distinct": 43
+    },
+    "fractions-ga03.rational": {
+      "ids": [
+        "Z08"
+      ],
+      "witness": "z",
+      "example": "ea1a776af0b8ad7b153b23aeb3ef269aa591961446c92efafbb77350e2af944f",
+      "judge": "controle-fractions-ga03",
+      "distinct": 2
+    },
+    "gardes-gi04.rule": {
+      "ids": [
+        "D04",
+        "F04",
+        "P06"
+      ],
+      "witness": "signed",
+      "example": "adfeda18de36d4638a9db0e1ef485776b0d02f5893602a2fe9bc39ee24360795",
+      "judge": "controle-gardes-gi04",
+      "distinct": 89
+    },
+    "incertitude-ga02.robust": {
+      "ids": [
+        "K07"
+      ],
+      "witness": "losses",
+      "example": "f98376e846edcf70c8bc9e89e44b338f3c79960bd97beaeeadbecbe0b347aa6c",
+      "judge": "controle-incertitude-ga02",
+      "distinct": 8
+    },
+    "induction-ga03.induction": {
+      "ids": [
+        "E10",
+        "U06"
+      ],
+      "witness": "candidate",
+      "example": "ded76e01a3f009f97adcd93d6bcbaa4a9d4b1535d14623d6b7c651b5604c1f11",
+      "judge": "controle-induction-ga03",
+      "distinct": 254
+    },
+    "induction-gi08.learn": {
+      "ids": [
+        "M07"
+      ],
+      "witness": "structures",
+      "example": "e7fefc4614ed5d8b30a1555b9118a70eb41d23a55161617501c7388eadf19939",
+      "judge": "controle-induction-gi08",
+      "distinct": 4
+    },
+    "information-ga01.information": {
+      "ids": [
+        "T02"
+      ],
+      "witness": "joint",
+      "example": "bdffb355d33f1e46550d28db0e5ff01802f9620627a5f43c9d3b24d8c15e4509",
+      "judge": "controle-information-ga01",
+      "distinct": 11
+    },
+    "integrales-ga02.variation": {
+      "ids": [
+        "E20-10"
+      ],
+      "witness": "sample",
+      "example": "918a27409db9c08c29907617e9147ea0cf379ef325944f66e277a72947b55d85",
+      "judge": "controle-integrales-ga02",
+      "distinct": 8
+    },
+    "interfaces-gi01.hom": {
+      "ids": [
+        "V06"
+      ],
+      "witness": "symbols",
+      "example": "e7ae51ebcbf864cca57e034d9965b12edca5b8f45cd908fb5666fcae1355e90e",
+      "judge": "controle-interfaces-gi01",
+      "distinct": 116
+    },
+    "langages-gi04.refine": {
+      "ids": [
+        "L04",
+        "R05"
+      ],
+      "witness": "read",
+      "example": "e95c5ae7f40a01a59f192709d30cc7532421b65f47a50e6268b0fcf9c4b360f7",
+      "judge": "controle-langages-gi04",
+      "distinct": 1
+    },
+    "lectures-ga04.interpret": {
+      "ids": [
+        "Z01",
+        "E22-04",
+        "E22-07"
+      ],
+      "witness": "lexicon",
+      "example": "ef5a083be660e558a1b7d9e7e41280ce89a167f865d53ad7846f3279ca6006b7",
+      "judge": "controle-lectures-ga04",
+      "distinct": 23
+    },
+    "modalites-ga04.transfer": {
+      "ids": [
+        "O07"
+      ],
+      "witness": "palette",
+      "example": "91477fde2cf9ec6478e31d09c3ea6f95c7964d99e62e8b6ee8de883670370327",
+      "judge": "controle-lectures-ga04",
+      "distinct": 10
+    },
+    "alternatives-ga04.alternatives": {
+      "ids": [
+        "E13-11",
+        "E22-01",
+        "E22-05",
+        "E22-13"
+      ],
+      "witness": "dimensions",
+      "example": "9e7725c259af8ed22867a7e0f2de21657b5d53ffe9049741a944349bf49618d6",
+      "judge": "controle-lectures-ga04",
+      "distinct": 33
+    },
+    "limites-ga02.tail": {
+      "ids": [
+        "E20-05"
+      ],
+      "witness": "exponent",
+      "example": "f12e01f6f5a5c0573ce55e0a62f138098c75f97ddebaf945eabae2c5fc467a03",
+      "judge": "controle-limites-ga02",
+      "distinct": 4
+    },
+    "limites-ga02.modes": {
+      "ids": [
+        "E21-13"
+      ],
+      "witness": "point",
+      "example": "ecb5aafba591c4e552f54ff96f877808a65022396e95c38b09346f12c86c85dd",
+      "judge": "controle-limites-ga02",
+      "distinct": 10
+    },
+    "limites-ga02.stopping": {
+      "ids": [
+        "E26-18"
+      ],
+      "witness": "failure",
+      "example": "bbca85cec9143e5b5e0e50f2319b0e05d23e6253be97d3c3b04d928c38a645cd",
+      "judge": "controle-limites-ga02",
+      "distinct": 9
+    },
+    "limites-ga03.finiteLamp": {
+      "ids": [
+        "E7-10"
+      ],
+      "witness": "lit",
+      "example": "c02a252b8783a9fb018b65510726e6d4adf8128a709d8e81dce918a4d4056d80",
+      "judge": "controle-limites-ga03",
+      "distinct": 271
+    },
+    "lois-ga03.departure": {
+      "ids": [
+        "E12-09"
+      ],
+      "witness": "wait",
+      "example": "c7047473511fa2eab0352194312d89ab9746802cd651e40890742a43ad5a047d",
+      "judge": "controle-lois-ga03",
+      "distinct": 27
+    },
+    "lois-ga03.unfold": {
+      "ids": [
+        "E19-05"
+      ],
+      "witness": "polynomial",
+      "example": "d31ca7bdfd8cbc244e58578e0fd1c2defb892a6ca45a3388d66893288e4be433",
+      "judge": "controle-lois-ga03",
+      "distinct": 19
+    },
+    "lois-ga07.transport": {
+      "ids": [
+        "E6-07"
+      ],
+      "witness": "strata",
+      "example": "f529492ac06e31ddb04ea700e008cae94fb087dc4b27a01bb8fbc88143508640",
+      "judge": "controle-lois-ga07",
+      "distinct": 16
+    },
+    "marginales-ga01.couple": {
+      "ids": [
+        "E24-01"
+      ],
+      "witness": "marginals",
+      "example": "d5b7555b9c126a3523f5d2192fb9fdb9fdc36aa2704bb6f4eb145c20d1326b69",
+      "judge": "controle-marginales-ga01",
+      "distinct": 6
+    },
+    "methodes-ga03.inert": {
+      "ids": [
+        "E25-06"
+      ],
+      "witness": "conclusion",
+      "example": "96093e0c67e8f2bcbe886fd2dd20ea901b2436b6527064a14a0fd346bd63328d",
+      "judge": "controle-methodes-ga03",
+      "distinct": 6
+    },
+    "synthese-gi04.synthesize": {
+      "ids": [
+        "U02",
+        "U05",
+        "U08"
+      ],
+      "witness": "examples",
+      "example": "83ca4a63caef1d896d75dad043c216360464da769037655c29156a3af594f846",
+      "judge": "controle-modeles-ga01",
+      "distinct": 33
+    },
+    "mondes-gi01.models": {
+      "ids": [
+        "Z11",
+        "E2-01"
+      ],
+      "witness": "max",
+      "example": "8c760b0f01bd8f95124606cf6e9c1a2043f67a82480d6a16468eed0e4a89f2f0",
+      "judge": "controle-mondes-gi01",
+      "distinct": 1
+    },
+    "mots-ga03.normalize": {
+      "ids": [
+        "U09"
+      ],
+      "witness": "word",
+      "example": "c962062c937bb215bd953f70075eb15f68ac6aa43a2f4d25e9800e6c2c150b91",
+      "judge": "controle-necessite-ga03",
+      "distinct": 3
+    },
+    "noyau-ga03.replay": {
+      "ids": [
+        "X05",
+        "Z06",
+        "E7-03"
+      ],
+      "witness": "trace",
+      "example": "ab3001c04f3843ab8db1f6b747acbbccd82f0589f62423a8c2aea407068d81a4",
+      "judge": "controle-noyau-ga03",
+      "distinct": 125
+    },
+    "objectifs-ga01.probe": {
+      "ids": [
+        "T06"
+      ],
+      "witness": "replies",
+      "example": "cd5954c119522edb92e4ca1f114b6006dd9a4103f78440820887844619ab8a89",
+      "judge": "controle-objectifs-ga01",
+      "distinct": 134
+    },
+    "objectifs-ga01.reflect": {
+      "ids": [
+        "W01"
+      ],
+      "witness": "long",
+      "example": "d2b34066857ad663a1f6ce230e9ca7284b1f3e4d952ff4d08451dbf9db27b98b",
+      "judge": "controle-objectifs-ga01",
+      "distinct": 8
+    },
+    "ordres-gi01.partial": {
+      "ids": [
+        "R06"
+      ],
+      "witness": "forbid",
+      "example": "ccb719440398f4ae1b9bb7928b8882d00a4f7c8ba519322b91cf4de6265b8f49",
+      "judge": "controle-ordres-gi01",
+      "distinct": 8
+    },
+    "ordres-gi01.linearize": {
+      "ids": [
+        "E14-05"
+      ],
+      "witness": "spec",
+      "example": "e65bc37c1e434d26d6f57a6693ac06430136115328b71a2655807e6c039d9338",
+      "judge": "controle-ordres-gi01",
+      "distinct": 13
+    },
+    "phases-ga02.basins": {
+      "ids": [
+        "E12-11",
+        "E20-14"
+      ],
+      "witness": "interval",
+      "example": "8abdc75d659f0393007b0c31e1ac0304270d76ff9197dbe2a67dd59f1b504342",
+      "judge": "controle-phases-ga02",
+      "distinct": 16
+    },
+    "phases-ga02.fold": {
+      "ids": [
+        "E20-12"
+      ],
+      "witness": "d",
+      "example": "8feaa53f970bcbf09c1ecb3c3dde5d35fe2f5c1c86294ee7ccf14726e53e23e9",
+      "judge": "controle-phases-ga02",
+      "distinct": 12
+    },
+    "phases-ga02.section": {
+      "ids": [
+        "E20-13"
+      ],
+      "witness": "damping",
+      "example": "e9c276e221f9b227b7974bb7311e18220db25db943c79b37d582a874fa7b37e2",
+      "judge": "controle-phases-ga02",
+      "distinct": 17
+    },
+    "politiques-gi01.policies": {
+      "ids": [
+        "K04",
+        "R04",
+        "Y06"
+      ],
+      "witness": "view",
+      "example": "e97fa898adf277c25e8bf4b53baa07f6c0594cc38db2aaf491a7654d943f8ba4",
+      "judge": "controle-politiques-gi01",
+      "distinct": 247
+    },
+    "preuves-gi05.derive": {
+      "ids": [
+        "F01",
+        "F07",
+        "L06",
+        "W06"
+      ],
+      "witness": "Support",
+      "example": "c5a2c8ab84a409463694f76b8c42cd6ac7218343302de2916c1a2c2d1e931693",
+      "judge": "controle-preuves-gi05",
+      "distinct": 2056
+    },
+    "processus-ga01.aggregate": {
+      "ids": [
+        "E20-02"
+      ],
+      "witness": "blocks",
+      "example": "b5ca965c921508126921cf2934eb1c3320cbc2ae5fb478e6603239a8f4c7a989",
+      "judge": "controle-processus-ga01",
+      "distinct": 27
+    },
+    "processus-ga01.residual": {
+      "ids": [
+        "E20-06"
+      ],
+      "witness": "age",
+      "example": "a73910d516e5fdbbd346324fe4bc4105be4d0afe826d4eefdbc833d928058b84",
+      "judge": "controle-processus-ga01",
+      "distinct": 33
+    },
+    "processus-ga01.encounters": {
+      "ids": [
+        "E26-03"
+      ],
+      "witness": "relation",
+      "example": "9e563b400adae0494f3c848be1c4bc7fdab9c912fd60e1715ee6850529cef388",
+      "judge": "controle-processus-ga01",
+      "distinct": 14
+    },
+    "quantification-ga04.quantify": {
+      "ids": [
+        "E13-08"
+      ],
+      "witness": "formulas",
+      "example": "a324c84380caa46bb6564f9ef8a545140cd6554a1e2050c8f0dbe07b2e60dece",
+      "judge": "controle-quantification-ga04",
+      "distinct": 1
+    },
+    "liaisons-ga04.distribution": {
+      "ids": [
+        "E13-09"
+      ],
+      "witness": "evidence",
+      "example": "9dd1b7fb3f8c7db2d9a1aaa63704a7719040fd7617e2a9f24ac68bb94fb039a1",
+      "judge": "controle-quantification-ga04",
+      "distinct": 34
+    },
+    "liaisons-ga04.ellipse": {
+      "ids": [
+        "E13-14"
+      ],
+      "witness": "newActor",
+      "example": "9a473ae31c5abffc4183326122cea66861edae5d76898f58fd4a5ad8064df044",
+      "judge": "controle-quantification-ga04",
+      "distinct": 6
+    },
+    "quotients-gi01.symmetries": {
+      "ids": [
+        "H08"
+      ],
+      "witness": "generators",
+      "example": "a0a0f684c2e6598c3304c1d61d1855ee5447079e907a2d70682c765590289b12",
+      "judge": "controle-quotients-gi01",
+      "distinct": 143
+    },
+    "quotients-gi01.categories": {
+      "ids": [
+        "N05"
+      ],
+      "witness": "starts",
+      "example": "82477be50f804f0075e2e38cf132644b2f6e08df72f5d1d2e053a23524065199",
+      "judge": "controle-quotients-gi01",
+      "distinct": 10
+    },
+    "recherche-ga06.explore": {
+      "ids": [
+        "S03"
+      ],
+      "witness": "energy",
+      "example": "fa056ed662bc6096d8cdb4c6b5633b4e9b3090bb660bfa0d23bc2626c8644f54",
+      "judge": "controle-recherche-ga06",
+      "distinct": 135
+    },
+    "regles-gi02.consequences": {
+      "ids": [
+        "E07",
+        "E09"
+      ],
+      "witness": "positive",
+      "example": "ebac10b63151533dfd64480431b17e29ae04fc4df87e8f6b60c9f33fba20fd9a",
+      "judge": "controle-regles-gi02",
+      "distinct": 31
+    },
+    "relevements-ga01.lift": {
+      "ids": [
+        "E11-13"
+      ],
+      "witness": "period",
+      "example": "a81fbc9202f7817e6809ddfb019b0f2030ada2b2a32d3b35413722c8348ba08d",
+      "judge": "controle-relevements-ga01",
+      "distinct": 61
+    },
+    "relevements-ga01.orientLoop": {
+      "ids": [
+        "E26-07"
+      ],
+      "witness": "half",
+      "example": "a290188ecdd2a275ea930154a73a7d8af1043df3acb35f6e5681126108859970",
+      "judge": "controle-relevements-ga01",
+      "distinct": 45
+    },
+    "reperes-ga01.orient": {
+      "ids": [
+        "H04"
+      ],
+      "witness": "direction",
+      "example": "85579d7bea344b33a5ee0a36f5db5940c0b42ef91649c890fe6b3649634cc97a",
+      "judge": "controle-reperes-ga01",
+      "distinct": 4
+    },
+    "repliques-ga03.reconfigure": {
+      "ids": [
+        "E14-07"
+      ],
+      "witness": "commits",
+      "example": "d028e33bf851dcd083f77e99645999e8c2d99a4a84967f24ae83c13964d53f24",
+      "judge": "controle-repliques-ga03",
+      "distinct": 29
+    },
+    "repliques-ga03.replicas": {
+      "ids": [
+        "E14-11"
+      ],
+      "witness": "merge",
+      "example": "d1ee55be12546bd196e13623383dc89e7cbc29f2146198edd613ce72decf91b4",
+      "judge": "controle-repliques-ga03",
+      "distinct": 13
+    },
+    "reseau-temps-ga03.flp": {
+      "ids": [
+        "E14-15"
+      ],
+      "witness": "agreement",
+      "example": "a2aa2eead74504772c494e014ba79c50d6cbfe59005c06ebd39952358f62cc86",
+      "judge": "controle-reseau-temps-ga03",
+      "distinct": 4
+    },
+    "reseau-temps-ga03.propagate": {
+      "ids": [
+        "E23-03"
+      ],
+      "witness": "windows",
+      "example": "c81b1fe385920e15cb95c6b36ca7fbe75bd1154b81c49dae9a8b7bd71343e64d",
+      "judge": "controle-reseau-temps-ga03",
+      "distinct": 33
+    },
+    "oral-ga03.broadcast": {
+      "ids": [
+        "E14-10"
+      ],
+      "witness": "commander",
+      "example": "fbd67703bafae396bdd62185e153f3309d7fee6530e83ab8ae352bb8d2a7e480",
+      "judge": "controle-reseau-temps-ga03",
+      "distinct": 16
+    },
+    "roles-ga07.combinations": {
+      "ids": [
+        "J07"
+      ],
+      "witness": "controls",
+      "example": "84fa77a0c9ae9a56ad730aeb54349f7d23428af2ccf93f0f43d5c0c0d884eb20",
+      "judge": "controle-roles-ga07",
+      "distinct": 126
+    },
+    "rosser-ga03.rosser": {
+      "ids": [
+        "E21-09"
+      ],
+      "witness": "calculus",
+      "example": "c7e1954f3d33c160a91debe8cf380e2f5579c3aa86d2ab214f4b2dddfdd99b5a",
+      "judge": "controle-rosser-ga03",
+      "distinct": 3
+    },
+    "routage-ga06.dispatch": {
+      "ids": [
+        "W05"
+      ],
+      "witness": "known",
+      "example": "d218a181187c3763138136658b458f33a9d8d007acf177b281e686367d1c3271",
+      "judge": "controle-routage-ga06",
+      "distinct": 17
+    },
+    "routage-ga06.norms": {
+      "ids": [
+        "Y08",
+        "Z12"
+      ],
+      "witness": "due",
+      "example": "89f09f5ae443bceed8ed5eaf15ce7016f70c504bf9b1a622cd41dc685ff1adb6",
+      "judge": "controle-routage-ga06",
+      "distinct": 30
+    },
+    "scrutins-ga01.judgment": {
+      "ids": [
+        "E23-07"
+      ],
+      "witness": "priority",
+      "example": "c236982c4df088f1416747346d159fff6f92aa99f128b716c97757a66973c974",
+      "judge": "controle-scrutins-ga01",
+      "distinct": 60
+    },
+    "scrutins-ga01.cascade": {
+      "ids": [
+        "E23-08"
+      ],
+      "witness": "tie",
+      "example": "be50f6bdbc75f7fa56dfa53662354e3e561fae0ca15774d147bedafbab8a52a3",
+      "judge": "controle-scrutins-ga01",
+      "distinct": 11
+    },
+    "segments-ga01.visibility": {
+      "ids": [
+        "H10"
+      ],
+      "witness": "layer",
+      "example": "c65ba5fd38f60b7315047d82c203165dde3af1f843061bc533c9a276856965e1",
+      "judge": "controle-segments-ga01",
+      "distinct": 27
+    },
+    "strategies-ga01.incentives": {
+      "ids": [
+        "Y07"
+      ],
+      "witness": "profiles",
+      "example": "801eff45f93faa634ca1e3ae2a664b08434c020ff6c7a6c0e8a99678667bef73",
+      "judge": "controle-strategies-ga01",
+      "distinct": 138
+    },
+    "structures-ga02.realize": {
+      "ids": [
+        "E11-02"
+      ],
+      "witness": "dimension",
+      "example": "99a7a4e062c8f3efdc3c758a16b9cb7569e303ba62afb0952eab108593c3aa46",
+      "judge": "controle-structures-ga02",
+      "distinct": 5
+    },
+    "structures-ga02.rigidity": {
+      "ids": [
+        "E11-03"
+      ],
+      "witness": "bars",
+      "example": "f90ee921c745ffc90e70788e89c49c1986667854c668ea6675e86c048ef177c9",
+      "judge": "controle-structures-ga02",
+      "distinct": 3
+    },
+    "tables-ga01.prudence": {
+      "ids": [
+        "E5-12"
+      ],
+      "witness": "criterion",
+      "example": "b1a4360f5f97fbd0f7950ff0ea4280dbfa20cca07526ed904f73bc8bb7448d42",
+      "judge": "controle-tables-ga01",
+      "distinct": 45
+    },
+    "tables-ga01.conditional": {
+      "ids": [
+        "E2-10"
+      ],
+      "witness": "masses",
+      "example": "94d13c5e8961b829e24070037c1f7037766bd05a2bcbcce67ea51683ba813904",
+      "judge": "controle-tables-ga01",
+      "distinct": 48
+    },
+    "tables-gi01.concepts": {
+      "ids": [
+        "E3-03",
+        "E3-04"
+      ],
+      "witness": "attributeCount",
+      "example": "f987a77461306cbd4ef8a45e3cc60c1cff81850c39fdaa74cacf8d5d3e1eb44c",
+      "judge": "controle-tables-gi01",
+      "distinct": 121
+    },
+    "tables-gi01.determinants": {
+      "ids": [
+        "M01"
+      ],
+      "witness": "attributes",
+      "example": "e5b99f5e15e421b4f4c1586b052809511d13a377b6533762c9c54ce47e6c0cc5",
+      "judge": "controle-tables-gi01",
+      "distinct": 130
+    },
+    "termes-versions.terms": {
+      "ids": [
+        "A01",
+        "A03",
+        "E11"
+      ],
+      "witness": "equal",
+      "example": "8f6f2a27832f1821afaececb2a6bdc3a775d711f4bc5b545f10754fb911ff277",
+      "judge": "controle-termes-traces",
+      "distinct": 32
+    },
+    "termes-versions.records": {
+      "ids": [
+        "A06",
+        "V05",
+        "E2-11"
+      ],
+      "witness": "decl",
+      "example": "fa113e1ed0b6a94b49c47eeb449fcfef7c95659f535698bd4e3818ef290f1160",
+      "judge": "controle-termes-traces",
+      "distinct": 2
+    },
+    "generalise.replayPositions": {
+      "ids": [
+        "O01"
+      ],
+      "witness": "Bind",
+      "example": "d55bf5c00c6cb7bc8fbc0fc8dad1a69cca2b95f01451ed9d1c70b31278892db0",
+      "judge": "controle-termes",
+      "distinct": 166
+    },
+    "trajectoires-ga02.maximal": {
+      "ids": [
+        "E12-10"
+      ],
+      "witness": "power",
+      "example": "f94e89da5418abb80412f03cfb5cfd99abebd84a96bbbbe7a00268567f9c3958",
+      "judge": "controle-trajectoires-ga02",
+      "distinct": 18
+    },
+    "trajectoires-ga02.reachable": {
+      "ids": [
+        "E12-13"
+      ],
+      "witness": "segments",
+      "example": "cccf245846916e53b1e7465308bf0a8d1bda51daf386a4919e5b6afba25ce2a4",
+      "judge": "controle-trajectoires-ga02",
+      "distinct": 3
+    },
+    "trajectoires-ga02.zeno": {
+      "ids": [
+        "E12-14"
+      ],
+      "witness": "block",
+      "example": "e8fced77174ef6c627e5e18f59ac46a63dcf277deb2e9e374fa33d951e0ee09a",
+      "judge": "controle-trajectoires-ga02",
+      "distinct": 5
+    },
+    "trajectoires-ga02.hybrid": {
+      "ids": [
+        "Z07"
+      ],
+      "witness": "modes",
+      "example": "ef90e3fb87bef6560b58da9d83861330168b5ea515bd852428a1cf952309bfa5",
+      "judge": "controle-trajectoires-ga02",
+      "distinct": 3
+    },
+    "trajectoires-gi01.joint": {
+      "ids": [
+        "H03",
+        "R03",
+        "Y01"
+      ],
+      "witness": "actors",
+      "example": "b4fc2f4777c44646e9bd0c97470132957557c8beedb574c6456c9d1392f900f5",
+      "judge": "controle-trajectoires-gi01",
+      "distinct": 10
+    },
+    "trajectoires-gi01.local": {
+      "ids": [
+        "S10"
+      ],
+      "witness": "detours",
+      "example": "f8a99b1c4fcac21780da2a1167f756dfe03c035689ef5b32e7dd94d69d2b1dc8",
+      "judge": "controle-trajectoires-gi01",
+      "distinct": 94
+    },
+    "types-ga03.dependent": {
+      "ids": [
+        "Z05"
+      ],
+      "witness": "types",
+      "example": "ae69e612cd9666ac95b48e8a113a600947283da7d43e17a394f49b82882b1a9f",
+      "judge": "controle-types-ga03",
+      "distinct": 9
+    }
+  }
+}

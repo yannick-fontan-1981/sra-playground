@@ -1,0 +1,2467 @@
+{
+  "split": "upper-half-input-sha256",
+  "examples": 6711,
+  "patterns": 581,
+  "totals": {
+    "tested": 3381,
+    "missing": 193,
+    "ambiguous": 284,
+    "weak": 100,
+    "correct": 2798,
+    "wrong": 6
+  },
+  "methods": [
+    "actes-ga04.acts",
+    "memoire-gi03.view",
+    "analogies-gi01.structure",
+    "analyse-ga02.local",
+    "analyse-ga02.quadrature",
+    "analyse-ga02.sensitivity",
+    "applications-ga03.pullback",
+    "applications-ga03.adjunction",
+    "applications-ga03.lists",
+    "applications-ga03.homomorphism",
+    "apprentissage-traces.periods",
+    "regles-gi02.consequences",
+    "apprentissage-traces.memories",
+    "apprentissage-traces.strategies",
+    "arbitrage-ga10.standardize",
+    "arbitrage-ga10.priorities",
+    "fenetres-archive.contexts",
+    "clotures.distributed",
+    "audit-ga01.coverage",
+    "bornage-ga02.heuristic",
+    "bornage-ga02.interrogation",
+    "rationnels-ga02.outward",
+    "bornes-ga02.interval",
+    "bornes-ga02.budget",
+    "conservation-ga02.inspect",
+    "conservation-ga02.shortage",
+    "canaux-ga09.interpret",
+    "canaux-ga09.observe",
+    "cardinalites-ga03.successorAt",
+    "cardinalites-ga03.spectra",
+    "cellules-ga03.topology",
+    "chemins-gi02.graphProof",
+    "chemins-gi02.temporalProof",
+    "clauses-ga03.reason",
+    "clauses-ga03.synthesize",
+    "contrats-ga03.pipeline",
+    "contrats-ga03.extensions",
+    "collectif-ga01.diffusion",
+    "collectif-ga01.marginal",
+    "comptes-ga01.groups",
+    "comptes-ga01.election",
+    "residus-ga01.residues",
+    "contraintes-ga01.flow",
+    "contraintes-ga01.schedule",
+    "contraintes-gi04.assign",
+    "contraintes-gi04.interpolate",
+    "correspondances-gi01.match",
+    "correspondances-gi01.stable",
+    "courbure-ga02.triangle",
+    "decisions-ga06.decide",
+    "deformations-ga02.covering",
+    "dialogue-ga04.dialogue",
+    "dualite-ga02.linearProgram",
+    "combinaison-ga02.mixed",
+    "dynamique-ga02.autonomous",
+    "dynamique-ga02.relaxation",
+    "epreuves-gi01.reduce",
+    "epreuves-gi01.experiments",
+    "equations-ga01.dimensions",
+    "evenements-ga01.independent",
+    "evenements-ga01.events",
+    "expressivite-gi08.expressive",
+    "fixes-gi02.fixed",
+    "fixes-gi02.grounded",
+    "domaines-gi02.propagate",
+    "domaines-gi02.reduceProduct",
+    "domaines-gi02.inherit",
+    "domaines-gi02.cascade",
+    "fractions-ga03.rational",
+    "gardes-gi04.rule",
+    "gardes-gi04.procedures",
+    "horloges-ga01.infer",
+    "horloges-ga01.synchronize",
+    "horloges-ga01.receive",
+    "incertitude-ga02.robust",
+    "induction-ga03.induction",
+    "induction-ga03.experiments",
+    "induction-gi08.learn",
+    "information-ga01.information",
+    "integrales-ga02.exchange",
+    "integrales-ga02.variation",
+    "interfaces-gi01.hom",
+    "interfaces-gi01.granularity",
+    "langages-gi04.grammars",
+    "langages-gi04.refine",
+    "lectures-ga04.interpret",
+    "modalites-ga04.transfer",
+    "alternatives-ga04.alternatives",
+    "limites-ga02.tail",
+    "limites-ga02.modes",
+    "limites-ga02.stopping",
+    "extinction-ga02.extinction",
+    "limites-ga03.finiteLamp",
+    "logique-gi01.solve",
+    "logique-gi01.diagnose",
+    "lois-ga01.bayes",
+    "lois-ga01.selection",
+    "lois-ga01.repetitions",
+    "lois-ga03.exactSequence",
+    "lois-ga03.departure",
+    "lois-ga03.unfold",
+    "lois-ga07.transport",
+    "machines-gi02.behavior",
+    "machines-gi02.strategy",
+    "marginales-ga01.couple",
+    "markov-ga02.longRun",
+    "markov-ga02.passage",
+    "methodes-ga03.method",
+    "methodes-ga03.inert",
+    "synthese-gi04.synthesize",
+    "memoire-ga01.invent",
+    "temps-gi02.temporal",
+    "mondes-gi01.models",
+    "mots-ga03.normalize",
+    "noyau-ga03.replay",
+    "objectifs-ga01.probe",
+    "objectifs-ga01.reflect",
+    "opinions-ga02.opinions",
+    "ordres-gi01.partial",
+    "ordres-gi01.linearize",
+    "permanence-gi01.follow",
+    "phases-ga02.basins",
+    "phases-ga02.fold",
+    "phases-ga02.section",
+    "plans-ga03.transfer",
+    "plans-ga03.guarantees",
+    "echange-ga03.exchange",
+    "politiques-gi01.policies",
+    "portee-gi07.substitute",
+    "preuves-gi05.derive",
+    "processus-ga01.aggregate",
+    "processus-ga01.residual",
+    "processus-ga01.encounters",
+    "quantification-ga04.quantify",
+    "liaisons-ga04.distribution",
+    "liaisons-ga04.ellipse",
+    "quotients-gi01.symmetries",
+    "quotients-gi01.categories",
+    "sturm-ga02.isolate",
+    "completion-ga02.completeRoot",
+    "completion-ga02.modulus",
+    "recherche-ga06.explore",
+    "recollement-ga03.potential",
+    "regions-ga02.strip",
+    "relevements-ga01.lift",
+    "relevements-ga01.orientLoop",
+    "reperes-ga01.orient",
+    "repliques-ga03.reconfigure",
+    "repliques-ga03.replicas",
+    "reseau-temps-ga03.flp",
+    "reseau-temps-ga03.protocol",
+    "reseau-temps-ga03.propagate",
+    "oral-ga03.broadcast",
+    "reseaux-ga03.network",
+    "reseaux-ga03.invariant",
+    "retraits-plans.stable",
+    "retraits-plans.cuts",
+    "retraits-plans.repair",
+    "revision-ga01.merge",
+    "revision-ga01.revise",
+    "risque-ga01.policies",
+    "roles-ga07.combinations",
+    "rosser-ga03.rosser",
+    "routage-ga06.dispatch",
+    "routage-ga06.norms",
+    "scrutins-ga01.judgment",
+    "scrutins-ga01.cascade",
+    "segments-ga01.subdivide",
+    "segments-ga01.visibility",
+    "strategies-ga01.incentives",
+    "strategies-ga01.credit",
+    "structures-ga02.realize",
+    "structures-ga02.rigidity",
+    "unites-ga01.quantities",
+    "tables-ga01.prudence",
+    "tables-ga01.conditional",
+    "tables-gi01.concepts",
+    "tables-gi01.determinants",
+    "tables-gi01.partition",
+    "termes-versions.terms",
+    "termes-versions.records",
+    "demonstrations.explain",
+    "generalise.replayPositions",
+    "trajectoires-ga02.maximal",
+    "trajectoires-ga02.reachable",
+    "trajectoires-ga02.zeno",
+    "trajectoires-ga02.hybrid",
+    "trajectoires-gi01.joint",
+    "trajectoires-gi01.local",
+    "trajectoires-gi01.simulate",
+    "types-ga03.dependent",
+    "unification-gi07.unifyPositive",
+    "requetes.A04",
+    "requetes.C05",
+    "requetes.D02",
+    "requetes.E02",
+    "requetes.E04",
+    "requetes.E06",
+    "requetes.H05",
+    "requetes.H07",
+    "requetes.I01",
+    "requetes.I04",
+    "requetes.J03",
+    "requetes.K02",
+    "requetes.K03",
+    "requetes.L01",
+    "requetes.M02",
+    "requetes.M04",
+    "requetes.P03",
+    "requetes.Q01",
+    "requetes.R01",
+    "requetes.S01",
+    "requetes.U03",
+    "requetes.U04",
+    "requetes.U07",
+    "requetes.E2-08",
+    "requetes.E4-05",
+    "requetes.E5-14",
+    "requetes.E6-04",
+    "requetes.E6-12",
+    "requetes.E14-03",
+    "requetes.E14-04",
+    "requetes.E14-12",
+    "requetes.E15-13",
+    "requetes.E21-01",
+    "requetes.E25-03"
+  ],
+  "counts": {
+    "actes-ga04.acts": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "memoire-gi03.view": {
+      "tested": 218,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 217,
+      "wrong": 0
+    },
+    "analogies-gi01.structure": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 10,
+      "wrong": 0
+    },
+    "analyse-ga02.local": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "analyse-ga02.quadrature": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 2,
+      "wrong": 0
+    },
+    "analyse-ga02.sensitivity": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 1,
+      "wrong": 0
+    },
+    "applications-ga03.pullback": {
+      "tested": 22,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 20,
+      "wrong": 0
+    },
+    "applications-ga03.adjunction": {
+      "tested": 17,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "applications-ga03.lists": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 15,
+      "wrong": 0
+    },
+    "applications-ga03.homomorphism": {
+      "tested": 18,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "apprentissage-traces.periods": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "regles-gi02.consequences": {
+      "tested": 18,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "apprentissage-traces.memories": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "apprentissage-traces.strategies": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "arbitrage-ga10.standardize": {
+      "tested": 4,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 4,
+      "wrong": 0
+    },
+    "arbitrage-ga10.priorities": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "fenetres-archive.contexts": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "paires-archive.pairs": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 3,
+      "correct": 0,
+      "wrong": 0
+    },
+    "clotures.distributed": {
+      "tested": 19,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "arret-ga03.optional": {
+      "tested": 7,
+      "missing": 0,
+      "ambiguous": 7,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "audit-ga01.coverage": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "recollement-ga03.gluing": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 13,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "bornage-ga02.heuristic": {
+      "tested": 19,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 19,
+      "wrong": 0
+    },
+    "bornage-ga02.interrogation": {
+      "tested": 3,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 1,
+      "wrong": 0
+    },
+    "rationnels-ga02.outward": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "bornes-ga02.interval": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "bornes-ga02.budget": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "conservation-ga02.inspect": {
+      "tested": 17,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "conservation-ga02.shortage": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 2,
+      "wrong": 0
+    },
+    "canaux-ga09.interpret": {
+      "tested": 5,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 5,
+      "wrong": 0
+    },
+    "canaux-ga09.observe": {
+      "tested": 10,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 9,
+      "wrong": 0
+    },
+    "cardinalites-ga03.endomorphism": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 18,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "cardinalites-ga03.successorAt": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "cardinalites-ga03.spectra": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "cellules-ga03.topology": {
+      "tested": 6,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 6,
+      "wrong": 0
+    },
+    "chemins-gi02.gridProof": {
+      "tested": 19,
+      "missing": 0,
+      "ambiguous": 19,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "chemins-gi02.graphProof": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "chemins-gi02.temporalProof": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "citation-gi07.reify": {
+      "tested": 3,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 0,
+      "wrong": 0
+    },
+    "clauses-ga03.reason": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "clauses-ga03.synthesize": {
+      "tested": 20,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 19,
+      "wrong": 0
+    },
+    "contrats-ga03.pipeline": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "contrats-ga03.extensions": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "collectif-ga01.diffusion": {
+      "tested": 14,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "collectif-ga01.marginal": {
+      "tested": 4,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 4,
+      "wrong": 0
+    },
+    "comptes-ga01.groups": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "comptes-ga01.election": {
+      "tested": 15,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "residus-ga01.residues": {
+      "tested": 8,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 8,
+      "wrong": 0
+    },
+    "contraintes-ga01.enumerate": {
+      "tested": 4,
+      "missing": 4,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "contraintes-ga01.relax": {
+      "tested": 2,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 1
+    },
+    "contraintes-ga01.flow": {
+      "tested": 8,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 8,
+      "wrong": 0
+    },
+    "contraintes-ga01.schedule": {
+      "tested": 9,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 9,
+      "wrong": 0
+    },
+    "contraintes-gi04.assign": {
+      "tested": 19,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 19,
+      "wrong": 0
+    },
+    "contraintes-gi04.victory": {
+      "tested": 3,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 0,
+      "wrong": 0
+    },
+    "contraintes-gi04.interpolate": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 13,
+      "wrong": 0
+    },
+    "correspondances-gi01.match": {
+      "tested": 16,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "correspondances-gi01.stable": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "courbure-ga02.triangle": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "courbure-ga02.geodesic": {
+      "tested": 2,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 0,
+      "wrong": 0
+    },
+    "decisions-ga06.decide": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "definitions-ga01.definitions": {
+      "tested": 4,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 4,
+      "correct": 0,
+      "wrong": 0
+    },
+    "deformations-ga02.covering": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "deformations-ga02.principal": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 3,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "dialogue-ga04.dialogue": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "dualite-ga02.linearProgram": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "combinaison-ga02.mixed": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 2,
+      "wrong": 0
+    },
+    "dynamique-ga02.autonomous": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "dynamique-ga02.relaxation": {
+      "tested": 5,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 5,
+      "wrong": 0
+    },
+    "epreuves-gi01.reduce": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "epreuves-gi01.experiments": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 3,
+      "correct": 12,
+      "wrong": 0
+    },
+    "equations-ga01.recurrence": {
+      "tested": 4,
+      "missing": 4,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "equations-ga01.dimensions": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "variations-ga01.variations": {
+      "tested": 2,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 0,
+      "wrong": 0
+    },
+    "evenements-ga01.independent": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "evenements-ga01.events": {
+      "tested": 18,
+      "missing": 4,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "expressivite-gi08.expressive": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "fixes-gi02.fixed": {
+      "tested": 20,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "fixes-gi02.grounded": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "domaines-gi02.propagate": {
+      "tested": 11,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 0
+    },
+    "domaines-gi02.reduceProduct": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "domaines-gi02.inherit": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 14,
+      "wrong": 0
+    },
+    "domaines-gi02.cascade": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "fractions-ga03.rational": {
+      "tested": 5,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 2,
+      "wrong": 0
+    },
+    "gardes-gi04.rule": {
+      "tested": 19,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 19,
+      "wrong": 0
+    },
+    "gardes-gi04.relations": {
+      "tested": 1,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 0,
+      "wrong": 0
+    },
+    "gardes-gi04.symptoms": {
+      "tested": 1,
+      "missing": 0,
+      "ambiguous": 1,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "gardes-gi04.action": {
+      "tested": 1,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 0,
+      "wrong": 0
+    },
+    "gardes-gi04.procedures": {
+      "tested": 1,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 1,
+      "wrong": 0
+    },
+    "horloges-ga01.infer": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "horloges-ga01.synchronize": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "horloges-ga01.receive": {
+      "tested": 21,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 21,
+      "wrong": 0
+    },
+    "incertitude-ga02.robust": {
+      "tested": 8,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 8,
+      "wrong": 0
+    },
+    "incertitude-ga02.recover": {
+      "tested": 6,
+      "missing": 0,
+      "ambiguous": 6,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "induction-ga03.induction": {
+      "tested": 13,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "induction-ga03.experiments": {
+      "tested": 29,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 29,
+      "wrong": 0
+    },
+    "induction-gi08.learn": {
+      "tested": 5,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 4,
+      "wrong": 0
+    },
+    "information-ga01.information": {
+      "tested": 11,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 0
+    },
+    "integrales-ga02.exchange": {
+      "tested": 5,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 5,
+      "wrong": 0
+    },
+    "integrales-ga02.variation": {
+      "tested": 9,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 8,
+      "wrong": 0
+    },
+    "interfaces-gi01.coherence": {
+      "tested": 2,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "interfaces-gi01.hom": {
+      "tested": 17,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "interfaces-gi01.granularity": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 11,
+      "wrong": 0
+    },
+    "langages-gi04.widen": {
+      "tested": 3,
+      "missing": 3,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "langages-gi04.grammars": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "langages-gi04.refine": {
+      "tested": 1,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 1,
+      "wrong": 0
+    },
+    "lectures-ga04.interpret": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "modalites-ga04.transfer": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "alternatives-ga04.alternatives": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "limites-ga02.tail": {
+      "tested": 4,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 4,
+      "wrong": 0
+    },
+    "limites-ga02.modes": {
+      "tested": 15,
+      "missing": 5,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "limites-ga02.stopping": {
+      "tested": 9,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 9,
+      "wrong": 0
+    },
+    "extinction-ga02.extinction": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "limites-ga03.finiteLamp": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "logique-gi01.solve": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "logique-gi01.diagnose": {
+      "tested": 20,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 20,
+      "wrong": 0
+    },
+    "logique-gi01.abduce": {
+      "tested": 1,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "logique-gi01.extensions": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 18,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "lois-ga01.bayes": {
+      "tested": 6,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 6,
+      "wrong": 0
+    },
+    "lois-ga01.selection": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "lois-ga01.repetitions": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 2,
+      "wrong": 0
+    },
+    "lois-ga03.exactSequence": {
+      "tested": 21,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 21,
+      "wrong": 0
+    },
+    "lois-ga03.departure": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "lois-ga03.unfold": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "lois-ga07.transport": {
+      "tested": 17,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "machines-gi02.behavior": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "machines-gi02.strategy": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "marginales-ga01.couple": {
+      "tested": 6,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 6,
+      "wrong": 0
+    },
+    "markov-ga02.longRun": {
+      "tested": 19,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "markov-ga02.passage": {
+      "tested": 7,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 7,
+      "wrong": 0
+    },
+    "methodes-ga03.method": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "methodes-ga03.inert": {
+      "tested": 17,
+      "missing": 11,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 4,
+      "wrong": 0
+    },
+    "synthese-gi04.synthesize": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "memoire-ga01.invent": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "temps-gi02.temporal": {
+      "tested": 36,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 4,
+      "correct": 30,
+      "wrong": 0
+    },
+    "mondes-gi01.models": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 1,
+      "wrong": 0
+    },
+    "mondes-gi01.invent": {
+      "tested": 2,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "reseaux-ga03.reductions": {
+      "tested": 21,
+      "missing": 0,
+      "ambiguous": 21,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "mots-ga03.normalize": {
+      "tested": 4,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "noyau-ga03.replay": {
+      "tested": 19,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 19,
+      "wrong": 0
+    },
+    "noyau-ga03.eliminate": {
+      "tested": 3,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 0,
+      "wrong": 0
+    },
+    "objectifs-ga01.probe": {
+      "tested": 15,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "objectifs-ga01.reflect": {
+      "tested": 8,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 8,
+      "wrong": 0
+    },
+    "opinions-ga02.opinions": {
+      "tested": 18,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "ordres-gi01.partial": {
+      "tested": 9,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 8,
+      "wrong": 0
+    },
+    "ordres-gi01.linearize": {
+      "tested": 14,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "permanence-gi01.follow": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "phases-ga02.basins": {
+      "tested": 17,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "phases-ga02.fold": {
+      "tested": 11,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 0
+    },
+    "phases-ga02.section": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "plans-ga03.transfer": {
+      "tested": 16,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "plans-ga03.guarantees": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 10,
+      "wrong": 0
+    },
+    "echange-ga03.exchange": {
+      "tested": 21,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 21,
+      "wrong": 0
+    },
+    "politiques-gi01.policies": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 13,
+      "wrong": 0
+    },
+    "portee-gi07.compareTerms": {
+      "tested": 15,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 12,
+      "wrong": 1
+    },
+    "portee-gi07.substitute": {
+      "tested": 13,
+      "missing": 4,
+      "ambiguous": 0,
+      "weak": 8,
+      "correct": 1,
+      "wrong": 0
+    },
+    "portee-gi07.abstractions": {
+      "tested": 8,
+      "missing": 3,
+      "ambiguous": 1,
+      "weak": 4,
+      "correct": 0,
+      "wrong": 0
+    },
+    "preuves-gi05.derive": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "processus-ga01.aggregate": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "processus-ga01.residual": {
+      "tested": 20,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 20,
+      "wrong": 0
+    },
+    "processus-ga01.race": {
+      "tested": 2,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "processus-ga01.encounters": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "quantification-ga04.quantify": {
+      "tested": 2,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 1,
+      "wrong": 0
+    },
+    "liaisons-ga04.distribution": {
+      "tested": 17,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "liaisons-ga04.ellipse": {
+      "tested": 7,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 6,
+      "wrong": 0
+    },
+    "quotients-gi01.symmetries": {
+      "tested": 15,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 12,
+      "wrong": 0
+    },
+    "quotients-gi01.categories": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "sturm-ga02.isolate": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "completion-ga02.completeRoot": {
+      "tested": 1,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 1,
+      "wrong": 0
+    },
+    "completion-ga02.modulus": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 2,
+      "wrong": 0
+    },
+    "recherche-ga06.explore": {
+      "tested": 19,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 19,
+      "wrong": 0
+    },
+    "recherche-ga06.anytime": {
+      "tested": 1,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "recollement-ga03.potential": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 15,
+      "weak": 0,
+      "correct": 1,
+      "wrong": 0
+    },
+    "regions-ga02.hull": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 0,
+      "wrong": 0
+    },
+    "regions-ga02.voronoi": {
+      "tested": 1,
+      "missing": 0,
+      "ambiguous": 1,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "regions-ga02.strip": {
+      "tested": 4,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 4,
+      "wrong": 0
+    },
+    "relevements-ga01.lift": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "relevements-ga01.orientLoop": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "reperes-ga01.orient": {
+      "tested": 5,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 4,
+      "wrong": 0
+    },
+    "reperes-ga01.change": {
+      "tested": 4,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 3,
+      "correct": 0,
+      "wrong": 0
+    },
+    "reperes-ga01.crossRatio": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 2,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "reperes-ga01.parallel": {
+      "tested": 4,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 4,
+      "correct": 0,
+      "wrong": 0
+    },
+    "repliques-ga03.reconfigure": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "repliques-ga03.replicas": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "reseau-temps-ga03.flp": {
+      "tested": 4,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 4,
+      "wrong": 0
+    },
+    "reseau-temps-ga03.protocol": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 2,
+      "wrong": 0
+    },
+    "reseau-temps-ga03.propagate": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "oral-ga03.broadcast": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "reseaux-ga03.network": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 8,
+      "weak": 0,
+      "correct": 6,
+      "wrong": 0
+    },
+    "reseaux-ga03.invariant": {
+      "tested": 16,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "retraits-plans.stable": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 1,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "retraits-plans.cuts": {
+      "tested": 5,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "retraits-plans.repair": {
+      "tested": 18,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "revision-ga01.merge": {
+      "tested": 23,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 23,
+      "wrong": 0
+    },
+    "revision-ga01.revise": {
+      "tested": 4,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "risque-ga01.policies": {
+      "tested": 15,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "roles-ga07.combinations": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "rosser-ga03.rosser": {
+      "tested": 7,
+      "missing": 3,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 3,
+      "wrong": 0
+    },
+    "routage-ga06.dispatch": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "routage-ga06.norms": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "scrutins-ga01.judgment": {
+      "tested": 19,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 19,
+      "wrong": 0
+    },
+    "scrutins-ga01.cascade": {
+      "tested": 11,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 0
+    },
+    "segments-ga01.subdivide": {
+      "tested": 5,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 5,
+      "wrong": 0
+    },
+    "segments-ga01.visibility": {
+      "tested": 19,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 18,
+      "wrong": 0
+    },
+    "strategies-ga01.incentives": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "strategies-ga01.credit": {
+      "tested": 5,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 4,
+      "wrong": 0
+    },
+    "structures-ga02.realize": {
+      "tested": 5,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 5,
+      "wrong": 0
+    },
+    "structures-ga02.rigidity": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "structures-ga02.extend": {
+      "tested": 2,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "unites-ga01.quantities": {
+      "tested": 7,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 5,
+      "wrong": 0
+    },
+    "tables-ga01.prudence": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "tables-ga01.conditional": {
+      "tested": 21,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 21,
+      "wrong": 0
+    },
+    "tables-gi01.group": {
+      "tested": 1,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "tables-gi01.concepts": {
+      "tested": 18,
+      "missing": 12,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 4,
+      "wrong": 0
+    },
+    "tables-gi01.determinants": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "tables-gi01.partition": {
+      "tested": 13,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 0
+    },
+    "termes-versions.terms": {
+      "tested": 20,
+      "missing": 4,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 16,
+      "wrong": 0
+    },
+    "termes-versions.records": {
+      "tested": 2,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 2,
+      "wrong": 0
+    },
+    "demonstrations.replay": {
+      "tested": 1,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "demonstrations.explain": {
+      "tested": 1,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 1,
+      "wrong": 0
+    },
+    "generalise.replayPositions": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "generalise.generalize": {
+      "tested": 20,
+      "missing": 0,
+      "ambiguous": 5,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 4
+    },
+    "trajectoires-ga02.maximal": {
+      "tested": 17,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 17,
+      "wrong": 0
+    },
+    "trajectoires-ga02.reachable": {
+      "tested": 4,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "trajectoires-ga02.zeno": {
+      "tested": 7,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 5,
+      "wrong": 0
+    },
+    "trajectoires-ga02.hybrid": {
+      "tested": 3,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "trajectoires-gi01.joint": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "trajectoires-gi01.infer": {
+      "tested": 1,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "trajectoires-gi01.local": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 13,
+      "wrong": 0
+    },
+    "trajectoires-gi01.simulate": {
+      "tested": 19,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 18,
+      "wrong": 0
+    },
+    "types-ga03.dependent": {
+      "tested": 11,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 2,
+      "correct": 9,
+      "wrong": 0
+    },
+    "unification-gi07.unifyPositive": {
+      "tested": 17,
+      "missing": 4,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "requetes.A04": {
+      "tested": 12,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 10,
+      "wrong": 0
+    },
+    "requetes.C05": {
+      "tested": 12,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 0
+    },
+    "requetes.D02": {
+      "tested": 11,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 9,
+      "wrong": 0
+    },
+    "requetes.E01": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 13,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.E02": {
+      "tested": 11,
+      "missing": 3,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 8,
+      "wrong": 0
+    },
+    "requetes.E03": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 13,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.E04": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "requetes.E05": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 13,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.E06": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "requetes.F08": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 13,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.G03": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 12,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.H05": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 9,
+      "wrong": 0
+    },
+    "requetes.H07": {
+      "tested": 15,
+      "missing": 3,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "requetes.I01": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 6,
+      "correct": 6,
+      "wrong": 0
+    },
+    "requetes.I04": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 13,
+      "wrong": 0
+    },
+    "requetes.I07": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 12,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.J03": {
+      "tested": 14,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "requetes.K01": {
+      "tested": 12,
+      "missing": 4,
+      "ambiguous": 8,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.K02": {
+      "tested": 15,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 15,
+      "wrong": 0
+    },
+    "requetes.K03": {
+      "tested": 15,
+      "missing": 3,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "requetes.L01": {
+      "tested": 16,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 13,
+      "wrong": 0
+    },
+    "requetes.M02": {
+      "tested": 8,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 7,
+      "wrong": 0
+    },
+    "requetes.M04": {
+      "tested": 14,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 11,
+      "wrong": 0
+    },
+    "requetes.P03": {
+      "tested": 13,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 0
+    },
+    "requetes.Q01": {
+      "tested": 12,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 12,
+      "wrong": 0
+    },
+    "requetes.R01": {
+      "tested": 11,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "requetes.S01": {
+      "tested": 8,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 7,
+      "wrong": 0
+    },
+    "requetes.U03": {
+      "tested": 14,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 11,
+      "wrong": 0
+    },
+    "requetes.U04": {
+      "tested": 12,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 9,
+      "wrong": 0
+    },
+    "requetes.U07": {
+      "tested": 11,
+      "missing": 3,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 8,
+      "wrong": 0
+    },
+    "requetes.V02": {
+      "tested": 12,
+      "missing": 4,
+      "ambiguous": 8,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.V07": {
+      "tested": 12,
+      "missing": 4,
+      "ambiguous": 8,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.Y04": {
+      "tested": 9,
+      "missing": 0,
+      "ambiguous": 9,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.E2-04": {
+      "tested": 9,
+      "missing": 0,
+      "ambiguous": 9,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.E2-08": {
+      "tested": 10,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 9,
+      "wrong": 0
+    },
+    "requetes.E3-07": {
+      "tested": 13,
+      "missing": 0,
+      "ambiguous": 13,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.E4-05": {
+      "tested": 14,
+      "missing": 3,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 11,
+      "wrong": 0
+    },
+    "requetes.E5-09": {
+      "tested": 14,
+      "missing": 0,
+      "ambiguous": 14,
+      "weak": 0,
+      "correct": 0,
+      "wrong": 0
+    },
+    "requetes.E5-14": {
+      "tested": 10,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 10,
+      "wrong": 0
+    },
+    "requetes.E6-04": {
+      "tested": 14,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 4,
+      "correct": 8,
+      "wrong": 0
+    },
+    "requetes.E6-12": {
+      "tested": 14,
+      "missing": 2,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 11,
+      "wrong": 0
+    },
+    "requetes.E14-03": {
+      "tested": 9,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 9,
+      "wrong": 0
+    },
+    "requetes.E14-04": {
+      "tested": 10,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 9,
+      "wrong": 0
+    },
+    "requetes.E14-12": {
+      "tested": 15,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 14,
+      "wrong": 0
+    },
+    "requetes.E15-13": {
+      "tested": 12,
+      "missing": 6,
+      "ambiguous": 0,
+      "weak": 1,
+      "correct": 5,
+      "wrong": 0
+    },
+    "requetes.E21-01": {
+      "tested": 17,
+      "missing": 1,
+      "ambiguous": 0,
+      "weak": 4,
+      "correct": 12,
+      "wrong": 0
+    },
+    "requetes.E25-03": {
+      "tested": 9,
+      "missing": 0,
+      "ambiguous": 0,
+      "weak": 0,
+      "correct": 9,
+      "wrong": 0
+    }
+  }
+}

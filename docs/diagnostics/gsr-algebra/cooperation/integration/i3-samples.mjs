@@ -1,3 +1,8 @@
+import { serialize } from 'node:v8';
+import { createHash } from 'node:crypto';
+import { appendFileSync } from 'node:fs';
+import { schemaSample } from './i3c-schemas.mjs';
+import { task } from './i3c-tasks.mjs';
 // Replay existing tests via the portable registry, one process per independent judge.
 // Hits count method executions, never separate proofs for multiple IDs sharing a method.
 import { pathToFileURL } from 'node:url';
@@ -11,7 +16,9 @@ const suite = fileURLToPath(new URL('../exhaustivite/base/suite/', import.meta.u
 const wanted = new Set(bindings.filter((x) => x[2] !== 'GT01').map((x) => x[6] + '.' + x[7]));
 const [dir, judge] = process.argv.slice(2);
 if (judge) {
-  const { gsa, machinePrograms, routing } = await import(pathToFileURL(join(dir, 'library.mjs')).href);
+  const { gsa, machinePrograms, routing, learnedDispatch } = await import(
+    pathToFileURL(join(dir, 'library.mjs')).href
+  );
   globalThis.machinePrograms = machinePrograms;
   const lookup = new Map();
   for (const spec of gsa.catalog) {
@@ -72,7 +79,13 @@ if (judge) {
       }
       return shared.outcome;
     }
-    const decision = automatic ? routing.solve(plain) : routing.solve(facts, goal);
+    const spec = aliases.find((q) => q.id === id);
+    const decision =
+      process.env.I3C && spec.intents.length && !routed.has(id)
+        ? task(routing, spec, args, dir, judge)
+        : automatic
+          ? routing.solve(plain)
+          : routing.solve(facts, goal);
     if (!decision.outcome) throw Error('Unrouted ' + key + ' ' + decision.status);
     if (decision.steps.at(-1) !== id && decision.refused.at(-1) !== id)
       throw Error('Wrong destination ' + id);
@@ -84,8 +97,38 @@ if (judge) {
     return decision.outcome;
   }
   const seen = new Set();
+  const blind =
+    process.env.I3_BLIND &&
+    learnedDispatch(routing.queries, JSON.parse(readFileSync(process.env.I3_BLIND)), gsa);
+  const tested = new Set();
+  function trial(key, args) {
+    if (!args.length) return;
+    let raw;
+    try {
+      raw = serialize(args);
+    } catch {
+      return;
+    }
+    if (raw.length > 131072) return;
+    const fingerprint = createHash('sha256').update(raw).digest('hex');
+    if (fingerprint[0] < '8' || tested.has(key + '/' + fingerprint)) return;
+    tested.add(key + '/' + fingerprint);
+    // The method name is available only to the judge, never to the selector.
+    const v = blind(args);
+    if (v.status !== 'invoked') return;
+    if (v.method !== key) throw Error('Unexpected method ' + v.method + ' for ' + key);
+    if (v.outcome.kind === 'answer')
+      appendFileSync(
+        join(dir, judge + '.blind'),
+        JSON.stringify({ fingerprint, method: v.method, witness: v.witness }) + '\n',
+      );
+    return v.outcome;
+  }
   globalThis.capture = (key, args) => {
-    const answer = process.env.I3B ? route(key, args) : gsa.call(lookup.get(key), ...args);
+    const answer =
+      (blind && trial(key, args)) ??
+      (process.env.I3B ? route(key, args) : gsa.call(lookup.get(key), ...args));
+    if (process.env.I3C && answer.kind === 'answer') schemaSample(dir, judge, key, args);
     if (!seen.has(key)) {
       seen.add(key);
       writeFileSync(join(dir, judge + '.' + key + '.hit'), '');
