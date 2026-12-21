@@ -24,14 +24,50 @@ export function projectLandings({anchor,goal,sites,lit,offset}) {
     return Math.min(dx,dy)===offset[0] && Math.max(dx,dy)===offset[1];
   });
   // Re-entering the starting cell after a jump is a simulated state.
-  const route = simulateRoute({
-    start:{p:anchor,initial:true}, key:s=>id(s.p)+'/'+s.initial,
-    goal:s=>same(s.p,goal), actions:s=>s.initial ? lit : successors(s.p),
-    step:(_,p)=>({p,initial:false}),
+  const choices=lit.map(site=>{
+    const tail=simulateRoute({start:site,key:id,goal:p=>same(p,goal),
+      actions:successors,step:(_,p)=>p});
+    return {site,predictedSites:same(site,goal)?null:successors(site),
+      status:tail.status,path:tail.path && [site,...tail.path]};
   });
-  return {anchor,goal,offset,route,
-    choices:lit.map(site=>({site,predictedSites:same(site,goal)?null:successors(site)})),
+  const best=choices.filter(c=>c.path).sort((a,b)=>a.path.length-b.path.length)[0];
+  const route=best ? {status:'projected',path:best.path} :
+    {status:choices.some(c=>c.status==='limit')?'limit':'no-route-in-model'};
+  return {anchor,goal,offset,route,choices,
     assumptions:['fixed terrain','unchanged displacement family','stationary destination']};
+}
+
+// Count distinct transitions, not individual marks or revisits in the chat.
+// A contradiction remains visible even after later successes.
+export function forecastRecord(reviews) {
+  const counts={supported:0,revise:0,unresolved:0};
+  for (const review of reviews) counts[review.redistribution?.status ?? 'unresolved']++;
+  return {...counts, state:counts.revise?'review':counts.supported>=2?'reinforced':
+    counts.supported?'initial-support':'open',completeLawEstablished:false};
+}
+
+// Only compare like-for-like consecutive decreases of the same indicator.
+// The observed range is a scenario, not a certified conversion into actions.
+export function resourceScenario(reviews,steps) {
+  if (!Number.isInteger(steps) || steps<0) return null;
+  const rates=[];
+  let indicator, remaining, previous;
+  for (const r of reviews.toReversed()) {
+    const bars=r.indirect?.bars.filter(b=>b.delta<0);
+    if (bars?.length!==1 || !r.evidence?.some(e=>e.observedOffset)) break;
+    const b=bars[0];
+    if (!b.track || (indicator && (indicator!==b.track || previous!==b.to))) break;
+    indicator=b.track;
+    remaining ??= b.to;
+    previous=b.from;
+    rates.push(-b.delta);
+  }
+  if (rates.length<2) return null;
+  const low=Math.min(...rates)*steps,high=Math.max(...rates)*steps;
+  return {unit:'pixels',samples:rates.length,remaining,steps,projectedCost:[low,high],
+    projectedRemainder:[remaining-high,remaining-low],
+    conditional:remaining>high?'margin':remaining<low?'shortfall':'uncertain',
+    assumption:'same indicator and range of observed decreases'};
 }
 
 // Test the entire predicted disposition. A hit on the chosen tile alone is insufficient.

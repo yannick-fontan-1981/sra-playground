@@ -4,6 +4,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
+import { reviewPrefix } from './geometry.mjs';
 
 export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
   const index = JSON.parse(readFileSync(join(root, 'verified.json')));
@@ -153,7 +154,16 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     const priorReading = read.has(id);
     record(id,'show',{free});
     const {frame,palette,code,level,step} = before;
+    // Only the contiguous, already revealed prefix within this level. Rewinding
+    // cannot use later events, even if they were already seen in the session.
+    const prefix=[before];
+    if (!free) for (let n=step-1;n>=1;n--) {
+      const prior=[code,level,n].join('/');
+      if (!revealed.has(prior)) break;
+      prefix.unshift(packet(prior,'before'));
+    }
     return {id,exposed:exposed.has(id),priorReading,free,
+      ...(!free && prefix.length>1 ? {hidReview:reviewPrefix(prefix)} : {}),
       before:free ? {id,code,level,step,frame,palette} : before};
   };
 }

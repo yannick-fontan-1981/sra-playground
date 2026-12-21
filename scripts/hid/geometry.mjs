@@ -1,7 +1,7 @@
 import { geometricComponents } from '../../src/logos-engine/v6-native-observer.ts';
 import { landingGraph, landingEvidence } from '../../src/gsa/landing-hypotheses.mjs';
 import { digest } from './episode.mjs';
-import { projectLandings, assessRedistribution } from '../../src/gsa/landing-simulation.mjs';
+import { projectLandings, assessRedistribution, forecastRecord, resourceScenario } from '../../src/gsa/landing-simulation.mjs';
 
 const point = ({bbox:[l,t,r,b]}) => [Math.ceil((l+r)/2),Math.ceil((t+b)/2)];
 const samePoint = (a,b) => a[0]===b[0] && a[1]===b[1];
@@ -98,7 +98,10 @@ export function indirectChanges(rows,next,local=[]) {
     });
     if (matches.length!==1) continue;
     const from=length(p.bbox),to=length(matches[0].bbox);
-    if (from!==to) bars.push({box:p.bbox,from,to,delta:to-from,
+    const [x,y]=matches[0].bbox;
+    const fixedEdge=horizontal ? (x===l?'left/'+l:'right/'+r) : (y===t?'top/'+t:'bottom/'+b);
+    const track=[p.color,fixedEdge,horizontal?t:l,width].join('/');
+    if (from!==to) bars.push({box:p.bbox,track,from,to,delta:to-from,
       unit:'pixels',resourcePerCommand:null,interpretation:'possible indicator'});
   }
   return {regions,bars};
@@ -108,12 +111,24 @@ export function reviewTransition(before,after) {
   if (before.level!==after.level) return {status:'level change'};
   const tick=Number(before.ticket.split('/')[1]);
   const plan=projection(before.frame,tick);
-  const observed=geometry(after.frame,tick+1);
   const evidence=compareLanding(before,after);
   const motion=evidence.length===1 ? evidence[0] : null;
-  const sites=motion && observed.filter(h=>samePoint(h.anchor,motion.destination)).map(h=>h.site);
+  // Read the marked group independently of the displacement law under test.
+  // Unexpected sites must not be discarded by a geometric match.
+  const mark=motion && geometricComponents(before.frame).find(p=>p.rectangular &&
+    samePoint(point(p),motion.destination));
+  const sites=mark ? geometricComponents(after.frame).filter(p=>p.rectangular &&
+    p.color===mark.color && extent(p)===extent(mark)).map(point) : [];
   const local=plan && motion?.observedOffset ? [plan.anchor,motion.destination,
     ...plan.choices.map(c=>c.site),...sites] : [];
   return {evidence,redistribution:plan && assessRedistribution(plan,motion,sites),
     indirect:indirectChanges(before.frame,after.frame,local)};
+}
+
+export function reviewPrefix(boards) {
+  const current=boards.at(-1);
+  const plan=projection(current.frame,current.step);
+  if (!plan || boards.length<2) return;
+  const reviews=boards.slice(1).map((b,i)=>reviewTransition(boards[i],b));
+  return {geometry:forecastRecord(reviews),resource:resourceScenario(reviews,plan.route.path?.length)};
 }

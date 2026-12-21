@@ -7,7 +7,7 @@ import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample } from '../../scripts/hid/episode.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
-import { assessRedistribution, simulateRoute } from '../../src/gsa/landing-simulation.mjs';
+import { assessRedistribution, forecastRecord, resourceScenario, simulateRoute } from '../../src/gsa/landing-simulation.mjs';
 import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
 import { ontology } from '../../src/gsa/ontology.mjs';
 
@@ -117,6 +117,49 @@ test('simulate state-dependent options, detect a missing landing and a remote in
   assert.equal(assessRedistribution(plan,result.evidence[0],[[21,36],[7,11]]).status,'revise');
   assert.equal(assessRedistribution(plan,result.evidence[0],[]).status,'unresolved');
   assert.deepEqual(indirectChanges([[1,0],[0,0]],[[1,0],[0,1]]).regions,[[1,1,1,1]]);
+});
+
+test('only prior revealed decisions contribute to the route and reserve review',{skip:!root},t=>{
+  const turn=session(t).start();
+  let current=turn({op:'show',id:'CAVA/1/1'});
+  for (let step=1;step<=3;step++) {
+    const id=current.id;
+    turn({op:'skip',id,text:'test'});
+    const {before,after}=turn({op:'reveal',id});
+    if (step===3) {
+      const expected=projection(before.frame,step).choices.find(c=>c.site.join()==='35,36');
+      const {redistribution:r}=reviewTransition(before,after);
+      assert.equal(expected.predictedSites.length,5);
+      assert.deepEqual(new Set(r.observed.map(String)),new Set(expected.predictedSites.map(String)));
+      assert.equal(r.status,'supported');
+      // A sixth mark outside the expected geometry must not be filtered away.
+      const changed=structuredClone(after);
+      for(let y=12;y<18;y++) changed.frame[y].fill(after.frame[22][42],18,24);
+      assert.equal(reviewTransition(before,changed).redistribution.status,'revise');
+    }
+    current=turn({op:'next'});
+  }
+  const {geometry,resource}=current.hidReview;
+  assert.equal(geometry.supported,3);
+  assert.equal(geometry.state,'reinforced');
+  assert.deepEqual(resource.projectedRemainder,[14,18]);
+  const {choices}=projection(current.before.frame,4);
+  assert.deepEqual(choices.map(c=>c.path.length),[4,6,6,6,6]);
+  assert.equal(turn({op:'resume'}).hidReview.geometry.supported,3);
+  assert.equal(turn({op:'previous'}).hidReview.geometry.supported,2);
+  assert.equal(turn({op:'previous'}).hidReview.resource,null);
+  assert.equal(turn({op:'show',id:'CAVA/1/4',free:true}).hidReview,undefined);
+});
+
+test('a contradiction survives later support and an unrelated indicator cannot extend a trend',()=>{
+  const sample=(status,track,from)=>({redistribution:{status},evidence:[{observedOffset:[1,2]}],
+    indirect:{bars:[{track,from,to:from-3,delta:-3}]}});
+  const trials=[sample('revise','a',12),sample('supported','b',9),sample('supported','b',6)];
+  assert.equal(forecastRecord(trials).state,'review');
+  assert.equal(resourceScenario(trials,3).samples,2);
+  assert.equal(resourceScenario(trials,3).conditional,'shortfall');
+  assert.equal(resourceScenario(trials,1).conditional,'uncertain');
+  assert.equal(resourceScenario(trials.slice(0,2),2),null);
 });
 
 test('a changed switch can require revisiting the same location',()=>{
