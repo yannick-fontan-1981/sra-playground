@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[AN289–291 · Des images aux prévisions](AN291-RAPPORT.md)** · 137 jeux rejoués. Prévisions relationnelles dans 55 jeux. Le modèle reste en observation. [Suite AN292–294](AN289-312-PLAN.md#reprise-an292-à-an294).
+**[Bilan AN292–312](AN312-RAPPORT.md)** · Première passe achevée en laboratoire. Tester la révision par disposition relative sur des familles réservées et vérifier le retour au but sans réinitialisation. Pilote conservé, 147/923.
+
+**[AN289–291 · Des images aux prévisions](AN291-RAPPORT.md)** · 137 jeux rejoués. Prévisions relationnelles dans 55 jeux. Le modèle reste en observation. [Consigne historique AN292–294](AN289-312-PLAN.md#reprise-an292-à-an294).
 
 **[Chantier AN289–312](AN289-312-PLAN.md)** · Huit étapes planifiées pour construire et tester un modèle du monde à partir des perceptions. [Premier prompt](AN289-312-PLAN.md#premier-prompt).
 
@@ -136,4 +138,4 @@ Pour chaque famille, exiger une fiche réutilisable, un exemple positif, un cas 
 
 ## Prompt de reprise
 
-[Reprendre avec AN292–294](AN289-312-PLAN.md#reprise-an292-à-an294).
+[Poursuivre après AN312](AN312-RAPPORT.md#vérifier-et-reprendre).

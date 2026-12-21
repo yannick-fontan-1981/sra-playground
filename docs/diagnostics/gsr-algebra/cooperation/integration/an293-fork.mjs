@@ -4,7 +4,16 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import plans from './AN292-plans.json' with { type: 'json' };
 import { readBranch, revisePair } from '../../../../../src/gsa/motion-inquiry.mjs';
-export async function forkTrial({ events, game, packet, hash, code, capture, policy = false }) {
+export async function forkTrial({
+  events,
+  game,
+  packet,
+  hash,
+  code,
+  capture,
+  extended = false,
+  policy = false,
+}) {
   const plan = policy
       ? (await import('./AN309-plans.json', { with: { type: 'json' } })).default[code]
       : plans[code],
@@ -49,7 +58,14 @@ export async function forkTrial({ events, game, packet, hash, code, capture, pol
           for (const id of branch[1][5])
             if (id >= 1 && id <= 5) {
               result.restore.push(id);
-              sequences.push([plan.perturb, { id }, plan.drive]);
+              if (extended) {
+                result.pairs ??= [];
+                for (const last of branch[1][5])
+                  if (last >= 1 && last <= 5) {
+                    sequences.push([plan.perturb, { id }, { id: last }, plan.drive]);
+                    result.pairs.push([id, last]);
+                  }
+              } else sequences.push([plan.perturb, { id }, plan.drive]);
             }
         }
       } else if (
@@ -63,7 +79,7 @@ export async function forkTrial({ events, game, packet, hash, code, capture, pol
     }
   }
   writeFileSync(
-    join(capture, code + (policy ? '.policy.gz' : '.trial.gz')),
+    join(capture, code + (extended ? '.extended.gz' : policy ? '.policy.gz' : '.trial.gz')),
     gzipSync(JSON.stringify(result)),
   );
   function hashOf([frame, frames, level, levelsCompleted, state, availableActionIds]) {
