@@ -11,13 +11,14 @@ import patterns from '../../../../../src/sic/coherence-patterns.json' with { typ
 const [folder, archive, out, phase = 'AN96'] = process.argv.slice(2);
 const { matched, sha, baseline = 'AN56' } = version(phase);
 const prior = (await import('./' + baseline + '.json', { with: { type: 'json' } })).default;
-const roles = baseline === 'AN204';
+const ontology = baseline === 'AN216b';
+const roles = ontology || baseline === 'AN204';
 const world = roles || baseline === 'AN192';
 const tree = world || baseline === 'AN168b';
 const meaning = tree || baseline === 'AN144';
 const investigating = meaning || baseline === 'AN120c';
 const expectations =
-  investigating || baseline === 'AN96c' ? account(investigating, meaning, tree, world, roles) : undefined;
+  investigating || baseline === 'AN96c' ? account(investigating, meaning, tree, world, roles, ontology) : undefined;
 const protocols = new Map();
 for (const dir of [archive, folder]) {
   const files = readdirSync(dir, { recursive: true }).filter((f) =>

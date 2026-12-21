@@ -57,7 +57,7 @@ registerHooks({
 crypto.randomUUID = () => '98d555fa-6cf9-42fc-b483-9225bfc834d9';
 const [dir, code, id = 'AN8', ...arms] = process.argv.slice(2);
 assert(/^AN\d+[bc]?$/.test(id));
-const report = (await import('./' + id + '.json', { with: { type: 'json' } })).default;
+const report = id === 'AN228b' ? (await import('./an96-versions.mjs')).version(id) : (await import('./' + id + '.json', { with: { type: 'json' } })).default;
 assert(catalog.some((x) => x.code === code));
 seed = parseInt(
   createHash('sha256')
@@ -81,15 +81,15 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
     arm,
     true,
     undefined,
-    report.source,
+    report.sha ?? report.source,
     true,
   );
   let b = await game({ type: 'load', code, level: 1 }),
     actions = 0;
-  const measure = ['AN204', 'AN216', 'AN216b'].includes(id)
+  const measure = ['AN204', 'AN216', 'AN216b', 'AN228b'].includes(id)
     ? (await import('./an204-ground.mjs')).measureResponses
     : null;
-  const checkRoles = ['AN216', 'AN216b'].includes(id)
+  const checkRoles = ['AN216', 'AN216b', 'AN228b'].includes(id)
     ? (await import('./an216-ground.mjs')).verifyRoles
     : null;
   const feedback = checkRoles

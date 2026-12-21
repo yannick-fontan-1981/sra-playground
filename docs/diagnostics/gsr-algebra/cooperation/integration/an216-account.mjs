@@ -40,7 +40,7 @@ const stats = () => ({
   pooledLoss: 0,
   ...blank(),
 });
-export function roleLedger(guarded = false) {
+export function roleLedger(guarded = false, allVote = false) {
   const games = {},
     states = new Map(),
     levels = new Map(),
@@ -103,7 +103,7 @@ export function roleLedger(guarded = false) {
       assert.equal(x.predicted, ranking[0][1] > ranking[1][1] ? ranking[0][0] : undefined);
       return id;
     }
-    if (guarded && t.vote && arm === 'active') {
+    if (guarded && t.vote && (allVote || arm === 'active')) {
       assert(!l.spent);
       const { experiment, alternative } = t.vote;
       if (alternative) {
@@ -119,8 +119,8 @@ export function roleLedger(guarded = false) {
       assert(t.prior === 'still' && l.decisions <= 24 && h.prior !== h.projected);
       check(h.experiment);
       if (h.alternative) check(h.alternative);
-      assert.equal(v.command, arm === 'active' ? h.projected : h.prior);
-      if (arm === 'active') {
+      assert.equal(v.command, allVote || arm === 'active' ? h.projected : h.prior);
+      if (allVote || arm === 'active') {
         assert.equal(a.kind, 'discriminate');
         assert.equal(v.strategy, 'discriminate-role');
         assert.equal(h.experiment.family, t.test.family);

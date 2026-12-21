@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { investigationLedger } from './an144-account.mjs';
 import { meaningLedger } from './an168-account.mjs';
-export function account(investigating = false, meaning = false, tree = false, world = false, roles = false) {
+export function account(investigating = false, meaning = false, tree = false, world = false, roles = false, ontology = false) {
   const study = meaning ? meaningLedger() : undefined;
   const ledger = investigating ? investigationLedger() : undefined;
   const rows = Object.fromEntries(
@@ -48,7 +48,8 @@ export function account(investigating = false, meaning = false, tree = false, wo
   function accept({ code, arm, level, v, result }) {
     const a = v.library.agenda;
     if (arm === 'base') {
-      if (roles) assert(a?.meaning?.world && !a.meaning.roles);
+      if (ontology) assert(a?.meaning?.roles && !a.meaning.roles.ontology);
+      else if (roles) assert(a?.meaning?.world && !a.meaning.roles);
       else if (world) assert(a?.meaning?.tree && !a.meaning.world);
       else if (tree) assert(a?.meaning && !a.meaning.tree);
       else if (study) assert(a?.plan && !a.meaning);
@@ -59,6 +60,7 @@ export function account(investigating = false, meaning = false, tree = false, wo
     assert.equal(a.checked, patterns.length);
     assert.equal(v.library.calls.filter((id) => id === 'P01').length, 1);
     if (roles) assert(a.meaning.roles);
+    if (ontology) assert(a.meaning.roles.ontology);
     if (world) assert(a.meaning.world);
     if (tree) assert(a.meaning.tree);
     study?.check(arm, code, level, v, result);
@@ -85,7 +87,12 @@ export function account(investigating = false, meaning = false, tree = false, wo
           const x = a.meaning.roles.vote,
             y = reference.a.meaning.roles.vote;
           assert.deepEqual(a.meaning.world.counts, reference.a.meaning.world.counts);
-          if (v.command !== reference.command) {
+          if (ontology && v.command !== reference.command) {
+            assert(x || y);
+            assert.equal(x?.prior ?? v.command, y?.prior ?? reference.command);
+            if (x) assert.equal(x.projected, v.command);
+            if (y) assert.equal(y.projected, reference.command);
+          } else if (v.command !== reference.command) {
             assert(x && y);
             assert.equal(a.kind, 'discriminate');
             assert.equal(x.prior, reference.command);
