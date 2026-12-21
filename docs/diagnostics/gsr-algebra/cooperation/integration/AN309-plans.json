@@ -1,0 +1,666 @@
+{
+  "DIM2": {
+    "ticket": "solo/45",
+    "i": 44,
+    "from": "fbc5bc1ec54b63ef7d4c8c342ab355a0eaae439ed188ae94f3dc556ca648cdde",
+    "level": 2,
+    "score": 8,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 4
+    },
+    "expectedSplit": true,
+    "a": [
+      49,
+      36
+    ],
+    "b": [
+      49,
+      41
+    ],
+    "witness": [
+      44,
+      36
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -5
+    ],
+    "own": [
+      0,
+      -5
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "simulation": {
+      "contact": [
+        [
+          49,
+          36
+        ],
+        [
+          54,
+          41
+        ]
+      ],
+      "moved": [
+        49,
+        31
+      ],
+      "follow": [
+        54,
+        36
+      ],
+      "stay": [
+        54,
+        41
+      ],
+      "common": [
+        54,
+        36
+      ],
+      "frame": [
+        44,
+        31
+      ],
+      "fixed": [
+        44,
+        36
+      ],
+      "split": true,
+      "retained": true
+    }
+  },
+  "DIM6": {
+    "ticket": "solo/36",
+    "i": 35,
+    "from": "4c2b585bdb45401972c7a785ddeb316c42b6b213bb8e77e4806c97af6f8b2681",
+    "level": 1,
+    "score": 8,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": true,
+    "a": [
+      21,
+      15
+    ],
+    "b": [
+      28,
+      15
+    ],
+    "witness": [
+      35,
+      15
+    ],
+    "contained": false,
+    "driveDelta": [
+      7,
+      0
+    ],
+    "own": [
+      7,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "simulation": {
+      "contact": [
+        [
+          21,
+          22
+        ],
+        [
+          28,
+          15
+        ]
+      ],
+      "moved": [
+        28,
+        22
+      ],
+      "follow": [
+        35,
+        15
+      ],
+      "stay": [
+        28,
+        15
+      ],
+      "common": [
+        35,
+        15
+      ],
+      "frame": [
+        42,
+        15
+      ],
+      "fixed": [
+        35,
+        15
+      ],
+      "split": true,
+      "retained": true
+    }
+  },
+  "ESCT": {
+    "ticket": "solo/9",
+    "i": 8,
+    "from": "04973ae13ad843cf5b8c91142213496e9f92597705376a4134a9845d672fcffd",
+    "level": 1,
+    "score": 8,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": true,
+    "a": [
+      11,
+      29
+    ],
+    "b": [
+      31,
+      33
+    ],
+    "witness": [
+      10,
+      16
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -4
+    ],
+    "own": [
+      0,
+      -4
+    ],
+    "perturbDelta": [
+      [
+        0,
+        -4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "simulation": {
+      "contact": [
+        [
+          11,
+          25
+        ],
+        [
+          35,
+          33
+        ]
+      ],
+      "moved": [
+        11,
+        21
+      ],
+      "follow": [
+        35,
+        29
+      ],
+      "stay": [
+        35,
+        33
+      ],
+      "common": [
+        35,
+        29
+      ],
+      "frame": [
+        10,
+        12
+      ],
+      "fixed": [
+        10,
+        16
+      ],
+      "split": true,
+      "retained": true
+    }
+  },
+  "FOGW": {
+    "ticket": "solo/20",
+    "i": 19,
+    "from": "fd4a39ff4c8c11aa3754c62322694ca2ee6e16a3fc4346eba6ec39fe23811db5",
+    "level": 1,
+    "score": 8,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 3
+    },
+    "expectedSplit": true,
+    "a": [
+      18,
+      26
+    ],
+    "b": [
+      18,
+      57
+    ],
+    "witness": [
+      22,
+      6
+    ],
+    "contained": false,
+    "driveDelta": [
+      4,
+      0
+    ],
+    "own": [
+      4,
+      0
+    ],
+    "perturbDelta": [
+      [
+        -32,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "simulation": {
+      "contact": [
+        [
+          -14,
+          26
+        ],
+        [
+          22,
+          57
+        ]
+      ],
+      "moved": [
+        -10,
+        26
+      ],
+      "follow": [
+        26,
+        57
+      ],
+      "stay": [
+        22,
+        57
+      ],
+      "common": [
+        26,
+        57
+      ],
+      "frame": [
+        26,
+        6
+      ],
+      "fixed": [
+        22,
+        6
+      ],
+      "split": true,
+      "retained": true
+    }
+  },
+  "SKBN": {
+    "ticket": "solo/6",
+    "i": 5,
+    "from": "65e930b343e32aedff74c583876fee8489ed919d6b6868b371c5ac3b3bf67502",
+    "level": 1,
+    "score": 8,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 4
+    },
+    "expectedSplit": true,
+    "a": [
+      22,
+      19
+    ],
+    "b": [
+      21,
+      26
+    ],
+    "witness": [
+      46,
+      11
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      8
+    ],
+    "own": [
+      0,
+      8
+    ],
+    "perturbDelta": [
+      [
+        8,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "simulation": {
+      "contact": [
+        [
+          30,
+          19
+        ],
+        [
+          21,
+          26
+        ]
+      ],
+      "moved": [
+        30,
+        27
+      ],
+      "follow": [
+        21,
+        34
+      ],
+      "stay": [
+        21,
+        26
+      ],
+      "common": [
+        21,
+        34
+      ],
+      "frame": [
+        46,
+        19
+      ],
+      "fixed": [
+        46,
+        11
+      ],
+      "split": true,
+      "retained": true
+    }
+  },
+  "SNAR": {
+    "ticket": "solo/11",
+    "i": 10,
+    "from": "6c557f0685461dded6ee561845e7e2fa4e6306357fdaeeb8fec0b1e7e9fffead",
+    "level": 1,
+    "score": 8,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": true,
+    "a": [
+      32,
+      33
+    ],
+    "b": [
+      12,
+      43
+    ],
+    "witness": [
+      54,
+      19
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      6
+    ],
+    "own": [
+      0,
+      6
+    ],
+    "perturbDelta": [
+      [
+        0,
+        -6
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "simulation": {
+      "contact": [
+        [
+          32,
+          27
+        ],
+        [
+          12,
+          43
+        ]
+      ],
+      "moved": [
+        32,
+        33
+      ],
+      "follow": [
+        12,
+        49
+      ],
+      "stay": [
+        12,
+        43
+      ],
+      "common": [
+        12,
+        49
+      ],
+      "frame": [
+        54,
+        25
+      ],
+      "fixed": [
+        54,
+        19
+      ],
+      "split": true,
+      "retained": true
+    }
+  },
+  "SS11": {
+    "ticket": "solo/20",
+    "i": 19,
+    "from": "18eb4e802c81e4b2a3c5455da7fc0e412333636443b92bc46c191ab06dc1fa93",
+    "level": 1,
+    "score": 8,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": true,
+    "a": [
+      25,
+      45
+    ],
+    "b": [
+      26,
+      44
+    ],
+    "witness": [
+      29,
+      29
+    ],
+    "contained": false,
+    "driveDelta": [
+      3,
+      0
+    ],
+    "own": [
+      3,
+      0
+    ],
+    "perturbDelta": [
+      [
+        1,
+        -4
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "simulation": {
+      "contact": [
+        [
+          26,
+          41
+        ],
+        [
+          26,
+          44
+        ]
+      ],
+      "moved": [
+        29,
+        41
+      ],
+      "follow": [
+        29,
+        44
+      ],
+      "stay": [
+        26,
+        44
+      ],
+      "common": [
+        29,
+        44
+      ],
+      "frame": [
+        32,
+        29
+      ],
+      "fixed": [
+        29,
+        29
+      ],
+      "split": true,
+      "retained": true
+    }
+  },
+  "SS18": {
+    "ticket": "solo/15",
+    "i": 14,
+    "from": "b94422f42a265efab68070c03b3f87da77f0ed26a60995c9d61eff4d579efdfd",
+    "level": 1,
+    "score": 8,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": true,
+    "a": [
+      26,
+      33
+    ],
+    "b": [
+      20,
+      35
+    ],
+    "witness": [
+      17,
+      26
+    ],
+    "contained": false,
+    "driveDelta": [
+      -3,
+      0
+    ],
+    "own": [
+      -3,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        -3
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "simulation": {
+      "contact": [
+        [
+          26,
+          30
+        ],
+        [
+          20,
+          35
+        ]
+      ],
+      "moved": [
+        23,
+        30
+      ],
+      "follow": [
+        17,
+        35
+      ],
+      "stay": [
+        20,
+        35
+      ],
+      "common": [
+        17,
+        35
+      ],
+      "frame": [
+        14,
+        26
+      ],
+      "fixed": [
+        17,
+        26
+      ],
+      "split": true,
+      "retained": true
+    }
+  }
+}
