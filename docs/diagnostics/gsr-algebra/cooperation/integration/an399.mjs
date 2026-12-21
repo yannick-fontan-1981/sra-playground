@@ -9,18 +9,24 @@ import { moves } from '../../../../../src/gsa/observable-properties.mjs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const confirm = process.argv.includes('--confirm');
+const replicate = process.argv.includes('--an435');
+const next = replicate || process.argv.includes('--an433');
+const confirm = next || process.argv.includes('--confirm');
 const journal = unpack('AN357');
 const history = unpack('AN352-history'),
   original = unpack('AN352-fresh');
 const prior = new Set(history.flatMap((g) => g.rows.map((x) => x.prefix)));
 if (confirm) for (const g of original) for (const x of g.rows) prior.add(x.prefix);
-const target = confirm ? unpack('AN397-observations') : original;
+const previous = confirm ? unpack('AN397-observations') : original;
+if (next) for (const g of previous) for (const x of g.rows) prior.add(x.prefix);
+const primary = next ? unpack('AN433-observations') : previous;
+if (replicate) for (const g of primary) for (const x of g.rows) prior.add(x.prefix);
+const target = replicate ? unpack('AN435-observations') : primary;
 const frozen = read('AN396.json');
 const reserve = read('AN397.json').partitions;
 const dev = new Set(reserve.development);
 const panels = process.argv.includes('--panels');
-assert.ok(!(confirm && panels));
+assert.ok(!(next && panels));
 const panel = (f) => reserve.development.indexOf(f) % 2;
 const common = rebuild(journal, null);
 const archive = [],
@@ -150,7 +156,17 @@ const contrast = gains
     loss: harms.find((l) => l.candidates[0].key === w.candidates[0].key)?.ref,
   }))
   .filter((c) => c.loss);
-const name = panels ? 'AN400' : confirm ? 'AN430' : 'AN399';
+const name = replicate
+  ? 'AN443'
+  : next
+    ? 'AN442'
+    : panels && confirm
+      ? 'AN434'
+      : panels
+        ? 'AN400'
+        : confirm
+          ? 'AN430'
+          : 'AN399';
 const digest = store(name, { archive, pool: Object.fromEntries(pool) });
 publish(name + '.json', {
   digest,
