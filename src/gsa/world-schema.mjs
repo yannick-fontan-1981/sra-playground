@@ -100,7 +100,8 @@ for (const s of Object.values(schemas)) {
   Object.freeze(s);
 }
 export class WorldGraph {
-  constructor(frame, tick) {
+  constructor(frame, tick, ontology) {
+    this.ontology = ontology;
     this.frame = frame;
     this.tick = tick;
     this.nodes = new Map();
@@ -109,7 +110,8 @@ export class WorldGraph {
     this.models = [];
   }
   node(id, type, properties = {}) {
-    if (!isA(type, 'concept') || this.nodes.has(id)) throw Error('Invalid world node ' + id);
+    if (!(this.ontology?.isA ?? isA)(type, 'concept') || this.nodes.has(id))
+      throw Error('Invalid world node ' + id);
     this.nodes.set(id, { type, properties });
     return id;
   }
@@ -122,16 +124,25 @@ export class WorldGraph {
     return edge;
   }
   echo(edge, proof = [], missing) {
-    const s = schemas[edge.relation];
+    const s = (this.ontology?.data.schemas ?? schemas)[edge.relation];
     if (!s) return;
-    if (!isA(this.nodes.get(edge.subject).type, s.from) || !isA(this.nodes.get(edge.object).type, s.to))
+    const match = this.ontology?.match(
+      edge.relation,
+      [edge.subject, edge.object].map((id) => ({ id, type: this.nodes.get(id).type })),
+      [],
+      missing,
+    );
+    if (
+      !match &&
+      (!isA(this.nodes.get(edge.subject).type, s.from) || !isA(this.nodes.get(edge.object).type, s.to))
+    )
       throw Error('Bad role domains');
     const hypothesis = {
       schema: edge.relation,
-      bindings: { [s.roles[0]]: edge.subject, [s.roles[1]]: edge.object },
+      bindings: match?.bindings ?? { [s.roles[0]]: edge.subject, [s.roles[1]]: edge.object },
       expects: s.expects,
       alternative: s.alternative,
-      missing: missing ?? s.missing,
+      missing: match ? match.missing[0] : (missing ?? s.missing),
       evidence: [edge, ...proof],
       tick: this.tick,
       frame: this.frame,

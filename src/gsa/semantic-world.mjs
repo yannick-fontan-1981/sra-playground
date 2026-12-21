@@ -22,7 +22,8 @@ function changed(e, rows) {
   return e.mask.some(([i, j]) => rows[y + j][x + i] !== e.palette_value);
 }
 export class SemanticWorld {
-  constructor(active, memory = new Map()) {
+  constructor(active, memory = new Map(), ontology) {
+    this.ontology = ontology;
     this.active = active;
     this.memory = memory;
     this.tick = 0;
@@ -30,7 +31,7 @@ export class SemanticWorld {
   }
   observe(b) {
     const entities = b.o.entities,
-      g = (this.graph = new WorldGraph(b.o.frame_hash, ++this.tick));
+      g = (this.graph = new WorldGraph(b.o.frame_hash, ++this.tick, this.ontology));
     const ids = (this.ids = new Map()),
       signatures = new Map(),
       shapes = new Map(),

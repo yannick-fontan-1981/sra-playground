@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "source": "GSA/AN217",
+  "parents": {
+    "concept": [],
+    "component": [
+      "entity"
+    ],
+    "population": [
+      "entity"
+    ],
+    "station": [
+      "entity"
+    ],
+    "site": [
+      "entity"
+    ],
+    "display": [
+      "entity"
+    ],
+    "equalCount": [
+      "correspondence"
+    ],
+    "translation": [
+      "correspondence"
+    ],
+    "twin": [
+      "correspondence"
+    ],
+    "enclosure": [
+      "inclusion"
+    ],
+    "contrast": [
+      "distinction"
+    ],
+    "stationTarget": [
+      "dependence"
+    ],
+    "stationDisplay": [
+      "dependence"
+    ],
+    "correspondence": [
+      "relation"
+    ],
+    "inclusion": [
+      "relation"
+    ],
+    "distinction": [
+      "relation"
+    ],
+    "dependence": [
+      "relation"
+    ],
+    "counterpart": [
+      "role"
+    ],
+    "member": [
+      "role"
+    ],
+    "marker": [
+      "role"
+    ],
+    "container": [
+      "role"
+    ],
+    "exception": [
+      "role"
+    ],
+    "instrument": [
+      "role"
+    ],
+    "indicator": [
+      "role"
+    ],
+    "destination": [
+      "role"
+    ],
+    "participant": [
+      "role"
+    ],
+    "relation": [
+      "concept"
+    ],
+    "entity": [
+      "concept"
+    ],
+    "role": [
+      "concept"
+    ],
+    "event": [
+      "concept"
+    ],
+    "outcome": [
+      "concept"
+    ],
+    "activation": [
+      "event"
+    ],
+    "occupancy": [
+      "event"
+    ],
+    "transformation": [
+      "event"
+    ],
+    "satisfaction": [
+      "outcome"
+    ],
+    "partOf": [
+      "inclusion"
+    ],
+    "instanceOf": [
+      "inclusion"
+    ],
+    "atSite": [
+      "relation"
+    ],
+    "comparedWith": [
+      "relation"
+    ],
+    "examines": [
+      "relation"
+    ],
+    "mobile": [
+      "component"
+    ],
+    "markerSite": [
+      "component",
+      "site"
+    ],
+    "activationTest": [
+      "event"
+    ],
+    "arrivalTrial": [
+      "event"
+    ],
+    "departureTrial": [
+      "event"
+    ],
+    "indicatedOccupancy": [
+      "occupancy",
+      "satisfaction"
+    ],
+    "manipulable": [
+      "role"
+    ],
+    "command": [
+      "role"
+    ],
+    "coupled": [
+      "role"
+    ],
+    "decoration": [
+      "role"
+    ]
+  },
+  "properties": {
+    "area": [
+      "component",
+      "cell"
+    ],
+    "size": [
+      "population",
+      "count"
+    ],
+    "ink": [
+      "component",
+      "palette"
+    ],
+    "duration": [
+      "event",
+      "tick"
+    ]
+  },
+  "relations": {
+    "equalCount": [
+      "population",
+      "population"
+    ],
+    "translation": [
+      "component",
+      "component"
+    ],
+    "twin": [
+      "component",
+      "component"
+    ],
+    "enclosure": [
+      "component",
+      "component"
+    ],
+    "contrast": [
+      "component",
+      "population"
+    ],
+    "stationTarget": [
+      "station",
+      "site"
+    ],
+    "stationDisplay": [
+      "station",
+      "display"
+    ],
+    "partOf": [
+      "entity",
+      "entity"
+    ],
+    "instanceOf": [
+      "component",
+      "population"
+    ],
+    "atSite": [
+      "component",
+      "entity"
+    ],
+    "comparedWith": [
+      "display",
+      "site"
+    ],
+    "examines": [
+      "event",
+      "entity"
+    ]
+  },
+  "defaults": {
+    "occupancy": [
+      "vacancy"
+    ],
+    "satisfaction": [
+      "goalIndicator"
+    ],
+    "indicatedOccupancy": [
+      "delayKnown"
+    ],
+    "activation": [
+      "response"
+    ]
+  },
+  "responses": {
+    "manipulable": "local",
+    "command": "remote",
+    "coupled": "linked",
+    "indicator": "quiet",
+    "decoration": "quiet",
+    "participant": "departure",
+    "destination": "occupancy"
+  },
+  "schemas": {
+    "equalCount": {
+      "from": "population",
+      "to": "population",
+      "roles": [
+        "participant",
+        "destination"
+      ],
+      "expects": "occupancy",
+      "alternative": "independent sets",
+      "missing": "assignment",
+      "condition": "equalCount",
+      "source": "AN204",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "target",
+      "scope": "frame"
+    },
+    "translation": {
+      "from": "component",
+      "to": "component",
+      "roles": [
+        "participant",
+        "counterpart"
+      ],
+      "expects": "activation",
+      "alternative": "repeated decoration",
+      "condition": "translation",
+      "source": "AN204",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "control",
+      "scope": "frame"
+    },
+    "twin": {
+      "from": "component",
+      "to": "component",
+      "roles": [
+        "member",
+        "counterpart"
+      ],
+      "expects": "activation",
+      "alternative": "independent copies",
+      "condition": "twin",
+      "source": "AN204",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "target",
+      "scope": "frame"
+    },
+    "enclosure": {
+      "from": "component",
+      "to": "component",
+      "roles": [
+        "marker",
+        "container"
+      ],
+      "expects": "transformation",
+      "alternative": "static border",
+      "condition": "enclosure",
+      "source": "AN204",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "target",
+      "scope": "frame"
+    },
+    "contrast": {
+      "from": "component",
+      "to": "population",
+      "roles": [
+        "exception",
+        "member"
+      ],
+      "expects": "transformation",
+      "alternative": "unrelated color",
+      "condition": "contrast",
+      "source": "AN204",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "target",
+      "scope": "frame"
+    },
+    "stationTarget": {
+      "from": "station",
+      "to": "site",
+      "roles": [
+        "instrument",
+        "destination"
+      ],
+      "expects": "satisfaction",
+      "alternative": "optional waypoint",
+      "missing": "mediator",
+      "condition": "stationTarget",
+      "source": "AN204",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "target",
+      "scope": "frame"
+    },
+    "stationDisplay": {
+      "from": "station",
+      "to": "display",
+      "roles": [
+        "instrument",
+        "indicator"
+      ],
+      "expects": "transformation",
+      "alternative": "independent display",
+      "condition": "stationDisplay",
+      "source": "AN204",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "target",
+      "scope": "frame"
+    }
+  },
+  "trials": {
+    "activationTest": {
+      "arguments": {
+        "subject": "component"
+      },
+      "required": [
+        "publicInput"
+      ],
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "predictions": {
+        "manipulable": "local",
+        "command": "remote",
+        "coupled": "linked",
+        "indicator": "quiet",
+        "decoration": "quiet"
+      },
+      "witness": "response"
+    },
+    "arrivalTrial": {
+      "arguments": {
+        "mobile": "component",
+        "site": "entity",
+        "indicator": "display"
+      },
+      "required": [
+        "isolated",
+        "delayKnown",
+        "arrival"
+      ],
+      "exceptions": [
+        "unobservable",
+        "confounded",
+        "otherOccupant"
+      ],
+      "predictions": {
+        "continuous": "on",
+        "remembered": "on",
+        "decoration": "off"
+      },
+      "witness": "goalIndicator"
+    },
+    "departureTrial": {
+      "arguments": {
+        "mobile": "component",
+        "site": "entity",
+        "indicator": "display"
+      },
+      "required": [
+        "isolated",
+        "delayKnown",
+        "vacancy"
+      ],
+      "exceptions": [
+        "unobservable",
+        "confounded",
+        "otherOccupant"
+      ],
+      "predictions": {
+        "continuous": "off",
+        "remembered": "on",
+        "decoration": "off"
+      },
+      "witness": "goalIndicator"
+    }
+  }
+}
