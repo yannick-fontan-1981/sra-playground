@@ -1,6 +1,6 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Chantier AN313–348](AN313-348-PLAN.md)** · Priorité à l’invention autonome de concepts et à la réorganisation du modèle du monde. [Lancer AN313–315](AN313-348-PLAN.md#premier-lancement).
+**[Chantier AN313–348](AN313-348-PLAN.md)** · Priorité à l’invention autonome de concepts et à la réorganisation du modèle du monde. [Bilan AN313–315](AN315-RAPPORT.md) · [Lancer AN316–318](AN315-RAPPORT.md#lancer-an316318).
 
 **[Bilan AN292–312](AN312-RAPPORT.md)** · Première passe achevée en laboratoire. Tester la révision par disposition relative sur des familles réservées et vérifier le retour au but sans réinitialisation. Pilote conservé, 147/923.
 
@@ -140,4 +140,4 @@ Pour chaque famille, exiger une fiche réutilisable, un exemple positif, un cas 
 
 ## Prompt de reprise
 
-[Lancer AN313–315](AN313-348-PLAN.md#premier-lancement).
+[Bilan AN313–315](AN315-RAPPORT.md) · [Lancer AN316–318](AN315-RAPPORT.md#lancer-an316318).
