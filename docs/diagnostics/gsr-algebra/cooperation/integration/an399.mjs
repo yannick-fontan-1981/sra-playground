@@ -19,6 +19,9 @@ const target = confirm ? unpack('AN397-observations') : original;
 const frozen = read('AN396.json');
 const reserve = read('AN397.json').partitions;
 const dev = new Set(reserve.development);
+const panels = process.argv.includes('--panels');
+assert.ok(!(confirm && panels));
+const panel = (f) => reserve.development.indexOf(f) % 2;
 const common = rebuild(journal, null);
 const archive = [],
   pool = new Map(),
@@ -30,7 +33,11 @@ function encode(r) {
 }
 const role = (x) => [x.start, x.id, x.relation.motion, x.relation.inertia, x.relation.edge].join('/');
 for (const f of new Set(target.map((g) => g.fold))) {
-  const { rules, prefixes } = dev.has(f) ? rebuild(journal, f) : common;
+  if (panels && !dev.has(f)) continue;
+  const train = panels
+    ? { ...journal, events: journal.events.filter((e) => panel(e.fold) === panel(f)) }
+    : journal;
+  const { rules, prefixes } = dev.has(f) ? rebuild(train, f) : common;
   assert.ok(rules.every((r) => r.proofs.every((w) => w.fold !== f && dev.has(w.fold))));
   const atlas = new Atlas(rules);
   for (const g of target.filter((g) => g.fold === f)) {
@@ -103,13 +110,13 @@ for (const f of new Set(target.map((g) => g.fold))) {
       }
     }
     const proof = digest.digest('hex');
-    if (!confirm) assert.equal(proof, frozen.results.find((t) => t.code === g.code).proof);
+    if (!confirm && !panels) assert.equal(proof, frozen.results.find((t) => t.code === g.code).proof);
     const info = { code: g.code, fold: g.fold, split: g.split, readable: all, n: rows.length, proof };
     summary.push(info);
-    archive.push({ ...info, rows });
+    archive.push({ ...info, rows: panels ? rows.filter((r) => r.candidates.length) : rows });
   }
 }
-const reserved = archive.filter((g) => !dev.has(g.fold)).flatMap((g) => g.rows);
+const reserved = archive.filter((g) => panels || !dev.has(g.fold)).flatMap((g) => g.rows);
 const calls = reserved.filter((r) => r.candidates.length);
 const gains = calls.filter((r) => !equal(r.B, r.actual) && equal(r.D, r.actual));
 const harms = calls.filter((r) => equal(r.B, r.actual) && !equal(r.D, r.actual));
@@ -135,7 +142,7 @@ for (const r of calls) {
   const key = k + '/' + kind;
   classes[key] = (classes[key] ?? 0) + 1;
 }
-if (!confirm) assert.deepEqual([calls.length, gains.length, harms.length], [305, 35, 157]);
+if (!confirm && !panels) assert.deepEqual([calls.length, gains.length, harms.length], [305, 35, 157]);
 const contrast = gains
   .map((w) => ({
     rule: w.candidates[0].key,
@@ -143,10 +150,11 @@ const contrast = gains
     loss: harms.find((l) => l.candidates[0].key === w.candidates[0].key)?.ref,
   }))
   .filter((c) => c.loss);
-const name = confirm ? 'AN430' : 'AN399';
+const name = panels ? 'AN400' : confirm ? 'AN430' : 'AN399';
 const digest = store(name, { archive, pool: Object.fromEntries(pool) });
 publish(name + '.json', {
   digest,
+  ...(panels ? { scope: 'two training panels, development calls only' } : {}),
   summary,
   classes,
   contrast,
