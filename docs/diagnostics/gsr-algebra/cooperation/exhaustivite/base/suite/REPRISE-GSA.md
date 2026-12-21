@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Consolidation AN228c](../../../integration/AN228c-RAPPORT.md)** · GSA autonome atteint 147/923 sur les 137 jeux. Le détour par deux marques gagne CAVA L2. Priorité à une première passe transversale du modèle du monde jusqu’à AN288.
+**[Première passe AN217–288](../../../integration/AN288-PREMIERE-PASSE.md)** · 14 familles testées sur des observations structurées. Prochaine priorité, extraire les liens et les contre-exemples des perceptions. La relecture des 137 jeux conduit à conserver la cohérence seule comme témoin.
+
+**[Consolidation AN228c](../../../integration/AN228c-RAPPORT.md)** · GSA autonome atteint 147/923 sur les 137 jeux. Le détour par deux marques gagne CAVA L2.
 
 **[Bilan AN217–228](../../../integration/AN228-RAPPORT.md)** · [Feuille de route](../../../integration/CHANTIER-ONTOLOGIE.md). AN228b a changé les décisions de 34 niveaux sans modifier les 146 victoires sur 923. Priorité initiale avant AN229, terminer la validation des témoins de présence et comparer le coût des questions au progrès vers le but.
 
