@@ -9,10 +9,10 @@ import audit from './A0.json' with { type: 'json' };
 import folds from './I9-training.json' with { type: 'json' };
 
 const inc = (obj, key, n = 1) => (obj[key] = (obj[key] ?? 0) + n);
-export function experiment(root, source, both = false) {
+export function experiment(root, source, both = false, arms = ['base', 'active']) {
   const files = readdirSync(root, { recursive: true });
   const reviews = {};
-  for (const arm of ['base', 'active']) {
+  for (const arm of arms) {
     const active = both || arm === 'active';
     const summary = { won: 0, attempted: 0, complete: 0, actions: 0, ms: 0, authority: 0 };
     const methods = {},

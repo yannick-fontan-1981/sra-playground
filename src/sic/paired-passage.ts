@@ -705,3 +705,10 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
   };
 }
 
+// Sensor only. No native decision or route is exposed.
+export { readOutlet as readPassageMark };
+export type { KnownPassage };
+export function readPairedField(rows: NativeRows, goal: Frame | null, known?: KnownPassage) {
+  const parts = geometricComponents(rows);
+  return measure(rows, goal, parts) ?? (known ? patternedPassages(rows, parts, known, goal ?? undefined) : null);
+}

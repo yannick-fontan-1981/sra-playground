@@ -1,3 +1,5 @@
+import { Transfer } from './transfer.ts';
+import type { Projection } from './structural.ts';
 import { Grip } from './grip.ts';
 import { Team } from './team.ts';
 import { permutations } from './permutations.ts';
@@ -22,6 +24,7 @@ export type Board = {
   left: number;
 };
 export type Prediction = {
+  analogy?: Projection & { effect: string; distance: number };
   rule: string;
   operations: string[];
   command: NativeCommand;
@@ -76,12 +79,15 @@ export class Autonomous {
   private rules = gridRules();
   private fold?: number;
   private actors: boolean;
-  constructor(fold?: number, actors = true) {
+  private transfer?: Transfer;
+  constructor(fold?: number, actors = true, mode: 'off' | 'local' | 'analogy' = 'off') {
+    if (mode !== 'off' && fold !== undefined) this.transfer = new Transfer(fold, mode === 'analogy');
     this.actors = actors;
     this.fold = fold;
     this.fallback = new GsaPilot(fold);
   }
   boundary() {
+    this.transfer?.boundary();
     this.cycles = permutations();
     this.conditional = conditions();
     this.grip.boundary();
@@ -124,6 +130,7 @@ export class Autonomous {
     }
     offer(this.roles.predict(b));
     offer(this.twin.predict(b));
+    if (!choices.length) offer(this.transfer?.predict(b));
     const score = (p: Prediction) => {
       const history = this.local.get(p.rule) ?? [];
       const corroborated = history.length >= 2 && agreement.run(history.slice(-2)) === 'supported';
@@ -158,6 +165,7 @@ export class Autonomous {
       command: key(p.command),
       strategy: p.rule,
       operations: p.operations,
+      ...(p.analogy ? { analogy: p.analogy } : {}),
       cost: p.cost,
       alternatives: choices.length,
       tied: !!tied,
