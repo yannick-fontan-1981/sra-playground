@@ -1,0 +1,283 @@
+{
+  "source": "d5658e0bbda31c23cfc3ba9992832bbd29214068",
+  "stats": {
+    "paired": 265,
+    "changed": 6,
+    "moreReactions": 0,
+    "fewerReactions": 0,
+    "moreLocal": 0,
+    "fewerLocal": 0,
+    "added": 0,
+    "lost": 0
+  },
+  "forecast": {
+    "n": 3473,
+    "analog": 2882,
+    "alwaysChange": 2667,
+    "persistence": 2891
+  },
+  "pairs": [
+    {
+      "k": "MIND/1",
+      "step": 3,
+      "source": "5873d7262785e48ef039a9d5da2e4fd008ddb3ddf6d721acb7c901958e8e957c",
+      "local": "ACTION6:10,5",
+      "projected": "ACTION6:54,50",
+      "observed": [
+        "still",
+        "still"
+      ],
+      "site": [
+        "no-response",
+        "no-response"
+      ],
+      "actions": [
+        13,
+        13
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "prediction": [
+        {
+          "signature": "C01/point/single/still/",
+          "response": {
+            "yes": 1,
+            "no": 5
+          },
+          "expectation": {
+            "yes": 0,
+            "no": 6
+          }
+        },
+        null
+      ]
+    },
+    {
+      "k": "GARE/1",
+      "step": 3,
+      "source": "5031c2c5327215111fbd5b893da1443c03c3d3fc75f4a9377274ec7448d5a6bd",
+      "local": "ACTION6:49,3",
+      "projected": "ACTION6:41,6",
+      "observed": [
+        "still",
+        "still"
+      ],
+      "site": [
+        "no-response",
+        "no-response"
+      ],
+      "actions": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "prediction": [
+        {
+          "signature": "C20/point/pair/still/C01",
+          "response": {
+            "yes": 6,
+            "no": 28
+          },
+          "expectation": {
+            "yes": 25,
+            "no": 5
+          }
+        },
+        {
+          "signature": "C20/point/pair/still/C01+C03",
+          "response": {
+            "yes": 9,
+            "no": 28
+          },
+          "expectation": {
+            "yes": 25,
+            "no": 5
+          }
+        }
+      ]
+    },
+    {
+      "k": "GLOB/1",
+      "step": 2,
+      "source": "1601c6cfaa7281cce85bedba5538987d83daeb32069b5b4a8aaca962429af9e5",
+      "local": "ACTION6:31,1",
+      "projected": "ACTION6:30,2",
+      "observed": [
+        "change",
+        "change"
+      ],
+      "site": [
+        "elsewhere",
+        "elsewhere"
+      ],
+      "actions": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "prediction": [
+        {
+          "signature": "C20/point/pair/still/C01",
+          "response": {
+            "yes": 6,
+            "no": 28
+          },
+          "expectation": {
+            "yes": 25,
+            "no": 5
+          }
+        },
+        {
+          "signature": "C20/point/pair/still/C01+C03",
+          "response": {
+            "yes": 9,
+            "no": 28
+          },
+          "expectation": {
+            "yes": 25,
+            "no": 5
+          }
+        }
+      ]
+    },
+    {
+      "k": "MOTO/1",
+      "step": 6,
+      "source": "8130a6bfd8627c84998573b8ec66a9963bb1b5dead5682ab6d4e66adc9ae47c0",
+      "local": "ACTION6:6,6",
+      "projected": "ACTION6:31,3",
+      "observed": [
+        "still",
+        "still"
+      ],
+      "site": [
+        "no-response",
+        "no-response"
+      ],
+      "actions": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "prediction": [
+        {
+          "signature": "C01/point/single/still/",
+          "response": {
+            "yes": 1,
+            "no": 5
+          },
+          "expectation": {
+            "yes": 0,
+            "no": 6
+          }
+        },
+        null
+      ]
+    },
+    {
+      "k": "CAVA/2",
+      "step": 2,
+      "source": "2f7ecdba170db9707adebe6bd9e7edf0fbae5434f44c22b8a093ecb7b2191927",
+      "local": "ACTION6:24,1",
+      "projected": "ACTION6:50,1",
+      "observed": [
+        "still",
+        "still"
+      ],
+      "site": [
+        "no-response",
+        "no-response"
+      ],
+      "actions": [
+        17,
+        17
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "prediction": [
+        {
+          "signature": "C20/point/pair/still/C01",
+          "response": {
+            "yes": 6,
+            "no": 28
+          },
+          "expectation": {
+            "yes": 25,
+            "no": 5
+          }
+        },
+        {
+          "signature": "C20/point/pair/still/C01+C03",
+          "response": {
+            "yes": 9,
+            "no": 28
+          },
+          "expectation": {
+            "yes": 25,
+            "no": 5
+          }
+        }
+      ]
+    },
+    {
+      "k": "RECR/1",
+      "step": 3,
+      "source": "31ce8a5bf3a31bc283b6505568ce3ecb33fe0b700cb81192c0861082310aa5ac",
+      "local": "ACTION6:13,13",
+      "projected": "ACTION6:21,20",
+      "observed": [
+        "still",
+        "still"
+      ],
+      "site": [
+        "no-response",
+        "no-response"
+      ],
+      "actions": [
+        80,
+        80
+      ],
+      "won": [
+        false,
+        false
+      ],
+      "prediction": [
+        {
+          "signature": "C20/point/pair/still/",
+          "response": {
+            "yes": 1,
+            "no": 19
+          },
+          "expectation": {
+            "yes": 18,
+            "no": 1
+          }
+        },
+        {
+          "signature": "C20/point/pair/still/C01",
+          "response": {
+            "yes": 6,
+            "no": 28
+          },
+          "expectation": {
+            "yes": 25,
+            "no": 5
+          }
+        }
+      ]
+    }
+  ]
+}

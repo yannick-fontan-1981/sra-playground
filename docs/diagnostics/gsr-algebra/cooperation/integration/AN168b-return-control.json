@@ -1,0 +1,27 @@
+{
+  "source": "04da8473f37c421b714cbcf124a1d82cea9b07b9",
+  "controls": [
+    {
+      "code": "LS19",
+      "level": 2,
+      "firstProposal": 20,
+      "step": 21,
+      "common": "33a141966845bc5424451cc95a0e354eba86301f9be54679ae7edac3cba49cc0",
+      "withReturn": "ACTION2",
+      "withoutReturn": "ACTION3",
+      "won": 2,
+      "control": 1
+    },
+    {
+      "code": "LS20",
+      "level": 2,
+      "firstProposal": 24,
+      "step": 25,
+      "common": "340bfd1dd493638c9bffae47812e62656669882e97e8f52f5b2fed700d9c5377",
+      "withReturn": "ACTION2",
+      "withoutReturn": "ACTION1",
+      "won": 2,
+      "control": 1
+    }
+  ]
+}

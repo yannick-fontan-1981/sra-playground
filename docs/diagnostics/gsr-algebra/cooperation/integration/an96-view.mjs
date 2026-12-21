@@ -5,13 +5,16 @@ const r = (await import('./' + phase + '.json', { with: { type: 'json' } })).def
 const matched = version(phase).matched,
   label = version(phase).baseline ?? 'AN56',
   investigating = !!r.agenda?.investigations,
-  other = investigating
-    ? 'Trajet court'
-    : r.agenda
-      ? 'Priorité neutre'
-      : matched
-        ? 'Sans classement'
-        : 'Simple';
+  meaning = r.agenda?.meaning,
+  other = meaning
+    ? 'Investigations locales'
+    : investigating
+      ? 'Trajet court'
+      : r.agenda
+        ? 'Priorité neutre'
+        : matched
+          ? 'Sans classement'
+          : 'Simple';
 import { writeFileSync } from 'node:fs';
 const { summary: s, active, base, observe, capabilities } = r;
 const esc = (v) =>
@@ -46,6 +49,11 @@ const games = r.games
           ? 'L' + g.firstDifference.level + ' · n° ' + g.firstDifference.step + ' · ' + g.firstDifference.to
           : '',
         g.operations.length,
+        ...(meaning
+          ? ((g) => [g.open, g.direct, g.proposals, g.swaps, g.complex])(
+              meaning.panel.find((x) => x.arm === 'active' && x.code === g.code),
+            )
+          : []),
       ],
       g.delta ? 'marked' : '',
     ),
@@ -110,16 +118,17 @@ writeFileSync(
   process.argv[2],
   `<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${phase} · GSA autonome</title>
 <style>*{box-sizing:border-box}body{background:#f6f6f1;color:#102f38;font:16px/1.5 system-ui;margin:0 auto;padding:3vw;max-width:1350px}h1{font-size:clamp(28px,4vw,56px);margin:6px 0;letter-spacing:-.045em}header{border-top:5px solid #128374;padding-top:16px}b{color:#116352}small,label{font-size:14px}nav,article{display:flex;flex-wrap:wrap;gap:12px;align-items:center}article>div{background:#123d46;color:white;padding:14px 22px;flex:1;min-width:170px}strong{font-size:32px;display:block}button,input{font:inherit;padding:7px 12px;border:1px solid #c2ccc5;border-radius:4px;background:white}button{cursor:pointer}button[aria-pressed=true]{background:#116352;color:white}section{overflow:auto;max-height:57vh;background:white}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px;text-align:left;border-bottom:1px solid #e1e6e5}th{background:#dce9e6;position:sticky;top:0}tr.marked{background:#eaf7ee}tr:hover{background:#f4edcb}p{max-width:94ch}a{color:#116352}footer{margin-top:22px}</style>
-<header>GSA &nbsp; / &nbsp; ${investigating ? 'AN121' : r.agenda ? 'AN97' : 'AN57'}–${phase.slice(2)} &nbsp; / &nbsp; 137 jeux · sans décision de SIC</header>
+<header>GSA &nbsp; / &nbsp; ${meaning ? 'AN145' : investigating ? 'AN121' : r.agenda ? 'AN97' : 'AN57'}–${phase.slice(2)} &nbsp; / &nbsp; 137 jeux · sans décision de SIC</header>
 <h1>${s.won} niveaux gagnés sur 923</h1>
 <article><div>${label} rejoué<strong>${base.summary.won}</strong></div><div>${other}<strong>${observe.summary.won}</strong></div><div>${phase} actif<strong>${active.summary.won}</strong></div><div>Capacités appelées<strong>${s.executed} / 443</strong></div></article>
-<p><b>${s.added} gains et ${s.lost} pertes face à ${label}.</b> Les parties commencent au premier niveau. ${s.stopped} arrêts et ${s.unreached} niveaux non atteints. ${investigating ? 'Les deux variantes examinent les mêmes types de relations. La variante active privilégie en début de niveau un contact intermédiaire accessible avant la cible.' : r.agenda ? 'Le témoin neutre conserve la procédure fondée sur un exemple. La variante active donne priorité aux questions déclenchées parmi les gestes admissibles.' : matched ? 'Le témoin sans classement prend le premier plan admissible. Il dispose des mêmes générateurs et des mêmes critères de faisabilité.' : 'La variante simple combine les mêmes lecteurs et des choix simplifiés.'}</p>
+<p><b>${s.added} gains et ${s.lost} pertes face à ${label}.</b> Les parties commencent au premier niveau. ${s.stopped} arrêts et ${s.unreached} niveaux non atteints. ${meaning ? 'Les deux variantes examinent les composantes inexpliquées et les trajets complexes. Seule la version active tient compte des résultats des autres familles pour choisir les sondes de rôle.' : investigating ? 'Les deux variantes examinent les mêmes types de relations. La variante active privilégie en début de niveau un contact intermédiaire accessible avant la cible.' : r.agenda ? 'Le témoin neutre conserve la procédure fondée sur un exemple. La variante active donne priorité aux questions déclenchées parmi les gestes admissibles.' : matched ? 'Le témoin sans classement prend le premier plan admissible. Il dispose des mêmes générateurs et des mêmes critères de faisabilité.' : 'La variante simple combine les mêmes lecteurs et des choix simplifiés.'}</p>
 ${r.agenda ? '<p><b>' + r.agenda.total.withTrigger + ' décisions avec une attente sur ' + r.agenda.total.examined + '</b> · ' + r.agenda.total.withBinding + ' avec une commande associée · ' + r.agenda.total.withChoice + ' avec une commande choisie compatible.</p>' : ''}
 ${r.agenda ? '<p>La marque partagée C01 est très fréquente. En l’excluant du décompte, <b>' + r.agenda.total.beyondMark + ' décisions</b> ont encore au moins une autre attente. ' + (investigating ? 'Premières divergences de commandes sur préfixes identiques · ' : 'Le classement modifie ') + r.agenda.total.priorityChanges + (investigating ? ' niveaux.</p>' : ' choix face à la préférence neutre sur les mêmes observations.</p>') : ''}
 ${investigating ? '<p>Une règle peut avoir plusieurs témoins dans la même décision. Un appui porte sur le test observable associé, parfois indirect. Une victoire exige le crédit du niveau.</p>' : ''}
+${meaning ? '<p><b>' + meaning.totals.active.proposals + ' choix de sondes de rôle</b> · ' + meaning.totals.active.swaps + ' commandes modifiées par le transfert sur les observations actives. Les premières divergences sont mesurées séparément. Les observations à expliquer comptent les composantes à chaque tour, avec répétitions.</p>' : ''}
 <nav><button>137 jeux</button><button>923 niveaux</button><button>443 capacités</button>${r.agenda ? '<button>28 cohérences</button>' : ''}<input placeholder="Rechercher" aria-label="Filtrer"><label><input type=checkbox> <span></span></label></nav>
 <p id=hint></p>
-<section>${table('Jeu|Total|' + label + '|' + other + '|Actif|Écart|Première divergence avec ' + label + '|Capacités', games)}</section>
+<section>${table('Jeu|Total|' + label + '|' + other + '|Actif|Écart|Première divergence avec ' + label + '|Capacités' + (meaning ? '|Observations à expliquer|Sondes compatibles|Choix de rôle|Choix modifiés par analogie|Gestes sur trajets complexes' : ''), games)}</section>
 <section hidden>${table('Jeu|Niveau|' + label + '|' + other + '|Actif|Actions|' + (investigating ? 'Trajet envisagé et retours|' : '') + 'Première divergence avec le témoin|Procédures|Appels distincts', levels)}</section>
 <section hidden>${table('ID|Capacité|Calcul et arbitrage|Prévision et examen|Après action|Jeux|Divergences associées|Niveaux gagnés associés', caps)}</section>
 ${

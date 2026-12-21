@@ -2,7 +2,9 @@ import patterns from '../../../../../src/sic/coherence-patterns.json' with { typ
 import assert from 'node:assert/strict';
 
 import { investigationLedger } from './an144-account.mjs';
-export function account(investigating = false) {
+import { meaningLedger } from './an168-account.mjs';
+export function account(investigating = false, meaning = false) {
+  const study = meaning ? meaningLedger() : undefined;
   const ledger = investigating ? investigationLedger() : undefined;
   const rows = Object.fromEntries(
     patterns.map(({ id, si, essai, attente }) => [
@@ -46,12 +48,14 @@ export function account(investigating = false) {
   function accept({ code, arm, level, v, result }) {
     const a = v.library.agenda;
     if (arm === 'base') {
-      if (ledger) assert(a && !a.plan && v.command === a.best);
+      if (study) assert(a?.plan && !a.meaning);
+      else if (ledger) assert(a && !a.plan && v.command === a.best);
       else assert(!a);
       return;
     }
     assert.equal(a.checked, patterns.length);
     assert.equal(v.library.calls.filter((id) => id === 'P01').length, 1);
+    study?.check(arm, code, level, v, result);
     if (ledger) ledger.check(arm, code + '/' + level, v, result);
     else assert.equal(v.command, arm === 'active' ? a.best : a.first);
     assert.deepEqual(result.validation.agenda.issued, a.issued);
@@ -71,6 +75,18 @@ export function account(investigating = false) {
     const reference = path[row.n];
     if (row.same && reference && v.source === reference.source) {
       if (ledger) {
+        if (study) {
+          assert.deepEqual(
+            a.meaning.ballot,
+            reference.a.meaning.ballot
+              ? { ...reference.a.meaning.ballot, adopted: reference.a.meaning.ballot.projected }
+              : undefined,
+          );
+          if (v.command !== reference.command)
+            assert(
+              a.meaning.ballot?.projected === v.command && a.meaning.ballot?.local === reference.command,
+            );
+        }
         if (v.command !== reference.command) {
           total.priorityChanges++;
           row.same = false;
@@ -151,7 +167,14 @@ export function account(investigating = false) {
     const coverage = Object.values(rows).map((x) => ({ ...x, ...ledger?.rows[x.id], games: x.games.size }));
     const panel = Object.entries(games).map(([code, x]) => ({ code, ...x, types: [...x.types].sort() }));
     assert.equal(panel.length, 137);
-    return { total, coverage, panel, perLevel: levels, ...(ledger ? { investigations: ledger } : {}) };
+    return {
+      total,
+      coverage,
+      panel,
+      perLevel: levels,
+      ...(study ? { meaning: study.finish() } : {}),
+      ...(ledger ? { investigations: ledger } : {}),
+    };
   }
   return { accept, finish };
 }

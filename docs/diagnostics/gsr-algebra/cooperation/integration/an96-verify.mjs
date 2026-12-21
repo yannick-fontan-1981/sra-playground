@@ -40,9 +40,26 @@ if (existsSync(join(lab, phase + '.json'))) {
     'levels',
     'capabilities',
     ...(review.agenda ? ['coherences', 'attention'] : []),
+    ...(review.agenda?.meaning ? ['meaning'] : []),
   ]) {
     const file = phase + '-' + name + '.csv';
     assert(readFileSync(join(lab, file)).equals(readFileSync(join(work, file))), file);
+  }
+  if (review.agenda?.meaning) {
+    run('an168-pairs', active, work, phase);
+    if (phase === 'AN168b') {
+      const tmp = join(work, 'without-return');
+      run('i1-evidence', 'unpack', tmp, join(lab, 'AN168b-without-return.br'));
+      run('an168-return-control', active, tmp, work);
+      assert.deepEqual(read(lab, 'AN168b-return-control'), read(work, 'AN168b-return-control'));
+    }
+    assert.deepEqual(read(lab, phase + '-pairs'), read(work, phase + '-pairs'));
+    run('an168-fit', original, join(work, 'sources.json'));
+    assert(
+      readFileSync(join(work, 'sources.json')).equals(
+        readFileSync(join(lab, '../../../../../src/gsa/inquiry-sources.json')),
+      ),
+    );
   }
   run('an-audit', unpack('I16b'), active, work, phase);
   assert.deepEqual(read(lab, phase + '-audit'), read(work, phase + '-audit'));
