@@ -91,6 +91,8 @@ Les contrôles et les 330 tests d’intégration sont passés. Les plafonds de m
 
 ## Reprise
 
+**[Plan AN397–432](AN397-432-PLAN.md)** · Découvrir les conditions d’application des modèles et sélectionner les analogies inter-jeux. [Lancer AN397–405](AN397-432-PLAN.md#premier-lancement).
+
 Priorité à la **condition d’application**. Distinguer le bon effet dans une scène donnée, la capacité à atteindre cette scène et la transférabilité du modèle. Conserver les résultats actuels comme références historiques.
 
 > Reprendre feat/gsa-world-models après vérification de la tête distante et des AGENTS.md. Lire AN396-RAPPORT.md. Geler de nouvelles épreuves avant réglage. Chercher à partir des seules perceptions ce qui ouvre et ferme une période d’accumulation, comparer retard fixe, somme, position relative, changement de rôle et mouvement du repère. Prédire aussi les conditions de retour à la scène. Transférer la structure du modèle sans sa constante locale. Exiger un avantage face au meilleur témoin simple, au réapprentissage local et à une mémoire à plat. Auditer les faux rappels sur les 137 jeux. Aucun mécanisme spécifique à un niveau, aucune décision SIC, fusion ou publication.

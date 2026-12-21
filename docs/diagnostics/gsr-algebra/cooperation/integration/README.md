@@ -1,5 +1,7 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
+**[Plan AN397–432](AN397-432-PLAN.md)** · Découvrir les conditions d’application des modèles et sélectionner les analogies inter-jeux. [Lancer AN397–405](AN397-432-PLAN.md#premier-lancement).
+
 **[Bilan AN349–396](AN396-RAPPORT.md)** · Loi cumulative conditionnelle sur SS11. Rappel inter-jeux non qualifié sur la nouvelle campagne. [Reprise](AN396-RAPPORT.md#reprise).
 
 **[Plan AN349–396](AN349-396-PLAN.md)** · Invention de modèles explicatifs et arbre persistant entre univers. [Bilan AN396](AN396-RAPPORT.md).
