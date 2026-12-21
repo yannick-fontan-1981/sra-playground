@@ -146,6 +146,7 @@ export class Atlas {
     );
     return {
       checks,
+      candidates: results,
       ...results[0],
       alternative: results.find((r) => r.v.some((x, i) => results[0].v[i] !== x)),
     };
