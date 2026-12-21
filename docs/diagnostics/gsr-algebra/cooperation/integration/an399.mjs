@@ -116,7 +116,7 @@ for (const f of new Set(target.map((g) => g.fold))) {
     archive.push({ ...info, rows: panels ? rows.filter((r) => r.candidates.length) : rows });
   }
 }
-const reserved = archive.filter((g) => !dev.has(g.fold)).flatMap((g) => g.rows);
+const reserved = archive.filter((g) => panels || !dev.has(g.fold)).flatMap((g) => g.rows);
 const calls = reserved.filter((r) => r.candidates.length);
 const gains = calls.filter((r) => !equal(r.B, r.actual) && equal(r.D, r.actual));
 const harms = calls.filter((r) => equal(r.B, r.actual) && !equal(r.D, r.actual));
@@ -154,6 +154,7 @@ const name = panels ? 'AN400' : confirm ? 'AN430' : 'AN399';
 const digest = store(name, { archive, pool: Object.fromEntries(pool) });
 publish(name + '.json', {
   digest,
+  ...(panels ? { scope: 'two training panels, development calls only' } : {}),
   summary,
   classes,
   contrast,

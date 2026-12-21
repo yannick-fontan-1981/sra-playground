@@ -4,8 +4,12 @@ import { loadLegacy } from './an-legacy.mjs';
 import { replays } from './an289-receipts.mjs';
 import { hash } from './an313-receipts.mjs';
 import { read, publish } from './an316-io.mjs';
-import { store } from './an352-io.mjs';
+import { SceneReturn } from '../../../../../src/gsa/scene-return.mjs';
+import { store, unpack } from './an352-io.mjs';
 import assert from 'node:assert/strict';
+const extra = process.argv.includes('--holdout');
+const reference = extra ? unpack('AN406') : [];
+const stageName = extra ? 'AN426' : 'AN406';
 const results = [],
   window = read('AN397.json').budget.temporalSearch;
 for await (const g of replays()) {
@@ -15,7 +19,15 @@ for await (const g of replays()) {
     const trials = [],
       seen = new Set();
     const controls = read('AN396-triples.json').results.find((r) => r.code === code).arms;
-    for (const stage of ['archive', 'probe'])
+    const records = reference.find((t) => t.code === code)?.trials.filter((e) => !e.duplicate && !e.invalid);
+    const simulator = extra
+      ? new SceneReturn(
+          records,
+          Math.max(...read('AN411.json').results.find((t) => t.code === code).influential),
+        )
+      : null;
+    for (const e of records ?? []) seen.add(e.sig);
+    for (const stage of extra ? ['holdout'] : ['archive', 'probe'])
       for (const [context, ref] of refs.entries()) {
         const original = g.effects.slice(ref - window, ref).map((e) => e[1]);
         async function play(kind, edits, control) {
@@ -47,6 +59,9 @@ for await (const g of replays()) {
               trial.invalid = true;
               break;
             }
+            if (extra && events.length === commands.length - simulator.span) {
+              trial.early = simulator.estimate(hash(packet(b)), commands.slice(events.length));
+            }
             const prev = b.frame;
             b = await act(c);
             const steps = movement(prev, b.frame);
@@ -70,6 +85,19 @@ for await (const g of replays()) {
             assert.equal(!!control.comparable, trial.same);
             if (trial.same) assert.deepEqual(control.actual, trial.actual);
           }
+        }
+        if (stage === 'holdout') {
+          const alphabet = [...new Set(protocol.map((p) => p.id))].sort((a, b) => a - b);
+          const j = simulator.span;
+          for (let i = 0; i < 42; i++) {
+            const seed = hash(['AN426/order/v1', i]);
+            const sequence = Array.from(
+              { length: 3 + (i % 4) },
+              (_, k) => alphabet[parseInt(seed.slice(2 * k, 2 * k + 2), 16) % alphabet.length],
+            );
+            await play('holdout', Object.fromEntries(sequence.map((id, k) => [j - k, { id }])));
+          }
+          continue;
         }
         if (stage === 'probe') {
           // New interventions are centred on a *measured* change, never on
@@ -116,13 +144,17 @@ for await (const g of replays()) {
     results.push({ code, trials });
   }
 }
-const digest = store('AN406', results);
-publish('AN406.json', {
+const digest = store(stageName, results);
+publish(stageName + '.json', {
   digest,
   window,
-  counts: results.map((r) => [r.code, r.trials.length, r.trials.filter((t) => t.kind === 'test').length]),
+  counts: results.map((r) => [
+    r.code,
+    r.trials.length,
+    r.trials.filter((t) => t.kind === (extra ? 'holdout' : 'test')).length,
+  ]),
 });
 console.log(
-  'AN406',
+  stageName,
   results.map((r) => r.trials.length),
 );
