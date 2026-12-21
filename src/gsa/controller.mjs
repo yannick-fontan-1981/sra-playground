@@ -3,7 +3,26 @@ import { session, assess, choose } from './live.mjs';
 import { Correspondence, Reduction } from './synthesis.mjs';
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 import { observationStream, evidenceRouter } from '../sic/gsa-catalog.mjs';
-export function controller(active) {
+// Two distinct controls each responded in distinct contexts. A local model of
+// clickable locations should no longer displace this established repertoire.
+export function replicatedControls(run, history) {
+  const effects = history.filter((h) => h.features && h.effect === 'change');
+  if (effects.length < 4) return false;
+  const witnesses = new Map();
+  for (const { command, source } of effects) {
+    if (!witnesses.has(command)) witnesses.set(command, new Set());
+    const unique = witnesses.get(command);
+    if (unique.size < 2) unique.add(source);
+  }
+  let replicated = 0;
+  for (const [command, sources] of witnesses) {
+    if (sources.size < 2) continue;
+    const pairs = run.rows('Q01', { Affecte: [...sources].map((s) => [s, command]) });
+    if (pairs.some(([a, b]) => a !== b) && ++replicated === 2) return true;
+  }
+  return false;
+}
+export function controller(active, protect = true, rank = true) {
   let stream,
     evidence,
     trial,
@@ -36,7 +55,7 @@ export function controller(active) {
       previous = undefined;
     },
     async propose(b, available) {
-      run = active ? session() : undefined;
+      run = active ? session(rank) : undefined;
       if (!available || !b.o.available_action_refs.includes('ACTION6')) return;
       return memory.predict(b, run) ?? (await reduction.predict(b, run));
     },
@@ -91,7 +110,8 @@ export function controller(active) {
       if (
         p.rule === 'frontier' &&
         p.command.action_ref === 'ACTION6' &&
-        history.slice(-2).every((h) => h.effect === 'still')
+        history.slice(-2).every((h) => h.effect === 'still') &&
+        (!protect || !replicatedControls(run, history))
       ) {
         const proposal = induceProbe(run, b, history, p.command);
         if (proposal) {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { session, inventory, choose, assess } from '../../../../../src/gsa/live.mjs';
 import { induce, reductionPlan } from '../../../../../src/gsa/synthesis.mjs';
 import { induceProbe } from '../../../../../src/gsa/probe.mjs';
-import { controller } from '../../../../../src/gsa/controller.mjs';
+import { controller, replicatedControls } from '../../../../../src/gsa/controller.mjs';
 
 test('443 contracts available, eligibility alone is not execution', () => {
   const s = session();
@@ -74,4 +74,17 @@ test('conflict keeps contextual effect separate and boundary clears past observa
     assert.equal(ctl.arbitrate(b, p).trace.expected, 'still');
     ctl.feedback(b, p, b, false);
   }
+});
+
+test('distinct commands and distinct sources required, repeated evidence is not independent', () => {
+  const sample = (command, source) => ({ command, source, effect: 'change', features: [1, 2, 3] });
+  const h = [sample('a', 'x'), sample('a', 'y'), sample('b', 'z')];
+  assert.equal(replicatedControls(session(), h.concat(sample('b', 'z'))), false);
+  assert.equal(replicatedControls(session(), h.concat(sample('b', 'y'))), true);
+});
+test('same feasible candidates with and without ranking', () => {
+  const a = { id: 'x', for: ['one'], against: [], cost: 1, effect: 'advance', needs: [], have: [] };
+  const b = { ...a, id: 'y', for: ['one', 'two'] };
+  assert.equal(choose(session(false), 's', [a, b]), a);
+  assert.equal(choose(session(true), 's', [a, b]), b);
 });

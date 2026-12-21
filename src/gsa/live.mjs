@@ -8,7 +8,7 @@ export const inventory = routing.queries.map(({ id, required, method }) => ({ id
 const unique = (xs) => [...new Set(xs)];
 const unary = (xs) => xs.map((x) => [x]);
 
-export function session() {
+export function session(rank = true) {
   const calls = [],
     fired = [],
     opportunities = new Set();
@@ -52,6 +52,7 @@ export function session() {
     rows,
     project,
     probes,
+    rank,
     receipt: () => ({ calls, eligible: [...opportunities], fired: unique(fired) }),
   };
 }
@@ -101,6 +102,8 @@ export function choose(run, source, proposals) {
   );
   const live = proposals.filter((p) => goals.includes(p.id) && usable.includes(p.id));
   if (!live.length) return;
+  // Matched ablation. Same proposals and feasibility checks, stable enumeration order.
+  if (!run.rank) return live[0];
   const terms = live.flatMap((p) => [
     ['disponible', p.id],
     ...p.for.map((m) => ['recommande', m, p.id]),
