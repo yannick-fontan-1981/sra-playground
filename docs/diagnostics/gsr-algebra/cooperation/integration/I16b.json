@@ -1,0 +1,7534 @@
+{
+  "source": "e9ed3c7d403e4366f9af2d283669f17bfb20cb94",
+  "summary": {
+    "reference": {
+      "games": 137,
+      "won": 767,
+      "completed": 112,
+      "actions": 23455,
+      "ms": 7955037,
+      "linked": 23455,
+      "timed": 3
+    },
+    "active": {
+      "games": 137,
+      "won": 773,
+      "completed": 113,
+      "actions": 23741,
+      "ms": 7878113,
+      "linked": 23741,
+      "timed": 2
+    },
+    "solo": {
+      "games": 137,
+      "won": 17,
+      "completed": 1,
+      "actions": 7521,
+      "ms": 68742,
+      "linked": 7521,
+      "timed": 0
+    }
+  },
+  "comparison": {
+    "pairs": 137,
+    "gain": 6,
+    "loss": 0,
+    "alternate": 14,
+    "hybridAlternate": 0,
+    "redundant": 17,
+    "firstChanges": 1,
+    "leads": 4,
+    "accepted": 4,
+    "screened": 39,
+    "projected": 2
+  },
+  "games": [
+    {
+      "code": "AR25",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 255,
+        "ms": 41871,
+        "reason": "target_levels_completed",
+        "linked": 255
+      },
+      "active": {
+        "won": 8,
+        "actions": 255,
+        "ms": 44296,
+        "reason": "target_levels_completed",
+        "linked": 255
+      },
+      "solo": {
+        "won": 0,
+        "actions": 22,
+        "ms": 274,
+        "reason": "level_action_budget",
+        "linked": 22,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 18,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 255,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "BP35",
+      "target": 9,
+      "reference": {
+        "won": 9,
+        "actions": 397,
+        "ms": 212171,
+        "reason": "target_levels_completed",
+        "linked": 397
+      },
+      "active": {
+        "won": 9,
+        "actions": 397,
+        "ms": 169263,
+        "reason": "target_levels_completed",
+        "linked": 397
+      },
+      "solo": {
+        "won": 0,
+        "actions": 21,
+        "ms": 495,
+        "reason": "level_action_budget",
+        "linked": 21,
+        "methods": [
+          {
+            "frontier": 11,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 397,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CD82",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 111,
+        "ms": 34322,
+        "reason": "target_levels_completed",
+        "linked": 111
+      },
+      "active": {
+        "won": 6,
+        "actions": 111,
+        "ms": 44935,
+        "reason": "target_levels_completed",
+        "linked": 111
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 787,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 62,
+            "repeat": 15,
+            "contrast": 3
+          }
+        ]
+      },
+      "common": 111,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CN04",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 240,
+        "ms": 69829,
+        "reason": "target_levels_completed",
+        "linked": 240
+      },
+      "active": {
+        "won": 6,
+        "actions": 240,
+        "ms": 76993,
+        "reason": "target_levels_completed",
+        "linked": 240
+      },
+      "solo": {
+        "won": 0,
+        "actions": 23,
+        "ms": 234,
+        "reason": "level_action_budget",
+        "linked": 23,
+        "methods": [
+          {
+            "frontier": 5,
+            "repeat": 18,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 240,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DC22",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 630,
+        "ms": 348308,
+        "reason": "target_levels_completed",
+        "linked": 630
+      },
+      "active": {
+        "won": 6,
+        "actions": 630,
+        "ms": 336228,
+        "reason": "target_levels_completed",
+        "linked": 630
+      },
+      "solo": {
+        "won": 0,
+        "actions": 27,
+        "ms": 259,
+        "reason": "level_action_budget",
+        "linked": 27,
+        "methods": [
+          {
+            "frontier": 19,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 630,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "FT09",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 75,
+        "ms": 17047,
+        "reason": "target_levels_completed",
+        "linked": 75
+      },
+      "active": {
+        "won": 6,
+        "actions": 75,
+        "ms": 14113,
+        "reason": "target_levels_completed",
+        "linked": 75
+      },
+      "solo": {
+        "won": 0,
+        "actions": 9,
+        "ms": 126,
+        "reason": "level_action_budget",
+        "linked": 9,
+        "methods": [
+          {
+            "frontier": 9,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 75,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "G50T",
+      "target": 7,
+      "reference": {
+        "won": 7,
+        "actions": 301,
+        "ms": 161517,
+        "reason": "target_levels_completed",
+        "linked": 301
+      },
+      "active": {
+        "won": 7,
+        "actions": 301,
+        "ms": 161394,
+        "reason": "target_levels_completed",
+        "linked": 301
+      },
+      "solo": {
+        "won": 0,
+        "actions": 33,
+        "ms": 322,
+        "reason": "level_action_budget",
+        "linked": 33,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 21,
+            "contrast": 6
+          }
+        ]
+      },
+      "common": 301,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "KA59",
+      "target": 7,
+      "reference": {
+        "won": 7,
+        "actions": 311,
+        "ms": 81684,
+        "reason": "target_levels_completed",
+        "linked": 311
+      },
+      "active": {
+        "won": 7,
+        "actions": 311,
+        "ms": 79020,
+        "reason": "target_levels_completed",
+        "linked": 311
+      },
+      "solo": {
+        "won": 0,
+        "actions": 20,
+        "ms": 254,
+        "reason": "level_action_budget",
+        "linked": 20,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 16,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 311,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "LF52",
+      "target": 10,
+      "reference": {
+        "won": 10,
+        "actions": 713,
+        "ms": 445162,
+        "reason": "target_levels_completed",
+        "linked": 713
+      },
+      "active": {
+        "won": 10,
+        "actions": 713,
+        "ms": 527883,
+        "reason": "target_levels_completed",
+        "linked": 713
+      },
+      "solo": {
+        "won": 0,
+        "actions": 13,
+        "ms": 174,
+        "reason": "level_action_budget",
+        "linked": 13,
+        "methods": [
+          {
+            "frontier": 3,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 713,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "LP85",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 109,
+        "ms": 25654,
+        "reason": "target_levels_completed",
+        "linked": 109
+      },
+      "active": {
+        "won": 8,
+        "actions": 109,
+        "ms": 19176,
+        "reason": "target_levels_completed",
+        "linked": 109
+      },
+      "solo": {
+        "won": 0,
+        "actions": 10,
+        "ms": 126,
+        "reason": "level_action_budget",
+        "linked": 10,
+        "methods": [
+          {
+            "frontier": 10,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 109,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "LS20",
+      "target": 7,
+      "reference": {
+        "won": 7,
+        "actions": 393,
+        "ms": 122538,
+        "reason": "target_levels_completed",
+        "linked": 393
+      },
+      "active": {
+        "won": 7,
+        "actions": 393,
+        "ms": 138137,
+        "reason": "target_levels_completed",
+        "linked": 393
+      },
+      "solo": {
+        "won": 0,
+        "actions": 20,
+        "ms": 332,
+        "reason": "level_action_budget",
+        "linked": 20,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 16,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 393,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "M0R0",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 210,
+        "ms": 61791,
+        "reason": "target_levels_completed",
+        "linked": 210
+      },
+      "active": {
+        "won": 6,
+        "actions": 210,
+        "ms": 54645,
+        "reason": "target_levels_completed",
+        "linked": 210
+      },
+      "solo": {
+        "won": 0,
+        "actions": 24,
+        "ms": 159,
+        "reason": "level_action_budget",
+        "linked": 24,
+        "methods": [
+          {
+            "frontier": 14,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 210,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "R11L",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 97,
+        "ms": 31430,
+        "reason": "target_levels_completed",
+        "linked": 97
+      },
+      "active": {
+        "won": 6,
+        "actions": 97,
+        "ms": 30150,
+        "reason": "target_levels_completed",
+        "linked": 97
+      },
+      "solo": {
+        "won": 0,
+        "actions": 8,
+        "ms": 122,
+        "reason": "level_action_budget",
+        "linked": 8,
+        "methods": [
+          {
+            "frontier": 8,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 97,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "RE86",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 561,
+        "ms": 124560,
+        "reason": "target_levels_completed",
+        "linked": 561
+      },
+      "active": {
+        "won": 8,
+        "actions": 561,
+        "ms": 161726,
+        "reason": "target_levels_completed",
+        "linked": 561
+      },
+      "solo": {
+        "won": 0,
+        "actions": 32,
+        "ms": 287,
+        "reason": "level_action_budget",
+        "linked": 32,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 26,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 561,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "S5I5",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 252,
+        "ms": 67149,
+        "reason": "target_levels_completed",
+        "linked": 252
+      },
+      "active": {
+        "won": 8,
+        "actions": 252,
+        "ms": 64681,
+        "reason": "target_levels_completed",
+        "linked": 252
+      },
+      "solo": {
+        "won": 0,
+        "actions": 18,
+        "ms": 179,
+        "reason": "level_action_budget",
+        "linked": 18,
+        "methods": [
+          {
+            "frontier": 18,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 252,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SB26",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 124,
+        "ms": 34473,
+        "reason": "target_levels_completed",
+        "linked": 124
+      },
+      "active": {
+        "won": 8,
+        "actions": 124,
+        "ms": 34390,
+        "reason": "target_levels_completed",
+        "linked": 124
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 1076,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 70,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 124,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SC25",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 153,
+        "ms": 43253,
+        "reason": "target_levels_completed",
+        "linked": 153
+      },
+      "active": {
+        "won": 6,
+        "actions": 153,
+        "ms": 52673,
+        "reason": "target_levels_completed",
+        "linked": 153
+      },
+      "solo": {
+        "won": 0,
+        "actions": 22,
+        "ms": 413,
+        "reason": "level_action_budget",
+        "linked": 22,
+        "methods": [
+          {
+            "frontier": 11,
+            "repeat": 11,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 153,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SK48",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 348,
+        "ms": 74957,
+        "reason": "target_levels_completed",
+        "linked": 348
+      },
+      "active": {
+        "won": 8,
+        "actions": 348,
+        "ms": 75513,
+        "reason": "target_levels_completed",
+        "linked": 348
+      },
+      "solo": {
+        "won": 0,
+        "actions": 24,
+        "ms": 191,
+        "reason": "level_action_budget",
+        "linked": 24,
+        "methods": [
+          {
+            "frontier": 8,
+            "repeat": 16,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 348,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SP80",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 110,
+        "ms": 25351,
+        "reason": "target_levels_completed",
+        "linked": 110
+      },
+      "active": {
+        "won": 6,
+        "actions": 110,
+        "ms": 22793,
+        "reason": "target_levels_completed",
+        "linked": 110
+      },
+      "solo": {
+        "won": 0,
+        "actions": 13,
+        "ms": 107,
+        "reason": "level_action_budget",
+        "linked": 13,
+        "methods": [
+          {
+            "frontier": 3,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 110,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SU15",
+      "target": 9,
+      "reference": {
+        "won": 9,
+        "actions": 122,
+        "ms": 38649,
+        "reason": "target_levels_completed",
+        "linked": 122
+      },
+      "active": {
+        "won": 9,
+        "actions": 122,
+        "ms": 50689,
+        "reason": "target_levels_completed",
+        "linked": 122
+      },
+      "solo": {
+        "won": 0,
+        "actions": 12,
+        "ms": 150,
+        "reason": "level_action_budget",
+        "linked": 12,
+        "methods": [
+          {
+            "frontier": 12,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 122,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "TN36",
+      "target": 7,
+      "reference": {
+        "won": 7,
+        "actions": 138,
+        "ms": 30037,
+        "reason": "target_levels_completed",
+        "linked": 138
+      },
+      "active": {
+        "won": 7,
+        "actions": 138,
+        "ms": 31856,
+        "reason": "target_levels_completed",
+        "linked": 138
+      },
+      "solo": {
+        "won": 0,
+        "actions": 13,
+        "ms": 202,
+        "reason": "level_action_budget",
+        "linked": 13,
+        "methods": [
+          {
+            "frontier": 13,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 138,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "TR87",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 199,
+        "ms": 39731,
+        "reason": "target_levels_completed",
+        "linked": 199
+      },
+      "active": {
+        "won": 6,
+        "actions": 199,
+        "ms": 39168,
+        "reason": "target_levels_completed",
+        "linked": 199
+      },
+      "solo": {
+        "won": 0,
+        "actions": 32,
+        "ms": 207,
+        "reason": "level_action_budget",
+        "linked": 32,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 26,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 199,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "TU93",
+      "target": 9,
+      "reference": {
+        "won": 9,
+        "actions": 205,
+        "ms": 62451,
+        "reason": "target_levels_completed",
+        "linked": 205
+      },
+      "active": {
+        "won": 9,
+        "actions": 205,
+        "ms": 70538,
+        "reason": "target_levels_completed",
+        "linked": 205
+      },
+      "solo": {
+        "won": 0,
+        "actions": 36,
+        "ms": 427,
+        "reason": "level_action_budget",
+        "linked": 36,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 30,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 205,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "VC33",
+      "target": 7,
+      "reference": {
+        "won": 7,
+        "actions": 192,
+        "ms": 47239,
+        "reason": "target_levels_completed",
+        "linked": 192
+      },
+      "active": {
+        "won": 7,
+        "actions": 192,
+        "ms": 41586,
+        "reason": "target_levels_completed",
+        "linked": 192
+      },
+      "solo": {
+        "won": 0,
+        "actions": 10,
+        "ms": 83,
+        "reason": "level_action_budget",
+        "linked": 10,
+        "methods": [
+          {
+            "frontier": 10,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 192,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "WA30",
+      "target": 9,
+      "reference": {
+        "won": 8,
+        "actions": 610,
+        "ms": 270695,
+        "reason": "level_wall_time_budget",
+        "linked": 610
+      },
+      "active": {
+        "won": 9,
+        "actions": 613,
+        "ms": 203012,
+        "reason": "target_levels_completed",
+        "linked": 613
+      },
+      "solo": {
+        "won": 0,
+        "actions": 32,
+        "ms": 196,
+        "reason": "level_action_budget",
+        "linked": 32,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 25,
+            "contrast": 1
+          }
+        ]
+      },
+      "common": 610,
+      "comparable": true,
+      "changed": null,
+      "timed": true,
+      "delta": 1,
+      "reason": null
+    },
+    {
+      "code": "SKBN",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 109,
+        "ms": 21305,
+        "reason": "target_levels_completed",
+        "linked": 109
+      },
+      "active": {
+        "won": 6,
+        "actions": 109,
+        "ms": 18076,
+        "reason": "target_levels_completed",
+        "linked": 109
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 823,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 25,
+            "repeat": 51,
+            "contrast": 4
+          }
+        ]
+      },
+      "common": 109,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CLRS",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 84,
+        "ms": 26605,
+        "reason": "target_levels_completed",
+        "linked": 84
+      },
+      "active": {
+        "won": 6,
+        "actions": 84,
+        "ms": 20410,
+        "reason": "target_levels_completed",
+        "linked": 84
+      },
+      "solo": {
+        "won": 0,
+        "actions": 13,
+        "ms": 80,
+        "reason": "level_action_budget",
+        "linked": 13,
+        "methods": [
+          {
+            "frontier": 13,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 84,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SWCH",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 198,
+        "ms": 77510,
+        "reason": "target_levels_completed",
+        "linked": 198
+      },
+      "active": {
+        "won": 6,
+        "actions": 198,
+        "ms": 68792,
+        "reason": "target_levels_completed",
+        "linked": 198
+      },
+      "solo": {
+        "won": 0,
+        "actions": 30,
+        "ms": 168,
+        "reason": "level_action_budget",
+        "linked": 30,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 24,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 198,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "STCK",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 52,
+        "ms": 23329,
+        "reason": "target_levels_completed",
+        "linked": 52
+      },
+      "active": {
+        "won": 6,
+        "actions": 52,
+        "ms": 16889,
+        "reason": "target_levels_completed",
+        "linked": 52
+      },
+      "solo": {
+        "won": 0,
+        "actions": 8,
+        "ms": 96,
+        "reason": "level_action_budget",
+        "linked": 8,
+        "methods": [
+          {
+            "frontier": 8,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 52,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "HANO",
+      "target": 4,
+      "reference": {
+        "won": 4,
+        "actions": 60,
+        "ms": 13537,
+        "reason": "target_levels_completed",
+        "linked": 60
+      },
+      "active": {
+        "won": 4,
+        "actions": 60,
+        "ms": 14429,
+        "reason": "target_levels_completed",
+        "linked": 60
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 423,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 60,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SEQN",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 46,
+        "ms": 12249,
+        "reason": "target_levels_completed",
+        "linked": 46
+      },
+      "active": {
+        "won": 6,
+        "actions": 46,
+        "ms": 12585,
+        "reason": "target_levels_completed",
+        "linked": 46
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 354,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 39,
+            "repeat": 41,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 46,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "MIND",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 93,
+        "ms": 29650,
+        "reason": "target_levels_completed",
+        "linked": 93
+      },
+      "active": {
+        "won": 6,
+        "actions": 93,
+        "ms": 19365,
+        "reason": "target_levels_completed",
+        "linked": 93
+      },
+      "solo": {
+        "won": 0,
+        "actions": 13,
+        "ms": 88,
+        "reason": "level_action_budget",
+        "linked": 13,
+        "methods": [
+          {
+            "frontier": 13,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 93,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "MEMO",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 60,
+        "ms": 17736,
+        "reason": "target_levels_completed",
+        "linked": 60
+      },
+      "active": {
+        "won": 6,
+        "actions": 60,
+        "ms": 19923,
+        "reason": "target_levels_completed",
+        "linked": 60
+      },
+      "solo": {
+        "won": 0,
+        "actions": 15,
+        "ms": 187,
+        "reason": "level_action_budget",
+        "linked": 15,
+        "methods": [
+          {
+            "frontier": 15,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 60,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "REGN",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 130,
+        "ms": 60963,
+        "reason": "target_levels_completed",
+        "linked": 130
+      },
+      "active": {
+        "won": 6,
+        "actions": 130,
+        "ms": 41454,
+        "reason": "target_levels_completed",
+        "linked": 130
+      },
+      "solo": {
+        "won": 6,
+        "actions": 82,
+        "ms": 7247,
+        "reason": "target_levels_completed",
+        "linked": 82,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 2,
+            "contrast": 0
+          },
+          {
+            "frontier": 6,
+            "repeat": 5,
+            "contrast": 0
+          },
+          {
+            "frontier": 7,
+            "repeat": 5,
+            "contrast": 0
+          },
+          {
+            "frontier": 2,
+            "repeat": 4,
+            "contrast": 0
+          },
+          {
+            "frontier": 7,
+            "repeat": 5,
+            "contrast": 0
+          },
+          {
+            "frontier": 29,
+            "repeat": 6,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 130,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CONN",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 45,
+        "ms": 15698,
+        "reason": "target_levels_completed",
+        "linked": 45
+      },
+      "active": {
+        "won": 6,
+        "actions": 45,
+        "ms": 17978,
+        "reason": "target_levels_completed",
+        "linked": 45
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 1453,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 45,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DNOI",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 59,
+        "ms": 17180,
+        "reason": "target_levels_completed",
+        "linked": 59
+      },
+      "active": {
+        "won": 6,
+        "actions": 59,
+        "ms": 20735,
+        "reason": "target_levels_completed",
+        "linked": 59
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 784,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 59,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SYME",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 78,
+        "ms": 17845,
+        "reason": "target_levels_completed",
+        "linked": 78
+      },
+      "active": {
+        "won": 6,
+        "actions": 78,
+        "ms": 17108,
+        "reason": "target_levels_completed",
+        "linked": 78
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 560,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 78,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "GORI",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 46,
+        "ms": 15724,
+        "reason": "target_levels_completed",
+        "linked": 46
+      },
+      "active": {
+        "won": 6,
+        "actions": 46,
+        "ms": 20798,
+        "reason": "target_levels_completed",
+        "linked": 46
+      },
+      "solo": {
+        "won": 0,
+        "actions": 7,
+        "ms": 58,
+        "reason": "level_action_budget",
+        "linked": 7,
+        "methods": [
+          {
+            "frontier": 2,
+            "repeat": 5,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 46,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "KEYD",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 153,
+        "ms": 47637,
+        "reason": "target_levels_completed",
+        "linked": 153
+      },
+      "active": {
+        "won": 6,
+        "actions": 153,
+        "ms": 38011,
+        "reason": "target_levels_completed",
+        "linked": 153
+      },
+      "solo": {
+        "won": 0,
+        "actions": 41,
+        "ms": 280,
+        "reason": "level_action_budget",
+        "linked": 41,
+        "methods": [
+          {
+            "frontier": 7,
+            "repeat": 34,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 153,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "LOGI",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 30,
+        "ms": 16661,
+        "reason": "target_levels_completed",
+        "linked": 30
+      },
+      "active": {
+        "won": 6,
+        "actions": 30,
+        "ms": 16804,
+        "reason": "target_levels_completed",
+        "linked": 30
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 5491,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 30,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "PORT",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 116,
+        "ms": 34993,
+        "reason": "target_levels_completed",
+        "linked": 116
+      },
+      "active": {
+        "won": 6,
+        "actions": 116,
+        "ms": 46294,
+        "reason": "target_levels_completed",
+        "linked": 116
+      },
+      "solo": {
+        "won": 0,
+        "actions": 21,
+        "ms": 220,
+        "reason": "level_action_budget",
+        "linked": 21,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 15,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 116,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "FOGW",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 173,
+        "ms": 66035,
+        "reason": "target_levels_completed",
+        "linked": 173
+      },
+      "active": {
+        "won": 6,
+        "actions": 173,
+        "ms": 50336,
+        "reason": "target_levels_completed",
+        "linked": 173
+      },
+      "solo": {
+        "won": 0,
+        "actions": 23,
+        "ms": 266,
+        "reason": "level_action_budget",
+        "linked": 23,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 19,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 173,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "LIFE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 139,
+        "ms": 49724,
+        "reason": "target_levels_completed",
+        "linked": 139
+      },
+      "active": {
+        "won": 6,
+        "actions": 139,
+        "ms": 50815,
+        "reason": "target_levels_completed",
+        "linked": 139
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 484,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 139,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "VALV",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 57,
+        "ms": 30141,
+        "reason": "target_levels_completed",
+        "linked": 57
+      },
+      "active": {
+        "won": 6,
+        "actions": 57,
+        "ms": 25320,
+        "reason": "target_levels_completed",
+        "linked": 57
+      },
+      "solo": {
+        "won": 0,
+        "actions": 15,
+        "ms": 169,
+        "reason": "level_action_budget",
+        "linked": 15,
+        "methods": [
+          {
+            "frontier": 15,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 57,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SIGN",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 271,
+        "ms": 53721,
+        "reason": "target_levels_completed",
+        "linked": 271
+      },
+      "active": {
+        "won": 6,
+        "actions": 271,
+        "ms": 53820,
+        "reason": "target_levels_completed",
+        "linked": 271
+      },
+      "solo": {
+        "won": 0,
+        "actions": 20,
+        "ms": 108,
+        "reason": "level_action_budget",
+        "linked": 20,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 14,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 271,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CASC",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 95,
+        "ms": 51508,
+        "reason": "target_levels_completed",
+        "linked": 95
+      },
+      "active": {
+        "won": 6,
+        "actions": 95,
+        "ms": 66948,
+        "reason": "target_levels_completed",
+        "linked": 95
+      },
+      "solo": {
+        "won": 0,
+        "actions": 11,
+        "ms": 132,
+        "reason": "level_action_budget",
+        "linked": 11,
+        "methods": [
+          {
+            "frontier": 3,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 95,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CRAF",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 106,
+        "ms": 39459,
+        "reason": "target_levels_completed",
+        "linked": 106
+      },
+      "active": {
+        "won": 6,
+        "actions": 106,
+        "ms": 47133,
+        "reason": "target_levels_completed",
+        "linked": 106
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 661,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 106,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "ESCT",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 118,
+        "ms": 48120,
+        "reason": "target_levels_completed",
+        "linked": 118
+      },
+      "active": {
+        "won": 6,
+        "actions": 118,
+        "ms": 61575,
+        "reason": "target_levels_completed",
+        "linked": 118
+      },
+      "solo": {
+        "won": 0,
+        "actions": 21,
+        "ms": 328,
+        "reason": "level_action_budget",
+        "linked": 21,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 17,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 118,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "LS19",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 332,
+        "ms": 95743,
+        "reason": "target_levels_completed",
+        "linked": 332
+      },
+      "active": {
+        "won": 8,
+        "actions": 332,
+        "ms": 79015,
+        "reason": "target_levels_completed",
+        "linked": 332
+      },
+      "solo": {
+        "won": 0,
+        "actions": 10,
+        "ms": 93,
+        "reason": "level_action_budget",
+        "linked": 10,
+        "methods": [
+          {
+            "frontier": 2,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 332,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "FITE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 64,
+        "ms": 58423,
+        "reason": "target_levels_completed",
+        "linked": 64
+      },
+      "active": {
+        "won": 6,
+        "actions": 64,
+        "ms": 42049,
+        "reason": "target_levels_completed",
+        "linked": 64
+      },
+      "solo": {
+        "won": 2,
+        "actions": 47,
+        "ms": 1676,
+        "reason": "frontier_exhausted",
+        "linked": 47,
+        "methods": [
+          {
+            "frontier": 18,
+            "repeat": 6,
+            "contrast": 0
+          },
+          {
+            "frontier": 6,
+            "repeat": 9,
+            "contrast": 1
+          },
+          {
+            "frontier": 5,
+            "repeat": 2,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 64,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "AS66",
+      "target": 9,
+      "reference": {
+        "won": 9,
+        "actions": 161,
+        "ms": 84291,
+        "reason": "target_levels_completed",
+        "linked": 161
+      },
+      "active": {
+        "won": 9,
+        "actions": 161,
+        "ms": 69059,
+        "reason": "target_levels_completed",
+        "linked": 161
+      },
+      "solo": {
+        "won": 2,
+        "actions": 165,
+        "ms": 1859,
+        "reason": "level_action_budget",
+        "linked": 165,
+        "methods": [
+          {
+            "frontier": 17,
+            "repeat": 7,
+            "contrast": 2
+          },
+          {
+            "frontier": 25,
+            "repeat": 27,
+            "contrast": 7
+          },
+          {
+            "frontier": 17,
+            "repeat": 63,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 161,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "GARE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 55,
+        "ms": 21405,
+        "reason": "target_levels_completed",
+        "linked": 55
+      },
+      "active": {
+        "won": 6,
+        "actions": 55,
+        "ms": 17428,
+        "reason": "target_levels_completed",
+        "linked": 55
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 594,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 55,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "COLM",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 103,
+        "ms": 30035,
+        "reason": "target_levels_completed",
+        "linked": 103
+      },
+      "active": {
+        "won": 6,
+        "actions": 103,
+        "ms": 25684,
+        "reason": "target_levels_completed",
+        "linked": 103
+      },
+      "solo": {
+        "won": 0,
+        "actions": 22,
+        "ms": 132,
+        "reason": "level_action_budget",
+        "linked": 22,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 16,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 103,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "GABA",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 447,
+        "ms": 84475,
+        "reason": "target_levels_completed",
+        "linked": 447
+      },
+      "active": {
+        "won": 6,
+        "actions": 447,
+        "ms": 100748,
+        "reason": "target_levels_completed",
+        "linked": 447
+      },
+      "solo": {
+        "won": 0,
+        "actions": 56,
+        "ms": 477,
+        "reason": "frontier_exhausted",
+        "linked": 56,
+        "methods": [
+          {
+            "frontier": 29,
+            "repeat": 27,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 447,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "FUIT",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 182,
+        "ms": 33037,
+        "reason": "target_levels_completed",
+        "linked": 182
+      },
+      "active": {
+        "won": 6,
+        "actions": 182,
+        "ms": 32463,
+        "reason": "target_levels_completed",
+        "linked": 182
+      },
+      "solo": {
+        "won": 0,
+        "actions": 58,
+        "ms": 233,
+        "reason": "level_action_budget",
+        "linked": 58,
+        "methods": [
+          {
+            "frontier": 44,
+            "repeat": 14,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 182,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "ETAG",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 274,
+        "ms": 62674,
+        "reason": "target_levels_completed",
+        "linked": 274
+      },
+      "active": {
+        "won": 6,
+        "actions": 274,
+        "ms": 52986,
+        "reason": "target_levels_completed",
+        "linked": 274
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 707,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 14,
+            "repeat": 66,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 274,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "TICT",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 58,
+        "ms": 15571,
+        "reason": "target_levels_completed",
+        "linked": 58
+      },
+      "active": {
+        "won": 6,
+        "actions": 58,
+        "ms": 14083,
+        "reason": "target_levels_completed",
+        "linked": 58
+      },
+      "solo": {
+        "won": 1,
+        "actions": 85,
+        "ms": 714,
+        "reason": "level_action_budget",
+        "linked": 85,
+        "methods": [
+          {
+            "frontier": 5,
+            "repeat": 0,
+            "contrast": 0
+          },
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 58,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "GLOB",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 79,
+        "ms": 42543,
+        "reason": "target_levels_completed",
+        "linked": 79
+      },
+      "active": {
+        "won": 6,
+        "actions": 79,
+        "ms": 29147,
+        "reason": "target_levels_completed",
+        "linked": 79
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 991,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 79,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "KATA",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 144,
+        "ms": 33912,
+        "reason": "target_levels_completed",
+        "linked": 144
+      },
+      "active": {
+        "won": 6,
+        "actions": 144,
+        "ms": 29594,
+        "reason": "target_levels_completed",
+        "linked": 144
+      },
+      "solo": {
+        "won": 0,
+        "actions": 13,
+        "ms": 117,
+        "reason": "level_action_budget",
+        "linked": 13,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 9,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 144,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "HOLE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 78,
+        "ms": 31288,
+        "reason": "target_levels_completed",
+        "linked": 78
+      },
+      "active": {
+        "won": 6,
+        "actions": 78,
+        "ms": 31646,
+        "reason": "target_levels_completed",
+        "linked": 78
+      },
+      "solo": {
+        "won": 0,
+        "actions": 10,
+        "ms": 97,
+        "reason": "level_action_budget",
+        "linked": 10,
+        "methods": [
+          {
+            "frontier": 5,
+            "repeat": 5,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 78,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "GRAV",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 80,
+        "ms": 20902,
+        "reason": "target_levels_completed",
+        "linked": 80
+      },
+      "active": {
+        "won": 6,
+        "actions": 80,
+        "ms": 22686,
+        "reason": "target_levels_completed",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 16,
+        "ms": 287,
+        "reason": "level_action_budget",
+        "linked": 16,
+        "methods": [
+          {
+            "frontier": 8,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "VOIS",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 196,
+        "ms": 31987,
+        "reason": "target_levels_completed",
+        "linked": 196
+      },
+      "active": {
+        "won": 6,
+        "actions": 196,
+        "ms": 37266,
+        "reason": "target_levels_completed",
+        "linked": 196
+      },
+      "solo": {
+        "won": 0,
+        "actions": 19,
+        "ms": 168,
+        "reason": "level_action_budget",
+        "linked": 19,
+        "methods": [
+          {
+            "frontier": 17,
+            "repeat": 2,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 196,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "POLA",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 40,
+        "ms": 12757,
+        "reason": "target_levels_completed",
+        "linked": 40
+      },
+      "active": {
+        "won": 6,
+        "actions": 40,
+        "ms": 10681,
+        "reason": "target_levels_completed",
+        "linked": 40
+      },
+      "solo": {
+        "won": 0,
+        "actions": 7,
+        "ms": 55,
+        "reason": "level_action_budget",
+        "linked": 7,
+        "methods": [
+          {
+            "frontier": 5,
+            "repeat": 2,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 40,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "ELAS",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 268,
+        "ms": 86436,
+        "reason": "target_levels_completed",
+        "linked": 268
+      },
+      "active": {
+        "won": 6,
+        "actions": 268,
+        "ms": 88060,
+        "reason": "target_levels_completed",
+        "linked": 268
+      },
+      "solo": {
+        "won": 0,
+        "actions": 7,
+        "ms": 57,
+        "reason": "level_action_budget",
+        "linked": 7,
+        "methods": [
+          {
+            "frontier": 5,
+            "repeat": 2,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 268,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "TRIA",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 119,
+        "ms": 74541,
+        "reason": "target_levels_completed",
+        "linked": 119
+      },
+      "active": {
+        "won": 6,
+        "actions": 119,
+        "ms": 63851,
+        "reason": "target_levels_completed",
+        "linked": 119
+      },
+      "solo": {
+        "won": 0,
+        "actions": 19,
+        "ms": 219,
+        "reason": "level_action_budget",
+        "linked": 19,
+        "methods": [
+          {
+            "frontier": 17,
+            "repeat": 2,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 119,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SERI",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 54,
+        "ms": 23531,
+        "reason": "target_levels_completed",
+        "linked": 54
+      },
+      "active": {
+        "won": 6,
+        "actions": 54,
+        "ms": 25385,
+        "reason": "target_levels_completed",
+        "linked": 54
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 689,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 70,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 54,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "COMB",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 85,
+        "ms": 17806,
+        "reason": "target_levels_completed",
+        "linked": 85
+      },
+      "active": {
+        "won": 6,
+        "actions": 85,
+        "ms": 21950,
+        "reason": "target_levels_completed",
+        "linked": 85
+      },
+      "solo": {
+        "won": 0,
+        "actions": 5,
+        "ms": 68,
+        "reason": "game_over",
+        "linked": 5,
+        "methods": [
+          {
+            "frontier": 1,
+            "repeat": 4,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 85,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "ISOS",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 33,
+        "ms": 16348,
+        "reason": "target_levels_completed",
+        "linked": 33
+      },
+      "active": {
+        "won": 6,
+        "actions": 33,
+        "ms": 16005,
+        "reason": "target_levels_completed",
+        "linked": 33
+      },
+      "solo": {
+        "won": 0,
+        "actions": 8,
+        "ms": 81,
+        "reason": "level_action_budget",
+        "linked": 8,
+        "methods": [
+          {
+            "frontier": 8,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 33,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SELE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 117,
+        "ms": 35817,
+        "reason": "target_levels_completed",
+        "linked": 117
+      },
+      "active": {
+        "won": 6,
+        "actions": 117,
+        "ms": 45017,
+        "reason": "target_levels_completed",
+        "linked": 117
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 773,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 65,
+            "repeat": 15,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 117,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "REWI",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 31,
+        "ms": 10114,
+        "reason": "target_levels_completed",
+        "linked": 31
+      },
+      "active": {
+        "won": 6,
+        "actions": 31,
+        "ms": 9894,
+        "reason": "target_levels_completed",
+        "linked": 31
+      },
+      "solo": {
+        "won": 2,
+        "actions": 230,
+        "ms": 2093,
+        "reason": "level_action_budget",
+        "linked": 230,
+        "methods": [
+          {
+            "frontier": 71,
+            "repeat": 8,
+            "contrast": 0
+          },
+          {
+            "frontier": 61,
+            "repeat": 10,
+            "contrast": 0
+          },
+          {
+            "frontier": 70,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 31,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "LKEY",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 119,
+        "ms": 29635,
+        "reason": "target_levels_completed",
+        "linked": 119
+      },
+      "active": {
+        "won": 6,
+        "actions": 119,
+        "ms": 29519,
+        "reason": "target_levels_completed",
+        "linked": 119
+      },
+      "solo": {
+        "won": 0,
+        "actions": 13,
+        "ms": 87,
+        "reason": "level_action_budget",
+        "linked": 13,
+        "methods": [
+          {
+            "frontier": 11,
+            "repeat": 2,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 119,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "TEQU",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 93,
+        "ms": 49082,
+        "reason": "target_levels_completed",
+        "linked": 93
+      },
+      "active": {
+        "won": 6,
+        "actions": 93,
+        "ms": 37384,
+        "reason": "target_levels_completed",
+        "linked": 93
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 787,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 73,
+            "repeat": 7,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 93,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "GMAP",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 69,
+        "ms": 16716,
+        "reason": "target_levels_completed",
+        "linked": 69
+      },
+      "active": {
+        "won": 6,
+        "actions": 69,
+        "ms": 19461,
+        "reason": "target_levels_completed",
+        "linked": 69
+      },
+      "solo": {
+        "won": 0,
+        "actions": 10,
+        "ms": 189,
+        "reason": "level_action_budget",
+        "linked": 10,
+        "methods": [
+          {
+            "frontier": 2,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 69,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CGWL",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 167,
+        "ms": 48479,
+        "reason": "target_levels_completed",
+        "linked": 167
+      },
+      "active": {
+        "won": 6,
+        "actions": 167,
+        "ms": 47902,
+        "reason": "target_levels_completed",
+        "linked": 167
+      },
+      "solo": {
+        "won": 0,
+        "actions": 20,
+        "ms": 111,
+        "reason": "level_action_budget",
+        "linked": 20,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 16,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 167,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "WEAV",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 199,
+        "ms": 65231,
+        "reason": "target_levels_completed",
+        "linked": 199
+      },
+      "active": {
+        "won": 6,
+        "actions": 199,
+        "ms": 64803,
+        "reason": "target_levels_completed",
+        "linked": 199
+      },
+      "solo": {
+        "won": 0,
+        "actions": 33,
+        "ms": 179,
+        "reason": "level_action_budget",
+        "linked": 33,
+        "methods": [
+          {
+            "frontier": 30,
+            "repeat": 3,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 199,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "GRIL",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 74,
+        "ms": 27348,
+        "reason": "target_levels_completed",
+        "linked": 74
+      },
+      "active": {
+        "won": 6,
+        "actions": 74,
+        "ms": 26486,
+        "reason": "target_levels_completed",
+        "linked": 74
+      },
+      "solo": {
+        "won": 0,
+        "actions": 10,
+        "ms": 81,
+        "reason": "level_action_budget",
+        "linked": 10,
+        "methods": [
+          {
+            "frontier": 2,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 74,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DICO",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 52,
+        "ms": 22441,
+        "reason": "target_levels_completed",
+        "linked": 52
+      },
+      "active": {
+        "won": 6,
+        "actions": 52,
+        "ms": 16179,
+        "reason": "target_levels_completed",
+        "linked": 52
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 735,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 52,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "EVAS",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 86,
+        "ms": 42849,
+        "reason": "target_levels_completed",
+        "linked": 86
+      },
+      "active": {
+        "won": 6,
+        "actions": 86,
+        "ms": 46031,
+        "reason": "target_levels_completed",
+        "linked": 86
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 2364,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 77,
+            "repeat": 3,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 86,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "KLOT",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 100,
+        "ms": 29736,
+        "reason": "target_levels_completed",
+        "linked": 100
+      },
+      "active": {
+        "won": 6,
+        "actions": 100,
+        "ms": 29241,
+        "reason": "target_levels_completed",
+        "linked": 100
+      },
+      "solo": {
+        "won": 0,
+        "actions": 19,
+        "ms": 222,
+        "reason": "level_action_budget",
+        "linked": 19,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 15,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 100,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "UPST",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 71,
+        "ms": 30927,
+        "reason": "target_levels_completed",
+        "linked": 71
+      },
+      "active": {
+        "won": 6,
+        "actions": 71,
+        "ms": 32261,
+        "reason": "target_levels_completed",
+        "linked": 71
+      },
+      "solo": {
+        "won": 0,
+        "actions": 36,
+        "ms": 371,
+        "reason": "level_action_budget",
+        "linked": 36,
+        "methods": [
+          {
+            "frontier": 36,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 71,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "THER",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 47,
+        "ms": 20610,
+        "reason": "target_levels_completed",
+        "linked": 47
+      },
+      "active": {
+        "won": 6,
+        "actions": 47,
+        "ms": 13334,
+        "reason": "target_levels_completed",
+        "linked": 47
+      },
+      "solo": {
+        "won": 1,
+        "actions": 118,
+        "ms": 642,
+        "reason": "level_action_budget",
+        "linked": 118,
+        "methods": [
+          {
+            "frontier": 32,
+            "repeat": 6,
+            "contrast": 0
+          },
+          {
+            "frontier": 74,
+            "repeat": 6,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 47,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "ZIPP",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 101,
+        "ms": 20337,
+        "reason": "target_levels_completed",
+        "linked": 101
+      },
+      "active": {
+        "won": 6,
+        "actions": 101,
+        "ms": 25245,
+        "reason": "target_levels_completed",
+        "linked": 101
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 624,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 72,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 101,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "AMZE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 34,
+        "ms": 10084,
+        "reason": "target_levels_completed",
+        "linked": 34
+      },
+      "active": {
+        "won": 6,
+        "actions": 34,
+        "ms": 9049,
+        "reason": "target_levels_completed",
+        "linked": 34
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 642,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 34,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "PIPE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 84,
+        "ms": 28265,
+        "reason": "target_levels_completed",
+        "linked": 84
+      },
+      "active": {
+        "won": 6,
+        "actions": 84,
+        "ms": 22879,
+        "reason": "target_levels_completed",
+        "linked": 84
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 408,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 72,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 84,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "GIGO",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 70,
+        "ms": 53307,
+        "reason": "target_levels_completed",
+        "linked": 70
+      },
+      "active": {
+        "won": 6,
+        "actions": 70,
+        "ms": 37531,
+        "reason": "target_levels_completed",
+        "linked": 70
+      },
+      "solo": {
+        "won": 0,
+        "actions": 11,
+        "ms": 110,
+        "reason": "level_action_budget",
+        "linked": 11,
+        "methods": [
+          {
+            "frontier": 8,
+            "repeat": 3,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 70,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CATL",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 48,
+        "ms": 15515,
+        "reason": "target_levels_completed",
+        "linked": 48
+      },
+      "active": {
+        "won": 6,
+        "actions": 48,
+        "ms": 12022,
+        "reason": "target_levels_completed",
+        "linked": 48
+      },
+      "solo": {
+        "won": 0,
+        "actions": 13,
+        "ms": 130,
+        "reason": "level_action_budget",
+        "linked": 13,
+        "methods": [
+          {
+            "frontier": 13,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 48,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "PRTL",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 108,
+        "ms": 36262,
+        "reason": "target_levels_completed",
+        "linked": 108
+      },
+      "active": {
+        "won": 6,
+        "actions": 108,
+        "ms": 40821,
+        "reason": "target_levels_completed",
+        "linked": 108
+      },
+      "solo": {
+        "won": 0,
+        "actions": 11,
+        "ms": 195,
+        "reason": "level_action_budget",
+        "linked": 11,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 7,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 108,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "MOTO",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 57,
+        "ms": 20271,
+        "reason": "target_levels_completed",
+        "linked": 57
+      },
+      "active": {
+        "won": 6,
+        "actions": 57,
+        "ms": 15338,
+        "reason": "target_levels_completed",
+        "linked": 57
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 982,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 57,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "ONDE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 32,
+        "ms": 7731,
+        "reason": "target_levels_completed",
+        "linked": 32
+      },
+      "active": {
+        "won": 6,
+        "actions": 32,
+        "ms": 8805,
+        "reason": "target_levels_completed",
+        "linked": 32
+      },
+      "solo": {
+        "won": 2,
+        "actions": 97,
+        "ms": 748,
+        "reason": "level_action_budget",
+        "linked": 97,
+        "methods": [
+          {
+            "frontier": 1,
+            "repeat": 1,
+            "contrast": 0
+          },
+          {
+            "frontier": 5,
+            "repeat": 10,
+            "contrast": 0
+          },
+          {
+            "frontier": 70,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 32,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SNAR",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 163,
+        "ms": 60960,
+        "reason": "target_levels_completed",
+        "linked": 163
+      },
+      "active": {
+        "won": 6,
+        "actions": 163,
+        "ms": 65670,
+        "reason": "target_levels_completed",
+        "linked": 163
+      },
+      "solo": {
+        "won": 0,
+        "actions": 21,
+        "ms": 409,
+        "reason": "level_action_budget",
+        "linked": 21,
+        "methods": [
+          {
+            "frontier": 4,
+            "repeat": 17,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 163,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "TRCP",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 240,
+        "ms": 133744,
+        "reason": "target_levels_completed",
+        "linked": 240
+      },
+      "active": {
+        "won": 6,
+        "actions": 240,
+        "ms": 103293,
+        "reason": "target_levels_completed",
+        "linked": 240
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 770,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 240,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SPOR",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 119,
+        "ms": 52812,
+        "reason": "target_levels_completed",
+        "linked": 119
+      },
+      "active": {
+        "won": 6,
+        "actions": 119,
+        "ms": 59605,
+        "reason": "target_levels_completed",
+        "linked": 119
+      },
+      "solo": {
+        "won": 0,
+        "actions": 23,
+        "ms": 804,
+        "reason": "level_action_budget",
+        "linked": 23,
+        "methods": [
+          {
+            "frontier": 20,
+            "repeat": 3,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 119,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CWSE",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 195,
+        "ms": 92780,
+        "reason": "target_levels_completed",
+        "linked": 195
+      },
+      "active": {
+        "won": 6,
+        "actions": 195,
+        "ms": 109511,
+        "reason": "target_levels_completed",
+        "linked": 195
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 1203,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 70,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 195,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CAVA",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 83,
+        "ms": 29007,
+        "reason": "target_levels_completed",
+        "linked": 83
+      },
+      "active": {
+        "won": 6,
+        "actions": 83,
+        "ms": 26120,
+        "reason": "target_levels_completed",
+        "linked": 83
+      },
+      "solo": {
+        "won": 0,
+        "actions": 12,
+        "ms": 131,
+        "reason": "level_action_budget",
+        "linked": 12,
+        "methods": [
+          {
+            "frontier": 12,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 83,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SMLP",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 34,
+        "ms": 16413,
+        "reason": "target_levels_completed",
+        "linked": 34
+      },
+      "active": {
+        "won": 6,
+        "actions": 34,
+        "ms": 21219,
+        "reason": "target_levels_completed",
+        "linked": 34
+      },
+      "solo": {
+        "won": 0,
+        "actions": 8,
+        "ms": 364,
+        "reason": "level_action_budget",
+        "linked": 8,
+        "methods": [
+          {
+            "frontier": 7,
+            "repeat": 1,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 34,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DAME",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 65,
+        "ms": 19998,
+        "reason": "target_levels_completed",
+        "linked": 65
+      },
+      "active": {
+        "won": 6,
+        "actions": 65,
+        "ms": 16289,
+        "reason": "target_levels_completed",
+        "linked": 65
+      },
+      "solo": {
+        "won": 0,
+        "actions": 12,
+        "ms": 115,
+        "reason": "level_action_budget",
+        "linked": 12,
+        "methods": [
+          {
+            "frontier": 12,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 65,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "HPDL",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 54,
+        "ms": 35213,
+        "reason": "target_levels_completed",
+        "linked": 54
+      },
+      "active": {
+        "won": 6,
+        "actions": 54,
+        "ms": 38625,
+        "reason": "target_levels_completed",
+        "linked": 54
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 902,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 73,
+            "repeat": 7,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 54,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "CATR",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 119,
+        "ms": 60878,
+        "reason": "target_levels_completed",
+        "linked": 119
+      },
+      "active": {
+        "won": 6,
+        "actions": 119,
+        "ms": 66272,
+        "reason": "target_levels_completed",
+        "linked": 119
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 506,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 119,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "RECR",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 53,
+        "ms": 25900,
+        "reason": "target_levels_completed",
+        "linked": 53
+      },
+      "active": {
+        "won": 6,
+        "actions": 53,
+        "ms": 26752,
+        "reason": "target_levels_completed",
+        "linked": 53
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 608,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 79,
+            "repeat": 1,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 53,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "RSWP",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 110,
+        "ms": 46194,
+        "reason": "target_levels_completed",
+        "linked": 110
+      },
+      "active": {
+        "won": 6,
+        "actions": 110,
+        "ms": 42604,
+        "reason": "target_levels_completed",
+        "linked": 110
+      },
+      "solo": {
+        "won": 0,
+        "actions": 8,
+        "ms": 251,
+        "reason": "level_action_budget",
+        "linked": 8,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 2,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 110,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS01",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 444,
+        "ms": 131595,
+        "reason": "target_levels_completed",
+        "linked": 444
+      },
+      "active": {
+        "won": 8,
+        "actions": 444,
+        "ms": 118497,
+        "reason": "target_levels_completed",
+        "linked": 444
+      },
+      "solo": {
+        "won": 0,
+        "actions": 44,
+        "ms": 130,
+        "reason": "level_action_budget",
+        "linked": 44,
+        "methods": [
+          {
+            "frontier": 30,
+            "repeat": 14,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 444,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS02",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 546,
+        "ms": 99200,
+        "reason": "target_levels_completed",
+        "linked": 546
+      },
+      "active": {
+        "won": 8,
+        "actions": 546,
+        "ms": 111153,
+        "reason": "target_levels_completed",
+        "linked": 546
+      },
+      "solo": {
+        "won": 0,
+        "actions": 48,
+        "ms": 156,
+        "reason": "level_action_budget",
+        "linked": 48,
+        "methods": [
+          {
+            "frontier": 13,
+            "repeat": 34,
+            "contrast": 1
+          }
+        ]
+      },
+      "common": 546,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS03",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 491,
+        "ms": 67676,
+        "reason": "target_levels_completed",
+        "linked": 491
+      },
+      "active": {
+        "won": 8,
+        "actions": 491,
+        "ms": 68297,
+        "reason": "target_levels_completed",
+        "linked": 491
+      },
+      "solo": {
+        "won": 0,
+        "actions": 57,
+        "ms": 118,
+        "reason": "level_action_budget",
+        "linked": 57,
+        "methods": [
+          {
+            "frontier": 10,
+            "repeat": 41,
+            "contrast": 6
+          }
+        ]
+      },
+      "common": 491,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS04",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 443,
+        "ms": 94640,
+        "reason": "target_levels_completed",
+        "linked": 443
+      },
+      "active": {
+        "won": 8,
+        "actions": 443,
+        "ms": 91172,
+        "reason": "target_levels_completed",
+        "linked": 443
+      },
+      "solo": {
+        "won": 0,
+        "actions": 62,
+        "ms": 236,
+        "reason": "level_action_budget",
+        "linked": 62,
+        "methods": [
+          {
+            "frontier": 15,
+            "repeat": 45,
+            "contrast": 2
+          }
+        ]
+      },
+      "common": 443,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS05",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 393,
+        "ms": 59928,
+        "reason": "target_levels_completed",
+        "linked": 393
+      },
+      "active": {
+        "won": 8,
+        "actions": 393,
+        "ms": 61620,
+        "reason": "target_levels_completed",
+        "linked": 393
+      },
+      "solo": {
+        "won": 0,
+        "actions": 44,
+        "ms": 231,
+        "reason": "level_action_budget",
+        "linked": 44,
+        "methods": [
+          {
+            "frontier": 13,
+            "repeat": 31,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 393,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS06",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 405,
+        "ms": 139611,
+        "reason": "target_levels_completed",
+        "linked": 405
+      },
+      "active": {
+        "won": 8,
+        "actions": 405,
+        "ms": 93593,
+        "reason": "target_levels_completed",
+        "linked": 405
+      },
+      "solo": {
+        "won": 0,
+        "actions": 42,
+        "ms": 172,
+        "reason": "level_action_budget",
+        "linked": 42,
+        "methods": [
+          {
+            "frontier": 34,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 405,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS07",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 549,
+        "ms": 112075,
+        "reason": "target_levels_completed",
+        "linked": 549
+      },
+      "active": {
+        "won": 8,
+        "actions": 549,
+        "ms": 130412,
+        "reason": "target_levels_completed",
+        "linked": 549
+      },
+      "solo": {
+        "won": 0,
+        "actions": 71,
+        "ms": 224,
+        "reason": "level_action_budget",
+        "linked": 71,
+        "methods": [
+          {
+            "frontier": 63,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 549,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS08",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 463,
+        "ms": 137828,
+        "reason": "target_levels_completed",
+        "linked": 463
+      },
+      "active": {
+        "won": 8,
+        "actions": 463,
+        "ms": 179585,
+        "reason": "target_levels_completed",
+        "linked": 463
+      },
+      "solo": {
+        "won": 0,
+        "actions": 51,
+        "ms": 196,
+        "reason": "level_action_budget",
+        "linked": 51,
+        "methods": [
+          {
+            "frontier": 36,
+            "repeat": 15,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 463,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS09",
+      "target": 8,
+      "reference": {
+        "won": 3,
+        "actions": 358,
+        "ms": 91592,
+        "reason": "level_action_budget",
+        "linked": 358
+      },
+      "active": {
+        "won": 3,
+        "actions": 358,
+        "ms": 92158,
+        "reason": "level_action_budget",
+        "linked": 358
+      },
+      "solo": {
+        "won": 0,
+        "actions": 184,
+        "ms": 416,
+        "reason": "level_action_budget",
+        "linked": 184,
+        "methods": [
+          {
+            "frontier": 146,
+            "repeat": 37,
+            "contrast": 1
+          }
+        ]
+      },
+      "common": 358,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS10",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 562,
+        "ms": 154663,
+        "reason": "target_levels_completed",
+        "linked": 562
+      },
+      "active": {
+        "won": 8,
+        "actions": 562,
+        "ms": 173000,
+        "reason": "target_levels_completed",
+        "linked": 562
+      },
+      "solo": {
+        "won": 0,
+        "actions": 160,
+        "ms": 444,
+        "reason": "level_action_budget",
+        "linked": 160,
+        "methods": [
+          {
+            "frontier": 123,
+            "repeat": 30,
+            "contrast": 7
+          }
+        ]
+      },
+      "common": 562,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS11",
+      "target": 8,
+      "reference": {
+        "won": 8,
+        "actions": 325,
+        "ms": 95281,
+        "reason": "target_levels_completed",
+        "linked": 325
+      },
+      "active": {
+        "won": 8,
+        "actions": 325,
+        "ms": 80500,
+        "reason": "target_levels_completed",
+        "linked": 325
+      },
+      "solo": {
+        "won": 0,
+        "actions": 240,
+        "ms": 561,
+        "reason": "level_action_budget",
+        "linked": 240,
+        "methods": [
+          {
+            "frontier": 195,
+            "repeat": 40,
+            "contrast": 5
+          }
+        ]
+      },
+      "common": 325,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS12",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 28817,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 5,
+        "actions": 366,
+        "ms": 116801,
+        "reason": "level_action_budget",
+        "linked": 366
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 327,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 63,
+            "repeat": 17,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 7,
+      "comparable": true,
+      "changed": 8,
+      "timed": false,
+      "delta": 5,
+      "reason": "projection"
+    },
+    {
+      "code": "SS13",
+      "target": 8,
+      "reference": {
+        "won": 1,
+        "actions": 129,
+        "ms": 35434,
+        "reason": "level_action_budget",
+        "linked": 129
+      },
+      "active": {
+        "won": 1,
+        "actions": 129,
+        "ms": 26049,
+        "reason": "level_action_budget",
+        "linked": 129
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 262,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 66,
+            "repeat": 14,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 129,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS14",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 27748,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 31688,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 367,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 61,
+            "repeat": 18,
+            "contrast": 1
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS15",
+      "target": 8,
+      "reference": {
+        "won": 3,
+        "actions": 220,
+        "ms": 69205,
+        "reason": "level_action_budget",
+        "linked": 220
+      },
+      "active": {
+        "won": 3,
+        "actions": 220,
+        "ms": 46136,
+        "reason": "level_action_budget",
+        "linked": 220
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 240,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 51,
+            "repeat": 26,
+            "contrast": 3
+          }
+        ]
+      },
+      "common": 220,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS16",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 16048,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 17893,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 364,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 70,
+            "repeat": 10,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS17",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 23169,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 18406,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 234,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 65,
+            "repeat": 15,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS18",
+      "target": 8,
+      "reference": {
+        "won": 1,
+        "actions": 121,
+        "ms": 33550,
+        "reason": "level_action_budget",
+        "linked": 121
+      },
+      "active": {
+        "won": 1,
+        "actions": 121,
+        "ms": 41094,
+        "reason": "level_action_budget",
+        "linked": 121
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 322,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 72,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 121,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS19",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 16769,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 21279,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 456,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 72,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS20",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 24333,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 26640,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 329,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 72,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS21",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 25343,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 21587,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 361,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 68,
+            "repeat": 12,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS22",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 25399,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 34226,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 356,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 65,
+            "repeat": 15,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS23",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 16928,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 17196,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 472,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 66,
+            "repeat": 14,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS24",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 28303,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 28187,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 505,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 69,
+            "repeat": 11,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "SS25",
+      "target": 8,
+      "reference": {
+        "won": 0,
+        "actions": 80,
+        "ms": 19717,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "active": {
+        "won": 0,
+        "actions": 80,
+        "ms": 18415,
+        "reason": "level_action_budget",
+        "linked": 80
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 492,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 66,
+            "repeat": 14,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 80,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DIM6",
+      "target": 8,
+      "reference": {
+        "won": 3,
+        "actions": 175,
+        "ms": 86477,
+        "reason": "level_action_budget",
+        "linked": 175
+      },
+      "active": {
+        "won": 3,
+        "actions": 175,
+        "ms": 78752,
+        "reason": "level_action_budget",
+        "linked": 175
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 420,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 76,
+            "repeat": 4,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 175,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DIM5",
+      "target": 6,
+      "reference": {
+        "won": 2,
+        "actions": 184,
+        "ms": 86993,
+        "reason": "level_action_budget",
+        "linked": 184
+      },
+      "active": {
+        "won": 2,
+        "actions": 184,
+        "ms": 81793,
+        "reason": "level_action_budget",
+        "linked": 184
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 385,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 73,
+            "repeat": 7,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 184,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DIM4",
+      "target": 6,
+      "reference": {
+        "won": 0,
+        "actions": 45,
+        "ms": 90001,
+        "reason": "level_wall_time_budget",
+        "linked": 45
+      },
+      "active": {
+        "won": 0,
+        "actions": 45,
+        "ms": 90002,
+        "reason": "level_wall_time_budget",
+        "linked": 45
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 398,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 69,
+            "repeat": 11,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 45,
+      "comparable": true,
+      "changed": null,
+      "timed": true,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DIM3",
+      "target": 8,
+      "reference": {
+        "won": 3,
+        "actions": 143,
+        "ms": 111755,
+        "reason": "level_wall_time_budget",
+        "linked": 143
+      },
+      "active": {
+        "won": 3,
+        "actions": 140,
+        "ms": 115083,
+        "reason": "level_wall_time_budget",
+        "linked": 140
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 487,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 72,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 140,
+      "comparable": true,
+      "changed": null,
+      "timed": true,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DIM2",
+      "target": 8,
+      "reference": {
+        "won": 2,
+        "actions": 161,
+        "ms": 57478,
+        "reason": "level_action_budget",
+        "linked": 161
+      },
+      "active": {
+        "won": 2,
+        "actions": 161,
+        "ms": 55116,
+        "reason": "level_action_budget",
+        "linked": 161
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 389,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 72,
+            "repeat": 8,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 161,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "DIMS",
+      "target": 9,
+      "reference": {
+        "won": 1,
+        "actions": 114,
+        "ms": 45246,
+        "reason": "level_action_budget",
+        "linked": 114
+      },
+      "active": {
+        "won": 1,
+        "actions": 114,
+        "ms": 35170,
+        "reason": "level_action_budget",
+        "linked": 114
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 250,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 66,
+            "repeat": 14,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 114,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "HDL3",
+      "target": 8,
+      "reference": {
+        "won": 3,
+        "actions": 210,
+        "ms": 49845,
+        "reason": "level_action_budget",
+        "linked": 210
+      },
+      "active": {
+        "won": 3,
+        "actions": 210,
+        "ms": 59716,
+        "reason": "level_action_budget",
+        "linked": 210
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 380,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 63,
+            "repeat": 17,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 210,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "HDL2",
+      "target": 8,
+      "reference": {
+        "won": 7,
+        "actions": 370,
+        "ms": 162582,
+        "reason": "level_action_budget",
+        "linked": 370
+      },
+      "active": {
+        "won": 7,
+        "actions": 370,
+        "ms": 141688,
+        "reason": "level_action_budget",
+        "linked": 370
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 312,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 71,
+            "repeat": 9,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 370,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "HDLE",
+      "target": 8,
+      "reference": {
+        "won": 5,
+        "actions": 644,
+        "ms": 285922,
+        "reason": "level_action_budget",
+        "linked": 644
+      },
+      "active": {
+        "won": 5,
+        "actions": 644,
+        "ms": 236816,
+        "reason": "level_action_budget",
+        "linked": 644
+      },
+      "solo": {
+        "won": 0,
+        "actions": 240,
+        "ms": 567,
+        "reason": "level_action_budget",
+        "linked": 240,
+        "methods": [
+          {
+            "frontier": 224,
+            "repeat": 16,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 644,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "RLAI",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 16,
+        "ms": 6626,
+        "reason": "target_levels_completed",
+        "linked": 16
+      },
+      "active": {
+        "won": 6,
+        "actions": 16,
+        "ms": 7595,
+        "reason": "target_levels_completed",
+        "linked": 16
+      },
+      "solo": {
+        "won": 1,
+        "actions": 146,
+        "ms": 1135,
+        "reason": "level_action_budget",
+        "linked": 146,
+        "methods": [
+          {
+            "frontier": 66,
+            "repeat": 0,
+            "contrast": 0
+          },
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 16,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "RSRV",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 18,
+        "ms": 6188,
+        "reason": "target_levels_completed",
+        "linked": 18
+      },
+      "active": {
+        "won": 6,
+        "actions": 18,
+        "ms": 5784,
+        "reason": "target_levels_completed",
+        "linked": 18
+      },
+      "solo": {
+        "won": 0,
+        "actions": 6,
+        "ms": 74,
+        "reason": "game_over",
+        "linked": 6,
+        "methods": [
+          {
+            "frontier": 6,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 18,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    },
+    {
+      "code": "PRSM",
+      "target": 6,
+      "reference": {
+        "won": 6,
+        "actions": 26,
+        "ms": 19512,
+        "reason": "target_levels_completed",
+        "linked": 26
+      },
+      "active": {
+        "won": 6,
+        "actions": 26,
+        "ms": 19610,
+        "reason": "target_levels_completed",
+        "linked": 26
+      },
+      "solo": {
+        "won": 0,
+        "actions": 80,
+        "ms": 482,
+        "reason": "level_action_budget",
+        "linked": 80,
+        "methods": [
+          {
+            "frontier": 80,
+            "repeat": 0,
+            "contrast": 0
+          }
+        ]
+      },
+      "common": 26,
+      "comparable": true,
+      "changed": null,
+      "timed": false,
+      "delta": 0,
+      "reason": null
+    }
+  ],
+  "decisions": [
+    {
+      "game": "DC22",
+      "level": 5,
+      "n": 336,
+      "step": 149,
+      "issued": "ACTION3",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:336:frame:7c8b8cad629fffc0",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:336:frame:7c8b8cad629fffc0",
+        "command": "ACTION1",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:336:frame:7c8b8cad629fffc0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:336:frame:7c8b8cad629fffc0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:336:frame:7c8b8cad629fffc0"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION1",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:281:frame:5939fd0c34828dd8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:235:frame:02610df41cbfbae4"
+            ],
+            "visits": 0
+          },
+          "margin": 0.115,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION1",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DC22",
+      "level": 6,
+      "n": 379,
+      "step": 7,
+      "issued": "ACTION3",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:24409b74013e0191",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:24409b74013e0191",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:24409b74013e0191",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:24409b74013e0191",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:379:frame:24409b74013e0191"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:376:frame:72911fdc27fdd364",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:376:frame:72911fdc27fdd364"
+            ],
+            "visits": 0
+          },
+          "margin": 0.115,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DC22",
+      "level": 6,
+      "n": 444,
+      "step": 72,
+      "issued": "ACTION1",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:444:frame:136ec7150d2d1cb4",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:444:frame:136ec7150d2d1cb4",
+        "command": "ACTION1",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:444:frame:136ec7150d2d1cb4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:444:frame:136ec7150d2d1cb4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:444:frame:136ec7150d2d1cb4"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION1",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:439:frame:1ff80a7cc11f28b0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:384:frame:01e93efa0bfeeb24"
+            ],
+            "visits": 0
+          },
+          "margin": 0.115,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION1",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "FITE",
+      "level": 1,
+      "n": 10,
+      "step": 10,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:0399f2d0a872358f",
+      "credit8": true,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:0399f2d0a872358f",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:0399f2d0a872358f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:0399f2d0a872358f"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:0399f2d0a872358f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:0399f2d0a872358f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.1010989010989011,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "FITE",
+      "level": 1,
+      "n": 12,
+      "step": 12,
+      "issued": "ACTION4",
+      "admitted": false,
+      "effect": "credit",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:fbd1fc6cc4c24c87",
+      "credit8": true,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:fbd1fc6cc4c24c87",
+        "command": "ACTION4",
+        "vote": {
+          "original": {
+            "command": "ACTION3",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:fbd1fc6cc4c24c87",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:fbd1fc6cc4c24c87"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION4",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:56ae62adec11abd2",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:025a7ed1b1cbe8df"
+            ],
+            "visits": 0
+          },
+          "margin": 0.1010989010989011,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION4",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "FITE",
+      "level": 2,
+      "n": 21,
+      "step": 9,
+      "issued": "ACTION1",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:42148b2bcd751e21",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:42148b2bcd751e21",
+        "command": "ACTION1",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:42148b2bcd751e21",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:42148b2bcd751e21"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION1",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:acfc7a11f9a95203",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:acfc7a11f9a95203"
+            ],
+            "visits": 0
+          },
+          "margin": 0.1010989010989011,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION1",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "FITE",
+      "level": 2,
+      "n": 23,
+      "step": 11,
+      "issued": "ACTION3",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:c4eee5c429dbfb9f",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:c4eee5c429dbfb9f",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:c4eee5c429dbfb9f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:c4eee5c429dbfb9f"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:42148b2bcd751e21",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:42148b2bcd751e21"
+            ],
+            "visits": 0
+          },
+          "margin": 0.1010989010989011,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "FITE",
+      "level": 2,
+      "n": 25,
+      "step": 13,
+      "issued": "ACTION1",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:0bf9676eb5cee084",
+      "credit8": true,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:0bf9676eb5cee084",
+        "command": "ACTION1",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:0bf9676eb5cee084",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:0bf9676eb5cee084"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION1",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:c4eee5c429dbfb9f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:c4eee5c429dbfb9f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.1010989010989011,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION1",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "FITE",
+      "level": 2,
+      "n": 27,
+      "step": 15,
+      "issued": "ACTION3",
+      "admitted": false,
+      "effect": "still",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:27:frame:cb669403f4b3fd4a",
+      "credit8": true,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:27:frame:cb669403f4b3fd4a",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:27:frame:cb669403f4b3fd4a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:27:frame:cb669403f4b3fd4a"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:0bf9676eb5cee084",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:0bf9676eb5cee084"
+            ],
+            "visits": 0
+          },
+          "margin": 0.1010989010989011,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "CGWL",
+      "level": 1,
+      "n": 12,
+      "step": 12,
+      "issued": "ACTION4",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:2f14e5e077234ac7",
+      "credit8": true,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:2f14e5e077234ac7",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/challenge",
+            "conflict": true,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:2f14e5e077234ac7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:2f14e5e077234ac7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:f19235a3efb218be"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:08d859d69fb9f37f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:08d859d69fb9f37f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.10845986984815618,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "n": 36,
+      "step": 9,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:36:frame:88f5eaad09435b1f",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:36:frame:88f5eaad09435b1f",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:36:frame:88f5eaad09435b1f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:36:frame:88f5eaad09435b1f"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:03414fb84203f90f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:03414fb84203f90f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.11279826464208242,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "n": 40,
+      "step": 13,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:40:frame:27d001b4547cce34",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:40:frame:27d001b4547cce34",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:40:frame:27d001b4547cce34",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:40:frame:27d001b4547cce34"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:f86b9fc61df50388",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:f86b9fc61df50388"
+            ],
+            "visits": 0
+          },
+          "margin": 0.11279826464208242,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "n": 43,
+      "step": 16,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:43:frame:6930558cd936d7e7",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:43:frame:6930558cd936d7e7",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:43:frame:6930558cd936d7e7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:43:frame:6930558cd936d7e7"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:3926954df3a92bb7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:3926954df3a92bb7"
+            ],
+            "visits": 0
+          },
+          "margin": 0.11279826464208242,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS08",
+      "level": 2,
+      "n": 48,
+      "step": 6,
+      "issued": "ACTION1",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:d2f1b13f5f912a6a",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:d2f1b13f5f912a6a",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION5",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:d2f1b13f5f912a6a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:d2f1b13f5f912a6a"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:312ad1609f11195f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:312ad1609f11195f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS11",
+      "level": 1,
+      "n": 17,
+      "step": 17,
+      "issued": "ACTION6:18,45",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:762abb68200a9cb5",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:762abb68200a9cb5",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:762abb68200a9cb5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:762abb68200a9cb5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:762abb68200a9cb5"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:26b0261c529f4fdf",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:328e0a343d5f57e6"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS12",
+      "level": 1,
+      "n": 8,
+      "step": 8,
+      "issued": "ACTION2",
+      "admitted": true,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:063963651e3325f5",
+      "credit8": false,
+      "projection": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:063963651e3325f5",
+        "action": "ACTION2",
+        "goals": 2,
+        "prefix": 58,
+        "cost": 75,
+        "remaining": 73,
+        "trials": [
+          {
+            "step": 0,
+            "score": 115,
+            "gain": 2,
+            "stopped": 36
+          },
+          {
+            "step": 52,
+            "score": 136,
+            "gain": 2,
+            "stopped": 55
+          }
+        ],
+        "useful": true
+      }
+    },
+    {
+      "game": "SS12",
+      "level": 1,
+      "n": 10,
+      "step": 10,
+      "issued": "ACTION2",
+      "admitted": true,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:c6dda2b666dbb240",
+      "credit8": false,
+      "projection": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:c6dda2b666dbb240",
+        "action": "ACTION2",
+        "goals": 2,
+        "prefix": 51,
+        "cost": 68,
+        "remaining": 71,
+        "trials": [
+          {
+            "step": 0,
+            "score": 102,
+            "gain": 2,
+            "stopped": 32
+          },
+          {
+            "step": 47,
+            "score": 121,
+            "gain": 2,
+            "stopped": 49
+          }
+        ],
+        "useful": true
+      }
+    },
+    {
+      "game": "SS12",
+      "level": 6,
+      "n": 307,
+      "step": 21,
+      "issued": "ACTION6:21,48",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:307:frame:22c961719e17ae6e",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:307:frame:22c961719e17ae6e",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION5",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:307:frame:22c961719e17ae6e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:307:frame:22c961719e17ae6e"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:306:frame:22c961719e17ae6e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:303:frame:2333bf87cff9c403"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 4
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS12",
+      "level": 6,
+      "n": 364,
+      "step": 78,
+      "issued": "ACTION6:6,39",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:364:frame:ea87c34aaede1a22",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:364:frame:ea87c34aaede1a22",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION5",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:364:frame:ea87c34aaede1a22",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:364:frame:ea87c34aaede1a22"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:361:frame:8348639590f6aff6",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:303:frame:2333bf87cff9c403"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 4
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS13",
+      "level": 2,
+      "n": 66,
+      "step": 17,
+      "issued": "ACTION5",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:a97836f179407476",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:a97836f179407476",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:a97836f179407476",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:a97836f179407476",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:a97836f179407476"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:0518e053da7cfff1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:55:frame:3715feae9fb1ec34"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 4
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS18",
+      "level": 2,
+      "n": 54,
+      "step": 13,
+      "issued": "ACTION5",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:cbae2cc1e49ba16a",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:cbae2cc1e49ba16a",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:cbae2cc1e49ba16a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:cbae2cc1e49ba16a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:cbae2cc1e49ba16a"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:2ddd9870b5a3bf1f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:2ddd9870b5a3bf1f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS19",
+      "level": 1,
+      "n": 66,
+      "step": 66,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:66:frame:e415bf3d7b2e8197",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:66:frame:e415bf3d7b2e8197",
+        "command": "ACTION1",
+        "vote": {
+          "original": {
+            "command": "ACTION5",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:66:frame:e415bf3d7b2e8197",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:66:frame:e415bf3d7b2e8197"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION1",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:51:frame:bf435d4e4454f8ea",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:02122b20cddbcdd1"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 4
+        },
+        "depth": 0,
+        "probe": "ACTION1",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS22",
+      "level": 1,
+      "n": 9,
+      "step": 9,
+      "issued": "ACTION3",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:e3e49101829b58af",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:e3e49101829b58af",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:e3e49101829b58af",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:e3e49101829b58af",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:e3e49101829b58af"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:003d607e8052353f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:003d607e8052353f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 1
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "SS24",
+      "level": 1,
+      "n": 13,
+      "step": 13,
+      "issued": "ACTION5",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:996582aa165ac07f",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:996582aa165ac07f",
+        "command": "ACTION5",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:996582aa165ac07f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:996582aa165ac07f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:996582aa165ac07f"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION5",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:ee72f1dea166407a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:ee72f1dea166407a"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14447592067988668,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 4
+        },
+        "depth": 0,
+        "probe": "ACTION5",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM6",
+      "level": 4,
+      "n": 123,
+      "step": 28,
+      "issued": "ACTION3",
+      "admitted": true,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:123:frame:621c8a489c48175f",
+      "credit8": false,
+      "lead": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:123:frame:621c8a489c48175f",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:123:frame:621c8a489c48175f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:123:frame:621c8a489c48175f"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:114:frame:99dfeba94a70630d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:104:frame:3c98e563a3a0cd67"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM6",
+      "level": 4,
+      "n": 125,
+      "step": 30,
+      "issued": "ACTION1",
+      "admitted": false,
+      "effect": "still",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:125:frame:fc2564326f5572dd",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:125:frame:fc2564326f5572dd",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:125:frame:fc2564326f5572dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:125:frame:fc2564326f5572dd"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:124:frame:fc2564326f5572dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:124:frame:fc2564326f5572dd"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM6",
+      "level": 4,
+      "n": 127,
+      "step": 32,
+      "issued": "ACTION3",
+      "admitted": false,
+      "effect": "still",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:fc2564326f5572dd",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:fc2564326f5572dd",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:fc2564326f5572dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:fc2564326f5572dd"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:124:frame:fc2564326f5572dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:124:frame:fc2564326f5572dd"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM6",
+      "level": 4,
+      "n": 128,
+      "step": 33,
+      "issued": "ACTION4",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:128:frame:fc2564326f5572dd",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:128:frame:fc2564326f5572dd",
+        "command": "ACTION4",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:fc2564326f5572dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:fc2564326f5572dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:125:frame:fc2564326f5572dd"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION4",
+            "question": "still/absent/challenge",
+            "conflict": true,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:121:frame:55c4c5b22aca9e0d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:4751ba7f81701f4a"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION4",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM6",
+      "level": 4,
+      "n": 131,
+      "step": 36,
+      "issued": "ACTION1",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:c67bc128c05866e0",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:c67bc128c05866e0",
+        "command": "ACTION4",
+        "vote": {
+          "original": {
+            "command": "ACTION3",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:c67bc128c05866e0",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:c67bc128c05866e0"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION4",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:129:frame:621c8a489c48175f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:129:frame:621c8a489c48175f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION4",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM6",
+      "level": 4,
+      "n": 149,
+      "step": 54,
+      "issued": "ACTION3",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:4ab65a0dfbfb7b9c",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:4ab65a0dfbfb7b9c",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:148:frame:4ab65a0dfbfb7b9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:148:frame:4ab65a0dfbfb7b9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:143:frame:c67bc128c05866e0"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:141:frame:621c8a489c48175f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:141:frame:621c8a489c48175f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM6",
+      "level": 4,
+      "n": 152,
+      "step": 57,
+      "issued": "ACTION5",
+      "admitted": true,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:152:frame:4ab65a0dfbfb7b9c",
+      "credit8": false,
+      "lead": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:152:frame:4ab65a0dfbfb7b9c",
+        "command": "ACTION5",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "change/challenge/challenge",
+            "conflict": true,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:152:frame:4ab65a0dfbfb7b9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:148:frame:4ab65a0dfbfb7b9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:148:frame:4ab65a0dfbfb7b9c"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION5",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:144:frame:4ab65a0dfbfb7b9c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:144:frame:4ab65a0dfbfb7b9c"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 1
+        },
+        "depth": 0,
+        "probe": "ACTION5",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM5",
+      "level": 3,
+      "n": 119,
+      "step": 15,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:119:frame:9ceaa4ee2a7eae82",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:119:frame:9ceaa4ee2a7eae82",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:119:frame:9ceaa4ee2a7eae82",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:119:frame:9ceaa4ee2a7eae82",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:119:frame:9ceaa4ee2a7eae82"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "still/absent/challenge",
+            "conflict": true,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:115:frame:97b7418c1e065493",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:109:frame:67194cb4cd5739cb"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 1
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM5",
+      "level": 3,
+      "n": 134,
+      "step": 30,
+      "issued": "ACTION6:46,45",
+      "admitted": false,
+      "effect": "still",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:134:frame:e22437ec169dc091",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:134:frame:e22437ec169dc091",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:134:frame:e22437ec169dc091",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:134:frame:e22437ec169dc091",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:134:frame:e22437ec169dc091"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:131:frame:a54a5f4e52dcdb38",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:131:frame:a54a5f4e52dcdb38"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 4
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM3",
+      "level": 4,
+      "n": 115,
+      "step": 6,
+      "issued": "ACTION4",
+      "admitted": true,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:90a3181526eb7cdc",
+      "credit8": false,
+      "lead": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:90a3181526eb7cdc",
+        "command": "ACTION4",
+        "vote": {
+          "original": {
+            "command": "ACTION3",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:90a3181526eb7cdc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:90a3181526eb7cdc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:90a3181526eb7cdc"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION4",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:113:frame:1a115deba9d0dc6f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:113:frame:1a115deba9d0dc6f"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION4",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIM3",
+      "level": 4,
+      "n": 136,
+      "step": 27,
+      "issued": "ACTION1",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:136:frame:4a72703b87bc4e50",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:136:frame:4a72703b87bc4e50",
+        "command": "ACTION1",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/challenge",
+            "conflict": true,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:135:frame:4a72703b87bc4e50",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:135:frame:4a72703b87bc4e50",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:129:frame:d5205feafcb4a55d"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION1",
+            "question": "still/absent/challenge",
+            "conflict": true,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:47b06b92d4a9a5be",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:122:frame:6048a4e5577a61eb"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION1",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIMS",
+      "level": 2,
+      "n": 59,
+      "step": 25,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:59:frame:5053fea5c5cf286f",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:59:frame:5053fea5c5cf286f",
+        "command": "ACTION1",
+        "vote": {
+          "original": {
+            "command": "ACTION3",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:59:frame:5053fea5c5cf286f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:59:frame:5053fea5c5cf286f"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION1",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:5053fea5c5cf286f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:57:frame:847b2d82bbbd6056"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION1",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "DIMS",
+      "level": 2,
+      "n": 61,
+      "step": 27,
+      "issued": "ACTION5",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:b6e9ee19371d22bd",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:b6e9ee19371d22bd",
+        "command": "ACTION1",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/challenge",
+            "conflict": true,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:b6e9ee19371d22bd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:b6e9ee19371d22bd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:39:frame:426e6314e648e743"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION1",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:5053fea5c5cf286f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:49:frame:c2470962f0747db4"
+            ],
+            "visits": 0
+          },
+          "margin": 0.14168937329700274,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION1",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "HDL3",
+      "level": 4,
+      "n": 184,
+      "step": 54,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:184:frame:1fe293172811299b",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:184:frame:1fe293172811299b",
+        "command": "ACTION2",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "still/support/challenge",
+            "conflict": true,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:183:frame:1fe293172811299b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:183:frame:1fe293172811299b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:141a07972b35459b"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION2",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:179:frame:b994a360e2f5134a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:179:frame:b994a360e2f5134a"
+            ],
+            "visits": 0
+          },
+          "margin": 0.12903225806451613,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION2",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "HDL3",
+      "level": 4,
+      "n": 190,
+      "step": 60,
+      "issued": "ACTION4",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9c61402bba494690",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9c61402bba494690",
+        "command": "ACTION4",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/challenge",
+            "conflict": true,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:9c61402bba494690",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:9c61402bba494690",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:178:frame:1fb89b8a4430a86e"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION4",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:187:frame:9c61402bba494690",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:168:frame:b0a295b88ead9453"
+            ],
+            "visits": 0
+          },
+          "margin": 0.12903225806451613,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 2
+        },
+        "depth": 0,
+        "probe": "ACTION4",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "HDL3",
+      "level": 4,
+      "n": 192,
+      "step": 62,
+      "issued": "ACTION3",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:192:frame:9c61402bba494690",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:192:frame:9c61402bba494690",
+        "command": "ACTION5",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/challenge",
+            "conflict": true,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:9c61402bba494690",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:9c61402bba494690",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:175:frame:1fe293172811299b"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION5",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:169:frame:ea0333251b201d71",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:157:frame:a0c995d5adcaaa70"
+            ],
+            "visits": 0
+          },
+          "margin": 0.12903225806451613,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 1
+        },
+        "depth": 0,
+        "probe": "ACTION5",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "HDL3",
+      "level": 4,
+      "n": 196,
+      "step": 66,
+      "issued": "ACTION2",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:196:frame:1fe293172811299b",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:196:frame:1fe293172811299b",
+        "command": "ACTION5",
+        "vote": {
+          "original": {
+            "command": "ACTION4",
+            "question": "change/challenge/challenge",
+            "conflict": true,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:196:frame:1fe293172811299b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:183:frame:1fe293172811299b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:183:frame:1fe293172811299b"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION5",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:169:frame:ea0333251b201d71",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:169:frame:ea0333251b201d71"
+            ],
+            "visits": 0
+          },
+          "margin": 0.12903225806451613,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 1
+        },
+        "depth": 0,
+        "probe": "ACTION5",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "HDLE",
+      "level": 3,
+      "n": 158,
+      "step": 20,
+      "issued": "ACTION6:49,43",
+      "admitted": false,
+      "effect": "change",
+      "matched": true,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:158:frame:72a587718f23d998",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:158:frame:72a587718f23d998",
+        "command": "ACTION4",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/support",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:158:frame:72a587718f23d998",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:158:frame:72a587718f23d998",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:158:frame:72a587718f23d998"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION4",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:156:frame:a2e4197cfea0c307",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:155:frame:6346bfe1889d09ae"
+            ],
+            "visits": 0
+          },
+          "margin": 0.12903225806451613,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 1
+        },
+        "depth": 0,
+        "probe": "ACTION4",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "HDLE",
+      "level": 6,
+      "n": 419,
+      "step": 15,
+      "issued": "ACTION5",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:419:frame:f7f3c76d9ff0db28",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:419:frame:f7f3c76d9ff0db28",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION1",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:419:frame:f7f3c76d9ff0db28",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:419:frame:f7f3c76d9ff0db28"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:416:frame:6d8a80271d8cd97c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:414:frame:c6e55cc5988a30de"
+            ],
+            "visits": 0
+          },
+          "margin": 0.12903225806451613,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "HDLE",
+      "level": 6,
+      "n": 421,
+      "step": 17,
+      "issued": "ACTION3",
+      "admitted": true,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:421:frame:242506a07c828d2b",
+      "credit8": false,
+      "lead": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:421:frame:242506a07c828d2b",
+        "command": "ACTION3",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:421:frame:242506a07c828d2b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:421:frame:242506a07c828d2b"
+            ],
+            "visits": 1
+          },
+          "proposed": {
+            "command": "ACTION3",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:416:frame:6d8a80271d8cd97c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:416:frame:6d8a80271d8cd97c"
+            ],
+            "visits": 0
+          },
+          "margin": 0.12903225806451613,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION3",
+        "strategy": "contrast"
+      }
+    },
+    {
+      "game": "HDLE",
+      "level": 6,
+      "n": 428,
+      "step": 24,
+      "issued": "ACTION5",
+      "admitted": false,
+      "effect": "change",
+      "matched": null,
+      "ticket": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:428:frame:242506a07c828d2b",
+      "credit8": false,
+      "screened": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:428:frame:242506a07c828d2b",
+        "command": "ACTION4",
+        "vote": {
+          "original": {
+            "command": "ACTION2",
+            "question": "still/support/absent",
+            "conflict": false,
+            "prediction": "still",
+            "cell": 2,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:428:frame:242506a07c828d2b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:428:frame:242506a07c828d2b"
+            ],
+            "visits": 2
+          },
+          "proposed": {
+            "command": "ACTION4",
+            "question": "change/absent/support",
+            "conflict": false,
+            "prediction": "change",
+            "cell": 1,
+            "evidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:427:frame:242506a07c828d2b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:427:frame:242506a07c828d2b"
+            ],
+            "visits": 0
+          },
+          "margin": 0.12903225806451613,
+          "horizon": 8,
+          "experiment": true,
+          "alternatives": 3
+        },
+        "depth": 0,
+        "probe": "ACTION4",
+        "strategy": "contrast"
+      }
+    }
+  ]
+}

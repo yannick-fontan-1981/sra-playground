@@ -1,0 +1,37 @@
+{
+  "repeated": 137,
+  "data": [
+    {
+      "game": "FITE",
+      "firstChange": 39,
+      "withVote": 2,
+      "noVote": 2,
+      "stepsWith": [
+        24,
+        16,
+        7
+      ],
+      "stepsWithout": [
+        24,
+        15,
+        7
+      ]
+    },
+    {
+      "game": "AS66",
+      "firstChange": 12,
+      "withVote": 2,
+      "noVote": 2,
+      "stepsWith": [
+        26,
+        59,
+        80
+      ],
+      "stepsWithout": [
+        25,
+        31,
+        80
+      ]
+    }
+  ]
+}
