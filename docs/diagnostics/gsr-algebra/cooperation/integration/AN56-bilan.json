@@ -1,0 +1,242 @@
+{
+  "campaigns": [
+    {
+      "id": "AN26",
+      "base": 105,
+      "local": 107,
+      "active": 110,
+      "comparedToPrevious": [
+        "DIM6/1",
+        "DIM6/2",
+        "DIM6/3",
+        "DIM5/1",
+        "DIM2/2"
+      ],
+      "lost": [],
+      "activeVsLocal": 3,
+      "trials": 411,
+      "wall": 280,
+      "peak": 20,
+      "cumulative": 3916,
+      "operations": 20,
+      "authority": 0,
+      "source": "65bca598a5be499fe75267ac3943e80d0c54647b",
+      "run": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50728028523"
+    },
+    {
+      "id": "AN40",
+      "base": 105,
+      "local": 111,
+      "active": 111,
+      "comparedToPrevious": [
+        "M0R0/2"
+      ],
+      "lost": [],
+      "activeVsLocal": 0,
+      "trials": 411,
+      "wall": 260,
+      "peak": 20,
+      "cumulative": 3921,
+      "operations": 20,
+      "authority": 0,
+      "source": "f2a8ff178db97f36fc3e3a0307202aeb7be59cae",
+      "run": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50729131630"
+    },
+    {
+      "id": "AN51",
+      "base": 105,
+      "local": 123,
+      "active": 123,
+      "comparedToPrevious": [
+        "LOGI/1",
+        "LOGI/2",
+        "LOGI/3",
+        "LOGI/4",
+        "LOGI/5",
+        "LOGI/6",
+        "COMB/1",
+        "COMB/2",
+        "COMB/3",
+        "COMB/4",
+        "COMB/5",
+        "COMB/6"
+      ],
+      "lost": [],
+      "activeVsLocal": 0,
+      "trials": 411,
+      "wall": 268,
+      "peak": 20,
+      "cumulative": 3895,
+      "operations": 21,
+      "authority": 0,
+      "source": "95d502d774f8847a35e4a5374c00e030775e4228",
+      "run": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50729958391"
+    },
+    {
+      "id": "AN56",
+      "base": 105,
+      "local": 119,
+      "active": 123,
+      "other": 123,
+      "comparedToPrevious": [],
+      "lost": [],
+      "activeVsLocal": 4,
+      "trials": 548,
+      "wall": 332,
+      "peak": 20,
+      "cumulative": 5254,
+      "operations": 21,
+      "authority": 0,
+      "source": "f62bebe9c931fb30ff82a462c62ad128645c3d82",
+      "run": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50730496819"
+    }
+  ],
+  "totals": {
+    "runs": 1781,
+    "jobs": 312,
+    "peak": 20,
+    "wallSum": 1140,
+    "runnerSeconds": 16986
+  },
+  "audit": {
+    "counts": {
+      "only-exploration": 83,
+      "returns-to-exploration": 26,
+      "won": 123,
+      "refuted": 15
+    },
+    "library": 57,
+    "selected": 21,
+    "unselected": 422,
+    "terminal": 18,
+    "pairedStops": 100
+  },
+  "newSinceAN8": [
+    "M0R0/2",
+    "LOGI/1",
+    "LOGI/2",
+    "LOGI/3",
+    "LOGI/4",
+    "LOGI/5",
+    "LOGI/6",
+    "COMB/1",
+    "COMB/2",
+    "COMB/3",
+    "COMB/4",
+    "COMB/5",
+    "COMB/6",
+    "DIM6/1",
+    "DIM6/2",
+    "DIM6/3",
+    "DIM5/1",
+    "DIM2/2"
+  ],
+  "newVsTeacher": [
+    "SS14/1"
+  ],
+  "teacherRemaining": 651,
+  "byMethod": {
+    "repair": 3,
+    "toggle": 10,
+    "factors": 128,
+    "model": 264,
+    "rear": 6
+  },
+  "causalMarks": {
+    "C14": 270,
+    "C21": 267,
+    "C28": 267,
+    "C10": 185,
+    "C27": 185
+  },
+  "choices": 0,
+  "directRear": {
+    "confirmed": 2
+  },
+  "directAN8": {
+    "confirmed": 9
+  },
+  "ties": 38,
+  "changed": 23,
+  "identicalOriginsWonDifferently": [
+    "SKBN/2",
+    "SKBN/3",
+    "SKBN/4",
+    "SKBN/5",
+    "SKBN/6",
+    "COMB/1"
+  ],
+  "secondaryOnly": [],
+  "differentLocal": [
+    "SKBN",
+    "LOGI",
+    "PORT",
+    "COMB"
+  ],
+  "calls": {
+    "exact/ratio": 274,
+    "inference/fact": 22717,
+    "relations/row": 37305,
+    "terms/fields": 47509,
+    "terms/scalar": 131671,
+    "inference/unique": 49732,
+    "analogy/abstractEpisode": 3508,
+    "analogy/relationalMemory": 139,
+    "inference/quantify": 3217,
+    "analogy/probeByAnalogy": 262,
+    "relations/checkBudget": 1856,
+    "inference/witnesses": 498,
+    "inference/validate": 498,
+    "inference/variables": 2880,
+    "inference/subset": 512,
+    "inference/bounded": 498,
+    "inference/database": 498,
+    "inference/signature": 5494,
+    "inference/matches": 498,
+    "terms/bind": 3665,
+    "terms/variableName": 9773,
+    "terms/instantiate": 318,
+    "analogy/combine": 262,
+    "inference/truth": 262,
+    "causal-contribution/jointObjective": 274,
+    "causal-contribution/agenda": 274,
+    "coherence-operations/coherenceOperations": 274,
+    "relations/join": 822,
+    "relations/groupBy": 1644,
+    "relations/distinct": 2466,
+    "relations/columns": 5959,
+    "causal-contribution/contributions": 274
+  },
+  "modules": [
+    "exact",
+    "inference",
+    "relations",
+    "terms",
+    "analogy",
+    "causal-contribution",
+    "coherence-operations"
+  ],
+  "selected": [
+    "C01",
+    "H08",
+    "K04",
+    "L08",
+    "O06",
+    "R03",
+    "R04",
+    "AA06",
+    "H01",
+    "P04",
+    "P08",
+    "Q04",
+    "R02",
+    "S06",
+    "AA05",
+    "F02",
+    "J01",
+    "T02",
+    "S03",
+    "E04",
+    "P03"
+  ]
+}

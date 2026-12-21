@@ -38,16 +38,42 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { load as read } from './i1-review.mjs';
 import catalog from './catalog.json' with { type: 'json' };
-import report from './AN8.json' with { type: 'json' };
+
 import { measureJointTransport, exactJointPath } from '../../../../../src/logos-engine/v6-joint-transport.ts';
-const [dir, code] = process.argv.slice(2);
+// Reproduce the campaign's per-game seed in the dispatcher only.
+import { registerHooks } from 'node:module';
+let seed;
+registerHooks({
+  load(url, context, next) {
+    const result = next(url, context);
+    if (url.includes('/src/games/') && url.endsWith('/backend.ts'))
+      result.source = String(result.source).replace(
+        'const seed = crypto.getRandomValues(new Uint32Array(1))[0]!;',
+        'const seed = ' + seed + ';',
+      );
+    return result;
+  },
+});
+crypto.randomUUID = () => '98d555fa-6cf9-42fc-b483-9225bfc834d9';
+const [dir, code, id = 'AN8', ...arms] = process.argv.slice(2);
+assert(/^AN\d+$/.test(id));
+const report = (await import('./' + id + '.json', { with: { type: 'json' } })).default;
+assert(catalog.some((x) => x.code === code));
+seed = parseInt(
+  createHash('sha256')
+    .update('I1/' + code)
+    .digest('hex')
+    .slice(0, 8),
+  16,
+);
+
 const files = fs.readdirSync(dir, { recursive: true });
 const hash = (b) =>
   createHash('sha256')
     .update(JSON.stringify([b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds]))
     .digest('hex');
-for (const arm of ['observe', 'active']) {
-  const file = files.find((f) => f.endsWith(code + '.' + arm + '.json'));
+for (const arm of arms.length ? arms : ['observe', 'active']) {
+  const file = files.find((f) => f.split(/[\\/]/).pop() === code + '.' + arm + '.json');
   const { events, r } = read(
     resolve(dir, file.slice(0, -5)),
     catalog.find((x) => x.code === code),
