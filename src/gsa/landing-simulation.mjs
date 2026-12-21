@@ -17,18 +17,21 @@ export function simulateRoute({start, key, goal, actions, step, budget=4096}) {
 
 const id = p=>p.join(',');
 const same = (p,q)=>id(p)===id(q);
-export function projectLandings({anchor,goal,sites,lit,offset}) {
+export function projectLandings({anchor,goal,sites,lit,offset,allows=()=>true}) {
   const distinct = new Map([anchor,...sites,...lit,goal].map(p=>[id(p),p]));
   const successors = p=>[...distinct.values()].filter(q=>{
     const dx=Math.abs(q[0]-p[0]), dy=Math.abs(q[1]-p[1]);
-    return Math.min(dx,dy)===offset[0] && Math.max(dx,dy)===offset[1];
+    return Math.min(dx,dy)===offset[0] && Math.max(dx,dy)===offset[1] &&
+      allows('depart',p,q) && allows('cross',p,q) && allows('land',p,q);
   });
   // Re-entering the starting cell after a jump is a simulated state.
-  const choices=lit.map(site=>{
+  const choices=lit.filter(site=>allows('depart',anchor,site) && allows('cross',anchor,site) &&
+    allows('land',anchor,site)).map(site=>{
     const tail=simulateRoute({start:site,key:id,goal:p=>same(p,goal),
       actions:successors,step:(_,p)=>p});
     return {site,predictedSites:same(site,goal)?null:successors(site),
-      status:tail.status,path:tail.path && [site,...tail.path]};
+      distanceSquared:(site[0]-goal[0])**2+(site[1]-goal[1])**2,
+      cost:tail.path && 1+tail.path.length,status:tail.status,path:tail.path && [site,...tail.path]};
   });
   const best=choices.filter(c=>c.path).sort((a,b)=>a.path.length-b.path.length)[0];
   const route=best ? {status:'projected',path:best.path} :

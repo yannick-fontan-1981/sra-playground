@@ -47,6 +47,16 @@ La commande guidée fournit `hidSimulation` avec le chemin hypothétique et les 
 
 Origine de la proposition et de la validation humaine dans la revue du premier geste de CAVA, avec la fiche de raisonnement, sections 3 et 3.2. Les tests contrôlent la palette inversée, l’ambiguïté, les témoins manquants et les deux premiers plateaux. Ils ne constituent pas une épreuve de transfert sur un jeu indépendant.
 
+### Distance, contraintes et bilan de fin de niveau
+
+- **Distance fonctionnelle.** Garder la distance géométrique au carré séparée du nombre de gestes du meilleur trajet simulé pour chaque premier choix. À coûts unitaires, privilégier le trajet complet le plus court sous les hypothèses courantes. Pour des coûts variables, la longueur seule ne suffit plus.
+- **Portée des obstacles.** L’admission d’une étape distingue départ, franchissement et arrivée. Le modèle de saut n’infère pas une interdiction de survol à partir d’une impossibilité d’atterrir. Le paramètre `allows(operation, départ, arrivée)` permet de tester ces restrictions séparément. Ce sont des hypothèses à confronter aux observations.
+- **Cible éclairée.** Un cadre complet de même couleur et de même emprise que les autres invitations peut entourer un symbole centré. Conserver alors les deux rôles candidats, destination possible du clic et but du trajet. Le cas de CAVA L1 a motivé cette correction rétrospective. Il ne mesure donc pas un transfert indépendant.
+
+Sur demande explicite de bilan du niveau, consigner la demande humaine puis utiliser `retrospect` avec l’identifiant courant, le numéro de la demande dans `request` et `exposeLevelEnd:true`. Le lecteur vérifie les empreintes et le gain d’un crédit. Il conserve la commande finale, le but projeté, la dernière image différente du retour stable en cas de transition, le compteur avant et après et le niveau atteint. Une image distincte peut être une animation de transition. Vérifier visuellement son contenu avant de lui attribuer une arrivée. Si cette image manque, signaler la limite. Le crédit vaut pour la réussite du niveau, pas pour chaque hypothèse intermédiaire.
+
+Le bilan marque la fin du niveau comme vue et les étapes sautées comme exposées. Il ne fabrique pas de réponses et n’affiche pas le plateau du niveau suivant. Ne pas confondre la réussite de la trace historique avec une victoire du modèle HID.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

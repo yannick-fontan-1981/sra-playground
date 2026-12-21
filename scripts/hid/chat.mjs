@@ -5,6 +5,13 @@ import { openDialogue } from './dialogue.mjs';
 import { geometry, projection, reviewTransition } from './geometry.mjs';
 
 export function diagram(view, boxes = [], simulate = false) {
+  if (view.summary && view.terminal) {
+    const panel=(board,x,title)=>diagram({id:view.id,before:board})
+      .replace('width="740"','x="'+x+'" width="740"').replace('Avant le geste',title);
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1496" height="788" viewBox="0 0 1496 788">'+
+      panel(view.before,0,'Avant le clic')+panel(view.terminal,756,
+        view.summary.distinctImage ? 'Image '+view.summary.distinctImage+' / '+view.summary.images : 'Retour final')+'</svg>';
+  }
   const board = view.after ?? view.before ?? view;
   const {frame, palette} = board;
   const [code, level, step] = view.id.split('/');
@@ -63,7 +70,7 @@ if (import.meta.main) {
   const sharp = target?.endsWith('.png') && createRequire(import.meta.url)('sharp');
   const view = openDialogue(HID_CAPTURE,HID_JOURNAL)(input);
   // Keep new teaching hypotheses separate from the frozen AN228c packet.
-  if (view.before && !view.free && !view.after) {
+  if (view.before && !view.free && !view.after && !view.summary) {
     const tick=Number(view.before.ticket.split('/')[1]);
     view.hidHypotheses = geometry(view.before.frame,tick);
     view.hidSimulation = projection(view.before.frame,tick);
@@ -75,6 +82,7 @@ if (import.meta.main) {
     view.hidIndirect = review.indirect;
   }
   if (target && (view.before || view.after || view.frame)) {
+    assert(!view.summary || view.terminal,'Aucune image distincte avant la transition');
     const svg = diagram(view,input.boxes,input.simulate === true);
     if (sharp) await sharp(Buffer.from(svg)).png().toFile(target);
     else writeFileSync(target,svg);

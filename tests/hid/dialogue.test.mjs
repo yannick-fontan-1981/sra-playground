@@ -7,7 +7,7 @@ import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample } from '../../scripts/hid/episode.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
-import { assessRedistribution, forecastRecord, resourceScenario, simulateRoute } from '../../src/gsa/landing-simulation.mjs';
+import { assessRedistribution, forecastRecord, resourceScenario, simulateRoute, projectLandings } from '../../src/gsa/landing-simulation.mjs';
 import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
 import { ontology } from '../../src/gsa/ontology.mjs';
 
@@ -160,6 +160,43 @@ test('a contradiction survives later support and an unrelated indicator cannot e
   assert.equal(resourceScenario(trials,3).conditional,'shortfall');
   assert.equal(resourceScenario(trials,1).conditional,'uncertain');
   assert.equal(resourceScenario(trials.slice(0,2),2),null);
+});
+
+test('an endpoint restriction does not by itself forbid overflight',()=>{
+  const scene={anchor:[0,0],goal:[4,0],sites:[[1,0],[2,0]],lit:[[2,0]],offset:[0,2]};
+  const plan=projectLandings({...scene,allows:(op,a,b)=>op!=='land' || b[0]!==1});
+  assert.equal(plan.choices[0].cost,2);
+  assert.equal(plan.choices[0].distanceSquared,4);
+  assert.equal(projectLandings({...scene,allows:(op,a)=>op!=='cross' || a[0]!==2}).route.status,'no-route-in-model');
+});
+
+test('retrospection separates the last distinct frame, the credited action and the next level',{skip:!root},t=>{
+  const id='CAVA/1/4';
+  const {start}=session(t);
+  const turn=start();
+  turn({op:'show',id});
+  const request={op:'retrospect',id,exposeLevelEnd:true};
+  assert.throws(()=>turn(request));
+  const answer=turn({op:'note',id,text:'Bilan du niveau'});
+  assert.throws(()=>turn({...request,request:answer.seq,exposeLevelEnd:false}));
+  const report=turn({...request,request:answer.seq});
+  assert.equal(report.id,'CAVA/1/7');
+  assert.deepEqual(report.summary.credits,[0,1]);
+  assert.equal(report.summary.nextLevel,2);
+  assert.equal(report.summary.distinctImage,13);
+  assert.equal(report.summary.images,14);
+  assert.equal(report.summary.clickedTarget,true);
+  assert.equal(report.summary.simulatedCost,1);
+  assert(!report.after);
+  assert.match(diagram(report),/Image 13 \/ 14/);
+  const resume=start();
+  assert.equal(resume({op:'resume'}).exposed,true);
+  const previous=resume({op:'previous'});
+  assert.equal(previous.exposed,true);
+  assert.deepEqual(resume({op:'history'}),[]);
+  const check=reviewTransition(previous.before,report.before);
+  assert.equal(check.redistribution.status,'supported');
+  assert.equal(check.redistribution.observed.length,3);
 });
 
 test('a changed switch can require revisiting the same location',()=>{

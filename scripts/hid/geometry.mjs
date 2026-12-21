@@ -6,6 +6,19 @@ import { projectLandings, assessRedistribution, forecastRecord, resourceScenario
 const point = ({bbox:[l,t,r,b]}) => [Math.ceil((l+r)/2),Math.ceil((t+b)/2)];
 const samePoint = (a,b) => a[0]===b[0] && a[1]===b[1];
 const extent = ({bbox:[l,t,r,b]}) => [r-l+1,b-t+1].join('/');
+function inset(p,parts) {
+  const [l,t,r,b]=p.bbox;
+  return !p.rectangular && parts.some(({bbox:[x,y,u,v]})=>
+    x>l && y>t && u<r && v<b && x+u===l+r && y+v===t+b);
+}
+// A marked site may carry a centered symbol. Require the same outer
+// dimensions, a complete rim and the same ink as other invitations.
+function invitation(p,parts) {
+  if (p.rectangular) return true;
+  if (!inset(p,parts)) return false;
+  const [l,t,r,b]=p.bbox;
+  return p.mask.filter(([x,y])=>!x || !y || x===r-l || y===b-t).length===2*(r-l+b-t);
+}
 
 // Candidate grid sites are groups of solid components of like size and ink.
 // Inset components of the same extent provide possible anchors. No label,
@@ -16,8 +29,8 @@ export function geometry(rows,tick) {
   for (const [size,peers] of Map.groupBy(parts,extent)) {
     const anchors = peers.filter(p=>!p.rectangular).map(p=>({id:p.id,point:point(p)}));
     if (!anchors.length) continue;
-    const groups = Array.from(Map.groupBy(peers.filter(p=>p.rectangular),p=>p.color).values(),
-      group=>group.map(p=>({id:p.id,point:point(p)})));
+    const groups = [...Map.groupBy(peers.filter(p=>invitation(p,parts)),p=>p.color).values()]
+      .filter(group=>group.some(p=>p.rectangular)).map(group=>group.map(p=>({id:'site/'+p.id,point:point(p)})));
     const graph = landingGraph({frame:digest(JSON.stringify(rows)),tick,anchors,groups});
     for (const h of graph.models) {
       const position = role=>graph.nodes.get(h.bindings[role]).properties.point;
@@ -37,10 +50,7 @@ export function projection(rows,tick) {
   const parts=geometricComponents(rows);
   const peers=parts.filter(p=>extent(p)===size);
   const actor=peers.find(p=>samePoint(point(p),anchor));
-  const goals=peers.filter(p=>!p.rectangular && p!==actor && parts.some(q=>{
-    const [l,t,r,b]=p.bbox,[x,y,u,v]=q.bbox;
-    return x>l && y>t && u<r && v<b && x+u===l+r && y+v===t+b;
-  }));
+  const goals=peers.filter(p=>p!==actor && inset(p,parts));
   if (goals.length!==1) return;
   const sites=peers.filter(p=>p.rectangular && p.color===actor.color).map(point);
   return projectLandings({anchor,goal:point(goals[0]),sites,lit:candidates.map(h=>h.site),offset});
@@ -117,7 +127,8 @@ export function reviewTransition(before,after) {
   // Unexpected sites must not be discarded by a geometric match.
   const mark=motion && geometricComponents(before.frame).find(p=>p.rectangular &&
     samePoint(point(p),motion.destination));
-  const sites=mark ? geometricComponents(after.frame).filter(p=>p.rectangular &&
+  const final=geometricComponents(after.frame);
+  const sites=mark ? final.filter(p=>invitation(p,final) &&
     p.color===mark.color && extent(p)===extent(mark)).map(point) : [];
   const local=plan && motion?.observedOffset ? [plan.anchor,motion.destination,
     ...plan.choices.map(c=>c.site),...sites] : [];

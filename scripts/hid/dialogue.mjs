@@ -4,7 +4,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
-import { reviewPrefix } from './geometry.mjs';
+import { reviewPrefix, projection } from './geometry.mjs';
 
 export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
   const index = JSON.parse(readFileSync(join(root, 'verified.json')));
@@ -27,13 +27,13 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
   const pathOf = id => paths.get(id.split('/')[0]);
   function apply(e) {
     assert(e.source === source && e.before === index.projections[e.id].before);
-    if (e.type === 'show') {
+    if (e.type === 'show' || e.type==='retrospect') {
       const path = pathOf(e.id);
       for (const prior of path.slice(0, path.indexOf(e.id))) exposed.add(prior);
       seen.add(e.id);
       if (!e.free) read.add(e.id);
     }
-    if (e.type === 'reveal') {
+    if (e.type === 'reveal' || e.type==='retrospect') {
       exposed.add(e.id);
       revealed.add(e.id);
     }
@@ -133,6 +133,35 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       return {id,seq,exposed:exposed.has(id)};
     }
     if (op === 'history') return events.filter(e=>e.id===id && (e.text || e.type==='oracle'));
+    // Explicit request to review the end of this level only. No synthetic replies
+    // for skipped steps. The next level's board is never returned here.
+    if (op==='retrospect') {
+      assert(input.id===current && input.exposeLevelEnd===true);
+      const request=events.find(e=>e.id===id && e.seq===input.request && e.author==='Yannick');
+      assert(request,'Demande humaine de bilan requise');
+      const path=pathOf(id);
+      const last=path.findLast(k=>k.startsWith(id.split('/').slice(0,2).join('/')+'/'));
+      const before=packet(last,'before'), after=packet(last,'after');
+      const previous=path.indexOf(last);
+      const baseline=previous ? packet(path[previous-1],'after').levelsCompleted : 0;
+      assert(after.levelsCompleted===baseline+1 && after.outcome==='credit','Crédit absent');
+      const frames=after.frames ?? [];
+      const stable=JSON.stringify(after.frame);
+      const end=after.level!==before.level ?
+        frames.findLastIndex(f=>JSON.stringify(f)!==stable) : -1;
+      const witness=after.level===before.level ? after.frame : frames[end];
+      const plan=projection(before.frame,before.step);
+      const target=plan?.goal;
+      const summary={request:request.seq,after:index.projections[last].after,
+        command:before.command,outcome:after.outcome,target,
+        clickedTarget:target ? before.command==='ACTION6:'+target.join(',') : null,
+        simulatedCost:plan?.route.path?.length,
+        witnessDigest:witness && digest(JSON.stringify(witness)),
+        credits:[baseline,after.levelsCompleted],nextLevel:after.level,state:after.state,
+        images:frames.length,distinctImage:end<0?null:end+1};
+      record(last,op,summary);
+      return {id:last,before,summary,terminal:witness && {frame:witness,palette:before.palette}};
+    }
     const before = packet(id,'before');
     if (op === 'reveal' || op === 'frame') {
       assert(input.id === current);
