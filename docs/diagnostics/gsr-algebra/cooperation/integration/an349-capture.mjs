@@ -20,7 +20,8 @@ registerHooks({
     return source;
   },
 });
-const policy = read('AN349.json');
+const campaign = process.argv.includes('--an397') ? 'AN397' : 'AN349';
+const policy = read(campaign + '.json');
 const archive = [];
 const pack = (b) => [b.frame, b.level, b.levelsCompleted, b.state, b.availableActionIds];
 for (const { code, fold, split } of read('AN313.json').games) {
@@ -53,10 +54,10 @@ for (const { code, fold, split } of read('AN313.json').games) {
   archive.push({ code, fold, split, frames, commands });
 }
 const body = JSON.stringify(archive);
-const receipt = file('AN349-fresh.gz');
+const receipt = file(campaign + '-fresh.gz');
 if (process.argv.includes('--write')) writeFileSync(receipt, gzipSync(body), { flag: 'wx' });
 assert.equal(hash(gunzipSync(readFileSync(receipt)).toString()), hash(body));
-publish('AN349-fresh.json', {
+publish(campaign + '-fresh.json', {
   sha: hash(body),
   games: archive.map((g) => ({ code: g.code, actions: g.commands.length, digest: hash(g) })),
 });
