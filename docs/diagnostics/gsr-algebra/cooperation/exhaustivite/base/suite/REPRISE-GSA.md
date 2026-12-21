@@ -1,5 +1,7 @@
 # Reprendre GSA après B271
 
+**[Chantier AN289–312](../../../integration/AN289-312-PLAN.md)** · Huit étapes planifiées pour construire et tester un modèle du monde à partir des perceptions. [Premier prompt](../../../integration/AN289-312-PLAN.md#premier-prompt).
+
 **[Première passe AN217–288](../../../integration/AN288-PREMIERE-PASSE.md)** · 14 familles testées sur des observations structurées. Prochaine priorité, extraire les liens et les contre-exemples des perceptions. La relecture des 137 jeux conduit à conserver la cohérence seule comme témoin.
 
 **[Consolidation AN228c](../../../integration/AN228c-RAPPORT.md)** · GSA autonome atteint 147/923 sur les 137 jeux. Le détour par deux marques gagne CAVA L2.

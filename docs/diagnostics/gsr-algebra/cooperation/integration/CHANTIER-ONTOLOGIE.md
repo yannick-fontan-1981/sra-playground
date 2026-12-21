@@ -1,5 +1,7 @@
 # GSA · Feuille de route AN217–AN288
 
+**[Chantier AN289–312](AN289-312-PLAN.md)** · Huit étapes planifiées pour construire et tester un modèle du monde à partir des perceptions. [Premier prompt](AN289-312-PLAN.md#premier-prompt).
+
 **La priorité est de construire une ontologie du monde que la perception puisse interroger.** Les [lots AN217–228 ont été exécutés](AN228-RAPPORT.md). La qualification des 137 jeux est complète. L’identité, les indicateurs et l’effet des détours restent partiels. La [consolidation AN228c](AN228c-RAPPORT.md) valide un détour utile et sert de témoin pour la première passe transversale. Cette feuille de route remplace la proposition de suite du [bilan AN216](AN216-RAPPORT.md#réévaluation-avant-an217). Les premiers tests de transfert sont hors ligne.
 
 **Priorité révisée.** La [première passe des 72 lots](AN288-PREMIERE-PASSE.md) distingue les mécanismes testés, les prototypes et les points ouverts. Priorité à la liaison entre perceptions et modèles de sens. Évaluer ce que chaque modèle explique, prévoit et permet de remettre en cause, y compris hors grille. Garder les 137 jeux comme contrôle.
@@ -132,4 +134,4 @@ Pour chaque famille, exiger une fiche réutilisable, un exemple positif, un cas 
 
 ## Prompt de reprise
 
-> Reprends sur `feat/gsa-world-models` à la dernière tête vérifiée. Lis les AGENTS.md, [la première passe](AN288-PREMIERE-PASSE.md) et [AN228c](AN228c-RAPPORT.md). Privilégie la modélisation du monde. Relie les mesures du graphe aux perceptions, commence par distinguer partie solidaire, contenu transporté et voisin indépendant. Prévois les conséquences d’une séparation suivie d’un nouveau mouvement. Vérifie la révision des dépendances et l’abstention si l’identité est ambiguë. Mesure le transfert à familles exclues. Conserve AN228c comme témoin des 137 jeux et compare à la cohérence seule avant toute activation, sans règle par jeu, décision SIC, fusion sur main ni déploiement.
+[Reprendre avec AN289–291](AN289-312-PLAN.md#premier-prompt).
