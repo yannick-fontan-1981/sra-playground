@@ -1,0 +1,79 @@
+[
+  {
+    "code": "DIMS",
+    "omit": "roles",
+    "firstDifference": 1,
+    "won": 1,
+    "without": 0,
+    "commonActions": 0,
+    "commonActionsWithout": 0,
+    "reason": "level_action_budget",
+    "ms": 1598
+  },
+  {
+    "code": "LP85",
+    "omit": "cycles",
+    "firstDifference": 1,
+    "won": 3,
+    "without": 0,
+    "commonActions": 0,
+    "commonActionsWithout": 0,
+    "reason": "level_action_budget",
+    "ms": 336
+  },
+  {
+    "code": "M0R0",
+    "omit": "coupling",
+    "firstDifference": 2,
+    "won": 1,
+    "without": 0,
+    "commonActions": 0,
+    "commonActionsWithout": 0,
+    "reason": "level_action_budget",
+    "ms": 651
+  },
+  {
+    "code": "RLAI",
+    "omit": "split",
+    "firstDifference": 3,
+    "won": 6,
+    "without": 1,
+    "commonActions": 2,
+    "commonActionsWithout": 2,
+    "reason": "level_action_budget",
+    "ms": 1606
+  },
+  {
+    "code": "RSRV",
+    "omit": "split",
+    "firstDifference": 3,
+    "won": 6,
+    "without": 1,
+    "commonActions": 2,
+    "commonActionsWithout": 2,
+    "reason": "game_over",
+    "ms": 573
+  },
+  {
+    "code": "AS66",
+    "omit": "contrast",
+    "firstDifference": 12,
+    "won": 2,
+    "without": 2,
+    "commonActions": 85,
+    "commonActionsWithout": 56,
+    "reason": "level_action_budget",
+    "ms": 2023
+  },
+  {
+    "code": "FITE",
+    "omit": "contrast",
+    "firstDifference": 39,
+    "won": 2,
+    "without": 2,
+    "commonActions": 40,
+    "commonActionsWithout": 39,
+    "reason": "frontier_exhausted",
+    "ms": 3112
+  }
+]
