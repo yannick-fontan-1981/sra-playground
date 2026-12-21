@@ -71,6 +71,12 @@ Lorsque le but est reconnaissable mais que son apparence change, conserver son r
 
 Comparer le coût géométrique direct au coût simulé avec collecte préalable. Dans cette seconde hypothèse, conserver la position et les objets restant à visiter. Repasser sur une case ne crédite pas le même objet deux fois. Le premier remplissage doit persister après le départ. Le dernier remplissage permet de prédire un changement du récepteur. L’arrivée finale doit être jugée séparément par le moteur. Surveiller aussi les cas de réversibilité, d’ouverture anticipée et d’objectif accessible sans collecte. Le chemin simulé ne confirme aucune de ces relations et ne commande pas le pilote.
 
+### La légende comme représentation du monde
+
+Chercher si un affichage périphérique renseigne sur un événement, un stock, une progression ou une condition d’accès. Mesurer séparément le phénomène, l’affichage et l’effet sur le but. Des couleurs communes et une variation simultanée ne prouvent aucun lien causal.
+
+La première application suit les emplacements de collecte. La lecture guidée `hidLegend` compare les images déjà consultées avant contact, pendant l’occultation et au premier départ. L’indicateur peut changer dès le contact. Attendre la relecture de la case pour distinguer une disparition d’un simple masquage. Une restauration, un signal transitoire ou un témoin illisible laisse l’association ouverte. Le maintien est établi seulement pour la durée observée. Pour distinguer un compteur ordonné d’un emplacement propre à chaque objet, essayer un ordre de collecte différent dans une branche séparée.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

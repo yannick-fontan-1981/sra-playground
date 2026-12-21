@@ -4,7 +4,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
-import { reviewPrefix, projection, collectionQuestion } from './geometry.mjs';
+import { reviewPrefix, projection, collectionQuestion, legendReview } from './geometry.mjs';
 import { consolidate, compareTransfer } from './consolidation.mjs';
 
 export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
@@ -198,6 +198,18 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       e.nextLevel===level && e.id.startsWith(code+'/'+(level-1)+'/'));
     const consolidation=previous && recap(previous.id);
     const collection=!free && step===1 && collectionQuestion(before,previous && packet(previous.id,'before'));
+    let legend;
+    const opening=[code,level,1].join('/');
+    if (!free && step>1 && seen.has(opening)) {
+      const window=[before];
+      for(let n=step-1;n>0 && window.length<3;n--) {
+        const priorId=[code,level,n].join('/');
+        if (!seen.has(priorId)) break;
+        window.unshift(packet(priorId,'before'));
+        legend=legendReview(packet(opening,'before'),window);
+        if (legend) break;
+      }
+    }
     // Only the contiguous, already revealed prefix within this level. Rewinding
     // cannot use later events, even if they were already seen in the session.
     const prefix=[before];
@@ -209,6 +221,7 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     return {id,exposed:exposed.has(id),priorReading,free,
       ...(prior ? {pilotVisit:prior} : {}),
       ...(collection ? {hidCollection:collection} : {}),
+      ...(legend ? {hidLegend:legend} : {}),
       ...(consolidation ? {consolidation,transfer:compareTransfer(consolidation,before,prior)} : {}),
       ...(!free && prefix.length>1 ? {hidReview:reviewPrefix(prefix)} : {}),
       before:free ? {id,code,level,step,frame,palette} : before};

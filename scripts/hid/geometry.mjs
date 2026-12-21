@@ -1,7 +1,7 @@
 import { geometricComponents } from '../../src/logos-engine/v6-native-observer.ts';
 import { landingGraph, landingEvidence } from '../../src/gsa/landing-hypotheses.mjs';
 import { digest } from './episode.mjs';
-import { collectionGraph, predictCollection } from '../../src/gsa/collection-condition.mjs';
+import { collectionGraph, predictCollection, compareIndicator } from '../../src/gsa/collection-condition.mjs';
 import { projectLandings, assessRedistribution, forecastRecord, resourceScenario } from '../../src/gsa/landing-simulation.mjs';
 
 const point = ({bbox:[l,t,r,b]}) => [Math.ceil((l+r)/2),Math.ceil((t+b)/2)];
@@ -96,6 +96,41 @@ export function collectionQuestion(board,previous) {
     links:graph.models.map(({schema,alternative,missing})=>({schema,alternative,missing})),
     directCost:route.path?.length,viaCost:via.path?.length,viaStatus:via.status,
     projected:via.path && predictCollection(marks,goal,via.path)};
+}
+
+// Use a fixed visual reference only within this episode. Mixed or unreadable
+// interiors do not become empty slots. A hidden mark never counts as removed.
+export function legendReview(opening,window) {
+  if (window.length<2 || window.length>3 || window.some((b,i)=>b.code!==opening.code ||
+      b.level!==opening.level || b.step!==window[0].step+i)) return;
+  const question=collectionQuestion(opening);
+  if (!question) return;
+  const {slots,marks,goal}=question;
+  const mark=marks.find(p=>window[0].command==='ACTION6:'+p.join());
+  if (!mark) return;
+  const color=opening.frame[goal[1]][goal[0]];
+  const parts=geometricComponents(opening.frame);
+  const tile=parts.find(p=>samePoint(point(p),mark) && p.color!==color);
+  const original=parts.find(p=>samePoint(point(p),mark) && p.color===color);
+  const actor=parts.find(p=>samePoint(point(p),projection(opening.frame,1).anchor));
+  if (!tile || !original || !actor) return;
+  const [l,t,r,b]=tile.bbox;
+  const samples=window.map(({step,frame})=>{
+    const cells=frame.slice(t,b+1).flatMap(row=>row.slice(l,r+1));
+    const matches=geometricComponents(frame).filter(p=>samePoint(point(p),mark));
+    const has=source=>matches.some(p=>p.color===source.color && JSON.stringify(p.mask)===JSON.stringify(source.mask));
+    const site=has(actor)?'covered':has(original)?'present':new Set(cells).size===1?'clear':'unknown';
+    const states=slots.map(([x,y,u,v])=>{
+      let empty=true,full=true;
+      for(let j=y;j<=v;j++) for(let i=x;i<=u;i++) {
+        if(frame[j][i]!==opening.frame[j][i]) empty=false;
+        if(frame[j][i]!==color) full=false;
+      }
+      return empty?'empty':full?'filled':'unknown';
+    });
+    return {step,site,slots:states,goalCenter:frame[goal[1]][goal[0]]};
+  });
+  return {mark,samples,...compareIndicator(samples)};
 }
 
 // Resolve only the clicked edge, after disclosure. A visually identical

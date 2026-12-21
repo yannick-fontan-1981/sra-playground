@@ -8,7 +8,7 @@ import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
 import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
 import { collectionQuestion } from '../../scripts/hid/geometry.mjs';
-import { predictCollection } from '../../src/gsa/collection-condition.mjs';
+import { predictCollection, compareIndicator } from '../../src/gsa/collection-condition.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
 import { assessRedistribution, forecastRecord, resourceScenario, simulateRoute, projectLandings } from '../../src/gsa/landing-simulation.mjs';
 import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
@@ -265,6 +265,32 @@ test('collection is a conditional simulation with persistence, no double countin
   assert.deepEqual(states.map(s=>s.filled),[0,1,1,2,3,3]);
   assert.deepEqual(states.map(s=>s.open),[false,false,false,false,true,true]);
   assert.deepEqual(states.map(s=>s.reached),[false,false,false,false,false,true]);
+});
+
+test('a remote display changes before the occluded site is readable, without future records',{skip:!root},t=>{
+  const turn=session(t,true).start();
+  turn({op:'show',id:'CAVA/2/1'});
+  turn({op:'show',id:'CAVA/2/4'});
+  const contact=turn({op:'next'}).hidLegend;
+  assert.equal(contact.site,'pending');
+  assert.deepEqual(contact.filledAtContact,[1]);
+  assert.deepEqual(contact.retained,[]);
+  const released=turn({op:'next'}).hidLegend;
+  assert.equal(released.site,'absent-after-departure');
+  assert.deepEqual(released.retained,[1]);
+  assert.equal(released.association,'consistent');
+  assert.equal(released.causeEstablished,false);
+  assert.equal(released.accessEstablished,false);
+  assert.equal(new Set(released.samples.map(s=>s.goalCenter)).size,1);
+  assert.deepEqual(turn({op:'previous'}).hidLegend,contact);
+  assert(!turn({op:'next',free:true}).hidLegend);
+});
+
+test('a restored mark or a transient indicator is not a persistent collection',()=>{
+  const before={site:'present',slots:['empty']}, during={site:'covered',slots:['filled']};
+  for(const after of [{site:'present',slots:['filled']},{site:'clear',slots:['empty']},
+    {site:'unknown',slots:['filled']},{site:'clear',slots:['unknown']}])
+    assert.equal(compareIndicator([before,during,after]).association,'unresolved');
 });
 
 test('a changed switch can require revisiting the same location',()=>{
