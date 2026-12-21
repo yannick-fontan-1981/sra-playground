@@ -1,4 +1,10 @@
 const runs = {
+  AN204: {
+    sha: 'e25b5e7cf9e664237400174e8539573274a5554f',
+    run: '50839089576',
+    matched: true,
+    baseline: 'AN192',
+  },
   AN192: {
     sha: '0117487cfdf8907cc34f5f1c479561feb8d199f4',
     run: '50831102087',

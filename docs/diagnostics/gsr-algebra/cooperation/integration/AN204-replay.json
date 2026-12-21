@@ -1,0 +1,854 @@
+{
+  "source": "e25b5e7cf9e664237400174e8539573274a5554f",
+  "sample": [
+    "TICT",
+    "EVAS",
+    "LP85",
+    "DIM5",
+    "HPDL",
+    "DIMS",
+    "GARE",
+    "RSRV",
+    "DIM6",
+    "CRAF",
+    "LOGI",
+    "THER",
+    "DICO",
+    "GLOB",
+    "COMB",
+    "SERI",
+    "TEQU",
+    "RECR",
+    "REWI",
+    "CWSE",
+    "HDL3",
+    "SS18",
+    "ONDE",
+    "SB26",
+    "RLAI",
+    "LIFE",
+    "ZIPP",
+    "CATR",
+    "CONN",
+    "ISOS",
+    "SS21",
+    "CAVA",
+    "MIND",
+    "RSWP",
+    "DIM2",
+    "DIM3",
+    "VALV",
+    "AMZE",
+    "DAME",
+    "GRAV",
+    "SS06",
+    "SK48",
+    "TRIA",
+    "WEAV",
+    "HOLE",
+    "POLA",
+    "TN36",
+    "VOIS"
+  ],
+  "changed": [],
+  "totals": {
+    "partner": 43,
+    "control": 0,
+    "both": 27,
+    "neither": 675
+  },
+  "runs": [
+    {
+      "code": "TICT",
+      "arm": "active",
+      "actions": 106,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 136
+      }
+    },
+    {
+      "code": "EVAS",
+      "arm": "active",
+      "actions": 115,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 24,
+        "neither": 44
+      }
+    },
+    {
+      "code": "EVAS",
+      "arm": "observe",
+      "actions": 115,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 24,
+        "neither": 44
+      }
+    },
+    {
+      "code": "EVAS",
+      "arm": "base",
+      "actions": 115,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "LP85",
+      "arm": "active",
+      "actions": 58,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 41
+      }
+    },
+    {
+      "code": "DIM5",
+      "arm": "active",
+      "actions": 109,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 38
+      }
+    },
+    {
+      "code": "HPDL",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 33
+      }
+    },
+    {
+      "code": "DIMS",
+      "arm": "active",
+      "actions": 110,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 32
+      }
+    },
+    {
+      "code": "GARE",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 32
+      }
+    },
+    {
+      "code": "GARE",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 41
+      }
+    },
+    {
+      "code": "GARE",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "RSRV",
+      "arm": "active",
+      "actions": 18,
+      "won": 6,
+      "score": {
+        "partner": 18,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "DIM6",
+      "arm": "active",
+      "actions": 175,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 28
+      }
+    },
+    {
+      "code": "CRAF",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 26
+      }
+    },
+    {
+      "code": "LOGI",
+      "arm": "active",
+      "actions": 100,
+      "won": 6,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 18
+      }
+    },
+    {
+      "code": "THER",
+      "arm": "active",
+      "actions": 118,
+      "won": 1,
+      "score": {
+        "partner": 5,
+        "control": 0,
+        "both": 0,
+        "neither": 16
+      }
+    },
+    {
+      "code": "DICO",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 18
+      }
+    },
+    {
+      "code": "GLOB",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 16
+      }
+    },
+    {
+      "code": "GLOB",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 16
+      }
+    },
+    {
+      "code": "GLOB",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "COMB",
+      "arm": "active",
+      "actions": 96,
+      "won": 6,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 11
+      }
+    },
+    {
+      "code": "SERI",
+      "arm": "active",
+      "actions": 100,
+      "won": 5,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 1,
+        "neither": 11
+      }
+    },
+    {
+      "code": "TEQU",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 2,
+        "control": 0,
+        "both": 0,
+        "neither": 13
+      }
+    },
+    {
+      "code": "RECR",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 14
+      }
+    },
+    {
+      "code": "RECR",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 14
+      }
+    },
+    {
+      "code": "RECR",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "REWI",
+      "arm": "active",
+      "actions": 229,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 11
+      }
+    },
+    {
+      "code": "CWSE",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 13
+      }
+    },
+    {
+      "code": "HDL3",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 12
+      }
+    },
+    {
+      "code": "SS18",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 12
+      }
+    },
+    {
+      "code": "ONDE",
+      "arm": "active",
+      "actions": 97,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 10
+      }
+    },
+    {
+      "code": "SB26",
+      "arm": "active",
+      "actions": 124,
+      "won": 8,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 10
+      }
+    },
+    {
+      "code": "RLAI",
+      "arm": "active",
+      "actions": 16,
+      "won": 6,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "LIFE",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 8
+      }
+    },
+    {
+      "code": "ZIPP",
+      "arm": "active",
+      "actions": 101,
+      "won": 6,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 7
+      }
+    },
+    {
+      "code": "CATR",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      }
+    },
+    {
+      "code": "CONN",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      }
+    },
+    {
+      "code": "ISOS",
+      "arm": "active",
+      "actions": 8,
+      "won": 0,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      }
+    },
+    {
+      "code": "SS21",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      }
+    },
+    {
+      "code": "CAVA",
+      "arm": "active",
+      "actions": 24,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 5
+      }
+    },
+    {
+      "code": "CAVA",
+      "arm": "observe",
+      "actions": 24,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 5
+      }
+    },
+    {
+      "code": "CAVA",
+      "arm": "base",
+      "actions": 24,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "MIND",
+      "arm": "active",
+      "actions": 13,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 5
+      }
+    },
+    {
+      "code": "RSWP",
+      "arm": "active",
+      "actions": 8,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 5
+      }
+    },
+    {
+      "code": "DIM2",
+      "arm": "active",
+      "actions": 159,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 4
+      }
+    },
+    {
+      "code": "DIM3",
+      "arm": "active",
+      "actions": 92,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 4
+      }
+    },
+    {
+      "code": "VALV",
+      "arm": "active",
+      "actions": 15,
+      "won": 0,
+      "score": {
+        "partner": 2,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      }
+    },
+    {
+      "code": "AMZE",
+      "arm": "active",
+      "actions": 34,
+      "won": 6,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 2,
+        "neither": 1
+      }
+    },
+    {
+      "code": "DAME",
+      "arm": "active",
+      "actions": 32,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 3
+      }
+    },
+    {
+      "code": "GRAV",
+      "arm": "active",
+      "actions": 16,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 3
+      }
+    },
+    {
+      "code": "SS06",
+      "arm": "active",
+      "actions": 75,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 3
+      }
+    },
+    {
+      "code": "SK48",
+      "arm": "active",
+      "actions": 24,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      }
+    },
+    {
+      "code": "TRIA",
+      "arm": "active",
+      "actions": 19,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      }
+    },
+    {
+      "code": "WEAV",
+      "arm": "active",
+      "actions": 33,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      }
+    },
+    {
+      "code": "HOLE",
+      "arm": "active",
+      "actions": 76,
+      "won": 6,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      }
+    },
+    {
+      "code": "POLA",
+      "arm": "active",
+      "actions": 7,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      }
+    },
+    {
+      "code": "TN36",
+      "arm": "active",
+      "actions": 13,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      }
+    },
+    {
+      "code": "VOIS",
+      "arm": "active",
+      "actions": 19,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      }
+    },
+    {
+      "code": "SELE",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "SELE",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "SELE",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "PRSM",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "PRSM",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "PRSM",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "LS20",
+      "arm": "active",
+      "actions": 161,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "code": "LS19",
+      "arm": "active",
+      "actions": 156,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      }
+    }
+  ]
+}

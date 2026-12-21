@@ -103,3 +103,56 @@ test('neutral shadow never changes an input and a level transition cannot prove 
   assert.deepEqual(w.review(b, undefined, 'credit').results, ['unknown', 'unknown']);
   assert.equal(w.memory.size, 0);
 });
+test('a ring offers a second reading, a broken border does not', () => {
+  const b = board(),
+    e = b.o.entities[0],
+    world = new SemanticWorld(true);
+  const border = [
+    [0, 0],
+    [0, 1],
+    [0, 2],
+    [1, 0],
+    [1, 2],
+    [2, 0],
+    [2, 1],
+    [2, 2],
+  ];
+  b.o.entities.push({
+    id: 6,
+    bbox: [0, 0, 2, 2],
+    area: 8,
+    mask: border,
+    signature: 'ring',
+    palette_value: 7,
+  });
+  for (const [x, y] of border) b.rows[y][x] = 7;
+  world.observe(b);
+  assert.equal(world.trace.counts.enclosure, 1);
+  assert.deepEqual(
+    world
+      .issue(e, 'ACTION6:1,1')
+      .tests.map((x) => x.schema)
+      .sort(),
+    ['enclosure', 'translation', 'twin'],
+  );
+  border.pop();
+  b.rows[2][2] = 0;
+  b.o.entities.at(-1).area--;
+  world.observe(b);
+  assert(!world.trace.counts.enclosure);
+});
+test('a lone different marker suggests a group role without relabelling its peers', () => {
+  const b = board(),
+    w = new SemanticWorld(true);
+  const [e, a, p] = b.o.entities;
+  b.o.entities = [e, a, p];
+  const g = w.observe(b);
+  const h = g.models.find((x) => x.schema === 'contrast');
+  assert.equal(h.bindings.exception, 'e2');
+  assert.equal(g.nodes.get(h.bindings.member).properties.size, 2);
+  const trace = w.issue(p, 'ACTION6:1,5');
+  assert.equal(trace.tests[0].size, 2);
+  const after = next(b);
+  after.rows[1][7] = 6;
+  assert.deepEqual(w.review(b, after, 'change').results, ['support']);
+});

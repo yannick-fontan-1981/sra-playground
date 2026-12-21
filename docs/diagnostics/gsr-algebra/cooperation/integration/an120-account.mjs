@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { investigationLedger } from './an144-account.mjs';
 import { meaningLedger } from './an168-account.mjs';
-export function account(investigating = false, meaning = false, tree = false) {
+export function account(investigating = false, meaning = false, tree = false, world = false) {
   const study = meaning ? meaningLedger() : undefined;
   const ledger = investigating ? investigationLedger() : undefined;
   const rows = Object.fromEntries(
@@ -48,7 +48,8 @@ export function account(investigating = false, meaning = false, tree = false) {
   function accept({ code, arm, level, v, result }) {
     const a = v.library.agenda;
     if (arm === 'base') {
-      if (tree) assert(a?.meaning && !a.meaning.tree);
+      if (world) assert(a?.meaning?.tree && !a.meaning.world);
+      else if (tree) assert(a?.meaning && !a.meaning.tree);
       else if (study) assert(a?.plan && !a.meaning);
       else if (ledger) assert(a && !a.plan && v.command === a.best);
       else assert(!a);
@@ -56,6 +57,7 @@ export function account(investigating = false, meaning = false, tree = false) {
     }
     assert.equal(a.checked, patterns.length);
     assert.equal(v.library.calls.filter((id) => id === 'P01').length, 1);
+    if (world) assert(a.meaning.world);
     if (tree) assert(a.meaning.tree);
     study?.check(arm, code, level, v, result);
     if (ledger) ledger.check(arm, code + '/' + level, v, result);
@@ -77,7 +79,16 @@ export function account(investigating = false, meaning = false, tree = false) {
     const reference = path[row.n];
     if (row.same && reference && v.source === reference.source) {
       if (ledger) {
-        if (tree) {
+        if (world) {
+          const x = a.meaning.world,
+            y = reference.a.meaning.world;
+          assert.deepEqual(x.counts, y.counts);
+          if (v.command !== reference.command) {
+            assert(x.vote && y.vote);
+            assert.equal(v.command, x.vote.projected);
+            assert.equal(reference.command, x.vote.prior);
+          }
+        } else if (tree) {
           const u = a.meaning.tree.vote,
             w = reference.a.meaning.tree.vote;
           if (u || w) assert.deepEqual(u, w);

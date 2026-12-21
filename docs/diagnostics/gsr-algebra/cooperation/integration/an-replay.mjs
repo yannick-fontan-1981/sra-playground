@@ -86,6 +86,8 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   );
   let b = await game({ type: 'load', code, level: 1 }),
     actions = 0;
+  const measure = id === 'AN204' ? (await import('./an204-ground.mjs')).measureResponses : null;
+  const score = { partner: 0, control: 0, both: 0, neither: 0 };
   let audit = false,
     pilot;
   const prefix = [],
@@ -133,7 +135,9 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
       }
       prefix.push(s);
     }
+    const previous = b;
     b = await game({ type: 'action', actionId: s.id, data: s.data });
+    measure?.(pilot, previous, b, s, score);
     assert.equal(hash(b), to);
     assert.equal(b.levelsCompleted, credit);
     // Retrospective check only. No access to the actor, no plan fed back.
@@ -154,5 +158,6 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   }
   assert.equal(b.levelsCompleted, r.levels);
   assert.equal(actions, r.actions);
-  console.log({ code, arm, actions, won: r.levels });
+  if (measure) console.log(JSON.stringify({ code, arm, actions, won: r.levels, score }));
+  else console.log({ code, arm, actions, won: r.levels });
 }

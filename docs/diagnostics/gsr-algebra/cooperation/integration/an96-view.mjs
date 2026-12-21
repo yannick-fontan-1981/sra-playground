@@ -7,17 +7,19 @@ const matched = version(phase).matched,
   investigating = !!r.agenda?.investigations,
   meaning = r.agenda?.meaning,
   other =
-    phase === 'AN192'
-      ? 'Perception seule'
-      : meaning
-        ? 'Investigations locales'
-        : investigating
-          ? 'Trajet court'
-          : r.agenda
-            ? 'Priorité neutre'
-            : matched
-              ? 'Sans classement'
-              : 'Simple';
+    phase === 'AN204'
+      ? 'Graphe sans arbitrage'
+      : phase === 'AN192'
+        ? 'Perception seule'
+        : meaning
+          ? 'Investigations locales'
+          : investigating
+            ? 'Trajet court'
+            : r.agenda
+              ? 'Priorité neutre'
+              : matched
+                ? 'Sans classement'
+                : 'Simple';
 import { writeFileSync } from 'node:fs';
 const { summary: s, active, base, observe, capabilities } = r;
 const esc = (v) =>
@@ -37,8 +39,9 @@ const table = (titles, items) =>
   '</tr></thead><tbody>' +
   items.join('') +
   '</tbody></table>';
-const pairs =
-  phase === 'AN192' ? (await import('./AN192-pairs.json', { with: { type: 'json' } })).default : null;
+const pairs = ['AN192', 'AN204'].includes(phase)
+  ? (await import('./' + phase + '-pairs.json', { with: { type: 'json' } })).default
+  : null;
 const paths = pairs?.tree.paths
   .toSorted((a, b) => a.name.localeCompare(b.name))
   .map((p) => {
@@ -59,6 +62,13 @@ const paths = pairs?.tree.paths
       p.aligned > p.positive ? 'marked' : '',
     );
   });
+const world = pairs?.semantic
+  ? (await import('./an204-view.mjs')).worldView(
+      pairs.semantic,
+      esc,
+      (await import('./AN204-replay.json', { with: { type: 'json' } })).default,
+    )
+  : '';
 const games = r.games
   .toSorted((a, b) => b.delta - a.delta || a.code.localeCompare(b.code))
   .map((g) =>
@@ -143,16 +153,17 @@ writeFileSync(
   process.argv[2],
   `<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${phase} · GSA autonome</title>
 <style>*{box-sizing:border-box}body{background:#f6f6f1;color:#102f38;font:16px/1.5 system-ui;margin:0 auto;padding:3vw;max-width:1350px}h1{font-size:clamp(28px,4vw,56px);margin:6px 0;letter-spacing:-.045em}header{border-top:5px solid #128374;padding-top:16px}b{color:#116352}small,label{font-size:14px}nav,article{display:flex;flex-wrap:wrap;gap:12px;align-items:center}article>div{background:#123d46;color:white;padding:14px 22px;flex:1;min-width:170px}strong{font-size:32px;display:block}button,input{font:inherit;padding:7px 12px;border:1px solid #c2ccc5;border-radius:4px;background:white}button{cursor:pointer}button[aria-pressed=true]{background:#116352;color:white}section{overflow:auto;max-height:57vh;background:white}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px;text-align:left;border-bottom:1px solid #e1e6e5}th{background:#dce9e6;position:sticky;top:0}tr.marked{background:#eaf7ee}tr:hover{background:#f4edcb}p{max-width:94ch}a{color:#116352}footer{margin-top:22px}</style>
-<header>GSA &nbsp; / &nbsp; ${phase === 'AN192' ? 'AN169' : meaning ? 'AN145' : investigating ? 'AN121' : r.agenda ? 'AN97' : 'AN57'}–${phase.slice(2)} &nbsp; / &nbsp; 137 jeux · sans décision de SIC</header>
+<header>GSA &nbsp; / &nbsp; ${phase === 'AN204' ? 'AN193' : phase === 'AN192' ? 'AN169' : meaning ? 'AN145' : investigating ? 'AN121' : r.agenda ? 'AN97' : 'AN57'}–${phase.slice(2)} &nbsp; / &nbsp; 137 jeux · sans décision de SIC</header>
 <h1>${s.won} niveaux gagnés sur 923</h1>
 <article><div>${label} rejoué<strong>${base.summary.won}</strong></div><div>${other}<strong>${observe.summary.won}</strong></div><div>${phase} actif<strong>${active.summary.won}</strong></div><div>Capacités appelées<strong>${s.executed} / 443</strong></div></article>
-<p><b>${s.added} gains et ${s.lost} pertes face à ${label}.</b> Les parties commencent au premier niveau. ${s.stopped} arrêts et ${s.unreached} niveaux non atteints. ${phase === 'AN192' ? 'Les deux variantes conservent le transfert AN168b et la perception élargie. Seule la variante active utilise les votes de l’arbre pour choisir les sondes et les détours.' : meaning ? 'Les deux variantes examinent les composantes inexpliquées et les trajets complexes. Seule la version active tient compte des résultats des autres familles pour choisir les sondes de rôle.' : investigating ? 'Les deux variantes examinent les mêmes types de relations. La variante active privilégie en début de niveau un contact intermédiaire accessible avant la cible.' : r.agenda ? 'Le témoin neutre conserve la procédure fondée sur un exemple. La variante active donne priorité aux questions déclenchées parmi les gestes admissibles.' : matched ? 'Le témoin sans classement prend le premier plan admissible. Il dispose des mêmes générateurs et des mêmes critères de faisabilité.' : 'La variante simple combine les mêmes lecteurs et des choix simplifiés.'}</p>
+<p><b>${s.added} gains et ${s.lost} pertes face à ${label}.</b> Les parties commencent au premier niveau. ${s.stopped} arrêts et ${s.unreached} niveaux non atteints. ${phase === 'AN204' ? 'Le graphe sans arbitrage produit les mêmes commandes qu’AN192. La version active classe les sondes avec les attentes sémantiques.' : phase === 'AN192' ? 'Les deux variantes conservent le transfert AN168b et la perception élargie. Seule la variante active utilise les votes de l’arbre pour choisir les sondes et les détours.' : meaning ? 'Les deux variantes examinent les composantes inexpliquées et les trajets complexes. Seule la version active tient compte des résultats des autres familles pour choisir les sondes de rôle.' : investigating ? 'Les deux variantes examinent les mêmes types de relations. La variante active privilégie en début de niveau un contact intermédiaire accessible avant la cible.' : r.agenda ? 'Le témoin neutre conserve la procédure fondée sur un exemple. La variante active donne priorité aux questions déclenchées parmi les gestes admissibles.' : matched ? 'Le témoin sans classement prend le premier plan admissible. Il dispose des mêmes générateurs et des mêmes critères de faisabilité.' : 'La variante simple combine les mêmes lecteurs et des choix simplifiés.'}</p>
 ${r.agenda ? '<p><b>' + r.agenda.total.withTrigger + ' décisions avec une attente sur ' + r.agenda.total.examined + '</b> · ' + r.agenda.total.withBinding + ' avec une commande associée · ' + r.agenda.total.withChoice + ' avec une commande choisie compatible.</p>' : ''}
 ${r.agenda ? '<p>La marque partagée C01 est très fréquente. En l’excluant du décompte, <b>' + r.agenda.total.beyondMark + ' décisions</b> ont encore au moins une autre attente. ' + (investigating ? 'Premières divergences de commandes sur préfixes identiques · ' : 'Le classement modifie ') + r.agenda.total.priorityChanges + (investigating ? ' niveaux.</p>' : ' choix face à la préférence neutre sur les mêmes observations.</p>') : ''}
 ${investigating ? '<p>Une règle peut avoir plusieurs témoins dans la même décision. Un appui porte sur le test observable associé, parfois indirect. Une victoire exige le crédit du niveau.</p>' : ''}
 ${meaning ? '<p><b>' + meaning.totals.active.proposals + ' choix de sondes de rôle</b> · ' + meaning.totals.active.swaps + ' écarts de classement avec le transfert AN168b, avant arbitrage final. Les premières divergences sont mesurées séparément. Les observations à expliquer comptent les composantes à chaque tour, avec répétitions.</p>' : ''}
-${pairs ? '<details><summary>Effet propre de l’arbre · ' + pairs.stats.changed + ' premières divergences sur ' + pairs.stats.paired + ' niveaux comparables</summary>' + pairs.pairs.map((x) => '<p><b>' + esc(x.k) + '</b> · geste ' + x.step + ' · ' + esc(x.local) + ' → ' + esc(x.projected) + (x.kind === 'detour' ? ' · détour proposé au geste ' + x.proposal + ' · intervalle maximal prévu ' + x.vote.span.join(' → ') : ' · sonde de rôle') + ' · ' + x.won.map((v) => (v ? 'gagné' : 'arrêt')).join(' → ') + '</p>').join('') + '</details>' : ''}
-<nav><button>137 jeux</button><button>923 niveaux</button><button>443 capacités</button>${r.agenda ? '<button>28 cohérences</button>' : ''}${paths ? '<button>Arbre de connaissances</button>' : ''}<input placeholder="Rechercher" aria-label="Filtrer"><label><input type=checkbox> <span></span></label></nav>
+${pairs ? '<details><summary>Effet propre ' + (pairs.semantic ? 'du graphe sémantique' : 'de l’arbre') + ' · ' + pairs.stats.changed + ' premières divergences sur ' + pairs.stats.paired + ' niveaux comparables</summary>' + pairs.pairs.map((x) => '<p><b>' + esc(x.k) + '</b> · geste ' + x.step + ' · ' + esc(x.local) + ' → ' + esc(x.projected) + (x.kind === 'detour' ? ' · détour proposé au geste ' + x.proposal + ' · intervalle maximal prévu ' + x.vote.span.join(' → ') : ' · sonde de rôle') + ' · ' + x.won.map((v) => (v ? 'gagné' : 'arrêt')).join(' → ') + '</p>').join('') + '</details>' : ''}
+${world}
+<nav><button>137 jeux</button><button>923 niveaux</button><button>443 capacités</button>${r.agenda ? '<button>28 cohérences</button>' : ''}${paths ? '<button>Analogies de méthodes</button>' : ''}<input placeholder="Rechercher" aria-label="Filtrer"><label><input type=checkbox> <span></span></label></nav>
 <p id=hint></p>
 <section>${table('Jeu|Total|' + label + '|' + other + '|Actif|Écart|Première divergence avec ' + label + '|Capacités' + (meaning ? '|Observations à expliquer|Sondes compatibles|Choix de rôle|Écarts avant arbitrage|Gestes sur trajets complexes' : ''), games)}</section>
 <section hidden>${table('Jeu|Niveau|' + label + '|' + other + '|Actif|Actions|' + (investigating ? 'Trajet envisagé et retours|' : '') + 'Première divergence avec le témoin|Procédures|Appels distincts', levels)}</section>
@@ -191,6 +202,8 @@ ${
 ${paths ? '<section hidden>' + table('Relation|Règle|Même objet|Geste|Après|Jeux|Accords|Erreurs|Indéterminés|Accords si appui systématique', paths) + '</section>' : ''}
 <footer><small>Version <a href="https://github.com/yannick-fontan-1981/sra-playground/commit/${r.source}">${r.source.slice(0, 10)}</a> · <a href="https://github.com/yannick-fontan-1981/sra-playground/actions/runs/${version(phase).run}">Campagne GitHub</a></small></footer>
 <script>
+const picker=document.getElementById('branch');
+if(picker)picker.onchange=()=>{for(const a of document.querySelectorAll('[data-schema]'))a.hidden=a.dataset.schema!==picker.value};
 const tabs=[...document.querySelectorAll('button')],sections=[...document.querySelectorAll('section')],[q,check]=document.querySelectorAll('input');let index=0;
 function filter(){for(const tr of sections[index].querySelectorAll('tbody tr'))tr.hidden=check.checked&&!tr.className||!tr.textContent.toLowerCase().includes(q.value.toLowerCase())}
 function show(i){index=i;tabs.forEach((t,j)=>{sections[j].hidden=i!==j;t.setAttribute('aria-pressed',i===j)});q.value='';check.checked=false;document.querySelector('span').textContent=i===4?'Mieux que l’appui systématique':i===3?'Déclenchées':i===2?'Appelées en partie':'Résultat différent';document.querySelector('#hint').textContent=['Les écarts sont calculés face à ${label}. Le vert signale un changement du nombre de victoires.','Le tiret indique un niveau non atteint. Les programmes sont ceux consignés avant action.','Chaque appel est compté à sa phase. Une capacité présente au moment d’une divergence ou sur un niveau gagné peut être sans influence sur son résultat.','Les règles C01 à C28 et les capacités du catalogue ont des identifiants distincts. Une commande compatible ne prouve pas que son effet attendu se réalise.','Chaque ligne représente une branche utilisée après exclusion de la famille courante. Les accords prédisent le verdict du test associé à la règle.'][i];filter()}

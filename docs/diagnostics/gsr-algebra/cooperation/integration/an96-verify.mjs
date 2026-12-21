@@ -47,6 +47,45 @@ if (existsSync(join(lab, phase + '.json'))) {
   }
   if (review.agenda?.meaning) {
     run('an168-pairs', active, work, phase);
+    if (phase === 'AN204') {
+      const { semantic, pairs } = read(work, 'AN204-pairs');
+      const replay = read(lab, 'AN204-replay');
+      assert.equal(replay.source, review.source);
+      const expected = Object.entries(semantic.games)
+        .filter(([k, g]) => k.startsWith('active/') && g.translations)
+        .map(([k]) => k.split('/')[1]);
+      assert.deepEqual(replay.sample.toSorted(), expected.toSorted());
+      const scores = { partner: 0, control: 0, both: 0, neither: 0 },
+        seen = new Set();
+      for (const { code, arm, actions, won, score } of replay.runs) {
+        const key = arm + '/' + code;
+        assert(!seen.has(key));
+        seen.add(key);
+        assert.equal(
+          review.games.find((x) => x.code === code)[{ base: 'base', observe: 'local', active: 'won' }[arm]],
+          won,
+        );
+        if (arm !== 'active') continue;
+        assert.equal(actions, semantic.games[key].decisions);
+        assert(Object.values(score).reduce((n, x) => n + x, 0) <= semantic.games[key].translations);
+        for (const k in scores) scores[k] += score[k];
+      }
+      for (const code of expected) assert(seen.has('active/' + code));
+      for (const p of pairs)
+        for (const arm of ['base', 'observe', 'active']) assert(seen.has(arm + '/' + p.k.split('/')[0]));
+      assert.deepEqual(scores, replay.totals);
+      const verdicts = semantic.types['active/translation'];
+      assert.equal(scores.partner, verdicts.support);
+      assert.equal(scores.neither, verdicts.against);
+      assert(scores.both + scores.control <= verdicts.unknown);
+
+      run('an192-fit', unpack('AN168b'), join(work, 'tree.json'));
+      assert(
+        readFileSync(join(work, 'tree.json')).equals(
+          readFileSync(join(lab, '../../../../../src/gsa/relational-sources.json')),
+        ),
+      );
+    }
     if (phase === 'AN192') {
       run('an192-fit', original, join(work, 'tree.json'));
       assert(
@@ -66,7 +105,11 @@ if (existsSync(join(lab, phase + '.json'))) {
       assert.deepEqual(read(lab, 'AN168b-return-control'), read(work, 'AN168b-return-control'));
     }
     assert.deepEqual(read(lab, phase + '-pairs'), read(work, phase + '-pairs'));
-    run('an168-fit', phase === 'AN192' ? unpack('AN144') : original, join(work, 'sources.json'));
+    run(
+      'an168-fit',
+      ['AN192', 'AN204'].includes(phase) ? unpack('AN144') : original,
+      join(work, 'sources.json'),
+    );
     assert(
       readFileSync(join(work, 'sources.json')).equals(
         readFileSync(join(lab, '../../../../../src/gsa/inquiry-sources.json')),

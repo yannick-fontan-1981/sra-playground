@@ -6,7 +6,9 @@ import { experiment } from './a11-pairs.mjs';
 import { version } from './an96-versions.mjs';
 const [folder, out, phase = 'AN168'] = process.argv.slice(2);
 import { treeLedger, decision } from './an192-account.mjs';
-const tree = phase === 'AN192' ? treeLedger() : undefined;
+import { semanticLedger } from './an204-account.mjs';
+const semantic = phase === 'AN204' ? semanticLedger() : undefined;
+const tree = semantic || phase === 'AN192' ? treeLedger() : undefined;
 const source = version(phase).sha,
   records = new Map(),
   pairs = [];
@@ -18,6 +20,7 @@ const run = experiment(
   ['observe', 'active'],
   ({ arm, code, level, v, result, pre, post }) => {
     if (arm === 'active') tree?.accept({ code, level, v, result });
+    semantic?.accept({ arm, code, level, v, result });
     const d = v.library.agenda.meaning;
     const k = code + '/' + level;
     if (!records.has(k)) records.set(k, { observe: [], active: [] });
@@ -37,6 +40,7 @@ const run = experiment(
       command: v.command,
       ballot: d.ballot,
       vote: d.tree?.vote,
+      world: d.world,
       route: v.library.agenda.trajectory,
       role: result.validation.agenda.meaning.role ?? null,
       outcome,
@@ -98,9 +102,11 @@ for (const [i, game] of run.active.games.entries()) {
         site: [b.role, a.role],
         actions: [prior.actions, current.actions],
         won: [prior.won, current.won],
-        ...(tree
-          ? decision(p, step)
-          : { prediction: [b.ballot.localEvidence ?? null, a.ballot.projectedEvidence ?? null] }),
+        ...(semantic
+          ? { kind: 'semantic', vote: a.world.vote }
+          : tree
+            ? decision(p, step)
+            : { prediction: [b.ballot.localEvidence ?? null, a.ballot.projectedEvidence ?? null] }),
       });
       break;
     }
@@ -108,7 +114,17 @@ for (const [i, game] of run.active.games.entries()) {
 }
 writeFileSync(
   join(out, phase + '-pairs.json'),
-  JSON.stringify({ source, stats, forecast, pairs, ...(tree ? { tree: tree.finish() } : {}) }, null, 2) +
-    '\n',
+  JSON.stringify(
+    {
+      source,
+      stats,
+      forecast,
+      pairs,
+      ...(semantic ? { semantic: semantic.finish() } : {}),
+      ...(tree ? { tree: tree.finish() } : {}),
+    },
+    null,
+    2,
+  ) + '\n',
 );
 console.log(stats, forecast);
