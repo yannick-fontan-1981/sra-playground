@@ -78,7 +78,12 @@ const hash = (b) =>
 const capture = arms.find((x) => x.startsWith('--percepts='))?.slice('--percepts='.length);
 const fork = arms.includes('--trial');
 const variants = arms.filter(
-  (x) => x !== '--investigate' && x !== '--policy' && x !== '--trial' && !x.startsWith('--percepts='),
+  (x) =>
+    x !== '--investigate' &&
+    x !== '--extended' &&
+    x !== '--policy' &&
+    x !== '--trial' &&
+    !x.startsWith('--percepts='),
 );
 if (capture) assert.deepEqual([id, ...variants], ['AN228c', 'active']);
 for (const arm of variants.length ? variants : ['observe', 'active']) {
@@ -95,7 +100,16 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   if (fork) {
     assert(capture);
     const { forkTrial } = await import('./an293-fork.mjs');
-    await forkTrial({ events, game, packet, hash, code, capture, policy: arms.includes('--policy') });
+    await forkTrial({
+      events,
+      game,
+      packet,
+      hash,
+      code,
+      capture,
+      extended: arms.includes('--extended'),
+      policy: arms.includes('--policy'),
+    });
     continue;
   }
   let b = await game({ type: 'load', code, level: 1 }),

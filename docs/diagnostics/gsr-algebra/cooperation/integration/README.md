@@ -1,6 +1,10 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[AN289–291 · Des images aux prévisions](AN291-RAPPORT.md)** · 137 jeux rejoués. Prévisions relationnelles dans 55 jeux. Le modèle reste en observation. [Suite AN292–294](AN289-312-PLAN.md#reprise-an292-à-an294).
+**[Chantier AN313–348](AN313-348-PLAN.md)** · Priorité à l’invention autonome de concepts et à la réorganisation du modèle du monde. [Bilan AN313–315](AN315-RAPPORT.md) · [Lancer AN316–318](AN315-RAPPORT.md#lancer-an316318).
+
+**[Bilan AN292–312](AN312-RAPPORT.md)** · Première passe achevée en laboratoire. Tester la révision par disposition relative sur des familles réservées et vérifier le retour au but sans réinitialisation. Pilote conservé, 147/923.
+
+**[AN289–291 · Des images aux prévisions](AN291-RAPPORT.md)** · 137 jeux rejoués. Prévisions relationnelles dans 55 jeux. Le modèle reste en observation. [Consigne historique AN292–294](AN289-312-PLAN.md#reprise-an292-à-an294).
 
 **[Chantier AN289–312](AN289-312-PLAN.md)** · Huit étapes planifiées pour construire et tester un modèle du monde à partir des perceptions. [Premier prompt](AN289-312-PLAN.md#premier-prompt).
 

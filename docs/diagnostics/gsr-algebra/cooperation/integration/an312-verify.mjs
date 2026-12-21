@@ -14,7 +14,7 @@ for (const [n, h] of Object.entries(JSON.parse(readFileSync(url('AN312-receipts.
     h,
     n,
   );
-for (const stage of ['an217', 'an292', 'an294', 'an297', 'an303', 'an306', 'an309', 'an312']) {
+for (const stage of ['an217', 'an292', 'an294', 'an297', 'an303', 'an306', 'an309', 'an312', 'an312-extra']) {
   console.log('Checking', stage);
   execFileSync(process.execPath, [fileURLToPath(url(stage + '.mjs'))], { stdio: 'inherit' });
 }
