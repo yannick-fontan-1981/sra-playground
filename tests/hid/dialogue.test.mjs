@@ -6,6 +6,9 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample } from '../../scripts/hid/episode.mjs';
+import { geometry, compareLanding } from '../../scripts/hid/geometry.mjs';
+import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
+import { ontology } from '../../src/gsa/ontology.mjs';
 
 const root = process.env.HID_CAPTURE;
 const id = 'CAVA/2/4';
@@ -19,6 +22,42 @@ function session(t, local = false) {
   }
   return {dir, start:()=>openDialogue(local?dir:root,join(dir,'notes.jsonl'))};
 }
+
+test('shared offsets keep rivals open and a single transition cannot certify a law',()=>{
+  const scene={frame:'example',tick:1,anchors:[{id:'a',point:[0,4]},{id:'b',point:[8,4]}],
+    groups:[[{id:'c',point:[4,1]},{id:'d',point:[4,7]}]]};
+  const graph=landingGraph(scene);
+  assert.equal(graph.models.length,4);
+  assert(graph.models.every(m=>m.status==='open' && m.expects==='occupancy'));
+  assert(!ontology.data.schemas.sharedDisplacement);
+  scene.groups[0][1].point=[4,8];
+  assert.equal(landingGraph(scene).models.length,0);
+  const motion={origin:[0,4],destination:[4,1],departed:true,arrived:true,referenceStable:true};
+  for(const k of ['departed','arrived','referenceStable'])
+    assert.equal(landingEvidence({...motion,[k]:false}).observedOffset,null);
+  const probe={admissible:true,predictions:['moves','stays']};
+  const dual={...probe,advancesGoal:true};
+  assert.deepEqual(usefulProbes([probe,dual,{...dual,admissible:false}]),[dual]);
+  assert.deepEqual(usefulProbes([{...dual,predictions:['stays','stays']}]),[]);
+});
+
+test('first click and second observation are independent of palette labels',{skip:!root},t=>{
+  const turn=session(t).start(), first='CAVA/1/1';
+  const {before}=turn({op:'show',id:first});
+  turn({op:'skip',id:first,text:'test'});
+  const {after}=turn({op:'reveal',id:first});
+  const next=turn({op:'next'}).before;
+  assert.deepEqual(next.frame,after.frame);
+  const hypotheses=geometry(before.frame,1);
+  assert.deepEqual(hypotheses.map(h=>h.site),[[21,36],[28,43]]);
+  assert.deepEqual(geometry(before.frame.map(r=>r.map(v=>15-v)),1),hypotheses);
+  const other=geometry(next.frame,2);
+  assert.deepEqual(other.map(h=>h.site),[[14,50],[28,50]]);
+  assert(other.every(h=>h.anchor.join()==='21,36' && h.offset.join()==='7,14'));
+  assert.deepEqual(compareLanding(before,after),[{origin:[14,50],destination:[21,36],
+    observedOffset:[7,-14],completeLawEstablished:false,continuationEstablished:false}]);
+  assert.equal(compareLanding(before,before)[0].observedOffset,null);
+});
 
 test('oracle consultation is explicit, source-bound and never substitutes for human feedback',{skip:!root},t=>{
   const {dir}=session(t,true);

@@ -22,6 +22,17 @@ Si le résultat a déjà été discuté ailleurs, consigner cette exposition et 
 
 **Principe proposé par Yannick, à éprouver.** Quand plusieurs hypothèses restent compatibles, les conserver et choisir une intervention dont les résultats attendus diffèrent. Par exemple, si deux objets peuvent être le curseur, cliquer sur une destination commune et suivre chaque objet depuis son emplacement initial. Si le résultat est ambigu, différer l’attribution. Codex propose de privilégier à risque comparable une intervention qui fait aussi progresser la partie.
 
+## Modélisation validée pour la revue
+
+La [modélisation des destinations](../../src/gsa/landing-hypotheses.mjs) étend localement l’ontologie GSA et utilise `WorldGraph`. Elle ne change pas la politique du pilote. La validation humaine concerne la pertinence de l’hypothèse et du principe. Son domaine de transfert reste à mesurer.
+
+- **Dépendance géométrique possible.** Si des sites de même apparence partagent un écart avec un objet, à permutation des axes et réflexion près, ouvrir une hypothèse de destination pour chaque site. Conserver les objets concurrents. La sélection locale et le décor restent des explications rivales.
+- **Admission et progression.** Une mise en évidence suggère une possibilité locale. Elle ne démontre ni une arrivée ni la viabilité du trajet. En mode guidé, `hidHypotheses` expose les candidats séparément de la trace historique. Le détecteur actuel compare des composantes de même emprise et peut manquer d’autres signatures visuelles.
+- **Portée d’une observation.** À la révélation, `hidEvidence` mesure seulement le déplacement d’une signature unique entre départ et arrivée avec un repère fixe. Sa réapparition est compatible avec un déplacement ou une substitution. Un exemple ne valide pas les autres directions.
+- **Action instructive.** À risque et coût comparables, `usefulProbes` privilégie les tests qui distinguent des hypothèses et servent aussi l’objectif. Les prédictions et l’intérêt pour le but doivent être fournis indépendamment. Conserver les ex æquo. Le filtre sert à la revue et ne déclenche aucun clic.
+
+Origine de la proposition et de la validation humaine dans la revue du premier geste de CAVA, avec la fiche de raisonnement, sections 3 et 3.2. Les tests contrôlent la palette inversée, l’ambiguïté, les témoins manquants et les deux premiers plateaux. Ils ne constituent pas une épreuve de transfert sur un jeu indépendant.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

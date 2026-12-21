@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { openDialogue } from './dialogue.mjs';
+import { geometry, compareLanding } from './geometry.mjs';
 
 export function diagram(view, boxes = []) {
   const board = view.after ?? view.before ?? view;
@@ -47,6 +48,10 @@ if (import.meta.main) {
   const target = process.argv[2];
   const sharp = target?.endsWith('.png') && createRequire(import.meta.url)('sharp');
   const view = openDialogue(HID_CAPTURE,HID_JOURNAL)(input);
+  // Keep new teaching hypotheses separate from the frozen AN228c packet.
+  if (view.before && !view.free && !view.after)
+    view.hidHypotheses = geometry(view.before.frame,Number(view.before.ticket.split('/')[1]));
+  if (view.after) view.hidEvidence = compareLanding(view.before,view.after);
   if (target && (view.before || view.after || view.frame)) {
     const svg = diagram(view,input.boxes);
     if (sharp) await sharp(Buffer.from(svg)).png().toFile(target);
