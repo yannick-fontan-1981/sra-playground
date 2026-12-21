@@ -93,7 +93,7 @@ export class Autonomous {
     this.night = night;
     this.donor = donor ? fold : undefined;
     this.roles = new Roles(night, this.donor);
-    this.twin = new TwinModel(this.donor);
+    this.twin = new TwinModel(this.donor, this.night >= 40);
     if (mode !== 'off' && fold !== undefined) this.transfer = new Transfer(fold, mode === 'analogy');
     this.actors = actors;
     this.fold = fold;
@@ -109,7 +109,7 @@ export class Autonomous {
     this.last = undefined;
     this.fallback = new GsaPilot(this.fold);
     this.rules = gridRules();
-    this.twin = new TwinModel(this.donor);
+    this.twin = new TwinModel(this.donor, this.night >= 40);
     this.rejected.clear();
     this.attempts.clear();
     this.local.clear();

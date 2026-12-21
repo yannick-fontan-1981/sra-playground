@@ -1,3 +1,4 @@
+import { alternatives, relevance } from './deliberate.ts';
 import { deliveryPlan, counterPlan } from './delivery.ts';
 import { advance, confirms, directions, readBoard, type Board as Pose } from '../sic/context-board.ts';
 import { exposeGround } from '../sic/context-delivery.ts';
@@ -71,6 +72,8 @@ export class Roles {
   private fold?: number;
   private source?: NonNullable<ReturnType<typeof counterPlan>>['proof'];
   private expanded = false;
+  private alternative?: number;
+  private choices = 0;
   constructor(stage = 0, fold?: number) {
     this.stage = stage;
     this.fold = fold;
@@ -92,6 +95,8 @@ export class Roles {
     this.pose = undefined;
     this.source = undefined;
     this.expanded = false;
+    this.alternative = undefined;
+    this.choices = 0;
     this.stopped = false;
     this.route = [];
     this.knowledge.clear();
@@ -123,7 +128,17 @@ export class Roles {
     }
     if (!this.route.length) {
       this.route = search(before, b.left) ?? [];
-      if (!this.route.length && this.stage >= 26 && before.delivery) {
+      if (!this.route.length && this.stage >= 40) {
+        const model = alternatives(before, b.left, b.o.observation_ref, this.fold);
+        if (model) {
+          this.expanded = true;
+          this.route = model.steps;
+          this.pose = before = model.board;
+          this.source = model.proof;
+          this.choices = model.choices;
+          this.alternative = model.actor;
+        }
+      } else if (!this.route.length && this.stage >= 26 && before.delivery) {
         this.expanded = true;
         this.route = deliveryPlan(before, b.left, 16500) ?? [];
         if (!this.route.length && this.fold !== undefined) {
@@ -156,7 +171,19 @@ export class Roles {
       return;
     }
     return {
-      ...(this.source ? { induction: { kind: 'rear', ...this.source } } : {}),
+      ...(this.stage >= 40
+        ? {
+            induction: {
+              kind: this.source ? 'rear' : 'model',
+              ...this.source,
+              plans: this.choices,
+              alternative: this.alternative,
+              causal: relevance(before, this.route, b.o.observation_ref, b.left),
+            },
+          }
+        : this.source
+          ? { induction: { kind: 'rear', ...this.source } }
+          : {}),
       rule: this.expanded
         ? axis === 0
           ? 'stance-focus'

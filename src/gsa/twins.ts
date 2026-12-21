@@ -22,20 +22,42 @@ const read = (b: Board, previous?: CoupledPair) => {
   const match = matchCoupledPair(previous, pair);
   if (match) return { ...pair, boxes: match.boxes };
 };
+// Two touching components can merge. Keep the predicted partition only
+// when both footprints and every vacated pixel support the same assignment.
+export function partition(b: Board, pair: CoupledPair, sites: number[]) {
+  const q = pair.size,
+    ink = pair.value;
+  if (sites.length !== 2 || sites[0] === sites[1]) return;
+  const boxes = sites.map((n) => [n >> 6, n % 64, (n >> 6) + q - 1, (n % 64) + q - 1] as const);
+  const visible = (y: number, x: number) =>
+    boxes.some(([t, l, h, r]) => t <= y && y <= h && l <= x && x <= r);
+  const [u, v] = boxes;
+  if (!u || !v || (Math.abs(u[0] - v[0]) < q && Math.abs(u[1] - v[1]) < q)) return;
+  for (const [t, l, h, r] of [...boxes, ...pair.boxes])
+    for (let y = t; y <= h; y++)
+      for (let x = l; x <= r; x++) {
+        if ((b.rows[y]?.[x] === ink) !== visible(y, x)) return;
+      }
+  return { ...pair, boxes };
+}
 export class TwinModel {
   private donor?: number;
   private veto = false;
-  constructor(donor?: number) {
+  private robust: boolean;
+  constructor(donor?: number, robust = false) {
+    this.robust = robust;
     this.donor = donor;
   }
   private pair?: CoupledPair;
   private evidence = new Map<string, Sample[]>();
   private floor = new Set<number>();
+  private fitted?: CoupledPair;
   private stopped = false;
   observe(b: Board, next: Board, cmd: NativeCommand) {
     if (!this.pair || this.stopped) return;
     const old = this.pair,
-      actual = read(next, old);
+      actual = this.fitted ?? read(next, old);
+    this.fitted = undefined;
     if (!actual) {
       this.stopped = true;
       return;
@@ -78,8 +100,11 @@ export class TwinModel {
       signs.set(axis, sign);
     }
     if (!signs.size || !this.floor.size) return;
-    const projection = this.donor !== undefined && !this.veto ? transport(this.donor, signs) : [];
-    for (const h of projection) signs.set(h.axis, h.parity);
+    const projection =
+      this.donor !== undefined && !this.veto
+        ? transport(this.donor, new Map([...signs].map(([axis, sign]) => [axis / pair.size, sign])))
+        : [];
+    for (const h of projection) signs.set(h.axis * pair.size, h.parity);
     const models = new Map<string, [number, number]>();
     for (const cmd of probes) {
       const samples = this.evidence.get(cmd.action_ref)!;
@@ -93,6 +118,7 @@ export class TwinModel {
       if (a && d) models.set(cmd.action_ref, [a, d]);
     }
     const start = positions(pair);
+    const uncertain = new Set<number>();
     const allowed = new Map<number, boolean>();
     function move(at: number, d: number) {
       const p = at + d;
@@ -104,26 +130,36 @@ export class TwinModel {
       for (let x = left % pair.size; x + pair.size <= 64; x += pair.size) {
         const p = y * 64 + x;
         const cells = new Set(b.rows.slice(y, y + pair.size).flatMap((r) => r.slice(x, x + pair.size)));
+        if (cells.size > 1 && [...cells].some((ink) => this.floor.has(ink))) uncertain.add(p);
         allowed.set(p, start.includes(p) || (cells.size === 1 && this.floor.has([...cells][0]!)));
       }
-    const route = path<PairState>(
-      { positions: start, via: '' },
-      (s) => s.positions[0] === s.positions[1],
-      (s) => [...models].map(([via, ds]) => ({ via, positions: s.positions.map((p, i) => move(p, ds[i]!)) })),
-      (s) => s.positions.join(),
-      Math.min(b.left, 48),
-    );
+    const solve = (avoid: boolean) =>
+      path<PairState>(
+        { positions: start, via: '' },
+        (s) => s.positions[0] === s.positions[1],
+        (s) =>
+          [...models].flatMap(([via, ds]) =>
+            avoid && s.positions.some((p, i) => uncertain.has(p + ds[i]!))
+              ? []
+              : [{ via, positions: s.positions.map((p, i) => move(p, ds[i]!)) }],
+          ),
+        (s) => s.positions.join(),
+        Math.min(b.left, 48),
+      );
+    const preferred = this.robust && uncertain.size ? solve(true) : undefined;
+    const route = preferred ?? solve(false);
     const first = route?.[0];
     if (!route || !first) return;
     return {
       ...(projection.length ? { induction: { kind: 'covariance', projection } } : {}),
-      rule: 'rendezvous',
+      rule: preferred ? 'protected-meeting' : 'rendezvous',
       operations: ['C01', 'R03', 'R02', 'S06'],
       cost: route.length,
       support: 6,
       command: { action_ref: first.via, data: {} },
       test: (next) => {
-        const seen = read(next, pair);
+        const seen = read(next, pair) ?? (this.robust ? partition(next, pair, first.positions) : undefined);
+        this.fitted = seen;
         if (!seen) return;
         const ok = same(positions(seen), first.positions);
         if (!ok && projection.length) this.veto = true;

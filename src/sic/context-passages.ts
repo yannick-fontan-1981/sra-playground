@@ -378,3 +378,6 @@ export async function planSuppliedPassages(initial: Board, advance: Stepper, exe
       }
   }
 }
+
+// Pure dependency extraction, without plan search or execution.
+export { schedule as passageObligations };
