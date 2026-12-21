@@ -6,9 +6,10 @@ import { createBrotliDecompress } from 'node:zlib';
 
 export const lab = 'docs/diagnostics/gsr-algebra/cooperation/integration/';
 export const digest = data => createHash('sha256').update(data).digest('hex');
-export const hash = b => digest(JSON.stringify([
+export const observation = b => [
   b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds,
-]));
+];
+export const hash = b => digest(JSON.stringify(observation(b)));
 export const seedFor = code => parseInt(digest('I1/' + code).slice(0, 8), 16);
 export const sample = JSON.parse(readFileSync('docs/hid/HID-50-cas.json'));
 export const source = 'a1080830693074ab978088c2a6eb863c71def346';

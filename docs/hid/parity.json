@@ -1,6 +1,11 @@
 {
   "source": "a1080830693074ab978088c2a6eb863c71def346",
   "receipt": "0754d8af356882542df67529da57b47f9498ab35726e3442eec05f0f88d7ca8b",
+  "percepts": {
+    "sha256": "774498afdf515bba0bcbc262bd36395f213c7f90d045e438a073fcc8c2bebbf7",
+    "games": 137,
+    "commands": 8722
+  },
   "arm": "active",
   "games": [
     {

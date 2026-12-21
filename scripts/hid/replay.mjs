@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { gzipSync } from 'node:zlib';
 import { physicalVisit } from '../../docs/diagnostics/gsr-algebra/cooperation/integration/an228c-ground.mjs';
-import { hash, sample, inputs, beforeDecision, source, receipt, checkBoard, verifySample, digest } from './episode.mjs';
+import { replays } from '../../docs/diagnostics/gsr-algebra/cooperation/integration/an289-receipts.mjs';
+import { lab, observation, hash, sample, inputs, beforeDecision, source, receipt, checkBoard, verifySample, digest } from './episode.mjs';
 import { dispatcher } from './native.mjs';
 
 const args = process.argv.slice(2);
@@ -13,23 +14,38 @@ const cavaOnly = args.includes('--cava');
 assert(!(cavaOnly && args.includes('--write')));
 const { records, games, meta } = await inputs();
 const dir = args.includes('--capture') ? mkdtempSync(join(tmpdir(), 'hid01-')) : null;
-const audit = { source, receipt, arm: 'active', games: [], cases: [], anomalies: [] };
+const percepts = { sha256: digest(readFileSync(lab + 'AN289-percepts.br')), games: 0, commands: 0 };
+const audit = { source, receipt, percepts, arm: 'active', games: [], cases: [], anomalies: [] };
 const codes = cavaOnly ? ['CAVA'] : [...new Set(sample.sample.map(x => x.code))];
 assert.equal(codes[0], 'CAVA');
+// AN289 verifies the full chain of receipts. Keep its data in the offline verifier only.
+const reference = new Map();
+for await (const { code, packets, fold } of replays()) {
+  assert.equal(fold, meta.get(code).fold);
+  percepts.games++;
+  percepts.commands += packets.length - 1;
+  if (codes.includes(code)) reference.set(code, packets.map(p => JSON.stringify(p)));
+}
+assert.equal(percepts.games, 137);
+assert.equal(percepts.commands, 8722);
 for (const code of codes) {
   const { seed, fold } = meta.get(code);
   const engine = dispatcher(seed);
   const selected = sample.sample.filter(x => x.code === code);
   const report = { code, seed, fold, checked: 0, levels: [], visits: [], status: 'blocked' };
   audit.games.push(report);
-  let phase = 'load', ticket;
+  let phase = 'level', ticket;
   const captures = [], matched = [];
   try {
     let board = await engine.send({ type: 'load', code, level: 1 });
+    const packets = reference.get(code);
+    assert.equal(packets.length, games.get(code).steps + 1);
+    assert(JSON.stringify(observation(board)) === packets[0], 'Initial AN289 mismatch');
     let level = 0, step, pilot, pre, before;
     for (const [type, value, ref, owner, from, to, credits] of records.get(code)) {
       if (type === 'tail') continue;
-      assert.equal(type, phase === 'load' ? 'level' : phase === 'pilot' && type === 'level' ? 'level' : phase);
+      if (phase === 'pilot' && type === 'level') phase = 'level';
+      assert.equal(type, phase);
       if (type === 'level') {
         assert.equal(value, ++level);
         assert.equal(board.level, level);
@@ -56,6 +72,7 @@ for (const code of codes) {
         assert(pre.availableActionIds.includes(value.id), 'Unavailable command');
         checkBoard(pre, from, pilot.source);
         board = await engine.send({ type: 'action', actionId: value.id, data: value.data });
+        assert(JSON.stringify(observation(board)) === packets[report.checked + 1], 'AN289 mismatch');
         assert.equal(board.levelsCompleted, credits);
         phase = 'result';
         // Only this runner handles the receipt. Never pass effect metadata to the teacher client.
