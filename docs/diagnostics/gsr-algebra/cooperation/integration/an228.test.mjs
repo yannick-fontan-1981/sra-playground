@@ -82,3 +82,9 @@ test('assignment, alternatives, protected return path and detour budget', () => 
   assert.equal(compareRoutes(run, 'a', 'goal', paths, 3).via, undefined);
   assert.equal(compareRoutes(run, 'a', 'goal', paths.slice(0, 2), 8).via, undefined);
 });
+
+test('Q02 preflights its Cartesian budget without claiming impossibility', () => {
+  const xs = Array.from({length:6},(_,i)=>'a'+i);
+  const ys = xs.map(x=>'b'+x);
+  assert.equal(assignment(session(),xs,ys,xs.map((x,i)=>[x,ys[i]])).status,'budget');
+});
