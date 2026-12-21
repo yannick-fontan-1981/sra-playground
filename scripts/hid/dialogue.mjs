@@ -99,10 +99,23 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
         assert(Array.isArray(z.box) && z.box.length === 4 && z.box.every(n=>Number.isInteger(n) && n>=0 && n<64));
         assert(z.box[0]<=z.box[2] && z.box[1]<=z.box[3]);
       }
-      if (['correct','agree'].includes(op) || input.parent !== undefined)
-        assert(events.some(e=>e.id===id && e.seq===input.parent && typeof e.text==='string'));
+      const parent = input.parent ?? (op==='agree' ?
+        events.findLast(e=>e.id===id && e.type==='proposal')?.seq : undefined);
+      if (['correct','agree'].includes(op) || parent !== undefined)
+        assert(events.some(e=>e.id===id && e.seq===parent && typeof e.text==='string'));
       const proposal = op === 'proposal';
       const extra = {};
+      if (op==='agree') {
+        const accepted = events.find(e=>e.seq===parent);
+        assert(accepted.author==='Codex','La validation doit viser une proposition ou une reformulation');
+        const sources = ['codex'];
+        if (accepted.contribution && accepted.oracleContext?.length) sources.push('oracle');
+        const scope = input.scope ?? sources;
+        assert(Array.isArray(scope) && scope.length && scope.every(s=>sources.includes(s)));
+        extra.adoption = {scope, targets:['worldModel','reasoningPrinciples'],
+          oracleRefs:scope.includes('oracle') ? accepted.oracleContext : [],
+          pilot:false};
+      }
       if (proposal) {
         assert(read.has(id), 'Lecture guidée requise');
         for (const key of ['prediction','rival','test']) {
@@ -114,7 +127,7 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
         extra.contribution = input.contribution;
       }
       const seq = record(id, op, { author:op==='codex'||proposal?'Codex':'Yannick', text, link, zones,
-        parent:input.parent, timing:exposed.has(id)?'retrospective':'prospective',
+        parent, timing:exposed.has(id)?'retrospective':'prospective',
         oracleContext:consulted.map(e=>e.seq), ...extra });
       return {id,seq,exposed:exposed.has(id)};
     }

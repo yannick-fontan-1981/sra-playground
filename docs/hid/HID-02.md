@@ -22,6 +22,12 @@ Si le résultat a déjà été discuté ailleurs, consigner cette exposition et 
 
 **Principe proposé par Yannick, à éprouver.** Quand plusieurs hypothèses restent compatibles, les conserver et choisir une intervention dont les résultats attendus diffèrent. Par exemple, si deux objets peuvent être le curseur, cliquer sur une destination commune et suivre chaque objet depuis son emplacement initial. Si le résultat est ambigu, différer l’attribution. Codex propose de privilégier à risque comparable une intervention qui fait aussi progresser la partie.
 
+## Quand Yannick dit « je valide »
+
+Sauf restriction explicite, cette formule demande d’intégrer **la proposition de Codex et l’apport de l’oracle présentés ensemble** dans la modélisation et les principes de raisonnement HID. Conserver le texte original. Utiliser `agree` avec la dernière proposition de la décision courante, préciser `parent` si une autre proposition est désignée. `scope` permet une validation limitée à `["codex"]` ou `["oracle"]`. Consigner chaque restriction précise dans le texte et la respecter.
+
+Dans le même échange, traduire les apports en relations, prévisions, contre-exemples et procédures de vérification. Ajouter les règles au modèle de travail, les tester et rendre compte de leur portée. Une ligne de journal seule ne termine pas l’intégration. L’accord ne prouve pas une loi physique et ne donne pas au pilote autonome une nouvelle autorisation de commande. Attendre une demande de progression pour révéler le geste.
+
 ## Modélisation validée pour la revue
 
 La [modélisation des destinations](../../src/gsa/landing-hypotheses.mjs) étend localement l’ontologie GSA et utilise `WorldGraph`. Elle ne change pas la politique du pilote. La validation humaine concerne la pertinence de l’hypothèse et du principe. Son domaine de transfert reste à mesurer.
@@ -30,6 +36,11 @@ La [modélisation des destinations](../../src/gsa/landing-hypotheses.mjs) étend
 - **Admission et progression.** Une mise en évidence suggère une possibilité locale. Elle ne démontre ni une arrivée ni la viabilité du trajet. En mode guidé, `hidHypotheses` expose les candidats séparément de la trace historique. Le détecteur actuel compare des composantes de même emprise et peut manquer d’autres signatures visuelles.
 - **Portée d’une observation.** À la révélation, `hidEvidence` mesure seulement le déplacement d’une signature unique entre départ et arrivée avec un repère fixe. Sa réapparition est compatible avec un déplacement ou une substitution. Un exemple ne valide pas les autres directions.
 - **Action instructive.** À risque et coût comparables, `usefulProbes` privilégie les tests qui distinguent des hypothèses et servent aussi l’objectif. Les prédictions et l’intérêt pour le but doivent être fournis indépendamment. Conserver les ex æquo. Le filtre sert à la revue et ne déclenche aucun clic.
+- **Dépendance dynamique.** Après déplacement, comparer les sites attendus depuis le nouveau point aux sites réellement mis en évidence. Une concordance renforce la relation. Une absence ou un ajout inattendu impose de revoir la projection. En cas de lecture insuffisante, suspendre le verdict.
+- **Conséquences indirectes.** Comparer tout le plateau après stabilisation et conserver les régions modifiées hors des objets suivis. Une barre qui raccourcit évoque une réserve. Garder sa longueur en pixels, sans la convertir en gestes ni supposer que sa variation est constante. L’oracle peut proposer une interprétation distincte.
+- **Simulation avant le clic.** Dès qu’une loi candidate lie les destinations futures à l’action, [simuler les états successifs](../../src/gsa/landing-simulation.mjs) jusqu’au but. Utiliser les choix visibles au premier pas et les choix simulés ensuite. Dans une grille fixe, l’adaptateur suppose un terrain constant, une cible fixe et une famille de déplacements stable. Recalculer après chaque geste. Pour une porte, une collecte ou un budget déterminant, inclure cette mémoire dans la clé d’état avant toute conclusion. Le simulateur générique accepte ces états, l’adaptateur visuel actuel ne les infère pas.
+
+La commande guidée fournit `hidSimulation` avec le chemin hypothétique et les choix prédits après chaque premier clic. Utiliser `{"op":"resume","simulate":true}` avec un nouveau nom de fichier pour tracer ce chemin. Le retour livré séparément contient `hidRedistribution` et `hidIndirect`. Ces analyses HID restent distinctes des décisions archivées de GSA.
 
 Origine de la proposition et de la validation humaine dans la revue du premier geste de CAVA, avec la fiche de raisonnement, sections 3 et 3.2. Les tests contrôlent la palette inversée, l’ambiguïté, les témoins manquants et les deux premiers plateaux. Ils ne constituent pas une épreuve de transfert sur un jeu indépendant.
 

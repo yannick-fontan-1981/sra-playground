@@ -6,7 +6,8 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample } from '../../scripts/hid/episode.mjs';
-import { geometry, compareLanding } from '../../scripts/hid/geometry.mjs';
+import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
+import { assessRedistribution, simulateRoute } from '../../src/gsa/landing-simulation.mjs';
 import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
 import { ontology } from '../../src/gsa/ontology.mjs';
 
@@ -86,8 +87,44 @@ test('oracle consultation is explicit, source-bound and never substitutes for hu
   assert.deepEqual(history.at(-1).oracleContext,[ref.seq]);
   assert(!readFileSync(journal,'utf8').includes('solution cachée'));
   assert.throws(()=>resume({op:'reveal',id}),/Attendre/);
+  resume({op:'agree',id,text:'Je valide'});
+  const accepted=start()({op:'history'}).at(-1);
+  assert.equal(accepted.parent,history.at(-1).seq);
+  assert.deepEqual(accepted.adoption,{scope:['codex','oracle'],targets:['worldModel','reasoningPrinciples'],
+    oracleRefs:[ref.seq],pilot:false});
+  resume({op:'agree',id,text:'Seulement Codex',scope:['codex']});
+  assert.deepEqual(resume({op:'history'}).at(-1).adoption.oracleRefs,[]);
   const next=resume({op:'next'});
+  assert.throws(()=>resume({op:'agree',id:next.id,text:'Je valide'}));
   assert.throws(()=>resume({...proposal,id:next.id}),/apport/);
+});
+
+test('simulate state-dependent options, detect a missing landing and a remote indicator',{skip:!root},t=>{
+  const turn=session(t).start();
+  const id='CAVA/1/2', {before}=turn({op:'show',id});
+  const plan=projection(before.frame,2);
+  assert.equal(plan.route.path.length,6);
+  assert.deepEqual(plan.route.path[0],[28,50]);
+  turn({op:'skip',id,text:'test'});
+  const {after}=turn({op:'reveal',id});
+  const result=reviewTransition(before,after);
+  assert.equal(result.redistribution.status,'supported');
+  assert.deepEqual(result.redistribution.expected,[[21,36],[35,36]]);
+  assert.deepEqual(result.indirect.regions,[[38,1,41,2]]);
+  assert.equal(result.indirect.bars[0].delta,-4);
+  assert.equal(result.indirect.bars[0].resourcePerCommand,null);
+  assert.deepEqual(projection(after.frame,3).route.path,plan.route.path.slice(1));
+  assert.equal(assessRedistribution(plan,result.evidence[0],[[21,36],[7,11]]).status,'revise');
+  assert.equal(assessRedistribution(plan,result.evidence[0],[]).status,'unresolved');
+  assert.deepEqual(indirectChanges([[1,0],[0,0]],[[1,0],[0,1]]).regions,[[1,1,1,1]]);
+});
+
+test('a changed switch can require revisiting the same location',()=>{
+  const system={start:[0,false],key:s=>s.join(),goal:([p])=>p===2,
+    actions:([p,on])=>p===1?[0]:on?[2]:[1],step:([,on],p)=>[p,on || p===1]};
+  assert.deepEqual(simulateRoute(system).path,[1,0,2]);
+  assert.equal(simulateRoute({...system,budget:2}).status,'limit');
+  assert.equal(simulateRoute({...system,actions:()=>[]}).status,'no-route-in-model');
 });
 
 test('blind observation and graphic do not depend on the answer file',{skip:!root}, t=>{

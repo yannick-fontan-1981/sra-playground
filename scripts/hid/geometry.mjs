@@ -1,16 +1,17 @@
 import { geometricComponents } from '../../src/logos-engine/v6-native-observer.ts';
 import { landingGraph, landingEvidence } from '../../src/gsa/landing-hypotheses.mjs';
 import { digest } from './episode.mjs';
+import { projectLandings, assessRedistribution } from '../../src/gsa/landing-simulation.mjs';
 
 const point = ({bbox:[l,t,r,b]}) => [Math.ceil((l+r)/2),Math.ceil((t+b)/2)];
 const samePoint = (a,b) => a[0]===b[0] && a[1]===b[1];
+const extent = ({bbox:[l,t,r,b]}) => [r-l+1,b-t+1].join('/');
 
 // Candidate grid sites are groups of solid components of like size and ink.
 // Inset components of the same extent provide possible anchors. No label,
 // click, game name, chosen plan, or future image enters this calculation.
 export function geometry(rows,tick) {
   const parts = geometricComponents(rows);
-  const extent = ({bbox:[l,t,r,b]}) => [r-l+1,b-t+1].join('/');
   const results = [];
   for (const [size,peers] of Map.groupBy(parts,extent)) {
     const anchors = peers.filter(p=>!p.rectangular).map(p=>({id:p.id,point:point(p)}));
@@ -25,6 +26,24 @@ export function geometry(rows,tick) {
     }
   }
   return results;
+}
+
+// Only project a board with an unambiguous anchor and an inset goal candidate.
+export function projection(rows,tick) {
+  const candidates=geometry(rows,tick);
+  if (!candidates.length) return;
+  const {anchor,offset,size}=candidates[0];
+  if (candidates.some(h=>h.size!==size || !samePoint(h.anchor,anchor) || !samePoint(h.offset,offset))) return;
+  const parts=geometricComponents(rows);
+  const peers=parts.filter(p=>extent(p)===size);
+  const actor=peers.find(p=>samePoint(point(p),anchor));
+  const goals=peers.filter(p=>!p.rectangular && p!==actor && parts.some(q=>{
+    const [l,t,r,b]=p.bbox,[x,y,u,v]=q.bbox;
+    return x>l && y>t && u<r && v<b && x+u===l+r && y+v===t+b;
+  }));
+  if (goals.length!==1) return;
+  const sites=peers.filter(p=>p.rectangular && p.color===actor.color).map(point);
+  return projectLandings({anchor,goal:point(goals[0]),sites,lit:candidates.map(h=>h.site),offset});
 }
 
 // Resolve only the clicked edge, after disclosure. A visually identical
@@ -48,4 +67,53 @@ export function compareLanding(before,after) {
       departed:identified && !samePoint(now(actor),origin),
       arrived:identified && samePoint(now(actor),destination)})};
   });
+}
+
+// Search the entire stable display. Preserve remote changes even when no bar
+// explains them. Width and height are observations, never action counts.
+export function indirectChanges(rows,next,local=[]) {
+  if (rows.length!==next.length || rows.some((r,y)=>r.length!==next[y].length)) return;
+  const parts=geometricComponents(rows), later=geometricComponents(next);
+  const ignored=new Set(local.map(p=>p.join()));
+  const changed=rows.map((r,y)=>r.map((ink,x)=>Number(ink!==next[y][x])));
+  for (const part of [...parts,...later]) {
+    if (!ignored.has(point(part).join())) continue;
+    const [x,y]=part.bbox;
+    for (const [dx,dy] of part.mask) changed[y+dy][x+dx]=0;
+  }
+  const regions=geometricComponents(changed).filter(p=>p.color===1).map(p=>p.bbox);
+  const bars=[];
+  for (const p of parts) {
+    if (!p.rectangular || ignored.has(point(p).join())) continue;
+    const [l,t,r,b]=p.bbox;
+    const horizontal=r-l>b-t;
+    const length=([x,y,u,v])=>horizontal?u-x+1:v-y+1;
+    const width=horizontal?b-t+1:r-l+1;
+    if (length(p.bbox)<3*width) continue;
+    const matches=later.filter(q=>{
+      if (q.color!==p.color || !q.rectangular) return false;
+      const [x,y,u,v]=q.bbox;
+      return horizontal ? y===t && v===b && (x===l || u===r) :
+        x===l && u===r && (y===t || v===b);
+    });
+    if (matches.length!==1) continue;
+    const from=length(p.bbox),to=length(matches[0].bbox);
+    if (from!==to) bars.push({box:p.bbox,from,to,delta:to-from,
+      unit:'pixels',resourcePerCommand:null,interpretation:'possible indicator'});
+  }
+  return {regions,bars};
+}
+
+export function reviewTransition(before,after) {
+  if (before.level!==after.level) return {status:'level change'};
+  const tick=Number(before.ticket.split('/')[1]);
+  const plan=projection(before.frame,tick);
+  const observed=geometry(after.frame,tick+1);
+  const evidence=compareLanding(before,after);
+  const motion=evidence.length===1 ? evidence[0] : null;
+  const sites=motion && observed.filter(h=>samePoint(h.anchor,motion.destination)).map(h=>h.site);
+  const local=plan && motion?.observedOffset ? [plan.anchor,motion.destination,
+    ...plan.choices.map(c=>c.site),...sites] : [];
+  return {evidence,redistribution:plan && assessRedistribution(plan,motion,sites),
+    indirect:indirectChanges(before.frame,after.frame,local)};
 }

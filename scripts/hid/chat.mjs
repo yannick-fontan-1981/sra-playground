@@ -2,13 +2,15 @@ import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { openDialogue } from './dialogue.mjs';
-import { geometry, compareLanding } from './geometry.mjs';
+import { geometry, projection, reviewTransition } from './geometry.mjs';
 
-export function diagram(view, boxes = []) {
+export function diagram(view, boxes = [], simulate = false) {
   const board = view.after ?? view.before ?? view;
   const {frame, palette} = board;
   const [code, level, step] = view.id.split('/');
-  const label = view.after ? 'Après le geste' : view.instant ? 'Image ' + view.instant : 'Avant le geste';
+  if (simulate) assert(!view.free && !view.after && view.hidSimulation?.route.status==='projected',
+    'Aucun trajet projeté pour cette vue');
+  const label = simulate ? 'Trajet simulé' : view.after ? 'Après le geste' : view.instant ? 'Image ' + view.instant : 'Avant le geste';
   const parts = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="740" height="788" viewBox="0 0 740 788">',
     '<rect width="740" height="788" fill="#101921" rx="20"/>',
@@ -38,6 +40,18 @@ export function diagram(view, boxes = []) {
     assert([x,y,r,b].every(n=>Number.isInteger(n) && n>=0 && n<64) && x<=r && y<=b);
     parts.push('<rect x="'+(10*x)+'" y="'+(10*y)+'" width="'+(10*(r-x+1))+'" height="'+(10*(b-y+1))+'" fill="none" stroke="#ff64cb" stroke-width="3"/>');
   }
+  if (simulate) {
+    const {anchor,route}=view.hidSimulation;
+    const points=[anchor,...route.path].map(([x,y])=>[10*x,10*y]);
+    parts.push('<g shape-rendering="geometricPrecision" font-family="Segoe UI,Arial" text-anchor="middle">',
+      '<polyline fill="none" stroke="#171722" stroke-width="7" points="'+points.join(' ')+'"/>',
+      '<polyline fill="none" stroke="#ffb044" stroke-width="4" stroke-dasharray="7 4" points="'+points.join(' ')+'"/>');
+    points.forEach(([x,y],i)=>{
+      if (i) parts.push('<circle cx="'+x+'" cy="'+y+'" r="17" fill="#ffb044" stroke="#161a20" stroke-width="3"/>',
+        '<text x="'+x+'" y="'+(y+7)+'" fill="#15181e" font-weight="700" font-size="21">'+i+'</text>');
+    });
+    parts.push('<text x="320" y="670" font-size="17" fill="#fdc471">Ordre des clics envisagés · Terrain supposé fixe</text></g>');
+  }
   return parts.join('') + '</g></svg>';
 }
 
@@ -49,11 +63,19 @@ if (import.meta.main) {
   const sharp = target?.endsWith('.png') && createRequire(import.meta.url)('sharp');
   const view = openDialogue(HID_CAPTURE,HID_JOURNAL)(input);
   // Keep new teaching hypotheses separate from the frozen AN228c packet.
-  if (view.before && !view.free && !view.after)
-    view.hidHypotheses = geometry(view.before.frame,Number(view.before.ticket.split('/')[1]));
-  if (view.after) view.hidEvidence = compareLanding(view.before,view.after);
+  if (view.before && !view.free && !view.after) {
+    const tick=Number(view.before.ticket.split('/')[1]);
+    view.hidHypotheses = geometry(view.before.frame,tick);
+    view.hidSimulation = projection(view.before.frame,tick);
+  }
+  if (view.after) {
+    const review = reviewTransition(view.before,view.after);
+    view.hidEvidence = review.evidence;
+    view.hidRedistribution = review.redistribution;
+    view.hidIndirect = review.indirect;
+  }
   if (target && (view.before || view.after || view.frame)) {
-    const svg = diagram(view,input.boxes);
+    const svg = diagram(view,input.boxes,input.simulate === true);
     if (sharp) await sharp(Buffer.from(svg)).png().toFile(target);
     else writeFileSync(target,svg);
   }
