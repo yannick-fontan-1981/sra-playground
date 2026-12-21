@@ -57,7 +57,9 @@ registerHooks({
 crypto.randomUUID = () => '98d555fa-6cf9-42fc-b483-9225bfc834d9';
 const [dir, code, id = 'AN8', ...arms] = process.argv.slice(2);
 assert(/^AN\d+[bc]?$/.test(id));
-const report = id === 'AN228b' ? (await import('./an96-versions.mjs')).version(id) : (await import('./' + id + '.json', { with: { type: 'json' } })).default;
+const report = ['AN228b', 'AN228c'].includes(id)
+  ? (await import('./an96-versions.mjs')).version(id)
+  : (await import('./' + id + '.json', { with: { type: 'json' } })).default;
 assert(catalog.some((x) => x.code === code));
 seed = parseInt(
   createHash('sha256')
@@ -86,10 +88,10 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   );
   let b = await game({ type: 'load', code, level: 1 }),
     actions = 0;
-  const measure = ['AN204', 'AN216', 'AN216b', 'AN228b'].includes(id)
+  const measure = ['AN204', 'AN216', 'AN216b', 'AN228b', 'AN228c'].includes(id)
     ? (await import('./an204-ground.mjs')).measureResponses
     : null;
-  const checkRoles = ['AN216', 'AN216b', 'AN228b'].includes(id)
+  const checkRoles = ['AN216', 'AN216b', 'AN228b', 'AN228c'].includes(id)
     ? (await import('./an216-ground.mjs')).verifyRoles
     : null;
   const feedback = checkRoles
@@ -101,6 +103,16 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   const score = { partner: 0, control: 0, both: 0, neither: 0 };
   let audit = false,
     pilot;
+  const ground = id === 'AN228c' ? await import('./an228c-ground.mjs') : null;
+  const direct = [],
+    triedLevels = new Set();
+  const movements = ground
+    ? new Map(
+        events
+          .filter((x) => x[0] === 'result')
+          .map(([, r]) => [r.ticket, r.validation.agenda.model?.movement]),
+      )
+    : null;
   const prefix = [],
     tested = new Set();
   const diagnostic = process.argv.includes('--investigate');
@@ -146,8 +158,16 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
       }
       prefix.push(s);
     }
+    const visit = ground && pilot.library.agenda.model?.visit;
+    if (visit && !triedLevels.has(b.level)) {
+      triedLevels.add(b.level);
+      const other = await ground.compareDirect({ game, code, prefix, board: b, hash, visit });
+      if (other) direct.push(other);
+    }
+    if (ground && !diagnostic) prefix.push(s);
     const previous = b;
     b = await game({ type: 'action', actionId: s.id, data: s.data });
+    if (visit) ground.physicalVisit(previous, b, s, visit, movements.get(ticket));
     measure?.(pilot, previous, b, s, score);
     checkRoles?.(pilot, feedback.get(ticket), previous, b, s, roles);
     assert.equal(hash(b), to);
@@ -170,6 +190,9 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   }
   assert.equal(b.levelsCompleted, r.levels);
   assert.equal(actions, r.actions);
-  if (measure) console.log(JSON.stringify({ code, arm, actions, won: r.levels, score, roles }));
+  if (measure)
+    console.log(
+      JSON.stringify({ code, arm, actions, won: r.levels, score, roles, ...(ground ? { direct } : {}) }),
+    );
   else console.log({ code, arm, actions, won: r.levels });
 }

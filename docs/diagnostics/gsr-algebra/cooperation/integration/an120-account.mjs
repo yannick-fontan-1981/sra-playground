@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { investigationLedger } from './an144-account.mjs';
 import { meaningLedger } from './an168-account.mjs';
-export function account(investigating = false, meaning = false, tree = false, world = false, roles = false, ontology = false) {
+export function account(investigating = false, meaning = false, tree = false, world = false, roles = false, ontology = false, model = false) {
   const study = meaning ? meaningLedger() : undefined;
   const ledger = investigating ? investigationLedger() : undefined;
   const rows = Object.fromEntries(
@@ -48,7 +48,8 @@ export function account(investigating = false, meaning = false, tree = false, wo
   function accept({ code, arm, level, v, result }) {
     const a = v.library.agenda;
     if (arm === 'base') {
-      if (ontology) assert(a?.meaning?.roles && !a.meaning.roles.ontology);
+      if (model) assert(a?.meaning?.roles?.ontology && !a.model);
+      else if (ontology) assert(a?.meaning?.roles && !a.meaning.roles.ontology);
       else if (roles) assert(a?.meaning?.world && !a.meaning.roles);
       else if (world) assert(a?.meaning?.tree && !a.meaning.world);
       else if (tree) assert(a?.meaning && !a.meaning.tree);
@@ -61,6 +62,7 @@ export function account(investigating = false, meaning = false, tree = false, wo
     assert.equal(v.library.calls.filter((id) => id === 'P01').length, 1);
     if (roles) assert(a.meaning.roles);
     if (ontology) assert(a.meaning.roles.ontology);
+    if (model) assert(a.model);
     if (world) assert(a.meaning.world);
     if (tree) assert(a.meaning.tree);
     study?.check(arm, code, level, v, result);
@@ -87,7 +89,10 @@ export function account(investigating = false, meaning = false, tree = false, wo
           const x = a.meaning.roles.vote,
             y = reference.a.meaning.roles.vote;
           assert.deepEqual(a.meaning.world.counts, reference.a.meaning.world.counts);
-          if (ontology && v.command !== reference.command) {
+          if (model && a.kind === 'model') {
+            assert(a.model.proposal?.active || a.model.visit);
+            assert.equal(v.command, a.model.visit ? 'ACTION6:'+a.model.visit.to : a.model.proposal.projected);
+          } else if (ontology && v.command !== reference.command) {
             assert(x || y);
             assert.equal(x?.prior ?? v.command, y?.prior ?? reference.command);
             if (x) assert.equal(x.projected, v.command);

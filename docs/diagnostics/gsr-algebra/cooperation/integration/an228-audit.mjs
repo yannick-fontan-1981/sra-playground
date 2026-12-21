@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 const [root, previous, dest] = process.argv.slice(2),
-  phase = 'AN228b',
+  phase = process.argv[5] ?? 'AN228b',
   source = version(phase).sha;
 const metadata = (dir, arm) =>
   Object.fromEntries(
@@ -21,6 +21,7 @@ const protocols = metadata(previous, 'active');
 assert.equal(Object.keys(protocols).length, 137);
 const arms = ['base', 'observe', 'off', 'active'];
 for (const arm of arms) assert.deepEqual(metadata(root, arm), protocols);
+const model = phase === 'AN228c';
 const labels = ['quiet', 'local', 'remote', 'linked'];
 const blank = () => labels.map(() => 0);
 const bank = new Map(),
@@ -50,8 +51,11 @@ const summary = () => ({
   pooled: 0,
 });
 const close = (a, b) => assert(Math.abs(a - b) < 1e-10, a + ' != ' + b);
+import { modelAudit } from './an228c-account.mjs';
+const explanation = model ? modelAudit() : undefined;
 const parity = new Map();
 function inspect(event) {
+  explanation?.record(event);
   const { code, level, arm, v, result } = event;
   if (['observe', 'active'].includes(arm)) control.accept(event);
   const t = v.library.agenda.meaning.roles,
@@ -76,7 +80,7 @@ function inspect(event) {
       parity.delete(id);
     }
   }
-  if (arm === 'base') {
+  if (arm === 'base' && !model) {
     assert(!note);
     return;
   }
@@ -125,8 +129,10 @@ function inspect(event) {
     for (const entry of t.ranking) {
       const { family, query, score, penalty } = entry;
       check(family, query);
-      if (arm !== 'observe')
-        close(score, query.pooled + query.track + (arm === 'active' ? query.bonus : 0) - penalty);
+      if (model || arm !== 'observe') {
+        const bonus = model ? ['base', 'observe'].includes(arm) : arm === 'active';
+        close(score, query.pooled + query.track + (bonus ? query.bonus : 0) - penalty);
+      }
       assert(score <= last);
       last = score;
       stats.scores++;
@@ -165,6 +171,10 @@ const data = experiment(root, source, true, arms, inspect);
 const historic = experiment(previous, version('AN204').sha, true, ['active']).active;
 assert.deepEqual(data.base.games, data.observe.games);
 const checked = control.finish();
+if (model) {
+  const old = experiment(process.argv[6], version('AN228b').sha, true, ['off']);
+  assert.deepEqual(old.off.games, data.off.games);
+}
 for (const arm of arms) {
   const s = summary();
   for (const [id, r] of Object.entries(rows))
@@ -224,7 +234,7 @@ for (const [key, left, right] of [
   }
 }
 assert.equal(parity.size, 0);
-const report = { source, best, comparisons, rows };
+const report = { source, best, comparisons, rows, model: explanation?.finish() };
 writeFileSync(join(dest, phase + '-ontology.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(
   best,
