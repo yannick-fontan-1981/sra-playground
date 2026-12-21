@@ -170,6 +170,7 @@ export class Roles {
       this.stopped = true;
       return;
     }
+    const causal = this.stage >= 40 ? relevance(before, this.route, b.o.observation_ref, b.left) : undefined;
     return {
       ...(this.stage >= 40
         ? {
@@ -178,7 +179,7 @@ export class Roles {
               ...this.source,
               plans: this.choices,
               alternative: this.alternative,
-              causal: relevance(before, this.route, b.o.observation_ref, b.left),
+              causal,
             },
           }
         : this.source
@@ -198,7 +199,7 @@ export class Roles {
       cost: this.route.length,
       support: 12,
       command: { action_ref: proposed, data: {} },
-      operations: ['C01', 'R03', 'S03', 'R02', 'S06', 'P03'],
+      operations: ['C01', 'R03', 'S03', 'R02', 'S06', 'P03', ...(causal ? ['J01'] : [])],
       test: (next) => {
         const selected = axis === 0;
         const options = selected ? [0] : [...this.knowledge.get(proposed)!];

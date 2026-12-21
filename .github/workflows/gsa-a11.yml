@@ -1,4 +1,4 @@
-name: GSA AN40 autonomous paired qualification vs AN8
+name: GSA AN51 autonomous paired qualification vs AN8
 on:
   push:
     branches: [feat/gsa-world-models]
@@ -9,7 +9,7 @@ env:
   GSA_A11: '1'
   GSA_A12: '1'
   GSA_AN: '1'
-  GSA_NIGHT: '40'
+  GSA_NIGHT: '51'
   GSA_I16: '1'
   GSA_I11: '1'
   GSA_GOAL: '1'
@@ -66,7 +66,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: an40-${{ matrix.arm }}-${{ matrix.id }}
+          name: an51-${{ matrix.arm }}-${{ matrix.id }}
           path: qualification/receipts/
           if-no-files-found: error
           compression-level: 0

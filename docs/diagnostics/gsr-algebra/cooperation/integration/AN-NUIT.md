@@ -29,3 +29,9 @@ Dans les scènes couplées, la conservation des deux empreintes au contact exige
 ### Mesure AN40
 
 [Campagne 50729131630](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50729131630) sur f2a8ff178. [Résultats](AN40.json). 105 → 111 → 111, M0R0 L2 ajouté, aucune perte face à AN26. Aucun changement de commande dû au nouveau transfert sur les 137 jeux. La traction prouvée sur deux contacts ne procure plus de gain face au témoin capable de générer le même rival. Les 270 scores d'omission des rôles sont associés à C14, C21, C28, C10 et C27. Aucun arbitrage entre deux plans achevés n'a été observé. Aucune preuve d'utilité causale du classement à ce stade. Suite prioritaire aux 85 échecs entièrement exploratoires.
+
+## F et G · AN41 à AN51
+
+[Inventaire](AN51-inventory.json) des 121 identifiants intervenant dans au moins un niveau gagné du mixte. Ce compteur n'établit pas leur nécessité. an-distill.mjs combine les tickets par niveau, réduit 74 épisodes de 19 groupes à des statistiques de transition entre trois usages d'un contrôle anonyme, nouveau, répété ou repris. Les positions et les commandes ne sont pas transférées. Le pilote actif filtre les groupes avant agrégation, normalise chaque groupe et ne départage que des choix déjà équivalents pour le moteur local.
+
+Une même recherche sur produit fini propose des expériences de couverture de configurations et des interventions sur les entrées d'un réseau de portes. Les cycles possibles, le couplage de plusieurs indicateurs, la composition de leurs bascules et le maintien des formes après changement d'échelle sont testés en jeu. Les capteurs de géométrie et l'estimation de l'activation viennent de modules communs. Les stratégies de couverture et d'évaluation sont encore programmées. La distillation reste partielle. J01 est désormais marqué seulement en présence du score par omission.

@@ -18,6 +18,11 @@ const inspect = ({ code, level, arm, v, result, pre, post }) => {
   if (p) {
     assert(arm !== 'base');
     const fold = folds.index[code];
+    if (p.proposal) {
+      assert.equal(arm, 'active');
+      assert(p.proposal.eligible.length >= 2 && !p.proposal.eligible.includes(fold));
+      assert.equal(p.axis, p.proposal.axis);
+    }
     if (p.kind === 'rear') {
       assert.equal(arm, 'active');
       const x = samples.find((x) => x.from + '>' + x.to === p.proof.receipt);

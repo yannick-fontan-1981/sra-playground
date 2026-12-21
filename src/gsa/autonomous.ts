@@ -1,3 +1,4 @@
+import { Experiments } from './experiments.ts';
 import { Transfer } from './transfer.ts';
 import type { Projection } from './structural.ts';
 import { Grip } from './grip.ts';
@@ -82,6 +83,7 @@ export class Autonomous {
   private actors: boolean;
   private transfer?: Transfer;
   private night = 0;
+  private experiments?: Experiments;
   private donor?: number;
   constructor(
     fold?: number,
@@ -94,6 +96,7 @@ export class Autonomous {
     this.donor = donor ? fold : undefined;
     this.roles = new Roles(night, this.donor);
     this.twin = new TwinModel(this.donor, this.night >= 40);
+    if (this.night >= 51) this.experiments = new Experiments(this.donor);
     if (mode !== 'off' && fold !== undefined) this.transfer = new Transfer(fold, mode === 'analogy');
     this.actors = actors;
     this.fold = fold;
@@ -110,6 +113,7 @@ export class Autonomous {
     this.fallback = new GsaPilot(this.fold);
     this.rules = gridRules();
     this.twin = new TwinModel(this.donor, this.night >= 40);
+    this.experiments?.boundary();
     this.rejected.clear();
     this.attempts.clear();
     this.local.clear();
@@ -144,6 +148,7 @@ export class Autonomous {
     offer(this.roles.predict(b));
     offer(this.twin.predict(b));
     if (!choices.length) offer(this.transfer?.predict(b));
+    if (!choices.length) offer(this.experiments?.predict(b));
     const score = (p: Prediction) => {
       const history = this.local.get(p.rule) ?? [];
       const corroborated = history.length >= 2 && agreement.run(history.slice(-2)) === 'supported';

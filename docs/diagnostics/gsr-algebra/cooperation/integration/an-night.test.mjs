@@ -72,3 +72,22 @@ test('rebind rear contact and test predicted goal against omission on two recodi
     assert(!relevance(b, steps, 'scene', 0));
   }
 });
+
+import { preference } from '../../../../../src/gsa/experiments.ts';
+import grammar from '../../../../../src/gsa/methods.json' with { type: 'json' };
+test('factor transfer only breaks ties and excludes the entire target group', () => {
+  for (const x of grammar) assert.equal(x.group, folds.index[x.code]);
+  for (const fold of new Set(Object.values(folds.index))) {
+    assert.deepEqual(
+      preference(fold, [2], [2, 1]),
+      preference(
+        fold,
+        [2],
+        [2, 1],
+        grammar.filter((x) => x.group !== fold),
+      ),
+    );
+    assert.equal(preference(fold, [2], [1]), undefined);
+    assert.equal(preference(fold, [2], [1, 3]), undefined);
+  }
+});

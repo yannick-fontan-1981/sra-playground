@@ -1,0 +1,821 @@
+[
+  {
+    "group": 66,
+    "code": "FT09",
+    "level": 1,
+    "final": "348563fb38f9b2e92603b3ff5a20ea7a5235e16008a229aff2b4aaf9be47777f",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 66,
+    "code": "LP85",
+    "level": 2,
+    "final": "e5cb36e200929c14c5b8bb3785d8909b481e02515a0965225f6d311d646769a6",
+    "counts": {
+      "new/new": 2,
+      "new/return": 1,
+      "return/stay": 2,
+      "stay/stay": 2,
+      "stay/return": 2
+    }
+  },
+  {
+    "group": 66,
+    "code": "LP85",
+    "level": 3,
+    "final": "5e1f0de655af6914ad9e771ff80a571373483043e98451bb941899bb74367938",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 1,
+      "stay/stay": 13,
+      "stay/return": 2,
+      "return/return": 2,
+      "return/stay": 2
+    }
+  },
+  {
+    "group": 66,
+    "code": "LP85",
+    "level": 4,
+    "final": "658dcff8a743b84602225c3af42461fa282cb0da68e29140a85d3b70396a14df",
+    "counts": {
+      "new/new": 1,
+      "new/return": 1,
+      "return/return": 3,
+      "return/stay": 2,
+      "stay/stay": 5,
+      "stay/return": 1
+    }
+  },
+  {
+    "group": 66,
+    "code": "LP85",
+    "level": 5,
+    "final": "00bc831e7beb10d24756a6d211612dd52d86763a5d9c6317aab20753e643b328",
+    "counts": {
+      "new/new": 2,
+      "new/stay": 1,
+      "stay/stay": 8,
+      "stay/return": 2,
+      "return/return": 2,
+      "return/stay": 2
+    }
+  },
+  {
+    "group": 66,
+    "code": "LP85",
+    "level": 7,
+    "final": "a27a2e0bfaf826e883dea2fea46ed8806359e777716fe70144c4dfea5749292a",
+    "counts": {
+      "new/new": 2,
+      "new/return": 1,
+      "return/return": 3,
+      "return/stay": 1,
+      "stay/return": 1
+    }
+  },
+  {
+    "group": 66,
+    "code": "S5I5",
+    "level": 1,
+    "final": "b70d31dbc804600153a43d8679c7646b8824ef1afd9529053a053dcbcf1f2bc3",
+    "counts": {
+      "new/stay": 2,
+      "stay/stay": 9,
+      "stay/new": 1
+    }
+  },
+  {
+    "group": 66,
+    "code": "S5I5",
+    "level": 2,
+    "final": "0ddca8230429d7a8c27feea6fd6de3dd36ec1c73c48e5035ad03753f67e8f5ab",
+    "counts": {
+      "new/new": 4,
+      "new/return": 4,
+      "return/new": 1,
+      "return/return": 2,
+      "return/stay": 4,
+      "stay/stay": 17,
+      "stay/return": 3
+    }
+  },
+  {
+    "group": 66,
+    "code": "S5I5",
+    "level": 3,
+    "final": "3ff71245ee979445691eb736762ae31719a86bb9cbb4675ced5fed743bb922c5",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 5,
+      "stay/new": 4,
+      "stay/stay": 22,
+      "stay/return": 2,
+      "return/stay": 2
+    }
+  },
+  {
+    "group": 66,
+    "code": "S5I5",
+    "level": 5,
+    "final": "a8baeb952c00a6469d1c5fcef690b8ec64aca720fb522f8214042d965279d17c",
+    "counts": {
+      "new/new": 2,
+      "new/stay": 4,
+      "stay/stay": 10,
+      "stay/new": 3,
+      "stay/return": 4,
+      "return/stay": 4
+    }
+  },
+  {
+    "group": 66,
+    "code": "S5I5",
+    "level": 6,
+    "final": "36db0f6060c9d0db5d423ee7edb63ad3d64be656aecee95fd687e1660fff2e03",
+    "counts": {
+      "new/stay": 4,
+      "stay/new": 2,
+      "new/new": 2,
+      "stay/stay": 13,
+      "stay/return": 2,
+      "return/new": 1
+    }
+  },
+  {
+    "group": 66,
+    "code": "S5I5",
+    "level": 7,
+    "final": "81e2eb3182f7c8c06d0f7c7e65c9738c2a2a6d549a62a95d4dabbb968bf55a9e",
+    "counts": {
+      "new/new": 3,
+      "new/stay": 6,
+      "stay/return": 8,
+      "return/stay": 7,
+      "stay/stay": 13,
+      "stay/new": 4,
+      "return/new": 2,
+      "new/return": 1
+    }
+  },
+  {
+    "group": 66,
+    "code": "VC33",
+    "level": 1,
+    "final": "9d6b9f18e33372038e1d770b649bb6d695202d7c7ca0cac4273f5ee8b9b71e53",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 1,
+      "stay/stay": 2
+    }
+  },
+  {
+    "group": 66,
+    "code": "VC33",
+    "level": 2,
+    "final": "e8015da8ab1f5bd5bc199e2d8a3cae995a5f68076a5e7ab010d945691a242e8d",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 1,
+      "stay/new": 1,
+      "new/return": 1,
+      "return/return": 4
+    }
+  },
+  {
+    "group": 66,
+    "code": "VC33",
+    "level": 3,
+    "final": "08aa9520b1ae7c3cdea4562bbdf8bdcd0eb626c0aa616e0f21e171ee80ce0f1a",
+    "counts": {
+      "new/stay": 1,
+      "stay/stay": 4,
+      "stay/new": 1,
+      "new/new": 1,
+      "new/return": 2,
+      "return/return": 12,
+      "return/new": 1
+    }
+  },
+  {
+    "group": 3,
+    "code": "HANO",
+    "level": 1,
+    "final": "e20fde8f0eb2d74833c5037c3a845e0ddfceff5b133b2e06bac49ce7ad0a4fbe",
+    "counts": {
+      "new/new": 1,
+      "new/return": 2,
+      "return/new": 1,
+      "return/return": 1
+    }
+  },
+  {
+    "group": 3,
+    "code": "HANO",
+    "level": 2,
+    "final": "e712352d0fb1459d42fa89e24477764b71b9eced7f8dfa44222dbd74fd551997",
+    "counts": {
+      "new/new": 1,
+      "new/return": 3,
+      "return/new": 2,
+      "return/return": 3
+    }
+  },
+  {
+    "group": 3,
+    "code": "HANO",
+    "level": 3,
+    "final": "b0457761e310c035d003ef2fbd41cc0fcedeaf309207254e36230ed1d80e8c66",
+    "counts": {
+      "new/new": 1,
+      "new/return": 2,
+      "return/new": 1,
+      "return/return": 9
+    }
+  },
+  {
+    "group": 3,
+    "code": "HANO",
+    "level": 4,
+    "final": "7bd43e3486e50514805ada4bd28cf6508756194fab52e37dbfba4c359008720e",
+    "counts": {
+      "new/new": 1,
+      "new/return": 2,
+      "return/new": 1,
+      "return/return": 25
+    }
+  },
+  {
+    "group": 61,
+    "code": "CONN",
+    "level": 2,
+    "final": "30af0e8c3cc04acde9859bf0eb504793a08df310f30aa66b2b8af764626147c2",
+    "counts": {
+      "new/new": 4
+    }
+  },
+  {
+    "group": 61,
+    "code": "CONN",
+    "level": 4,
+    "final": "ba7f94b20d8ee09746204d5d923e60fce41abca51697da53f7d1b76483ce9f84",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 70,
+    "code": "LOGI",
+    "level": 3,
+    "final": "eef54993aa06e3f11868025b5d1a1759f4d5569a9d610349876e6845fd062139",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 70,
+    "code": "LOGI",
+    "level": 4,
+    "final": "0f3df886566f0b830699ba757897078261e65a273c89bca1ad178c80e4778636",
+    "counts": {
+      "new/new": 5,
+      "new/return": 1,
+      "return/return": 2
+    }
+  },
+  {
+    "group": 70,
+    "code": "LOGI",
+    "level": 5,
+    "final": "2285fed71c77dee7a3e8f50c8f31f535e2c24e29bbc90ed23ae2f013c23806fa",
+    "counts": {
+      "new/new": 3,
+      "new/return": 1
+    }
+  },
+  {
+    "group": 70,
+    "code": "LOGI",
+    "level": 6,
+    "final": "7d8e0877f5ec6557c955cff848d61ce03350b63b9edc0d67468e1fd75432203f",
+    "counts": {
+      "new/new": 4,
+      "new/return": 2,
+      "return/new": 1,
+      "return/return": 1
+    }
+  },
+  {
+    "group": 67,
+    "code": "VALV",
+    "level": 1,
+    "final": "54a31217bf5ce22cd2d7483e2f208239e9d1b04afa9341257504f8bf63731d14",
+    "counts": {
+      "new/stay": 2,
+      "stay/new": 2,
+      "new/return": 1,
+      "return/stay": 1,
+      "stay/stay": 3
+    }
+  },
+  {
+    "group": 67,
+    "code": "VALV",
+    "level": 3,
+    "final": "b3f309baf100f58f90760b06a51911b44cc1893370ec25f80be5bea9c7d44bf3",
+    "counts": {
+      "new/new": 2,
+      "new/stay": 1,
+      "stay/stay": 4
+    }
+  },
+  {
+    "group": 67,
+    "code": "VALV",
+    "level": 4,
+    "final": "abc5b4bf225e3731aefd949ef8e50f96d631259868bd5c2eceafcafd4f3d9b67",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 18,
+    "code": "GARE",
+    "level": 1,
+    "final": "285e4ae7b7b4aebbe28cd0f4b22efb22534c4667ebc4d53e5113bf8d317b162b",
+    "counts": {
+      "new/new": 4,
+      "new/return": 1,
+      "return/new": 1
+    }
+  },
+  {
+    "group": 18,
+    "code": "GARE",
+    "level": 2,
+    "final": "e108fae6895dd072256da1863c536b03557818bdb35ead34d9b8e68b692eb25f",
+    "counts": {
+      "new/new": 7
+    }
+  },
+  {
+    "group": 18,
+    "code": "GARE",
+    "level": 6,
+    "final": "fda51060072c0e3e725c059b62ab30202b6096c6025df71180316876203e268c",
+    "counts": {
+      "new/new": 5
+    }
+  },
+  {
+    "group": 73,
+    "code": "TICT",
+    "level": 1,
+    "final": "4d1566aacc1559bf04d5a15af335d6ba8334e2f1f6adc851d7042492b9ee9968",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 44,
+    "code": "SERI",
+    "level": 1,
+    "final": "9bd4449349bb6df9178e1f172a9299dcc76884f5b048a7b23156f4223eb982f4",
+    "counts": {
+      "new/new": 2,
+      "new/return": 1
+    }
+  },
+  {
+    "group": 44,
+    "code": "SERI",
+    "level": 2,
+    "final": "f1a38c5f1eccaf555e8fd96c9d42159313228b54b36af290e489cabcbacae413",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 44,
+    "code": "SERI",
+    "level": 3,
+    "final": "69a5cf5239a626b7b9fc6e4b6421ae935604008da57d9c59bd202becd4a45ae0",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 44,
+    "code": "SERI",
+    "level": 4,
+    "final": "799c79dbe87f2a94f4c461f107b01915997f9770dcb722b7dcd529ce2a6b4c95",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 44,
+    "code": "SERI",
+    "level": 5,
+    "final": "004702875995a003db7b9a0677ed82a81cf5a23b676764b66025eb6cd93096f7",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 64,
+    "code": "COMB",
+    "level": 2,
+    "final": "8dceeeb58ad20c4a2ffa74b79c24fc352e6d1c29661bd3838499028b1bab8341",
+    "counts": {
+      "new/new": 1,
+      "new/return": 2,
+      "return/new": 1,
+      "return/return": 2
+    }
+  },
+  {
+    "group": 64,
+    "code": "COMB",
+    "level": 3,
+    "final": "043afea10e7b1452616cf9aba456ff83434253285045ac542af61c3f360c840b",
+    "counts": {
+      "new/new": 1,
+      "new/return": 2,
+      "return/new": 1,
+      "return/return": 6
+    }
+  },
+  {
+    "group": 64,
+    "code": "COMB",
+    "level": 4,
+    "final": "cd89269535e91610848d99153ece1cdbf2c17fd06d172aa6d92ab1c8ae2dea7d",
+    "counts": {
+      "new/new": 1,
+      "new/return": 3,
+      "return/new": 2,
+      "return/return": 8
+    }
+  },
+  {
+    "group": 64,
+    "code": "COMB",
+    "level": 5,
+    "final": "f96fded5af187b5f1787c302b3652d2f0ae3107c3c8e147d6d07809e6c45ebcd",
+    "counts": {
+      "new/new": 1,
+      "new/return": 3,
+      "return/new": 2,
+      "return/return": 16
+    }
+  },
+  {
+    "group": 64,
+    "code": "COMB",
+    "level": 6,
+    "final": "c30dff501af41722f57a9835e1676e3f032d70fc74fff6d4b5d5252a3eb75629",
+    "counts": {
+      "new/stay": 1,
+      "stay/new": 2,
+      "new/return": 2,
+      "return/stay": 8,
+      "stay/return": 6,
+      "return/return": 6
+    }
+  },
+  {
+    "group": 41,
+    "code": "ISOS",
+    "level": 1,
+    "final": "68d8338ea4655dc2ea1073db761cf0cb6524f33ef7da5ab93b8404e0890b77e2",
+    "counts": {
+      "new/stay": 1,
+      "stay/new": 1
+    }
+  },
+  {
+    "group": 23,
+    "code": "DICO",
+    "level": 2,
+    "final": "fb26f1bd68faff4ef241174a7d95fdf9840c0debd89f5b0e7ee2846644a53842",
+    "counts": {
+      "new/new": 1,
+      "new/return": 1,
+      "return/new": 1
+    }
+  },
+  {
+    "group": 23,
+    "code": "DICO",
+    "level": 3,
+    "final": "c4a5921e69effa92060da5ff65f9adc97007d1eac09c1fb689e9654d9908d600",
+    "counts": {
+      "new/new": 2,
+      "new/return": 1,
+      "return/return": 2,
+      "return/new": 1
+    }
+  },
+  {
+    "group": 23,
+    "code": "DICO",
+    "level": 5,
+    "final": "d762a2f92c9d17272a100aa877bc8fb466f50ede7c50c91ed9c764e346389ce0",
+    "counts": {
+      "new/new": 2,
+      "new/return": 2,
+      "return/return": 4,
+      "return/new": 2
+    }
+  },
+  {
+    "group": 16,
+    "code": "EVAS",
+    "level": 1,
+    "final": "58ed01972f921875a4e26f9f11ced82d1929670cbfb263016d6c43308a7c041f",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 16,
+    "code": "EVAS",
+    "level": 2,
+    "final": "21f0e854203d31d84c923b3759500413a54e831343d36419af913c64f319e20f",
+    "counts": {
+      "new/new": 1,
+      "new/return": 1
+    }
+  },
+  {
+    "group": 35,
+    "code": "THER",
+    "level": 2,
+    "final": "4c6ccbc6a99b02ba30efd5fe298b051d4dd970459fdd0d55d2bd611a7d623d8d",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 75,
+    "code": "AMZE",
+    "level": 1,
+    "final": "8d9ed5fbee7c1d73af67c9d9a3711be6dd2e84dba62ec358ad62d0598207607a",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 75,
+    "code": "AMZE",
+    "level": 2,
+    "final": "00f803620d7df5c5a9745570eaa76c964e6f26be92f00ab1801b9eb50b098441",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 45,
+    "code": "PIPE",
+    "level": 1,
+    "final": "dc338d8cdde89d1a5b0d3defebcf5fbde8cde87117e27b8c184e4bfc1b61f6a0",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 19,
+    "code": "CATL",
+    "level": 1,
+    "final": "f0830d23e34fcdfe8b0c16470b908d7dee4b6d341bd844d4adc51514f326f7a5",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 1,
+      "stay/return": 2,
+      "return/stay": 2,
+      "stay/stay": 1
+    }
+  },
+  {
+    "group": 19,
+    "code": "CATL",
+    "level": 2,
+    "final": "3be6093d1be3c221f53a4529468f2c28fc88a514c523d43c97b826d36bc0358a",
+    "counts": {
+      "new/new": 1,
+      "new/return": 1,
+      "return/stay": 2,
+      "stay/return": 2,
+      "stay/stay": 1
+    }
+  },
+  {
+    "group": 19,
+    "code": "CATL",
+    "level": 3,
+    "final": "0d6be927eedfc520e517e9c2dcb108d66eb9bfa23cd02c739ebd323713fa64c3",
+    "counts": {
+      "new/stay": 1,
+      "stay/new": 1,
+      "new/return": 1,
+      "return/stay": 2,
+      "stay/return": 1,
+      "stay/stay": 1
+    }
+  },
+  {
+    "group": 19,
+    "code": "CATL",
+    "level": 4,
+    "final": "ed08c79c16f484106dd7ec493bffb176ac326225fe7923057343d3f1a732050e",
+    "counts": {
+      "new/stay": 1,
+      "stay/new": 1,
+      "new/return": 1,
+      "return/return": 1,
+      "return/stay": 1,
+      "stay/stay": 1,
+      "stay/return": 1
+    }
+  },
+  {
+    "group": 19,
+    "code": "CATL",
+    "level": 5,
+    "final": "8270af347381e52661af16ead3c04f669fb8d5250f9dbf1c061417e8aba3d966",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 1,
+      "stay/return": 2,
+      "return/stay": 2,
+      "stay/stay": 1
+    }
+  },
+  {
+    "group": 19,
+    "code": "CATL",
+    "level": 6,
+    "final": "d5711a2c6eb8f34d380d79b267bb886e2ef7e95ff0d6165ccfd971cf3f80ed3d",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 1,
+      "stay/return": 2,
+      "return/return": 1,
+      "return/stay": 2
+    }
+  },
+  {
+    "group": 24,
+    "code": "CATR",
+    "level": 2,
+    "final": "138e37f52e640ed77b46746a0266c6bda48ba3c3cad56d2f19f671f1cbcf15c6",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 24,
+    "code": "CATR",
+    "level": 4,
+    "final": "db0d1209844cc71ba068910534f0813bb00aad682b2f6fb76b7b1027e6531ef2",
+    "counts": {
+      "new/new": 5
+    }
+  },
+  {
+    "group": 22,
+    "code": "RLAI",
+    "level": 3,
+    "final": "08f31841b559ff88841f89ceeb6b0f9fa9b172e127908597ceb40b03ac7a840c",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 22,
+    "code": "RLAI",
+    "level": 4,
+    "final": "9d78f2229864735f522e820d0966a202b7805670df55d97ee15f6303b42c84ee",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 22,
+    "code": "RLAI",
+    "level": 5,
+    "final": "13ac40d246b8bacad9d112289d10fa4a8fb61358ae0af9df3275e90aa19d6805",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 22,
+    "code": "RLAI",
+    "level": 6,
+    "final": "d37e262348587a0a999802a423afb28d0c703fe81b873d8b0b17b2b8b51c4e78",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 22,
+    "code": "RSRV",
+    "level": 3,
+    "final": "792e4778c4d86fef55bb20700bdea67a7198807b56c3dce50e13557254f7bb45",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 22,
+    "code": "RSRV",
+    "level": 4,
+    "final": "3cdd4661d423f8e27a0ab991217a3b734693b66abc3a7cf452834c37c9a8fb4e",
+    "counts": {
+      "new/new": 2
+    }
+  },
+  {
+    "group": 22,
+    "code": "RSRV",
+    "level": 5,
+    "final": "9f3ca62dad2ed51acb53675ebb07c113f7fad02cbfbda3605a19efd1d04a5013",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 22,
+    "code": "RSRV",
+    "level": 6,
+    "final": "c96dc46db9a7d54843dac91e64edf23032733af93d843abc1ed87f592c4a7891",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 7,
+    "code": "PRSM",
+    "level": 1,
+    "final": "38535bc0694ab228cfefa7a17c5515df9fbe2532302ed787830801f0cb657850",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 7,
+    "code": "PRSM",
+    "level": 2,
+    "final": "4b467adb51fc2466aefb38bec267453b2917f33071c47d13044f39f84ab71083",
+    "counts": {
+      "new/stay": 1,
+      "stay/new": 1,
+      "new/new": 1
+    }
+  },
+  {
+    "group": 7,
+    "code": "PRSM",
+    "level": 3,
+    "final": "cc6418bfffa8abf15a067d435d6045517e7296bf3fc0ef3addcded64ec950ace",
+    "counts": {
+      "new/stay": 2,
+      "stay/new": 1
+    }
+  },
+  {
+    "group": 7,
+    "code": "PRSM",
+    "level": 4,
+    "final": "f066f23d5ccafc62317874d8896bf66616c76486013530b02bec8ea640aa3182",
+    "counts": {
+      "new/new": 3
+    }
+  },
+  {
+    "group": 7,
+    "code": "PRSM",
+    "level": 5,
+    "final": "acf5522f2bc17eea21e48b996e484cef41ca784d8483df0b4cf38a9d50662f78",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 2,
+      "stay/new": 1
+    }
+  },
+  {
+    "group": 7,
+    "code": "PRSM",
+    "level": 6,
+    "final": "5e5709072c462702724373cf1a74923389b810ac1a8d87e89c613f4034e5cf1b",
+    "counts": {
+      "new/new": 1,
+      "new/stay": 2,
+      "stay/new": 1
+    }
+  }
+]

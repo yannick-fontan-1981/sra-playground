@@ -184,3 +184,6 @@ export function chooseCascade(rows: NativeRows, layout: Cascade, samples: readon
   }
   return null;
 }
+
+// Observation and model scoring shared with the autonomous player.
+export { gateHypotheses as inferGates, estimate as estimateGate };

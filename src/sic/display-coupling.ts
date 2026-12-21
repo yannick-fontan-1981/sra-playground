@@ -459,3 +459,6 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
     },
   };
 }
+
+// Public geometry and readings only.
+export { measure as readDisplay, values as panelValues };
