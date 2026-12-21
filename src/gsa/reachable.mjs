@@ -1,6 +1,7 @@
 // All coordinates and scales are local to one observed scene. No action from a teacher.
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
-import { cycleMoves } from '../sic/inset-cycle-route.ts';
+import { framedPatterns } from '../logos-engine/v6-geometric-scene.ts';
+import { cycleMoves, readCycleSymbol } from '../sic/inset-cycle-route.ts';
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 const width = ([x, , r]) => r - x + 1,
   height = ([, y, , b]) => b - y + 1;
@@ -24,7 +25,7 @@ function bodies(parts) {
       out.push({ box: a.bbox, ink: a.color });
   return out;
 }
-export function field(rows) {
+export function field(rows, extended = false) {
   const parts = geometricComponents(rows);
   if (parts.length > 180) return;
   const worlds = [];
@@ -41,7 +42,13 @@ export function field(rows) {
     const support = (p) => border.filter((c) => c === p.color).length;
     const surface = parts
       .filter((p) => p.area >= 5 * n * n && inside(p.bbox, box))
-      .sort((a, b) => support(b) - support(a) || a.area - b.area)[0];
+      .sort((a, b) =>
+        extended && support(a) && support(b) && inside(b.bbox, a.bbox) !== inside(a.bbox, b.bbox)
+          ? inside(b.bbox, a.bbox)
+            ? -1
+            : 1
+          : support(b) - support(a) || a.area - b.area,
+      )[0];
     if (!surface) continue;
     const floor = surface.color;
     const grid = (i, j) => [x + Math.round((i - x) / n) * n, y + Math.round((j - y) / n) * n];
@@ -64,7 +71,8 @@ export function field(rows) {
     if (frames.size !== 1) continue;
     const [target] = frames.values(),
       tiles = new Map(),
-      stations = [];
+      stations = [],
+      kinds = new Map();
     for (let j = y % n; j + n <= rows.length; j += n)
       for (let i = x % n; i + n <= rows[0].length; i += n) {
         const point = [i, j],
@@ -82,7 +90,13 @@ export function field(rows) {
                 Math.abs(j + Math.floor(k / n) - target[1] - (n - 1) / 2) <= (n + 1) / 2),
           );
         if (!rim && id !== at(box) && id !== at(target) && marks.length) {
-          if (marks.length >= n * n * 0.75 || new Set(marks).size < 2 || ink !== undefined) continue;
+          const mixed = new Set(marks).size >= 2;
+          const isolated =
+            marks.length > 1 &&
+            colors.every((v, i) => v === floor || (i % n > 0 && i % n < n - 1 && i >= n && i < n * (n - 1)));
+          if (marks.length >= n * n * 0.75 || (!mixed && !(extended && isolated)) || ink !== undefined)
+            continue;
+          kinds.set(id, mixed ? 'compound' : 'inset');
           stations.push(point);
         }
         tiles.set(id, point);
@@ -93,8 +107,10 @@ export function field(rows) {
       tiles,
       target,
       stations,
+      kinds,
       pos: [x, y],
       body: patch(rows, box, n),
+      floor,
       surface: surface.bbox,
     });
   }
@@ -132,12 +148,138 @@ export function routes(m, b, blocked, run) {
   }
   return routes;
 }
+// Search a graph of interactions, not a graph of longer walks. Stop at every
+// encountered station. Never infer an effect just because there is a path.
+export function chains(m, b, blocked, run) {
+  const options = [],
+    cache = new Map();
+  const segment = (from, to) => {
+    const edge = at(from) + '>' + at(to);
+    if (!cache.has(edge))
+      cache.set(
+        edge,
+        path(
+          m,
+          from,
+          to,
+          [m.target, ...m.stations].filter((p) => at(p) !== at(to)),
+          b.inputs,
+          blocked,
+        ),
+      );
+    return cache.get(edge);
+  };
+  function extend(p, trail, steps, boundary) {
+    const end = segment(p, m.target);
+    if (end?.length && steps.length + end.length <= b.left) {
+      options.push({
+        steps: steps.concat(end),
+        legs: trail.length + 1,
+        boundary,
+        station: trail[0],
+        trail: trail.map(at),
+        roles: trail.map((s) => m.kinds.get(at(s))),
+      });
+    }
+    if (trail.length >= 4) return;
+    for (const station of m.stations) {
+      if (m.tried.has(at(station)) || trail.includes(station)) continue;
+      const next = segment(p, station);
+      if (next?.length && steps.length + next.length < b.left)
+        extend(station, [...trail, station], steps.concat(next), boundary ?? next.length);
+    }
+  }
+  extend(m.pos, [], []);
+  return options.filter((r) => {
+    if (!r.station) return true;
+    const via = r.trail;
+    return via.every(
+      (s, i) =>
+        run.rows('S01', { T1: [[at(m.pos), s]], T2: [[s, via[i + 1] ?? at(m.target)]], Garde: [[s]] })
+          .length > 0,
+    );
+  });
+}
+// Compare the independent display with the destination. Shape and scale are
+// measured on this level. A changed yet unmatched display invites a return.
+export function gauge(m, rows) {
+  const parts = geometricComponents(rows),
+    [x, y] = m.target,
+    n = m.n,
+    box = [x, y, x + n - 1, y + n - 1];
+  const framed = framedPatterns(rows, parts),
+    inner = framed.filter((f) => inside(f.bbox, box));
+  if (inner.length === 1) {
+    const a = inner[0],
+      remote = framed.filter(
+        (f) => !inside(m.surface, f.bbox) && f.color === a.color && f.mask.length === a.mask.length,
+      );
+    if (remote.length === 1)
+      return { actual: JSON.stringify(remote[0].mask), target: JSON.stringify(a.mask) };
+  }
+  const pixels = patch(rows, m.target, n),
+    palette = [...new Set(pixels)].sort(
+      (a, b) => pixels.filter((x) => x === b).length - pixels.filter((x) => x === a).length,
+    );
+  if (palette.length !== 3) return;
+  const anchors = parts.filter(
+    (p) => p.rectangular && p.area > 1 && width(p.bbox) === height(p.bbox) && inside(box, p.bbox),
+  );
+  if (anchors.length !== 1) return;
+  const mark = anchors[0],
+    scale = width(mark.bbox),
+    side = Math.floor((n - 1) / scale);
+  if (side < 2 || side > 5) return;
+  const outside = parts.filter(
+    (p) =>
+      p.color === mark.color &&
+      p.rectangular &&
+      p.area > mark.area &&
+      width(p.bbox) === height(p.bbox) &&
+      !inside(m.surface, p.bbox),
+  );
+  if (outside.length !== 1) return;
+  const read = (p) =>
+    readCycleSymbol(rows, {
+      symbol: { side, palette: palette.slice(1), point: p.bbox.slice(0, 2), scale: width(p.bbox) },
+    });
+  const target = read(mark),
+    actual = read(outside[0]);
+  if (!palette.slice(1).every((_, i) => actual.split(',').includes(String(i)))) return;
+  return { actual, target };
+}
+function revisit(m, b, blocked, run) {
+  if (!m.retry || at(m.retry) !== at(m.pos)) return;
+
+  for (const p of m.tiles.values()) {
+    if (p === m.target || m.stations.includes(p)) continue;
+    const first = path(m, m.pos, p, [], b.inputs, blocked),
+      back = path(m, p, m.pos, [], b.inputs, blocked);
+    if (first?.length !== 1 || back?.length !== 1) continue;
+    const tails = chains(m, b, blocked, run).filter((x) => x.steps.length + 2 <= b.left);
+    const tail =
+      tails.find((x) => x.trail.join('/') === m.plan?.join('/')) ??
+      tails.sort((a, b) => a.steps.length - b.steps.length)[0];
+    if (!tail || tail.steps.length + 2 > b.left) return;
+    if (!run.rows('S01', { T1: [[at(m.pos), at(p)]], T2: [[at(p), at(m.pos)]], Garde: [[at(p)]] }).length)
+      continue;
+    if (run.ask('I07', { A: [[at(m.pos), at(p)]], B: [[at(p), at(m.pos)]] })[0].rows.length) continue;
+    return {
+      legs: tail.legs + 1,
+      steps: [...first, ...back, ...tail.steps],
+      boundary: 2,
+      station: m.pos,
+      trail: [at(m.pos), ...tail.trail],
+      roles: ['retry', ...tail.roles],
+    };
+  }
+}
 export class ContactSearch {
   blocked = new Set();
   turns = 0;
   offer(b, run, terms, bind) {
     if (!this.turns++ && cycleMoves.every(([a]) => b.o.available_action_refs.includes(a))) {
-      this.model = field(b.rows);
+      this.model = field(b.rows, this.extended);
       if (this.model) this.model.tried = new Set();
     }
     const m = this.model;
@@ -147,13 +289,31 @@ export class ContactSearch {
       return;
     }
     const early = this.turns <= Math.max(3, Math.ceil((this.turns + b.left - 1) / 4));
-    const options = routes(m, b, this.blocked, run);
+    const options = (this.extended ? chains : routes)(m, b, this.blocked, run);
     if (!this.curiosity) options.sort((a, b) => a.legs - b.legs);
     const ordered = options.sort(
-      (a, b) => (early && this.curiosity ? b.legs - a.legs : 0) || a.steps.length - b.steps.length,
+      (a, b) =>
+        (early && this.curiosity
+          ? (this.extended
+              ? Number(b.roles.includes('compound')) - Number(a.roles.includes('compound')) ||
+                new Set(b.roles).size - new Set(a.roles).size
+              : 0) || b.legs - a.legs
+          : 0) ||
+        (this.extended && early && a.legs >= 3 && b.legs >= 3
+          ? Number(a.roles[0] === 'compound') - Number(b.roles[0] === 'compound')
+          : 0) ||
+        a.steps.length - b.steps.length,
     );
 
-    const r = this.lock ? (ordered.find((x) => at(x.station ?? []) === this.lock) ?? ordered[0]) : ordered[0];
+    const repeat = this.extended ? revisit(m, b, this.blocked, run) : undefined;
+    if (repeat) ordered.push(repeat);
+    const locked = this.remaining?.length
+      ? ordered.find((r) => r.trail?.join('/') === this.remaining.join('/'))
+      : undefined;
+    const r =
+      repeat ??
+      locked ??
+      (this.lock ? (ordered.find((x) => at(x.station ?? []) === this.lock) ?? ordered[0]) : ordered[0]);
     if (!r) return;
     const { command, dest } = r.steps[0],
       id = key(command),
@@ -183,10 +343,12 @@ export class ContactSearch {
     else terms.push(['marque', role, 'frame'], ['marque', goal, 'frame']);
     const meta = {
       phase,
+      ...(this.extended ? { trail: r.trail, roles: r.roles } : {}),
       early,
       legs: r.legs,
       alternatives: ordered.map((x) => [x.legs, x.steps.length]),
       cost: r.steps.length,
+      ...(this.extended ? { cycle: this.states?.size ?? 0, repeat: !!repeat } : {}),
       from: at(m.pos),
       dest: at(dest),
       target: at(m.target),
@@ -204,8 +366,13 @@ export class ContactSearch {
         cost: r.steps.length,
         support: r.legs,
         command,
-        program: r.legs === 2 ? 'approach/modify/contact' : 'approach/contact',
-        operations: r.legs === 2 ? ['P01', 'S01'] : ['P01'],
+        program:
+          r.legs > 2
+            ? r.roles.concat('contact').join('/')
+            : r.legs === 2
+              ? 'approach/modify/contact'
+              : 'approach/contact',
+        operations: r.legs >= 2 ? ['P01', 'S01'] : ['P01'],
         test: (next) => !differs(patch(next.rows, dest, m.n), m.body),
       },
     };
@@ -215,6 +382,7 @@ export class ContactSearch {
     if (!m || this.done) return;
     if (!issued) {
       this.lock = undefined;
+      this.remaining = undefined;
       if (differs(patch(next.rows, m.pos, m.n), m.body)) this.done = true;
       return;
     }
@@ -238,6 +406,7 @@ export class ContactSearch {
     });
     if (!full.rows.length || !differs(old, before)) {
       this.lock = undefined;
+      this.remaining = undefined;
       this.blocked.add(at(m.pos) + '/' + command.action_ref);
       if (differs(old, before)) {
         // Unique re-identification outside the predicted destination. Reject the edge.
@@ -250,6 +419,7 @@ export class ContactSearch {
         ) {
           m.pos = locations[0];
           m.applied = undefined;
+          m.retry = undefined;
           return 'relocated';
         }
         this.done = true;
@@ -257,7 +427,12 @@ export class ContactSearch {
       if (this.blocked.size > 10) this.done = true;
       return this.done ? 'unknown' : 'blocked';
     }
+    if (m.retry && meta.phase === 'approach' && meta.via === at(m.retry)) {
+      m.tried.delete(at(m.retry));
+      m.retry = undefined;
+    }
     m.pos = dest;
+    this.remaining = meta.trail?.slice(meta.phase === 'interact' ? 1 : 0);
     this.lock = meta.phase === 'interact' ? undefined : meta.via;
     if (meta.phase === 'contact') {
       this.done = true;
@@ -280,6 +455,16 @@ export class ContactSearch {
       return new Set(a).size >= 2 && differs(a, patch(next.rows, p.bbox, width(p.bbox)));
     });
     m.applied = at(dest);
+    if (this.extended) {
+      const start = gauge(m, b.rows),
+        end = gauge(m, next.rows);
+      m.plan = this.remaining;
+      if (start && end && start.target === end.target && start.actual !== end.actual) {
+        this.states ??= new Set();
+        this.states.add(start.actual);
+        if (end.actual !== end.target && !this.states.has(end.actual) && this.states.size < 6) m.retry = dest;
+      }
+    }
     return reacted ? 'remote-change' : 'arrival';
   }
 }

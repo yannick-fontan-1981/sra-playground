@@ -2,6 +2,7 @@ import { expectedCoherences } from '../sic/expected-coherences.ts';
 import patterns from '../sic/coherence-patterns.json' with { type: 'json' };
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 import { recall, discriminate, refutation, valueOfProbe, compareForecasts, repeated } from './attention.mjs';
+import { Meaning } from './meaning.mjs';
 import { ContactSearch } from './reachable.mjs';
 import { compile, Inquiry } from './investigation.mjs';
 import { Examples } from './expectation-plan.mjs';
@@ -61,11 +62,13 @@ export function preference(run, options) {
 }
 
 export class Expectations {
-  constructor(mode) {
+  constructor(mode, fold) {
     this.mode = mode;
-    if (mode === 'investigate' || mode === 'curious') {
+    if (mode === 'meaning' || mode === 'transfer') this.meaning = new Meaning(fold, mode === 'transfer');
+    if (this.meaning || mode === 'investigate' || mode === 'curious') {
       this.search = new ContactSearch();
-      this.search.curiosity = mode === 'curious';
+      this.search.curiosity = !!this.meaning || mode === 'curious';
+      this.search.extended = !!this.meaning;
       this.inquiry = new Inquiry();
     }
     this.reader = new Examples();
@@ -147,6 +150,7 @@ export class Expectations {
     }
     if (exploring(p) && b.o.available_action_refs.includes('ACTION6')) this.reader.predict(b, run, add);
     const visual = observeSpace(b, p, prev, run, terms, bind, add);
+    this.meaning?.survey(b);
     const jobs = this.inquiry ? [] : undefined;
     const reach = this.search?.offer(b, run, terms, bind);
     const facts = terms.map((terms) => ({ terms, source }));
@@ -224,9 +228,15 @@ export class Expectations {
       !['prepare', 'match'].includes(ordinary.kind);
     this.inquiry?.begin(jobs, b, visual, bindings, this.log, ordinary.p, run);
     const contrast = this.inquiry?.suggest(b, p, run, free && !reach);
-    const proposal = free ? (reach ?? contrast) : undefined;
+    const role = this.meaning?.propose(b, run, jobs, p, this.log, free && !reach && !contrast?.continuation);
+    const proposal = free ? (reach ?? role ?? contrast) : undefined;
     const choice = proposal
-      ? { id: proposal.id, p: proposal.p, ids: questions(proposal.id), kind: reach ? 'route' : 'contrast' }
+      ? {
+          id: proposal.id,
+          p: proposal.p,
+          ids: questions(proposal.id),
+          kind: reach ? 'route' : role ? 'role' : 'contrast',
+        }
       : ordinary;
     const selected = choice.p;
     const id = choice.id;
@@ -244,9 +254,11 @@ export class Expectations {
           : reach.meta.prepared
             ? 'C10'
             : 'C01'
-        : choice.kind === 'contrast'
-          ? contrast.rule
-          : undefined;
+        : choice.kind === 'role'
+          ? role.rule
+          : choice.kind === 'contrast'
+            ? contrast.rule
+            : undefined;
     const question =
       focus && issued.includes(focus)
         ? focus
@@ -279,7 +291,8 @@ export class Expectations {
             plan: this.inquiry.issue(id, free ? 'waiting' : 'protected'),
             incumbent: ordinary.id,
             trajectory: reach?.meta,
-            problem: contrast?.rule,
+            ...(this.meaning ? { meaning: this.meaning.issue(b, id, role, run) } : {}),
+            problem: role?.rule ?? contrast?.rule,
             continuation: contrast?.continuation,
           }
         : {}),
@@ -315,6 +328,16 @@ export class Expectations {
       const physical = this.search.observe(h.board, next, h.route, outcome, h.trace.kind === 'route', check);
       result.experiments = this.inquiry.review(next, outcome, check, physical);
       result.physical = physical;
+      const peer = h.trace.meaning?.role?.peer;
+      if (
+        peer &&
+        outcome === 'still' &&
+        h.board.left >= 2 &&
+        !this.log.some((x) => x.source === after && x.command === peer)
+      )
+        this.inquiry.next = { command: peer, id: 'C20', source: after, before: h.source, first: outcome };
+      if (this.meaning)
+        result.meaning = this.meaning.review(h.board, next, outcome, check, result.experiments);
       result.calls = [...(result.calls ?? []), ...check.receipt().calls];
       delete h.board;
       delete h.route;

@@ -23,7 +23,7 @@ export function replicatedControls(run, history, mixed = true) {
   return false;
 }
 import { Expectations } from './expectations.mjs';
-export function controller(active, protect = true, rank = true, mixed = true, mode) {
+export function controller(active, protect = true, rank = true, mixed = true, mode, fold) {
   let focus;
   let stream,
     evidence,
@@ -45,7 +45,7 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
     forecast;
   return {
     boundary() {
-      focus = mode ? new Expectations(mode) : undefined;
+      focus = mode ? new Expectations(mode, fold) : undefined;
       if (active) {
         stream = observationStream();
         evidence = evidenceRouter();
