@@ -1,0 +1,1175 @@
+{
+  "source": "a1080830693074ab978088c2a6eb863c71def346",
+  "sha256": "774498afdf515bba0bcbc262bd36395f213c7f90d045e438a073fcc8c2bebbf7",
+  "total": {
+    "steps": 8722,
+    "resets": 148,
+    "identitySteps": 8574,
+    "matched": 118486,
+    "moved": 5479,
+    "ambiguous": 606030,
+    "unresolvedFills": 4939,
+    "lost": 12951,
+    "jointSteps": 1245,
+    "globalSteps": 2,
+    "direct": 3304,
+    "directKnown": 3128,
+    "directOutside": 295,
+    "directHits": 2047,
+    "directError": 17019,
+    "staticHits": 528,
+    "staticError": 16933,
+    "questions": 1686,
+    "questionSteps": 861,
+    "containers": 112,
+    "scored": 1545,
+    "disagreements": 32,
+    "exclusiveJoint": 8,
+    "exclusiveResponse": 0,
+    "novelDisagreements": 21,
+    "unseenInertia": 7,
+    "jointOnly": 10,
+    "responseOnly": 11,
+    "unseenResponse": 21,
+    "unseenHits": 10,
+    "outside": 113,
+    "interior": 1460,
+    "insideJointHits": 1157,
+    "insideJointError": 2314,
+    "insideResponseHits": 1158,
+    "insideResponseError": 2242,
+    "jointHits": 1167,
+    "jointError": 4533,
+    "fixedHits": 252,
+    "fixedError": 7342,
+    "inertiaHits": 1007,
+    "inertiaError": 5879,
+    "responseHits": 1168,
+    "responseError": 4278,
+    "compatible": 1046,
+    "contradiction": 18
+  },
+  "coverage": {
+    "steps": 137,
+    "resets": 46,
+    "identitySteps": 137,
+    "matched": 137,
+    "moved": 110,
+    "ambiguous": 137,
+    "unresolvedFills": 14,
+    "lost": 132,
+    "jointSteps": 70,
+    "globalSteps": 2,
+    "direct": 94,
+    "directKnown": 93,
+    "directOutside": 40,
+    "directHits": 77,
+    "directError": 88,
+    "staticHits": 72,
+    "staticError": 89,
+    "questions": 55,
+    "questionSteps": 55,
+    "containers": 16,
+    "scored": 55,
+    "disagreements": 11,
+    "exclusiveJoint": 4,
+    "exclusiveResponse": 0,
+    "novelDisagreements": 9,
+    "unseenInertia": 2,
+    "jointOnly": 5,
+    "responseOnly": 4,
+    "unseenResponse": 9,
+    "unseenHits": 5,
+    "outside": 19,
+    "interior": 53,
+    "insideJointHits": 45,
+    "insideJointError": 46,
+    "insideResponseHits": 45,
+    "insideResponseError": 45,
+    "jointHits": 46,
+    "jointError": 49,
+    "fixedHits": 39,
+    "fixedError": 51,
+    "inertiaHits": 46,
+    "inertiaError": 49,
+    "responseHits": 46,
+    "responseError": 48,
+    "compatible": 43,
+    "contradiction": 8
+  },
+  "results": {
+    "compatible": 1046,
+    "outside view": 68,
+    "unknown": 200,
+    "antecedent failed": 276,
+    "frame unresolved": 78,
+    "contradiction": 18
+  },
+  "byFrame": {
+    "external": {
+      "questions": 1665,
+      "scored": 1526,
+      "compatible": 1046,
+      "jointHits": 1156,
+      "jointError": 4277,
+      "fixedHits": 252,
+      "fixedError": 7136,
+      "inertiaHits": 997,
+      "inertiaError": 5689,
+      "responseHits": 1157,
+      "responseError": 4095,
+      "outside view": 65,
+      "unknown": 195,
+      "antecedent failed": 273,
+      "frame unresolved": 68,
+      "contradiction": 18
+    },
+    "global-compatible": {
+      "questions": 2,
+      "scored": 2,
+      "frame unresolved": 2,
+      "jointHits": 2,
+      "jointError": 0,
+      "fixedHits": 0,
+      "fixedError": 12,
+      "inertiaHits": 2,
+      "inertiaError": 0,
+      "responseHits": 2,
+      "responseError": 0
+    },
+    "uncertain": {
+      "questions": 19,
+      "scored": 17,
+      "antecedent failed": 3,
+      "jointHits": 9,
+      "jointError": 256,
+      "fixedHits": 0,
+      "fixedError": 194,
+      "inertiaHits": 8,
+      "inertiaError": 190,
+      "responseHits": 9,
+      "responseError": 183,
+      "outside view": 3,
+      "unknown": 5,
+      "frame unresolved": 8
+    }
+  },
+  "examples": {
+    "compatible": {
+      "code": "AR25",
+      "level": 1,
+      "ticket": "solo/2",
+      "digest": "abd568f79cfd52062bf5fa676a80b1a03d5f28884681f1c13934383b256bb890",
+      "action": {
+        "id": 1
+      },
+      "issued": 1,
+      "due": 2,
+      "a": "track/4",
+      "b": "track/3",
+      "since": 1,
+      "frame": "external",
+      "anchor": "track/5",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 1,
+      "from": [
+        36,
+        12
+      ],
+      "to": [
+        36,
+        9
+      ],
+      "at": [
+        18,
+        12
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                18,
+                9
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                18,
+                12
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": 1,
+      "outside": false,
+      "inertia": [
+        18,
+        9
+      ],
+      "response": [
+        18,
+        9
+      ],
+      "reference": {
+        "fixed": [
+          51,
+          45
+        ],
+        "shifted": [
+          51,
+          42
+        ]
+      },
+      "actual": {
+        "a": [
+          36,
+          9
+        ],
+        "b": [
+          18,
+          9
+        ],
+        "ref": [
+          51,
+          45
+        ]
+      },
+      "prediction": "joint",
+      "witness": "fixed",
+      "verdict": "compatible"
+    },
+    "outside view": {
+      "code": "AR25",
+      "level": 1,
+      "ticket": "solo/6",
+      "digest": "4a67b6750ceeb9fe6f0307951887807991ad82681ad945a95b5d2beeedda5153",
+      "action": {
+        "id": 1
+      },
+      "issued": 5,
+      "due": 6,
+      "a": "track/4",
+      "b": "track/3",
+      "since": 5,
+      "frame": "external",
+      "anchor": "track/5",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 5,
+      "from": [
+        36,
+        0
+      ],
+      "to": [
+        36,
+        -3
+      ],
+      "at": [
+        18,
+        0
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                18,
+                -3
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                18,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": 5,
+      "outside": true,
+      "inertia": [
+        18,
+        -3
+      ],
+      "response": [
+        18,
+        -3
+      ],
+      "reference": {
+        "fixed": [
+          51,
+          45
+        ],
+        "shifted": [
+          51,
+          42
+        ]
+      },
+      "actual": {
+        "a": [
+          36,
+          0
+        ],
+        "b": [
+          18,
+          0
+        ],
+        "ref": [
+          51,
+          45
+        ]
+      },
+      "prediction": "fixed",
+      "witness": "fixed",
+      "verdict": "outside view"
+    },
+    "unknown": {
+      "code": "AS66",
+      "level": 3,
+      "ticket": "solo/90",
+      "digest": "8469f8a1b7b97a035cbe29fb2eec00968a279c0788b7694d6d6d0bfccd37fb7d",
+      "action": {
+        "id": 4
+      },
+      "issued": 4,
+      "due": 5,
+      "a": "track/5",
+      "b": "track/4",
+      "since": 4,
+      "frame": "external",
+      "anchor": "track/7",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 4,
+      "from": [
+        36,
+        10
+      ],
+      "to": [
+        40,
+        10
+      ],
+      "at": [
+        28,
+        6
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                32,
+                6
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                28,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": 4,
+      "outside": false,
+      "inertia": [
+        32,
+        6
+      ],
+      "response": [
+        32,
+        6
+      ],
+      "reference": {
+        "fixed": [
+          32,
+          18
+        ],
+        "shifted": [
+          36,
+          18
+        ]
+      },
+      "actual": {
+        "a": [
+          24,
+          10
+        ],
+        "b": null,
+        "ref": [
+          32,
+          18
+        ]
+      },
+      "prediction": "unknown",
+      "witness": "fixed",
+      "verdict": "unknown"
+    },
+    "antecedent failed": {
+      "code": "AS66",
+      "level": 3,
+      "ticket": "solo/107",
+      "digest": "9a9dd3d2f6b0c796bc96d58cabc8c2a721051e3bbae13c38a24c4cb82df4896d",
+      "action": {
+        "id": 4
+      },
+      "issued": 21,
+      "due": 22,
+      "a": "track/5",
+      "b": "track/27",
+      "since": 21,
+      "frame": "external",
+      "anchor": "track/7",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 9,
+      "from": [
+        28,
+        10
+      ],
+      "to": [
+        24,
+        10
+      ],
+      "at": [
+        20,
+        6
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                16,
+                6
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                20,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": null,
+      "outside": false,
+      "inertia": [
+        24,
+        6
+      ],
+      "response": [
+        20,
+        6
+      ],
+      "reference": {
+        "fixed": [
+          32,
+          18
+        ],
+        "shifted": [
+          28,
+          18
+        ]
+      },
+      "actual": {
+        "a": [
+          32,
+          10
+        ],
+        "b": [
+          24,
+          6
+        ],
+        "ref": [
+          32,
+          18
+        ]
+      },
+      "prediction": "other",
+      "witness": "fixed",
+      "verdict": "antecedent failed"
+    },
+    "jointOnly": {
+      "code": "AS66",
+      "level": 3,
+      "ticket": "solo/133",
+      "digest": "d67d75e466399f96a27ee27498f55676fb5701c65729a32a8ea14cf6f618db18",
+      "action": {
+        "id": 4
+      },
+      "issued": 47,
+      "due": 48,
+      "a": "track/5",
+      "b": "track/45",
+      "since": 47,
+      "frame": "external",
+      "anchor": "track/6",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 23,
+      "from": [
+        24,
+        10
+      ],
+      "to": [
+        28,
+        10
+      ],
+      "at": [
+        16,
+        6
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                20,
+                6
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                16,
+                6
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": null,
+      "outside": false,
+      "inertia": [
+        20,
+        6
+      ],
+      "response": [
+        16,
+        6
+      ],
+      "reference": {
+        "fixed": [
+          20,
+          18
+        ],
+        "shifted": [
+          24,
+          18
+        ]
+      },
+      "actual": {
+        "a": [
+          28,
+          10
+        ],
+        "b": [
+          20,
+          6
+        ],
+        "ref": [
+          20,
+          18
+        ]
+      },
+      "prediction": "joint",
+      "witness": "fixed",
+      "verdict": "compatible"
+    },
+    "frame unresolved": {
+      "code": "BP35",
+      "level": 1,
+      "ticket": "solo/11",
+      "digest": "776ceffe2736a0b08b7dacc9717fcc2475e3b4620b43993b327105b847075669",
+      "action": {
+        "id": 4
+      },
+      "issued": 10,
+      "due": 11,
+      "a": "track/3",
+      "b": "track/18",
+      "since": 10,
+      "frame": "external",
+      "anchor": "track/1",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 10,
+      "from": [
+        40,
+        38
+      ],
+      "to": [
+        46,
+        38
+      ],
+      "at": [
+        38,
+        37
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                44,
+                37
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                38,
+                37
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": 10,
+      "outside": false,
+      "inertia": [
+        44,
+        37
+      ],
+      "response": [
+        44,
+        37
+      ],
+      "reference": {
+        "fixed": [
+          31,
+          0
+        ],
+        "shifted": [
+          37,
+          0
+        ]
+      },
+      "actual": {
+        "a": [
+          46,
+          38
+        ],
+        "b": [
+          44,
+          37
+        ],
+        "ref": null
+      },
+      "prediction": "joint",
+      "witness": "unknown",
+      "verdict": "frame unresolved"
+    },
+    "container": {
+      "code": "CASC",
+      "level": 1,
+      "ticket": "solo/2",
+      "digest": "fb5e3091df4f238064903b9b6fdde2207edb9b13e6c40fdf7c1dd44c3e0ae573",
+      "action": {
+        "id": 1
+      },
+      "issued": 1,
+      "due": 2,
+      "a": "track/3",
+      "b": "track/6",
+      "since": 1,
+      "frame": "external",
+      "anchor": "track/2",
+      "relations": [
+        "assembly",
+        "container"
+      ],
+      "learned": 1,
+      "from": [
+        12,
+        13
+      ],
+      "to": [
+        12,
+        9
+      ],
+      "at": [
+        13,
+        14
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                13,
+                10
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                13,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "relation": "container",
+          "question": "Ce qui est dedans voyage-t-il avec le récipient ?",
+          "models": [
+            {
+              "model": "transport",
+              "position": [
+                13,
+                10
+              ]
+            },
+            {
+              "model": "zone de sélection",
+              "position": [
+                13,
+                14
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": 1,
+      "outside": false,
+      "inertia": [
+        13,
+        10
+      ],
+      "response": [
+        13,
+        10
+      ],
+      "reference": {
+        "fixed": [
+          4,
+          17
+        ],
+        "shifted": [
+          4,
+          13
+        ]
+      },
+      "actual": {
+        "a": [
+          12,
+          9
+        ],
+        "b": [
+          13,
+          10
+        ],
+        "ref": [
+          4,
+          17
+        ]
+      },
+      "prediction": "joint",
+      "witness": "fixed",
+      "verdict": "compatible"
+    },
+    "contradiction": {
+      "code": "DIM2",
+      "level": 2,
+      "ticket": "solo/29",
+      "digest": "1a02010b3878e7e8d7516eda0c8ec88567c82adfed15cafd1eff295ac22a0052",
+      "action": {
+        "id": 4
+      },
+      "issued": 16,
+      "due": 17,
+      "a": "track/13",
+      "b": "track/44",
+      "since": 16,
+      "frame": "external",
+      "anchor": "track/8",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 9,
+      "from": [
+        24,
+        6
+      ],
+      "to": [
+        29,
+        6
+      ],
+      "at": [
+        20,
+        7
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                25,
+                7
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                20,
+                7
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": null,
+      "outside": false,
+      "inertia": [
+        15,
+        7
+      ],
+      "response": [
+        20,
+        7
+      ],
+      "reference": {
+        "fixed": [
+          4,
+          7
+        ],
+        "shifted": [
+          9,
+          7
+        ]
+      },
+      "actual": {
+        "a": [
+          29,
+          6
+        ],
+        "b": [
+          20,
+          7
+        ],
+        "ref": [
+          4,
+          7
+        ]
+      },
+      "prediction": "fixed",
+      "witness": "fixed",
+      "verdict": "contradiction"
+    },
+    "responseOnly": {
+      "code": "DIM2",
+      "level": 2,
+      "ticket": "solo/29",
+      "digest": "1a02010b3878e7e8d7516eda0c8ec88567c82adfed15cafd1eff295ac22a0052",
+      "action": {
+        "id": 4
+      },
+      "issued": 16,
+      "due": 17,
+      "a": "track/13",
+      "b": "track/44",
+      "since": 16,
+      "frame": "external",
+      "anchor": "track/8",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 9,
+      "from": [
+        24,
+        6
+      ],
+      "to": [
+        29,
+        6
+      ],
+      "at": [
+        20,
+        7
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                25,
+                7
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                20,
+                7
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": null,
+      "outside": false,
+      "inertia": [
+        15,
+        7
+      ],
+      "response": [
+        20,
+        7
+      ],
+      "reference": {
+        "fixed": [
+          4,
+          7
+        ],
+        "shifted": [
+          9,
+          7
+        ]
+      },
+      "actual": {
+        "a": [
+          29,
+          6
+        ],
+        "b": [
+          20,
+          7
+        ],
+        "ref": [
+          4,
+          7
+        ]
+      },
+      "prediction": "fixed",
+      "witness": "fixed",
+      "verdict": "contradiction"
+    },
+    "exclusiveJoint": {
+      "code": "GABA",
+      "level": 1,
+      "ticket": "solo/14",
+      "digest": "8a5fe5d36e079e85d6f99dc9128d17bd919505350b07dfb86a2a3063006ed474",
+      "action": {
+        "id": 2
+      },
+      "issued": 13,
+      "due": 14,
+      "a": "track/8",
+      "b": "track/14",
+      "since": 13,
+      "frame": "external",
+      "anchor": "track/4",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 2,
+      "from": [
+        52,
+        6
+      ],
+      "to": [
+        52,
+        11
+      ],
+      "at": [
+        52,
+        11
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                52,
+                16
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                52,
+                11
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": null,
+      "outside": false,
+      "inertia": [
+        52,
+        6
+      ],
+      "response": [
+        52,
+        11
+      ],
+      "reference": {
+        "fixed": [
+          48,
+          7
+        ],
+        "shifted": [
+          48,
+          12
+        ]
+      },
+      "actual": {
+        "a": [
+          52,
+          11
+        ],
+        "b": [
+          52,
+          16
+        ],
+        "ref": [
+          48,
+          7
+        ]
+      },
+      "prediction": "joint",
+      "witness": "fixed",
+      "verdict": "compatible"
+    },
+    "shifted": {
+      "code": "SS14",
+      "level": 1,
+      "ticket": "solo/22",
+      "digest": "81d5abf17cfe04636e0df6970a9c00277487b49d6520ce840a014ad12ce2ba0a",
+      "action": {
+        "id": 2
+      },
+      "issued": 21,
+      "due": 22,
+      "a": "track/26",
+      "b": "track/25",
+      "since": 21,
+      "frame": "external",
+      "anchor": "track/27",
+      "relations": [
+        "assembly"
+      ],
+      "learned": 21,
+      "from": [
+        17,
+        23
+      ],
+      "to": [
+        17,
+        26
+      ],
+      "at": [
+        14,
+        23
+      ],
+      "alternatives": [
+        {
+          "relation": "assembly",
+          "question": "La pièce se déplace-t-elle autant que le tout ?",
+          "models": [
+            {
+              "model": "solidaire",
+              "position": [
+                14,
+                26
+              ]
+            },
+            {
+              "model": "voisin fixe",
+              "position": [
+                14,
+                23
+              ]
+            }
+          ]
+        }
+      ],
+      "priorResponse": 21,
+      "outside": false,
+      "inertia": [
+        14,
+        26
+      ],
+      "response": [
+        14,
+        26
+      ],
+      "reference": {
+        "fixed": [
+          20,
+          26
+        ],
+        "shifted": [
+          20,
+          29
+        ]
+      },
+      "actual": {
+        "a": [
+          17,
+          26
+        ],
+        "b": [
+          14,
+          26
+        ],
+        "ref": [
+          20,
+          29
+        ]
+      },
+      "prediction": "joint",
+      "witness": "shifted",
+      "verdict": "frame unresolved"
+    }
+  }
+}
