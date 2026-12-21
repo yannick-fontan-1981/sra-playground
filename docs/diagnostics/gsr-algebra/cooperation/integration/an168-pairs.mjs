@@ -141,4 +141,60 @@ writeFileSync(
     2,
   ) + '\n',
 );
+if (roles) {
+  const { games } = roles.finish();
+  const lines = [
+    [
+      'code',
+      'referenceWon',
+      'won',
+      'delta',
+      'tests',
+      'unboundTests',
+      'quiet',
+      'local',
+      'remote',
+      'linked',
+      'unknown',
+      'interventions',
+      'informative',
+      'indicators',
+      'indicatorSteps',
+      'condition',
+      'occupied',
+      'fromPreviousLevel',
+      'brierGlobal',
+      'brierClass',
+      'brierContext',
+      'brierPooled',
+    ],
+  ];
+  for (const [i, a] of run.active.games.entries()) {
+    const g = games['active/' + a.code],
+      before = run.observe.games[i].won;
+    const mean = (loss) => (g.scored ? (loss / g.scored).toFixed(6) : '');
+    lines.push([
+      a.code,
+      before,
+      a.won,
+      a.won - before,
+      g.tests,
+      g.unboundTests,
+      g.quiet,
+      g.local,
+      g.remote,
+      g.linked,
+      g.unknown,
+      g.interventions,
+      g.informative,
+      g.indicators,
+      g.indicatorSteps,
+      g.condition,
+      g.occupied,
+      g.fromPreviousLevel,
+      ...[g.uninformedLoss, g.unconditionalLoss, g.contextLoss, g.pooledLoss].map(mean),
+    ]);
+  }
+  writeFileSync(join(out, phase + '-roles.csv'), lines.map((row) => row.join(',')).join('\n') + '\n');
+}
 console.log(stats, forecast);

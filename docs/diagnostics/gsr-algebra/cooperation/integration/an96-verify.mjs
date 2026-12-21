@@ -49,6 +49,10 @@ if (existsSync(join(lab, phase + '.json'))) {
     run('an168-pairs', active, work, phase);
     if (phase === 'AN204' || ['AN216', 'AN216b'].includes(phase)) {
       const { semantic, pairs, roles } = read(work, phase + '-pairs');
+      if (roles) {
+        const csv = phase + '-roles.csv';
+        assert(readFileSync(join(work, csv)).equals(readFileSync(join(lab, csv))), csv);
+      }
       const replay = read(lab, phase + '-replay');
       assert.equal(replay.source, review.source);
       const expected = Object.entries(semantic.games)
