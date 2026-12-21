@@ -109,6 +109,8 @@ La vérification hors ligne recompte chaque classe de rôle avant d’ajouter so
 
 ## Réévaluation avant AN217
 
+> **Mise à jour du chantier.** La [feuille de route AN217–AN288](CHANTIER-ONTOLOGIE.md) donne désormais la priorité à l’ontologie du monde. La recommandation initiale ci-dessous est conservée pour retracer la décision. Le transfert inter-jeux approfondi est prévu en AN256–258.
+
 **Priorité recommandée.** Relier la discrimination à une précondition d’objectif. Pour un indicateur candidat, rechercher ce qui peut faire varier son état et ce qui devient accessible après cette variation. Pour une occupation, prédire ce qu’elle permet de faire de plus. Vérifier sur un autre objet ou une autre famille si le sens attribué survit au changement de contexte. Le passage à AN217–228 peut ainsi transférer une relation entre action, mécanisme et but au lieu de transférer une préférence de clic.
 
 Conserver la version corrigée comme variante expérimentale. De nouvelles sondes ne justifient pas leur coût par la seule augmentation des réactions observées. Avant d’activer le partage hiérarchique dans le pilote, le comparer en décision réelle à AN204 et AN216b, à budgets égaux. Mesurer crédits gagnés, crédits perdus, coût des victoires conservées et probabilité d’une réponse informative. Contrôler aussi les effets différés et les changements synchronisés qui rendent l’attribution causale fragile.

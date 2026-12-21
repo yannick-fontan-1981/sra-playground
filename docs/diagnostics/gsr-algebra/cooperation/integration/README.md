@@ -1,5 +1,9 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
+**[Reprise actuelle · AN217–AN288](CHANTIER-ONTOLOGIE.md)** · [Dernière mesure autonome AN216b](AN216-RAPPORT.md). Prochaine étape **AN217**. Inventorier les connaissances du monde déjà représentées dans Logos, SIC et GSA avant de les rendre déclaratives et interrogeables.
+
+## Historique des travaux
+
 **[Bilan I9 à I12](I12-SUIVI.md)** · [Mesures par jeu](I12-impact.csv) · [14 décisions](I12-votes.csv). La prévision inter-jeux intervient dans SIC. Sur les 137 jeux, sept trajectoires changent, 768 niveaux sont validés avec ou sans cette intervention. Les 35 cohortes passent, le parcours acteur SS09 échoue toujours. Prochaine question, quelle conséquence persistante rapproche réellement du sous-but quand les deux gestes modifient l’image ? [État des 443 capacités](I3C-443.csv) · [Bilan I3B à I8](I8-SUIVI.md).
 
 **[I1B et I3B — mesure native et relais](I1B-I3B.md)** · [I0 à I2](I1-I2.md) · [I3](I3.md) · [Catalogue historique](CATALOGUE.md). Le résultat recherché est une décision utile, jouée, vérifiée et réutilisable dans une situation différente. La preuve de représentation des 443 contrats et les [mesures B271](../exhaustivite/base/suite/B271.md) restent des références pour la conception.

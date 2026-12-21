@@ -1,5 +1,9 @@
 # Reprendre GSA après B271
 
+**[Reprise actuelle · AN217–AN288](../../../integration/CHANTIER-ONTOLOGIE.md)** · [Dernière mesure autonome AN216b](../../../integration/AN216-RAPPORT.md). Prochaine étape **AN217**. Inventorier les connaissances du monde déjà représentées dans Logos, SIC et GSA avant de les rendre déclaratives et interrogeables.
+
+## Historique des travaux
+
 **[Bilan I9 à I12](../../../integration/I12-SUIVI.md)** · [Mesures par jeu](../../../integration/I12-impact.csv) · [14 décisions](../../../integration/I12-votes.csv). La prévision inter-jeux intervient dans SIC. Sur les 137 jeux, sept trajectoires changent, 768 niveaux sont validés avec ou sans cette intervention. Les 35 cohortes passent, le parcours acteur SS09 échoue toujours. Prochaine question, quelle conséquence persistante rapproche réellement du sous-but quand les deux gestes modifient l’image ? [État des 443 capacités](../../../integration/I3C-443.csv) · [Bilan I3B à I8](../../../integration/I8-SUIVI.md).
 
 [Branche feat/gsa-world-models](https://github.com/yannick-fontan-1981/sra-playground/tree/feat/gsa-world-models) · [Reçu](couts-resultats.json) · [Estimation](ETA.md) · [Transmission précédente](https://github.com/yannick-fontan-1981/sra-playground/blob/87929352c946d0757636608c8074c14dfd104030/docs/diagnostics/gsr-algebra/cooperation/exhaustivite/base/suite/REPRISE-GSA.md)
