@@ -15,7 +15,7 @@ const codes = catalog.map((g) => g.code).sort();
 const input = file('AN228c-native.br'),
   archive = file('AN289-percepts.br');
 const lines = (f) => createInterface({ input: createReadStream(f).pipe(createBrotliDecompress()) });
-async function receipts() {
+async function receipts(withPrograms = false) {
   assert.equal(hash(readFileSync(input)), delivery.receipts_sha256);
   const games = new Map();
   for await (const line of lines(input)) {
@@ -29,10 +29,18 @@ async function receipts() {
       assert.equal(meta.code, key[1]);
       g.fold = meta.fold;
     } else {
+      if (withPrograms) g.programs = [];
       g.effects = [];
       g.levels = [];
       for (const l of data.trim().split('\n')) {
         const e = JSON.parse(l);
+        if (withPrograms && e[0] === 'pilot')
+          g.programs.push({ ticket: e[1].ticket, plan: e[1].library.agenda.plan });
+        if (withPrograms && e[0] === 'result') {
+          const program = g.programs.at(-1);
+          assert.equal(e[1].ticket, program.ticket);
+          program.verdict = e[1].validation.agenda.experiments.summary;
+        }
         if (e[0] === 'level') g.levels.push([g.effects.length, e[1], e[2]]);
         if (e[0] === 'effect') g.effects.push(e);
       }
@@ -59,8 +67,8 @@ function verify(g, packets) {
     assert.equal(packets[i + 1][3], credit);
   }
 }
-export async function* replays() {
-  const games = await receipts();
+export async function* replays(withPrograms = false) {
+  const games = await receipts(withPrograms);
   let i = 0;
   for await (const line of lines(archive)) {
     const [code, packets] = JSON.parse(line);

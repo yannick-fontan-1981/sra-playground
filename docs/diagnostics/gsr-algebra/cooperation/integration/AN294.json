@@ -1,0 +1,3447 @@
+{
+  "counts": {
+    "readable": 23,
+    "distinct": 50,
+    "split": 2,
+    "sameDrive": 0,
+    "contained": 11,
+    "expectedSplit": 2,
+    "steps": 212,
+    "extraSteps": 10
+  },
+  "verdicts": {
+    "unmatched separation": 21,
+    "unreadable": 30,
+    "unmatched driver": 2
+  },
+  "games": [
+    {
+      "code": "AR25",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              36,
+              9
+            ],
+            "b": [
+              18,
+              9
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              36,
+              6
+            ],
+            "b": [
+              18,
+              6
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -3
+        ],
+        "db": [
+          0,
+          -3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              36,
+              15
+            ],
+            "b": [
+              18,
+              15
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              36,
+              12
+            ],
+            "b": [
+              18,
+              12
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -3
+        ],
+        "db": [
+          0,
+          -3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "AS66",
+      "control": {
+        "state": "lost",
+        "trace": []
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "BP35",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              34,
+              38
+            ],
+            "b": [
+              32,
+              37
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              40,
+              38
+            ],
+            "b": [
+              38,
+              37
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          6,
+          0
+        ],
+        "db": [
+          6,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "CASC",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              12,
+              9
+            ],
+            "b": [
+              13,
+              10
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              12,
+              5
+            ],
+            "b": [
+              13,
+              6
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -4
+        ],
+        "db": [
+          0,
+          -4
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              12,
+              17
+            ],
+            "b": [
+              13,
+              18
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              12,
+              13
+            ],
+            "b": [
+              13,
+              14
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -4
+        ],
+        "db": [
+          0,
+          -4
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "CAVA",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              22,
+              16
+            ],
+            "b": [
+              21,
+              15
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              22,
+              16
+            ],
+            "b": [
+              21,
+              15
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              36,
+              9
+            ],
+            "b": [
+              35,
+              8
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              22,
+              16
+            ],
+            "b": [
+              21,
+              15
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          -14,
+          7
+        ],
+        "db": [
+          -14,
+          7
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "CWSE",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              16,
+              14
+            ],
+            "b": [
+              15,
+              13
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              16,
+              14
+            ],
+            "b": [
+              15,
+              13
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              16,
+              19
+            ],
+            "b": [
+              15,
+              18
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              16,
+              14
+            ],
+            "b": [
+              15,
+              13
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -5
+        ],
+        "db": [
+          0,
+          -5
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "DIM2",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              29,
+              6
+            ],
+            "b": [
+              20,
+              7
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              34,
+              6
+            ],
+            "b": [
+              20,
+              7
+            ],
+            "inside": false
+          }
+        ],
+        "separate": true,
+        "da": [
+          5,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": true,
+        "follow": false,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              24,
+              6
+            ],
+            "b": [
+              20,
+              7
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              29,
+              6
+            ],
+            "b": [
+              20,
+              7
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          5,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": true,
+        "follow": false,
+        "left": false,
+        "stable": true
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "DIM5",
+      "control": {
+        "state": "unbound"
+      },
+      "probe": {
+        "state": "unbound"
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "DIM6",
+      "control": {
+        "state": "lost",
+        "trace": []
+      },
+      "probe": {
+        "state": "lost",
+        "trace": [
+          {
+            "a": [
+              42,
+              50
+            ],
+            "b": [
+              48,
+              56
+            ],
+            "inside": false
+          }
+        ]
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "ESCT",
+      "control": {
+        "state": "lost",
+        "trace": [
+          {
+            "a": [
+              26,
+              20
+            ],
+            "b": [
+              27,
+              21
+            ],
+            "inside": true
+          }
+        ]
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              26,
+              28
+            ],
+            "b": [
+              27,
+              29
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              26,
+              24
+            ],
+            "b": [
+              27,
+              25
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -4
+        ],
+        "db": [
+          0,
+          -4
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "FITE",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              19,
+              25
+            ],
+            "b": [
+              20,
+              26
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              24,
+              25
+            ],
+            "b": [
+              25,
+              26
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          5,
+          0
+        ],
+        "db": [
+          5,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              14,
+              25
+            ],
+            "b": [
+              15,
+              26
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              19,
+              25
+            ],
+            "b": [
+              20,
+              26
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          5,
+          0
+        ],
+        "db": [
+          5,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "FOGW",
+      "control": {
+        "state": "unbound"
+      },
+      "probe": {
+        "state": "unbound"
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "G50T",
+      "control": {
+        "state": "unbound"
+      },
+      "probe": {
+        "state": "unbound"
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "GABA",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              52,
+              31
+            ],
+            "b": [
+              52,
+              26
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              52,
+              26
+            ],
+            "b": [
+              52,
+              21
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -5
+        ],
+        "db": [
+          0,
+          -5
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              52,
+              41
+            ],
+            "b": [
+              52,
+              36
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              52,
+              36
+            ],
+            "b": [
+              52,
+              31
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -5
+        ],
+        "db": [
+          0,
+          -5
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "GIGO",
+      "control": {
+        "state": "unbound"
+      },
+      "probe": {
+        "state": "unbound"
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "HDL2",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              19,
+              23
+            ],
+            "b": [
+              17,
+              21
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              14,
+              23
+            ],
+            "b": [
+              12,
+              21
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          -5,
+          0
+        ],
+        "db": [
+          -5,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              24,
+              23
+            ],
+            "b": [
+              22,
+              21
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              19,
+              23
+            ],
+            "b": [
+              17,
+              21
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          -5,
+          0
+        ],
+        "db": [
+          -5,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "HDL3",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              9,
+              9
+            ],
+            "b": [
+              7,
+              7
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              9,
+              9
+            ],
+            "b": [
+              7,
+              7
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              9,
+              19
+            ],
+            "b": [
+              7,
+              17
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              9,
+              14
+            ],
+            "b": [
+              7,
+              12
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -5
+        ],
+        "db": [
+          0,
+          -5
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "HDLE",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              4,
+              8
+            ],
+            "b": [
+              2,
+              6
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              4,
+              3
+            ],
+            "b": [
+              2,
+              1
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -5
+        ],
+        "db": [
+          0,
+          -5
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              4,
+              18
+            ],
+            "b": [
+              2,
+              16
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              4,
+              13
+            ],
+            "b": [
+              2,
+              11
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -5
+        ],
+        "db": [
+          0,
+          -5
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "KEYD",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              20,
+              7
+            ],
+            "b": [
+              21,
+              8
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              10,
+              7
+            ],
+            "b": [
+              11,
+              8
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          -10,
+          0
+        ],
+        "db": [
+          -10,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              15,
+              7
+            ],
+            "b": [
+              16,
+              8
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              10,
+              7
+            ],
+            "b": [
+              11,
+              8
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          -5,
+          0
+        ],
+        "db": [
+          -5,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "LP85",
+      "control": {
+        "state": "lost",
+        "trace": [
+          {
+            "a": [
+              42,
+              15
+            ],
+            "b": [
+              18,
+              45
+            ],
+            "inside": false
+          }
+        ]
+      },
+      "probe": {
+        "state": "lost",
+        "trace": [
+          {
+            "a": [
+              45,
+              12
+            ],
+            "b": [
+              21,
+              45
+            ],
+            "inside": false
+          }
+        ]
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "LS19",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              40,
+              34
+            ],
+            "b": [
+              40,
+              32
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              40,
+              26
+            ],
+            "b": [
+              40,
+              24
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -8
+        ],
+        "db": [
+          0,
+          -8
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              40,
+              50
+            ],
+            "b": [
+              40,
+              48
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              40,
+              42
+            ],
+            "b": [
+              40,
+              40
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -8
+        ],
+        "db": [
+          0,
+          -8
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "LS20",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              24,
+              47
+            ],
+            "b": [
+              24,
+              45
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              19,
+              47
+            ],
+            "b": [
+              19,
+              45
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          -5,
+          0
+        ],
+        "db": [
+          -5,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              29,
+              47
+            ],
+            "b": [
+              29,
+              45
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              24,
+              47
+            ],
+            "b": [
+              24,
+              45
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          -5,
+          0
+        ],
+        "db": [
+          -5,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "PIPE",
+      "control": {
+        "state": "lost",
+        "trace": [
+          {
+            "a": [
+              18,
+              34
+            ],
+            "b": [
+              24,
+              40
+            ],
+            "inside": true
+          }
+        ]
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "POLA",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              20,
+              24
+            ],
+            "b": [
+              21,
+              25
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              40,
+              24
+            ],
+            "b": [
+              41,
+              25
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          20,
+          0
+        ],
+        "db": [
+          20,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "PORT",
+      "control": {
+        "state": "lost",
+        "trace": []
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "PRTL",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              11,
+              32
+            ],
+            "b": [
+              11,
+              31
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              11,
+              30
+            ],
+            "b": [
+              11,
+              29
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -2
+        ],
+        "db": [
+          0,
+          -2
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              11,
+              32
+            ],
+            "b": [
+              11,
+              31
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              11,
+              30
+            ],
+            "b": [
+              11,
+              29
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -2
+        ],
+        "db": [
+          0,
+          -2
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": false,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "REGN",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              58,
+              60
+            ],
+            "b": [
+              56,
+              60
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              58,
+              56
+            ],
+            "b": [
+              56,
+              56
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -4
+        ],
+        "db": [
+          0,
+          -4
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "interrupted"
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "REWI",
+      "control": {
+        "state": "lost",
+        "trace": []
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              36,
+              33
+            ],
+            "b": [
+              5,
+              33
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              42,
+              33
+            ],
+            "b": [
+              11,
+              33
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          6,
+          0
+        ],
+        "db": [
+          6,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SC25",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              29,
+              19
+            ],
+            "b": [
+              27,
+              19
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              25,
+              19
+            ],
+            "b": [
+              23,
+              19
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          -4,
+          0
+        ],
+        "db": [
+          -4,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SKBN",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              21,
+              34
+            ],
+            "b": [
+              22,
+              27
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              21,
+              42
+            ],
+            "b": [
+              22,
+              35
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          8
+        ],
+        "db": [
+          0,
+          8
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              21,
+              26
+            ],
+            "b": [
+              30,
+              19
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              21,
+              26
+            ],
+            "b": [
+              30,
+              27
+            ],
+            "inside": false
+          }
+        ],
+        "separate": true,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          8
+        ],
+        "travel": false,
+        "follow": false,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched driver",
+      "distinct": true,
+      "additional": [
+        {
+          "command": {
+            "id": 4
+          },
+          "branch": {
+            "state": "visible",
+            "trace": [
+              {
+                "a": [
+                  21,
+                  26
+                ],
+                "b": [
+                  30,
+                  19
+                ],
+                "inside": false
+              },
+              {
+                "a": [
+                  21,
+                  26
+                ],
+                "b": [
+                  30,
+                  27
+                ],
+                "inside": false
+              }
+            ],
+            "separate": true,
+            "da": [
+              0,
+              0
+            ],
+            "db": [
+              0,
+              8
+            ],
+            "travel": false,
+            "follow": false,
+            "left": false,
+            "stable": false
+          },
+          "direct": "unmatched driver",
+          "reverse": "offset and loss"
+        },
+        {
+          "command": {
+            "id": 1
+          },
+          "branch": {
+            "state": "visible",
+            "trace": [
+              {
+                "a": [
+                  21,
+                  26
+                ],
+                "b": [
+                  22,
+                  11
+                ],
+                "inside": false
+              },
+              {
+                "a": [
+                  21,
+                  26
+                ],
+                "b": [
+                  22,
+                  19
+                ],
+                "inside": false
+              }
+            ],
+            "separate": true,
+            "da": [
+              0,
+              0
+            ],
+            "db": [
+              0,
+              8
+            ],
+            "travel": false,
+            "follow": false,
+            "left": false,
+            "stable": false
+          },
+          "direct": "unmatched driver",
+          "reverse": "offset and loss"
+        },
+        {
+          "command": {
+            "id": 3
+          },
+          "branch": {
+            "state": "visible",
+            "trace": [
+              {
+                "a": [
+                  21,
+                  26
+                ],
+                "b": [
+                  22,
+                  19
+                ],
+                "inside": false
+              },
+              {
+                "a": [
+                  21,
+                  34
+                ],
+                "b": [
+                  22,
+                  27
+                ],
+                "inside": false
+              }
+            ],
+            "separate": false,
+            "da": [
+              0,
+              8
+            ],
+            "db": [
+              0,
+              8
+            ],
+            "travel": true,
+            "follow": true,
+            "left": false,
+            "stable": false
+          },
+          "direct": "unmatched separation",
+          "reverse": "unmatched separation"
+        }
+      ],
+      "revisions": [
+        {
+          "command": {
+            "id": 4
+          },
+          "reverse": true,
+          "test": "offset and loss",
+          "unconditional": "refuted",
+          "observations": [
+            {
+              "offsetChanged": false,
+              "source": [
+                0,
+                8
+              ],
+              "response": [
+                0,
+                8
+              ]
+            },
+            {
+              "offsetChanged": true,
+              "source": [
+                0,
+                8
+              ],
+              "response": [
+                0,
+                0
+              ]
+            }
+          ],
+          "retain": [
+            "observed control response",
+            "observed probe response"
+          ],
+          "withdraw": [
+            "propagate displacement without checking offset"
+          ],
+          "next": "restore offset and repeat"
+        },
+        {
+          "command": {
+            "id": 1
+          },
+          "reverse": true,
+          "test": "offset and loss",
+          "unconditional": "refuted",
+          "observations": [
+            {
+              "offsetChanged": false,
+              "source": [
+                0,
+                8
+              ],
+              "response": [
+                0,
+                8
+              ]
+            },
+            {
+              "offsetChanged": true,
+              "source": [
+                0,
+                8
+              ],
+              "response": [
+                0,
+                0
+              ]
+            }
+          ],
+          "retain": [
+            "observed control response",
+            "observed probe response"
+          ],
+          "withdraw": [
+            "propagate displacement without checking offset"
+          ],
+          "next": "restore offset and repeat"
+        }
+      ]
+    },
+    {
+      "code": "SNAR",
+      "control": {
+        "state": "moving reference",
+        "trace": []
+      },
+      "probe": {
+        "state": "moving reference",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS02",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              14,
+              21
+            ],
+            "b": [
+              15,
+              20
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              14,
+              18
+            ],
+            "b": [
+              15,
+              17
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -3
+        ],
+        "db": [
+          0,
+          -3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS03",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              15,
+              37
+            ],
+            "b": [
+              14,
+              35
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              15,
+              40
+            ],
+            "b": [
+              14,
+              38
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          3
+        ],
+        "db": [
+          0,
+          3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS05",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              26,
+              30
+            ],
+            "b": [
+              26,
+              23
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              26,
+              27
+            ],
+            "b": [
+              26,
+              20
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -3
+        ],
+        "db": [
+          0,
+          -3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS08",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              22,
+              45
+            ],
+            "b": [
+              20,
+              44
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              22,
+              45
+            ],
+            "b": [
+              20,
+              44
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS09",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              53,
+              20
+            ],
+            "b": [
+              56,
+              17
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              56,
+              20
+            ],
+            "b": [
+              56,
+              17
+            ],
+            "inside": false
+          }
+        ],
+        "separate": true,
+        "da": [
+          3,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": true,
+        "follow": false,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS10",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              32,
+              23
+            ],
+            "b": [
+              29,
+              23
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              32,
+              23
+            ],
+            "b": [
+              29,
+              23
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS11",
+      "control": {
+        "state": "lost",
+        "trace": []
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS12",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              14,
+              45
+            ],
+            "b": [
+              14,
+              38
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              14,
+              42
+            ],
+            "b": [
+              14,
+              35
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -3
+        ],
+        "db": [
+          0,
+          -3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              14,
+              48
+            ],
+            "b": [
+              14,
+              41
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              14,
+              45
+            ],
+            "b": [
+              14,
+              38
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          -3
+        ],
+        "db": [
+          0,
+          -3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS14",
+      "control": {
+        "state": "moving reference",
+        "trace": []
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS15",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              9,
+              22
+            ],
+            "b": [
+              8,
+              20
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              9,
+              25
+            ],
+            "b": [
+              8,
+              23
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          3
+        ],
+        "db": [
+          0,
+          3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS17",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              38,
+              21
+            ],
+            "b": [
+              41,
+              20
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              38,
+              21
+            ],
+            "b": [
+              41,
+              20
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              38,
+              21
+            ],
+            "b": [
+              41,
+              20
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              38,
+              21
+            ],
+            "b": [
+              41,
+              20
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "verdict": "unmatched separation",
+      "distinct": false,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS18",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              31,
+              33
+            ],
+            "b": [
+              29,
+              32
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              34,
+              33
+            ],
+            "b": [
+              32,
+              32
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          3,
+          0
+        ],
+        "db": [
+          3,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS19",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              31,
+              21
+            ],
+            "b": [
+              29,
+              20
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              34,
+              21
+            ],
+            "b": [
+              32,
+              20
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          3,
+          0
+        ],
+        "db": [
+          3,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SS20",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              17,
+              26
+            ],
+            "b": [
+              14,
+              26
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              17,
+              29
+            ],
+            "b": [
+              14,
+              29
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          3
+        ],
+        "db": [
+          0,
+          3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              17,
+              23
+            ],
+            "b": [
+              14,
+              23
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              17,
+              26
+            ],
+            "b": [
+              14,
+              26
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          3
+        ],
+        "db": [
+          0,
+          3
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "SWCH",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              14,
+              27
+            ],
+            "b": [
+              16,
+              29
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              14,
+              32
+            ],
+            "b": [
+              16,
+              34
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          5
+        ],
+        "db": [
+          0,
+          5
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              14,
+              17
+            ],
+            "b": [
+              16,
+              19
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              14,
+              22
+            ],
+            "b": [
+              16,
+              24
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          5
+        ],
+        "db": [
+          0,
+          5
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "TEQU",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              8,
+              44
+            ],
+            "b": [
+              9,
+              45
+            ],
+            "inside": true
+          },
+          {
+            "a": [
+              12,
+              44
+            ],
+            "b": [
+              13,
+              45
+            ],
+            "inside": true
+          }
+        ],
+        "separate": false,
+        "da": [
+          4,
+          0
+        ],
+        "db": [
+          4,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "lost",
+        "trace": []
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "THER",
+      "control": {
+        "state": "unbound"
+      },
+      "probe": {
+        "state": "unbound"
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "TR87",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              29,
+              59
+            ],
+            "b": [
+              29,
+              48
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              22,
+              59
+            ],
+            "b": [
+              22,
+              48
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          -7,
+          0
+        ],
+        "db": [
+          -7,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              43,
+              59
+            ],
+            "b": [
+              43,
+              48
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              36,
+              59
+            ],
+            "b": [
+              36,
+              48
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          -7,
+          0
+        ],
+        "db": [
+          -7,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "TU93",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              23,
+              16
+            ],
+            "b": [
+              21,
+              15
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              23,
+              16
+            ],
+            "b": [
+              21,
+              15
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              23,
+              16
+            ],
+            "b": [
+              21,
+              15
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              23,
+              16
+            ],
+            "b": [
+              21,
+              15
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "verdict": "unmatched separation",
+      "distinct": false,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "VC33",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              18,
+              52
+            ],
+            "b": [
+              16,
+              52
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              22,
+              52
+            ],
+            "b": [
+              20,
+              52
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          4,
+          0
+        ],
+        "db": [
+          4,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              14,
+              52
+            ],
+            "b": [
+              12,
+              52
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              18,
+              52
+            ],
+            "b": [
+              16,
+              52
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          4,
+          0
+        ],
+        "db": [
+          4,
+          0
+        ],
+        "travel": true,
+        "follow": true,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched separation",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    },
+    {
+      "code": "WA30",
+      "control": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              32,
+              41
+            ],
+            "b": [
+              32,
+              40
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              32,
+              41
+            ],
+            "b": [
+              32,
+              40
+            ],
+            "inside": false
+          }
+        ],
+        "separate": false,
+        "da": [
+          0,
+          0
+        ],
+        "db": [
+          0,
+          0
+        ],
+        "travel": false,
+        "follow": true,
+        "left": false,
+        "stable": true
+      },
+      "probe": {
+        "state": "visible",
+        "trace": [
+          {
+            "a": [
+              32,
+              48
+            ],
+            "b": [
+              32,
+              51
+            ],
+            "inside": false
+          },
+          {
+            "a": [
+              32,
+              45
+            ],
+            "b": [
+              32,
+              44
+            ],
+            "inside": false
+          }
+        ],
+        "separate": true,
+        "da": [
+          0,
+          -3
+        ],
+        "db": [
+          0,
+          -7
+        ],
+        "travel": true,
+        "follow": false,
+        "left": false,
+        "stable": false
+      },
+      "verdict": "unmatched driver",
+      "distinct": true,
+      "additional": [
+        {
+          "command": {
+            "id": 2
+          },
+          "branch": {
+            "state": "visible",
+            "trace": [
+              {
+                "a": [
+                  32,
+                  48
+                ],
+                "b": [
+                  32,
+                  51
+                ],
+                "inside": false
+              },
+              {
+                "a": [
+                  32,
+                  45
+                ],
+                "b": [
+                  32,
+                  44
+                ],
+                "inside": false
+              }
+            ],
+            "separate": true,
+            "da": [
+              0,
+              -3
+            ],
+            "db": [
+              0,
+              -7
+            ],
+            "travel": true,
+            "follow": false,
+            "left": false,
+            "stable": false
+          },
+          "direct": "unmatched driver",
+          "reverse": "unmatched driver"
+        },
+        {
+          "command": {
+            "id": 3
+          },
+          "branch": {
+            "state": "lost",
+            "trace": []
+          },
+          "direct": "unreadable",
+          "reverse": "unreadable"
+        },
+        {
+          "command": {
+            "id": 4
+          },
+          "branch": {
+            "state": "lost",
+            "trace": []
+          },
+          "direct": "unreadable",
+          "reverse": "unreadable"
+        },
+        {
+          "command": {
+            "id": 5
+          },
+          "branch": {
+            "state": "visible",
+            "trace": [
+              {
+                "a": [
+                  32,
+                  45
+                ],
+                "b": [
+                  32,
+                  44
+                ],
+                "inside": false
+              },
+              {
+                "a": [
+                  32,
+                  41
+                ],
+                "b": [
+                  32,
+                  40
+                ],
+                "inside": false
+              }
+            ],
+            "separate": false,
+            "da": [
+              0,
+              -4
+            ],
+            "db": [
+              0,
+              -4
+            ],
+            "travel": true,
+            "follow": true,
+            "left": false,
+            "stable": false
+          },
+          "direct": "unmatched separation",
+          "reverse": "unmatched separation"
+        }
+      ],
+      "revisions": []
+    },
+    {
+      "code": "WEAV",
+      "control": {
+        "state": "lost",
+        "trace": []
+      },
+      "probe": {
+        "state": "lost",
+        "trace": [
+          {
+            "a": [
+              30,
+              18
+            ],
+            "b": [
+              32,
+              20
+            ],
+            "inside": true
+          }
+        ]
+      },
+      "verdict": "unreadable",
+      "distinct": true,
+      "additional": [],
+      "revisions": []
+    }
+  ]
+}

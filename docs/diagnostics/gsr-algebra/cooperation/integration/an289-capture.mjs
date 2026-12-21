@@ -9,9 +9,12 @@ const [raw, folder, n = '3', resume] = process.argv.slice(2);
 if (!raw || !folder || !Number.isInteger(+n) || +n < 1 || +n > 16)
   throw Error('expected unpacked receipts, output, [workers] [--resume]');
 mkdirSync(folder, { recursive: true });
+const fork = process.argv.includes('--trial');
+const trials = fork ? (await import('./AN292-plans.json', { with: { type: 'json' } })).default : null;
 const queue = catalog
+  .filter((g) => !fork || trials[g.code])
   .map((g) => g.code)
-  .filter((code) => resume !== '--resume' || !existsSync(join(folder, code + '.gz')));
+  .filter((code) => resume !== '--resume' || !existsSync(join(folder, code + (fork ? '.trial.gz' : '.gz'))));
 const errors = [];
 await Promise.all(
   Array.from({ length: +n }, async () => {
@@ -27,6 +30,7 @@ await Promise.all(
             'AN228c',
             'active',
             '--percepts=' + folder,
+            ...(fork ? ['--trial'] : []),
           ],
           { windowsHide: true },
         );

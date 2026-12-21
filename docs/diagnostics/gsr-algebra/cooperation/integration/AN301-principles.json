@@ -1,0 +1,25 @@
+[
+  {
+    "source": "llm",
+    "when": [
+      "outside"
+    ],
+    "predict": "stay"
+  },
+  {
+    "source": "llm",
+    "when": [
+      "unseen",
+      "anchored"
+    ],
+    "predict": "follow"
+  },
+  {
+    "source": "llm",
+    "when": [
+      "enclosed",
+      "!outside"
+    ],
+    "predict": "follow"
+  }
+]

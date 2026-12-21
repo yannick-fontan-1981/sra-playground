@@ -76,7 +76,8 @@ const hash = (b) =>
     .update(JSON.stringify(packet(b)))
     .digest('hex');
 const capture = arms.find((x) => x.startsWith('--percepts='))?.slice('--percepts='.length);
-const variants = arms.filter((x) => x !== '--investigate' && !x.startsWith('--percepts='));
+const fork = arms.includes('--trial');
+const variants = arms.filter((x) => x !== '--investigate' && x !== '--trial' && !x.startsWith('--percepts='));
 if (capture) assert.deepEqual([id, ...variants], ['AN228c', 'active']);
 for (const arm of variants.length ? variants : ['observe', 'active']) {
   const file = files.find((f) => f.split(/[\\/]/).pop() === code + '.' + arm + '.json');
@@ -89,6 +90,12 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
     report.sha ?? report.source,
     true,
   );
+  if (fork) {
+    assert(capture);
+    const { forkTrial } = await import('./an293-fork.mjs');
+    await forkTrial({ events, game, packet, hash, code, capture });
+    continue;
+  }
   let b = await game({ type: 'load', code, level: 1 }),
     actions = 0;
   const packets = capture ? [JSON.stringify(packet(b))] : null;
