@@ -1,5 +1,5 @@
 import { experiment } from './a11-pairs.mjs';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import catalog from './catalog.json' with { type: 'json' };
@@ -9,6 +9,19 @@ import { routing } from '../../../../../src/sic/gsa-catalog.mjs';
 import patterns from '../../../../../src/sic/coherence-patterns.json' with { type: 'json' };
 const [folder, archive, out] = process.argv.slice(2);
 const sha = 'f8c0d22319c050c5463735d748405d5b71f9f99a';
+const protocols = new Map();
+for (const dir of [archive, folder]) {
+  const files = readdirSync(dir, { recursive: true }).filter((f) =>
+    (dir === archive ? /\.active\.json$/ : /\.(active|observe|base)\.json$/).test(f),
+  );
+  assert.equal(files.length, 137 * (dir === archive ? 1 : 3));
+  for (const file of files) {
+    const { code, fold, seed, limit, budgets } = JSON.parse(readFileSync(join(dir, file)));
+    const protocol = { fold, seed, limit, budgets };
+    if (dir === archive) protocols.set(code, protocol);
+    else assert.deepEqual(protocol, protocols.get(code), code + ' protocol');
+  }
+}
 const original = experiment(archive, prior.source, true, ['active']).active;
 const counts = Object.fromEntries(
   inventory.map((q) => [
