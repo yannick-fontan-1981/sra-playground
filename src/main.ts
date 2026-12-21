@@ -175,6 +175,11 @@ app.innerHTML = `
                 <p>Humanity should not merely teach machines to produce answers. We should also teach them to reason in ways that humans can inspect, challenge, correct, and understand.</p>
               </blockquote>
             </div>
+            <div role="group" aria-roledescription="slide" aria-label="World models" inert>
+              <blockquote class="design-premise-quote">
+                <p>Intelligence requires a pre-existing model of the world. This model allows perception to resonate with an anticipated understanding of the world, making what is perceived intelligible. Such a model is first designed, then transmitted, and finally acquired.</p>
+              </blockquote>
+            </div>
           </div>
         </div>
         <div class="design-premise-footer">
@@ -183,6 +188,7 @@ app.innerHTML = `
             <button type="button" data-premise-select aria-pressed="true">Symbolic reasoning</button>
             <button type="button" data-premise-select aria-pressed="false">Ethical principles</button>
             <button type="button" data-premise-select aria-pressed="false">Human understanding</button>
+            <button type="button" data-premise-select aria-pressed="false">World models</button>
           </div>
           <a class="text-link" href="/motivation.html">Start here: Motivation ${icon('arrow')}</a>
         </div>
