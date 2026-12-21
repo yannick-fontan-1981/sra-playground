@@ -77,4 +77,6 @@ node --test --test-concurrency=2 "$lab/*.test.mjs"
 
 ## Suite
 
+**[Plan AN349–396](AN349-396-PLAN.md)** · Invention de modèles explicatifs et arbre persistant entre univers. [Lancer AN349–360](AN349-396-PLAN.md#premier-lancement).
+
 > Reprendre sur feat/gsa-world-models après contrôle des AGENTS.md et de la tête distante. Partir d’AN348-RAPPORT.md. Priorité à l’invention de plusieurs déplacements concurrents et aux branches persistantes du modèle. Séparer arrêt, rotation, translation et changement d’identité. Geler une nouvelle confirmation indépendante, préserver les résultats historiques. Utiliser SS18 et SS11 en développement. Exiger un gain sur les mouvements réels avec témoins de coût égal avant toute activation. Tester la valeur d’une enquête sur un objectif encore incertain. Aucun code spécifique à un jeu, aucune fusion ni publication.

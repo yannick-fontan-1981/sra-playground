@@ -1,5 +1,7 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
+**[Plan AN349–396](AN349-396-PLAN.md)** · Invention de modèles explicatifs et arbre persistant entre univers. [Lancer AN349–360](AN349-396-PLAN.md#premier-lancement).
+
 **[Bilan AN316–348](AN348-RAPPORT.md)** · Sur 35 jeux réservés, la réorganisation locale ajoute 12 positions exactes mais en perd 11 sur les mouvements réels. Activation suspendue. [Suite](AN348-RAPPORT.md#suite).
 
 **[Chantier AN313–348](AN313-348-PLAN.md)** · Priorité à l’invention autonome de concepts et à la réorganisation du modèle du monde. [Bilan AN313–315](AN315-RAPPORT.md) · [Résultats AN316–348](AN348-RAPPORT.md).
