@@ -228,7 +228,15 @@ export class Expectations {
       !['prepare', 'match'].includes(ordinary.kind);
     this.inquiry?.begin(jobs, b, visual, bindings, this.log, ordinary.p, run);
     const contrast = this.inquiry?.suggest(b, p, run, free && !reach);
-    const role = this.meaning?.propose(b, run, jobs, p, this.log, free && !reach && !contrast?.continuation);
+    const role = this.meaning?.propose(
+      b,
+      run,
+      jobs,
+      p,
+      this.log,
+      free && !reach && !contrast?.continuation,
+      contrast,
+    );
     const proposal = free ? (reach ?? role ?? contrast) : undefined;
     const choice = proposal
       ? {

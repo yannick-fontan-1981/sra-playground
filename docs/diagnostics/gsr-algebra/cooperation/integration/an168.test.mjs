@@ -99,3 +99,20 @@ for (const vertical of [false, true])
       0,
     );
   });
+
+test('unbound novelty may replace exploration but preserves an available comparison', () => {
+  for (const protectedTrial of [true, false]) {
+    const m = new Meaning(7, true);
+    m.survey(board);
+    const p = m.propose(
+      board,
+      session(),
+      [],
+      { command: click(0) },
+      [{ effect: 'still' }],
+      true,
+      protectedTrial ? { id: 'comparison' } : undefined,
+    );
+    assert.equal(!!p, !protectedTrial);
+  }
+});

@@ -60,7 +60,7 @@ export class Meaning {
       forecast: null,
     };
   }
-  propose(b, run, jobs, prior, log, free) {
+  propose(b, run, jobs, prior, log, free, comparison) {
     const { fresh } = this.view,
       prev = log.at(-1),
       early = this.tick <= Math.max(3, Math.ceil((this.tick + b.left - 1) / 4));
@@ -121,6 +121,9 @@ export class Meaning {
       const j = ['C18', 'C22', 'C20', 'C03', 'C01']
         .map((id) => linked.find((j) => j.q.id === id))
         .find(Boolean);
+      // A bare novelty probe can replace unguided exploration, but never
+      // an available grounded comparison. Apply the gate before either ranking.
+      if (comparison && !j) continue;
       if (transition && j !== transition && !incoming.startsWith('ACTION6:')) continue;
       const peer = linked.find(
         (w) => w.follow && w.follow !== cmd && w.q.id === 'C20' && b.inputs.some((c) => key(c) === w.follow),

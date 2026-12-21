@@ -1,4 +1,4 @@
-name: GSA AN168 autonomous paired qualification vs AN144
+name: GSA AN168b autonomous paired qualification vs AN144
 on:
   push:
     branches: [feat/gsa-world-models]
@@ -9,7 +9,7 @@ env:
   GSA_A11: '1'
   GSA_A12: '1'
   GSA_AN: '1'
-  GSA_NIGHT: '168'
+  GSA_NIGHT: '168b'
   GSA_I16: '1'
   GSA_I11: '1'
   GSA_GOAL: '1'
@@ -67,7 +67,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: an168-${{ matrix.arm }}-${{ matrix.id }}
+          name: an168b-${{ matrix.arm }}-${{ matrix.id }}
           path: qualification/receipts/
           if-no-files-found: error
           compression-level: 0
