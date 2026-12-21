@@ -1,7 +1,7 @@
 import { geometricComponents } from '../../src/logos-engine/v6-native-observer.ts';
 import { landingGraph, landingEvidence } from '../../src/gsa/landing-hypotheses.mjs';
 import { digest } from './episode.mjs';
-import { collectionGraph, predictCollection, compareIndicator } from '../../src/gsa/collection-condition.mjs';
+import { collectionGraph, predictCollection, compareIndicator, readPanel } from '../../src/gsa/collection-condition.mjs';
 import { projectLandings, assessRedistribution, forecastRecord, resourceScenario } from '../../src/gsa/landing-simulation.mjs';
 
 const point = ({bbox:[l,t,r,b]}) => [Math.ceil((l+r)/2),Math.ceil((t+b)/2)];
@@ -120,15 +120,7 @@ export function legendReview(opening,window) {
     const matches=geometricComponents(frame).filter(p=>samePoint(point(p),mark));
     const has=source=>matches.some(p=>p.color===source.color && JSON.stringify(p.mask)===JSON.stringify(source.mask));
     const site=has(actor)?'covered':has(original)?'present':new Set(cells).size===1?'clear':'unknown';
-    const states=slots.map(([x,y,u,v])=>{
-      let empty=true,full=true;
-      for(let j=y;j<=v;j++) for(let i=x;i<=u;i++) {
-        if(frame[j][i]!==opening.frame[j][i]) empty=false;
-        if(frame[j][i]!==color) full=false;
-      }
-      return empty?'empty':full?'filled':'unknown';
-    });
-    return {step,site,slots:states,goalCenter:frame[goal[1]][goal[0]]};
+    return {step,site,...readPanel(opening.frame,frame,{slots,goal})};
   });
   return {mark,samples,...compareIndicator(samples)};
 }

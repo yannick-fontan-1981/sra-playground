@@ -77,6 +77,14 @@ Chercher si un affichage périphérique renseigne sur un événement, un stock, 
 
 La première application suit les emplacements de collecte. La lecture guidée `hidLegend` compare les images déjà consultées avant contact, pendant l’occultation et au premier départ. L’indicateur peut changer dès le contact. Attendre la relecture de la case pour distinguer une disparition d’un simple masquage. Une restauration, un signal transitoire ou un témoin illisible laisse l’association ouverte. Le maintien est établi seulement pour la durée observée. Pour distinguer un compteur ordonné d’un emplacement propre à chaque objet, essayer un ordre de collecte différent dans une branche séparée.
 
+### Recouper les témoins et inverser les interventions
+
+Lorsqu’un contact masque un objet, lire le signal distant, puis attendre la libération du site pour vérifier la persistance. Si la dernière case vide se remplit au moment où le centre de la cible change et que ces deux changements persistent, enregistrer la concordance. Le signal visuel seul ne prouve pas l’accès.
+
+Pour distinguer un compteur séquentiel d’un témoin lié à chaque élément, inverser l’ordre des acquisitions en conservant le même état de départ. Comparer les associations par objet et par rang. Une répétition du même ordre ou une observation ambiguë laisse la question ouverte.
+
+Le contrôle local `node scripts/hid/cava-order.mjs` rejoue trois parcours depuis le niveau 1. Dans le deuxième, les visites sont inversées. Dans le troisième, une case ordinaire remplace la deuxième visite et le curseur rejoint le même point au même instant. Une approche finale commune mesure le crédit avec et sans la deuxième visite. Ces sondes natives permettent de tester l’accès sans avancer le journal principal. Elles ne démontrent pas que la légende commande la porte. Les coordonnées de l’expérience restent hors du pilote.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

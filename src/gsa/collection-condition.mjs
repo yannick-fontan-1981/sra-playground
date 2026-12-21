@@ -40,6 +40,19 @@ export function predictCollection(marks,goal,landings) {
   });
 }
 
+export function readPanel(opening,frame,{slots,goal}) {
+  const ink=opening[goal[1]][goal[0]];
+  const states=slots.map(([x,y,u,v])=>{
+    let empty=true,full=true;
+    for(let j=y;j<=v;j++) for(let i=x;i<=u;i++) {
+      if(frame[j][i]!==opening[j][i]) empty=false;
+      if(frame[j][i]!==ink) full=false;
+    }
+    return empty?'empty':full?'filled':'unknown';
+  });
+  return {slots:states,goalCenter:frame[goal[1]][goal[0]]};
+}
+
 // A panel can reflect an event before its physical witness is readable.
 // Keep the local reading, the persistent display and access as separate facts.
 export function compareIndicator(samples) {
@@ -50,8 +63,25 @@ export function compareIndicator(samples) {
   const site=prior.site!=='present' || contact.site!=='covered' ? 'unknown' :
     !released ? 'pending' : released.site==='present' ? 'restored' :
       released.site==='clear' ? 'absent-after-departure' : 'unknown';
+  const complete=contact.slots.every(s=>s==='filled') && prior.slots.includes('empty');
+  const changed=prior.goalCenter!=null && contact.goalCenter!=null && prior.goalCenter!==contact.goalCenter;
   return {site,filledAtContact,retained,
+    gateSignal:complete && changed && released?.goalCenter===contact.goalCenter &&
+      released.slots.every(s=>s==='filled') ? 'persistent-change-at-completion' : 'unresolved',
     association:site==='absent-after-departure' && retained.length===1 && filledAtContact.length===1
       ? 'consistent' : 'unresolved',
     causeEstablished:false,accessEstablished:false};
+}
+
+// Each run supplies one row per first collection, in arrival order. A fixed
+// fill order and an item-specific indicator predict different correspondences.
+export function compareOrders(a,b) {
+  const distinct=(rows,key)=>new Set(rows.map(r=>r[key])).size===rows.length;
+  const valid=rows=>rows.every(r=>r.item!=null && Number.isInteger(r.slot) && r.slot>=0) &&
+    distinct(rows,'item') && distinct(rows,'slot');
+  if (a.length<2 || a.length!==b.length || !valid(a) || !valid(b) ||
+      a.every((r,i)=>r.item===b[i].item) ||
+      !a.every(r=>b.some(s=>s.item===r.item) && b.some(s=>s.slot===r.slot))) return 'unresolved';
+  if (a.every(r=>b.some(s=>s.item===r.item && s.slot===r.slot))) return 'item-linked';
+  return a.every((r,i)=>r.slot===b[i].slot) ? 'order-linked' : 'unresolved';
 }

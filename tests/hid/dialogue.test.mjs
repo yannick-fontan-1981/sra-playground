@@ -8,7 +8,7 @@ import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
 import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
 import { collectionQuestion } from '../../scripts/hid/geometry.mjs';
-import { predictCollection, compareIndicator } from '../../src/gsa/collection-condition.mjs';
+import { predictCollection, compareIndicator, compareOrders } from '../../src/gsa/collection-condition.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
 import { assessRedistribution, forecastRecord, resourceScenario, simulateRoute, projectLandings } from '../../src/gsa/landing-simulation.mjs';
 import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
@@ -291,6 +291,28 @@ test('a restored mark or a transient indicator is not a persistent collection',(
   for(const after of [{site:'present',slots:['filled']},{site:'clear',slots:['empty']},
     {site:'unknown',slots:['filled']},{site:'clear',slots:['unknown']}])
     assert.equal(compareIndicator([before,during,after]).association,'unresolved');
+});
+
+test('identifying a slot requires a changed order and distinct observations',()=>{
+  const a={item:'A',slot:1}, b={item:'B',slot:0};
+  assert.equal(compareOrders([a,b],[b,a]),'item-linked');
+  assert.equal(compareOrders([a,b],[{...b,slot:1},{...a,slot:0}]),'order-linked');
+  for(const run of [[a,b],[a],[b,b],[b,{...a,slot:0}]])
+    assert.equal(compareOrders([a,b],run),'unresolved');
+});
+
+test('the second marker changes the gate signal without proving access',{skip:!root},t=>{
+  const turn=session(t,true).start();
+  turn({op:'show',id:'CAVA/2/1'});
+  turn({op:'show',id:'CAVA/2/7'});
+  const pending=turn({op:'next'});
+  assert.equal(pending.hidLegend.gateSignal,'unresolved');
+  assert.equal(pending.pilotVisit.validated,1);
+  const released=turn({op:'next'});
+  assert.equal(released.pilotVisit.validated,2);
+  assert.deepEqual(released.hidLegend.retained,[0]);
+  assert.equal(released.hidLegend.gateSignal,'persistent-change-at-completion');
+  assert.equal(released.hidLegend.accessEstablished,false);
 });
 
 test('a changed switch can require revisiting the same location',()=>{
