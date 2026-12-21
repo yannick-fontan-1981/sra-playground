@@ -28,6 +28,9 @@ export function account() {
     traces = new Map();
   const total = {
     examined: 0,
+    beyondMark: 0,
+    beyondCommon: 0,
+    nontrivialIssued: 0,
     withTrigger: 0,
     withBinding: 0,
     withChoice: 0,
@@ -82,6 +85,9 @@ export function account() {
       types: new Set(),
     });
     total.examined++;
+    if (a.fired.some((x) => x !== 'C01')) total.beyondMark++;
+    if (a.fired.some((x) => !['C01', 'C05', 'C20'].includes(x))) total.beyondCommon++;
+    if (a.issued.some((x) => x !== 'C01')) total.nontrivialIssued++;
     g.actions++;
     if (a.fired.length) {
       total.withTrigger++;
