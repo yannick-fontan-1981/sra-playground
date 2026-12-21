@@ -7,7 +7,7 @@ import { landingOntology } from './landing-hypotheses.mjs';
 const data=structuredClone(landingOntology.data);
 for (const [id,from,to,roles,alternative] of [
   ['collectionDisplay','population','population',['participant','indicator'],'unrelated tally or temporary switch'],
-  ['completionAccess','population','site',['indicator','destination'],'optional objective or independent gate'],
+  ['completionAccess','population','site',['participant','destination'],'optional objective or independent gate'],
 ]) {
   data.parents[id]=['dependence'];
   data.relations[id]=[from,to];
@@ -24,8 +24,26 @@ export function collectionGraph({frame,tick,marks,slots,goal,ink,changed}) {
   graph.node('gate','site',{point:goal,ink,changed});
   const count=graph.link('items','equalCount','slots');
   graph.echo(graph.link('items','collectionDisplay','slots','hypothesis'),[count]);
-  graph.echo(graph.link('slots','completionAccess','gate','hypothesis'),[{ink,changed}]);
+  graph.echo(graph.link('items','completionAccess','gate','hypothesis'),[{ink,changed,
+    quantifier:'all',modes:['collected','pressed','transformed']}]);
   return graph;
+}
+
+// The caller selects participants by role. A display sharing their colour
+// is not another participant. Each sample is a Map keyed by stable identity.
+export function assessCompleteness(members,mode,samples) {
+  if (!['collected','pressed','transformed'].includes(mode)) throw new RangeError('unknown completion mode');
+  const satisfied=[],pending=[],unknown=[];
+  for (const id of new Set(members)) {
+    const values=samples.map(sample=>sample.get(id)?.[mode]);
+    const current=values.at(-1);
+    const met=mode==='collected' ? values.includes(true) : current===true;
+    if (met) satisfied.push(id);
+    else if (current===false) pending.push(id);
+    else unknown.push(id);
+  }
+  const status=pending.length?'incomplete':unknown.length || !satisfied.length?'unknown':'complete';
+  return {mode,status,satisfied,pending,unknown};
 }
 
 // Predicted states only. A repeated landing cannot count twice. Visiting a
@@ -34,7 +52,7 @@ export function predictCollection(marks,goal,landings) {
   const remaining=new Set(marks.map(String));
   return landings.map(point=>{
     const collected=remaining.delete(String(point));
-    const open=remaining.size===0;
+    const open=marks.length>0 && remaining.size===0;
     return {point,collected,filled:marks.length-remaining.size,open,
       reached:open && String(point)===String(goal)};
   });
@@ -63,7 +81,7 @@ export function compareIndicator(samples) {
   const site=prior.site!=='present' || contact.site!=='covered' ? 'unknown' :
     !released ? 'pending' : released.site==='present' ? 'restored' :
       released.site==='clear' ? 'absent-after-departure' : 'unknown';
-  const complete=contact.slots.every(s=>s==='filled') && prior.slots.includes('empty');
+  const complete=contact.slots.length===prior.slots.length && contact.slots.every(s=>s==='filled') && prior.slots.includes('empty');
   const changed=prior.goalCenter!=null && contact.goalCenter!=null && prior.goalCenter!==contact.goalCenter;
   return {site,filledAtContact,retained,
     gateSignal:complete && changed && released?.goalCenter===contact.goalCenter &&

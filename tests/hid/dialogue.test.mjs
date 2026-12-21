@@ -8,7 +8,7 @@ import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
 import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
 import { collectionQuestion } from '../../scripts/hid/geometry.mjs';
-import { predictCollection, compareIndicator, compareOrders } from '../../src/gsa/collection-condition.mjs';
+import { assessCompleteness, predictCollection, compareIndicator, compareOrders } from '../../src/gsa/collection-condition.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
 import { assessRedistribution, forecastRecord, resourceScenario, simulateRoute, projectLandings } from '../../src/gsa/landing-simulation.mjs';
 import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
@@ -223,6 +223,53 @@ test('transfer uses the credited prefix and the next pilot decision only',{skip:
   assert(!compareTransfer(end.consolidation,current.before,{...current.pilotVisit,observed:0}).reused);
   const free=turn({op:'show',id:current.id,free:true});
   assert(!free.pilotVisit && !free.transfer && !free.consolidation);
+});
+
+test('completion depends on identity, persistence and the current joint state',()=>{
+  const members=['a','b'];
+  const state=active=>({collected:active,pressed:active,transformed:active});
+  const first=new Map([['a',state(true)],['b',state(false)],['display',state(true)]]);
+  const second=new Map([['a',state(false)],['b',state(true)]]);
+  const both=new Map([['a',state(true)],['b',state(true)]]);
+  const partial=new Map([['b',state(true)]]);
+  const check=(mode,...frames)=>assessCompleteness(members,mode,frames).status;
+  assert.equal(check('collected',first,first),'incomplete');
+  assert.equal(check('collected',first,partial),'complete');
+  for (const mode of ['pressed','transformed']) {
+    assert.equal(check(mode,first,second),'incomplete');
+    assert.equal(check(mode,first,both),'complete');
+    assert.equal(check(mode,both,second),'incomplete');
+    assert.equal(check(mode,both,partial),'unknown');
+    assert.equal(assessCompleteness([],mode,[both]).status,'unknown');
+  }
+  assert(!predictCollection([],[0,0],[[0,0]])[0].open);
+});
+
+test('a conditional route transfers without attributing a new plan to the pilot',{skip:!root},t=>{
+  const turn=session(t).start(),id='CAVA/2/1';
+  turn({op:'show',id});
+  const request=turn({op:'note',id,text:'Bilan'}).seq;
+  const end=turn({op:'retrospect',id,request,exposeLevelEnd:true});
+  const {collection,distinctLandings,candidateDetours}=end.consolidation;
+  assert.deepEqual(end.summary.credits,[1,2]);
+  assert.equal(distinctLandings,9);
+  assert.deepEqual(candidateDetours,[]);
+  assert.equal(collection.directCost,4);
+  assert.equal(collection.viaCost,12);
+  assert(collection.matchesProjection && collection.supported);
+  assert.deepEqual(collection.contacts.map(c=>[c.step,c.slot,c.progress.status]),
+    [[4,1,'incomplete'],[7,0,'complete']]);
+  const next=turn({op:'next'});
+  assert.equal(next.id,'CAVA/3/1');
+  assert(!next.after && !next.exposed && !next.transfer.reused);
+  assert.deepEqual(next.transfer.anchor,[49,15]);
+  assert.deepEqual(next.transfer.invitations,[[35,22],[42,29]]);
+  assert.deepEqual(next.hidCollection.marks,[[56,8]]);
+  assert.deepEqual(next.hidCollection.goal,[28,57]);
+  assert.equal(next.hidCollection.viaStatus,'terrain-unverified');
+  assert(!collectionQuestion(next.before,end.before,{offset:[7,14]}));
+  const free=turn({op:'show',id:next.id,free:true});
+  assert(!free.hidCollection && !free.transfer);
 });
 
 test('the guided visit omits proof paths and result fields',()=>{

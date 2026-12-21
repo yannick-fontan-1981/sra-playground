@@ -85,6 +85,22 @@ Pour distinguer un compteur séquentiel d’un témoin lié à chaque élément,
 
 Le contrôle local `node scripts/hid/cava-order.mjs` rejoue trois parcours depuis le niveau 1. Dans le deuxième, les visites sont inversées. Dans le troisième, une case ordinaire remplace la deuxième visite et le curseur rejoint le même point au même instant. Une approche finale commune mesure le crédit avec et sans la deuxième visite. Ces sondes natives permettent de tester l’accès sans avancer le journal principal. Elles ne démontrent pas que la légende commande la porte. Les coordonnées de l’expérience restent hors du pilote.
 
+### Complétude d’un ensemble et accès à une destination
+
+La couleur commune suggère une association. Identifier les participants par leur forme, leur emplacement et les effets observés. Un témoin, une réserve et une cible peuvent partager cette couleur sans faire partie de l’ensemble à traiter. Garder comme hypothèses concurrentes un seuil partiel et un verrou indépendant.
+
+Le [modèle de complétude](../../src/gsa/collection-condition.mjs) distingue trois conditions sur des identités distinctes.
+
+- **Collecte** — conserver les acquisitions confirmées au cours de l’épisode. Revisiter un objet ne remplace pas un objet manquant.
+- **Appui simultané** — vérifier tous les appuis au même instant. Relâcher un seul appui peut annuler la condition.
+- **Transformation** — vérifier l’état attendu de chaque participant sur la disposition actuelle. Une transformation annulée ne compte plus.
+
+Un groupe vide ou une observation insuffisante ne justifient aucune conclusion positive. Pour départager les mécanismes, essayer successivement de quitter un site, de relâcher un appui et d’annuler une transformation. Distinguer la condition, son affichage, la capacité de franchir et l’arrivée créditée. Comparer la même tentative avec et sans le dernier participant. La correspondance individuelle des témoins se teste séparément en inversant l’ordre des interventions.
+
+Au bilan, comparer le parcours avec la simulation qui inclut les obligations supposées. Suspendre le jugement sur les détours si seule la distance sans condition est disponible. Pour CAVA 2, la simulation avec collecte reproduit les douze commandes, y compris les deux visites et le retour. Le contrôle sans deuxième collecte reste au niveau 2. Les deux autres mécanismes sont couverts par des cas synthétiques et restent à éprouver dans d’autres jeux.
+
+À l’ouverture suivante, la revue peut rapprocher les positions candidates des écarts observés et reconnaître une paire objet-témoin isolée si les deux formes correspondent à celles d’un épisode crédité. Cela reste une hypothèse HID. Seule la trace de décision du pilote renseigne sur ce qu’il a mobilisé. La première image de CAVA 3 a servi à élaborer ce test de régression.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

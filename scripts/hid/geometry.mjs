@@ -43,15 +43,19 @@ export function geometry(rows,tick) {
 }
 
 // Only project a board with an unambiguous anchor and an inset goal candidate.
-export function projection(rows,tick,required=[]) {
-  const candidates=geometry(rows,tick);
+export function projection(rows,tick,required=[],priorOffset) {
+  const candidates=geometry(rows,tick).filter(h=>!priorOffset || samePoint(h.offset,priorOffset));
   if (!candidates.length) return;
   const {anchor,offset,size}=candidates[0];
   if (candidates.some(h=>h.size!==size || !samePoint(h.anchor,anchor) || !samePoint(h.offset,offset))) return;
   const parts=geometricComponents(rows);
   const peers=parts.filter(p=>extent(p)===size);
   const actor=peers.find(p=>samePoint(point(p),anchor));
-  const goals=peers.filter(p=>p!==actor && inset(p,parts));
+  let goals=peers.filter(p=>p!==actor && inset(p,parts));
+  // When several sites have centres, try a nested hollow frame.
+  if (priorOffset && goals.length>1) goals=goals.filter(p=>
+    parts.some(s=>!s.rectangular && samePoint(point(p),point(s)) &&
+      s.bbox[0]>p.bbox[0] && s.bbox[1]>p.bbox[1] && invitation(s,parts)));
   if (goals.length!==1) return;
   const sites=peers.filter(p=>p.rectangular && p.color===actor.color).map(point);
   return projectLandings({anchor,goal:point(goals[0]),sites,lit:candidates.map(h=>h.site),offset,required});
@@ -60,10 +64,11 @@ export function projection(rows,tick,required=[]) {
 // Only the opening observation and, when disclosed, the prior goal are read.
 // Repeated compact shapes centered on a tile are distinct from hollow gauges
 // outside the play area. A solid bar is neither an object nor an empty slot.
-export function collectionQuestion(board,previous) {
+export function collectionQuestion(board,previous,transfer) {
   const {frame:rows,step}=board;
   if (step!==1) return;
-  const layout=projection(rows,step);
+  const direct=projection(rows,step);
+  const layout=direct ?? (transfer && projection(rows,step,[],transfer.offset));
   if (!layout) return;
   const {anchor,goal}=layout;
   const ink=rows[goal[1]][goal[0]];
@@ -82,20 +87,38 @@ export function collectionQuestion(board,previous) {
   const pairs=[];
   for (const items of Map.groupBy(objects,shape).values()) {
     for (const cells of Map.groupBy(hollow,shape).values()) {
-      if (items.length>=2 && items.length===cells.length && items.length<=8)
-        pairs.push({marks:items.map(point),slots:cells.map(p=>p.bbox)});
+      const signature=digest(JSON.stringify([items[0].mask,cells[0].mask]));
+      const familiar=transfer?.pair===signature;
+      if ((items.length>=2 || familiar) && items.length===cells.length && items.length<=8)
+        pairs.push({marks:items.map(point),slots:cells.map(p=>p.bbox),signature});
     }
   }
   if (pairs.length!==1) return;
-  const {marks,slots}=pairs[0];
+  const {marks,slots,signature}=pairs[0];
   const old=previous && projection(previous.frame,previous.step)?.goal;
   const changed=old ? previous.frame[old[1]][old[0]]!==ink : null;
   const graph=collectionGraph({frame:digest(JSON.stringify(rows)),tick:step,marks,slots,goal,ink,changed});
+  const question={status:'hypothesis',marks,slots,goal,changed,signature,
+    links:graph.models.map(({schema,alternative,missing})=>({schema,alternative,missing}))};
+  if (!direct) return {...question,viaStatus:'terrain-unverified'};
   const {route,via}=projection(rows,step,marks);
-  return {status:'hypothesis',marks,slots,goal,changed,
-    links:graph.models.map(({schema,alternative,missing})=>({schema,alternative,missing})),
+  return {...question,
     directCost:route.path?.length,viaCost:via.path?.length,viaStatus:via.status,
     projected:via.path && predictCollection(marks,goal,via.path)};
+}
+
+// A special destination can hide the invitation. Follow the unique moving
+// signature independently of the simulator and of the pilot strategy.
+export function trackActor(opening,anchor) {
+  const parts=geometricComponents(opening);
+  const actor=parts.find(p=>!p.rectangular && samePoint(point(p),anchor));
+  if (!actor) return;
+  const matches=p=>p.color===actor.color && JSON.stringify(p.mask)===JSON.stringify(actor.mask);
+  if (parts.filter(matches).length!==1) return;
+  return rows=>{
+    const found=geometricComponents(rows).filter(matches);
+    if (found.length===1) return point(found[0]);
+  };
 }
 
 // Use a fixed visual reference only within this episode. Mixed or unreadable
@@ -117,10 +140,13 @@ export function legendReview(opening,window) {
   const [l,t,r,b]=tile.bbox;
   const samples=window.map(({step,frame})=>{
     const cells=frame.slice(t,b+1).flatMap(row=>row.slice(l,r+1));
-    const matches=geometricComponents(frame).filter(p=>samePoint(point(p),mark));
-    const has=source=>matches.some(p=>p.color===source.color && JSON.stringify(p.mask)===JSON.stringify(source.mask));
+    const components=geometricComponents(frame);
+    const matches=components.filter(p=>samePoint(point(p),mark));
+    const hasShape=(p,source)=>p.color===source.color && JSON.stringify(p.mask)===JSON.stringify(source.mask);
+    const has=source=>matches.some(p=>hasShape(p,source));
     const site=has(actor)?'covered':has(original)?'present':new Set(cells).size===1?'clear':'unknown';
-    return {step,site,...readPanel(opening.frame,frame,{slots,goal})};
+    const visible=marks.filter(m=>components.some(p=>samePoint(point(p),m) && hasShape(p,original)));
+    return {step,site,visible,...readPanel(opening.frame,frame,{slots,goal})};
   });
   return {mark,samples,...compareIndicator(samples)};
 }

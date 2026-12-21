@@ -197,7 +197,7 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     const previous=!free && step===1 && events.findLast(e=>e.type==='retrospect' &&
       e.nextLevel===level && e.id.startsWith(code+'/'+(level-1)+'/'));
     const consolidation=previous && recap(previous.id);
-    const collection=!free && step===1 && collectionQuestion(before,previous && packet(previous.id,'before'));
+    const collection=!free && step===1 && collectionQuestion(before,previous && packet(previous.id,'before'),consolidation?.transfer);
     let legend;
     const opening=[code,level,1].join('/');
     if (!free && step>1 && seen.has(opening)) {
