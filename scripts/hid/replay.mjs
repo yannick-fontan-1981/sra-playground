@@ -14,6 +14,7 @@ const cavaOnly = args.includes('--cava');
 assert(!(cavaOnly && args.includes('--write')));
 const { records, games, meta } = await inputs();
 const dir = args.includes('--capture') ? mkdtempSync(join(tmpdir(), 'hid01-')) : null;
+const projections = {};
 const percepts = { sha256: digest(readFileSync(lab + 'AN289-percepts.br')), games: 0, commands: 0 };
 const audit = { source, receipt, percepts, arm: 'active', games: [], cases: [], anomalies: [] };
 const codes = cavaOnly ? ['CAVA'] : [...new Set(sample.sample.map(x => x.code))];
@@ -116,7 +117,11 @@ for (const code of codes) {
     if (dir) {
       mkdirSync(join(dir, code));
       for (const side of ['before', 'after']) {
-        const body = captures.map(row => JSON.stringify(row[side])).join('\n') + '\n';
+        const body = captures.map(row => {
+          const line = JSON.stringify(row[side]);
+          (projections[row.before.id] ??= {})[side] = digest(line);
+          return line;
+        }).join('\n') + '\n';
         writeFileSync(join(dir, code, side + '.jsonl.gz'), gzipSync(body));
       }
     }
@@ -142,5 +147,8 @@ if (audit.anomalies.length) {
   assert.equal(audit.cases.length, 50);
   if (args.includes('--write')) writeFileSync(path, JSON.stringify(audit, null, 2) + '\n');
   assert.deepEqual(audit, JSON.parse(readFileSync(path)));
+  if (dir) writeFileSync(join(dir, 'verified.json'), JSON.stringify({
+    source, receipt, projections,
+  }));
   console.log('HID-01: verified', audit.cases.length, 'cases');
 } else console.log(JSON.stringify(audit.games[0]));
