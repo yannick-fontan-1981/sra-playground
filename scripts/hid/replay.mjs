@@ -78,7 +78,8 @@ for (const code of codes) {
           outcome: value.outcome, movement, verdicts: value.validation.agenda.experiments.summary };
         if (selected.some(x => x.ticket === ticket)) matched.push({
           id: before.id, ticket, prefixLength: report.checked - 1, before: event.from, after: event.to,
-          projection: digest(JSON.stringify(before)), status: 'ready',
+          projection: digest(JSON.stringify(before)),
+          returnProjection: digest(JSON.stringify(event.after)), status: 'ready',
         });
         phase = 'pilot';
       }
