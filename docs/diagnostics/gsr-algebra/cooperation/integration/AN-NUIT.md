@@ -36,6 +36,11 @@ Dans les scènes couplées, la conservation des deux empreintes au contact exige
 
 Une même recherche sur produit fini propose des expériences de couverture de configurations et des interventions sur les entrées d'un réseau de portes. Les cycles possibles, le couplage de plusieurs indicateurs, la composition de leurs bascules et le maintien des formes après changement d'échelle sont testés en jeu. Les capteurs de géométrie et l'estimation de l'activation viennent de modules communs. Les stratégies de couverture et d'évaluation sont encore programmées. La distillation reste partielle. J01 est désormais marqué seulement en présence du score par omission.
 
+
+### Mesure AN51
+
+[Campagne 50729958391](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50729958391) sur 95d502d77. [Résultats](AN51.json). 105 → 123 → 123. Les douze gains sur AN40 concernent les six niveaux de COMB et les six de LOGI. Le vote de procédure départage 38 égalités dont 23 modifient le premier choix local. Dans les parcours complets la première divergence est au geste 3 de COMB L2 et au geste 4 de LOGI L3. Le témoin est plus efficace sur ces jeux, respectivement 85 contre 96 gestes et 98 contre 100. Les 13 gestes supplémentaires sans gain de niveau écartent cette préférence comme amélioration démontrée. La garder sous ablation et tester un critère de coût. Les deux bras conservent encore les projections AN8.
+
 ## H · AN52 à AN56
 
 Les silences de l'environnement et les prévisions explicitement infirmées sont distingués. Une réfutation réduit la priorité de la règle concernée. Un nouvel essai sur une forme répétée demande au moins quatre gestes sans effet, une réfutation et l'absence d'un spécialiste choisi. Une relaxation rétrograde teste l'affectation des charges à des buts distincts avant un essai de poussée. Si elle échoue ou si la recherche ne produit aucun trajet, une autre recherche regroupe appui et poussée dans une seule transition en comptabilisant chaque geste. Le quatrième bras préfère cette recherche et, sur les configurations, favorise les possibilités à faible nombre de sorties inédites en cas d'égalité.
