@@ -159,7 +159,10 @@ for (const game of selected) {
     console.log(code, arm, run.levels, run.actions, run.reason, run.message ?? '');
     assert.equal(run.code, code);
     assert.equal(run.target, limit === 'auto' ? game.levels : Number(limit));
-    assert.equal(run.authority, run.actions);
+    if (process.env.GSA_I16 === '1' && arm === 'base') {
+      assert.equal(run.authority, 0);
+      assert.equal(run.mode, 'gsa-only');
+    } else assert.equal(run.authority, run.actions);
     assert(run.levelStats?.length && !['error', 'harness_error'].includes(run.status));
     run.levelStats.forEach((l, i) => {
       assert.equal(l.level, i + 1);

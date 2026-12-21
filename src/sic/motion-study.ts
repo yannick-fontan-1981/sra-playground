@@ -560,6 +560,7 @@ export async function nextMotion(
   rows: NativeRows,
   remaining: number,
   execution?: NativeExecution,
+  progress?: Parameters<typeof planProjectionInquiry>[5],
 ) {
   if (m.suspended || m.latest !== o.observation_ref || remaining < 1) return;
   const observed = readMotion(m, rows);
@@ -712,7 +713,7 @@ export async function nextMotion(
       : undefined;
     route = probe ?? (await search());
     if (!route?.length) {
-      const plan = await planProjectionInquiry(m, model, o, remaining, execution);
+      const plan = await planProjectionInquiry(m, model, o, remaining, execution, progress);
       if (plan) {
         m.projectionInquiry = { source, trigger: plan.trigger };
         // A moving reflector may uncover a cell the actor can occupy.

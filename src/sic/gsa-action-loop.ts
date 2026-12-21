@@ -1,3 +1,5 @@
+import { GsaPilot, type Lead } from './gsa-pilot.ts';
+import type { ProjectionReview } from './gsa-projection.ts';
 import { goalMemory, type GoalVote } from './gsa-goal.ts';
 import { preserve, alternative as probeRule } from './gsa-principles.ts';
 import { routedFeedback, suggest, type Routing } from './gsa-native-router.ts';
@@ -24,6 +26,8 @@ type Options = {
   admission?: { principles: string[]; rejected: number };
   route?: ReturnType<typeof suggest>;
   analogy?: GoalVote['original'];
+  lead?: Lead;
+  projection?: ProjectionReview;
   goal?: GoalVote & { active: boolean; rejected: number };
 };
 type Pending = {
@@ -40,6 +44,8 @@ type Pending = {
 // world. Neither stasis nor movement alone is evidence of goal attainment.
 export class GsaActionLoop {
   readonly mode: Exclude<LoopMode, 'off'>;
+  private pilot?: GsaPilot;
+  private lead?: Lead;
   private generation = '';
   private contexts = new Map<string, Map<string, Context>>();
   private recent = new Map<string, Sample>();
@@ -57,17 +63,42 @@ export class GsaActionLoop {
     steer = true,
     fold?: number,
     useAnalogy = true,
+    priority?: { review?: ProjectionReview },
   ) {
     this.goal = goalMemory(fold, useAnalogy);
+    this.priority = priority;
+    this.fold = fold;
     this.steer = steer;
     this.routing = composed ? routing : 'off';
     this.composed = composed;
     this.mode = mode;
   }
 
+  private readonly priority?: { review?: ProjectionReview };
+  private readonly fold?: number;
+  first<T extends NativeCommand>(
+    o: NativeObservation,
+    inputs: readonly T[],
+    recovery: number,
+    remaining: number,
+  ) {
+    if (!this.priority) return inputs;
+    this.scope(o, recovery);
+    this.priority.review = undefined;
+    this.lead = this.pilot?.choose(o, inputs, remaining);
+    if (!this.lead?.vote) return inputs;
+    this.choice = {
+      source: o.observation_ref,
+      status: 'contrast',
+      lead: this.lead,
+      goal: { ...this.lead.vote, active: true, rejected: 0 },
+    };
+    return inputs.filter((x) => key(x) === this.lead!.command);
+  }
   private scope(o: NativeObservation, recovery: number) {
     const generation = [o.level_epoch, o.levels_completed, recovery].join('/');
     if (generation !== this.generation) {
+      if (this.priority) this.pilot = new GsaPilot(this.fold);
       this.contexts.clear();
       this.recent.clear();
       this.goal.reset();
@@ -255,6 +286,8 @@ export class GsaActionLoop {
       const prediction = this.goal.estimate(input, this.contexts.get(state(o)) ?? new Map(), this.recent);
       if (prediction?.conflict) choice.analogy = prediction;
     }
+    if (index === 0 && this.lead?.source === source) choice.lead = this.lead;
+    if (index === 0 && this.priority?.review?.source === source) choice.projection = this.priority.review;
     this.pending = {
       forecast,
       ticket,
@@ -320,6 +353,7 @@ export class GsaActionLoop {
       this.contexts.set(source, local);
       this.recent.set(input, sample);
       this.goal.observe(input, sample);
+      this.pilot?.record(before, after, cmd, matched);
     }
     return {
       mode: this.mode,

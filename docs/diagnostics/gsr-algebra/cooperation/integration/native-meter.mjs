@@ -212,15 +212,29 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
             anchor,
             'createNativeV6Runtime({common,strategy},{recovery,gsaMode:' +
               JSON.stringify(i3b || arm === 'base' ? 'active' : arm) +
+              (process.env.GSA_I16 === '1'
+                ? ',gsaPriority:' + JSON.stringify(arm === 'observe' ? 'reference' : 'first')
+                : '') +
               (process.env.GSA_GOAL === '1'
                 ? ',gsaTransfer:' +
                   JSON.stringify({
-                    steer: arm !== 'observe',
+                    steer: process.env.GSA_I16 === '1' || arm !== 'observe',
                     fold: Number(process.env.GSA_FOLD),
-                    useAnalogy: arm !== 'base',
+                    useAnalogy: process.env.GSA_I16 === '1' || arm !== 'base',
                   })
                 : '') +
               '})',
+          );
+        }
+        if (process.env.GSA_I16 === '1' && arm === 'base') {
+          const anchor = 'const recoveries = { reset: 0, undo: 0 };';
+          if (s.split(anchor).length !== 2) throw Error(anchor);
+          s = s.replace(
+            anchor,
+            'return (await import(' +
+              JSON.stringify(new URL('./i16-solo.mjs', import.meta.url).href) +
+              ')).solo(code,board,game,target,levelBudgets,common.input_domain.max_point_occurrences);' +
+              anchor,
           );
         }
         result.source = s;

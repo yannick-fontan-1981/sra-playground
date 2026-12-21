@@ -7489,7 +7489,7 @@ function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], f
 }
 
 
-export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true,transitions?:TransitionPilot): NativeFamily<Proposal> {
+export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true,transitions?:TransitionPilot,progress?:Parameters<typeof nextMotion>[5]): NativeFamily<Proposal> {
   let h=fresh(-1);
   let handlePolicy:HandlePolicy|undefined;
   // One observation can be read twice. Keep the failing guard separate
@@ -7583,7 +7583,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(h.study&&!h.study.suspended){
         const study=h.study;
-        const trial=study.passage?undefined:await nextMotion(study,o,rows,remaining,execution);
+        const trial=study.passage?undefined:await nextMotion(study,o,rows,remaining,execution,progress);
         const ordinary=trial??(!study.passage?projectedReplacement(study,h,o,rows,remaining):undefined);
         const sequence=ordinary??await passageMotion(study,o,rows,remaining,execution,
           h.directions.map(d=>({action:d.action,axis:toAxis(d.axis),evidence:d.evidence})));

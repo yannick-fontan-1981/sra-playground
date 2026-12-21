@@ -1,3 +1,4 @@
+import { projectionProgress, type ProjectionReview } from './gsa-projection.ts';
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { MotionStudy, MotionInstruction } from './motion-study.ts';
 import { tile } from './motion-corner.ts';
@@ -15,6 +16,7 @@ export async function planProjectionInquiry(
   o: NativeObservation,
   remaining: number,
   execution?: NativeExecution,
+  progress?: (review: ProjectionReview) => void,
 ) {
   const { state, active } = m.position;
   if (
@@ -53,7 +55,10 @@ export async function planProjectionInquiry(
     yieldControl: execution?.yieldControl ?? (async () => {}),
     signal: execution?.signal,
   });
-  if (!route?.some((t) => t.projected.length) || routeCost(route, active) > remaining) return;
+  if (!route?.some((t) => t.projected.length)) return;
+  const review = progress && projectionProgress(o.observation_ref, hypothesis, route, active, remaining);
+  if (review) progress!(review);
+  if (routeCost(route, active) > remaining && !review?.useful) return;
   return { route, trigger };
 }
 
