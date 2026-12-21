@@ -9,7 +9,7 @@ import audit from './A0.json' with { type: 'json' };
 import folds from './I9-training.json' with { type: 'json' };
 
 const inc = (obj, key, n = 1) => (obj[key] = (obj[key] ?? 0) + n);
-export function experiment(root, source, both = false, arms = ['base', 'active']) {
+export function experiment(root, source, both = false, arms = ['base', 'active'], inspect) {
   const files = readdirSync(root, { recursive: true });
   const reviews = {};
   for (const arm of arms) {
@@ -74,6 +74,7 @@ export function experiment(root, source, both = false, arms = ['base', 'active']
             assert.equal(result.outcome === 'credit', credit === level);
             assert(['credit', 'refuted', 'confirmed', 'still', 'change'].includes(result.outcome));
             if (['confirmed', 'refuted'].includes(result.outcome)) assert(v.prediction);
+            inspect?.({ code, level, arm, v, result, pre, post });
             prev = result.after;
             inc(outcomes, result.outcome);
           }
