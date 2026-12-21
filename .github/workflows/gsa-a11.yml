@@ -1,4 +1,4 @@
-name: GSA A11c contingent decisions and learned operators
+name: GSA A12 actor coordination versus A11c
 on:
   push:
     branches: [feat/gsa-world-models]
@@ -7,6 +7,7 @@ permissions:
   contents: read
 env:
   GSA_A11: '1'
+  GSA_A12: '1'
   GSA_I16: '1'
   GSA_I11: '1'
   GSA_GOAL: '1'
@@ -63,7 +64,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a11c-${{ matrix.arm }}-${{ matrix.id }}
+          name: a12-${{ matrix.arm }}-${{ matrix.id }}
           path: qualification/receipts/
           if-no-files-found: error
           compression-level: 0

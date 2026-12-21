@@ -12,8 +12,11 @@ import {
 
 export async function solo(code, board, game, target, budgets, limit) {
   const autonomous =
-    process.env.GSA_A11 === '1' && process.env.I1_ARM === 'active'
-      ? new (await import('../../../../../src/gsa/autonomous.ts')).Autonomous(Number(process.env.GSA_FOLD))
+    process.env.GSA_A11 === '1' && (process.env.I1_ARM === 'active' || process.env.GSA_A12 === '1')
+      ? new (await import('../../../../../src/gsa/autonomous.ts')).Autonomous(
+          Number(process.env.GSA_FOLD),
+          process.env.I1_ARM === 'active',
+        )
       : undefined;
   const levelStats = [],
     hash = createHash('sha256');

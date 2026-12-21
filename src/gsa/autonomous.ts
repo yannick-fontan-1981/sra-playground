@@ -1,3 +1,5 @@
+import { Grip } from './grip.ts';
+import { Team } from './team.ts';
 import { permutations } from './permutations.ts';
 import { conditions } from './contingency.ts';
 import { Roles } from './roles.ts';
@@ -62,6 +64,8 @@ export class Autonomous {
   private fallback: GsaPilot;
   private cycles = permutations();
   private conditional = conditions();
+  private grip = new Grip();
+  private team = new Team();
   private roles = new Roles();
   private twin = new TwinModel();
   private last?: { board: Board; p: Prediction };
@@ -71,13 +75,17 @@ export class Autonomous {
   private winners = new Map<string, number>();
   private rules = gridRules();
   private fold?: number;
-  constructor(fold?: number) {
+  private actors: boolean;
+  constructor(fold?: number, actors = true) {
+    this.actors = actors;
     this.fold = fold;
     this.fallback = new GsaPilot(fold);
   }
   boundary() {
     this.cycles = permutations();
     this.conditional = conditions();
+    this.grip.boundary();
+    this.team.boundary();
     this.roles.reset();
     this.last = undefined;
     this.fallback = new GsaPilot(this.fold);
@@ -109,6 +117,10 @@ export class Autonomous {
       offer(this.conditional(b));
       offer(this.cycles(b));
       await this.rules(b, offer);
+    }
+    if (this.actors) {
+      offer(this.team.predict(b));
+      offer(await this.grip.predict(b));
     }
     offer(this.roles.predict(b));
     offer(this.twin.predict(b));

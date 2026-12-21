@@ -9035,3 +9035,17 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
   };
   return family;
 }
+
+// Observation only. No SIC hypothesis, role, command or route is requested.
+export function readActorField(o: NativeObservation, rows: NativeRows, prior?: {
+  shape: Shape; goals: string[]; plates: string[];
+}) {
+  const shape = prior?.shape ?? spotSelectableRoster(o, rows, true) ?? spotSelectableRoster(o, rows, false);
+  if (!shape) return;
+  const h = fresh(o.level_epoch);
+  h.shape = shape;
+  h.goals = prior?.goals ?? [];
+  h.plates = prior?.plates ?? [];
+  const scene = decode(rows, shape, h, true);
+  if (scene) return { shape, scene };
+}
