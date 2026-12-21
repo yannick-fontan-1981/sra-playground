@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Plan AN349–396](AN349-396-PLAN.md)** · Invention de modèles explicatifs et arbre persistant entre univers. [Lancer AN349–360](AN349-396-PLAN.md#premier-lancement).
+**[Bilan AN349–396](AN396-RAPPORT.md)** · Loi cumulative conditionnelle sur SS11. Rappel inter-jeux non qualifié sur la nouvelle campagne. [Reprise](AN396-RAPPORT.md#reprise).
+
+**[Plan AN349–396](AN349-396-PLAN.md)** · Invention de modèles explicatifs et arbre persistant entre univers. [Bilan AN396](AN396-RAPPORT.md).
 
 **[Bilan AN316–348](AN348-RAPPORT.md)** · Sur 35 jeux réservés, la réorganisation locale ajoute 12 positions exactes mais en perd 11 sur les mouvements réels. Activation suspendue. [Suite](AN348-RAPPORT.md#suite).
 
