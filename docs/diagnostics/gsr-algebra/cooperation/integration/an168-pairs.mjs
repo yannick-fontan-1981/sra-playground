@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { experiment } from './a11-pairs.mjs';
 import { version } from './an96-versions.mjs';
 const [folder, out, phase = 'AN168'] = process.argv.slice(2);
+import { treeLedger, decision } from './an192-account.mjs';
+const tree = phase === 'AN192' ? treeLedger() : undefined;
 const source = version(phase).sha,
   records = new Map(),
   pairs = [];
@@ -15,6 +17,7 @@ const run = experiment(
   true,
   ['observe', 'active'],
   ({ arm, code, level, v, result, pre, post }) => {
+    if (arm === 'active') tree?.accept({ code, level, v, result });
     const d = v.library.agenda.meaning;
     const k = code + '/' + level;
     if (!records.has(k)) records.set(k, { observe: [], active: [] });
@@ -33,6 +36,8 @@ const run = experiment(
       post,
       command: v.command,
       ballot: d.ballot,
+      vote: d.tree?.vote,
+      route: v.library.agenda.trajectory,
       role: result.validation.agenda.meaning.role ?? null,
       outcome,
     });
@@ -67,8 +72,10 @@ for (const [i, game] of run.active.games.entries()) {
         assert.equal(a.post, b.post);
         continue;
       }
-      assert.equal(a.command, b.ballot.projected);
-      assert.equal(b.command, a.ballot.local);
+      if (!tree) {
+        assert.equal(a.command, b.ballot.projected);
+        assert.equal(b.command, a.ballot.local);
+      }
       assert.notEqual(a.command, b.command);
       stats.changed++;
       const react = (x) => x.outcome === 'change',
@@ -91,7 +98,9 @@ for (const [i, game] of run.active.games.entries()) {
         site: [b.role, a.role],
         actions: [prior.actions, current.actions],
         won: [prior.won, current.won],
-        prediction: [b.ballot.localEvidence ?? null, a.ballot.projectedEvidence ?? null],
+        ...(tree
+          ? decision(p, step)
+          : { prediction: [b.ballot.localEvidence ?? null, a.ballot.projectedEvidence ?? null] }),
       });
       break;
     }
@@ -99,6 +108,7 @@ for (const [i, game] of run.active.games.entries()) {
 }
 writeFileSync(
   join(out, phase + '-pairs.json'),
-  JSON.stringify({ source, stats, forecast, pairs }, null, 2) + '\n',
+  JSON.stringify({ source, stats, forecast, pairs, ...(tree ? { tree: tree.finish() } : {}) }, null, 2) +
+    '\n',
 );
 console.log(stats, forecast);

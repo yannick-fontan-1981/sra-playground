@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { investigationLedger } from './an144-account.mjs';
 import { meaningLedger } from './an168-account.mjs';
-export function account(investigating = false, meaning = false) {
+export function account(investigating = false, meaning = false, tree = false) {
   const study = meaning ? meaningLedger() : undefined;
   const ledger = investigating ? investigationLedger() : undefined;
   const rows = Object.fromEntries(
@@ -48,13 +48,15 @@ export function account(investigating = false, meaning = false) {
   function accept({ code, arm, level, v, result }) {
     const a = v.library.agenda;
     if (arm === 'base') {
-      if (study) assert(a?.plan && !a.meaning);
+      if (tree) assert(a?.meaning && !a.meaning.tree);
+      else if (study) assert(a?.plan && !a.meaning);
       else if (ledger) assert(a && !a.plan && v.command === a.best);
       else assert(!a);
       return;
     }
     assert.equal(a.checked, patterns.length);
     assert.equal(v.library.calls.filter((id) => id === 'P01').length, 1);
+    if (tree) assert(a.meaning.tree);
     study?.check(arm, code, level, v, result);
     if (ledger) ledger.check(arm, code + '/' + level, v, result);
     else assert.equal(v.command, arm === 'active' ? a.best : a.first);
@@ -75,7 +77,15 @@ export function account(investigating = false, meaning = false) {
     const reference = path[row.n];
     if (row.same && reference && v.source === reference.source) {
       if (ledger) {
-        if (study) {
+        if (tree) {
+          const u = a.meaning.tree.vote,
+            w = reference.a.meaning.tree.vote;
+          if (u || w) assert.deepEqual(u, w);
+          if (v.command !== reference.command) {
+            if (u) assert(u.projected === v.command && u.prior === reference.command);
+            else assert(a.kind === 'route' && reference.a.kind === 'route');
+          }
+        } else if (study) {
           assert.deepEqual(
             a.meaning.ballot,
             reference.a.meaning.ballot

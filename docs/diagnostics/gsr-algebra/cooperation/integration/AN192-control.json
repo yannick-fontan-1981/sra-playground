@@ -1,0 +1,17 @@
+{
+  "source": "0117487cfdf8907cc34f5f1c479561feb8d199f4",
+  "controls": [
+    {
+      "code": "LS19",
+      "actions": 156,
+      "won": 3,
+      "control": 3
+    },
+    {
+      "code": "LS20",
+      "actions": 161,
+      "won": 3,
+      "control": 3
+    }
+  ]
+}

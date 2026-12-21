@@ -104,7 +104,10 @@ export function meaningLedger() {
       verify(fold, b.localEvidence);
       assert.equal(a.kind, 'role');
       assert.equal(v.command, b.adopted);
-      assert.equal(v.command, arm === 'active' ? b.projected : b.local);
+      if (t.tree) {
+        assert.equal(t.tree.vote.prior, b.projected);
+        assert.equal(v.command, arm === 'active' ? t.tree.vote.projected : b.projected);
+      } else assert.equal(v.command, arm === 'active' ? b.projected : b.local);
       assert(b.candidates >= 1 && b.votes <= b.candidates);
       g.proposals++;
       g.vetoes += b.vetoed;

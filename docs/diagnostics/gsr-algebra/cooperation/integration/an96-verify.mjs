@@ -47,6 +47,18 @@ if (existsSync(join(lab, phase + '.json'))) {
   }
   if (review.agenda?.meaning) {
     run('an168-pairs', active, work, phase);
+    if (phase === 'AN192') {
+      run('an192-fit', original, join(work, 'tree.json'));
+      assert(
+        readFileSync(join(work, 'tree.json')).equals(
+          readFileSync(join(lab, '../../../../../src/gsa/relational-sources.json')),
+        ),
+      );
+      const control = join(work, 'geometry');
+      run('i1-evidence', 'unpack', control, join(lab, 'AN192-geometry.br'));
+      run('an192-control', active, control, work);
+      assert.deepEqual(read(lab, 'AN192-control'), read(work, 'AN192-control'));
+    }
     if (phase === 'AN168b') {
       const tmp = join(work, 'without-return');
       run('i1-evidence', 'unpack', tmp, join(lab, 'AN168b-without-return.br'));
@@ -54,7 +66,7 @@ if (existsSync(join(lab, phase + '.json'))) {
       assert.deepEqual(read(lab, 'AN168b-return-control'), read(work, 'AN168b-return-control'));
     }
     assert.deepEqual(read(lab, phase + '-pairs'), read(work, phase + '-pairs'));
-    run('an168-fit', original, join(work, 'sources.json'));
+    run('an168-fit', phase === 'AN192' ? unpack('AN144') : original, join(work, 'sources.json'));
     assert(
       readFileSync(join(work, 'sources.json')).equals(
         readFileSync(join(lab, '../../../../../src/gsa/inquiry-sources.json')),
