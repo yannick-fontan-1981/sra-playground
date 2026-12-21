@@ -1,0 +1,2206 @@
+{
+  "AR25": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "abd568f79cfd52062bf5fa676a80b1a03d5f28884681f1c13934383b256bb890",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      36,
+      12
+    ],
+    "b": [
+      18,
+      12
+    ],
+    "witness": [
+      51,
+      45
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -3
+    ],
+    "own": [
+      0,
+      -3
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "AS66": {
+    "ticket": "solo/90",
+    "i": 89,
+    "from": "8469f8a1b7b97a035cbe29fb2eec00968a279c0788b7694d6d6d0bfccd37fb7d",
+    "level": 3,
+    "score": 0,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      36,
+      10
+    ],
+    "b": [
+      28,
+      6
+    ],
+    "witness": [
+      32,
+      18
+    ],
+    "contained": false,
+    "driveDelta": [
+      4,
+      0
+    ],
+    "own": [
+      4,
+      0
+    ],
+    "perturbDelta": [
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ]
+  },
+  "BP35": {
+    "ticket": "solo/9",
+    "i": 8,
+    "from": "67e7051a9d40d7298dfaff6a489266b8bc6685c747b13a40130fb051f4fa9601",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 3
+    },
+    "expectedSplit": false,
+    "a": [
+      28,
+      38
+    ],
+    "b": [
+      26,
+      37
+    ],
+    "witness": [
+      31,
+      0
+    ],
+    "contained": false,
+    "driveDelta": [
+      6,
+      0
+    ],
+    "own": [
+      6,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "CASC": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "fb5e3091df4f238064903b9b6fdde2207edb9b13e6c40fdf7c1dd44c3e0ae573",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      12,
+      13
+    ],
+    "b": [
+      13,
+      14
+    ],
+    "witness": [
+      4,
+      17
+    ],
+    "contained": true,
+    "driveDelta": [
+      0,
+      -4
+    ],
+    "own": [
+      0,
+      -4
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "CAVA": {
+    "ticket": "solo/12",
+    "i": 11,
+    "from": "f00c6f3d5c41ec7a48040264914fc068c8ee46418cec162405eb2c501e44352a",
+    "level": 2,
+    "score": 0,
+    "drive": {
+      "id": 6,
+      "data": {
+        "x": 24,
+        "y": 18
+      }
+    },
+    "perturb": {
+      "id": 6,
+      "data": {
+        "x": 52,
+        "y": 32
+      }
+    },
+    "expectedSplit": false,
+    "a": [
+      36,
+      9
+    ],
+    "b": [
+      35,
+      8
+    ],
+    "witness": [
+      7,
+      8
+    ],
+    "contained": false,
+    "driveDelta": [
+      -14,
+      -7
+    ],
+    "own": [
+      -14,
+      -7
+    ],
+    "perturbDelta": [
+      [
+        14,
+        -7
+      ],
+      [
+        14,
+        -7
+      ]
+    ]
+  },
+  "CWSE": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "f863a4ae9a9b1bb5b9863349b3199ecce29210f0eaaead7b7b9534387e63ede8",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      16,
+      14
+    ],
+    "b": [
+      15,
+      13
+    ],
+    "witness": [
+      3,
+      1
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -5
+    ],
+    "own": [
+      0,
+      -5
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "DIM2": {
+    "ticket": "solo/29",
+    "i": 28,
+    "from": "1a02010b3878e7e8d7516eda0c8ec88567c82adfed15cafd1eff295ac22a0052",
+    "level": 2,
+    "score": 3,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      24,
+      6
+    ],
+    "b": [
+      20,
+      7
+    ],
+    "witness": [
+      4,
+      7
+    ],
+    "contained": false,
+    "driveDelta": [
+      5,
+      0
+    ],
+    "own": null,
+    "perturbDelta": [
+      [
+        0,
+        5
+      ],
+      null
+    ]
+  },
+  "DIM5": {
+    "ticket": "solo/11",
+    "i": 10,
+    "from": "81b781bb2847cfa223f37f1e1d3becd45f37e5913ccd9938180975c328a66b10",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      28,
+      36
+    ],
+    "b": [
+      28,
+      36
+    ],
+    "witness": [
+      50,
+      43
+    ],
+    "contained": false,
+    "driveDelta": [
+      -7,
+      0
+    ],
+    "own": [
+      -7,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        -7
+      ],
+      null
+    ]
+  },
+  "DIM6": {
+    "ticket": "solo/7",
+    "i": 6,
+    "from": "0dd7d1f376390fa0e10816e308299bfb82656416fa6b277060a4f6ffbf9bd9f1",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      42,
+      50
+    ],
+    "b": [
+      48,
+      56
+    ],
+    "witness": [
+      28,
+      43
+    ],
+    "contained": false,
+    "driveDelta": [
+      -7,
+      0
+    ],
+    "own": null,
+    "perturbDelta": [
+      [
+        0,
+        7
+      ],
+      null
+    ]
+  },
+  "ESCT": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "f803e583ec8c3a659ab129f470d1d915eae9529359e53508972a964665e2f840",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      26,
+      24
+    ],
+    "b": [
+      27,
+      25
+    ],
+    "witness": [
+      17,
+      15
+    ],
+    "contained": true,
+    "driveDelta": [
+      0,
+      -4
+    ],
+    "own": [
+      0,
+      -4
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "FITE": {
+    "ticket": "solo/5",
+    "i": 4,
+    "from": "3ecf3a460153df55a02342ae7db38fdfe557af0fde171a8d99d3e562791fab63",
+    "level": 1,
+    "score": 1,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      14,
+      25
+    ],
+    "b": [
+      15,
+      26
+    ],
+    "witness": [
+      29,
+      30
+    ],
+    "contained": true,
+    "driveDelta": [
+      5,
+      0
+    ],
+    "own": [
+      5,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "FOGW": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "b485e53e9d9cad8e2a3984870ee93a053d3ad160a7dd04475e72f0c01d4b4bda",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      6,
+      57
+    ],
+    "b": [
+      18,
+      26
+    ],
+    "witness": [
+      24,
+      57
+    ],
+    "contained": false,
+    "driveDelta": [
+      4,
+      0
+    ],
+    "own": [
+      4,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "G50T": {
+    "ticket": "solo/3",
+    "i": 2,
+    "from": "0b06ede83512b88169d20348e838cac79983272e61775b228c04e4598a27129d",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 3
+    },
+    "expectedSplit": false,
+    "a": [
+      14,
+      14
+    ],
+    "b": [
+      16,
+      16
+    ],
+    "witness": [
+      20,
+      14
+    ],
+    "contained": true,
+    "driveDelta": [
+      0,
+      6
+    ],
+    "own": [
+      0,
+      6
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "GABA": {
+    "ticket": "solo/9",
+    "i": 8,
+    "from": "546ff1307a1369144ce9347ceab38eba7fd0f4e55a8c60cff03594c9a0878ee8",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      52,
+      36
+    ],
+    "b": [
+      52,
+      31
+    ],
+    "witness": [
+      42,
+      36
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -5
+    ],
+    "own": [
+      0,
+      -5
+    ],
+    "perturbDelta": [
+      null,
+      [
+        0,
+        5
+      ]
+    ]
+  },
+  "GIGO": {
+    "ticket": "solo/3",
+    "i": 2,
+    "from": "ed8ab76f88f667e3ac79634a3e546ea3ebfc623783b71d8366620ca6a7460b45",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 3
+    },
+    "expectedSplit": false,
+    "a": [
+      16,
+      20
+    ],
+    "b": [
+      8,
+      16
+    ],
+    "witness": [
+      3,
+      37
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      2
+    ],
+    "own": [
+      0,
+      2
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "HDL2": {
+    "ticket": "solo/4",
+    "i": 3,
+    "from": "2b2b5ca5bf917a87f1d3f5bcbd4c42577d0d251ee4bb107752b8a161eef559d5",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      24,
+      23
+    ],
+    "b": [
+      22,
+      21
+    ],
+    "witness": [
+      22,
+      11
+    ],
+    "contained": false,
+    "driveDelta": [
+      -5,
+      0
+    ],
+    "own": [
+      -5,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        -5
+      ],
+      null
+    ]
+  },
+  "HDL3": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "873a7c272e2263bc903fc916c7e5c6aba1ebb54f5ebf222bb5b797b96d5fc7dd",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      9,
+      14
+    ],
+    "b": [
+      7,
+      12
+    ],
+    "witness": [
+      13,
+      28
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -5
+    ],
+    "own": [
+      0,
+      -5
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "HDLE": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "d4d620ddc4c2d24efd11e78a2a6164e98e9abff7daee4236cfaa350cd749c27d",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      4,
+      13
+    ],
+    "b": [
+      2,
+      11
+    ],
+    "witness": [
+      17,
+      9
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -5
+    ],
+    "own": [
+      0,
+      -5
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "KEYD": {
+    "ticket": "solo/20",
+    "i": 19,
+    "from": "ae8ed0d60107c7f544fd8416ba5315124bff277713097f1a4e551a54b2bc0558",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 5
+    },
+    "expectedSplit": false,
+    "a": [
+      15,
+      7
+    ],
+    "b": [
+      16,
+      8
+    ],
+    "witness": [
+      25,
+      7
+    ],
+    "contained": true,
+    "driveDelta": [
+      5,
+      0
+    ],
+    "own": [
+      5,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "LP85": {
+    "ticket": "solo/57",
+    "i": 56,
+    "from": "2bae3a82ae0d3efe91d64a2a31ec89716a729034c9c131083abbf6b25e089f17",
+    "level": 4,
+    "score": 9,
+    "drive": {
+      "id": 6,
+      "data": {
+        "x": 6,
+        "y": 15
+      }
+    },
+    "perturb": {
+      "id": 6,
+      "data": {
+        "x": 15,
+        "y": 6
+      }
+    },
+    "expectedSplit": true,
+    "a": [
+      45,
+      15
+    ],
+    "b": [
+      21,
+      45
+    ],
+    "witness": [
+      0,
+      0
+    ],
+    "contained": false,
+    "driveDelta": [
+      -18,
+      0
+    ],
+    "own": [
+      0,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -3
+      ]
+    ]
+  },
+  "LS19": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "730ce62cb53581c97d4d0cf165f426a67a4e62ed17c53e16b82598a5ce99e56d",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      40,
+      42
+    ],
+    "b": [
+      40,
+      40
+    ],
+    "witness": [
+      34,
+      34
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -8
+    ],
+    "own": [
+      0,
+      -8
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "LS20": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "277aef3c18f334556739d5e6f96019e0e3fd44094ae59653306890c74046c427",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      29,
+      47
+    ],
+    "b": [
+      29,
+      45
+    ],
+    "witness": [
+      24,
+      30
+    ],
+    "contained": false,
+    "driveDelta": [
+      -5,
+      0
+    ],
+    "own": [
+      -5,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "PIPE": {
+    "ticket": "solo/71",
+    "i": 70,
+    "from": "bc9333e58becdd99bff4dc903492c79fe22836742ead950779444913c30ab273",
+    "level": 6,
+    "score": 3,
+    "drive": {
+      "id": 6,
+      "data": {
+        "x": 22,
+        "y": 38
+      }
+    },
+    "perturb": {
+      "id": 6,
+      "data": {
+        "x": 22,
+        "y": 8
+      }
+    },
+    "expectedSplit": false,
+    "a": [
+      18,
+      34
+    ],
+    "b": [
+      24,
+      40
+    ],
+    "witness": [
+      10,
+      26
+    ],
+    "contained": true,
+    "driveDelta": [
+      10,
+      0
+    ],
+    "own": [
+      10,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "POLA": {
+    "ticket": "solo/5",
+    "i": 4,
+    "from": "13be0152e082411fcdb992287685beabbd418e8f7bf05f67abdbce4feb436715",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 5
+    },
+    "perturb": {
+      "id": 3
+    },
+    "expectedSplit": false,
+    "a": [
+      40,
+      24
+    ],
+    "b": [
+      41,
+      25
+    ],
+    "witness": [
+      39,
+      23
+    ],
+    "contained": true,
+    "driveDelta": [
+      20,
+      0
+    ],
+    "own": [
+      20,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "PORT": {
+    "ticket": "solo/4",
+    "i": 3,
+    "from": "6c9b417c0dbfd0940e4a4ec2aed66c6cde688c7d291444d145c74468a4616c07",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      19,
+      11
+    ],
+    "b": [
+      19,
+      13
+    ],
+    "witness": [
+      22,
+      14
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      4
+    ],
+    "own": null,
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "PRTL": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "becec564b8cfc0dedcbb4bc80dc2d20772ce27005bb89097b00ae1207613a548",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      11,
+      39
+    ],
+    "b": [
+      11,
+      38
+    ],
+    "witness": [
+      0,
+      55
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -13
+    ],
+    "own": [
+      0,
+      -13
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "REGN": {
+    "ticket": "solo/5",
+    "i": 4,
+    "from": "c9a00366e45e3f684111a4128a5e2478fc0c82c87fec8e94e6a23ef42bfe7d66",
+    "level": 1,
+    "score": 0,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 4
+    },
+    "expectedSplit": false,
+    "a": [
+      58,
+      56
+    ],
+    "b": [
+      56,
+      56
+    ],
+    "witness": [
+      44,
+      5
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -4
+    ],
+    "own": [
+      0,
+      -4
+    ],
+    "perturbDelta": [
+      [
+        0,
+        -4
+      ],
+      [
+        0,
+        -4
+      ]
+    ]
+  },
+  "REWI": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "cf16aa88a35e9ac34244b7df1c26256bb903ac2e6bc57df686aeb1dfe4f63b04",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 4
+    },
+    "expectedSplit": false,
+    "a": [
+      42,
+      33
+    ],
+    "b": [
+      11,
+      33
+    ],
+    "witness": [
+      2,
+      38
+    ],
+    "contained": false,
+    "driveDelta": [
+      6,
+      0
+    ],
+    "own": [
+      6,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "SC25": {
+    "ticket": "solo/7",
+    "i": 6,
+    "from": "c9762c41ac8de6881861819e2aba59017b2c8d5898d392b876f86c2917cbcdc4",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      33,
+      19
+    ],
+    "b": [
+      31,
+      19
+    ],
+    "witness": [
+      13,
+      18
+    ],
+    "contained": false,
+    "driveDelta": [
+      -4,
+      0
+    ],
+    "own": [
+      -4,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "SKBN": {
+    "ticket": "solo/6",
+    "i": 5,
+    "from": "65e930b343e32aedff74c583876fee8489ed919d6b6868b371c5ac3b3bf67502",
+    "level": 1,
+    "score": 8,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 4
+    },
+    "expectedSplit": true,
+    "a": [
+      21,
+      26
+    ],
+    "b": [
+      22,
+      19
+    ],
+    "witness": [
+      46,
+      11
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      8
+    ],
+    "own": [
+      0,
+      8
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      [
+        8,
+        0
+      ]
+    ]
+  },
+  "SNAR": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "21c1c8432702bcd8bec12022f8924868f62d0ee30565d1d40f65ebb89dd64402",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      12,
+      37
+    ],
+    "b": [
+      13,
+      38
+    ],
+    "witness": [
+      29,
+      24
+    ],
+    "contained": true,
+    "driveDelta": [
+      0,
+      -6
+    ],
+    "own": [
+      0,
+      -6
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "SS02": {
+    "ticket": "solo/3",
+    "i": 2,
+    "from": "aa152030832d4593819e222f8311612bcd93462a71e8c01e7d87881b2f6620f3",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      14,
+      24
+    ],
+    "b": [
+      15,
+      23
+    ],
+    "witness": [
+      20,
+      29
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -3
+    ],
+    "own": [
+      0,
+      -3
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "SS03": {
+    "ticket": "solo/5",
+    "i": 4,
+    "from": "2637170a509337110b265b04d71bd4d33832f08d344dbadaa2f7db758b7f4f84",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      15,
+      34
+    ],
+    "b": [
+      14,
+      32
+    ],
+    "witness": [
+      35,
+      35
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      3
+    ],
+    "own": [
+      0,
+      3
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "SS05": {
+    "ticket": "solo/13",
+    "i": 12,
+    "from": "646f2d87cc83160bbd2878a0dce6d7d379b9a4d9e44ba400c09b3bee063c61bc",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 4
+    },
+    "expectedSplit": false,
+    "a": [
+      26,
+      33
+    ],
+    "b": [
+      26,
+      26
+    ],
+    "witness": [
+      38,
+      33
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -3
+    ],
+    "own": [
+      0,
+      -3
+    ],
+    "perturbDelta": [
+      null,
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "SS08": {
+    "ticket": "solo/36",
+    "i": 35,
+    "from": "2feff695f499266e3da67f1fd52c1f62ea7e7cd7a522b543546d16745db64fe6",
+    "level": 2,
+    "score": 2,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      22,
+      45
+    ],
+    "b": [
+      20,
+      44
+    ],
+    "witness": [
+      17,
+      38
+    ],
+    "contained": false,
+    "driveDelta": [
+      3,
+      0
+    ],
+    "own": [
+      3,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "SS09": {
+    "ticket": "solo/50",
+    "i": 49,
+    "from": "f692303ff1257fe27f62e4352f2fa37c4434de3015ac28fb7f93ab401cc69f74",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      50,
+      20
+    ],
+    "b": [
+      56,
+      17
+    ],
+    "witness": [
+      23,
+      14
+    ],
+    "contained": false,
+    "driveDelta": [
+      3,
+      0
+    ],
+    "own": [
+      3,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "SS10": {
+    "ticket": "solo/10",
+    "i": 9,
+    "from": "86c4af6ca5dbad7f8dd38dcc86e3a4a14d9017e10cb8999ef905db56562de1d0",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      29,
+      23
+    ],
+    "b": [
+      26,
+      23
+    ],
+    "witness": [
+      23,
+      26
+    ],
+    "contained": false,
+    "driveDelta": [
+      3,
+      0
+    ],
+    "own": [
+      3,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "SS11": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "e0357bf213fddad55075a3fdd5a33eaad87dcbdcb5cf28731deca4de15735d51",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      28,
+      21
+    ],
+    "b": [
+      26,
+      20
+    ],
+    "witness": [
+      29,
+      29
+    ],
+    "contained": false,
+    "driveDelta": [
+      3,
+      0
+    ],
+    "own": [
+      3,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "SS12": {
+    "ticket": "solo/7",
+    "i": 6,
+    "from": "5e6f1f1dda0889850bbc33189544e4a60720dc935a1ec53036acdc3394bdc92e",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 6,
+      "data": {
+        "x": 9,
+        "y": 15
+      }
+    },
+    "expectedSplit": false,
+    "a": [
+      14,
+      48
+    ],
+    "b": [
+      14,
+      41
+    ],
+    "witness": [
+      11,
+      20
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -3
+    ],
+    "own": [
+      0,
+      -3
+    ],
+    "perturbDelta": [
+      null,
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "SS14": {
+    "ticket": "solo/22",
+    "i": 21,
+    "from": "81d5abf17cfe04636e0df6970a9c00277487b49d6520ce840a014ad12ce2ba0a",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      17,
+      23
+    ],
+    "b": [
+      14,
+      23
+    ],
+    "witness": [
+      20,
+      26
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      3
+    ],
+    "own": [
+      0,
+      3
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "SS15": {
+    "ticket": "solo/4",
+    "i": 3,
+    "from": "08c857327d23b88eb07619644d2dc7dbc2404052fe7dfb27066ce02a82e19bc2",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      9,
+      19
+    ],
+    "b": [
+      8,
+      17
+    ],
+    "witness": [
+      17,
+      20
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      3
+    ],
+    "own": [
+      0,
+      3
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "SS17": {
+    "ticket": "solo/22",
+    "i": 21,
+    "from": "9be7d0da67e81d5f9d365eea2f5d53bfd3095dcf6116c2ff1bddbacac68a1fa7",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 6,
+      "data": {
+        "x": 15,
+        "y": 45
+      }
+    },
+    "expectedSplit": false,
+    "a": [
+      38,
+      21
+    ],
+    "b": [
+      41,
+      20
+    ],
+    "witness": [
+      41,
+      14
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      3
+    ],
+    "own": [
+      0,
+      3
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "SS18": {
+    "ticket": "solo/5",
+    "i": 4,
+    "from": "857df88337d298f9b683896b22cb559ae6b656750ab1bdc0bd769353019e52db",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      28,
+      33
+    ],
+    "b": [
+      26,
+      32
+    ],
+    "witness": [
+      17,
+      26
+    ],
+    "contained": false,
+    "driveDelta": [
+      3,
+      0
+    ],
+    "own": [
+      3,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        -3
+      ],
+      null
+    ]
+  },
+  "SS19": {
+    "ticket": "solo/9",
+    "i": 8,
+    "from": "97a8685ab8d9720c4035b824441b29e1c57dcdc8c70d5dfbed47ba1da1e64b37",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      28,
+      21
+    ],
+    "b": [
+      26,
+      20
+    ],
+    "witness": [
+      29,
+      23
+    ],
+    "contained": false,
+    "driveDelta": [
+      3,
+      0
+    ],
+    "own": [
+      3,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "SS20": {
+    "ticket": "solo/17",
+    "i": 16,
+    "from": "66d669cc96c4a49a99af84a7d9759df67d2747cc81e67e7503879f626d833e26",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 6,
+      "data": {
+        "x": 12,
+        "y": 18
+      }
+    },
+    "expectedSplit": false,
+    "a": [
+      17,
+      23
+    ],
+    "b": [
+      14,
+      23
+    ],
+    "witness": [
+      29,
+      26
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      3
+    ],
+    "own": [
+      0,
+      3
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      null
+    ]
+  },
+  "SWCH": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "ee8fe152e65a6fcd0197236bc61dbac88feaa7e696f79cc19fc238a977a64f4d",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      14,
+      22
+    ],
+    "b": [
+      16,
+      24
+    ],
+    "witness": [
+      11,
+      18
+    ],
+    "contained": true,
+    "driveDelta": [
+      0,
+      5
+    ],
+    "own": [
+      0,
+      5
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "TEQU": {
+    "ticket": "solo/7",
+    "i": 6,
+    "from": "ec491ec1521db186f01e005cd37e34e740e08fdeaeee174880c15b2dad5d7e2d",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      4,
+      44
+    ],
+    "b": [
+      5,
+      45
+    ],
+    "witness": [
+      2,
+      55
+    ],
+    "contained": true,
+    "driveDelta": [
+      4,
+      0
+    ],
+    "own": [
+      4,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "THER": {
+    "ticket": "solo/4",
+    "i": 3,
+    "from": "96c097242a699d8d63d079b1c207b11dae4942076713b2058b532a8b680d44f7",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 2
+    },
+    "perturb": {
+      "id": 3
+    },
+    "expectedSplit": false,
+    "a": [
+      25,
+      29
+    ],
+    "b": [
+      15,
+      29
+    ],
+    "witness": [
+      9,
+      20
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      14
+    ],
+    "own": [
+      0,
+      14
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "TR87": {
+    "ticket": "solo/15",
+    "i": 14,
+    "from": "68de7de58630e7004974f485fd3082311611399dfe3e3d4e096a2b62d99d62c4",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 3
+    },
+    "perturb": {
+      "id": 4
+    },
+    "expectedSplit": false,
+    "a": [
+      36,
+      59
+    ],
+    "b": [
+      36,
+      48
+    ],
+    "witness": [
+      29,
+      52
+    ],
+    "contained": false,
+    "driveDelta": [
+      -7,
+      0
+    ],
+    "own": [
+      -7,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "TU93": {
+    "ticket": "solo/20",
+    "i": 19,
+    "from": "04d2c30f915423b24c3837eadaebe834162089ba4928b0248a625fc0c0d98a27",
+    "level": 1,
+    "score": 0,
+    "drive": {
+      "id": 4
+    },
+    "perturb": {
+      "id": 1
+    },
+    "expectedSplit": false,
+    "a": [
+      23,
+      16
+    ],
+    "b": [
+      21,
+      15
+    ],
+    "witness": [
+      30,
+      18
+    ],
+    "contained": false,
+    "driveDelta": [
+      6,
+      0
+    ],
+    "own": [
+      6,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "VC33": {
+    "ticket": "solo/7",
+    "i": 6,
+    "from": "a73b7b05c60b2aca2fc1378d8341d978777be21105108dcb4ce3998ae36a0de6",
+    "level": 2,
+    "score": 0,
+    "drive": {
+      "id": 6,
+      "data": {
+        "x": 1,
+        "y": 45
+      }
+    },
+    "perturb": {
+      "id": 6,
+      "data": {
+        "x": 1,
+        "y": 25
+      }
+    },
+    "expectedSplit": false,
+    "a": [
+      14,
+      52
+    ],
+    "b": [
+      12,
+      52
+    ],
+    "witness": [
+      0,
+      40
+    ],
+    "contained": false,
+    "driveDelta": [
+      4,
+      0
+    ],
+    "own": [
+      4,
+      0
+    ],
+    "perturbDelta": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "WA30": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "0fb72edc6c520e7fb533b14846da8aa6e9329a507afa4b2e9d088c69dd924ad7",
+    "level": 1,
+    "score": 2,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      32,
+      45
+    ],
+    "b": [
+      32,
+      44
+    ],
+    "witness": [
+      28,
+      28
+    ],
+    "contained": false,
+    "driveDelta": [
+      0,
+      -4
+    ],
+    "own": [
+      0,
+      -4
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  },
+  "WEAV": {
+    "ticket": "solo/2",
+    "i": 1,
+    "from": "3d72b244caee869de81dd2d1e76659c688e5be45fd80a4463c3ddca539f33e3e",
+    "level": 1,
+    "score": 3,
+    "drive": {
+      "id": 1
+    },
+    "perturb": {
+      "id": 2
+    },
+    "expectedSplit": false,
+    "a": [
+      24,
+      18
+    ],
+    "b": [
+      26,
+      20
+    ],
+    "witness": [
+      25,
+      14
+    ],
+    "contained": true,
+    "driveDelta": [
+      6,
+      0
+    ],
+    "own": [
+      6,
+      0
+    ],
+    "perturbDelta": [
+      null,
+      null
+    ]
+  }
+}
