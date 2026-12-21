@@ -126,3 +126,31 @@ test('All comparison arms cover exactly the same held-out observations', () => {
     assert.equal(gate.active, false);
   }
 });
+
+import { advance, induceAccumulator } from '../../../../../src/gsa/event-accumulation.mjs';
+test('Accumulator is fitted on paired changes alone and predicts reserved triples after restart', () => {
+  const saved = read('AN396-accumulator.json').results[0];
+  const sample = read('AN396-vector.json')
+    .results[0].arms.filter((a) => a.observed && a.x && a.next)
+    .map((r) => ({ events: [r.x, r.next], actual: r.observed }));
+  const [best] = induceAccumulator(sample);
+  assert.deepEqual(best, saved.winner);
+  assert.equal(advance(best, [[1, 1], null]), null);
+  const trial = read('AN396-triples.json').results[0];
+  assert.equal(trial.arms.length, 2 * saved.protocol.length);
+  const valid = trial.arms.filter((t) => t.comparable);
+  assert.equal(valid.length, 13);
+  for (const t of valid) {
+    assert.ok(saved.protocol.some((sequence) => String(sequence) === String(t.sequence)));
+    assert.deepEqual(advance(best, t.events), t.actual);
+  }
+});
+test('Unidentified displacement and contradictory histories remain unscored', () => {
+  const result = read('AN388.json').result[0];
+  assert.equal(result.survivors.length, 0);
+  assert.ok(result.arms.some((t) => !t.comparable));
+  const { stats } = read('AN390.json').results[0];
+  assert.equal(stats.reversals, 7);
+  assert.equal(stats.valid, 21);
+  assert.equal(read('AN396-counterexamples.json').results[0].summary.novelReturn, 1);
+});

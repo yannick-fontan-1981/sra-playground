@@ -1,22 +1,14 @@
+import { packet, measure } from './an396-measure.mjs';
 import { createGameDispatcher } from '../../../../../src/runtime/native-game-dispatcher.ts';
 import { loadLegacy } from './an-legacy.mjs';
 import { replays } from './an289-receipts.mjs';
 import { hash } from './an313-receipts.mjs';
 import { read, publish } from './an316-io.mjs';
-import { impulse, forecastEffect } from '../../../../../src/gsa/delayed-vector.mjs';
+import { forecastEffect } from '../../../../../src/gsa/delayed-vector.mjs';
 import { add } from '../../../../../src/gsa/observable-properties.mjs';
 import { equal } from '../../../../../src/gsa/learn-motion.mjs';
 import assert from 'node:assert/strict';
-import { MotionTree } from '../../../../../src/gsa/motion-tree.mjs';
-const movement = (before, after) => {
-  const tree = new MotionTree(before);
-  tree.forecast({ id: null });
-  tree.observe(after);
-  return [...tree.tracks.values()].filter((t) => t.step?.some(Boolean)).map((t) => t.step);
-};
 
-const measure = (a, b) => impulse(movement(a, b), hash(a) === hash(b));
-const packet = (b) => [b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds];
 const results = [];
 for await (const g of replays()) {
   for (const { code, refs, rivals, protocol, lag } of read('AN396-hypotheses.json').laws.filter(

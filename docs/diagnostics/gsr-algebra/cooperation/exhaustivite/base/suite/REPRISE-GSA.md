@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Plan AN349–396](../../../integration/AN349-396-PLAN.md)** · Invention de modèles explicatifs et arbre persistant entre univers. [Lancer AN349–360](../../../integration/AN349-396-PLAN.md#premier-lancement).
+**[Bilan AN349–396](../../../integration/AN396-RAPPORT.md)** · Loi cumulative conditionnelle sur SS11. Rappel inter-jeux non qualifié sur la nouvelle campagne. [Reprise](../../../integration/AN396-RAPPORT.md#reprise).
+
+**[Plan AN349–396](../../../integration/AN349-396-PLAN.md)** · Invention de modèles explicatifs et arbre persistant entre univers. [Bilan AN396](../../../integration/AN396-RAPPORT.md).
 
 **[Bilan AN316–348](../../../integration/AN348-RAPPORT.md)** · Sur 35 jeux réservés, la réorganisation locale ajoute 12 positions exactes mais en perd 11 sur les mouvements réels. Activation suspendue. [Suite](../../../integration/AN348-RAPPORT.md#suite).
 

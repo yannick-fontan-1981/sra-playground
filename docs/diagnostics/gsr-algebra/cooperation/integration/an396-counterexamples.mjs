@@ -1,10 +1,5 @@
-import { MotionTree } from '../../../../../src/gsa/motion-tree.mjs';
-const movement = (before, after) => {
-  const tree = new MotionTree(before);
-  tree.forecast({ id: null });
-  tree.observe(after);
-  return [...tree.tracks.values()].filter((t) => t.step?.some(Boolean)).map((t) => t.step);
-};
+import { packet, movement } from './an396-measure.mjs';
+
 import { createGameDispatcher } from '../../../../../src/runtime/native-game-dispatcher.ts';
 import { loadLegacy } from './an-legacy.mjs';
 import { replays } from './an289-receipts.mjs';
@@ -12,7 +7,7 @@ import { hash } from './an313-receipts.mjs';
 import { read, publish } from './an316-io.mjs';
 import { eventFacts, fitDelayed, predictDelayed } from '../../../../../src/gsa/delayed-model.mjs';
 import assert from 'node:assert/strict';
-const packet = (b) => [b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds];
+
 const { laws } = read('AN389.json');
 const results = [];
 for await (const g of replays()) {
