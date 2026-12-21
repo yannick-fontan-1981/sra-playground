@@ -2,6 +2,7 @@
 // The same site may have several functions. A null response leaves passive and
 // conditional roles open until a contrasting event at the same locus.
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
+import { investigation, Inquiries, assignment } from './world-trials.mjs';
 export const expectations = Object.freeze({
   manipulable: 'local',
   command: 'remote',
@@ -44,7 +45,9 @@ export function scoreRoles(history, controlled) {
   return disagreement + (1 - counts[0] / n) + (controlled ? 0.12 : 0);
 }
 export class RoleInquiry {
-  constructor(enabled, bank = new Map()) {
+  constructor(enabled, bank = new Map(), mode) {
+    this.policy = mode;
+    if (mode) this.inquiries = new Inquiries();
     this.enabled = enabled;
     this.bank = bank;
     this.sites = new Map();
@@ -97,7 +100,19 @@ export class RoleInquiry {
       const prior = possible.filter((k) => record[k] > 0).sort((a, b) => record[b] - record[a]);
       const predicted = prior.length && record[prior[0]] !== record[prior[1]] ? prior[0] : undefined;
       const score = scoreRoles(record, controlled) + (track?.responded ? 0.15 : 0);
-      return { family, specific, controlled, predicted, counts: { ...record }, score };
+      const candidate = { family, specific, controlled, predicted, counts: { ...record }, score };
+      if (this.inquiries) {
+        const roles = this.world.graph.nodes
+          .get(this.world.ids.get(e))
+          .properties.roles.filter((k) => possible.includes(expectations[k]));
+        const query = investigation(this.bank, family, this.previous, roles, peers);
+        candidate.query = query;
+        query.track = track?.responded ? 0.15 : 0;
+        if (this.policy !== 'ontology-shadow')
+          candidate.score =
+            query.pooled + query.track + (this.policy === 'ontology-active' ? query.bonus : 0);
+      }
+      return candidate;
     });
   }
   offer(b, fresh, prior, log) {
@@ -122,6 +137,15 @@ export class RoleInquiry {
     }
     const ranked = [...pool.values()].sort((a, b) => b.score - a.score || b.e.area - a.e.area);
     const best = ranked[0];
+    if (this.inquiries)
+      this.trace.ranking = ranked.map(({ c, e, h, score }) => ({
+        cmd: key(c),
+        family: h.family,
+        query: h.query,
+        score,
+        penalty: (this.history.get(h.family) ?? 0) * 0.32,
+        area: e.area,
+      }));
     if (!best) return;
     const retained = fresh.find((x) => key(x.c) === prior);
     if (retained) {
@@ -154,7 +178,7 @@ export class RoleInquiry {
       },
     };
   }
-  issue(e, cmd) {
+  issue(e, cmd, run) {
     this.subject = e;
     this.cmd = cmd;
     if (e) {
@@ -174,9 +198,29 @@ export class RoleInquiry {
       }
       this.used.add(cmd);
     }
+    if (this.inquiries) {
+      this.trace.ontology = this.inquiries.issue(this, e, cmd);
+      // Check a complete translated population, never a subset of a larger group.
+      if (run && this.links.length) {
+        const [a, z] = this.links[0];
+        const group = this.links.filter(
+          ([x, y]) => x.signature === a.signature && y.signature === z.signature,
+        );
+        const ids = this.world.ids;
+        const left = [...ids.keys()].filter((x) => x.signature === a.signature).map((x) => ids.get(x));
+        const right = [...ids.keys()].filter((x) => x.signature === z.signature).map((x) => ids.get(x));
+        const edges = group.map(([x, y]) => [ids.get(x), ids.get(y)]);
+        this.trace.ontology.mapping = assignment(run, left, right, edges);
+      }
+    }
     return this.trace;
   }
   review(b, next, effect, worldReturn) {
+    const r = this.response(b, next, effect, worldReturn);
+    if (this.inquiries) r.ontology = this.inquiries.review(this, r, next);
+    return r;
+  }
+  response(b, next, effect, worldReturn) {
     const r = {};
 
     this.previous = effect;
@@ -262,6 +306,7 @@ export class RoleInquiry {
     const family = this.trace.test.family;
     const record = seen(this.bank, family, empty);
     record[answer]++;
+    if (this.inquiries) seen(this.bank, 'all', empty)[answer]++;
     seen(this.bank, family + '#' + this.trace.prior, empty)[answer]++;
     this.history.set(family, (this.history.get(family) ?? 0) + 1);
     if (answer === 'quiet') {

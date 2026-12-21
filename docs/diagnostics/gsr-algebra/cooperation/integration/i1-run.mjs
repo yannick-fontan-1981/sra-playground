@@ -67,7 +67,7 @@ if (i2 && arm === 'plan-i2') {
     JSON.stringify(
       batches.flatMap((b) =>
         (process.env.GSA_A11 === '1'
-          ? process.env.GSA_NIGHT === '56'
+          ? process.env.GSA_NIGHT === '56' || /^228[a-z]?$/.test(process.env.GSA_NIGHT??'')
             ? ['active', 'observe', 'base', 'off']
             : process.env.GSA_AN === '1'
               ? ['active', 'observe', 'base']

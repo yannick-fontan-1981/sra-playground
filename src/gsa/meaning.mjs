@@ -222,7 +222,7 @@ export class Meaning {
     }
     if (j) t.forecast = this.rate(j, cmd);
     const item = this.view.fresh.find((x) => key(x.c) === cmd);
-    if (this.roles) t.roles = this.roles.issue(item?.e, cmd);
+    if (this.roles) t.roles = this.roles.issue(item?.e, cmd, run);
     if (this.world) t.world = this.world.issue(item?.e, cmd);
     if (item) {
       const context = b.o.frame_hash;

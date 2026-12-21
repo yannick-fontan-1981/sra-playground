@@ -5,6 +5,7 @@ import { recall, discriminate, refutation, valueOfProbe, compareForecasts, repea
 import { KnowledgeTree } from './knowledge-tree.mjs';
 import { RoleInquiry } from './role-inquiry.mjs';
 import { SemanticWorld } from './semantic-world.mjs';
+import { ontology } from './ontology.mjs';
 import { Meaning } from './meaning.mjs';
 import { ContactSearch } from './reachable.mjs';
 import { compile, Inquiry } from './investigation.mjs';
@@ -67,13 +68,20 @@ export function preference(run, options) {
 export class Expectations {
   constructor(mode, fold, semanticMemory, roleMemory) {
     this.mode = mode;
-    const roles = mode === 'roles-active' || mode === 'roles-shadow';
+    const policy = mode?.startsWith('ontology-') ? mode : undefined;
+    const roles = !!policy || mode === 'roles-active' || mode === 'roles-shadow';
     const semantic = roles || mode === 'world-active' || mode === 'world-shadow';
     if (semantic || mode === 'tree-local' || mode === 'tree-active') {
       this.meaning = new Meaning(fold, true);
       this.meaning.tree = new KnowledgeTree(fold, semantic || mode === 'tree-active');
-      if (semantic) this.meaning.world = new SemanticWorld(roles || mode === 'world-active', semanticMemory);
-      if (roles) this.meaning.roles = new RoleInquiry(mode === 'roles-active', roleMemory);
+      if (semantic)
+        this.meaning.world = new SemanticWorld(
+          roles || mode === 'world-active',
+          semanticMemory,
+          policy ? ontology : undefined,
+        );
+      if (roles)
+        this.meaning.roles = new RoleInquiry(!!policy || mode === 'roles-active', roleMemory, policy);
     }
     if (mode === 'meaning' || mode === 'transfer') this.meaning = new Meaning(fold, mode === 'transfer');
     if (this.meaning || mode === 'investigate' || mode === 'curious') {
