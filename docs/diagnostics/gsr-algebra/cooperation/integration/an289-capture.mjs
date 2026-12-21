@@ -1,0 +1,41 @@
+// Re-run the frozen commands, one dispatcher per game, without invoking a solver.
+import catalog from './catalog.json' with { type: 'json' };
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { mkdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+const [raw, folder, n = '3', resume] = process.argv.slice(2);
+if (!raw || !folder || !Number.isInteger(+n) || +n < 1 || +n > 16)
+  throw Error('expected unpacked receipts, output, [workers] [--resume]');
+mkdirSync(folder, { recursive: true });
+const queue = catalog
+  .map((g) => g.code)
+  .filter((code) => resume !== '--resume' || !existsSync(join(folder, code + '.gz')));
+const errors = [];
+await Promise.all(
+  Array.from({ length: +n }, async () => {
+    while (queue.length) {
+      const code = queue.shift();
+      try {
+        await promisify(execFile)(
+          process.execPath,
+          [
+            fileURLToPath(new URL('an-replay.mjs', import.meta.url)),
+            raw,
+            code,
+            'AN228c',
+            'active',
+            '--percepts=' + folder,
+          ],
+          { windowsHide: true },
+        );
+        console.log(code, 'ok', queue.length);
+      } catch (e) {
+        errors.push(code);
+        console.log(code, 'failed', e.message.slice(-1000));
+      }
+    }
+  }),
+);
+if (errors.length) throw Error('capture failed ' + errors.join(','));
