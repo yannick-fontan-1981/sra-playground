@@ -74,7 +74,6 @@ export class Roles {
   private layout?: string;
   private confirmed = new Set<string>();
   private visited = new Map<string, Set<string>>();
-  private evidence = 0;
   reset() {
     if (this.pose && this.confirmed.size === directions.length) {
       this.remembered.clear();
@@ -87,7 +86,6 @@ export class Roles {
     this.knowledge.clear();
     this.visited.clear();
     this.confirmed.clear();
-    this.evidence = 0;
   }
   predict(b: Board): Prediction | undefined {
     if (this.stopped || !directions.every((a) => b.o.available_action_refs.includes(a))) return;
@@ -139,7 +137,6 @@ export class Roles {
       command: { action_ref: proposed, data: {} },
       operations: ['C01', 'R03', 'S03', 'R02', 'S06', 'P03'],
       test: (next) => {
-        this.evidence++;
         const selected = axis === 0;
         const options = selected ? [0] : [...this.knowledge.get(proposed)!];
         const fits = options.flatMap((a) => {

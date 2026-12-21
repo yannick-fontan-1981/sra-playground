@@ -1,3 +1,5 @@
+import { permutations } from './permutations.ts';
+import { conditions } from './contingency.ts';
 import { Roles } from './roles.ts';
 import type {
   NativeObservation,
@@ -58,6 +60,8 @@ export function path<T>(
 
 export class Autonomous {
   private fallback: GsaPilot;
+  private cycles = permutations();
+  private conditional = conditions();
   private roles = new Roles();
   private twin = new TwinModel();
   private last?: { board: Board; p: Prediction };
@@ -72,6 +76,8 @@ export class Autonomous {
     this.fallback = new GsaPilot(fold);
   }
   boundary() {
+    this.cycles = permutations();
+    this.conditional = conditions();
     this.roles.reset();
     this.last = undefined;
     this.fallback = new GsaPilot(this.fold);
@@ -99,7 +105,11 @@ export class Autonomous {
       if (!Number.isSafeInteger(p.cost) || !Number.isFinite(p.support)) throw Error('Invalid forecast');
       choices.push(p);
     };
-    if (b.o.available_action_refs.includes('ACTION6')) await this.rules(b, offer);
+    if (b.o.available_action_refs.includes('ACTION6')) {
+      offer(this.conditional(b));
+      offer(this.cycles(b));
+      await this.rules(b, offer);
+    }
     offer(this.roles.predict(b));
     offer(this.twin.predict(b));
     const score = (p: Prediction) => {
