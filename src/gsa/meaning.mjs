@@ -72,6 +72,16 @@ export class Meaning {
       }
     const previous = prev?.effect ?? 'start';
     const rate = (j, cmd) => this.bank.rate(j, cmd, previous, by.get(cmd));
+    if (this.tree) {
+      this.echo = (j, cmd) => this.tree.read(j, by.get(cmd) ?? [], cmd, previous);
+      const questions = new Set(),
+        hits = new Set();
+      for (const job of jobs) {
+        questions.add(job.q.id);
+        if (job.commands.some((cmd) => this.echo(job, cmd))) hits.add(job.q.id);
+      }
+      this.trace.tree = { questions: questions.size, echoed: [...hits].sort() };
+    }
     this.by = by;
     this.rate = rate;
     const incoming = key(prior.command);
@@ -150,7 +160,22 @@ export class Meaning {
     if (!candidates.length) return;
     const own = candidates.toSorted((a, b) => b.local - a.local)[0],
       cross = candidates.toSorted((a, b) => b.score - a.score)[0];
-    const choice = this.transfer ? cross : own;
+    let choice = this.transfer ? cross : own;
+    if (this.tree) {
+      for (const x of candidates) {
+        const h = x.j && this.echo(x.j, x.cmd);
+        x.echo = h;
+        x.rank = x.score + (x.veto ? 0 : this.tree.rank(h));
+      }
+      const best = candidates.toSorted((a, b) => b.rank - a.rank)[0];
+      this.trace.tree.vote = {
+        prior: choice.cmd,
+        projected: best.cmd,
+        before: choice.echo,
+        after: best.echo,
+      };
+      if (this.tree.enabled) choice = best;
+    }
     this.trace.ballot = {
       candidates: candidates.length,
       local: own.cmd,
@@ -183,6 +208,15 @@ export class Meaning {
       matches.find((j) => j.q.id === 'C28') ??
       matches.find((j) => j.follow) ??
       matches[0];
+    if (this.tree) {
+      const unique = new Map();
+      for (const x of matches) {
+        const h = this.echo(x, cmd);
+        if (h && !unique.has(x.q.id)) unique.set(x.q.id, h);
+      }
+      t.tree.used = [...unique.values()];
+      this.echo = undefined;
+    }
     if (j) t.forecast = this.rate(j, cmd);
     const item = this.view.fresh.find((x) => key(x.c) === cmd);
     if (item) {
@@ -210,6 +244,7 @@ export class Meaning {
       item = this.pending;
     this.pending = undefined;
     const r = {};
+    this.tree?.review(t.tree.used, agenda.summary);
     if (effect !== 'credit') {
       const updated = new Set();
       let unknown = 0,

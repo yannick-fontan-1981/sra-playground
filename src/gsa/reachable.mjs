@@ -25,7 +25,7 @@ function bodies(parts) {
       out.push({ box: a.bbox, ink: a.color });
   return out;
 }
-export function field(rows, extended = false) {
+export function field(rows, extended = false, infer = false) {
   const parts = geometricComponents(rows);
   if (parts.length > 180) return;
   const worlds = [];
@@ -68,51 +68,63 @@ export function field(rows, extended = false) {
         continue;
       frames.set(at(point), point);
     }
-    if (frames.size !== 1) continue;
-    const [target] = frames.values(),
-      tiles = new Map(),
-      stations = [],
-      kinds = new Map();
-    for (let j = y % n; j + n <= rows.length; j += n)
-      for (let i = x % n; i + n <= rows[0].length; i += n) {
-        const point = [i, j],
-          id = at(point);
-        if (!inside(surface.bbox, [i, j, i + n - 1, j + n - 1])) continue;
-        const colors = patch(rows, point, n),
-          marks = colors.filter((c) => c !== floor);
-        const rim =
-          Math.abs(i - target[0]) + Math.abs(j - target[1]) === n &&
-          marks.length <= n &&
-          colors.every(
-            (c, k) =>
-              c === floor ||
-              (Math.abs(i + (k % n) - target[0] - (n - 1) / 2) <= (n + 1) / 2 &&
-                Math.abs(j + Math.floor(k / n) - target[1] - (n - 1) / 2) <= (n + 1) / 2),
-          );
-        if (!rim && id !== at(box) && id !== at(target) && marks.length) {
-          const mixed = new Set(marks).size >= 2;
-          const isolated =
-            marks.length > 1 &&
-            colors.every((v, i) => v === floor || (i % n > 0 && i % n < n - 1 && i >= n && i < n * (n - 1)));
-          if (marks.length >= n * n * 0.75 || (!mixed && !(extended && isolated)) || ink !== undefined)
-            continue;
-          kinds.set(id, mixed ? 'compound' : 'inset');
-          stations.push(point);
+    if (frames.size !== 1 && (!infer || frames.size > 5)) continue;
+    for (const target of frames.values()) {
+      const tiles = new Map(),
+        stations = [],
+        kinds = new Map();
+      for (let j = y % n; j + n <= rows.length; j += n)
+        for (let i = x % n; i + n <= rows[0].length; i += n) {
+          const point = [i, j],
+            id = at(point);
+          if (!inside(surface.bbox, [i, j, i + n - 1, j + n - 1])) continue;
+          const colors = patch(rows, point, n),
+            marks = colors.filter((c) => c !== floor);
+          const rim =
+            Math.abs(i - target[0]) + Math.abs(j - target[1]) === n &&
+            marks.length <= n &&
+            colors.every(
+              (c, k) =>
+                c === floor ||
+                (Math.abs(i + (k % n) - target[0] - (n - 1) / 2) <= (n + 1) / 2 &&
+                  Math.abs(j + Math.floor(k / n) - target[1] - (n - 1) / 2) <= (n + 1) / 2),
+            );
+          if (!rim && id !== at(box) && id !== at(target) && marks.length) {
+            const mixed = new Set(marks).size >= 2;
+            const isolated =
+              marks.length > 1 &&
+              colors.every(
+                (v, i) => v === floor || (i % n > 0 && i % n < n - 1 && i >= n && i < n * (n - 1)),
+              );
+            if (
+              (marks.length >= n * n * 0.75 && !(infer && frames.has(id) && mixed)) ||
+              (!mixed && !(extended && isolated)) ||
+              ink !== undefined
+            )
+              continue;
+            kinds.set(id, infer && frames.has(id) ? 'embedded' : mixed ? 'compound' : 'inset');
+            stations.push(point);
+          }
+          tiles.set(id, point);
         }
-        tiles.set(id, point);
-      }
-    if (stations.length > 5 || !tiles.has(at(target)) || !tiles.has(at(box))) continue;
-    worlds.push({
-      n,
-      tiles,
-      target,
-      stations,
-      kinds,
-      pos: [x, y],
-      body: patch(rows, box, n),
-      floor,
-      surface: surface.bbox,
-    });
+      if (stations.length > (infer ? 10 : 5) || !tiles.has(at(target)) || !tiles.has(at(box))) continue;
+      worlds.push({
+        n,
+        tiles,
+        target,
+        stations,
+        kinds,
+        pos: [x, y],
+        body: patch(rows, box, n),
+        floor,
+        surface: surface.bbox,
+        ...(infer ? { split: ink === undefined, infer } : {}),
+      });
+    }
+  }
+  if (infer && worlds.length > 1) {
+    const matching = worlds.filter((m) => m.split && gauge(m, rows));
+    if (matching.length === 1) return { ...matching[0], hypotheses: worlds.length };
   }
   return worlds.length === 1 ? worlds[0] : undefined;
 }
@@ -190,14 +202,18 @@ export function chains(m, b, blocked, run) {
     }
   }
   extend(m.pos, [], []);
+  const proofs = new Map();
   return options.filter((r) => {
     if (!r.station) return true;
     const via = r.trail;
-    return via.every(
-      (s, i) =>
-        run.rows('S01', { T1: [[at(m.pos), s]], T2: [[s, via[i + 1] ?? at(m.target)]], Garde: [[s]] })
-          .length > 0,
-    );
+    return via.every((s, i) => {
+      const from = m.infer && i ? via[i - 1] : at(m.pos),
+        to = via[i + 1] ?? at(m.target),
+        edge = [from, s, to].join('/');
+      if (!m.infer || !proofs.has(edge))
+        proofs.set(edge, run.rows('S01', { T1: [[from, s]], T2: [[s, to]], Garde: [[s]] }).length > 0);
+      return proofs.get(edge);
+    });
   });
 }
 // Compare the independent display with the destination. Shape and scale are
@@ -212,10 +228,15 @@ export function gauge(m, rows) {
   if (inner.length === 1) {
     const a = inner[0],
       remote = framed.filter(
-        (f) => !inside(m.surface, f.bbox) && f.color === a.color && f.mask.length === a.mask.length,
+        (f) =>
+          !inside(m.surface, f.bbox) && (m.infer || f.color === a.color) && f.mask.length === a.mask.length,
       );
     if (remote.length === 1)
-      return { actual: JSON.stringify(remote[0].mask), target: JSON.stringify(a.mask) };
+      return {
+        actual: JSON.stringify(remote[0].mask),
+        target: JSON.stringify(a.mask),
+        ...(m.infer ? { paint: remote[0].color, want: a.color, role: 'framed' } : {}),
+      };
   }
   const pixels = patch(rows, m.target, n),
     palette = [...new Set(pixels)].sort(
@@ -223,7 +244,11 @@ export function gauge(m, rows) {
     );
   if (palette.length !== 3) return;
   const anchors = parts.filter(
-    (p) => p.rectangular && p.area > 1 && width(p.bbox) === height(p.bbox) && inside(box, p.bbox),
+    (p) =>
+      p.rectangular &&
+      (p.area > 1 || (m.infer && p.color !== palette[0])) &&
+      width(p.bbox) === height(p.bbox) &&
+      inside(box, p.bbox),
   );
   if (anchors.length !== 1) return;
   const mark = anchors[0],
@@ -245,8 +270,39 @@ export function gauge(m, rows) {
     });
   const target = read(mark),
     actual = read(outside[0]);
-  if (!palette.slice(1).every((_, i) => actual.split(',').includes(String(i)))) return;
-  return { actual, target };
+  if (!palette.slice(1).every((_, i) => actual.split(',').includes(String(i)))) {
+    if (!m.infer || scale !== 1) return;
+    const other = outside[0],
+      origin = other.bbox.slice(0, 2),
+      size = width(other.bbox);
+    const swatch = patch(rows, origin, side * size);
+    if (swatch.length !== (side * size) ** 2) return;
+    const paints = [...new Set(swatch)].filter((c) => c !== mark.color);
+    if (paints.length !== 2) return;
+    const ground = rows[origin[1]]?.[origin[0] - 1];
+    if (!paints.includes(ground)) return;
+    const paint = paints.find((v) => v !== ground);
+    const want = palette.slice(1).find((x) => x !== mark.color);
+    const current = readCycleSymbol(rows, {
+      symbol: {
+        side,
+        palette: palette.slice(1).map((c) => (c === want ? paint : c)),
+        point: origin,
+        scale: size,
+      },
+    });
+    return { actual: current, target, paint, want, role: 'inlaid' };
+  }
+  return {
+    actual,
+    target,
+    ...(m.infer
+      ? {
+          paint: palette.slice(1).find((x) => x !== mark.color),
+          want: palette.slice(1).find((x) => x !== mark.color),
+        }
+      : {}),
+  };
 }
 function revisit(m, b, blocked, run) {
   if (!m.retry || at(m.retry) !== at(m.pos)) return;
@@ -274,12 +330,22 @@ function revisit(m, b, blocked, run) {
     };
   }
 }
+// A repeated isolated mark may replenish a finite resource. Test it as a
+// hypothesis by minimizing the longest unbroken span between such marks.
+export function gapRisk(route) {
+  const stops = route.trail.flatMap((site, i) =>
+    route.roles[i] === 'inset' ? [1 + route.steps.findIndex((step) => at(step.dest) === site)] : [],
+  );
+  const waypoints = [0, ...stops, route.steps.length];
+  return Math.max(...waypoints.slice(1).map((n, i) => n - waypoints[i]));
+}
 export class ContactSearch {
   blocked = new Set();
   turns = 0;
   offer(b, run, terms, bind) {
     if (!this.turns++ && cycleMoves.every(([a]) => b.o.available_action_refs.includes(a))) {
-      this.model = field(b.rows, this.extended);
+      this.model =
+        field(b.rows, this.extended) ?? (this.infer ? field(b.rows, this.extended, true) : undefined);
       if (this.model) this.model.tried = new Set();
     }
     const m = this.model;
@@ -291,20 +357,30 @@ export class ContactSearch {
     const early = this.turns <= Math.max(3, Math.ceil((this.turns + b.left - 1) / 4));
     const options = (this.extended ? chains : routes)(m, b, this.blocked, run);
     if (!this.curiosity) options.sort((a, b) => a.legs - b.legs);
-    const ordered = options.sort(
-      (a, b) =>
-        (early && this.curiosity
-          ? (this.extended
-              ? Number(b.roles.includes('compound')) - Number(a.roles.includes('compound')) ||
-                new Set(b.roles).size - new Set(a.roles).size
-              : 0) || b.legs - a.legs
-          : 0) ||
-        (this.extended && early && a.legs >= 3 && b.legs >= 3
-          ? Number(a.roles[0] === 'compound') - Number(b.roles[0] === 'compound')
-          : 0) ||
-        a.steps.length - b.steps.length,
-    );
-
+    const bridge = m.infer && early && new Set(m.kinds.values()).size >= 2 ? this.tree?.bridge() : undefined;
+    const score = (spread) => (a, b) =>
+      (early && this.curiosity
+        ? (this.extended
+            ? Number(b.roles.includes('compound')) - Number(a.roles.includes('compound')) ||
+              new Set(b.roles).size - new Set(a.roles).size
+            : 0) || b.legs - a.legs
+        : 0) ||
+      (this.extended && early && a.legs >= 3 && b.legs >= 3
+        ? Number(a.roles[0] === 'compound') - Number(b.roles[0] === 'compound')
+        : 0) ||
+      (spread ? gapRisk(a) - gapRisk(b) : 0) ||
+      a.steps.length - b.steps.length;
+    const direct = options.sort(score(false)),
+      prior = direct[0];
+    const projected = bridge ? direct.toSorted(score(true)) : direct;
+    const ordered = bridge && this.tree.enabled ? projected : direct;
+    const vote = bridge &&
+      prior && {
+        bridge,
+        prior: prior.trail,
+        projected: projected[0].trail,
+        span: [gapRisk(prior), gapRisk(projected[0])],
+      };
     const repeat = this.extended ? revisit(m, b, this.blocked, run) : undefined;
     if (repeat) ordered.push(repeat);
     const locked = this.remaining?.length
@@ -346,6 +422,7 @@ export class ContactSearch {
       ...(this.extended ? { trail: r.trail, roles: r.roles } : {}),
       early,
       legs: r.legs,
+      ...(m.infer ? { hypotheses: m.hypotheses ?? 1, vote, locked: !!(repeat || locked || this.lock) } : {}),
       alternatives: ordered.map((x) => [x.legs, x.steps.length]),
       cost: r.steps.length,
       ...(this.extended ? { cycle: this.states?.size ?? 0, repeat: !!repeat } : {}),
@@ -459,6 +536,18 @@ export class ContactSearch {
       const start = gauge(m, b.rows),
         end = gauge(m, next.rows);
       m.plan = this.remaining;
+      if (
+        this.infer &&
+        start &&
+        end &&
+        start.paint !== end.paint &&
+        end.want != null &&
+        end.paint !== end.want
+      ) {
+        this.inks ??= new Set();
+        this.inks.add(start.paint);
+        if (!this.inks.has(end.paint) && this.inks.size < 6) m.retry = dest;
+      }
       if (start && end && start.target === end.target && start.actual !== end.actual) {
         this.states ??= new Set();
         this.states.add(start.actual);
