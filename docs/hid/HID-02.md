@@ -5,13 +5,22 @@ Pour commencer, dire « Ouvre HID sur CAVA » ou « Reprends HID ». Codex exéc
 ## Conduite de l’échange
 
 1. **Montrer.** Ouvrir une seule décision vérifiée. Afficher le PNG natif agrandi et ses coordonnées, origine en haut à gauche. En mode libre, laisser Yannick parler avant d’afficher le geste. En mode guidé, partir d'une des 50 situations du pilote. On peut aussi suivre chacun des 927 gestes, depuis le premier si demandé.
-2. **Distinguer les sources.** Décrire brièvement les éléments visibles. Attribuer à GSA uniquement la commande, les attentes et les raisons effectivement consignées. Une stratégie, une action disponible ou une piste en attente ne suffisent pas à expliquer un choix. Si nécessaire, dire « raison non consignée ». Introduire les interprétations de Codex comme hypothèses. Ne pas lire les résultats, la suite des traces ni les notes de solution pour préparer la question.
+2. **Proposer avant de demander.** Séparer le visible, la trace GSA, la meilleure proposition de Codex et l’apport de la fiche oracle V5/V6. Une stratégie ou une piste en attente ne suffisent pas à expliquer un choix. Si nécessaire, dire « raison non consignée ». Suivre la procédure ci-dessous. En mode libre, attendre la première lecture de Yannick puis donner celle de Codex.
 3. **Écouter et s’arrêter.** « Est-ce tout ce que tu vois ? Que ferais-tu autrement, et à quoi t’attendrais-tu ? » Une réponse naturelle suffit. Accepter « rien à ajouter », « je ne sais pas », « passe », « montre le geste précédent » et « entoure cette zone ». Une mention ambiguë appelle une clarification courte. Une image intermédiaire ne crée pas une nouvelle décision.
 4. **Conserver les mots.** Écrire le message initial à l’identique dans le journal local. Relier, si utile, une région, une décision déjà consultée ou une correction. Une reformulation de Codex reste séparée. Demander confirmation seulement si elle change le sens, l’attente ou le test. Ne jamais attribuer à Yannick une déduction de Codex.
 5. **Préparer une épreuve.** Si une attente est exprimée, identifier ce qui devrait être observable et quand. Si un principe est proposé, préciser dans quelles conditions l’appliquer. Proposer un deuxième contexte et un contre-exemple, puis inviter Yannick à en proposer un autre. Conserver séparément les hypothèses rivales et ce qui les départagerait. Les candidats restent pour HID-03. Aucun texte n’agit sur le pilote.
 6. **Révéler sur demande.** Enregistrer la réponse ou la demande explicite de passer avant de montrer le retour. Comparer ce qui était attendu à ce que les pixels et la trace permettent de conclure. L’effet d’un autre geste reste inconnu sans rejeu distinct. Répondre « suite » ouvre la décision suivante. Revenir en arrière ne rétablit pas l’ignorance du résultat.
 
 Si le résultat a déjà été discuté ailleurs, consigner cette exposition et exclure la contribution des prévisions aveugles. Le journal mesure seulement l’exposition dans cette séance. CAVA est un contrôle pédagogique connu. Une réponse de l’enseignant n’établit ni une preuve physique ni une généralisation.
+
+## Une proposition à chaque décision
+
+1. Sur le plateau courant et le préfixe déjà public, enregistrer une `proposal` de Codex. Nommer le geste recommandé, son intérêt, l’effet attendu, l’hypothèse concurrente et l’observation qui ferait changer d’avis. Si deux gestes se valent, expliciter le critère de départage. Ne pas inventer de préférence du moteur.
+2. Chercher la fiche locale du jeu dans le fonds d’oracles V5/V6. Consulter avec `oracle` les passages de raisonnement utiles à la situation visible. Éviter les solutions niveau par niveau, les fichiers de commandes et les résultats futurs. Le lecteur limite la longueur de l’extrait, il ne garantit pas l’absence de révélations dans le texte. Une fiche commune ne vaut pas deux votes indépendants.
+3. Quand une fiche est consultée, consigner une nouvelle `proposal` liée à la première. Préciser ce que la fiche confirme, contredit ou laisse ouvert. Indiquer l’absence de fiche lorsqu’elle manque. Conserver la meilleure proposition de Codex même en l’absence d’oracle. Distinguer une possibilité d’action de la preuve de son effet. Ne jamais fournir le contenu de l’oracle au pilote.
+4. Dans le chat, donner la recommandation finale, l’apport de l’oracle et le critère de réfutation **avant** de solliciter l’avis humain. Si l’oracle et Codex divergent, rendre ce désaccord visible. Ne pas révéler le retour. L’avis de Yannick, une hypothèse de Codex, un texte d’oracle et une observation mesurée restent quatre sources distinctes.
+
+**Principe proposé par Yannick, à éprouver.** Quand plusieurs hypothèses restent compatibles, les conserver et choisir une intervention dont les résultats attendus diffèrent. Par exemple, si deux objets peuvent être le curseur, cliquer sur une destination commune et suivre chaque objet depuis son emplacement initial. Si le résultat est ambigu, différer l’attribution. Codex propose de privilégier à risque comparable une intervention qui fait aussi progresser la partie.
 
 ## Aide pour Codex
 
@@ -20,6 +29,7 @@ Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](
 Le lecteur prend une instruction JSON sur l’entrée standard UTF-8. Pour un PNG, rendre le module `sharp` accessible à Node (disponible dans le runtime Codex via `NODE_PATH`). La sortie SVG fonctionne sans dépendance. Utiliser un nom de fichier distinct pour chaque instant, afin de préserver les images du fil.
 
 ```powershell
+$env:HID_ORACLES = 'D:\dev\ARC-AGI\ARC-AGI-3-Yannick-Fontan\docs\oracles'
 '{"op":"show","id":"CAVA/2/4"}' | node scripts/hid/chat.mjs ../CAVA-L2-04.png
 '{"op":"resume"}' | node scripts/hid/chat.mjs ../reprise.svg
 node --test tests/hid/*.test.mjs
@@ -31,8 +41,10 @@ node --test tests/hid/*.test.mjs
 | `resume`, `history` | Revoir la décision en cours, ou consulter séparément les contributions liées. Le retour reste masqué à la reprise. |
 | `note`, `nothing`, `unsure`, `skip` | Fournir `id` et `text` exact. Ne pas inventer de réponse. Une abstention ne compte pas comme validation. |
 | `codex`, `correct`, `agree` | Ajouter une version avec son texte et l’identifiant `parent` de la contribution concernée. Une suggestion autonome de Codex peut rester sans parent. |
+| `proposal` | Envoyer `id`, `text`, `prediction`, `rival` et `test`. Après consultation, ajouter `contribution` et le numéro `parent` de la proposition initiale si disponible. |
+| `oracle` | Après la proposition initiale, envoyer `id`, `first` et `last` (lignes incluses, 20 maximum). Le chemin est dérivé du jeu courant. Le journal conserve fichier, empreinte et lignes, sans recopier le document. Réserver `alreadyConsulted:true` à la déclaration d’une consultation antérieure hors lecteur. |
 | `reveal`, `frame` | Fournir `id`. Pour une image intermédiaire, ajouter `frame` à partir de 1 après révélation. |
 
 Pour souligner une région sur le rendu, passer par exemple `"boxes":[[35,8,40,13]]`. Pour enregistrer une référence, utiliser `"zones":[{"id":"CAVA/2/4","side":"before","box":[35,8,40,13]}]` dans la note. Les coins sont inclus. Un point répète les mêmes coordonnées. Pour deux instants, ajouter `link` avec l’autre identifiant déjà consulté et une zone par instant. Conserver la description originale même si une région reste à préciser.
 
-Le lecteur contrôle l’intégrité des projections locales et la chronologie des réponses. Il n’isole pas les archives d’un opérateur disposant d’un accès au disque. Le retour est inaccessible par la commande de dialogue avant une intervention humaine. Toute consultation d’une décision ultérieure classe les précédentes du même parcours comme déjà exposées.
+Le lecteur contrôle l’intégrité des projections locales et la chronologie des réponses. Il n’isole pas les archives d’un opérateur disposant d’un accès au disque. Le retour est inaccessible par la commande de dialogue avant une intervention humaine. Toute consultation d’une décision ultérieure classe les précédentes du même parcours comme déjà exposées. Une liste `oracleContext` non vide signale une consultation préalable sur ce jeu, y compris après reprise. Exclure ces contributions des mesures sans aide même si le retour du geste est encore masqué.

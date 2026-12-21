@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
 
-export function openDialogue(root, journal) {
+export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
   const index = JSON.parse(readFileSync(join(root, 'verified.json')));
   assert.equal(index.source, source);
   assert.equal(index.receipt, receipt);
@@ -67,7 +67,28 @@ export function openDialogue(root, journal) {
       id = path[path.indexOf(current) + (op === 'next' ? 1 : -1)];
     }
     assert(ids.includes(id),'Décision absente ou hors parcours');
-    if (['note','codex','skip','correct','agree','unsure','nothing'].includes(op)) {
+    // Consulting a solution is a separate, explicit teaching event. Even later
+    // decisions in the same game cannot be labelled independent of that source.
+    const game = id.split('/')[0];
+    const consulted = events.filter(e=>e.type==='oracle' && e.id.split('/')[0]===game);
+    const assisted = consulted.length > 0;
+    if (op === 'oracle') {
+      assert(input.id === current && read.has(id), 'Lecture guidée requise');
+      assert(input.alreadyConsulted === true || events.some(e=>e.id===id && e.type==='proposal'),
+        'Consigner la proposition de Codex avant la consultation');
+      const file = game + '_description_raisonnement.md';
+      const path = oracles && join(oracles,game,file);
+      if (!path || !existsSync(path)) return {id,file,available:false};
+      const data = readFileSync(path);
+      const lines = data.toString('utf8').split(/\r?\n/);
+      const {first,last} = input;
+      assert(Number.isInteger(first) && Number.isInteger(last) && first>=1 &&
+        first<=last && last<=lines.length && last-first<20, 'Extrait de 1 à 20 lignes attendu');
+      const ref = {file,sha256:digest(data),first,last};
+      const seq = record(id,op,{author:'Oracle',...ref,alreadyConsulted:input.alreadyConsulted===true});
+      return {id,seq,...ref,available:true,excerpt:lines.slice(first-1,last).join('\n')};
+    }
+    if (['note','codex','proposal','skip','correct','agree','unsure','nothing'].includes(op)) {
       assert(input.id === current, 'Vérifier la décision avant d’annoter');
       assert(typeof text === 'string' && text.trim().length);
       assert(!link || seen.has(link), 'Instant non consulté');
@@ -80,11 +101,24 @@ export function openDialogue(root, journal) {
       }
       if (['correct','agree'].includes(op) || input.parent !== undefined)
         assert(events.some(e=>e.id===id && e.seq===input.parent && typeof e.text==='string'));
-      const seq = record(id, op, { author:op==='codex'?'Codex':'Yannick', text, link, zones,
-        parent:input.parent, timing:exposed.has(id)?'retrospective':'prospective' });
+      const proposal = op === 'proposal';
+      const extra = {};
+      if (proposal) {
+        assert(read.has(id), 'Lecture guidée requise');
+        for (const key of ['prediction','rival','test']) {
+          assert(typeof input[key]==='string' && input[key].trim(),key);
+          extra[key] = input[key];
+        }
+        if (assisted) assert(typeof input.contribution==='string' && input.contribution.trim(),
+          'Préciser l’apport ou la limite de l’oracle');
+        extra.contribution = input.contribution;
+      }
+      const seq = record(id, op, { author:op==='codex'||proposal?'Codex':'Yannick', text, link, zones,
+        parent:input.parent, timing:exposed.has(id)?'retrospective':'prospective',
+        oracleContext:consulted.map(e=>e.seq), ...extra });
       return {id,seq,exposed:exposed.has(id)};
     }
-    if (op === 'history') return events.filter(e=>e.id===id && e.text);
+    if (op === 'history') return events.filter(e=>e.id===id && (e.text || e.type==='oracle'));
     const before = packet(id,'before');
     if (op === 'reveal' || op === 'frame') {
       assert(input.id === current);

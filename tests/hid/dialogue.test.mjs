@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample } from '../../scripts/hid/episode.mjs';
@@ -19,6 +19,37 @@ function session(t, local = false) {
   }
   return {dir, start:()=>openDialogue(local?dir:root,join(dir,'notes.jsonl'))};
 }
+
+test('oracle consultation is explicit, source-bound and never substitutes for human feedback',{skip:!root},t=>{
+  const {dir}=session(t,true);
+  const file='CAVA_description_raisonnement.md';
+  const journal=join(dir,'oracle.jsonl');
+  const start=()=>openDialogue(dir,journal,dir);
+  const turn=start();
+  const proposal={op:'proposal',id,text:'Essayer le clic',prediction:'départ',rival:'sélection',test:'lire la source'};
+  const oracle={op:'oracle',id,first:2,last:2};
+  turn({op:'show',id,free:true});
+  assert.throws(()=>turn(proposal));
+  turn({op:'read'});
+  assert.throws(()=>turn(oracle),/Consigner/);
+  const original=turn(proposal);
+  assert.equal(turn(oracle).available,false);
+  writeFileSync(join(dir,'CAVA',file),'solution cachée\nindice\nréponse');
+  const ref=turn(oracle);
+  assert.equal(ref.excerpt,'indice');
+  assert.equal(ref.sha256.length,64);
+  assert.throws(()=>turn({...oracle,last:4}));
+  const resume=start();
+  assert.throws(()=>resume(proposal),/apport/);
+  resume({...proposal,parent:original.seq,contribution:'Indice compatible'});
+  const history=resume({op:'history'});
+  assert.deepEqual(history[0].oracleContext,[]);
+  assert.deepEqual(history.at(-1).oracleContext,[ref.seq]);
+  assert(!readFileSync(journal,'utf8').includes('solution cachée'));
+  assert.throws(()=>resume({op:'reveal',id}),/Attendre/);
+  const next=resume({op:'next'});
+  assert.throws(()=>resume({...proposal,id:next.id}),/apport/);
+});
 
 test('blind observation and graphic do not depend on the answer file',{skip:!root}, t=>{
   const {dir,start}=session(t,true);
