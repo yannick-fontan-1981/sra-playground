@@ -1,0 +1,112 @@
+// A chat turn can only project the current observation, or an explicitly unlocked return.
+import assert from 'node:assert/strict';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { digest, source, receipt } from './episode.mjs';
+
+export function openDialogue(root, journal) {
+  const index = JSON.parse(readFileSync(join(root, 'verified.json')));
+  assert.equal(index.source, source);
+  assert.equal(index.receipt, receipt);
+  const audit = JSON.parse(readFileSync('docs/hid/parity.json'));
+  const ids = Object.keys(index.projections);
+  const paths = new Map();
+  for (const g of audit.games) {
+    const path = g.levels.flatMap(l => Array.from({length:l.steps}, (_,i) => [g.code,l.level,i+1].join('/')));
+    assert.deepEqual(ids.filter(id => id.startsWith(g.code + '/')), path);
+    paths.set(g.code, path);
+  }
+  for (const test of audit.cases) {
+    assert.equal(index.projections[test.id].before, test.projection);
+    assert.equal(index.projections[test.id].after, test.returnProjection);
+  }
+  const events = existsSync(journal) ? readFileSync(journal,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
+  const exposed = new Set(), read = new Set(), seen = new Set(), revealed = new Set();
+  const pathOf = id => paths.get(id.split('/')[0]);
+  function apply(e) {
+    assert(e.source === source && e.before === index.projections[e.id].before);
+    if (e.type === 'show') {
+      const path = pathOf(e.id);
+      for (const prior of path.slice(0, path.indexOf(e.id))) exposed.add(prior);
+      seen.add(e.id);
+      if (!e.free) read.add(e.id);
+    }
+    if (e.type === 'reveal') {
+      exposed.add(e.id);
+      revealed.add(e.id);
+    }
+  }
+  events.forEach(apply);
+  function record(id, type, fields = {}) {
+    const e = { schema: 'HID-02/1', seq: events.length + 1, at: new Date().toISOString(),
+      source, receipt, id, before: index.projections[id].before, type,
+      priorExposure: exposed.has(id), priorReading: read.has(id), ...fields };
+    appendFileSync(journal, JSON.stringify(e) + '\n', { flush:true });
+    events.push(e);
+    apply(e);
+    return e.seq;
+  }
+  function packet(id, side) {
+    const [code] = id.split('/');
+    const offset = pathOf(id).indexOf(id);
+    const line = gunzipSync(readFileSync(join(root,code,side+'.jsonl.gz'))).toString().split('\n')[offset];
+    assert.equal(digest(line),index.projections[id][side], 'Projection altérée');
+    const data = JSON.parse(line);
+    assert.equal(data.id,id);
+    return data;
+  }
+  return function turn(input) {
+    const {op, text, link, zones = []} = input;
+    const current = events.at(-1)?.id;
+    let id = current;
+    if (op === 'show') id = input.id;
+    if (op === 'next' || op === 'previous') {
+      assert(current);
+      const path = pathOf(current);
+      id = path[path.indexOf(current) + (op === 'next' ? 1 : -1)];
+    }
+    assert(ids.includes(id),'Décision absente ou hors parcours');
+    if (['note','codex','skip','correct','agree','unsure','nothing'].includes(op)) {
+      assert(input.id === current, 'Vérifier la décision avant d’annoter');
+      assert(typeof text === 'string' && text.trim().length);
+      assert(!link || seen.has(link), 'Instant non consulté');
+      assert(Array.isArray(zones));
+      for (const z of zones) {
+        assert([id,link].includes(z.id) && seen.has(z.id));
+        assert(['before','after'].includes(z.side) && (z.side === 'before' || revealed.has(z.id)));
+        assert(Array.isArray(z.box) && z.box.length === 4 && z.box.every(n=>Number.isInteger(n) && n>=0 && n<64));
+        assert(z.box[0]<=z.box[2] && z.box[1]<=z.box[3]);
+      }
+      if (['correct','agree'].includes(op) || input.parent !== undefined)
+        assert(events.some(e=>e.id===id && e.seq===input.parent && typeof e.text==='string'));
+      const seq = record(id, op, { author:op==='codex'?'Codex':'Yannick', text, link, zones,
+        parent:input.parent, timing:exposed.has(id)?'retrospective':'prospective' });
+      return {id,seq,exposed:exposed.has(id)};
+    }
+    if (op === 'history') return events.filter(e=>e.id===id && e.text);
+    const before = packet(id,'before');
+    if (op === 'reveal' || op === 'frame') {
+      assert(input.id === current);
+      if (op === 'reveal') assert(events.some(e=>e.id===id && e.author==='Yannick'),
+        'Attendre la réponse ou enregistrer la demande explicite de passer');
+      else assert(revealed.has(id), 'Retour masqué');
+      const {frames, ...after} = packet(id,'after');
+      if (op === 'frame') {
+        const i = input.frame;
+        assert(Number.isInteger(i) && i>=1 && i<=frames.length);
+        record(id,op,{frame:i});
+        return {id, frame:frames[i-1], palette:after.palette, instant:i};
+      }
+      record(id,op,{after:index.projections[id].after});
+      return {id, before, after, frameCount:frames?.length ?? 0};
+    }
+    assert(['show','next','previous','resume','read'].includes(op));
+    const free = op === 'resume' ? !read.has(id) : op !== 'read' && input.free === true;
+    const priorReading = read.has(id);
+    record(id,'show',{free});
+    const {frame,palette,code,level,step} = before;
+    return {id,exposed:exposed.has(id),priorReading,free,
+      before:free ? {id,code,level,step,frame,palette} : before};
+  };
+}
