@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "scenes": {
+    "participation": {
+      "question": "Si je touche un autre élément semblable, va-t-il aussi changer et rendre la suite possible ?",
+      "cause": "action",
+      "relation": "changes",
+      "patient": "component",
+      "requires": [
+        "local",
+        "replicated",
+        "credit"
+      ],
+      "horizon": 1,
+      "then": "chercher un autre participant",
+      "otherwise": "suspendre cette généralisation"
+    },
+    "passage": {
+      "question": "La présence de cet objet maintient-elle une condition, ou suffit-il de passer ?",
+      "cause": "occupancy",
+      "relation": "indicates",
+      "patient": "display",
+      "requires": [
+        "arrival",
+        "contrast",
+        "departure"
+      ],
+      "horizon": 3,
+      "then": "conserver la présence si le témoin s’éteint",
+      "otherwise": "tester une visite mémorisée ou un décor"
+    },
+    "commande": {
+      "question": "Ce qui change ailleurs signale-t-il mon geste, ou simplement le passage du temps ?",
+      "cause": "action",
+      "relation": "indicates",
+      "patient": "display",
+      "requires": [
+        "contrast",
+        "replicated"
+      ],
+      "horizon": 3,
+      "then": "prévoir le changement avant de recommencer",
+      "otherwise": "garder l'hypothèse d'une évolution indépendante"
+    },
+    "impasse": {
+      "question": "En refaisant le même choix, est-ce que je reviens au même point ?",
+      "cause": "action",
+      "relation": "returns",
+      "patient": "state",
+      "requires": [
+        "return",
+        "replicated"
+      ],
+      "horizon": 1,
+      "then": "essayer une autre branche dont l’effet est plausible",
+      "otherwise": "réviser la transition attendue"
+    },
+    "détour": {
+      "question": "Ces marques sont-elles des étapes à valider avant la destination ?",
+      "cause": "occupancy",
+      "relation": "enables",
+      "patient": "goal",
+      "requires": [
+        "movement",
+        "destination",
+        "landmarks",
+        "returnPath"
+      ],
+      "horizon": 1,
+      "then": "rejoindre les étapes manquantes puis la destination",
+      "otherwise": "renoncer à la route si la loi de déplacement ou la disparition est démentie"
+    }
+  },
+  "links": [
+    [
+      "action",
+      "déplace",
+      "actor"
+    ],
+    [
+      "actor",
+      "occupe",
+      "site"
+    ],
+    [
+      "site",
+      "porte",
+      "landmark"
+    ],
+    [
+      "landmark",
+      "laisse une trace après",
+      "departure"
+    ],
+    [
+      "departure",
+      "rend observable",
+      "display"
+    ],
+    [
+      "display",
+      "renseigne sur",
+      "condition"
+    ],
+    [
+      "condition",
+      "peut permettre",
+      "goal"
+    ],
+    [
+      "action",
+      "peut ramener à",
+      "state"
+    ]
+  ],
+  "competition": {
+    "consumed": "le passage suffit à effacer la marque",
+    "restored": "une présence continue ou une autre condition peut être nécessaire",
+    "unknown": "le témoin n’est pas lisible"
+  }
+}

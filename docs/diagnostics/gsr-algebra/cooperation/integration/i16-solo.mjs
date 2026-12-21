@@ -26,28 +26,39 @@ export async function solo(code, board, game, target, budgets, limit) {
           systematic || ['96b', '96c'].includes(process.env.GSA_NIGHT),
           systematic || process.env.I1_ARM === 'active',
           systematic || process.env.GSA_NIGHT === '96c',
-          ontology
+          process.env.GSA_NIGHT === '228c'
             ? {
-                base: 'roles-active',
-                observe: 'ontology-shadow',
+                base: 'ontology-active',
+                observe: 'model-shadow',
                 off: 'ontology-pooled',
-                active: 'ontology-active',
+                active: 'model-active',
               }[process.env.I1_ARM]
-            : roles
-              ? { base: 'world-active', observe: 'roles-shadow', active: 'roles-active' }[process.env.I1_ARM]
-              : semantic
-                ? { base: 'tree-active', observe: 'world-shadow', active: 'world-active' }[process.env.I1_ARM]
-                : tree
-                  ? { base: 'transfer', observe: 'tree-local', active: 'tree-active' }[process.env.I1_ARM]
-                  : meaning
-                    ? { base: 'curious', observe: 'meaning', active: 'transfer' }[process.env.I1_ARM]
-                    : inquiry
-                      ? { base: 'pressure', observe: 'investigate', active: 'curious' }[process.env.I1_ARM]
-                      : systematic && process.env.I1_ARM !== 'base'
-                        ? process.env.I1_ARM === 'observe'
-                          ? 'first'
-                          : 'pressure'
-                        : undefined,
+            : ontology
+              ? {
+                  base: 'roles-active',
+                  observe: 'ontology-shadow',
+                  off: 'ontology-pooled',
+                  active: 'ontology-active',
+                }[process.env.I1_ARM]
+              : roles
+                ? { base: 'world-active', observe: 'roles-shadow', active: 'roles-active' }[
+                    process.env.I1_ARM
+                  ]
+                : semantic
+                  ? { base: 'tree-active', observe: 'world-shadow', active: 'world-active' }[
+                      process.env.I1_ARM
+                    ]
+                  : tree
+                    ? { base: 'transfer', observe: 'tree-local', active: 'tree-active' }[process.env.I1_ARM]
+                    : meaning
+                      ? { base: 'curious', observe: 'meaning', active: 'transfer' }[process.env.I1_ARM]
+                      : inquiry
+                        ? { base: 'pressure', observe: 'investigate', active: 'curious' }[process.env.I1_ARM]
+                        : systematic && process.env.I1_ARM !== 'base'
+                          ? process.env.I1_ARM === 'observe'
+                            ? 'first'
+                            : 'pressure'
+                          : undefined,
           Number(process.env.GSA_FOLD),
         )
       : undefined;

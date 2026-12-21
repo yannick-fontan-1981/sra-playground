@@ -6,6 +6,7 @@ import { KnowledgeTree } from './knowledge-tree.mjs';
 import { RoleInquiry } from './role-inquiry.mjs';
 import { SemanticWorld } from './semantic-world.mjs';
 import { ontology } from './ontology.mjs';
+import { Purpose } from './purpose.mjs';
 import { Meaning } from './meaning.mjs';
 import { ContactSearch } from './reachable.mjs';
 import { compile, Inquiry } from './investigation.mjs';
@@ -68,6 +69,10 @@ export function preference(run, options) {
 export class Expectations {
   constructor(mode, fold, semanticMemory, roleMemory) {
     this.mode = mode;
+    if (mode === 'model-shadow' || mode === 'model-active') {
+      this.purpose = new Purpose(mode === 'model-active', roleMemory);
+      mode = mode === 'model-active' ? 'ontology-pooled' : 'ontology-active';
+    }
     const policy = mode?.startsWith('ontology-') ? mode : undefined;
     const roles = !!policy || mode === 'roles-active' || mode === 'roles-shadow';
     const semantic = roles || mode === 'world-active' || mode === 'world-shadow';
@@ -250,13 +255,25 @@ export class Expectations {
       !['prepare', 'match'].includes(ordinary.kind);
     this.inquiry?.begin(jobs, b, visual, bindings, this.log, ordinary.p, run);
     const contrast = this.inquiry?.suggest(b, p, run, free && !reach);
+    const visit =
+      this.purpose?.active &&
+      !reach &&
+      !contrast?.continuation &&
+      (free ||
+        p.rule === 'induced-probe' ||
+        (p.rule === 'offset' &&
+          this.purpose.visit.scene &&
+          (this.purpose.visit.pending || this.purpose.visit.confirmed))) &&
+      !['match', 'prepare'].includes(ordinary.kind) &&
+      b.o.available_action_refs.includes('ACTION6') &&
+      this.purpose.visit.propose(b);
     const role = this.meaning?.propose(
       b,
       run,
       jobs,
       p,
       this.log,
-      free && !reach && !contrast?.continuation,
+      free && !visit && !reach && !contrast?.continuation,
       contrast,
     );
     const proposal = free ? (reach ?? role ?? contrast) : undefined;
@@ -269,6 +286,7 @@ export class Expectations {
         }
       : ordinary;
     if (
+      !visit &&
       this.meaning?.roles &&
       free &&
       !proposal &&
@@ -279,6 +297,32 @@ export class Expectations {
     ) {
       const trial = this.meaning.roles.offer(b, this.meaning.view.fresh, choice.id, this.log);
       if (trial) choice = { ...trial, ids: questions(trial.id), kind: 'discriminate' };
+    }
+    if (visit) {
+      const id = key(visit.command);
+      choice = {
+        id,
+        kind: 'model',
+        ids: questions(id),
+        visit: visit.trace,
+        p: {
+          command: visit.command,
+          rule: 'verify-visit',
+          operations: ['H01', 'R02'],
+          cost: visit.trace.distance,
+          support: visit.trace.observed,
+        },
+      };
+    }
+    const model = this.purpose?.choose(b, choice, this.meaning.world);
+    if (model?.trace.active) {
+      const id = key(model.command);
+      choice = {
+        id,
+        kind: 'model',
+        ids: questions(id),
+        p: { command: model.command, rule: 'test-world-model', operations: ['P01'], cost: 1, support: 1 },
+      };
     }
     const selected = choice.p;
     const id = choice.id;
@@ -311,6 +355,7 @@ export class Expectations {
           )[0];
     const probe = question ? triggers.get(question).get(id) : undefined;
     const trace = {
+      ...(this.purpose ? { model: this.purpose.issue(b, choice, this.meaning.world, model) } : {}),
       informative: !!informative,
       stale,
       checked: patterns.length,
@@ -381,6 +426,7 @@ export class Expectations {
       if (this.meaning)
         result.meaning = this.meaning.review(h.board, next, outcome, check, result.experiments, physical);
       result.calls = [...(result.calls ?? []), ...check.receipt().calls];
+      if (this.purpose) result.model = this.purpose.review(h.board, next, outcome, result.meaning.roles);
       delete h.board;
       delete h.route;
     }
