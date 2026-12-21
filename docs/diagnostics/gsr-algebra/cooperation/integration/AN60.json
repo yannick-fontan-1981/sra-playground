@@ -1,0 +1,677 @@
+{
+  "source": "f62bebe9c931fb30ff82a462c62ad128645c3d82",
+  "summary": {
+    "stops": 83,
+    "teacherWon": 80,
+    "noChange": 2,
+    "someChange": 81,
+    "sameStateGap": 79,
+    "actions": 3304
+  },
+  "levels": [
+    {
+      "key": "AR25/1",
+      "actions": 22,
+      "changes": 21,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_reflected_placement"
+    },
+    {
+      "key": "BP35/1",
+      "actions": 21,
+      "changes": 21,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_removable_support"
+    },
+    {
+      "key": "CN04/1",
+      "actions": 23,
+      "changes": 21,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_port_pairing"
+    },
+    {
+      "key": "DC22/1",
+      "actions": 27,
+      "changes": 16,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_remote_support_route"
+    },
+    {
+      "key": "FT09/1",
+      "actions": 9,
+      "changes": 0,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_reconcile_observed_fields"
+    },
+    {
+      "key": "KA59/1",
+      "actions": 20,
+      "changes": 18,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_translate_coupled_pieces"
+    },
+    {
+      "key": "LF52/1",
+      "actions": 13,
+      "changes": 13,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_compose_visible_reductions"
+    },
+    {
+      "key": "LS20/1",
+      "actions": 20,
+      "changes": 20,
+      "teacherWon": true,
+      "firstComparableDivergence": 5,
+      "teacherAtDivergence": "sic_framed_contact"
+    },
+    {
+      "key": "R11L/1",
+      "actions": 8,
+      "changes": 8,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_linked_motion"
+    },
+    {
+      "key": "RE86/1",
+      "actions": 32,
+      "changes": 32,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_verify_marker_placement"
+    },
+    {
+      "key": "S5I5/1",
+      "actions": 18,
+      "changes": 18,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_gauge_effect"
+    },
+    {
+      "key": "SK48/1",
+      "actions": 24,
+      "changes": 16,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_verify_contact_order"
+    },
+    {
+      "key": "SP80/1",
+      "actions": 13,
+      "changes": 13,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_verify_branch_alignment"
+    },
+    {
+      "key": "SU15/1",
+      "actions": 12,
+      "changes": 7,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_measured_point_access"
+    },
+    {
+      "key": "TN36/1",
+      "actions": 13,
+      "changes": 13,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_program_configuration"
+    },
+    {
+      "key": "TR87/1",
+      "actions": 32,
+      "changes": 32,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_framed_contact"
+    },
+    {
+      "key": "TU93/1",
+      "actions": 36,
+      "changes": 36,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_verify_connected_route"
+    },
+    {
+      "key": "VC33/3",
+      "actions": 28,
+      "changes": 24,
+      "teacherWon": true,
+      "firstComparableDivergence": null,
+      "teacherAtDivergence": null
+    },
+    {
+      "key": "CLRS/1",
+      "actions": 13,
+      "changes": 2,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_layered_fit"
+    },
+    {
+      "key": "SWCH/1",
+      "actions": 30,
+      "changes": 30,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_frame_contact"
+    },
+    {
+      "key": "STCK/1",
+      "actions": 8,
+      "changes": 1,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_marked_collection"
+    },
+    {
+      "key": "SEQN/1",
+      "actions": 80,
+      "changes": 80,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "MIND/1",
+      "actions": 13,
+      "changes": 5,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_ordered_feedback"
+    },
+    {
+      "key": "MEMO/1",
+      "actions": 15,
+      "changes": 11,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_occurrence_from_feedback"
+    },
+    {
+      "key": "CONN/1",
+      "actions": 80,
+      "changes": 3,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "GORI/1",
+      "actions": 7,
+      "changes": 7,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_animation_contact"
+    },
+    {
+      "key": "KEYD/1",
+      "actions": 41,
+      "changes": 41,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_inventory_transfer"
+    },
+    {
+      "key": "FOGW/1",
+      "actions": 23,
+      "changes": 23,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_reception_access"
+    },
+    {
+      "key": "LIFE/1",
+      "actions": 80,
+      "changes": 36,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_material_assembly"
+    },
+    {
+      "key": "VALV/1",
+      "actions": 15,
+      "changes": 5,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_field_isolation"
+    },
+    {
+      "key": "SIGN/1",
+      "actions": 20,
+      "changes": 17,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_marked_lattice"
+    },
+    {
+      "key": "CASC/1",
+      "actions": 11,
+      "changes": 10,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_gated_cascade"
+    },
+    {
+      "key": "CRAF/1",
+      "actions": 80,
+      "changes": 8,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_follow_and_verify_visible_instruction"
+    },
+    {
+      "key": "ESCT/1",
+      "actions": 21,
+      "changes": 21,
+      "teacherWon": true,
+      "firstComparableDivergence": 4,
+      "teacherAtDivergence": "sic_outline_service"
+    },
+    {
+      "key": "FITE/3",
+      "actions": 7,
+      "changes": 2,
+      "teacherWon": true,
+      "firstComparableDivergence": null,
+      "teacherAtDivergence": null
+    },
+    {
+      "key": "GARE/1",
+      "actions": 80,
+      "changes": 19,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_framed_reception"
+    },
+    {
+      "key": "COLM/1",
+      "actions": 22,
+      "changes": 20,
+      "teacherWon": true,
+      "firstComparableDivergence": 3,
+      "teacherAtDivergence": "sic_queued_placement"
+    },
+    {
+      "key": "FUIT/1",
+      "actions": 58,
+      "changes": 31,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_reactive_motion"
+    },
+    {
+      "key": "ETAG/1",
+      "actions": 80,
+      "changes": 80,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_switched_surface"
+    },
+    {
+      "key": "TICT/2",
+      "actions": 80,
+      "changes": 10,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_prepare_line_from_observed_responses"
+    },
+    {
+      "key": "GLOB/1",
+      "actions": 80,
+      "changes": 5,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_program_origin"
+    },
+    {
+      "key": "KATA/1",
+      "actions": 13,
+      "changes": 10,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_preview_placement"
+    },
+    {
+      "key": "HOLE/1",
+      "actions": 10,
+      "changes": 6,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_legend_recolor"
+    },
+    {
+      "key": "GRAV/1",
+      "actions": 16,
+      "changes": 13,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "VOIS/1",
+      "actions": 19,
+      "changes": 9,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_reference_placement"
+    },
+    {
+      "key": "POLA/1",
+      "actions": 7,
+      "changes": 5,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_align_opposing_faces"
+    },
+    {
+      "key": "ELAS/1",
+      "actions": 7,
+      "changes": 3,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_compose_measured_supports"
+    },
+    {
+      "key": "ISOS/1",
+      "actions": 8,
+      "changes": 0,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_facet_growth"
+    },
+    {
+      "key": "SELE/1",
+      "actions": 80,
+      "changes": 21,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "REWI/3",
+      "actions": 80,
+      "changes": 17,
+      "teacherWon": true,
+      "firstComparableDivergence": 3,
+      "teacherAtDivergence": "sic_follow_stable_reference"
+    },
+    {
+      "key": "LKEY/1",
+      "actions": 13,
+      "changes": 3,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_profile_transfer"
+    },
+    {
+      "key": "GMAP/1",
+      "actions": 10,
+      "changes": 10,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_chart_route"
+    },
+    {
+      "key": "CGWL/1",
+      "actions": 20,
+      "changes": 18,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_carry_to_frame"
+    },
+    {
+      "key": "WEAV/1",
+      "actions": 33,
+      "changes": 8,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_crossing_rows"
+    },
+    {
+      "key": "GRIL/1",
+      "actions": 10,
+      "changes": 9,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_catalogue_comparison"
+    },
+    {
+      "key": "DICO/1",
+      "actions": 80,
+      "changes": 42,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_subset_experiment"
+    },
+    {
+      "key": "KLOT/1",
+      "actions": 19,
+      "changes": 19,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_move_masked_pieces"
+    },
+    {
+      "key": "UPST/1",
+      "actions": 36,
+      "changes": 13,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "THER/2",
+      "actions": 80,
+      "changes": 64,
+      "teacherWon": true,
+      "firstComparableDivergence": null,
+      "teacherAtDivergence": null
+    },
+    {
+      "key": "GIGO/1",
+      "actions": 11,
+      "changes": 4,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_nested_passage"
+    },
+    {
+      "key": "CATL/1",
+      "actions": 13,
+      "changes": 2,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_labeled_sequence"
+    },
+    {
+      "key": "PRTL/1",
+      "actions": 11,
+      "changes": 9,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_link_openings"
+    },
+    {
+      "key": "MOTO/1",
+      "actions": 80,
+      "changes": 43,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_arrange_turn_posts"
+    },
+    {
+      "key": "ONDE/3",
+      "actions": 80,
+      "changes": 32,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_periodic_profile_alignment"
+    },
+    {
+      "key": "SNAR/1",
+      "actions": 21,
+      "changes": 21,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_navigate_revealed_grid"
+    },
+    {
+      "key": "TRCP/1",
+      "actions": 80,
+      "changes": 36,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "SPOR/1",
+      "actions": 23,
+      "changes": 20,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "CWSE/1",
+      "actions": 80,
+      "changes": 15,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_directional_reception"
+    },
+    {
+      "key": "CAVA/2",
+      "actions": 17,
+      "changes": 5,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_test_prepared_effects"
+    },
+    {
+      "key": "SMLP/1",
+      "actions": 8,
+      "changes": 1,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_verify_shared_arrival_configuration"
+    },
+    {
+      "key": "DAME/1",
+      "actions": 12,
+      "changes": 9,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_capture_route"
+    },
+    {
+      "key": "HPDL/1",
+      "actions": 80,
+      "changes": 25,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_window_coverage"
+    },
+    {
+      "key": "CATR/1",
+      "actions": 80,
+      "changes": 4,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "RECR/1",
+      "actions": 80,
+      "changes": 5,
+      "teacherWon": true,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_ordered_replenishment"
+    },
+    {
+      "key": "RSWP/1",
+      "actions": 8,
+      "changes": 4,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_verify_matching_panel_configuration"
+    },
+    {
+      "key": "SS01/1",
+      "actions": 44,
+      "changes": 17,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_test_prepared_effects"
+    },
+    {
+      "key": "SS19/1",
+      "actions": 80,
+      "changes": 12,
+      "teacherWon": false,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_observed_actor_composition"
+    },
+    {
+      "key": "DIM6/4",
+      "actions": 80,
+      "changes": 20,
+      "teacherWon": false,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_cursor_role_memory"
+    },
+    {
+      "key": "DIM4/1",
+      "actions": 80,
+      "changes": 18,
+      "teacherWon": false,
+      "firstComparableDivergence": 2,
+      "teacherAtDivergence": "sic_public_input_exploration"
+    },
+    {
+      "key": "HDL3/1",
+      "actions": 80,
+      "changes": 20,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_observed_actor_composition"
+    },
+    {
+      "key": "HDL2/3",
+      "actions": 80,
+      "changes": 12,
+      "teacherWon": true,
+      "firstComparableDivergence": null,
+      "teacherAtDivergence": null
+    },
+    {
+      "key": "HDLE/1",
+      "actions": 240,
+      "changes": 82,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_observed_actor_composition"
+    },
+    {
+      "key": "PRSM/1",
+      "actions": 80,
+      "changes": 17,
+      "teacherWon": true,
+      "firstComparableDivergence": 1,
+      "teacherAtDivergence": "sic_measure_and_match"
+    }
+  ]
+}
