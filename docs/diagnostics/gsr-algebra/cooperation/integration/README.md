@@ -1,6 +1,6 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Plan AN397–432](AN397-432-PLAN.md)** · Découvrir les conditions d’application des modèles et sélectionner les analogies inter-jeux. [Lancer AN397–405](AN397-432-PLAN.md#premier-lancement).
+**[Bilan AN397–432](AN432-RAPPORT.md)** · 137 jeux, trois prévisions nettes gagnées et un mouvement perdu sur le panel réservé. Activation suspendue. [Reprise AN433](AN432-RAPPORT.md#reprise).
 
 **[Bilan AN349–396](AN396-RAPPORT.md)** · Loi cumulative conditionnelle sur SS11. Rappel inter-jeux non qualifié sur la nouvelle campagne. [Reprise](AN396-RAPPORT.md#reprise).
 
