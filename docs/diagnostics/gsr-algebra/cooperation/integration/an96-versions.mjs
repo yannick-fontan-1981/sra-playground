@@ -1,4 +1,10 @@
 const runs = {
+  AN120b: {
+    sha: '3cfa94038b80d2a48055cd5c262324bc8fa7b703',
+    run: '50805047280',
+    matched: true,
+    baseline: 'AN96c',
+  },
   AN120: {
     sha: '55c1c1746cb9c27df9795154052f48fbce91e10b',
     run: '50804269360',

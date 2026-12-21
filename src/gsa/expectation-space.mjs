@@ -50,7 +50,8 @@ export function observeSpace(b, p, prev, run, terms, bind, add) {
   const available = new Set(b.inputs.map(key));
 
   const known = prev?.visual.parts ?? [];
-  const moves = [];
+  const moves = [],
+    direct = new Set();
   for (const a of parts) {
     const here = token(...a.point);
     terms.push(
@@ -87,6 +88,9 @@ export function observeSpace(b, p, prev, run, terms, bind, add) {
         !prev.visual.clicks.includes(key(click(a.point)))
       ) {
         const c = key(click(a.point));
+        // A changed location is an invitation, not evidence that the click
+        // controlled this object. Record the pre-action contact separately.
+        if (touched(from, prev.visual.point)) direct.add(c);
         bind(c, c);
         terms.push(
           ['nouvelAccès', a.id],
@@ -248,5 +252,9 @@ export function observeSpace(b, p, prev, run, terms, bind, add) {
     const target = 'site/' + token(a.x + dx, a.y + dy);
     terms.push(['vise', a.id, target], ['ressourceDélimitée', target]);
   }
-  return { parts, point: pos, clicks: [...available].filter((c) => c.startsWith('ACTION6:')) };
+  return { parts, direct, point: pos, clicks: [...available].filter((c) => c.startsWith('ACTION6:')) };
+}
+
+export function touched(part, [x, y]) {
+  return JSON.parse(part.shape).some(([dx, dy]) => part.x + dx === x && part.y + dy === y);
 }

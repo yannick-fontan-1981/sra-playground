@@ -136,3 +136,25 @@ test('separate connected masks with the same bounding corner remain distinct und
   assert.equal(new Set(moved.parts.map((x) => x.id)).size, 2);
   assert(run.receipt().calls.includes('AA06'));
 });
+
+import { touched } from '../../../../../src/gsa/expectation-space.mjs';
+test('a bounding box is not proof of contact with the moving mask', () => {
+  for (const [x, y] of [
+    [0, 0],
+    [5, 11],
+    [13, 2],
+  ]) {
+    const part = {
+      x,
+      y,
+      shape: JSON.stringify([
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ]),
+    };
+    assert(touched(part, [x + 1, y]));
+    assert(!touched(part, [x, y]));
+    assert(!touched(part, [x - 1, y]));
+  }
+});

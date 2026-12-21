@@ -166,7 +166,10 @@ export class Expectations {
         // of a new clickable control. Preserve successful action modalities.
         if (
           input.action_ref === 'ACTION6' &&
-          (!prev.visual.point || p.command.action_ref !== 'ACTION6' || this.motorRoutine)
+          (!prev.visual.point ||
+            p.command.action_ref !== 'ACTION6' ||
+            this.motorRoutine ||
+            !visual.direct.has(candidate))
         )
           continue;
         add(
