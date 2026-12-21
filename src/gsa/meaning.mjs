@@ -29,6 +29,7 @@ export class Meaning {
   }
   survey(b) {
     this.tick++;
+    this.world?.observe(b);
     const parts = b.o.entities,
       inputs = b.inputs.filter((c) => c.action_ref === 'ACTION6');
     const fresh = [],
@@ -176,6 +177,7 @@ export class Meaning {
       };
       if (this.tree.enabled) choice = best;
     }
+    if (this.world) choice = this.world.rank(candidates, choice);
     this.trace.ballot = {
       candidates: candidates.length,
       local: own.cmd,
@@ -219,6 +221,7 @@ export class Meaning {
     }
     if (j) t.forecast = this.rate(j, cmd);
     const item = this.view.fresh.find((x) => key(x.c) === cmd);
+    if (this.world) t.world = this.world.issue(item?.e, cmd);
     if (item) {
       const context = b.o.frame_hash;
       const roles = run.rows('A04', {
@@ -239,11 +242,12 @@ export class Meaning {
     this.by = this.view = this.rate = undefined;
     return t;
   }
-  review(b, next, effect, run, agenda) {
+  review(b, next, effect, run, agenda, physical) {
     const t = this.trace,
       item = this.pending;
     this.pending = undefined;
     const r = {};
+    if (this.world) r.world = this.world.review(b, next, effect, physical);
     this.tree?.review(t.tree.used, agenda.summary);
     if (effect !== 'credit') {
       const updated = new Set();

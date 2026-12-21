@@ -25,6 +25,7 @@ export function replicatedControls(run, history, mixed = true) {
 import { Expectations } from './expectations.mjs';
 export function controller(active, protect = true, rank = true, mixed = true, mode, fold) {
   let focus;
+  const semanticMemory = new Map();
   let stream,
     evidence,
     trial,
@@ -45,7 +46,7 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
     forecast;
   return {
     boundary() {
-      focus = mode ? new Expectations(mode, fold) : undefined;
+      focus = mode ? new Expectations(mode, fold, semanticMemory) : undefined;
       if (active) {
         stream = observationStream();
         evidence = evidenceRouter();

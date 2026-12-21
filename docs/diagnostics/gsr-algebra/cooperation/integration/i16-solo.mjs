@@ -11,7 +11,8 @@ import {
 } from '../../../../../src/logos-engine/v6-native-observer.ts';
 
 export async function solo(code, board, game, target, budgets, limit) {
-  const tree = /^192[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
+  const semantic = /^204[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
+  const tree = semantic || /^192[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
   const meaning = tree || /^168[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
   const inquiry = meaning || /^144[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
   const systematic = inquiry || ['120', '120b', '120c'].includes(process.env.GSA_NIGHT);
@@ -23,17 +24,19 @@ export async function solo(code, board, game, target, budgets, limit) {
           systematic || ['96b', '96c'].includes(process.env.GSA_NIGHT),
           systematic || process.env.I1_ARM === 'active',
           systematic || process.env.GSA_NIGHT === '96c',
-          tree
-            ? { base: 'transfer', observe: 'tree-local', active: 'tree-active' }[process.env.I1_ARM]
-            : meaning
-              ? { base: 'curious', observe: 'meaning', active: 'transfer' }[process.env.I1_ARM]
-              : inquiry
-                ? { base: 'pressure', observe: 'investigate', active: 'curious' }[process.env.I1_ARM]
-                : systematic && process.env.I1_ARM !== 'base'
-                  ? process.env.I1_ARM === 'observe'
-                    ? 'first'
-                    : 'pressure'
-                  : undefined,
+          semantic
+            ? { base: 'tree-active', observe: 'world-shadow', active: 'world-active' }[process.env.I1_ARM]
+            : tree
+              ? { base: 'transfer', observe: 'tree-local', active: 'tree-active' }[process.env.I1_ARM]
+              : meaning
+                ? { base: 'curious', observe: 'meaning', active: 'transfer' }[process.env.I1_ARM]
+                : inquiry
+                  ? { base: 'pressure', observe: 'investigate', active: 'curious' }[process.env.I1_ARM]
+                  : systematic && process.env.I1_ARM !== 'base'
+                    ? process.env.I1_ARM === 'observe'
+                      ? 'first'
+                      : 'pressure'
+                    : undefined,
           Number(process.env.GSA_FOLD),
         )
       : undefined;

@@ -1,0 +1,147 @@
+// Domain vocabulary, installed before the first observation. Roles are contextual,
+// not immutable classes of pixels. A complete match still only licenses a question.
+export const parents = Object.freeze({
+  component: 'entity',
+  population: 'entity',
+  station: 'entity',
+  site: 'entity',
+  display: 'entity',
+  equalCount: 'correspondence',
+  translation: 'correspondence',
+  twin: 'correspondence',
+  enclosure: 'inclusion',
+  contrast: 'distinction',
+  stationTarget: 'dependence',
+  stationDisplay: 'dependence',
+  correspondence: 'relation',
+  inclusion: 'relation',
+  distinction: 'relation',
+  dependence: 'relation',
+  counterpart: 'role',
+  member: 'role',
+  marker: 'role',
+  container: 'role',
+  exception: 'role',
+  instrument: 'role',
+  indicator: 'role',
+  destination: 'role',
+  participant: 'role',
+  relation: 'concept',
+  entity: 'concept',
+  role: 'concept',
+  event: 'concept',
+  outcome: 'concept',
+  activation: 'event',
+  occupancy: 'event',
+  transformation: 'event',
+  satisfaction: 'outcome',
+});
+export function isA(type, ancestor) {
+  for (let t = type; t; t = parents[t]) if (t === ancestor) return true;
+  return false;
+}
+// One link may participate in several models. The right-hand side is never
+// asserted as a percept. "alternative" is retained even after a single success.
+export const schemas = Object.freeze({
+  equalCount: {
+    from: 'population',
+    to: 'population',
+    roles: ['participant', 'destination'],
+    expects: 'occupancy',
+    alternative: 'independent sets',
+    missing: 'assignment',
+  },
+  translation: {
+    from: 'component',
+    to: 'component',
+    roles: ['participant', 'counterpart'],
+    expects: 'activation',
+    alternative: 'repeated decoration',
+  },
+  twin: {
+    from: 'component',
+    to: 'component',
+    roles: ['member', 'counterpart'],
+    expects: 'activation',
+    alternative: 'independent copies',
+  },
+  enclosure: {
+    from: 'component',
+    to: 'component',
+    roles: ['marker', 'container'],
+    expects: 'transformation',
+    alternative: 'static border',
+  },
+  contrast: {
+    from: 'component',
+    to: 'population',
+    roles: ['exception', 'member'],
+    expects: 'transformation',
+    alternative: 'unrelated color',
+  },
+  stationTarget: {
+    from: 'station',
+    to: 'site',
+    roles: ['instrument', 'destination'],
+    expects: 'satisfaction',
+    alternative: 'optional waypoint',
+    missing: 'mediator',
+  },
+  stationDisplay: {
+    from: 'station',
+    to: 'display',
+    roles: ['instrument', 'indicator'],
+    expects: 'transformation',
+    alternative: 'independent display',
+  },
+});
+for (const s of Object.values(schemas)) {
+  Object.freeze(s.roles);
+  Object.freeze(s);
+}
+export class WorldGraph {
+  constructor(frame, tick) {
+    this.frame = frame;
+    this.tick = tick;
+    this.nodes = new Map();
+    this.edges = [];
+    this.index = new Map();
+    this.models = [];
+  }
+  node(id, type, properties = {}) {
+    if (!isA(type, 'concept') || this.nodes.has(id)) throw Error('Invalid world node ' + id);
+    this.nodes.set(id, { type, properties });
+    return id;
+  }
+  link(subject, relation, object, source = 'observation') {
+    if (!this.nodes.has(subject) || !this.nodes.has(object)) throw Error('Dangling relation');
+    const edge = { subject, relation, object, source };
+    this.edges.push(edge);
+    if (!this.index.has(subject)) this.index.set(subject, []);
+    this.index.get(subject).push(edge);
+    return edge;
+  }
+  echo(edge, proof = [], missing) {
+    const s = schemas[edge.relation];
+    if (!s) return;
+    if (!isA(this.nodes.get(edge.subject).type, s.from) || !isA(this.nodes.get(edge.object).type, s.to))
+      throw Error('Bad role domains');
+    const hypothesis = {
+      schema: edge.relation,
+      bindings: { [s.roles[0]]: edge.subject, [s.roles[1]]: edge.object },
+      expects: s.expects,
+      alternative: s.alternative,
+      missing: missing ?? s.missing,
+      evidence: [edge, ...proof],
+      tick: this.tick,
+      frame: this.frame,
+      status: 'open',
+    };
+    // Reify an expected event separately from the observed relation.
+    const event = this.node('expected/' + this.models.length, s.expects, { hypothesis });
+    for (const [role, id] of Object.entries(hypothesis.bindings)) this.link(event, role, id, 'expectation');
+    hypothesis.event = event;
+    this.models.push(hypothesis);
+    return hypothesis;
+  }
+}

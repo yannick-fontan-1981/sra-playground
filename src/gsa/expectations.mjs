@@ -3,6 +3,7 @@ import patterns from '../sic/coherence-patterns.json' with { type: 'json' };
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 import { recall, discriminate, refutation, valueOfProbe, compareForecasts, repeated } from './attention.mjs';
 import { KnowledgeTree } from './knowledge-tree.mjs';
+import { SemanticWorld } from './semantic-world.mjs';
 import { Meaning } from './meaning.mjs';
 import { ContactSearch } from './reachable.mjs';
 import { compile, Inquiry } from './investigation.mjs';
@@ -63,11 +64,13 @@ export function preference(run, options) {
 }
 
 export class Expectations {
-  constructor(mode, fold) {
+  constructor(mode, fold, semanticMemory) {
     this.mode = mode;
-    if (mode === 'tree-local' || mode === 'tree-active') {
+    const semantic = mode === 'world-active' || mode === 'world-shadow';
+    if (semantic || mode === 'tree-local' || mode === 'tree-active') {
       this.meaning = new Meaning(fold, true);
-      this.meaning.tree = new KnowledgeTree(fold, mode === 'tree-active');
+      this.meaning.tree = new KnowledgeTree(fold, semantic || mode === 'tree-active');
+      if (semantic) this.meaning.world = new SemanticWorld(mode === 'world-active', semanticMemory);
     }
     if (mode === 'meaning' || mode === 'transfer') this.meaning = new Meaning(fold, mode === 'transfer');
     if (this.meaning || mode === 'investigate' || mode === 'curious') {
@@ -160,6 +163,7 @@ export class Expectations {
     this.meaning?.survey(b);
     const jobs = this.inquiry ? [] : undefined;
     const reach = this.search?.offer(b, run, terms, bind);
+    this.meaning?.world?.route(b, this.search, reach);
     const facts = terms.map((terms) => ({ terms, source }));
     const { triggers, fired, deficit, covered } = activate(run, source, facts, bindings, jobs);
     const open = new Map();
@@ -352,7 +356,7 @@ export class Expectations {
       )
         this.inquiry.next = { command: peer, id: 'C20', source: after, before: h.source, first: outcome };
       if (this.meaning)
-        result.meaning = this.meaning.review(h.board, next, outcome, check, result.experiments);
+        result.meaning = this.meaning.review(h.board, next, outcome, check, result.experiments, physical);
       result.calls = [...(result.calls ?? []), ...check.receipt().calls];
       delete h.board;
       delete h.route;
