@@ -114,3 +114,49 @@ test('two-step contrast only on attested intermediate state, never on credit', (
     assert.equal(!!x.suggest(b, { command }, session(), true), ok);
   }
 });
+
+test('first contact, remote effect and entry to the goal remain distinct events', () => {
+  for (const args of [[], [5, 9, 6, true], [6, 8, 10, false]]) {
+    const b = scene(...args),
+      s = new ContactSearch();
+    s.curiosity = true;
+    const seen = [];
+    for (let n = 0; n < 7; n++) {
+      const p = s.offer(b, session(), [], () => {});
+      assert(p);
+      const { n: size, pos, body } = s.model;
+      const rows = b.rows.map((x) => [...x]);
+      const dest = p.dest;
+      for (let y = 0; y < size; y++)
+        for (let x = 0; x < size; x++) {
+          rows[pos[1] + y][pos[0] + x] = args[1] ?? 0;
+          rows[dest[1] + y][dest[0] + x] = body[y * size + x];
+        }
+      const after = { ...b, rows };
+      seen.push(s.observe(b, after, p, 'change', true, session()));
+      if (seen.at(-1) === 'moved' && seen.length <= 3) assert.equal(s.model.tried.size, 0);
+      b.rows = rows;
+      b.left--;
+    }
+    assert.deepEqual(seen, ['moved', 'moved', 'arrival', 'moved', 'moved', 'moved', 'arrival']);
+    assert.equal(s.model.tried.size, 1);
+  }
+});
+test('passive return is not an issued wait command', () => {
+  const x = new Inquiry(),
+    b = { inputs: [], o: { frame_hash: 'a' }, left: 2 };
+  const j = compile(
+    {
+      id: 'C12',
+      probe: ['attendreDepuis', 'a', 'one'],
+      forecasts: [['phase', 'b']],
+      evidence: [{ terms: ['succession', 'a', 'b', 'one', 'past'] }],
+    },
+    new Map(),
+  );
+  x.begin([j], b, { parts: [] }, new Map(), [], {}, session());
+  assert.equal(x.issue('go', 'waiting')[0].state, 'missing-control');
+  const r = x.review({ o: { frame_hash: 'b' } }, 'change', session());
+  assert.equal(r.passive.C12.support, 1);
+  assert.deepEqual(r.summary, {});
+});

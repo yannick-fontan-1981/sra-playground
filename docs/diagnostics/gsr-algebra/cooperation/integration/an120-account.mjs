@@ -1,7 +1,9 @@
 import patterns from '../../../../../src/sic/coherence-patterns.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 
-export function account() {
+import { investigationLedger } from './an144-account.mjs';
+export function account(investigating = false) {
+  const ledger = investigating ? investigationLedger() : undefined;
   const rows = Object.fromEntries(
     patterns.map(({ id, si, essai, attente }) => [
       id,
@@ -44,12 +46,14 @@ export function account() {
   function accept({ code, arm, level, v, result }) {
     const a = v.library.agenda;
     if (arm === 'base') {
-      assert(!a);
+      if (ledger) assert(a && !a.plan && v.command === a.best);
+      else assert(!a);
       return;
     }
     assert.equal(a.checked, patterns.length);
     assert.equal(v.library.calls.filter((id) => id === 'P01').length, 1);
-    assert.equal(v.command, arm === 'active' ? a.best : a.first);
+    if (ledger) ledger.check(arm, code + '/' + level, v, result);
+    else assert.equal(v.command, arm === 'active' ? a.best : a.first);
     assert.deepEqual(result.validation.agenda.issued, a.issued);
     assert.equal(result.validation.agenda.credit, result.outcome === 'credit');
     equalSets(a.fired, [...a.covered, ...a.deficit]);
@@ -60,15 +64,21 @@ export function account() {
     if (!traces.has(k)) traces.set(k, []);
     const path = traces.get(k);
     if (arm === 'observe') {
-      path.push({ a, source: v.source });
+      path.push({ a, source: v.source, command: v.command });
       return;
     }
     const row = (levels[k] ??= { n: 0, waiting: [], same: true, trigger: 0, choice: 0, replaced: 0 });
     const reference = path[row.n];
     if (row.same && reference && v.source === reference.source) {
-      for (const field of ['prior', 'fired', 'covered', 'deficit', 'first', 'best', 'candidates'])
-        assert.deepEqual(a[field], reference.a[field], 'divergent generators on common prefix ' + k);
-      if (a.first !== a.best) row.same = false;
+      if (ledger) {
+        if (v.command !== reference.command) {
+          total.priorityChanges++;
+          row.same = false;
+        }
+      } else
+        for (const field of ['prior', 'fired', 'covered', 'deficit', 'first', 'best', 'candidates'])
+          assert.deepEqual(a[field], reference.a[field], 'divergent generators on common prefix ' + k);
+      if (!ledger && a.first !== a.best) row.same = false;
     } else row.same = false;
     equalSets(
       a.retired,
@@ -111,7 +121,7 @@ export function account() {
       row.replaced++;
       g.replaced++;
     }
-    if (a.first !== v.command) total.priorityChanges++;
+    if (!ledger && a.first !== v.command) total.priorityChanges++;
     for (const id of a.fired) {
       rows[id].trigger++;
       rows[id].games.add(code);
@@ -138,10 +148,10 @@ export function account() {
   }
   function finish(n) {
     assert.equal(n, total.examined);
-    const coverage = Object.values(rows).map((x) => ({ ...x, games: x.games.size }));
+    const coverage = Object.values(rows).map((x) => ({ ...x, ...ledger?.rows[x.id], games: x.games.size }));
     const panel = Object.entries(games).map(([code, x]) => ({ code, ...x, types: [...x.types].sort() }));
     assert.equal(panel.length, 137);
-    return { total, coverage, panel, perLevel: levels };
+    return { total, coverage, panel, perLevel: levels, ...(ledger ? { investigations: ledger } : {}) };
   }
   return { accept, finish };
 }

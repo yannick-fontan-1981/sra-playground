@@ -11,7 +11,8 @@ import patterns from '../../../../../src/sic/coherence-patterns.json' with { typ
 const [folder, archive, out, phase = 'AN96'] = process.argv.slice(2);
 const { matched, sha, baseline = 'AN56' } = version(phase);
 const prior = (await import('./' + baseline + '.json', { with: { type: 'json' } })).default;
-const expectations = baseline === 'AN96c' ? account() : undefined;
+const investigating = baseline === 'AN120c';
+const expectations = investigating || baseline === 'AN96c' ? account(investigating) : undefined;
 const protocols = new Map();
 for (const dir of [archive, folder]) {
   const files = readdirSync(dir, { recursive: true }).filter((f) =>
@@ -223,7 +224,8 @@ for (const [i, { code, levels: target }] of catalog.entries()) {
       localDifference = compare(c, b);
     if (difference && !firstDifference) firstDifference = { level, ...difference };
     if (localDifference) {
-      if (expectations) assert(records[localDifference.step - 1].before.includes('P07'));
+      if (investigating) assert(records[localDifference.step - 1].before.includes('P01'));
+      else if (expectations) assert(records[localDifference.step - 1].before.includes('P07'));
       else if (matched)
         assert(records[localDifference.step - 1].before.includes('E5-14'), 'difference outside ranking');
       localDifference.before = [...new Set(records[localDifference.step - 1].before)];

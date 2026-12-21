@@ -1,0 +1,139 @@
+{
+  "source": "d07e0d2ab8a41ae72965c2fc9624b626ab66f791",
+  "receipts": [
+    {
+      "code": "GIGO",
+      "level": 1,
+      "ticket": "solo/7",
+      "rule": "C18",
+      "from": "3b5f35e27c9683fb46ec4d044c14136f5c067c98f3d988ecd43ab2223ebc8526",
+      "expected": "18c845122b8298dc369029ce243a9938c73937b2df3846d2ca5b28d4a556e7f0",
+      "other": "7d35020212730b64d899e98759d376d03a693c3334944e5df0657d8f80ad113b",
+      "factual": {
+        "id": 4
+      },
+      "control": {
+        "type": "action",
+        "actionId": 6,
+        "data": {
+          "x": 49,
+          "y": 26
+        }
+      },
+      "result": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "opposed": null
+        },
+        {
+          "a": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "opposed": null
+        }
+      ]
+    },
+    {
+      "code": "HOLE",
+      "level": 1,
+      "ticket": "solo/2",
+      "rule": "C25",
+      "from": "61fe9d70de9b5e261abb409aaf855b48ed0a7d82560c29e40832257d63d8c5d4",
+      "expected": "7041868d45c198d6e8ce95f529e5b1dd8443cf927552d6bf2c3679d57a9c95ce",
+      "other": "f3533175e812523caf2c6ff13c3f0955224d070636933ca1245b61cd0f8195b6",
+      "factual": {
+        "id": 6,
+        "data": {
+          "x": 18,
+          "y": 14
+        }
+      },
+      "control": {
+        "type": "action",
+        "actionId": 6,
+        "data": {
+          "x": 2,
+          "y": 58
+        }
+      },
+      "result": {
+        "initial": 9,
+        "alternative": 8,
+        "selection": [
+          9,
+          8
+        ],
+        "credit": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "code": "REGN",
+      "level": 5,
+      "ticket": "solo/42",
+      "rule": "C12",
+      "from": "c0ca61b3d655eba2789bbb5bd47e345357d3586295e9c76ddcb6eaed26e0190a",
+      "expected": "61037f323fd178591015cda1fc55b5b065ba6175b3bb67ab3790f71b2cd5b04f",
+      "other": "5988615a09416a0f602767a1446241922deb62bdd492974dd58dd5a5ea70f41a",
+      "factual": {
+        "id": 4
+      },
+      "control": {
+        "type": "action",
+        "actionId": 3
+      },
+      "result": {
+        "phase": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "code": "SK48",
+      "level": 1,
+      "ticket": "solo/3",
+      "rule": "C18",
+      "from": "f5a236c92345f30b96edf4ac3cf49f5f374da2b6f709f5e3c174950f5d88456d",
+      "expected": "97ba4d54517408b097a415ab2f2d8c5b4cada7d069ef9ac7e01599c29b0a305f",
+      "other": "6a0360ff70fbc1f18810e1c019dde6adf28069633fe3c3cad2a089d3efc9ddbf",
+      "factual": {
+        "id": 1
+      },
+      "control": {
+        "type": "action",
+        "actionId": 6,
+        "data": {
+          "x": 13,
+          "y": 22
+        }
+      },
+      "result": [
+        {
+          "a": null,
+          "z": null,
+          "opposed": null
+        },
+        {
+          "a": null,
+          "z": null,
+          "opposed": null
+        }
+      ]
+    }
+  ]
+}

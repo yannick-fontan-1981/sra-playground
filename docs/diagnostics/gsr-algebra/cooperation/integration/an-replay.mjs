@@ -72,7 +72,8 @@ const hash = (b) =>
   createHash('sha256')
     .update(JSON.stringify([b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds]))
     .digest('hex');
-for (const arm of arms.length ? arms : ['observe', 'active']) {
+const variants = arms.filter((x) => x !== '--investigate');
+for (const arm of variants.length ? variants : ['observe', 'active']) {
   const file = files.find((f) => f.split(/[\\/]/).pop() === code + '.' + arm + '.json');
   const { events, r } = read(
     resolve(dir, file.slice(0, -5)),
@@ -85,14 +86,53 @@ for (const arm of arms.length ? arms : ['observe', 'active']) {
   );
   let b = await game({ type: 'load', code, level: 1 }),
     actions = 0;
-  let audit = false;
+  let audit = false,
+    pilot;
+  const prefix = [],
+    tested = new Set();
+  const diagnostic = process.argv.includes('--investigate');
   for (const [type, s, ticket, owner, from, to, credit] of events) {
+    if (type === 'pilot') pilot = s;
     if (type === 'pilot') audit = actions === 0 && s.strategy === 'trial-push-test';
 
     if (type === 'level') assert.equal(hash(b), ticket);
     if (type !== 'effect') continue;
     assert.equal(ticket, 'solo/' + ++actions);
     assert.equal(hash(b), from);
+    if (diagnostic) {
+      const { probe } = await import('./an144-probe.mjs');
+      for (const q of pilot.library.agenda.plan) {
+        if (tested.has(q.id) || !['C12', 'C18', 'C25'].includes(q.id)) continue;
+        const experiment = await probe(q, b, s);
+        if (!experiment) continue;
+        const expected = await game({ type: 'action', actionId: s.id, data: s.data });
+        assert.equal(hash(expected), to);
+        const reset = async () => {
+          let state = await game({ type: 'load', code, level: 1 });
+          for (const x of prefix) state = await game({ type: 'action', actionId: x.id, data: x.data });
+          assert.equal(hash(state), from);
+        };
+        await reset();
+        const other = await game(experiment.input);
+        console.log(
+          JSON.stringify({
+            code,
+            level: b.level,
+            ticket,
+            rule: q.id,
+            from,
+            expected: to,
+            other: hash(other),
+            factual: s,
+            control: experiment.input,
+            result: await experiment.compare(expected, other),
+          }),
+        );
+        tested.add(q.id);
+        await reset();
+      }
+      prefix.push(s);
+    }
     b = await game({ type: 'action', actionId: s.id, data: s.data });
     assert.equal(hash(b), to);
     assert.equal(b.levelsCompleted, credit);
