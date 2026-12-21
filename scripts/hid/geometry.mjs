@@ -1,6 +1,7 @@
 import { geometricComponents } from '../../src/logos-engine/v6-native-observer.ts';
 import { landingGraph, landingEvidence } from '../../src/gsa/landing-hypotheses.mjs';
 import { digest } from './episode.mjs';
+import { collectionGraph, predictCollection } from '../../src/gsa/collection-condition.mjs';
 import { projectLandings, assessRedistribution, forecastRecord, resourceScenario } from '../../src/gsa/landing-simulation.mjs';
 
 const point = ({bbox:[l,t,r,b]}) => [Math.ceil((l+r)/2),Math.ceil((t+b)/2)];
@@ -42,7 +43,7 @@ export function geometry(rows,tick) {
 }
 
 // Only project a board with an unambiguous anchor and an inset goal candidate.
-export function projection(rows,tick) {
+export function projection(rows,tick,required=[]) {
   const candidates=geometry(rows,tick);
   if (!candidates.length) return;
   const {anchor,offset,size}=candidates[0];
@@ -53,7 +54,48 @@ export function projection(rows,tick) {
   const goals=peers.filter(p=>p!==actor && inset(p,parts));
   if (goals.length!==1) return;
   const sites=peers.filter(p=>p.rectangular && p.color===actor.color).map(point);
-  return projectLandings({anchor,goal:point(goals[0]),sites,lit:candidates.map(h=>h.site),offset});
+  return projectLandings({anchor,goal:point(goals[0]),sites,lit:candidates.map(h=>h.site),offset,required});
+}
+
+// Only the opening observation and, when disclosed, the prior goal are read.
+// Repeated compact shapes centered on a tile are distinct from hollow gauges
+// outside the play area. A solid bar is neither an object nor an empty slot.
+export function collectionQuestion(board,previous) {
+  const {frame:rows,step}=board;
+  if (step!==1) return;
+  const layout=projection(rows,step);
+  if (!layout) return;
+  const {anchor,goal}=layout;
+  const ink=rows[goal[1]][goal[0]];
+  const parts=geometricComponents(rows);
+  const actor=parts.find(p=>samePoint(point(p),anchor));
+  const tiles=parts.filter(p=>extent(p)===extent(actor));
+  const inField=([x,y])=>x>=Math.min(...tiles.map(p=>p.bbox[0])) && x<=Math.max(...tiles.map(p=>p.bbox[2])) &&
+    y>=Math.min(...tiles.map(p=>p.bbox[1])) && y<=Math.max(...tiles.map(p=>p.bbox[3]));
+  const signals=parts.filter(p=>p.color===ink && !p.rectangular);
+  const shape=p=>JSON.stringify(p.mask);
+  const objects=signals.filter(p=>!samePoint(point(p),goal) && !samePoint(point(p),anchor) &&
+    tiles.some(t=>samePoint(point(t),point(p)) &&
+      t.color!==p.color && p.bbox[0]>=t.bbox[0] && p.bbox[1]>=t.bbox[1] &&
+      p.bbox[2]<=t.bbox[2] && p.bbox[3]<=t.bbox[3]));
+  const hollow=signals.filter(p=>!inField(point(p)) && invitation(p,parts));
+  const pairs=[];
+  for (const items of Map.groupBy(objects,shape).values()) {
+    for (const cells of Map.groupBy(hollow,shape).values()) {
+      if (items.length>=2 && items.length===cells.length && items.length<=8)
+        pairs.push({marks:items.map(point),slots:cells.map(p=>p.bbox)});
+    }
+  }
+  if (pairs.length!==1) return;
+  const {marks,slots}=pairs[0];
+  const old=previous && projection(previous.frame,previous.step)?.goal;
+  const changed=old ? previous.frame[old[1]][old[0]]!==ink : null;
+  const graph=collectionGraph({frame:digest(JSON.stringify(rows)),tick:step,marks,slots,goal,ink,changed});
+  const {route,via}=projection(rows,step,marks);
+  return {status:'hypothesis',marks,slots,goal,changed,
+    links:graph.models.map(({schema,alternative,missing})=>({schema,alternative,missing})),
+    directCost:route.path?.length,viaCost:via.path?.length,viaStatus:via.status,
+    projected:via.path && predictCollection(marks,goal,via.path)};
 }
 
 // Resolve only the clicked edge, after disclosure. A visually identical

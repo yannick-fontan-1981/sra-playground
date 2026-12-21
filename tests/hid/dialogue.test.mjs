@@ -7,6 +7,8 @@ import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
 import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
+import { collectionQuestion } from '../../scripts/hid/geometry.mjs';
+import { predictCollection } from '../../src/gsa/collection-condition.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
 import { assessRedistribution, forecastRecord, resourceScenario, simulateRoute, projectLandings } from '../../src/gsa/landing-simulation.mjs';
 import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
@@ -229,6 +231,40 @@ test('the guided visit omits proof paths and result fields',()=>{
   assert(!JSON.stringify(prior).includes('hidden'));
   visit.remaining.pop();
   assert.deepEqual(prior.remaining,['B']);
+});
+
+test('opening collection hypothesis uses only shapes and counts, no pilot itinerary or future file',{skip:!root},t=>{
+  const turn=session(t,true).start();
+  const id='CAVA/2/1';
+  const {before,hidCollection:h}=turn({op:'show',id});
+  assert.equal(h.changed,null);
+  assert.equal(h.status,'hypothesis');
+  assert.deepEqual(h.marks,[[38,11],[31,39]]);
+  assert.deepEqual(h.slots,[[49,0,52,3],[54,0,57,3]]);
+  assert.deepEqual(h.goal,[52,53]);
+  assert.equal(h.directCost,4);
+  assert.equal(h.viaCost,12);
+  assert.equal(h.links.length,2);
+  assert.deepEqual(h.projected.filter(s=>s.collected).map(s=>s.filled),[1,2]);
+  assert(!h.projected.find(s=>s.open).reached);
+  assert(h.projected.at(-1).reached);
+  const recolor=before.frame.map(row=>row.map(ink=>15-ink));
+  assert.deepEqual(collectionQuestion({frame:recolor,step:1}),h);
+  assert(!turn({op:'show',id,free:true}).hidCollection);
+  const other=structuredClone(before);
+  for(let y=0;y<4;y++) other.frame[y].fill(5,54,58);
+  assert.equal(collectionQuestion(other),undefined);
+  const differentGate=structuredClone(before);
+  for(let y=52;y<=53;y++) differentGate.frame[y].fill(5,51,53);
+  assert.equal(collectionQuestion(differentGate),undefined);
+});
+
+test('collection is a conditional simulation with persistence, no double counting and separate arrival',()=>{
+  const marks=[[1,1],[4,3],[2,5]],goal=[6,3];
+  const states=predictCollection(marks,goal,[goal,marks[1],marks[1],marks[2],marks[0],goal]);
+  assert.deepEqual(states.map(s=>s.filled),[0,1,1,2,3,3]);
+  assert.deepEqual(states.map(s=>s.open),[false,false,false,false,true,true]);
+  assert.deepEqual(states.map(s=>s.reached),[false,false,false,false,false,true]);
 });
 
 test('a changed switch can require revisiting the same location',()=>{

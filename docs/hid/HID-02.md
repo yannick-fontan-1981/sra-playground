@@ -63,6 +63,14 @@ Pour chaque niveau crédité examiné avec `retrospect`, [la consolidation](../.
 
 À la première décision guidée suivante, comparer la règle candidate à la disposition visible et à la mémoire mobilisée par le pilote. `pilotVisit` reprend les hypothèses et coûts du pilote avant action. `transfer` rapproche les écarts géométriques et le nombre d’arrivées distinctes, sans créditer la nouvelle tâche. Une destination reconnue peut avoir acquis une condition d’accès. La vue libre exclut ces indications. Avec une ancienne capture sans `visitPriors`, régénérer la capture pour vérifier la réutilisation. Aucune modification du manifeste de référence n’est nécessaire.
 
+### Transfert à une destination dont l’accès semble conditionnel
+
+Lorsque le but est reconnaissable mais que son apparence change, conserver son rôle supposé et rouvrir la question de ses conditions d’accès. Le [modèle de collecte](../../src/gsa/collection-condition.mjs) distingue trois observations possibles. Le passage sur un objet peut modifier un compteur, le dernier objet peut lever une condition d’accès et il peut rester à atteindre la destination. L’afficheur peut renseigner sur une condition sans agir lui-même sur la porte.
+
+À la première image guidée, `hidCollection` recherche des formes répétées sur les cases et autant de cadres vides en marge du plateau, de même teinte que le centre de la destination. Il écarte les barres pleines. Cette première heuristique couvre un unique appariement de deux à huit objets. Une autre disposition, un compteur numérique ou un appariement ambigu peuvent rester sans lecture. Le changement d’apparence est inconnu si la destination précédente n’a pas été revue.
+
+Comparer le coût géométrique direct au coût simulé avec collecte préalable. Dans cette seconde hypothèse, conserver la position et les objets restant à visiter. Repasser sur une case ne crédite pas le même objet deux fois. Le premier remplissage doit persister après le départ. Le dernier remplissage permet de prédire un changement du récepteur. L’arrivée finale doit être jugée séparément par le moteur. Surveiller aussi les cas de réversibilité, d’ouverture anticipée et d’objectif accessible sans collecte. Le chemin simulé ne confirme aucune de ces relations et ne commande pas le pilote.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

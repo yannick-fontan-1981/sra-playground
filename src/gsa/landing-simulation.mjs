@@ -17,8 +17,8 @@ export function simulateRoute({start, key, goal, actions, step, budget=4096}) {
 
 const id = p=>p.join(',');
 const same = (p,q)=>id(p)===id(q);
-export function projectLandings({anchor,goal,sites,lit,offset,allows=()=>true}) {
-  const distinct = new Map([anchor,...sites,...lit,goal].map(p=>[id(p),p]));
+export function projectLandings({anchor,goal,sites,lit,offset,allows=()=>true,required=[]}) {
+  const distinct = new Map([anchor,...sites,...lit,...required,goal].map(p=>[id(p),p]));
   const successors = p=>[...distinct.values()].filter(q=>{
     const dx=Math.abs(q[0]-p[0]), dy=Math.abs(q[1]-p[1]);
     return Math.min(dx,dy)===offset[0] && Math.max(dx,dy)===offset[1] &&
@@ -36,7 +36,15 @@ export function projectLandings({anchor,goal,sites,lit,offset,allows=()=>true}) 
   const best=choices.filter(c=>c.path).sort((a,b)=>a.path.length-b.path.length)[0];
   const route=best ? {status:'projected',path:best.path} :
     {status:choices.some(c=>c.status==='limit')?'limit':'no-route-in-model'};
-  return {anchor,goal,offset,route,choices,
+  const via=required.length ? simulateRoute({
+    start:{at:anchor,remaining:required.map(id).sort(),initial:true},
+    key:s=>JSON.stringify([s.at,s.remaining,s.initial]),
+    goal:s=>!s.remaining.length && same(s.at,goal),
+    actions:s=>(s.initial?choices.map(c=>c.site):successors(s.at))
+      .filter(p=>!s.remaining.length || !same(p,goal)),
+    step:(s,p)=>({at:p,remaining:s.remaining.filter(k=>k!==id(p)),initial:false}),
+  }) : undefined;
+  return {anchor,goal,offset,route,choices,via,
     assumptions:['fixed terrain','unchanged displacement family','stationary destination']};
 }
 
