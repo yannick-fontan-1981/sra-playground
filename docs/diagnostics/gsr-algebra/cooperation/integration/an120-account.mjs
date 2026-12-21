@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { investigationLedger } from './an144-account.mjs';
 import { meaningLedger } from './an168-account.mjs';
-export function account(investigating = false, meaning = false, tree = false, world = false) {
+export function account(investigating = false, meaning = false, tree = false, world = false, roles = false) {
   const study = meaning ? meaningLedger() : undefined;
   const ledger = investigating ? investigationLedger() : undefined;
   const rows = Object.fromEntries(
@@ -48,7 +48,8 @@ export function account(investigating = false, meaning = false, tree = false, wo
   function accept({ code, arm, level, v, result }) {
     const a = v.library.agenda;
     if (arm === 'base') {
-      if (world) assert(a?.meaning?.tree && !a.meaning.world);
+      if (roles) assert(a?.meaning?.world && !a.meaning.roles);
+      else if (world) assert(a?.meaning?.tree && !a.meaning.world);
       else if (tree) assert(a?.meaning && !a.meaning.tree);
       else if (study) assert(a?.plan && !a.meaning);
       else if (ledger) assert(a && !a.plan && v.command === a.best);
@@ -57,6 +58,7 @@ export function account(investigating = false, meaning = false, tree = false, wo
     }
     assert.equal(a.checked, patterns.length);
     assert.equal(v.library.calls.filter((id) => id === 'P01').length, 1);
+    if (roles) assert(a.meaning.roles);
     if (world) assert(a.meaning.world);
     if (tree) assert(a.meaning.tree);
     study?.check(arm, code, level, v, result);
@@ -79,7 +81,17 @@ export function account(investigating = false, meaning = false, tree = false, wo
     const reference = path[row.n];
     if (row.same && reference && v.source === reference.source) {
       if (ledger) {
-        if (world) {
+        if (roles) {
+          const x = a.meaning.roles.vote,
+            y = reference.a.meaning.roles.vote;
+          assert.deepEqual(a.meaning.world.counts, reference.a.meaning.world.counts);
+          if (v.command !== reference.command) {
+            assert(x && y);
+            assert.equal(a.kind, 'discriminate');
+            assert.equal(x.prior, reference.command);
+            assert.equal(x.projected, v.command);
+          }
+        } else if (world) {
           const x = a.meaning.world,
             y = reference.a.meaning.world;
           assert.deepEqual(x.counts, y.counts);

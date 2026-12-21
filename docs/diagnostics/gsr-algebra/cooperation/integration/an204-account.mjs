@@ -99,7 +99,7 @@ export function semanticLedger() {
       const best = ballot.choices.toSorted((x, y) => y.score - x.score)[0];
       assert.equal(ballot.projected, best.cmd);
       assert.equal(ballot.prior, m.tree.vote.projected);
-      assert.equal(v.command, arm === 'active' ? ballot.projected : ballot.prior);
+      assert.equal(v.command, m.roles || arm === 'active' ? ballot.projected : ballot.prior);
       if (ballot.prior !== ballot.projected) g.reranked++;
     }
     assert.equal(w.tests.length, r.results.length);

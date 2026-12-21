@@ -108,7 +108,7 @@ export function meaningLedger() {
         assert.equal(t.tree.vote.prior, b.projected);
         if (t.world) {
           assert.equal(t.world.vote.prior, t.tree.vote.projected);
-          assert.equal(v.command, arm === 'active' ? t.world.vote.projected : t.world.vote.prior);
+          assert.equal(v.command, t.roles || arm === 'active' ? t.world.vote.projected : t.world.vote.prior);
         } else assert.equal(v.command, arm === 'active' ? t.tree.vote.projected : b.projected);
       } else assert.equal(v.command, arm === 'active' ? b.projected : b.local);
       assert(b.candidates >= 1 && b.votes <= b.candidates);

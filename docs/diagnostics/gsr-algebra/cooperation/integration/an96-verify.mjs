@@ -47,9 +47,9 @@ if (existsSync(join(lab, phase + '.json'))) {
   }
   if (review.agenda?.meaning) {
     run('an168-pairs', active, work, phase);
-    if (phase === 'AN204') {
-      const { semantic, pairs } = read(work, 'AN204-pairs');
-      const replay = read(lab, 'AN204-replay');
+    if (phase === 'AN204' || ['AN216', 'AN216b'].includes(phase)) {
+      const { semantic, pairs, roles } = read(work, phase + '-pairs');
+      const replay = read(lab, phase + '-replay');
       assert.equal(replay.source, review.source);
       const expected = Object.entries(semantic.games)
         .filter(([k, g]) => k.startsWith('active/') && g.translations)
@@ -57,7 +57,7 @@ if (existsSync(join(lab, phase + '.json'))) {
       assert.deepEqual(replay.sample.toSorted(), expected.toSorted());
       const scores = { partner: 0, control: 0, both: 0, neither: 0 },
         seen = new Set();
-      for (const { code, arm, actions, won, score } of replay.runs) {
+      for (const { code, arm, actions, won, score, roles: checks } of replay.runs) {
         const key = arm + '/' + code;
         assert(!seen.has(key));
         seen.add(key);
@@ -66,10 +66,19 @@ if (existsSync(join(lab, phase + '.json'))) {
           won,
         );
         if (arm !== 'active') continue;
+        if (roles) {
+          assert.equal(checks.probes, roles.games[key].interventions);
+          assert.equal(checks.occupancies, roles.games[key].occupied);
+          assert.equal(checks.contrasts, roles.games[key].indicatorSteps);
+        }
         assert.equal(actions, semantic.games[key].decisions);
         assert(Object.values(score).reduce((n, x) => n + x, 0) <= semantic.games[key].translations);
         for (const k in scores) scores[k] += score[k];
       }
+      if (roles)
+        for (const [key, g] of Object.entries(roles.games))
+          if (key.startsWith('active/') && (g.occupied || g.indicators || g.interventions))
+            assert(seen.has(key), key);
       for (const code of expected) assert(seen.has('active/' + code));
       for (const p of pairs)
         for (const arm of ['base', 'observe', 'active']) assert(seen.has(arm + '/' + p.k.split('/')[0]));
@@ -107,7 +116,7 @@ if (existsSync(join(lab, phase + '.json'))) {
     assert.deepEqual(read(lab, phase + '-pairs'), read(work, phase + '-pairs'));
     run(
       'an168-fit',
-      ['AN192', 'AN204'].includes(phase) ? unpack('AN144') : original,
+      ['AN192', 'AN204', 'AN216', 'AN216b'].includes(phase) ? unpack('AN144') : original,
       join(work, 'sources.json'),
     );
     assert(

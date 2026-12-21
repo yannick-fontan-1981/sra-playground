@@ -1,0 +1,2972 @@
+{
+  "source": "d2cf9307274be95230f2bf9a8f1ced8f6861d089",
+  "sample": [
+    "TICT",
+    "EVAS",
+    "GARE",
+    "DIM5",
+    "LP85",
+    "HPDL",
+    "DIMS",
+    "RSRV",
+    "DIM6",
+    "CRAF",
+    "LOGI",
+    "THER",
+    "DICO",
+    "REWI",
+    "TEQU",
+    "GLOB",
+    "COMB",
+    "RECR",
+    "CWSE",
+    "SERI",
+    "HDL3",
+    "SS18",
+    "ONDE",
+    "SB26",
+    "RLAI",
+    "LIFE",
+    "ZIPP",
+    "CATR",
+    "ISOS",
+    "SS21",
+    "CAVA",
+    "MIND",
+    "RSWP",
+    "CONN",
+    "DIM2",
+    "DIM3",
+    "SS11",
+    "VALV",
+    "AMZE",
+    "DAME",
+    "GRAV",
+    "SS06",
+    "SK48",
+    "TRIA",
+    "HOLE",
+    "POLA",
+    "TN36",
+    "VOIS",
+    "WEAV"
+  ],
+  "changed": [
+    "UPST"
+  ],
+  "totals": {
+    "partner": 45,
+    "control": 0,
+    "both": 26,
+    "neither": 731
+  },
+  "runs": [
+    {
+      "code": "UPST",
+      "arm": "active",
+      "actions": 36,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 7,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "UPST",
+      "arm": "observe",
+      "actions": 33,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "UPST",
+      "arm": "base",
+      "actions": 33,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TICT",
+      "arm": "active",
+      "actions": 119,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 166
+      },
+      "roles": {
+        "probes": 6,
+        "contrasts": 5,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TICT",
+      "arm": "observe",
+      "actions": 106,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 136
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 5,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TICT",
+      "arm": "base",
+      "actions": 106,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 136
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "EVAS",
+      "arm": "active",
+      "actions": 117,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 22,
+        "neither": 45
+      },
+      "roles": {
+        "probes": 6,
+        "contrasts": 10,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "EVAS",
+      "arm": "observe",
+      "actions": 115,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 24,
+        "neither": 44
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 9,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "EVAS",
+      "arm": "base",
+      "actions": 115,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 24,
+        "neither": 44
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "GARE",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 48
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 17,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "GARE",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 32
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 17,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "GARE",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 32
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM5",
+      "arm": "active",
+      "actions": 109,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 42
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM5",
+      "arm": "observe",
+      "actions": 109,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 38
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM5",
+      "arm": "base",
+      "actions": 109,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 38
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LP85",
+      "arm": "active",
+      "actions": 58,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 41
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HPDL",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 33
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HPDL",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 33
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HPDL",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 33
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIMS",
+      "arm": "active",
+      "actions": 110,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 32
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIMS",
+      "arm": "observe",
+      "actions": 110,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 32
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIMS",
+      "arm": "base",
+      "actions": 110,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 32
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "RSRV",
+      "arm": "active",
+      "actions": 18,
+      "won": 6,
+      "score": {
+        "partner": 18,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM6",
+      "arm": "active",
+      "actions": 175,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 28
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 8,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM6",
+      "arm": "observe",
+      "actions": 175,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 28
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 8,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM6",
+      "arm": "base",
+      "actions": 175,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 28
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CRAF",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 1,
+        "control": 0,
+        "both": 0,
+        "neither": 26
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 5,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CRAF",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 26
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 7,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CRAF",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 26
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LOGI",
+      "arm": "active",
+      "actions": 100,
+      "won": 6,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 18
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LOGI",
+      "arm": "observe",
+      "actions": 100,
+      "won": 6,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 18
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LOGI",
+      "arm": "base",
+      "actions": 100,
+      "won": 6,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 18
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "THER",
+      "arm": "active",
+      "actions": 118,
+      "won": 1,
+      "score": {
+        "partner": 6,
+        "control": 0,
+        "both": 0,
+        "neither": 17
+      },
+      "roles": {
+        "probes": 2,
+        "contrasts": 7,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "THER",
+      "arm": "observe",
+      "actions": 118,
+      "won": 1,
+      "score": {
+        "partner": 5,
+        "control": 0,
+        "both": 0,
+        "neither": 16
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 8,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "THER",
+      "arm": "base",
+      "actions": 118,
+      "won": 1,
+      "score": {
+        "partner": 5,
+        "control": 0,
+        "both": 0,
+        "neither": 16
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DICO",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 19
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 13,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DICO",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 18
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 11,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DICO",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 18
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "REWI",
+      "arm": "active",
+      "actions": 232,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 14
+      },
+      "roles": {
+        "probes": 9,
+        "contrasts": 12,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "REWI",
+      "arm": "observe",
+      "actions": 229,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 11
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 10,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "REWI",
+      "arm": "base",
+      "actions": 229,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 11
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TEQU",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 2,
+        "control": 0,
+        "both": 0,
+        "neither": 15
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 13,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TEQU",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 2,
+        "control": 0,
+        "both": 0,
+        "neither": 13
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 13,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TEQU",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 2,
+        "control": 0,
+        "both": 0,
+        "neither": 13
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "GLOB",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 1,
+        "neither": 15
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "GLOB",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 16
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "GLOB",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 16
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "COMB",
+      "arm": "active",
+      "actions": 96,
+      "won": 6,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 11
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "RECR",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 14
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "RECR",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 14
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "RECR",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 14
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CWSE",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 13
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CWSE",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 13
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CWSE",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 13
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SERI",
+      "arm": "active",
+      "actions": 100,
+      "won": 5,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 1,
+        "neither": 9
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 7,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SERI",
+      "arm": "observe",
+      "actions": 100,
+      "won": 5,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 1,
+        "neither": 11
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 7,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SERI",
+      "arm": "base",
+      "actions": 100,
+      "won": 5,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 1,
+        "neither": 11
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDL3",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 12
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDL3",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 12
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDL3",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 12
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS18",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 12
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 6,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS18",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 12
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 5,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS18",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 12
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "ONDE",
+      "arm": "active",
+      "actions": 101,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 10
+      },
+      "roles": {
+        "probes": 6,
+        "contrasts": 14,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "ONDE",
+      "arm": "observe",
+      "actions": 97,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 10
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 13,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "ONDE",
+      "arm": "base",
+      "actions": 97,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 10
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SB26",
+      "arm": "active",
+      "actions": 124,
+      "won": 8,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 10
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "RLAI",
+      "arm": "active",
+      "actions": 16,
+      "won": 6,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LIFE",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 8
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 5,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LIFE",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 8
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 5,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LIFE",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 8
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "ZIPP",
+      "arm": "active",
+      "actions": 101,
+      "won": 6,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 7
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CATR",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 11,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CATR",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 9,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CATR",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "ISOS",
+      "arm": "active",
+      "actions": 8,
+      "won": 0,
+      "score": {
+        "partner": 4,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS21",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CAVA",
+      "arm": "active",
+      "actions": 24,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 5
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "MIND",
+      "arm": "active",
+      "actions": 13,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 5
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "RSWP",
+      "arm": "active",
+      "actions": 8,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 5
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CONN",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 4
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CONN",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CONN",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 6
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM2",
+      "arm": "active",
+      "actions": 159,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 4
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 10,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM2",
+      "arm": "observe",
+      "actions": 159,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 4
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 9,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM2",
+      "arm": "base",
+      "actions": 159,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 4
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM3",
+      "arm": "active",
+      "actions": 92,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 4
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 6,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS11",
+      "arm": "active",
+      "actions": 271,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 4
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 12,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS11",
+      "arm": "observe",
+      "actions": 271,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 8,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS11",
+      "arm": "base",
+      "actions": 271,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "VALV",
+      "arm": "active",
+      "actions": 15,
+      "won": 0,
+      "score": {
+        "partner": 2,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "AMZE",
+      "arm": "active",
+      "actions": 34,
+      "won": 6,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 2,
+        "neither": 1
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DAME",
+      "arm": "active",
+      "actions": 32,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 3
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 1
+      }
+    },
+    {
+      "code": "GRAV",
+      "arm": "active",
+      "actions": 16,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 3
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS06",
+      "arm": "active",
+      "actions": 75,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 3
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SK48",
+      "arm": "active",
+      "actions": 24,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TRIA",
+      "arm": "active",
+      "actions": 19,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HOLE",
+      "arm": "active",
+      "actions": 76,
+      "won": 6,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "POLA",
+      "arm": "active",
+      "actions": 7,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TN36",
+      "arm": "active",
+      "actions": 13,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "VOIS",
+      "arm": "active",
+      "actions": 19,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "WEAV",
+      "arm": "active",
+      "actions": 33,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 1
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "WEAV",
+      "arm": "observe",
+      "actions": 33,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "WEAV",
+      "arm": "base",
+      "actions": 33,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 2
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CD82",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 16,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CD82",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 15,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CD82",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DC22",
+      "arm": "active",
+      "actions": 27,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "M0R0",
+      "arm": "active",
+      "actions": 115,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 2,
+        "contrasts": 9,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "M0R0",
+      "arm": "observe",
+      "actions": 115,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 14,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "M0R0",
+      "arm": "base",
+      "actions": 115,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SU15",
+      "arm": "active",
+      "actions": 12,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "VC33",
+      "arm": "active",
+      "actions": 38,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CLRS",
+      "arm": "active",
+      "actions": 13,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SELE",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SELE",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SELE",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "CATL",
+      "arm": "active",
+      "actions": 13,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "MOTO",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 17,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "MOTO",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 16,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "MOTO",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TRCP",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 12,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TRCP",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 10,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "TRCP",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SPOR",
+      "arm": "active",
+      "actions": 23,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS01",
+      "arm": "active",
+      "actions": 44,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS08",
+      "arm": "active",
+      "actions": 90,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS08",
+      "arm": "observe",
+      "actions": 90,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS08",
+      "arm": "base",
+      "actions": 90,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS09",
+      "arm": "active",
+      "actions": 94,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 1
+      }
+    },
+    {
+      "code": "SS10",
+      "arm": "active",
+      "actions": 234,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 10,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS12",
+      "arm": "active",
+      "actions": 130,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 1,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS12",
+      "arm": "observe",
+      "actions": 130,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS12",
+      "arm": "base",
+      "actions": 130,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS13",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS13",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS13",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS14",
+      "arm": "active",
+      "actions": 114,
+      "won": 1,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS15",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS15",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS15",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS16",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS16",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS16",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS17",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS19",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS19",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS19",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS20",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS22",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS23",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS24",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS24",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 4,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS24",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS25",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS25",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "SS25",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM4",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 2,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM4",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 1,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "DIM4",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDL2",
+      "arm": "active",
+      "actions": 155,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDL2",
+      "arm": "observe",
+      "actions": 155,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDL2",
+      "arm": "base",
+      "actions": 155,
+      "won": 2,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDLE",
+      "arm": "active",
+      "actions": 240,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 5,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDLE",
+      "arm": "observe",
+      "actions": 240,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 3,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "HDLE",
+      "arm": "base",
+      "actions": 240,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "PRSM",
+      "arm": "active",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 3,
+        "contrasts": 10,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "PRSM",
+      "arm": "observe",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 9,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "PRSM",
+      "arm": "base",
+      "actions": 80,
+      "won": 0,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LS20",
+      "arm": "active",
+      "actions": 161,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    },
+    {
+      "code": "LS19",
+      "arm": "active",
+      "actions": 156,
+      "won": 3,
+      "score": {
+        "partner": 0,
+        "control": 0,
+        "both": 0,
+        "neither": 0
+      },
+      "roles": {
+        "probes": 0,
+        "contrasts": 0,
+        "occupancies": 0
+      }
+    }
+  ]
+}

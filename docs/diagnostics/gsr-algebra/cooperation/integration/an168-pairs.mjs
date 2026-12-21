@@ -7,7 +7,9 @@ import { version } from './an96-versions.mjs';
 const [folder, out, phase = 'AN168'] = process.argv.slice(2);
 import { treeLedger, decision } from './an192-account.mjs';
 import { semanticLedger } from './an204-account.mjs';
-const semantic = phase === 'AN204' ? semanticLedger() : undefined;
+import { roleLedger } from './an216-account.mjs';
+const roles = ['AN216', 'AN216b'].includes(phase) ? roleLedger(phase === 'AN216b') : undefined;
+const semantic = roles || phase === 'AN204' ? semanticLedger() : undefined;
 const tree = semantic || phase === 'AN192' ? treeLedger() : undefined;
 const source = version(phase).sha,
   records = new Map(),
@@ -20,6 +22,7 @@ const run = experiment(
   ['observe', 'active'],
   ({ arm, code, level, v, result, pre, post }) => {
     if (arm === 'active') tree?.accept({ code, level, v, result });
+    roles?.accept({ arm, code, level, v, result });
     semantic?.accept({ arm, code, level, v, result });
     const d = v.library.agenda.meaning;
     const k = code + '/' + level;
@@ -41,6 +44,8 @@ const run = experiment(
       ballot: d.ballot,
       vote: d.tree?.vote,
       world: d.world,
+      roles: d.roles,
+      review: result.validation.agenda.meaning.roles,
       route: v.library.agenda.trajectory,
       role: result.validation.agenda.meaning.role ?? null,
       outcome,
@@ -102,11 +107,19 @@ for (const [i, game] of run.active.games.entries()) {
         site: [b.role, a.role],
         actions: [prior.actions, current.actions],
         won: [prior.won, current.won],
-        ...(semantic
-          ? { kind: 'semantic', vote: a.world.vote }
-          : tree
-            ? decision(p, step)
-            : { prediction: [b.ballot.localEvidence ?? null, a.ballot.projectedEvidence ?? null] }),
+        ...(roles
+          ? {
+              kind: 'roles',
+              vote: a.roles.vote,
+              test: a.roles.test,
+              response: a.review.response,
+              previous: b.review.response,
+            }
+          : semantic
+            ? { kind: 'semantic', vote: a.world.vote }
+            : tree
+              ? decision(p, step)
+              : { prediction: [b.ballot.localEvidence ?? null, a.ballot.projectedEvidence ?? null] }),
       });
       break;
     }
@@ -120,6 +133,7 @@ writeFileSync(
       stats,
       forecast,
       pairs,
+      ...(roles ? { roles: roles.finish() } : {}),
       ...(semantic ? { semantic: semantic.finish() } : {}),
       ...(tree ? { tree: tree.finish() } : {}),
     },
