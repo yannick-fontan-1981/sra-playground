@@ -10,11 +10,19 @@ if (!raw || !folder || !Number.isInteger(+n) || +n < 1 || +n > 16)
   throw Error('expected unpacked receipts, output, [workers] [--resume]');
 mkdirSync(folder, { recursive: true });
 const fork = process.argv.includes('--trial');
-const trials = fork ? (await import('./AN292-plans.json', { with: { type: 'json' } })).default : null;
+const policy = process.argv.includes('--policy');
+if (policy && !fork) throw Error('Policy requires --trial');
+const trials = fork
+  ? (await import(policy ? './AN309-plans.json' : './AN292-plans.json', { with: { type: 'json' } })).default
+  : null;
 const queue = catalog
   .filter((g) => !fork || trials[g.code])
   .map((g) => g.code)
-  .filter((code) => resume !== '--resume' || !existsSync(join(folder, code + (fork ? '.trial.gz' : '.gz'))));
+  .filter(
+    (code) =>
+      resume !== '--resume' ||
+      !existsSync(join(folder, code + (policy ? '.policy.gz' : fork ? '.trial.gz' : '.gz'))),
+  );
 const errors = [];
 await Promise.all(
   Array.from({ length: +n }, async () => {
@@ -31,6 +39,7 @@ await Promise.all(
             'active',
             '--percepts=' + folder,
             ...(fork ? ['--trial'] : []),
+            ...(policy ? ['--policy'] : []),
           ],
           { windowsHide: true },
         );

@@ -1,0 +1,330 @@
+{
+  "calls": {
+    "R01": 828,
+    "U03": 35,
+    "E5-14": 25
+  },
+  "ablations": {
+    "R01": {
+      "tested": 828,
+      "changed": 403
+    },
+    "U03": {
+      "tested": 828,
+      "changed": 10
+    },
+    "E5-14": {
+      "tested": 828,
+      "changed": 0
+    },
+    "no restart": {
+      "tested": 828,
+      "changed": 25
+    }
+  },
+  "survey": {
+    "AMZE": {},
+    "AR25": {
+      "missing response": 4,
+      "no candidate": 1,
+      "no predicted separation": 5
+    },
+    "AS66": {
+      "no predicted separation": 23,
+      "missing response": 36
+    },
+    "BP35": {
+      "missing response": 3,
+      "no candidate": 1
+    },
+    "CASC": {
+      "missing response": 3,
+      "no predicted separation": 5
+    },
+    "CATL": {},
+    "CATR": {},
+    "CAVA": {
+      "no predicted separation": 2
+    },
+    "CD82": {},
+    "CGWL": {},
+    "CLRS": {},
+    "CN04": {},
+    "COLM": {},
+    "COMB": {},
+    "CONN": {},
+    "CRAF": {},
+    "CWSE": {
+      "missing response": 1,
+      "no predicted separation": 9
+    },
+    "DAME": {},
+    "DC22": {},
+    "DICO": {},
+    "DIM2": {
+      "no predicted separation": 1,
+      "contrast": 9,
+      "control unverified": 1
+    },
+    "DIM3": {},
+    "DIM4": {},
+    "DIM5": {
+      "missing response": 2
+    },
+    "DIM6": {
+      "no predicted separation": 6,
+      "contrast": 1,
+      "no candidate": 1,
+      "control unverified": 1
+    },
+    "DIMS": {},
+    "DNOI": {},
+    "ELAS": {},
+    "ESCT": {
+      "missing response": 8,
+      "contrast": 4
+    },
+    "ETAG": {},
+    "EVAS": {},
+    "FITE": {
+      "no predicted separation": 9,
+      "missing response": 7,
+      "no candidate": 3
+    },
+    "FOGW": {
+      "missing response": 3,
+      "contrast": 1
+    },
+    "FT09": {},
+    "FUIT": {},
+    "G50T": {
+      "no predicted separation": 12,
+      "no candidate": 1
+    },
+    "GABA": {
+      "no predicted separation": 27
+    },
+    "GARE": {},
+    "GIGO": {
+      "no predicted separation": 3
+    },
+    "GLOB": {},
+    "GMAP": {},
+    "GORI": {},
+    "GRAV": {},
+    "GRIL": {},
+    "HANO": {},
+    "HDL2": {
+      "missing response": 17,
+      "no predicted separation": 12,
+      "control unverified": 1
+    },
+    "HDL3": {
+      "missing response": 2,
+      "no predicted separation": 13
+    },
+    "HDLE": {
+      "missing response": 8,
+      "no candidate": 1,
+      "no predicted separation": 5
+    },
+    "HOLE": {},
+    "HPDL": {},
+    "ISOS": {},
+    "KA59": {},
+    "KATA": {},
+    "KEYD": {
+      "no predicted separation": 7
+    },
+    "KLOT": {},
+    "LF52": {},
+    "LIFE": {},
+    "LKEY": {
+      "no candidate": 1
+    },
+    "LOGI": {},
+    "LP85": {
+      "no candidate": 1,
+      "control unverified": 1
+    },
+    "LS19": {
+      "missing response": 9,
+      "no predicted separation": 86,
+      "no candidate": 1
+    },
+    "LS20": {
+      "missing response": 9,
+      "no predicted separation": 98,
+      "no candidate": 1
+    },
+    "M0R0": {},
+    "MEMO": {},
+    "MIND": {},
+    "MOTO": {},
+    "ONDE": {},
+    "PIPE": {
+      "no candidate": 2,
+      "missing response": 1
+    },
+    "POLA": {
+      "missing response": 1
+    },
+    "PORT": {
+      "no predicted separation": 12,
+      "no candidate": 3,
+      "missing response": 16
+    },
+    "PRSM": {},
+    "PRTL": {
+      "missing response": 4,
+      "no predicted separation": 1,
+      "no candidate": 1
+    },
+    "R11L": {},
+    "RE86": {},
+    "RECR": {},
+    "REGN": {
+      "no candidate": 24,
+      "no predicted separation": 7,
+      "missing response": 2
+    },
+    "REWI": {
+      "missing response": 4
+    },
+    "RLAI": {},
+    "RSRV": {},
+    "RSWP": {},
+    "S5I5": {},
+    "SB26": {},
+    "SC25": {
+      "missing response": 3,
+      "no predicted separation": 3
+    },
+    "SELE": {},
+    "SEQN": {},
+    "SERI": {},
+    "SIGN": {},
+    "SK48": {},
+    "SKBN": {
+      "contrast": 5,
+      "control unverified": 4,
+      "no predicted separation": 36
+    },
+    "SMLP": {},
+    "SNAR": {
+      "missing response": 4,
+      "no predicted separation": 5,
+      "contrast": 2
+    },
+    "SP80": {},
+    "SPOR": {},
+    "SS01": {},
+    "SS02": {
+      "missing response": 24,
+      "no predicted separation": 3
+    },
+    "SS03": {
+      "missing response": 25,
+      "no predicted separation": 2
+    },
+    "SS04": {},
+    "SS05": {
+      "missing response": 3
+    },
+    "SS06": {},
+    "SS07": {},
+    "SS08": {
+      "missing response": 5
+    },
+    "SS09": {
+      "missing response": 4,
+      "no predicted separation": 1
+    },
+    "SS10": {
+      "missing response": 33,
+      "no predicted separation": 1,
+      "no candidate": 1
+    },
+    "SS11": {
+      "missing response": 22,
+      "control unverified": 2,
+      "contrast": 1
+    },
+    "SS12": {
+      "missing response": 3
+    },
+    "SS13": {},
+    "SS14": {
+      "missing response": 23,
+      "no predicted separation": 10,
+      "no candidate": 1
+    },
+    "SS15": {
+      "missing response": 20,
+      "no predicted separation": 1,
+      "no candidate": 1
+    },
+    "SS16": {},
+    "SS17": {
+      "no predicted separation": 1
+    },
+    "SS18": {
+      "missing response": 8,
+      "contrast": 2
+    },
+    "SS19": {
+      "missing response": 3
+    },
+    "SS20": {
+      "missing response": 3
+    },
+    "SS21": {},
+    "SS22": {},
+    "SS23": {},
+    "SS24": {},
+    "SS25": {},
+    "STCK": {},
+    "SU15": {},
+    "SWCH": {
+      "missing response": 2,
+      "no predicted separation": 14,
+      "no candidate": 1
+    },
+    "SYME": {},
+    "TEQU": {
+      "no predicted separation": 5
+    },
+    "THER": {
+      "no predicted separation": 8
+    },
+    "TICT": {},
+    "TN36": {},
+    "TR87": {
+      "no candidate": 2,
+      "no predicted separation": 8
+    },
+    "TRCP": {},
+    "TRIA": {},
+    "TU93": {
+      "no predicted separation": 1,
+      "missing response": 1
+    },
+    "UPST": {},
+    "VALV": {},
+    "VC33": {
+      "no candidate": 2,
+      "no predicted separation": 4
+    },
+    "VOIS": {
+      "no candidate": 2
+    },
+    "WA30": {
+      "missing response": 10,
+      "no predicted separation": 9
+    },
+    "WEAV": {
+      "missing response": 2
+    },
+    "ZIPP": {}
+  }
+}
