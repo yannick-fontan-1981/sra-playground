@@ -1,4 +1,4 @@
-name: GSA AN56 autonomous paired qualification vs AN8
+name: GSA AN96 autonomous paired qualification vs AN56
 on:
   push:
     branches: [feat/gsa-world-models]
@@ -9,7 +9,7 @@ env:
   GSA_A11: '1'
   GSA_A12: '1'
   GSA_AN: '1'
-  GSA_NIGHT: '56'
+  GSA_NIGHT: '96'
   GSA_I16: '1'
   GSA_I11: '1'
   GSA_GOAL: '1'
@@ -39,6 +39,7 @@ jobs:
             docs/diagnostics/gsr/receipts
             docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
             docs/diagnostics/gsr-algebra/cooperation/integration
+            docs/diagnostics/gsr-algebra/cooperation/exhaustivite
       - &node
         uses: actions/setup-node@v4
         with:
@@ -66,7 +67,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: an56-${{ matrix.arm }}-${{ matrix.id }}
+          name: an96-${{ matrix.arm }}-${{ matrix.id }}
           path: qualification/receipts/
           if-no-files-found: error
           compression-level: 0

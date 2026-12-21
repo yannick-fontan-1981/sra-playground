@@ -1,0 +1,152 @@
+import { induceProbe, signature } from './probe.mjs';
+import { session, assess, choose } from './live.mjs';
+import { Correspondence, Reduction } from './synthesis.mjs';
+import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
+import { observationStream, evidenceRouter } from '../sic/gsa-catalog.mjs';
+export function controller(active) {
+  let stream,
+    evidence,
+    trial,
+    snapshot = {},
+    blocked;
+  function delta() {
+    const counts = stream.counts();
+    for (const [id, n] of Object.entries(evidence.counts())) counts[id] = (counts[id] ?? 0) + n;
+    const ids = Object.entries(counts).flatMap(([id, n]) => Array(n - (snapshot[id] ?? 0)).fill(id));
+    snapshot = counts;
+    return ids;
+  }
+  const memory = new Correspondence(),
+    reduction = new Reduction();
+  let history = [],
+    previous,
+    run,
+    forecast;
+  return {
+    boundary() {
+      if (active) {
+        stream = observationStream();
+        evidence = evidenceRouter();
+        snapshot = {};
+        blocked = new Set();
+      }
+      memory.boundary();
+      reduction.boundary();
+      history = [];
+      previous = undefined;
+    },
+    async propose(b, available) {
+      run = active ? session() : undefined;
+      if (!available || !b.o.available_action_refs.includes('ACTION6')) return;
+      return memory.predict(b, run) ?? (await reduction.predict(b, run));
+    },
+    arbitrate(b, p) {
+      if (!run) return { p, trace: { program: p.program } };
+      const source = b.o.frame_hash,
+        command = key(p.command);
+      forecast = assess(run, history, command, source, previous);
+      const decisionStart = run.receipt().calls.length;
+      let selected = p;
+      if (
+        (p.rule === 'repeat' || p.rule === 'contrast') &&
+        forecast?.effect === 'still' &&
+        (forecast.support >= 2 || blocked.has(command)) &&
+        !forecast.conflict
+      ) {
+        const alternatives = b.inputs
+          .filter(
+            (c) =>
+              key(c) !== command &&
+              history.some((h) => h.command === key(c) && h.effect === 'change') &&
+              !history.some((h) => h.command === key(c) && h.source === source),
+          )
+          .slice(0, 5);
+        const proposals = alternatives.map((c, i) => {
+          const model = assess(run, history, key(c), source, previous);
+          return {
+            id: 'p' + i,
+            c,
+            effect: model.effect === 'change' ? 'advance' : 'miss',
+            model,
+            for: [model.model],
+            against: [],
+            needs: ['effect'],
+            have: ['effect'],
+            cost: 1,
+          };
+        });
+        const candidate = proposals.length && choose(run, b.o.observation_ref, proposals);
+        if (candidate) {
+          selected = {
+            rule: 'revised-input',
+            cost: 1,
+            support: 1,
+            operations: ['R01'],
+            command: candidate.c,
+            test: (next) => next.o.frame_hash !== source,
+          };
+          forecast = candidate.model;
+        }
+      }
+      if (
+        p.rule === 'frontier' &&
+        p.command.action_ref === 'ACTION6' &&
+        history.slice(-2).every((h) => h.effect === 'still')
+      ) {
+        const proposal = induceProbe(run, b, history, p.command);
+        if (proposal) {
+          selected = {
+            rule: 'induced-probe',
+            cost: 1,
+            support: 1,
+            operations: ['M01', 'G02'],
+            command: proposal.c,
+            test: (next) => next.o.frame_hash !== source,
+          };
+          forecast = undefined;
+        }
+      }
+      trial = stream.predict(source, key(selected.command));
+      const verdict = evidence.assess(trial);
+      const review = delta();
+      return {
+        p: selected,
+        trace: {
+          ...run.receipt(),
+          decisionStart,
+          review,
+          expected: trial.guess,
+          state: verdict.state,
+          forecast,
+          program: selected.program,
+          changed: key(selected.command) !== command,
+        },
+      };
+    },
+    feedback(b, p, next, won) {
+      if (active) {
+        const command = key(p.command);
+        const outcome = won ? 'credit' : next.o.frame_hash === b.o.frame_hash ? 'still' : 'change';
+        const verification = evidence.verify(trial, outcome);
+        stream.observe(outcome);
+        if (outcome === 'still' && verification?.survivors?.length) blocked.add(command);
+        else blocked.delete(command);
+        this.returned = { outcome, verification, review: delta() };
+      }
+      if (won) {
+        p.victory?.();
+        return;
+      }
+      const command = key(p.command),
+        source = b.o.frame_hash;
+      history.push({
+        features: signature(b.rows, p.command),
+        source,
+        command,
+        previous,
+        effect: source === next.o.frame_hash ? 'still' : 'change',
+      });
+      previous = command;
+    },
+  };
+}

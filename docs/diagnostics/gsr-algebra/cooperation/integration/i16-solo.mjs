@@ -11,6 +11,11 @@ import {
 } from '../../../../../src/logos-engine/v6-native-observer.ts';
 
 export async function solo(code, board, game, target, budgets, limit) {
+  const campaign = Number(process.env.GSA_NIGHT) >= 57;
+  const extension =
+    campaign && process.env.I1_ARM !== 'base'
+      ? (await import('../../../../../src/gsa/controller.mjs')).controller(process.env.I1_ARM === 'active')
+      : undefined;
   const autonomous =
     process.env.GSA_A11 === '1' && (process.env.I1_ARM === 'active' || process.env.GSA_A12 === '1')
       ? new (await import('../../../../../src/gsa/autonomous.ts')).Autonomous(
@@ -25,9 +30,10 @@ export async function solo(code, board, game, target, budgets, limit) {
                 : process.env.I1_ARM === 'observe'
                   ? 'local'
                   : 'analogy',
-          process.env.I1_ARM === 'base' ? 0 : Number(process.env.GSA_NIGHT ?? 0),
-          !!process.env.GSA_NIGHT && ['active', 'off'].includes(process.env.I1_ARM),
+          campaign ? 56 : process.env.I1_ARM === 'base' ? 0 : Number(process.env.GSA_NIGHT ?? 0),
+          campaign || (!!process.env.GSA_NIGHT && ['active', 'off'].includes(process.env.I1_ARM)),
           process.env.GSA_NIGHT === '56' && process.env.I1_ARM === 'off',
+          extension,
         )
       : undefined;
   const levelStats = [],
@@ -103,7 +109,12 @@ export async function solo(code, board, game, target, budgets, limit) {
       if (autonomous) {
         ({ packet, o } = await read());
         const outcome = await autonomous.feedback({ o, rows: board.frame, inputs: [], left: left - 1 });
-        globalThis.i2Record('result', { ticket, outcome, after: o.observation_ref });
+        globalThis.i2Record('result', {
+          ticket,
+          outcome,
+          after: o.observation_ref,
+          ...(extension?.returned ? { validation: extension.returned } : {}),
+        });
       }
       if (board.levelsCompleted >= level) break;
       if (!autonomous) {

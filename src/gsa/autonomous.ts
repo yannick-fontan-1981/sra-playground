@@ -66,7 +66,14 @@ export function path<T>(
   }
 }
 
+type Extension = {
+  boundary(): void;
+  propose(b: Board, available: boolean): Promise<Prediction | undefined>;
+  arbitrate(b: Board, p: Prediction): { p: Prediction; trace: unknown };
+  feedback(b: Board, p: Prediction, next: Board, won: boolean): void;
+};
 export class Autonomous {
+  private extension?: Extension;
   private fallback: GsaPilot;
   private cycles = permutations();
   private conditional = conditions();
@@ -94,7 +101,9 @@ export class Autonomous {
     night = 0,
     donor = false,
     secondary = false,
+    extension?: Extension,
   ) {
+    this.extension = extension;
     this.night = night;
     this.donor = donor ? fold : undefined;
     this.roles = new Roles(night, this.donor);
@@ -107,6 +116,7 @@ export class Autonomous {
     this.fallback = new GsaPilot(fold);
   }
   boundary() {
+    this.extension?.boundary();
     if (this.night >= 56) this.review = new Review();
     this.transfer?.boundary();
     this.cycles = permutations();
@@ -154,6 +164,7 @@ export class Autonomous {
     offer(this.twin.predict(b));
     if (!choices.length) offer(this.transfer?.predict(b));
     if (!choices.length) offer(this.experiments?.predict(b));
+    if (this.extension) offer(await this.extension.propose(b, !choices.length));
     const score = (p: Prediction) => {
       const history = this.local.get(p.rule) ?? [];
       const corroborated = history.length >= 2 && agreement.run(history.slice(-2)) === 'supported';
@@ -184,11 +195,14 @@ export class Autonomous {
       };
     }
     p = this.review?.probe(b, p) ?? p;
+    const decision = this.extension?.arbitrate(b, p);
+    if (decision) p = decision.p;
     this.last = { board: b, p };
     return {
       source: b.o.observation_ref,
       command: key(p.command),
       strategy: p.rule,
+      ...(decision ? { library: decision.trace } : {}),
       operations: p.operations,
       ...(p.induction ? { induction: p.induction } : {}),
       ...(p.analogy ? { analogy: p.analogy } : {}),
@@ -207,6 +221,7 @@ export class Autonomous {
     const { board, p } = pending;
     this.last = undefined;
     const win = next.o.levels_completed > board.o.levels_completed;
+    this.extension?.feedback(board, p, next, win);
     if (win) {
       this.winners.set(p.rule, 1 + (this.winners.get(p.rule) ?? 0));
       return 'credit';

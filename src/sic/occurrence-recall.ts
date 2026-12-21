@@ -36,7 +36,7 @@ const occurrenceMeasurement = { allowNarrowerForeground: true, readOccludedIndic
 
 const indicatorCenter = ({bbox:[l,t,r,b]}: Indicator): NativePoint => [Math.floor((l+r)/2), Math.floor((t+b)/2)];
 
-function hasMeter(scene: Scene) {
+export function hasMeter(scene: Scene) {
   const [first, second] = scene.indicators;
   if (!first || !second || scene.indicators.length < 3) return false;
   const [left, top, right, bottom] = first.bbox;
@@ -80,7 +80,7 @@ function predict(scene: Scene, state: State): Prediction[] {
 
 const rotationClass = (mask: NativePoint[]) => [0, 1, 2, 3].map(turn => JSON.stringify(rotateMask(mask, turn))).sort()[0]!;
 
-function identifyShapes(scene: Scene): Scene {
+export function identifyShapes(scene: Scene): Scene {
   return { ...scene, occurrences: scene.occurrences.map(part => {
     const scale = part.scale ?? 1;
     const scaled = (scene.calibration.foreground_scale ?? 1) > 1 ? normalizeCodeMask(part.mask, scale) : null;
@@ -94,7 +94,7 @@ function singleChoice(scene: Scene, predictions: readonly Prediction[]) {
   return votes.size === 1 ? scene.occurrences.find(part => votes.has(part.id)) ?? null : null;
 }
 
-function changedIndicator(before: Scene, after: Scene) {
+export function changedIndicator(before: Scene, after: Scene) {
   if (after.key === before.key || after.indicators.length !== before.indicators.length) return null;
   let changed: number | null = null;
   for (const [index, { bbox, value }] of before.indicators.entries()) {
