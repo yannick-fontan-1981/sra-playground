@@ -47,6 +47,7 @@ export class Meaning {
       else fresh.push({ id, c, e });
     }
     this.view = { parts, inputs, fresh };
+    this.roles?.observe(b, this.world, fresh);
     // Every still-unexplained visible component, including components without
     // a direct input, gets a passive prediction of persistence at its mask.
     this.watch = [...waiting, ...fresh.map((x) => x.e)].map((e) => ({ e, label: stamp(e) }));
@@ -221,6 +222,7 @@ export class Meaning {
     }
     if (j) t.forecast = this.rate(j, cmd);
     const item = this.view.fresh.find((x) => key(x.c) === cmd);
+    if (this.roles) t.roles = this.roles.issue(item?.e, cmd);
     if (this.world) t.world = this.world.issue(item?.e, cmd);
     if (item) {
       const context = b.o.frame_hash;
@@ -248,6 +250,7 @@ export class Meaning {
     this.pending = undefined;
     const r = {};
     if (this.world) r.world = this.world.review(b, next, effect, physical);
+    if (this.roles) r.roles = this.roles.review(b, next, effect, r.world);
     this.tree?.review(t.tree.used, agenda.summary);
     if (effect !== 'credit') {
       const updated = new Set();

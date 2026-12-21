@@ -3,6 +3,7 @@ import patterns from '../sic/coherence-patterns.json' with { type: 'json' };
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 import { recall, discriminate, refutation, valueOfProbe, compareForecasts, repeated } from './attention.mjs';
 import { KnowledgeTree } from './knowledge-tree.mjs';
+import { RoleInquiry } from './role-inquiry.mjs';
 import { SemanticWorld } from './semantic-world.mjs';
 import { Meaning } from './meaning.mjs';
 import { ContactSearch } from './reachable.mjs';
@@ -64,13 +65,15 @@ export function preference(run, options) {
 }
 
 export class Expectations {
-  constructor(mode, fold, semanticMemory) {
+  constructor(mode, fold, semanticMemory, roleMemory) {
     this.mode = mode;
-    const semantic = mode === 'world-active' || mode === 'world-shadow';
+    const roles = mode === 'roles-active' || mode === 'roles-shadow';
+    const semantic = roles || mode === 'world-active' || mode === 'world-shadow';
     if (semantic || mode === 'tree-local' || mode === 'tree-active') {
       this.meaning = new Meaning(fold, true);
       this.meaning.tree = new KnowledgeTree(fold, semantic || mode === 'tree-active');
-      if (semantic) this.meaning.world = new SemanticWorld(mode === 'world-active', semanticMemory);
+      if (semantic) this.meaning.world = new SemanticWorld(roles || mode === 'world-active', semanticMemory);
+      if (roles) this.meaning.roles = new RoleInquiry(mode === 'roles-active', roleMemory);
     }
     if (mode === 'meaning' || mode === 'transfer') this.meaning = new Meaning(fold, mode === 'transfer');
     if (this.meaning || mode === 'investigate' || mode === 'curious') {
@@ -249,7 +252,7 @@ export class Expectations {
       contrast,
     );
     const proposal = free ? (reach ?? role ?? contrast) : undefined;
-    const choice = proposal
+    let choice = proposal
       ? {
           id: proposal.id,
           p: proposal.p,
@@ -257,6 +260,18 @@ export class Expectations {
           kind: reach ? 'route' : role ? 'role' : 'contrast',
         }
       : ordinary;
+    if (
+      this.meaning?.roles &&
+      free &&
+      !proposal &&
+      !reach &&
+      choice.kind === 'prior' &&
+      choice.p.rule === 'frontier' &&
+      choice.p.command.action_ref === 'ACTION6'
+    ) {
+      const trial = this.meaning.roles.offer(b, this.meaning.view.fresh, choice.id, this.log);
+      if (trial) choice = { ...trial, ids: questions(trial.id), kind: 'discriminate' };
+    }
     const selected = choice.p;
     const id = choice.id;
     const issued = choice.ids;
