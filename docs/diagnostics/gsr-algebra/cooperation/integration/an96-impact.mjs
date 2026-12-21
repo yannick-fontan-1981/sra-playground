@@ -1,10 +1,13 @@
+import { version } from './an96-versions.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import report from './AN96b.json' with { type: 'json' };
+const phase = process.argv[3] ?? 'AN96c';
+assert(version(phase).matched);
+const report = (await import('./' + phase + '.json', { with: { type: 'json' } })).default;
 import first from './AN96.json' with { type: 'json' };
 import before from './AN60.json' with { type: 'json' };
-import audit from './AN96b-audit.json' with { type: 'json' };
+const audit = (await import('./' + phase + '-audit.json', { with: { type: 'json' } })).default;
 import catalog from './I3B-library.json' with { type: 'json' };
 const { levels, active, capabilities, summary } = report;
 const key = (x) => x.code + '/' + x.level;
@@ -92,4 +95,4 @@ const metrics = {
 };
 console.log(metrics);
 const out = process.argv[2] ?? import.meta.dirname;
-writeFileSync(join(out, 'AN96b-impact.json'), JSON.stringify({ ...metrics, ledger }, null, 2) + '\n');
+writeFileSync(join(out, phase + '-impact.json'), JSON.stringify({ ...metrics, ledger }, null, 2) + '\n');

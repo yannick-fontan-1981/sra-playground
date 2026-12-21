@@ -1,3 +1,4 @@
+import { version } from './an96-versions.mjs';
 import { experiment } from './a11-pairs.mjs';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,9 +9,7 @@ import { inventory } from '../../../../../src/gsa/live.mjs';
 import { routing } from '../../../../../src/sic/gsa-catalog.mjs';
 import patterns from '../../../../../src/sic/coherence-patterns.json' with { type: 'json' };
 const [folder, archive, out, phase = 'AN96'] = process.argv.slice(2);
-assert(['AN96', 'AN96b'].includes(phase));
-const matched = phase === 'AN96b';
-const sha = matched ? '59baf473af69134eee917dd4fa5999e33c647628' : 'f8c0d22319c050c5463735d748405d5b71f9f99a';
+const { matched, sha } = version(phase);
 const protocols = new Map();
 for (const dir of [archive, folder]) {
   const files = readdirSync(dir, { recursive: true }).filter((f) =>
@@ -72,6 +71,13 @@ const frame = (ref) => {
   return ref.slice(-16);
 };
 const online = new Map();
+const tests = {};
+const accuracy = {};
+const terms = {};
+const addTrial = (map, name, outcome) => {
+  const record = (map[name] ??= {});
+  inc(record, outcome);
+};
 const inspect = ({ arm, code, level, v, result, pre, post }) => {
   if (arm !== 'active') {
     if (matched && arm === 'observe') {
@@ -115,6 +121,9 @@ const inspect = ({ arm, code, level, v, result, pre, post }) => {
   }
   for (const k of keys) m.observed.set(JSON.stringify(k), ret.outcome);
   m.previous = v.command;
+  addTrial(tests, v.strategy, result.outcome);
+  if (l.program) addTrial(terms, l.program, result.outcome);
+  if (l.expected) addTrial(accuracy, l.expected, ret.outcome);
   const before = l.calls.concat(l.review);
   byLevel.get(key).push({ before, after: ret.review, program: l.program, coherence: l.fired });
   for (const id of l.calls) counts[id].routed++;
@@ -276,7 +285,18 @@ const save = (name, data) => writeFileSync(join(out, phase + name), data);
 save(
   '.json',
   JSON.stringify(
-    { source, base, observe, active, summary, coherence, games, levels, capabilities },
+    {
+      source,
+      base,
+      observe,
+      active,
+      summary,
+      coherence,
+      games,
+      levels,
+      capabilities,
+      ...(phase === 'AN96c' ? { tests, terms, accuracy } : {}),
+    },
     null,
     2,
   ) + '\n',

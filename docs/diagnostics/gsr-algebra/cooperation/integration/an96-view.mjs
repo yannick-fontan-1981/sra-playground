@@ -1,7 +1,8 @@
-const phase = process.argv[3] ?? 'AN96b';
-if (!['AN96', 'AN96b'].includes(phase)) throw Error('phase');
+import { version } from './an96-versions.mjs';
+const phase = process.argv[3] ?? 'AN96c';
+version(phase);
 const r = (await import('./' + phase + '.json', { with: { type: 'json' } })).default;
-const matched = phase === 'AN96b',
+const matched = version(phase).matched,
   other = matched ? 'Sans classement' : 'Simple';
 import { writeFileSync } from 'node:fs';
 const { summary: s, active, base, observe, capabilities } = r;
@@ -78,7 +79,7 @@ writeFileSync(
 <section>${table('Jeu|Total|AN56|' + other + '|Actif|Écart|Première divergence avec AN56|Capacités', games)}</section>
 <section hidden>${table('Jeu|Niveau|AN56|' + other + '|Actif|Actions|Première divergence avec le témoin|Procédures|Appels distincts', levels)}</section>
 <section hidden>${table('ID|Capacité|Calcul et arbitrage|Prévision et examen|Après action|Jeux|Divergences associées|Niveaux gagnés associés', caps)}</section>
-<footer><small>Version <a href="https://github.com/yannick-fontan-1981/sra-playground/commit/${r.source}">${r.source.slice(0, 10)}</a> · <a href="https://github.com/yannick-fontan-1981/sra-playground/actions/runs/${matched ? '50797873317' : '50796614949'}">Campagne GitHub</a></small></footer>
+<footer><small>Version <a href="https://github.com/yannick-fontan-1981/sra-playground/commit/${r.source}">${r.source.slice(0, 10)}</a> · <a href="https://github.com/yannick-fontan-1981/sra-playground/actions/runs/${version(phase).run}">Campagne GitHub</a></small></footer>
 <script>
 const tabs=[...document.querySelectorAll('button')],sections=[...document.querySelectorAll('section')],[q,check]=document.querySelectorAll('input');let index=0;
 function filter(){for(const tr of sections[index].querySelectorAll('tbody tr'))tr.hidden=check.checked&&!tr.className||!tr.textContent.toLowerCase().includes(q.value.toLowerCase())}

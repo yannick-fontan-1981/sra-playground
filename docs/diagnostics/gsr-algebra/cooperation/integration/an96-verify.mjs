@@ -1,3 +1,4 @@
+import { version } from './an96-versions.mjs';
 // Regenerate all claims from archived receipts, without loading a game or accessing the network.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -16,13 +17,13 @@ const unpack = (id) => {
   run('i1-evidence', 'unpack', dest, join(lab, id + '-native.br'));
   return dest;
 };
-const phase = process.argv[2] ?? 'AN96b';
-assert(['AN96', 'AN96b'].includes(phase));
+const phase = process.argv[2] ?? 'AN96c';
+version(phase);
 const original = unpack('AN56');
 let active;
 if (existsSync(join(lab, phase + '-native.br'))) active = unpack(phase);
 else {
-  const id = phase === 'AN96b' ? '50797873317' : '50796614949';
+  const id = version(phase).run;
   active = join(work, 'artifacts');
   execFileSync('gh', ['run', 'download', id, '--pattern', phase.toLowerCase() + '-*', '--dir', active], {
     stdio: 'inherit',
@@ -45,11 +46,11 @@ if (existsSync(join(lab, phase + '.json'))) {
   const jobs = timing.runs[0].jobs.filter((x) => x.name.startsWith('replay ('));
   assert.equal(jobs.length, 72);
   assert(jobs.every((x) => x.conclusion === 'success'));
-  if (phase === 'AN96b') {
+  if (version(phase).matched) {
     run('i3c-matrix', join(work, 'I3C-443.csv'));
     assert(readFileSync(join(work, 'I3C-443.csv')).equals(readFileSync(join(lab, 'I3C-443.csv'))));
-    run('an96-impact', work);
-    assert.deepEqual(read(lab, 'AN96b-impact'), read(work, 'AN96b-impact'));
+    run('an96-impact', work, phase);
+    assert.deepEqual(read(lab, phase + '-impact'), read(work, phase + '-impact'));
   }
   run('an96-view', join(work, phase + '.html'), phase);
   console.log('Verified', work);

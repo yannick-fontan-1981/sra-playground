@@ -56,7 +56,7 @@ registerHooks({
 });
 crypto.randomUUID = () => '98d555fa-6cf9-42fc-b483-9225bfc834d9';
 const [dir, code, id = 'AN8', ...arms] = process.argv.slice(2);
-assert(/^AN\d+b?$/.test(id));
+assert(/^AN\d+[bc]?$/.test(id));
 const report = (await import('./' + id + '.json', { with: { type: 'json' } })).default;
 assert(catalog.some((x) => x.code === code));
 seed = parseInt(
