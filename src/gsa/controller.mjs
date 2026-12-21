@@ -22,7 +22,9 @@ export function replicatedControls(run, history, mixed = true) {
   }
   return false;
 }
-export function controller(active, protect = true, rank = true, mixed = true) {
+import { Expectations } from './expectations.mjs';
+export function controller(active, protect = true, rank = true, mixed = true, mode) {
+  let focus;
   let stream,
     evidence,
     trial,
@@ -43,6 +45,7 @@ export function controller(active, protect = true, rank = true, mixed = true) {
     forecast;
   return {
     boundary() {
+      focus = mode ? new Expectations(mode) : undefined;
       if (active) {
         stream = observationStream();
         evidence = evidenceRouter();
@@ -126,6 +129,11 @@ export function controller(active, protect = true, rank = true, mixed = true) {
           forecast = undefined;
         }
       }
+      const evaluation = focus?.choose(b, selected, forecast, run);
+      if (evaluation) {
+        if (key(evaluation.p.command) !== key(selected.command)) forecast = undefined;
+        selected = evaluation.p;
+      }
       trial = stream.predict(source, key(selected.command));
       const verdict = evidence.assess(trial);
       const review = delta();
@@ -133,6 +141,7 @@ export function controller(active, protect = true, rank = true, mixed = true) {
         p: selected,
         trace: {
           ...run.receipt(),
+          ...(evaluation ? { agenda: evaluation.trace } : {}),
           decisionStart,
           review,
           expected: trial.guess,
@@ -151,7 +160,8 @@ export function controller(active, protect = true, rank = true, mixed = true) {
         stream.observe(outcome);
         if (outcome === 'still' && verification?.survivors?.length) blocked.add(command);
         else blocked.delete(command);
-        this.returned = { outcome, verification, review: delta() };
+        const reviewed = focus?.feedback(next, outcome);
+        this.returned = { outcome, verification, review: delta(), ...(reviewed ? { agenda: reviewed } : {}) };
       }
       if (won) {
         p.victory?.();

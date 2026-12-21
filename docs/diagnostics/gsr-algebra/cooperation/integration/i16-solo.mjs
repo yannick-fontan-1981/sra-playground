@@ -11,14 +11,20 @@ import {
 } from '../../../../../src/logos-engine/v6-native-observer.ts';
 
 export async function solo(code, board, game, target, budgets, limit) {
-  const campaign = ['96', '96b', '96c'].includes(process.env.GSA_NIGHT);
+  const systematic = ['120', '120b', '120c'].includes(process.env.GSA_NIGHT);
+  const campaign = systematic || ['96', '96b', '96c'].includes(process.env.GSA_NIGHT);
   const extension =
-    campaign && process.env.I1_ARM !== 'base'
+    campaign && (systematic || process.env.I1_ARM !== 'base')
       ? (await import('../../../../../src/gsa/controller.mjs')).controller(
-          process.env.I1_ARM === 'active' || ['96b', '96c'].includes(process.env.GSA_NIGHT),
-          ['96b', '96c'].includes(process.env.GSA_NIGHT),
-          process.env.I1_ARM === 'active',
-          process.env.GSA_NIGHT === '96c',
+          systematic || process.env.I1_ARM === 'active' || ['96b', '96c'].includes(process.env.GSA_NIGHT),
+          systematic || ['96b', '96c'].includes(process.env.GSA_NIGHT),
+          systematic || process.env.I1_ARM === 'active',
+          systematic || process.env.GSA_NIGHT === '96c',
+          systematic && process.env.I1_ARM !== 'base'
+            ? process.env.I1_ARM === 'observe'
+              ? 'first'
+              : 'pressure'
+            : undefined,
         )
       : undefined;
   const autonomous =

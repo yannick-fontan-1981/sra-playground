@@ -61,7 +61,7 @@ function visibleColors(rows: NativeRows, body: Body) {
   return new Set(body.cells.map(point => at(rows, point)));
 }
 
-function activePigment(rows: NativeRows, wells: Region[]) {
+export function activePigment(rows: NativeRows, wells: Region[]) {
   const borders = wells.map(({ bbox: [l, t, r, b] }) => {
     const values = new Set<number | undefined>();
     for (let y = t - 1; y <= b + 1; y++) for (let x = l - 1; x <= r + 1; x++) {
