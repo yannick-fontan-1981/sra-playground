@@ -72,7 +72,19 @@ export function audit(run, allowTerminalTimeout = false) {
           assert(previous.has(x.prior), 'missing prior ' + code + ' ' + n);
           assert.equal(previous.get(x.prior).input, x.forecast.input);
         }
-        if (x.choice.status === 'contrast') {
+        if (x.choice.status === 'contrast' && x.choice.lead) {
+          const {source, command, vote, strategy} = x.choice.lead;
+          assert.equal(x.index, 0);
+          assert.equal(strategy, 'contrast');
+          assert.equal(source, x.forecast.source);
+          assert.equal(command, vote.proposed.command);
+          assert(vote.margin > 0 && vote.original.prediction === 'still' && vote.proposed.prediction === 'change');
+          assert(!vote.proposed.question.endsWith('/absent'));
+          const origin = previous.get(vote.original.evidence[1]);
+          assert(origin && origin.input === vote.original.command && origin.effect === 'still' && origin.matched !== true);
+          assert.equal(frame(origin.source), frame(source));
+          assert(vote.proposed.evidence.every((ref) => previous.get(ref)?.input === command));
+        } else if (x.choice.status === 'contrast') {
           const c = x.choice;
           assert.equal(x.index, 0);
           assert.equal(new Set(c.proof).size, 2);

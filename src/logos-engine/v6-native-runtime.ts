@@ -695,20 +695,14 @@ export class NativeV6Runtime implements NativeV6Backend {
       ? candidates.filter(command => !this.fatalCommands.has(this.fatalCommandKey(observation, command))) : candidates;
     if (candidates.length && !inputs.length) { this.stop('observed_fatal_choices_exhausted'); return; }
     const obligations = (await Promise.all(this.families.map(family => family.preservationObligations?.(this.observation!, this.current!.frame_rows) ?? []))).flat();
-    const first = this.gsaLoop?.first(observation, inputs, this.recoveryCount, this.remaining()) ?? inputs;
-    let selected = await this.selectAdmittedFamily(execution, first);
-    const led = first !== inputs && selected?.proposal.status === 'proposed' && selected.proposal.actions.length === 1
-      && selected.proposal.actions[0]?.action_ref === first[0]?.action_ref && !selected.proposal.prepared_control_continuation;
-    if (first !== inputs && !led) {
-      this.gsaLoop?.fallback();
-      this.restoreFamilies();
-      this.authority?.restore();
-      selected = await this.selectAdmittedFamily(execution, inputs);
-    }
+    // A preference for B over A says nothing about an unrelated C.
+    // Compute it first, then check what SIC would actually displace.
+    this.gsaLoop?.first(observation, inputs, this.recoveryCount, this.remaining());
+    let selected = await this.selectAdmittedFamily(execution, inputs);
     // Keep multi-step commitments intact. A counterproposal competes only
     // with an isolated action for which SIC actually requested admission.
     const planned = selected?.proposal.status === 'proposed' ? selected.proposal.actions : [];
-    const preferred = led ? inputs : this.gsaLoop?.propose(observation, inputs, this.recoveryCount, planned, !!selected?.proposal.prepared_control_continuation,
+    const preferred = this.gsaLoop?.propose(observation, inputs, this.recoveryCount, planned, !!selected?.proposal.prepared_control_continuation,
       !!selected?.proposal.experiment) ?? inputs;
     if (preferred !== inputs) {
       this.restoreFamilies();

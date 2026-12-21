@@ -23,7 +23,7 @@ const position = (xs, ys, match = same) => {
   const i = xs.findIndex((x, i) => i >= ys.length || !match(x, ys[i]));
   return i >= 0 ? i + 1 : xs.length === ys.length ? null : xs.length + 1;
 };
-export function load(prefix, game, arm, control = false, remove, pinned = source) {
+export function load(prefix, game, arm, control = false, remove, pinned = source, solo = false) {
   const meta = JSON.parse(readFileSync(prefix + '.json'));
   const { code, levels } = game;
   assert.deepEqual(
@@ -41,9 +41,10 @@ export function load(prefix, game, arm, control = false, remove, pinned = source
   const r = JSON.parse(raw),
     rows = lines(ledger),
     events = lines(log);
-  assert.deepEqual([r.code, r.target, r.authority], [code, levels, r.actions]);
+  assert.deepEqual([r.code, r.target, r.authority], [code, levels, solo ? 0 : r.actions]);
   assert(!['error', 'harness_error'].includes(r.status));
-  if (r.mode) assert.deepEqual([r.mode, r.parallelWorkers, r.relations?.mode], ['sic', 1, 'active']);
+  if (solo) assert.deepEqual([r.mode, r.parallelWorkers, arm], ['gsa-only', 1, 'base']);
+  else if (r.mode) assert.deepEqual([r.mode, r.parallelWorkers, r.relations?.mode], ['sic', 1, 'active']);
   else assert(r.reason.includes('wall_time_budget'));
   assert(r.levelStats.length > 0);
   const starts = events.filter((e) => e[0] === 'level'),

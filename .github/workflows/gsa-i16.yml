@@ -1,4 +1,4 @@
-name: GSA I16 causal plans and priority
+name: GSA I16b compare only demonstrated alternatives
 on:
   push:
     branches: [feat/gsa-world-models]
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: i16-${{ matrix.arm }}-${{ matrix.id }}
+          name: i16b-${{ matrix.arm }}-${{ matrix.id }}
           path: qualification/receipts/
           if-no-files-found: error
           compression-level: 0

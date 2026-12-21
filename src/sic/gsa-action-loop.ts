@@ -27,6 +27,7 @@ type Options = {
   route?: ReturnType<typeof suggest>;
   analogy?: GoalVote['original'];
   lead?: Lead;
+  screened?: Lead;
   projection?: ProjectionReview;
   goal?: GoalVote & { active: boolean; rejected: number };
 };
@@ -87,12 +88,6 @@ export class GsaActionLoop {
     this.priority.review = undefined;
     this.lead = this.pilot?.choose(o, inputs, remaining);
     if (!this.lead?.vote) return inputs;
-    this.choice = {
-      source: o.observation_ref,
-      status: 'contrast',
-      lead: this.lead,
-      goal: { ...this.lead.vote, active: true, rejected: 0 },
-    };
     return inputs.filter((x) => key(x) === this.lead!.command);
   }
   private scope(o: NativeObservation, recovery: number) {
@@ -153,7 +148,17 @@ export class GsaActionLoop {
     // input is not a reason to hide it from a longer native construction.
     if (!local || inputs.length < 2 || planned.length !== 1 || committed) return inputs;
     if (this.routing === 'active' && this.mode === 'active') {
-      const vote = this.goal.vote(inputs, key(planned[0]!), local, this.recent, experiment);
+      const lead = this.lead?.source === source ? this.lead : undefined;
+      const incumbent = key(planned[0]!);
+      const prior =
+        lead?.vote?.original.command === incumbent && inputs.some((x) => key(x) === lead.command)
+          ? lead.vote
+          : undefined;
+      const vote = prior ?? this.goal.vote(inputs, incumbent, local, this.recent, experiment);
+      if (prior && lead) {
+        this.choice.status = 'contrast';
+        this.choice.lead = lead;
+      }
       if (vote) {
         this.choice.goal = { ...vote, active: this.steer, rejected: 0 };
         if (this.steer) return inputs.filter((x) => key(x) === vote.proposed.command);
@@ -286,7 +291,7 @@ export class GsaActionLoop {
       const prediction = this.goal.estimate(input, this.contexts.get(state(o)) ?? new Map(), this.recent);
       if (prediction?.conflict) choice.analogy = prediction;
     }
-    if (index === 0 && this.lead?.source === source) choice.lead = this.lead;
+    if (index === 0 && this.lead?.source === source && !choice.lead) choice.screened = this.lead;
     if (index === 0 && this.priority?.review?.source === source) choice.projection = this.priority.review;
     this.pending = {
       forecast,
