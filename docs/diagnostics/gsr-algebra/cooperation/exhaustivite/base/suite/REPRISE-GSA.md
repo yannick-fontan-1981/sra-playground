@@ -1,5 +1,7 @@
 # Reprendre GSA après B271
 
+**[Plan AN349–396](../../../integration/AN349-396-PLAN.md)** · Invention de modèles explicatifs et arbre persistant entre univers. [Lancer AN349–360](../../../integration/AN349-396-PLAN.md#premier-lancement).
+
 **[Bilan AN316–348](../../../integration/AN348-RAPPORT.md)** · Sur 35 jeux réservés, la réorganisation locale ajoute 12 positions exactes mais en perd 11 sur les mouvements réels. Activation suspendue. [Suite](../../../integration/AN348-RAPPORT.md#suite).
 
 **[Chantier AN313–348](../../../integration/AN313-348-PLAN.md)** · Priorité à l’invention autonome de concepts et à la réorganisation du modèle du monde. [Bilan AN313–315](../../../integration/AN315-RAPPORT.md) · [Résultats AN316–348](../../../integration/AN348-RAPPORT.md).
