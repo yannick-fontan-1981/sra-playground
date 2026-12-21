@@ -2,6 +2,8 @@ import { expectedCoherences } from '../sic/expected-coherences.ts';
 import patterns from '../sic/coherence-patterns.json' with { type: 'json' };
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 import { recall, discriminate, refutation, valueOfProbe, compareForecasts, repeated } from './attention.mjs';
+import { ContactSearch } from './reachable.mjs';
+import { compile, Inquiry } from './investigation.mjs';
 import { Examples } from './expectation-plan.mjs';
 import { observeSpace } from './expectation-space.mjs';
 
@@ -11,9 +13,10 @@ const exploring = (p) => ['frontier', 'repeat', 'contrast'].includes(p.rule);
 
 // The joins bind actual witnesses. P01 separately tests whether each trigger
 // has a continuation among currently available commands. Empty is legal.
-export function activate(run, source, facts, bindings) {
+export function activate(run, source, facts, bindings, jobs) {
   const triggers = new Map();
   for (const q of expectedCoherences(source, facts)) {
+    if (jobs) jobs.push(compile(q, bindings));
     if (!triggers.has(q.id)) triggers.set(q.id, new Map());
     const map = triggers.get(q.id);
     // A role naming the object of an operation cannot stand in for its
@@ -60,6 +63,11 @@ export function preference(run, options) {
 export class Expectations {
   constructor(mode) {
     this.mode = mode;
+    if (mode === 'investigate' || mode === 'curious') {
+      this.search = new ContactSearch();
+      this.search.curiosity = mode === 'curious';
+      this.inquiry = new Inquiry();
+    }
     this.reader = new Examples();
     this.log = [];
     this.waiting = new Map();
@@ -139,8 +147,10 @@ export class Expectations {
     }
     if (exploring(p) && b.o.available_action_refs.includes('ACTION6')) this.reader.predict(b, run, add);
     const visual = observeSpace(b, p, prev, run, terms, bind, add);
+    const jobs = this.inquiry ? [] : undefined;
+    const reach = this.search?.offer(b, run, terms, bind);
     const facts = terms.map((terms) => ({ terms, source }));
-    const { triggers, fired, deficit, covered } = activate(run, source, facts, bindings);
+    const { triggers, fired, deficit, covered } = activate(run, source, facts, bindings, jobs);
     const open = new Map();
     for (const id of fired) open.set(id, 1 + (this.waiting.get(id) ?? 0));
     const retired = [...this.waiting.keys()].filter((id) => !open.has(id));
@@ -208,16 +218,43 @@ export class Expectations {
     // incumbent in the absence of a validated procedure.
     const first = admissible.find((o) => ['match', 'prepare'].includes(o.kind)) ?? admissible[0];
     const best = admissible.length > 1 ? preference(run, admissible) : admissible[0];
-    const choice = this.mode === 'first' ? first : best;
+    const ordinary = this.mode === 'first' ? first : best;
+    const free =
+      (exploring(p) || (reach && p.rule === 'coupling-probe')) &&
+      !['prepare', 'match'].includes(ordinary.kind);
+    this.inquiry?.begin(jobs, b, visual, bindings, this.log, ordinary.p, run);
+    const contrast = this.inquiry?.suggest(b, p, run, free && !reach);
+    const proposal = free ? (reach ?? contrast) : undefined;
+    const choice = proposal
+      ? { id: proposal.id, p: proposal.p, ids: questions(proposal.id), kind: reach ? 'route' : 'contrast' }
+      : ordinary;
     const selected = choice.p;
     const id = choice.id;
     const issued = choice.ids;
+    if (this.inquiry)
+      visual.point =
+        selected.command.action_ref === 'ACTION6'
+          ? [selected.command.data.x, selected.command.data.y]
+          : undefined;
     for (const r of issued) this.waiting.delete(r);
-    const question = issued.toSorted(
-      (a, b) =>
-        Number(b === 'C28' || b === 'C09' || b === 'C02') -
-          Number(a === 'C28' || a === 'C09' || a === 'C02') || open.get(b) - open.get(a),
-    )[0];
+    const focus =
+      choice.kind === 'route'
+        ? reach.meta.via
+          ? 'C28'
+          : reach.meta.prepared
+            ? 'C10'
+            : 'C01'
+        : choice.kind === 'contrast'
+          ? contrast.rule
+          : undefined;
+    const question =
+      focus && issued.includes(focus)
+        ? focus
+        : issued.toSorted(
+            (a, b) =>
+              Number(b === 'C28' || b === 'C09' || b === 'C02') -
+                Number(a === 'C28' || a === 'C09' || a === 'C02') || open.get(b) - open.get(a),
+          )[0];
     const probe = question ? triggers.get(question).get(id) : undefined;
     const trace = {
       informative: !!informative,
@@ -237,9 +274,19 @@ export class Expectations {
       trial: probe?.probe[0],
       expects: probe?.forecasts[0][0],
       kind: choice.kind,
+      ...(this.inquiry
+        ? {
+            plan: this.inquiry.issue(id, free ? 'waiting' : 'protected'),
+            incumbent: ordinary.id,
+            trajectory: reach?.meta,
+            problem: contrast?.rule,
+            continuation: contrast?.continuation,
+          }
+        : {}),
     };
     this.pending = {
       id: 'e' + b.o.revision,
+      ...(this.inquiry ? { route: reach, board: b } : {}),
       source: image,
       command: id,
       controls,
@@ -262,6 +309,15 @@ export class Expectations {
       if (h.disagreement) result.moreAccurate = compareForecasts(check, h.source, h.disagreement, outcome);
       result.calls = check.receipt().calls;
       if (result.changeRefuted) this.rejected.add(h.source + '/' + h.command);
+    }
+    if (this.inquiry) {
+      const check = sessionForReturn();
+      const physical = this.search.observe(h.board, next, h.route, outcome, h.trace.kind === 'route', check);
+      result.experiments = this.inquiry.review(next, outcome, check, physical);
+      result.physical = physical;
+      result.calls = [...(result.calls ?? []), ...check.receipt().calls];
+      delete h.board;
+      delete h.route;
     }
     if (outcome === 'still') this.rejected.add(h.source + '/' + h.command);
     if (outcome === 'change' && !h.visual.point) {

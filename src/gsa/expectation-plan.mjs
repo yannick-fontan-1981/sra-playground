@@ -180,6 +180,26 @@ export class Examples {
     }
     const p = {
       rule: 'example-transfer',
+      inspect(next, q) {
+        const output = done(next.rows, body),
+          held = activePigment(next.rows, wells) === body.target;
+        switch (q.id) {
+          case 'C21':
+          case 'C28':
+            return !ready && held && next.o.available_action_refs.includes('ACTION6');
+          case 'C07':
+          case 'C23':
+            return ready ? output && held : undefined;
+          case 'C10':
+            return ready ? held : undefined;
+          case 'C25':
+            return ready && output ? !held : undefined;
+          case 'C27': {
+            const i = Number(q.forecasts[0][1].replace('region', ''));
+            if (ready && bodies[i]) return done(next.rows, bodies[i]);
+          }
+        }
+      },
       command,
       cost: steps.length,
       support: 6,

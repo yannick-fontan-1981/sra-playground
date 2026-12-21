@@ -11,7 +11,8 @@ import {
 } from '../../../../../src/logos-engine/v6-native-observer.ts';
 
 export async function solo(code, board, game, target, budgets, limit) {
-  const systematic = ['120', '120b', '120c'].includes(process.env.GSA_NIGHT);
+  const inquiry = /^144[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
+  const systematic = inquiry || ['120', '120b', '120c'].includes(process.env.GSA_NIGHT);
   const campaign = systematic || ['96', '96b', '96c'].includes(process.env.GSA_NIGHT);
   const extension =
     campaign && (systematic || process.env.I1_ARM !== 'base')
@@ -20,11 +21,13 @@ export async function solo(code, board, game, target, budgets, limit) {
           systematic || ['96b', '96c'].includes(process.env.GSA_NIGHT),
           systematic || process.env.I1_ARM === 'active',
           systematic || process.env.GSA_NIGHT === '96c',
-          systematic && process.env.I1_ARM !== 'base'
-            ? process.env.I1_ARM === 'observe'
-              ? 'first'
-              : 'pressure'
-            : undefined,
+          inquiry
+            ? { base: 'pressure', observe: 'investigate', active: 'curious' }[process.env.I1_ARM]
+            : systematic && process.env.I1_ARM !== 'base'
+              ? process.env.I1_ARM === 'observe'
+                ? 'first'
+                : 'pressure'
+              : undefined,
         )
       : undefined;
   const autonomous =
