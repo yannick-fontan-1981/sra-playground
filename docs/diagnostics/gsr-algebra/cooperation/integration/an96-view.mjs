@@ -1,4 +1,8 @@
-import r from './AN96.json' with { type: 'json' };
+const phase = process.argv[3] ?? 'AN96b';
+if (!['AN96', 'AN96b'].includes(phase)) throw Error('phase');
+const r = (await import('./' + phase + '.json', { with: { type: 'json' } })).default;
+const matched = phase === 'AN96b',
+  other = matched ? 'Sans classement' : 'Simple';
 import { writeFileSync } from 'node:fs';
 const { summary: s, active, base, observe, capabilities } = r;
 const esc = (v) =>
@@ -63,18 +67,18 @@ const levels = r.levels.map((x) =>
 );
 writeFileSync(
   process.argv[2],
-  `<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AN96 · GSA autonome</title>
+  `<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>${phase} · GSA autonome</title>
 <style>*{box-sizing:border-box}body{background:#f6f6f1;color:#102f38;font:16px/1.5 system-ui;margin:0 auto;padding:3vw;max-width:1350px}h1{font-size:clamp(28px,4vw,56px);margin:6px 0;letter-spacing:-.045em}header{border-top:5px solid #128374;padding-top:16px}b{color:#116352}small,label{font-size:14px}nav,article{display:flex;flex-wrap:wrap;gap:12px;align-items:center}article>div{background:#123d46;color:white;padding:14px 22px;flex:1;min-width:170px}strong{font-size:32px;display:block}button,input{font:inherit;padding:7px 12px;border:1px solid #c2ccc5;border-radius:4px;background:white}button{cursor:pointer}button[aria-pressed=true]{background:#116352;color:white}section{overflow:auto;max-height:57vh;background:white}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px;text-align:left;border-bottom:1px solid #e1e6e5}th{background:#dce9e6;position:sticky;top:0}tr.marked{background:#eaf7ee}tr:hover{background:#f4edcb}p{max-width:94ch}a{color:#116352}footer{margin-top:22px}</style>
-<header>GSA &nbsp; / &nbsp; AN57–96 &nbsp; / &nbsp; 137 jeux · sans décision de SIC</header>
+<header>GSA &nbsp; / &nbsp; AN57–${phase.slice(2)} &nbsp; / &nbsp; 137 jeux · sans décision de SIC</header>
 <h1>${s.won} niveaux gagnés sur 923</h1>
-<article><div>AN56 rejoué<strong>${base.summary.won}</strong></div><div>Variante simple<strong>${observe.summary.won}</strong></div><div>AN96 actif<strong>${active.summary.won}</strong></div><div>Capacités appelées<strong>${s.executed} / 443</strong></div></article>
-<p><b>${s.added} gains et ${s.lost} pertes face à AN56.</b> Les parties commencent au premier niveau. ${s.stopped} arrêts et ${s.unreached} niveaux non atteints. La variante simple ajoute les mêmes lecteurs avec des choix simplifiés. L’écart mesure l’ensemble des changements de décision.</p>
+<article><div>AN56 rejoué<strong>${base.summary.won}</strong></div><div>${other}<strong>${observe.summary.won}</strong></div><div>${phase} actif<strong>${active.summary.won}</strong></div><div>Capacités appelées<strong>${s.executed} / 443</strong></div></article>
+<p><b>${s.added} gains et ${s.lost} pertes face à AN56.</b> Les parties commencent au premier niveau. ${s.stopped} arrêts et ${s.unreached} niveaux non atteints. ${matched ? 'Le témoin sans classement prend le premier plan admissible. Il dispose des mêmes générateurs et des mêmes critères de faisabilité.' : 'La variante simple combine les mêmes lecteurs et des choix simplifiés.'}</p>
 <nav><button>137 jeux</button><button>923 niveaux</button><button>443 capacités</button><input placeholder="Rechercher" aria-label="Filtrer"><label><input type=checkbox> <span></span></label></nav>
 <p id=hint></p>
-<section>${table('Jeu|Total|AN56|Simple|Actif|Écart|Première divergence avec AN56|Capacités', games)}</section>
-<section hidden>${table('Jeu|Niveau|AN56|Simple|Actif|Actions|Première divergence avec la variante simple|Procédures|Appels distincts', levels)}</section>
+<section>${table('Jeu|Total|AN56|' + other + '|Actif|Écart|Première divergence avec AN56|Capacités', games)}</section>
+<section hidden>${table('Jeu|Niveau|AN56|' + other + '|Actif|Actions|Première divergence avec le témoin|Procédures|Appels distincts', levels)}</section>
 <section hidden>${table('ID|Capacité|Calcul et arbitrage|Prévision et examen|Après action|Jeux|Divergences associées|Niveaux gagnés associés', caps)}</section>
-<footer><small>Version <a href="https://github.com/yannick-fontan-1981/sra-playground/commit/${r.source}">${r.source.slice(0, 10)}</a> · <a href="https://github.com/yannick-fontan-1981/sra-playground/actions/runs/50796614949">Campagne GitHub</a></small></footer>
+<footer><small>Version <a href="https://github.com/yannick-fontan-1981/sra-playground/commit/${r.source}">${r.source.slice(0, 10)}</a> · <a href="https://github.com/yannick-fontan-1981/sra-playground/actions/runs/${matched ? '50797873317' : '50796614949'}">Campagne GitHub</a></small></footer>
 <script>
 const tabs=[...document.querySelectorAll('button')],sections=[...document.querySelectorAll('section')],[q,check]=document.querySelectorAll('input');let index=0;
 function filter(){for(const tr of sections[index].querySelectorAll('tbody tr'))tr.hidden=check.checked&&!tr.className||!tr.textContent.toLowerCase().includes(q.value.toLowerCase())}

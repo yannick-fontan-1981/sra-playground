@@ -7,8 +7,10 @@ import prior from './AN56.json' with { type: 'json' };
 import { inventory } from '../../../../../src/gsa/live.mjs';
 import { routing } from '../../../../../src/sic/gsa-catalog.mjs';
 import patterns from '../../../../../src/sic/coherence-patterns.json' with { type: 'json' };
-const [folder, archive, out] = process.argv.slice(2);
-const sha = 'f8c0d22319c050c5463735d748405d5b71f9f99a';
+const [folder, archive, out, phase = 'AN96'] = process.argv.slice(2);
+assert(['AN96', 'AN96b'].includes(phase));
+const matched = phase === 'AN96b';
+const sha = matched ? '59baf473af69134eee917dd4fa5999e33c647628' : 'f8c0d22319c050c5463735d748405d5b71f9f99a';
 const protocols = new Map();
 for (const dir of [archive, folder]) {
   const files = readdirSync(dir, { recursive: true }).filter((f) =>
@@ -72,7 +74,11 @@ const frame = (ref) => {
 const online = new Map();
 const inspect = ({ arm, code, level, v, result, pre, post }) => {
   if (arm !== 'active') {
-    assert(!v.library?.calls && !result.validation);
+    if (matched && arm === 'observe') {
+      assert(v.library?.calls && result.validation);
+      assert.equal(v.library.fired.length, 0);
+      assert(!v.library.calls.includes('E5-14'));
+    } else assert(!v.library?.calls && !result.validation);
     return;
   }
   const key = code + '/' + level;
@@ -202,6 +208,8 @@ for (const [i, { code, levels: target }] of catalog.entries()) {
       localDifference = compare(c, b);
     if (difference && !firstDifference) firstDifference = { level, ...difference };
     if (localDifference) {
+      if (matched)
+        assert(records[localDifference.step - 1].before.includes('E5-14'), 'difference outside ranking');
       localDifference.before = [...new Set(records[localDifference.step - 1].before)];
       for (const id of localDifference.before) counts[id].divergences++;
       summary.differentCommands++;
@@ -264,7 +272,7 @@ summary.executed = capabilities.filter((x) => x.games).length;
 summary.before = capabilities.filter((x) => x.before).length;
 summary.divergenceAssociations = capabilities.filter((x) => x.divergences).length;
 summary.nativeGames = games.filter((x) => x.operations.length).length;
-const save = (name, data) => writeFileSync(join(out, 'AN96' + name), data);
+const save = (name, data) => writeFileSync(join(out, phase + name), data);
 save(
   '.json',
   JSON.stringify(

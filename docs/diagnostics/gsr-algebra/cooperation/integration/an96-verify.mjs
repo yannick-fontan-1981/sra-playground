@@ -16,31 +16,41 @@ const unpack = (id) => {
   run('i1-evidence', 'unpack', dest, join(lab, id + '-native.br'));
   return dest;
 };
+const phase = process.argv[2] ?? 'AN96b';
+assert(['AN96', 'AN96b'].includes(phase));
 const original = unpack('AN56');
 let active;
-if (existsSync(join(lab, 'AN96-native.br'))) active = unpack('AN96');
+if (existsSync(join(lab, phase + '-native.br'))) active = unpack(phase);
 else {
-  const id = '50796614949';
+  const id = phase === 'AN96b' ? '50797873317' : '50796614949';
   active = join(work, 'artifacts');
-  execFileSync('gh', ['run', 'download', id, '--pattern', 'an96-*', '--dir', active], { stdio: 'inherit' });
-  run('i1-evidence', 'pack', active, join(work, 'AN96-native.br'));
+  execFileSync('gh', ['run', 'download', id, '--pattern', phase.toLowerCase() + '-*', '--dir', active], {
+    stdio: 'inherit',
+  });
+  run('i1-evidence', 'pack', active, join(work, phase + '-native.br'));
 }
-run('an96-review', active, original, work);
-const review = read(work, 'AN96');
+run('an96-review', active, original, work, phase);
+const review = read(work, phase);
 console.log('Reconstructed', work, review.summary);
-if (existsSync(join(lab, 'AN96.json'))) {
-  assert.deepEqual(read(lab, 'AN96'), review);
+if (existsSync(join(lab, phase + '.json'))) {
+  assert.deepEqual(read(lab, phase), review);
   for (const name of ['games', 'levels', 'capabilities']) {
-    const file = 'AN96-' + name + '.csv';
+    const file = phase + '-' + name + '.csv';
     assert(readFileSync(join(lab, file)).equals(readFileSync(join(work, file))), file);
   }
-  run('an-audit', unpack('I16b'), active, work, 'AN96');
-  assert.deepEqual(read(lab, 'AN96-audit'), read(work, 'AN96-audit'));
-  const timing = read(lab, 'AN96-actions');
+  run('an-audit', unpack('I16b'), active, work, phase);
+  assert.deepEqual(read(lab, phase + '-audit'), read(work, phase + '-audit'));
+  const timing = read(lab, phase + '-actions');
   assert.equal(timing.runs[0].headSha, review.source);
   const jobs = timing.runs[0].jobs.filter((x) => x.name.startsWith('replay ('));
   assert.equal(jobs.length, 72);
   assert(jobs.every((x) => x.conclusion === 'success'));
-  run('an96-view', join(work, 'AN96.html'));
+  if (phase === 'AN96b') {
+    run('i3c-matrix', join(work, 'I3C-443.csv'));
+    assert(readFileSync(join(work, 'I3C-443.csv')).equals(readFileSync(join(lab, 'I3C-443.csv'))));
+    run('an96-impact', work);
+    assert.deepEqual(read(lab, 'AN96b-impact'), read(work, 'AN96b-impact'));
+  }
+  run('an96-view', join(work, phase + '.html'), phase);
   console.log('Verified', work);
 }
