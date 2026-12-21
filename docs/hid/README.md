@@ -1,5 +1,7 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
+Pour une séance de revue, ouvrir directement le [protocole de dialogue HID-02](HID-02.md) et conserver les résultats ci-dessous hors de l’échange initial.
+
 **50 fiches prêtes pour HID-02, aucune bloquée.** Les dix parties ont été rejouées depuis le niveau 1 avec les commandes historiques du pilote. Les 927 commandes et leurs observations concordent avec les reçus actifs AN228c et les captures AN289. Le registre `anomalies` est vide. Ces contrôles établissent la fidélité de la relecture. Ils ne mesurent aucun apprentissage.
 
 [Plan HID](Plan-HID.md) · [50 décisions sélectionnées](HID-50-cas.json) · [Manifeste de parité et anomalies](parity.json)
