@@ -1,6 +1,6 @@
 # GSA · Feuille de route AN217–AN288
 
-**La priorité est de construire une ontologie du monde que la perception puisse interroger.** Le prochain lot à lancer est **AN217**. Les 72 lots sont planifiés et restent à réaliser. Cette feuille de route remplace la proposition de suite du [bilan AN216](AN216-RAPPORT.md#réévaluation-avant-an217). Elle conserve les numéros de lots et reporte le transfert inter-jeux approfondi après la qualification du modèle sémantique.
+**La priorité est de construire une ontologie du monde que la perception puisse interroger.** Les [lots AN217–228 ont été exécutés](AN228-RAPPORT.md). La qualification des 137 jeux est complète. L’identité, les indicateurs et l’effet des détours restent partiels. AN229–288 restent planifiés. Cette feuille de route remplace la proposition de suite du [bilan AN216](AN216-RAPPORT.md#réévaluation-avant-an217). Elle conserve les numéros de lots et reporte le transfert inter-jeux approfondi après la qualification du modèle sémantique.
 
 ## Résultat attendu
 
@@ -130,4 +130,4 @@ Pour chaque famille, exiger une fiche réutilisable, un exemple positif, un cas 
 
 ## Prompt de reprise
 
-> Reprends sur `feat/gsa-world-models` à la dernière tête distante vérifiée. Lis les AGENTS.md applicables, cette feuille de route et le [bilan AN216](AN216-RAPPORT.md). Commence par AN217. Produis un inventaire reproductible des représentations de Logos, SIC et GSA, des sept schémas, des 28 cohérences, des 443 contrats et des modules algébriques. Sépare les connaissances préexistantes des faits perçus, des procédures et des acquis. Repère les doublons, les concepts absents et les opérations nécessaires au cas des marques. Vérifie les identifiants et les totaux contre les sources. Réutilise l’existant, sans règle par jeu, sans fusion sur main ni déploiement. Publie le registre, les contrôles et la prochaine étape justifiée sur la branche.
+> Reprends sur `feat/gsa-world-models` à la dernière tête distante vérifiée. Lis les AGENTS.md, le [bilan AN228](AN228-RAPPORT.md) et les fiches du noyau. Reprends les points ouverts d’AN221–226 avant AN229. Identifie à partir des observations publiques le témoin d’une occupation, sa portée et son délai. Prédis ce qui suit un départ et confronte présence continue, visite mémorisée et décor. Pour chaque détour, vérifie que la réponse peut modifier le plan et que le retour au but est possible. Explique et corrige la préférence pour un essai probablement silencieux. Compare à AN216b, AN228b et au classement hiérarchique seul sur les 137 jeux. Préserve les commandes protégées et les résultats intermédiaires, sans règle par jeu, décision SIC, fusion sur main ni déploiement.

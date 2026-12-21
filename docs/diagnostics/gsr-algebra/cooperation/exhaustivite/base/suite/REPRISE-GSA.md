@@ -1,6 +1,6 @@
 # Reprendre GSA après B271
 
-**[Reprise actuelle · AN217–AN288](../../../integration/CHANTIER-ONTOLOGIE.md)** · [Dernière mesure autonome AN216b](../../../integration/AN216-RAPPORT.md). Prochaine étape **AN217**. Inventorier les connaissances du monde déjà représentées dans Logos, SIC et GSA avant de les rendre déclaratives et interrogeables.
+**[Bilan AN217–228](../../../integration/AN228-RAPPORT.md)** · [Feuille de route](../../../integration/CHANTIER-ONTOLOGIE.md). AN228b a changé les décisions de 34 niveaux sans modifier les 146 victoires sur 923. Avant AN229, terminer la validation des témoins de présence et comparer le coût des questions au progrès vers le but.
 
 ## Historique des travaux
 

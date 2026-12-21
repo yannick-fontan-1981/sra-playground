@@ -1,6 +1,6 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Reprise actuelle · AN217–AN288](CHANTIER-ONTOLOGIE.md)** · [Dernière mesure autonome AN216b](AN216-RAPPORT.md). Prochaine étape **AN217**. Inventorier les connaissances du monde déjà représentées dans Logos, SIC et GSA avant de les rendre déclaratives et interrogeables.
+**[Bilan AN217–228](AN228-RAPPORT.md)** · [Feuille de route](CHANTIER-ONTOLOGIE.md). AN228b a changé les décisions de 34 niveaux sans modifier les 146 victoires sur 923. Avant AN229, terminer la validation des témoins de présence et comparer le coût des questions au progrès vers le but.
 
 ## Historique des travaux
 

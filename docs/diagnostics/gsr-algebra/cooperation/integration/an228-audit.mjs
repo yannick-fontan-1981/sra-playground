@@ -50,6 +50,7 @@ const summary = () => ({
   pooled: 0,
 });
 const close = (a, b) => assert(Math.abs(a - b) < 1e-10, a + ' != ' + b);
+const parity = new Map();
 function inspect(event) {
   const { code, level, arm, v, result } = event;
   if (['observe', 'active'].includes(arm)) control.accept(event);
@@ -63,6 +64,17 @@ function inspect(event) {
     assert.equal(t.vote.projected, v.command);
     stats.roles++;
     if (['local', 'remote', 'linked'].includes(r.response)) stats.hits++;
+  }
+  if (arm === 'base' || arm === 'observe') {
+    const id = code + '/' + v.ticket;
+    const trace = [v.source, v.library.agenda.meaning.world, result.validation.agenda.meaning.world];
+    if (arm === 'base') {
+      assert(!parity.has(id));
+      parity.set(id, trace);
+    } else {
+      assert.deepEqual(trace, parity.get(id), id);
+      parity.delete(id);
+    }
   }
   if (arm === 'base') {
     assert(!note);
@@ -211,6 +223,7 @@ for (const [key, left, right] of [
     }
   }
 }
+assert.equal(parity.size, 0);
 const report = { source, best, comparisons, rows };
 writeFileSync(join(dest, phase + '-ontology.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(
