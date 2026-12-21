@@ -70,11 +70,14 @@ seed = parseInt(
 );
 
 const files = fs.readdirSync(dir, { recursive: true });
+const packet = (b) => [b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds];
 const hash = (b) =>
   createHash('sha256')
-    .update(JSON.stringify([b.frame, b.frames, b.level, b.levelsCompleted, b.state, b.availableActionIds]))
+    .update(JSON.stringify(packet(b)))
     .digest('hex');
-const variants = arms.filter((x) => x !== '--investigate');
+const capture = arms.find((x) => x.startsWith('--percepts='))?.slice('--percepts='.length);
+const variants = arms.filter((x) => x !== '--investigate' && !x.startsWith('--percepts='));
+if (capture) assert.deepEqual([id, ...variants], ['AN228c', 'active']);
 for (const arm of variants.length ? variants : ['observe', 'active']) {
   const file = files.find((f) => f.split(/[\\/]/).pop() === code + '.' + arm + '.json');
   const { events, r } = read(
@@ -88,6 +91,7 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   );
   let b = await game({ type: 'load', code, level: 1 }),
     actions = 0;
+  const packets = capture ? [JSON.stringify(packet(b))] : null;
   const measure = ['AN204', 'AN216', 'AN216b', 'AN228b', 'AN228c'].includes(id)
     ? (await import('./an204-ground.mjs')).measureResponses
     : null;
@@ -103,7 +107,7 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   const score = { partner: 0, control: 0, both: 0, neither: 0 };
   let audit = false,
     pilot;
-  const ground = id === 'AN228c' ? await import('./an228c-ground.mjs') : null;
+  const ground = !capture && id === 'AN228c' ? await import('./an228c-ground.mjs') : null;
   const direct = [],
     triedLevels = new Set();
   const movements = ground
@@ -172,6 +176,7 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
     checkRoles?.(pilot, feedback.get(ticket), previous, b, s, roles);
     assert.equal(hash(b), to);
     assert.equal(b.levelsCompleted, credit);
+    packets?.push(JSON.stringify(packet(b)));
     // Retrospective check only. No access to the actor, no plan fed back.
     if (audit) {
       const scene = measureJointTransport(b.frame, []);
@@ -190,6 +195,10 @@ for (const arm of variants.length ? variants : ['observe', 'active']) {
   }
   assert.equal(b.levelsCompleted, r.levels);
   assert.equal(actions, r.actions);
+  if (packets) {
+    const { gzipSync } = await import('node:zlib');
+    fs.writeFileSync(resolve(capture, code + '.gz'), gzipSync(packets.join('\n')));
+  }
   if (measure)
     console.log(
       JSON.stringify({ code, arm, actions, won: r.levels, score, roles, ...(ground ? { direct } : {}) }),

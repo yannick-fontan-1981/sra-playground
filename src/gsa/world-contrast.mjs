@@ -45,6 +45,28 @@ const laws = {
   off: () => 0,
   toggle: (y) => 1 - y,
 };
+// A kinematic projection is conditional on the assumed movement. It carries
+// no evidence of isolation or of the mechanism that produced the movement.
+function project(scene, baseline, x, reference) {
+  return laws[scene.rule](baseline, x, reference);
+}
+export function movementBranches(relation, position, delta) {
+  const s = scenes[relation];
+  if (
+    s?.rule !== 'move' ||
+    !['assembly', 'container'].includes(relation) ||
+    ![position, delta].every((v) => Array.isArray(v) && v.length === 2 && v.every(Number.isSafeInteger))
+  )
+    throw Error('Invalid displacement');
+  return {
+    relation,
+    question: s.question,
+    models: [
+      { model: s.expected, position: position.map((v, i) => project(s, v, delta[i], 0)) },
+      { model: s.rival, position: [...position] },
+    ],
+  };
+}
 export function expect(
   relation,
   { a, b, reference, x, baseline, unit, referenceUnit, isolated, ambiguous, delay = 1, tick = 0 },
@@ -71,7 +93,7 @@ export function expect(
   if (['on', 'off'].includes(s.rule) && x !== 1) return blocked('direction');
   if (relation === 'condition' && baseline !== reference) return blocked('counterexample');
   if (x === reference) return blocked('no contrast');
-  const next = laws[s.rule](baseline, x, reference);
+  const next = project(s, baseline, x, reference);
   if (!Number.isFinite(next) || next === baseline) return blocked('no contrast');
   return {
     scope,

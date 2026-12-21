@@ -8,7 +8,7 @@ const anchor = (xs) =>
   xs.reduce((a, e) => (a.bbox[1] < e.bbox[1] || (a.bbox[1] === e.bbox[1] && a.bbox[0] < e.bbox[0]) ? a : e))
     .bbox;
 const shape = (e) => JSON.stringify(e.mask);
-function enclosed(inner, outer) {
+export function enclosed(inner, outer) {
   const [l, t, r, b] = outer.bbox,
     [x, y, u, v] = inner.bbox;
   if (!(l < x && x <= u && u < r && t < y && y <= v && v < b)) return false;

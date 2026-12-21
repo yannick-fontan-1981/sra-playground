@@ -1,5 +1,7 @@
 # GSA · Feuille de route AN217–AN288
 
+**[AN289–291 · Des images aux prévisions](AN291-RAPPORT.md)** · 137 jeux rejoués. Prévisions relationnelles dans 55 jeux. Le modèle reste en observation. [Suite AN292–294](AN289-312-PLAN.md#reprise-an292-à-an294).
+
 **[Chantier AN289–312](AN289-312-PLAN.md)** · Huit étapes planifiées pour construire et tester un modèle du monde à partir des perceptions. [Premier prompt](AN289-312-PLAN.md#premier-prompt).
 
 **La priorité est de construire une ontologie du monde que la perception puisse interroger.** Les [lots AN217–228 ont été exécutés](AN228-RAPPORT.md). La qualification des 137 jeux est complète. L’identité, les indicateurs et l’effet des détours restent partiels. La [consolidation AN228c](AN228c-RAPPORT.md) valide un détour utile et sert de témoin pour la première passe transversale. Cette feuille de route remplace la proposition de suite du [bilan AN216](AN216-RAPPORT.md#réévaluation-avant-an217). Les premiers tests de transfert sont hors ligne.
@@ -134,4 +136,4 @@ Pour chaque famille, exiger une fiche réutilisable, un exemple positif, un cas 
 
 ## Prompt de reprise
 
-[Reprendre avec AN289–291](AN289-312-PLAN.md#premier-prompt).
+[Reprendre avec AN292–294](AN289-312-PLAN.md#reprise-an292-à-an294).
