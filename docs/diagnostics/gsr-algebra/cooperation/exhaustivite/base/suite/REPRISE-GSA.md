@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN397–432](../../../integration/AN432-RAPPORT.md)** · 137 jeux, trois prévisions nettes gagnées et un mouvement perdu sur le panel réservé. Activation suspendue. [Reprise AN433](../../../integration/AN432-RAPPORT.md#reprise).
+**[Bilan AN433–444](../../../integration/AN444-RAPPORT.md)** · Deux séries sur 137 jeux. Un événement de transfert utile isolé sur le panel réservé, avantage global à la répétition locale. [Reprise AN445](../../../integration/AN444-RAPPORT.md#reprise).
+
+**[Bilan AN397–432](../../../integration/AN432-RAPPORT.md)** · 137 jeux, trois prévisions nettes gagnées et un mouvement perdu sur le panel réservé. Activation suspendue.
 
 **[Bilan AN349–396](../../../integration/AN396-RAPPORT.md)** · Loi cumulative conditionnelle sur SS11. Rappel inter-jeux non qualifié sur la nouvelle campagne. [Reprise](../../../integration/AN396-RAPPORT.md#reprise).
 

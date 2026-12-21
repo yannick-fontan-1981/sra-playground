@@ -7,8 +7,13 @@ import { moves } from '../../../../../src/gsa/observable-properties.mjs';
 import assert from 'node:assert/strict';
 const journal = unpack('AN357'),
   dev = read('AN397.json').partitions.development;
-const audit = unpack('AN430').archive.filter((g) => !dev.includes(g.fold));
-const data = unpack('AN397-observations').filter((g) => !dev.includes(g.fold));
+const [raw, test] = process.argv.includes('--an435')
+  ? ['AN435', 'AN443']
+  : process.argv.includes('--an433')
+    ? ['AN433', 'AN442']
+    : ['AN397', 'AN430'];
+const audit = unpack(test).archive.filter((g) => !dev.includes(g.fold));
+const data = unpack(raw + '-observations').filter((g) => !dev.includes(g.fold));
 const base = rebuild(journal, null);
 const cached = data.map((g) => {
   const pilot = new Forecaster(new Atlas(base.rules), journal.programs, base.prefixes);
@@ -86,7 +91,7 @@ const direct = evaluate(null),
   wide = evaluate(null, 2);
 assert.equal(direct.changed, 0);
 const minus = dev.map((f) => evaluate(f));
-publish('AN419.json', { direct, wide, minus });
+publish(test === 'AN430' ? 'AN419.json' : test + '-sources.json', { direct, wide, minus });
 console.log(
   direct.hits,
   wide.hits,
