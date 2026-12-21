@@ -7,11 +7,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 const manifest = read('AN313.json');
-const fresh = process.argv.includes('--fresh');
+const campaign = process.argv.includes('--an397') ? 'AN397' : 'AN349';
+const fresh = campaign === 'AN397' || process.argv.includes('--fresh');
 let receipts;
 if (fresh) {
-  const body = gunzipSync(readFileSync(file('AN349-fresh.gz'))).toString();
-  assert.equal(hash(body), read('AN349-fresh.json').sha);
+  const body = gunzipSync(readFileSync(file(campaign + '-fresh.gz'))).toString();
+  assert.equal(hash(body), read(campaign + '-fresh.json').sha);
   receipts = JSON.parse(body);
 }
 const archive = [],
@@ -78,7 +79,7 @@ for await (const g of fresh ? receipts : replays()) {
 assert.equal(archive.length, 137);
 const total = summary.reduce((n, g) => n + g.count, 0);
 if (!fresh) assert.equal(total, 36809);
-const name = 'AN352-' + (fresh ? 'fresh' : 'history');
+const name = campaign === 'AN397' ? 'AN397-observations' : 'AN352-' + (fresh ? 'fresh' : 'history');
 const body = JSON.stringify(archive);
 const url = file(name + '.gz');
 if (process.argv.includes('--write')) writeFileSync(url, gzipSync(body));
