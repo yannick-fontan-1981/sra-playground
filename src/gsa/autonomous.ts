@@ -1,3 +1,4 @@
+import { Roles } from './roles.ts';
 import type {
   NativeObservation,
   NativeRows,
@@ -22,7 +23,7 @@ export type Prediction = {
   command: NativeCommand;
   cost: number;
   support: number;
-  test?: (next: Board) => boolean | undefined;
+  test?: (next: Board) => boolean | undefined | Promise<boolean | undefined>;
 };
 export const click = ([x, y]: NativePoint): NativeCommand => ({ action_ref: 'ACTION6', data: { x, y } });
 export const center = (box: readonly number[]): NativePoint => [
@@ -57,6 +58,7 @@ export function path<T>(
 
 export class Autonomous {
   private fallback: GsaPilot;
+  private roles = new Roles();
   private twin = new TwinModel();
   private last?: { board: Board; p: Prediction };
   private rejected = new Set<string>();
@@ -70,6 +72,7 @@ export class Autonomous {
     this.fallback = new GsaPilot(fold);
   }
   boundary() {
+    this.roles.reset();
     this.last = undefined;
     this.fallback = new GsaPilot(this.fold);
     this.rules = gridRules();
@@ -97,6 +100,7 @@ export class Autonomous {
       choices.push(p);
     };
     if (b.o.available_action_refs.includes('ACTION6')) await this.rules(b, offer);
+    offer(this.roles.predict(b));
     offer(this.twin.predict(b));
     const score = (p: Prediction) => {
       const history = this.local.get(p.rule) ?? [];
@@ -141,7 +145,7 @@ export class Autonomous {
       action: p.command,
     };
   }
-  feedback(next: Board) {
+  async feedback(next: Board) {
     const pending = this.last;
     if (!pending) throw Error('No action');
     const { board, p } = pending;
@@ -152,7 +156,7 @@ export class Autonomous {
       return 'credit';
     }
     const changed = next.o.frame_hash !== board.o.frame_hash;
-    const match = p.test?.(next);
+    const match = await p.test?.(next);
     this.fallback.record(board.o, next.o, p.command, match ?? null);
     this.twin.observe(board, next, p.command);
     if (match === false || (!changed && match !== true)) {

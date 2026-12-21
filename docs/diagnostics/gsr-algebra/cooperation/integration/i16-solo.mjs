@@ -87,7 +87,7 @@ export async function solo(code, board, game, target, budgets, limit) {
       );
       if (autonomous) {
         ({ packet, o } = await read());
-        const outcome = autonomous.feedback({ o, rows: board.frame, inputs: [], left: left - 1 });
+        const outcome = await autonomous.feedback({ o, rows: board.frame, inputs: [], left: left - 1 });
         globalThis.i2Record('result', { ticket, outcome, after: o.observation_ref });
       }
       if (board.levelsCompleted >= level) break;

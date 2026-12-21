@@ -95,7 +95,7 @@ function hasCenteredInset(part: Part, parts: Part[]): boolean {
   });
 }
 
-function measure(rows: NativeRows, memory: Memory | null): { scene: Scene; ground: number; highlight: number } | null {
+function measure(rows: NativeRows, memory: Pick<Memory, 'ground' | 'highlight'> | null): { scene: Scene; ground: number; highlight: number } | null {
   const parts = geometricComponents(rows);
   const distinct = (p: Part) => boxWidth(p.bbox) === boxHeight(p.bbox) && boxWidth(p.bbox) >= 4
     && p.area > boxWidth(p.bbox) && p.area < boxWidth(p.bbox) ** 2;

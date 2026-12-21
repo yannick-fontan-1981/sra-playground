@@ -1,3 +1,4 @@
+import { constraintRules } from './constraints.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import { arrows, inRay } from '../sic/indicated-jump.ts';
 import { jumps, displacement } from '../sic/highlighted-route.ts';
@@ -78,12 +79,15 @@ function repairs(b: Board, offer: Emit) {
   }
 }
 export function gridRules() {
+  const constraints = constraintRules();
+  let terrain: Pick<NonNullable<ReturnType<typeof jumps>>, 'ground' | 'highlight'> | null = null;
   let ring: number | null = null,
     prior: ReturnType<typeof light> = null;
   let slots: ReturnType<typeof measureSlotLayout> = null;
   let portable: ReturnType<typeof measurePortableSlotLayout> = null;
   return async (b: Board, offer: Emit) => {
     const { o, rows } = b;
+    await constraints(b, offer);
     const symbols = arrows(rows, ring);
     if (symbols) {
       const { actor, terminal, pitch } = symbols;
@@ -119,7 +123,8 @@ export function gridRules() {
         });
       }
     }
-    const leap = jumps(rows, null)?.scene;
+    const seen = jumps(rows, terrain) ?? jumps(rows, null);
+    const leap = seen?.scene;
     if (leap) {
       const seq = path(
         leap.actor,
@@ -138,7 +143,9 @@ export function gridRules() {
           cost: seq.length,
           command: click(dest),
           test: (t) => {
-            const next = jumps(t.rows, null);
+            const next = jumps(t.rows, seen);
+            if (next && same(next.scene.actor.point, dest))
+              terrain = { ground: next.ground, highlight: next.highlight };
             return next ? same(next.scene.actor.point, dest) : undefined;
           },
         });
@@ -149,18 +156,36 @@ export function gridRules() {
       const { tiles, goal, actor } = scene;
       const start = tiles.find((t) => same(t.point, actor));
       if (start) {
-        const seq = path(
-          start,
-          (t) => same(t.point, goal),
-          (t) =>
-            tiles.filter(
-              (u) => Math.abs(u.point[0] - t.point[0]) + Math.abs(u.point[1] - t.point[1]) === lightPitch,
-            ),
-          (t) => t.point.join(),
-          tiles.length,
-        );
-        const n = seq?.findIndex((t) => t.lit > 0);
-        const safe = seq?.[n === -1 ? seq.length - 1 : (n ?? 0) - 1];
+        // A click follows a shortest path computed by the game. Check
+        // intermediate exposure before choosing a nearer stopping tile.
+        const wave = (at: typeof start) => {
+          const visited = new Map([[at.point.join(), { tile: at, depth: 0, light: 0 }]]);
+          for (const current of visited.values()) {
+            const [x, y] = current.tile.point;
+            for (const [dx, dy] of [
+              [1, 0],
+              [0, 1],
+              [-1, 0],
+              [0, -1],
+            ] as const) {
+              const p = [x + dx * lightPitch, y + dy * lightPitch];
+              if (visited.has(p.join())) continue;
+              const tile = tiles.find((v) => same(v.point, p));
+              if (tile)
+                visited.set(p.join(), { tile, depth: current.depth + 1, light: current.light + tile.lit });
+            }
+          }
+          return visited;
+        };
+        const target = tiles.find((t) => same(t.point, goal));
+        const from = wave(start),
+          to = target ? wave(target) : undefined;
+        const remaining = (t: typeof start) => to?.get(t.point.join())?.depth ?? Infinity;
+        const safe = [...from.values()]
+          .filter((v) => v.depth && remaining(v.tile) < remaining(start))
+          .sort(
+            (a, b) => a.light - b.light || remaining(a.tile) - remaining(b.tile) || a.depth - b.depth,
+          )[0]?.tile;
         if (safe) {
           const [x, y] = safe.point;
           offer({

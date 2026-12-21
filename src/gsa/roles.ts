@@ -1,0 +1,182 @@
+import { advance, confirms, directions, readBoard, type Board as Pose } from '../sic/context-board.ts';
+import { exposeGround } from '../sic/context-delivery.ts';
+import { relayAxes } from '../sic/observed-relay-plan.ts';
+import type { Board, Prediction } from './autonomous.ts';
+
+const distance = (a: number, b: number) => Math.abs((a >> 6) - (b >> 6)) + Math.abs((a % 64) - (b % 64));
+const rotate = (p: Pose) => ({ ...p, active: (p.active + 1) % p.positions.length });
+type Node = { pose: Pose; path: number[]; rank: number };
+const image = (p: Pose) =>
+  JSON.stringify([
+    p.positions,
+    p.active,
+    p.cells,
+    p.under,
+    p.delivery?.layers,
+    p.delivery?.links,
+    p.delivery?.support,
+    p.delivery?.ground,
+  ]);
+function deficit(p: Pose) {
+  const { grid, positions, delivery, cells } = p;
+  let total = 0;
+  for (const [actor, role] of grid.roles.entries()) {
+    const pos = positions[actor]!;
+    const targets = delivery?.targets[actor] ?? [];
+    const missing = targets.filter((site) => cells[site] !== role.load);
+    if (missing.length) {
+      const loads = Object.keys(cells)
+        .map(Number)
+        .filter((n) => cells[n] === role.load);
+      if (!loads.length) return Infinity;
+      for (const site of missing) total += Math.min(...loads.map((n) => distance(n, site))) + 2;
+      total += Math.min(...loads.map((n) => distance(n, pos)));
+    } else if (!delivery || delivery.arrivals.includes(actor)) total += distance(pos, role.goal);
+  }
+  return total;
+}
+// Bounded, best-first joint simulation. The model's transition primitive
+// returns states only. No native plan, objective selector or ticket enters.
+export function search(start: Pose, limit: number, max = 32000) {
+  const queue: Node[] = [{ pose: start, path: [], rank: 0 }];
+  const reached = new Map<string, number>([[image(start), 0]]);
+  for (let count = 0; queue.length && count < max; count++) {
+    const current = queue.shift()!;
+    if (deficit(current.pose) === 0) return current.path;
+    if (current.path.length >= limit) continue;
+    for (const axis of [...relayAxes, 0]) {
+      const pose = axis ? advance(current.pose, { actor: current.pose.active, axis }) : rotate(current.pose);
+      if (!pose) continue;
+      const steps = current.path.length + 1;
+      const signature = image(pose);
+      if ((reached.get(signature) ?? Infinity) <= steps) continue;
+      reached.set(signature, steps);
+      const score = deficit(pose);
+      if (!Number.isFinite(score)) continue;
+      const rank = steps + score * 2;
+      let lo = 0,
+        hi = queue.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (queue[mid]!.rank <= rank) lo = mid + 1;
+        else hi = mid;
+      }
+      queue.splice(lo, 0, { rank, pose, path: [...current.path, axis] });
+    }
+  }
+}
+export class Roles {
+  private pose?: Pose;
+  private route: number[] = [];
+  private stopped = false;
+  private knowledge = new Map<string, Set<number>>();
+  private remembered = new Map<string, number>();
+  private layout?: string;
+  private confirmed = new Set<string>();
+  private visited = new Map<string, Set<string>>();
+  private evidence = 0;
+  reset() {
+    if (this.pose && this.confirmed.size === directions.length) {
+      this.remembered.clear();
+      for (const [name, axes] of this.knowledge)
+        if (axes.size === 1) this.remembered.set(name, [...axes][0]!);
+    }
+    this.pose = undefined;
+    this.stopped = false;
+    this.route = [];
+    this.knowledge.clear();
+    this.visited.clear();
+    this.confirmed.clear();
+    this.evidence = 0;
+  }
+  predict(b: Board): Prediction | undefined {
+    if (this.stopped || !directions.every((a) => b.o.available_action_refs.includes(a))) return;
+    const switches = b.o.available_action_refs.filter(
+      (a) => /^ACTION[1-5]$/.test(a) && !directions.includes(a),
+    );
+    if (switches.length !== 1) return;
+    if (!this.pose) {
+      const p = readBoard(b.rows);
+      if (!p || !confirms(p, b.rows)) {
+        this.stopped = true;
+        return;
+      }
+      this.pose = p;
+      const layout = JSON.stringify([p.grid.pitch, p.positions.length, directions, switches]);
+      if (layout !== this.layout) this.remembered.clear();
+      this.layout = layout;
+      for (const action of directions) this.knowledge.set(action, new Set(relayAxes));
+    }
+    const before = this.pose;
+    if (!confirms(before, b.rows) || b.left < 1) {
+      this.stopped = true;
+      return;
+    }
+    if (!this.route.length) this.route = search(before, b.left) ?? [];
+    const axis = this.route[0];
+    if (axis === undefined) {
+      this.stopped = true;
+      return;
+    }
+    const visited = this.visited.get(b.o.frame_hash) ?? new Set<string>();
+    const probes = directions.filter((a) => !visited.has(a) && this.knowledge.get(a)!.has(axis));
+    const known = probes.find((a) => this.knowledge.get(a)!.size === 1);
+    const proposed =
+      axis === 0
+        ? switches[0]
+        : (known ??
+          probes.find((a) => this.remembered.get(a) === axis) ??
+          probes.find((a) => relayAxes[directions.indexOf(a)] === axis) ??
+          probes[0]);
+    if (!proposed) {
+      this.stopped = true;
+      return;
+    }
+    return {
+      rule: axis === 0 ? 'focus' : known ? 'role-plan' : 'role-test',
+      cost: this.route.length,
+      support: 12,
+      command: { action_ref: proposed, data: {} },
+      operations: ['C01', 'R03', 'S03', 'R02', 'S06', 'P03'],
+      test: (next) => {
+        this.evidence++;
+        const selected = axis === 0;
+        const options = selected ? [0] : [...this.knowledge.get(proposed)!];
+        const fits = options.flatMap((a) => {
+          const p = a === 0 ? rotate(before) : advance(before, { actor: before.active, axis: a });
+          if (!p) return [];
+          const pose = confirms(p, next.rows)
+            ? p
+            : p.delivery
+              ? exposeGround(before, p, next.rows)
+              : undefined;
+          return pose && confirms(pose, next.rows) ? [{ a, pose }] : [];
+        });
+        if (fits.length !== 1) {
+          if (!selected && !fits.length && confirms(before, next.rows)) {
+            visited.add(proposed);
+            this.visited.set(b.o.frame_hash, visited);
+            const possibilities = this.knowledge.get(proposed)!;
+            for (const a of options)
+              if (advance(before, { actor: before.active, axis: a })) possibilities.delete(a);
+            if (!possibilities.size) this.stopped = true;
+            return false;
+          }
+          this.stopped = true;
+          return;
+        }
+        const { a, pose } = fits[0]!;
+        if (!selected) {
+          this.knowledge.set(proposed, new Set([a]));
+          this.confirmed.add(proposed);
+          for (const [name, axes] of this.knowledge) if (name !== proposed) axes.delete(a);
+          if (this.remembered.get(proposed) !== a) this.remembered.delete(proposed);
+        }
+        this.pose = pose;
+        if (a === axis) this.route.shift();
+        else this.route = [];
+        return a === axis;
+      },
+    };
+  }
+}
