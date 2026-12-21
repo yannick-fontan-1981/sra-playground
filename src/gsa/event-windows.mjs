@@ -128,3 +128,12 @@ export function learnLifecycle(spec, samples, keys) {
     }))
     .sort((a, b) => b.hits - a.hits);
 }
+
+// Pause the temporal window on a repeated public scene. Missing comparisons
+// are not equivalent to equality. Preserve the first observed transition.
+export function eventClock(spec, events) {
+  return forecastWindow(
+    spec,
+    events.filter((e, i) => !i || e.scene == null || e.scene !== events[i - 1].scene),
+  );
+}
