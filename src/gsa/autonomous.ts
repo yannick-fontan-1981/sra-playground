@@ -24,6 +24,7 @@ export type Board = {
   left: number;
 };
 export type Prediction = {
+  induction?: unknown;
   analogy?: Projection & { effect: string; distance: number };
   rule: string;
   operations: string[];
@@ -80,7 +81,19 @@ export class Autonomous {
   private fold?: number;
   private actors: boolean;
   private transfer?: Transfer;
-  constructor(fold?: number, actors = true, mode: 'off' | 'local' | 'analogy' = 'off') {
+  private night = 0;
+  private donor?: number;
+  constructor(
+    fold?: number,
+    actors = true,
+    mode: 'off' | 'local' | 'analogy' = 'off',
+    night = 0,
+    donor = false,
+  ) {
+    this.night = night;
+    this.donor = donor ? fold : undefined;
+    this.roles = new Roles(night, this.donor);
+    this.twin = new TwinModel(this.donor);
     if (mode !== 'off' && fold !== undefined) this.transfer = new Transfer(fold, mode === 'analogy');
     this.actors = actors;
     this.fold = fold;
@@ -96,7 +109,7 @@ export class Autonomous {
     this.last = undefined;
     this.fallback = new GsaPilot(this.fold);
     this.rules = gridRules();
-    this.twin = new TwinModel();
+    this.twin = new TwinModel(this.donor);
     this.rejected.clear();
     this.attempts.clear();
     this.local.clear();
@@ -165,6 +178,7 @@ export class Autonomous {
       command: key(p.command),
       strategy: p.rule,
       operations: p.operations,
+      ...(p.induction ? { induction: p.induction } : {}),
       ...(p.analogy ? { analogy: p.analogy } : {}),
       cost: p.cost,
       alternatives: choices.length,

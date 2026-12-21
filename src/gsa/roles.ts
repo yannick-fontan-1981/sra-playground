@@ -1,3 +1,4 @@
+import { deliveryPlan, counterPlan } from './delivery.ts';
 import { advance, confirms, directions, readBoard, type Board as Pose } from '../sic/context-board.ts';
 import { exposeGround } from '../sic/context-delivery.ts';
 import { relayAxes } from '../sic/observed-relay-plan.ts';
@@ -66,6 +67,14 @@ export function search(start: Pose, limit: number, max = 32000) {
   }
 }
 export class Roles {
+  private stage: number;
+  private fold?: number;
+  private source?: NonNullable<ReturnType<typeof counterPlan>>['proof'];
+  private expanded = false;
+  constructor(stage = 0, fold?: number) {
+    this.stage = stage;
+    this.fold = fold;
+  }
   private pose?: Pose;
   private route: number[] = [];
   private stopped = false;
@@ -81,6 +90,8 @@ export class Roles {
         if (axes.size === 1) this.remembered.set(name, [...axes][0]!);
     }
     this.pose = undefined;
+    this.source = undefined;
+    this.expanded = false;
     this.stopped = false;
     this.route = [];
     this.knowledge.clear();
@@ -105,12 +116,26 @@ export class Roles {
       this.layout = layout;
       for (const action of directions) this.knowledge.set(action, new Set(relayAxes));
     }
-    const before = this.pose;
+    let before = this.pose;
     if (!confirms(before, b.rows) || b.left < 1) {
       this.stopped = true;
       return;
     }
-    if (!this.route.length) this.route = search(before, b.left) ?? [];
+    if (!this.route.length) {
+      this.route = search(before, b.left) ?? [];
+      if (!this.route.length && this.stage >= 26 && before.delivery) {
+        this.expanded = true;
+        this.route = deliveryPlan(before, b.left, 16500) ?? [];
+        if (!this.route.length && this.fold !== undefined) {
+          const rival = counterPlan(before, b.left, this.fold);
+          if (rival) {
+            this.route = rival.steps;
+            this.pose = before = rival.rival;
+            this.source = rival.proof;
+          }
+        }
+      }
+    }
     const axis = this.route[0];
     if (axis === undefined) {
       this.stopped = true;
@@ -131,7 +156,18 @@ export class Roles {
       return;
     }
     return {
-      rule: axis === 0 ? 'focus' : known ? 'role-plan' : 'role-test',
+      ...(this.source ? { induction: { kind: 'rear', ...this.source } } : {}),
+      rule: this.expanded
+        ? axis === 0
+          ? 'stance-focus'
+          : known
+            ? 'stance-plan'
+            : 'stance-test'
+        : axis === 0
+          ? 'focus'
+          : known
+            ? 'role-plan'
+            : 'role-test',
       cost: this.route.length,
       support: 12,
       command: { action_ref: proposed, data: {} },
@@ -170,6 +206,7 @@ export class Roles {
           if (this.remembered.get(proposed) !== a) this.remembered.delete(proposed);
         }
         this.pose = pose;
+        if (this.source && (--this.source.distance <= 0 || a !== axis)) this.source = undefined;
         if (a === axis) this.route.shift();
         else this.route = [];
         return a === axis;

@@ -1,3 +1,4 @@
+import { transport } from './covariance.ts';
 import {
   measureCoupledPairs,
   matchCoupledPair,
@@ -22,6 +23,11 @@ const read = (b: Board, previous?: CoupledPair) => {
   if (match) return { ...pair, boxes: match.boxes };
 };
 export class TwinModel {
+  private donor?: number;
+  private veto = false;
+  constructor(donor?: number) {
+    this.donor = donor;
+  }
   private pair?: CoupledPair;
   private evidence = new Map<string, Sample[]>();
   private floor = new Set<number>();
@@ -72,6 +78,8 @@ export class TwinModel {
       signs.set(axis, sign);
     }
     if (!signs.size || !this.floor.size) return;
+    const projection = this.donor !== undefined && !this.veto ? transport(this.donor, signs) : [];
+    for (const h of projection) signs.set(h.axis, h.parity);
     const models = new Map<string, [number, number]>();
     for (const cmd of probes) {
       const samples = this.evidence.get(cmd.action_ref)!;
@@ -108,6 +116,7 @@ export class TwinModel {
     const first = route?.[0];
     if (!route || !first) return;
     return {
+      ...(projection.length ? { induction: { kind: 'covariance', projection } } : {}),
       rule: 'rendezvous',
       operations: ['C01', 'R03', 'R02', 'S06'],
       cost: route.length,
@@ -115,7 +124,10 @@ export class TwinModel {
       command: { action_ref: first.via, data: {} },
       test: (next) => {
         const seen = read(next, pair);
-        return seen ? same(positions(seen), first.positions) : undefined;
+        if (!seen) return;
+        const ok = same(positions(seen), first.positions);
+        if (!ok && projection.length) this.veto = true;
+        return ok;
       },
     };
   }
