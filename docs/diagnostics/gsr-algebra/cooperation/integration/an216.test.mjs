@@ -109,3 +109,50 @@ test('the information preference drops for repeated null tests', () => {
   assert(!r.offer({ left: 10 }, fresh, 'ACTION6:3,3', []));
   assert.equal(r.trace.vote.projected, 'ACTION6:1,1');
 });
+test('a silent probe preserves the next frontier choice until a state change', () => {
+  const b = fixture(),
+    w = new SemanticWorld(true),
+    r = new RoleInquiry(true);
+  w.observe(b);
+  const fresh = b.o.entities.map((e) => ({
+    e,
+    c: { action_ref: 'ACTION6', data: { x: e.bbox[0], y: e.bbox[1] } },
+  }));
+  r.previous = 'still';
+  r.observe(b, w, fresh);
+  assert(r.offer({ left: 12 }, fresh, 'ACTION6:3,3', []));
+  r.issue(undefined, 'ACTION1');
+  r.review(b, b, 'still', { results: [] });
+  assert(!r.offer({ left: 11 }, fresh, 'ACTION6:3,3', []));
+  r.review(b, b, 'change', { results: [] });
+  assert.equal(r.spent, false);
+});
+test('a large unbound item cannot override a structured candidate', () => {
+  const b = fixture(),
+    w = new SemanticWorld(true),
+    r = new RoleInquiry(true);
+  const other = {
+    ...b.o.entities[0],
+    id: 5,
+    signature: 'odd',
+    area: 5,
+    bbox: [10, 10, 14, 10],
+    mask: [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+      [4, 0],
+    ],
+  };
+  b.o.entities.push(other);
+  w.observe(b);
+  const fresh = [other, b.o.entities[0]].map((e) => ({
+    e,
+    c: { action_ref: 'ACTION6', data: { x: e.bbox[0], y: e.bbox[1] } },
+  }));
+  r.previous = 'still';
+  r.observe(b, w, fresh);
+  r.history.set(r.estimate(fresh[1].e).family, 4);
+  assert(!r.offer({ left: 12 }, fresh, 'ACTION6:1,1', []));
+});

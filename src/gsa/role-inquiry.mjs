@@ -102,6 +102,7 @@ export class RoleInquiry {
   }
   offer(b, fresh, prior, log) {
     if (
+      this.spent ||
       this.previous !== 'still' ||
       this.probes >= 3 ||
       b.left < 2 ||
@@ -123,7 +124,13 @@ export class RoleInquiry {
     const best = ranked[0];
     if (!best) return;
     const retained = fresh.find((x) => key(x.c) === prior);
-    if (retained && this.estimate(retained.e).family === best.h.family) return;
+    if (retained) {
+      const incumbent = this.estimate(retained.e);
+      if (incumbent.family === best.h.family) return;
+      // Novelty alone cannot displace a relationally grounded or previously productive input.
+      if (this.world.predictions.has(retained.e) && !this.world.predictions.has(best.e)) return;
+      if (incumbent.predicted && incumbent.predicted !== 'quiet') return;
+    }
     this.trace.vote = {
       prior,
       projected: key(best.c),
@@ -133,6 +140,7 @@ export class RoleInquiry {
     };
     if (!this.enabled) return;
     this.probes++;
+    this.spent = true;
 
     return {
       id: key(best.c),
@@ -172,6 +180,7 @@ export class RoleInquiry {
     const r = {};
 
     this.previous = effect;
+    if (effect === 'change') this.spent = false;
     const w = this.world,
       e = this.subject;
     if (
