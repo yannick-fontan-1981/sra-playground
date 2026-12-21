@@ -5,7 +5,9 @@ import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from './i1-review.mjs';
 import catalog from './catalog.json' with { type: 'json' };
-import report from './A11.json' with { type: 'json' };
+import previous from './A11.json' with { type: 'json' };
+const a12 = process.argv.includes('--a12');
+const report = a12 ? (await import('./A12.json', { with: { type: 'json' } })).default : previous;
 import teacher from './I16b.json' with { type: 'json' };
 const [mixed, solo, out] = process.argv.slice(2);
 function reader(folder, source, alone) {
@@ -37,7 +39,7 @@ function reader(folder, source, alone) {
   };
 }
 const reference = reader(mixed, teacher.source, false),
-  active = reader(solo, report.third.source, true);
+  active = reader(solo, a12 ? report.source : report.third.source, true);
 const table = [],
   summary = {},
   firstMissing = {};
@@ -93,7 +95,7 @@ for (const game of catalog) {
 assert.equal(table.filter((x) => x.won).length, report.summary.won - report.summary.beyondTeacher);
 const keys = Object.keys(table[0]);
 writeFileSync(
-  join(out, 'A11-divergences.csv'),
+  join(out, a12 ? 'A12-divergences.csv' : 'A11-divergences.csv'),
   [keys.join(','), ...table.map((x) => keys.map((k) => x[k]).join(','))].join('\n') + '\n',
 );
 console.log(

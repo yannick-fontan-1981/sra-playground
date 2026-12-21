@@ -1,0 +1,65 @@
+[
+  {
+    "code": "SS06",
+    "levels": 1,
+    "steps": 33,
+    "digest": "73ee51f716f36ada2e4abb33e30c4d977f500926cedc0d0d8b09603d2e5dd5b2",
+    "local": "working-prototype"
+  },
+  {
+    "code": "SS07",
+    "levels": 1,
+    "steps": 43,
+    "digest": "28ef70c924f5f2d32143fa429b4955c157d3818ad4d3c914db8d197ce5790645",
+    "local": "working-prototype"
+  },
+  {
+    "code": "SS08",
+    "levels": 1,
+    "steps": 28,
+    "digest": "dce29082bab00d12c4aaed3a3c9c40df874b42c2fea8682f42cf239ef22ac05a",
+    "local": "working-prototype"
+  },
+  {
+    "code": "SS09",
+    "levels": 1,
+    "steps": 52,
+    "digest": "e1f255e9885fbf97acfebf8b6c2e3bf2b35b79ca921b1d440c287f858a32fa98",
+    "local": "working-prototype"
+  },
+  {
+    "code": "SS10",
+    "levels": 1,
+    "steps": 74,
+    "digest": "a5ce327adb0c1197f081a7ac435ea755909ea4c7534a6a8daa87db0fa3c1b8c6",
+    "local": "working-prototype"
+  },
+  {
+    "code": "SS11",
+    "levels": 1,
+    "steps": 31,
+    "digest": "5d0e90255427aa38a6906292249681c3dc6422348a5b8575b9388b5d90be7970",
+    "local": "working-prototype"
+  },
+  {
+    "code": "SS12",
+    "levels": 1,
+    "steps": 50,
+    "digest": "2bd3ad3aced82c2a479c441fd71bbb3e395682793eda0b077ac63e6891f8d7c8",
+    "local": "working-prototype"
+  },
+  {
+    "code": "SS14",
+    "levels": 1,
+    "steps": 34,
+    "digest": "51a827fd6cad0fe7c8f0771309fe50e3d44deeb8fbfe0c3117cedf761dc850f7",
+    "local": "90f8feb20"
+  },
+  {
+    "code": "HDL2",
+    "levels": 2,
+    "steps": 75,
+    "digest": "d0aca125f1f030fb6abfdeb15c67072ea570a83d5d5020cbd0746049e3fe298a",
+    "local": "working-prototype"
+  }
+]
