@@ -293,3 +293,6 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
   };
 }
+
+// Stateless public geometry shared with the autonomous controller.
+export { measure as arrows, inRay };

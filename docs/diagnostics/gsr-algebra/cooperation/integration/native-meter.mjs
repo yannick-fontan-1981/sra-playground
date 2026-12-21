@@ -226,7 +226,13 @@ if (process.env.SIC_REPLAY_CHILD === '1' && process.send) {
               '})',
           );
         }
-        if (process.env.GSA_I16 === '1' && arm === 'base') {
+        if (process.env.GSA_A11 === '1') {
+          // Even accidental service acquisition is a failed autonomous run.
+          const init = 'solver=await createNativeV6Runtime(';
+          if (!s.includes(init)) throw Error(init);
+          s = s.replace(init, "solver=await (()=>{throw Error('SIC disabled')})(");
+        }
+        if (process.env.GSA_A11 === '1' || (process.env.GSA_I16 === '1' && arm === 'base')) {
           const anchor = 'const recoveries = { reset: 0, undo: 0 };';
           if (s.split(anchor).length !== 2) throw Error(anchor);
           s = s.replace(

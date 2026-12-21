@@ -66,19 +66,21 @@ if (i2 && arm === 'plan-i2') {
   console.log(
     JSON.stringify(
       batches.flatMap((b) =>
-        (i3b
-          ? process.env.GSA_ADMISSION === '1'
-            ? goalFold
-              ? process.env.GSA_I11 === '1'
-                ? ['active', 'observe', 'base']
-                : ['active', 'observe']
-              : process.env.GSA_RELAY_ONLY === '1'
-                ? ['relay']
-                : ['active', 'observe', 'relay']
-            : ['active', 'observe', 'base']
-          : i3
-            ? ['active', 'observe', 'off', 'base']
-            : ['active', 'observe', 'off']
+        (process.env.GSA_A11 === '1'
+          ? ['active', 'base']
+          : i3b
+            ? process.env.GSA_ADMISSION === '1'
+              ? goalFold
+                ? process.env.GSA_I11 === '1'
+                  ? ['active', 'observe', 'base']
+                  : ['active', 'observe']
+                : process.env.GSA_RELAY_ONLY === '1'
+                  ? ['relay']
+                  : ['active', 'observe', 'relay']
+              : ['active', 'observe', 'base']
+            : i3
+              ? ['active', 'observe', 'off', 'base']
+              : ['active', 'observe', 'off']
         ).map((arm) => ({
           id: b.id,
           arm,
@@ -159,7 +161,7 @@ for (const game of selected) {
     console.log(code, arm, run.levels, run.actions, run.reason, run.message ?? '');
     assert.equal(run.code, code);
     assert.equal(run.target, limit === 'auto' ? game.levels : Number(limit));
-    if (process.env.GSA_I16 === '1' && arm === 'base') {
+    if (process.env.GSA_A11 === '1' || (process.env.GSA_I16 === '1' && arm === 'base')) {
       assert.equal(run.authority, 0);
       assert.equal(run.mode, 'gsa-only');
     } else assert.equal(run.authority, run.actions);

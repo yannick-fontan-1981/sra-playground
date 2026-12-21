@@ -480,3 +480,6 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
     },
   };
 }
+
+// Stateless public geometry shared with the autonomous controller.
+export { measure as light, pitch as lightPitch };

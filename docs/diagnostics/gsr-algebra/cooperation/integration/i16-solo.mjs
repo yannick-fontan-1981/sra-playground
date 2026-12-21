@@ -11,6 +11,10 @@ import {
 } from '../../../../../src/logos-engine/v6-native-observer.ts';
 
 export async function solo(code, board, game, target, budgets, limit) {
+  const autonomous =
+    process.env.GSA_A11 === '1' && process.env.I1_ARM === 'active'
+      ? new (await import('../../../../../src/gsa/autonomous.ts')).Autonomous(Number(process.env.GSA_FOLD))
+      : undefined;
   const levelStats = [],
     hash = createHash('sha256');
   let actions = 0,
@@ -33,6 +37,7 @@ export async function solo(code, board, game, target, budgets, limit) {
       prior = actions;
     process.send({ kind: 'level-started', level, target, budget });
     globalThis.i1Level(level, board);
+    autonomous?.boundary();
     const pilot = new GsaPilot(Number(process.env.GSA_FOLD));
     let { packet, o } = await read();
     while (actions - prior < budget.actions && board.levelsCompleted < level) {
@@ -42,15 +47,26 @@ export async function solo(code, board, game, target, budgets, limit) {
       }
       const domain = new ObservedInputDomain(limit),
         inputs = domain.candidates(o);
-      const vote = pilot.choose(o, inputs, budget.actions - (actions - prior), true);
+      const left = budget.actions - (actions - prior);
+      const vote = autonomous
+        ? await autonomous.decide({ o, rows: board.frame, inputs, left })
+        : pilot.choose(o, inputs, left, true);
       if (!vote) {
         reason = 'frontier_exhausted';
         break;
       }
-      const c = inputs.find((x) => observedCommandKey(x) === vote.command);
+      const c = vote.action ?? inputs.find((x) => observedCommandKey(x) === vote.command);
       assert(c && vote.source === o.observation_ref);
       const step = { expected_before: o };
-      domain.bindProposal({ actions: [c], steps: [step] });
+      assert(o.available_action_refs.includes(c.action_ref));
+      if (autonomous && c.action_ref === 'ACTION6')
+        step.point_binding = await ObservedInputDomain.makeLocusWitness(
+          o,
+          board.frame,
+          [c.data.x, c.data.y],
+          { reason: vote.strategy, evidence: [vote.source] },
+        );
+      else domain.bindProposal({ actions: [c], steps: [step] });
       assert(await ObservedInputDomain.pointGuard(packet, c, step));
       const id = Number(c.action_ref.slice(6)),
         action = { id, ...(id === 6 ? { data: c.data } : {}) };
@@ -69,9 +85,16 @@ export async function solo(code, board, game, target, budgets, limit) {
       hash.update(
         JSON.stringify([action, board.frame, board.frames, board.level, board.levelsCompleted, board.state]),
       );
+      if (autonomous) {
+        ({ packet, o } = await read());
+        const outcome = autonomous.feedback({ o, rows: board.frame, inputs: [], left: left - 1 });
+        globalThis.i2Record('result', { ticket, outcome, after: o.observation_ref });
+      }
       if (board.levelsCompleted >= level) break;
-      ({ packet, o } = await read());
-      pilot.record(old, o, c, null);
+      if (!autonomous) {
+        ({ packet, o } = await read());
+        pilot.record(old, o, c, null);
+      }
     }
     const row = {
       level,

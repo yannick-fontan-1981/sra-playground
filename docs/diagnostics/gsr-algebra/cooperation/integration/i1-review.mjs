@@ -43,7 +43,8 @@ export function load(prefix, game, arm, control = false, remove, pinned = source
     events = lines(log);
   assert.deepEqual([r.code, r.target, r.authority], [code, levels, solo ? 0 : r.actions]);
   assert(!['error', 'harness_error'].includes(r.status));
-  if (solo) assert.deepEqual([r.mode, r.parallelWorkers, arm], ['gsa-only', 1, 'base']);
+  if (solo)
+    assert.deepEqual([r.mode, r.parallelWorkers, ['active', 'base'].includes(arm)], ['gsa-only', 1, true]);
   else if (r.mode) assert.deepEqual([r.mode, r.parallelWorkers, r.relations?.mode], ['sic', 1, 'active']);
   else assert(r.reason.includes('wall_time_budget'));
   assert(r.levelStats.length > 0);

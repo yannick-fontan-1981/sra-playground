@@ -688,3 +688,6 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
     },
   };
 }
+
+// Stateless public geometry shared with the autonomous controller.
+export { measure as jumps, displacement };

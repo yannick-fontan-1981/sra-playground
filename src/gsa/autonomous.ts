@@ -1,0 +1,169 @@
+import type {
+  NativeObservation,
+  NativeRows,
+  NativeCommand,
+  NativePoint,
+} from '../logos-engine/v6-native-types.ts';
+import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
+import { GsaPilot } from '../sic/gsa-pilot.ts';
+import { agreement } from '../sic/gsa-native-library.ts';
+import { gridRules } from './grids.ts';
+import { TwinModel } from './twins.ts';
+
+export type Board = {
+  o: NativeObservation;
+  rows: NativeRows;
+  inputs: readonly NativeCommand[];
+  left: number;
+};
+export type Prediction = {
+  rule: string;
+  operations: string[];
+  command: NativeCommand;
+  cost: number;
+  support: number;
+  test?: (next: Board) => boolean | undefined;
+};
+export const click = ([x, y]: NativePoint): NativeCommand => ({ action_ref: 'ACTION6', data: { x, y } });
+export const center = (box: readonly number[]): NativePoint => [
+  Math.floor((box[0]! + box[2]!) / 2),
+  Math.floor((box[1]! + box[3]!) / 2),
+];
+export const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+// Unweighted shortest path with a closed list. Only the first transition
+// may be issued and must be revalidated against the next observation.
+export function path<T>(
+  start: T,
+  goal: (v: T) => boolean,
+  neighbors: (v: T) => T[],
+  id: (v: T) => string,
+  limit: number,
+) {
+  const queue = [{ v: start, steps: [] as T[] }],
+    seen = new Set([id(start)]);
+  for (const { v, steps } of queue) {
+    if (steps.length >= limit) continue;
+    for (const u of neighbors(v)) {
+      if (seen.has(id(u))) continue;
+      const route = [...steps, u];
+      if (goal(u)) return route;
+      if (seen.size >= 4096) return;
+      seen.add(id(u));
+      queue.push({ v: u, steps: route });
+    }
+  }
+}
+
+export class Autonomous {
+  private fallback: GsaPilot;
+  private twin = new TwinModel();
+  private last?: { board: Board; p: Prediction };
+  private rejected = new Set<string>();
+  private attempts = new Map<string, number>();
+  private local = new Map<string, string[]>();
+  private winners = new Map<string, number>();
+  private rules = gridRules();
+  private fold?: number;
+  constructor(fold?: number) {
+    this.fold = fold;
+    this.fallback = new GsaPilot(fold);
+  }
+  boundary() {
+    this.last = undefined;
+    this.fallback = new GsaPilot(this.fold);
+    this.rules = gridRules();
+    this.twin = new TwinModel();
+    this.rejected.clear();
+    this.attempts.clear();
+    this.local.clear();
+  }
+  private id(b: Board, p: Prediction) {
+    return [b.o.frame_hash, p.rule, key(p.command)].join('/');
+  }
+  async decide(b: Board) {
+    if (this.last) throw Error('Missing public return');
+    const choices: Prediction[] = [];
+    const offer = (p: Prediction | undefined) => {
+      if (
+        !p ||
+        !b.o.available_action_refs.includes(p.command.action_ref) ||
+        p.cost < 1 ||
+        p.cost > b.left ||
+        this.rejected.has(this.id(b, p))
+      )
+        return;
+      if (!Number.isSafeInteger(p.cost) || !Number.isFinite(p.support)) throw Error('Invalid forecast');
+      choices.push(p);
+    };
+    if (b.o.available_action_refs.includes('ACTION6')) await this.rules(b, offer);
+    offer(this.twin.predict(b));
+    const score = (p: Prediction) => {
+      const history = this.local.get(p.rule) ?? [];
+      const corroborated = history.length >= 2 && agreement.run(history.slice(-2)) === 'supported';
+      const remembered = Math.min(2, this.winners.get(p.rule) ?? 0);
+      return (
+        p.support +
+        Number(corroborated) * 2 +
+        remembered -
+        2 * (this.attempts.get(p.rule) ?? 0) -
+        p.cost / (b.left + 1)
+      );
+    };
+    choices.sort((x, y) => score(y) - score(x));
+    let p = choices[0];
+    const tied =
+      p && choices.some((other) => p && key(other.command) !== key(p.command) && score(p) === score(other));
+    if (!p || tied || score(p) <= 0) {
+      const exploratory = this.fallback.choose(b.o, b.inputs, b.left, true);
+      const command = b.inputs.find((x) => key(x) === exploratory?.command);
+      if (!command || !exploratory) return;
+      p = {
+        rule: exploratory.strategy,
+        command,
+        cost: exploratory.depth + 1,
+        support: 0,
+        operations: exploratory.strategy === 'frontier' ? ['R02'] : ['L08'],
+      };
+    }
+    this.last = { board: b, p };
+    return {
+      source: b.o.observation_ref,
+      command: key(p.command),
+      strategy: p.rule,
+      operations: p.operations,
+      cost: p.cost,
+      alternatives: choices.length,
+      tied: !!tied,
+      prior: this.winners.get(p.rule) ?? 0,
+      score: score(p),
+      prediction: !!p.test,
+      action: p.command,
+    };
+  }
+  feedback(next: Board) {
+    const pending = this.last;
+    if (!pending) throw Error('No action');
+    const { board, p } = pending;
+    this.last = undefined;
+    const win = next.o.levels_completed > board.o.levels_completed;
+    if (win) {
+      this.winners.set(p.rule, 1 + (this.winners.get(p.rule) ?? 0));
+      return 'credit';
+    }
+    const changed = next.o.frame_hash !== board.o.frame_hash;
+    const match = p.test?.(next);
+    this.fallback.record(board.o, next.o, p.command, match ?? null);
+    this.twin.observe(board, next, p.command);
+    if (match === false || (!changed && match !== true)) {
+      this.rejected.add(this.id(board, p));
+      this.attempts.set(p.rule, (this.attempts.get(p.rule) ?? 0) + 1);
+    }
+    if (match !== undefined) {
+      const row = this.local.get(p.rule) ?? [];
+      row.push(match ? 'change' : 'still');
+      this.local.set(p.rule, row);
+    }
+    return match === false ? 'refuted' : match ? 'confirmed' : changed ? 'change' : 'still';
+  }
+}
