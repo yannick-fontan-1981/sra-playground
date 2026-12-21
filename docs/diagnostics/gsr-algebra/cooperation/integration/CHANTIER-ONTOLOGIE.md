@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**La priorité est de construire une ontologie du monde que la perception puisse interroger.** Les [lots AN217–228 ont été exécutés](AN228-RAPPORT.md). La qualification des 137 jeux est complète. L’identité, les indicateurs et l’effet des détours restent partiels. AN229–288 restent planifiés. Cette feuille de route remplace la proposition de suite du [bilan AN216](AN216-RAPPORT.md#réévaluation-avant-an217). Elle conserve les numéros de lots et reporte le transfert inter-jeux approfondi après la qualification du modèle sémantique.
+**La priorité est de construire une ontologie du monde que la perception puisse interroger.** Les [lots AN217–228 ont été exécutés](AN228-RAPPORT.md). La qualification des 137 jeux est complète. L’identité, les indicateurs et l’effet des détours restent partiels. La [consolidation AN228c](AN228c-RAPPORT.md) valide un détour utile et sert de témoin pour la première passe transversale. Cette feuille de route remplace la proposition de suite du [bilan AN216](AN216-RAPPORT.md#réévaluation-avant-an217). Elle conserve les numéros de lots et reporte le transfert inter-jeux approfondi après la qualification du modèle sémantique.
+
+**Priorité révisée.** Parcourir les 72 lots avant d’approfondir la résolution. Évaluer ce que chaque modèle explique, prévoit et permet de remettre en cause, y compris hors grille. Garder les 137 jeux comme contrôle.
 
 ## Résultat attendu
 
@@ -130,4 +132,4 @@ Pour chaque famille, exiger une fiche réutilisable, un exemple positif, un cas 
 
 ## Prompt de reprise
 
-> Reprends sur `feat/gsa-world-models` à la dernière tête distante vérifiée. Lis les AGENTS.md, le [bilan AN228](AN228-RAPPORT.md) et les fiches du noyau. Reprends les points ouverts d’AN221–226 avant AN229. Identifie à partir des observations publiques le témoin d’une occupation, sa portée et son délai. Prédis ce qui suit un départ et confronte présence continue, visite mémorisée et décor. Pour chaque détour, vérifie que la réponse peut modifier le plan et que le retour au but est possible. Explique et corrige la préférence pour un essai probablement silencieux. Compare à AN216b, AN228b et au classement hiérarchique seul sur les 137 jeux. Préserve les commandes protégées et les résultats intermédiaires, sans règle par jeu, décision SIC, fusion sur main ni déploiement.
+> Reprends sur `feat/gsa-world-models` à la dernière tête vérifiée. Lis les AGENTS.md et [AN228c](AN228c-RAPPORT.md). Fais une première passe transversale jusqu’à AN288 en privilégiant la modélisation du monde. Conserve le pilote qualifié comme témoin, sans règle par jeu, décision SIC, fusion sur main ni déploiement.

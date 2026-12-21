@@ -15,20 +15,31 @@ const offset = (from, to) =>
     .split(',')
     .map((x, i) => Math.abs(Number(x) - Number(to.split(',')[i])))
     .sort((a, b) => a - b);
-export function directPath(rows, v) {
+export function directPath(rows, v, keep, length) {
   const origin = byPoint(rows, v.from)[0];
   const [x, y, r, b] = origin.bbox;
   const sameSize = (e) => e.bbox[2] - e.bbox[0] === r - x && e.bbox[3] - e.bbox[1] === b - y;
   const parts = geometricComponents(rows).filter(sameSize);
   const light = parts.find((e) => pos(e) === v.to).color;
   const cells = parts.filter((e) => [origin.color, light].includes(e.color));
-  const queue = new Map([[v.from, []]]);
-  for (const [at, path] of queue) {
-    if (at === v.goal) return path;
+  const queue = [{ at: v.from, path: [], need: keep ?? [] }],
+    seen = new Set();
+  for (const { at, path, need } of queue) {
+    if (at === v.goal) {
+      if (!need.length && (!length || path.length === length)) return path;
+      continue;
+    }
+    if (path.length >= v.distance) continue;
     for (const e of cells) {
       const there = pos(e);
-      if (queue.has(there) || (!path.length && e.color !== light)) continue;
-      if (offset(at, there).join() === v.offsets.join()) queue.set(there, [...path, there]);
+      if (!path.length && e.color !== light) continue;
+      if (keep && v.remaining.includes(there) && !keep.includes(there)) continue;
+      if (offset(at, there).join() !== v.offsets.join()) continue;
+      const left = need.filter((x) => x !== there);
+      const state = JSON.stringify([there, left, length ? path.length : 0]);
+      if (seen.has(state)) continue;
+      seen.add(state);
+      queue.push({ at: there, path: [...path, there], need: left });
     }
   }
 }
@@ -36,25 +47,35 @@ export async function compareDirect({ game, code, prefix, board, hash, visit }) 
   const direct = directPath(board.frame, visit);
   assert.equal(direct?.length, visit.direct);
   if (!direct || direct.length >= visit.distance) return;
-  let result = board,
-    reason = 'complete';
+  const controls = [];
   const before = hash(board);
-  const steps = [];
-  for (const point of direct) {
-    const [x, y] = point.split(',').map(Number);
-    result = await game({ type: 'action', actionId: 6, data: { x, y } });
-    steps.push({ point, hash: hash(result) });
-    if (result.levelsCompleted !== board.levelsCompleted) {
-      reason = 'credit';
-      break;
+  // One intervention for each omitted obligation. Also control for the
+  // number of gestures by arriving after exactly the factual route length.
+  const sets = [[], ...visit.remaining.map((x) => visit.remaining.filter((k) => k !== x)), visit.remaining];
+  const actor = shape(byPoint(board.frame, visit.from)[0]);
+  for (const keep of sets)
+    for (const length of [undefined, visit.distance]) {
+      const path = directPath(board.frame, visit, keep, length);
+      if (!path || path.length > visit.distance) continue;
+      const steps = [];
+      let reason = 'complete';
+      for (const point of path) {
+        const [x, y] = point.split(',').map(Number);
+        const result = await game({ type: 'action', actionId: 6, data: { x, y } });
+        const credit = result.levelsCompleted !== board.levelsCompleted;
+        const occupied = !credit && byPoint(result.frame, point).some((e) => shape(e) === actor);
+        steps.push({ point, hash: hash(result), occupied });
+        if (credit || !occupied) {
+          reason = credit ? 'credit' : 'unconfirmed';
+          break;
+        }
+      }
+      controls.push({ keep, length, steps, reason });
+      let restored = await game({ type: 'load', code, level: 1 });
+      for (const a of prefix) restored = await game({ type: 'action', actionId: a.id, data: a.data });
+      assert.equal(hash(restored), before);
     }
-  }
-  // Restore the same state by public replay. No state injection or backtracking
-  // during the campaign. This comparison never reaches the pilot.
-  let restored = await game({ type: 'load', code, level: 1 });
-  for (const a of prefix) restored = await game({ type: 'action', actionId: a.id, data: a.data });
-  assert.equal(hash(restored), before);
-  return { before, routeLength: visit.distance, direct: steps, reason, level: board.level };
+  return { before, routeLength: visit.distance, controls, level: board.level };
 }
 export function physicalVisit(before, after, input, v, review) {
   const from = byPoint(before.frame, v.from)[0];
@@ -65,7 +86,7 @@ export function physicalVisit(before, after, input, v, review) {
   for (const site of v.remaining) assert(v.proof.returnPath.includes(site));
   if (review.result === 'credit') {
     assert.equal(after.levelsCompleted, before.levelsCompleted + 1);
-    assert(v.goalPredicted);
+    assert(review.goalPredicted && v.to === v.goal);
     return;
   }
   if (review.result !== 'arrived') return;

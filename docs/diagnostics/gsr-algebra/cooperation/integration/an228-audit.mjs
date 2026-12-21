@@ -208,6 +208,10 @@ for (const [key, left, right] of [
       const x = a.attempts[j],
         y = b.attempts[j],
         id = a.code + '/' + (j + 1);
+      if (model && x && y && x.start !== y.start) {
+        (diff.differentStart ??= []).push({id,old:x.won,new:y.won});
+        continue;
+      }
       if (!x || !y || x.start !== y.start) {
         (x ? diff.blocked : diff.later).push({ id, old: x?.won, new: y?.won });
         continue;

@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN217–228](../../../integration/AN228-RAPPORT.md)** · [Feuille de route](../../../integration/CHANTIER-ONTOLOGIE.md). AN228b a changé les décisions de 34 niveaux sans modifier les 146 victoires sur 923. Avant AN229, terminer la validation des témoins de présence et comparer le coût des questions au progrès vers le but.
+**[Consolidation AN228c](../../../integration/AN228c-RAPPORT.md)** · GSA autonome atteint 147/923 sur les 137 jeux. Le détour par deux marques gagne CAVA L2. Priorité à une première passe transversale du modèle du monde jusqu’à AN288.
+
+**[Bilan AN217–228](../../../integration/AN228-RAPPORT.md)** · [Feuille de route](../../../integration/CHANTIER-ONTOLOGIE.md). AN228b a changé les décisions de 34 niveaux sans modifier les 146 victoires sur 923. Priorité initiale avant AN229, terminer la validation des témoins de présence et comparer le coût des questions au progrès vers le but.
 
 ## Historique des travaux
 
