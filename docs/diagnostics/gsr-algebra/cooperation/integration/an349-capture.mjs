@@ -20,7 +20,11 @@ registerHooks({
     return source;
   },
 });
-const campaign = process.argv.includes('--an397') ? 'AN397' : 'AN349';
+const campaign = process.argv.includes('--an433')
+  ? 'AN433'
+  : process.argv.includes('--an397')
+    ? 'AN397'
+    : 'AN349';
 const policy = read(campaign + '.json');
 const archive = [];
 const pack = (b) => [b.frame, b.level, b.levelsCompleted, b.state, b.availableActionIds];
