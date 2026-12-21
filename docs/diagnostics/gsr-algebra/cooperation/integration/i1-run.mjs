@@ -67,9 +67,11 @@ if (i2 && arm === 'plan-i2') {
     JSON.stringify(
       batches.flatMap((b) =>
         (process.env.GSA_A11 === '1'
-          ? process.env.GSA_AN === '1'
-            ? ['active', 'observe', 'base']
-            : ['active', 'base']
+          ? process.env.GSA_NIGHT === '56'
+            ? ['active', 'observe', 'base', 'off']
+            : process.env.GSA_AN === '1'
+              ? ['active', 'observe', 'base']
+              : ['active', 'base']
           : i3b
             ? process.env.GSA_ADMISSION === '1'
               ? goalFold

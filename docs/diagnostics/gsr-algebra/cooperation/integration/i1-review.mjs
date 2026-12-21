@@ -45,7 +45,7 @@ export function load(prefix, game, arm, control = false, remove, pinned = source
   assert(!['error', 'harness_error'].includes(r.status));
   if (solo)
     assert.deepEqual(
-      [r.mode, r.parallelWorkers, ['active', 'base', 'observe'].includes(arm)],
+      [r.mode, r.parallelWorkers, ['active', 'base', 'observe', 'off'].includes(arm)],
       ['gsa-only', 1, true],
     );
   else if (r.mode) assert.deepEqual([r.mode, r.parallelWorkers, r.relations?.mode], ['sic', 1, 'active']);

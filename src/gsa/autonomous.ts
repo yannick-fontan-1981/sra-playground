@@ -1,3 +1,4 @@
+import { Review } from './review.ts';
 import { Experiments } from './experiments.ts';
 import { Transfer } from './transfer.ts';
 import type { Projection } from './structural.ts';
@@ -82,6 +83,7 @@ export class Autonomous {
   private fold?: number;
   private actors: boolean;
   private transfer?: Transfer;
+  private review?: Review;
   private night = 0;
   private experiments?: Experiments;
   private donor?: number;
@@ -91,18 +93,21 @@ export class Autonomous {
     mode: 'off' | 'local' | 'analogy' = 'off',
     night = 0,
     donor = false,
+    secondary = false,
   ) {
     this.night = night;
     this.donor = donor ? fold : undefined;
     this.roles = new Roles(night, this.donor);
     this.twin = new TwinModel(this.donor, this.night >= 40);
-    if (this.night >= 51) this.experiments = new Experiments(this.donor);
-    if (mode !== 'off' && fold !== undefined) this.transfer = new Transfer(fold, mode === 'analogy');
+    if (this.night >= 51) this.experiments = new Experiments(this.donor, secondary);
+    if (mode !== 'off' && fold !== undefined)
+      this.transfer = new Transfer(fold, mode === 'analogy', night >= 56 ? (secondary ? 2 : 1) : 0);
     this.actors = actors;
     this.fold = fold;
     this.fallback = new GsaPilot(fold);
   }
   boundary() {
+    if (this.night >= 56) this.review = new Review();
     this.transfer?.boundary();
     this.cycles = permutations();
     this.conditional = conditions();
@@ -155,6 +160,7 @@ export class Autonomous {
       const remembered = Math.min(2, this.winners.get(p.rule) ?? 0);
       return (
         p.support +
+        (this.review?.priority(p) ?? 0) +
         Number(corroborated) * 2 +
         remembered -
         2 * (this.attempts.get(p.rule) ?? 0) -
@@ -177,6 +183,7 @@ export class Autonomous {
         operations: exploratory.strategy === 'frontier' ? ['R02'] : ['L08'],
       };
     }
+    p = this.review?.probe(b, p) ?? p;
     this.last = { board: b, p };
     return {
       source: b.o.observation_ref,
@@ -208,6 +215,7 @@ export class Autonomous {
     const match = await p.test?.(next);
     this.fallback.record(board.o, next.o, p.command, match ?? null);
     this.twin.observe(board, next, p.command);
+    this.review?.observe(board, next, p, match);
     if (match === false || (!changed && match !== true)) {
       this.rejected.add(this.id(board, p));
       this.attempts.set(p.rule, (this.attempts.get(p.rule) ?? 0) + 1);

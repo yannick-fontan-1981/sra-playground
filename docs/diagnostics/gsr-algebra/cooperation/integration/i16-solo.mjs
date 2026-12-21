@@ -16,15 +16,18 @@ export async function solo(code, board, game, target, budgets, limit) {
       ? new (await import('../../../../../src/gsa/autonomous.ts')).Autonomous(
           Number(process.env.GSA_FOLD),
           process.env.GSA_AN === '1' || process.env.I1_ARM === 'active',
-          process.env.GSA_NIGHT
-            ? 'analogy'
-            : process.env.GSA_AN !== '1' || process.env.I1_ARM === 'base'
-              ? 'off'
-              : process.env.I1_ARM === 'observe'
-                ? 'local'
-                : 'analogy',
+          process.env.GSA_NIGHT === '56' && process.env.I1_ARM === 'observe'
+            ? 'local'
+            : process.env.GSA_NIGHT
+              ? 'analogy'
+              : process.env.GSA_AN !== '1' || process.env.I1_ARM === 'base'
+                ? 'off'
+                : process.env.I1_ARM === 'observe'
+                  ? 'local'
+                  : 'analogy',
           process.env.I1_ARM === 'base' ? 0 : Number(process.env.GSA_NIGHT ?? 0),
-          !!process.env.GSA_NIGHT && process.env.I1_ARM === 'active',
+          !!process.env.GSA_NIGHT && ['active', 'off'].includes(process.env.I1_ARM),
+          process.env.GSA_NIGHT === '56' && process.env.I1_ARM === 'off',
         )
       : undefined;
   const levelStats = [],

@@ -1,3 +1,5 @@
+import { minimumAssignment } from '../sic/minimum-assignment.ts';
+import { pushDistances } from '../sic/push-assignment.ts';
 import { fact } from '../sic/algebra/inference.ts';
 import { measureJointTransport, type JointScene } from '../logos-engine/v6-joint-transport.ts';
 import {
@@ -61,10 +63,14 @@ export class Transfer {
   private cache = new Map<string, Projection | undefined>();
   private seen = 0;
   private route: Step[] = [];
-  constructor(fold: number, analogical: boolean) {
+  private backup: number;
+  private chosen?: string;
+  constructor(fold: number, analogical: boolean, backup = 0) {
+    this.backup = backup;
     if (analogical) this.recall = compile(fold);
   }
   boundary() {
+    this.chosen = undefined;
     this.layout = undefined;
     this.confirmed.clear();
     this.rejected.clear();
@@ -194,6 +200,20 @@ export class Transfer {
     if (!this.route.length) {
       this.route = solve(false) ?? [];
       if (!this.route.length && !proof) this.route = solve(true) ?? [];
+      this.chosen = undefined;
+      if (this.backup && joint) {
+        const r = reserveSearch(start, floor, field.targets, b.left, this.rejected);
+        const doomed = this.route.some((s) => s.interaction && !Number.isFinite(r.rank(s.after)));
+        const reason =
+          this.backup === 2 ? 'priority' : doomed ? 'deadlock' : !this.route.length ? 'no-plan' : undefined;
+        if (reason) {
+          const other = r.alternative();
+          if (other?.length) {
+            this.route = other;
+            this.chosen = reason;
+          }
+        }
+      }
     }
     const step = this.route[0];
     if (!step) {
@@ -202,12 +222,13 @@ export class Transfer {
     }
     const upcoming = this.route.find((s) => s.interaction);
     const projection = upcoming?.projection;
-    const procedure = projection ? 'analog' : proof ? 'local' : 'trial';
+    const procedure = this.chosen ? 'retro' : projection ? 'analog' : proof ? 'local' : 'trial';
     const action_ref = 'ACTION' + (step.d + 1);
     return {
       rule: procedure + '-' + event + (step.interaction ? '-test' : '-approach'),
       cost: this.route.length,
       support: 11,
+      ...(this.chosen ? { induction: { kind: 'backup', cause: this.chosen } } : {}),
       command: { action_ref, data: {} },
       ...(projection
         ? { analogy: { ...projection, effect: event, distance: this.route.indexOf(upcoming!) + 1 } }
@@ -265,4 +286,60 @@ export class Transfer {
       },
     };
   }
+}
+
+// Independent construction: one search edge is an accessible stance plus
+// a push. The reverse relaxation detects positions with no matching target.
+function reserveSearch(
+  start: State,
+  floor: Set<string>,
+  targets: Set<string>,
+  limit: number,
+  rejected: Set<string>,
+) {
+  const index = (cell: string) => {
+    const [x, y] = point(cell);
+    return x + 64 * y;
+  };
+  const possible = new Set([...floor].map(index));
+  const goals = [...targets].map((t) => pushDistances(possible, index(t)));
+  const rank = (s: State) => minimumAssignment(s.boxes.map(index), goals);
+  function alternative() {
+    if (!Number.isFinite(rank(start))) return;
+    const route = bestFirst<State, Step[]>(
+      start,
+      signature,
+      (s) => rank(s) * 4,
+      (s) => s.boxes.every((v) => targets.has(v)),
+      (s) => {
+        const seen = new Map<string, Step[]>([[s.at, []]]);
+        const edges = [];
+        for (const [at, approach] of seen) {
+          const pose = { ...s, at };
+          for (const d of [3, 2, 1, 0]) {
+            const p = move(at, d);
+            if (!floor.has(p) || rejected.has(signature(pose) + '/' + d)) continue;
+            if (!s.boxes.includes(p)) {
+              if (!seen.has(p)) seen.set(p, [...approach, { d, after: { ...s, at: p } }]);
+              continue;
+            }
+            const dest = move(p, d);
+            if (!floor.has(dest) || s.boxes.includes(dest)) continue;
+            const after = { ...s, at: p, boxes: s.boxes.map((n) => (n === p ? dest : n)).sort() };
+            if (!Number.isFinite(rank(after))) continue;
+            edges.push({
+              pose: after,
+              price: approach.length + 1,
+              step: [...approach, { d, after, interaction: 'push' }],
+            });
+          }
+        }
+        return edges;
+      },
+      limit,
+      12000,
+    );
+    return route?.flat();
+  }
+  return { rank, alternative };
 }

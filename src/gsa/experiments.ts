@@ -143,7 +143,9 @@ export class Experiments {
   private history: number[] = [];
   private samples: CascadeReading[] = [];
   private fold?: number;
-  constructor(fold?: number) {
+  private secondary: boolean;
+  constructor(fold?: number, secondary = false) {
+    this.secondary = secondary;
     this.fold = fold;
   }
   predict(b: Board): Prediction | undefined {
@@ -213,14 +215,34 @@ export class Experiments {
     }
     const tied = [...new Set(candidates.filter((c) => c.gain === local.gain).map((c) => c.axis))];
     const proposal = this.fold === undefined ? undefined : preference(this.fold, this.history, tied);
-    const chosen = candidates.find((c) => c.axis === proposal?.axis) ?? local;
+    // Independent tie-break by remaining adjacent, unvisited configurations.
+    const widths = (state: number[]) =>
+      cycles.reduce((count, cycle, k) => {
+        const v = state.slice();
+        v[k] = cycle[(cycle.indexOf(v[k]!) + 1) % cycle.length]!;
+        return count + Number(!visited.has(v.join()));
+      }, 0);
+    const ordered =
+      this.secondary && cards
+        ? candidates
+            .filter((c) => c.gain === local.gain)
+            .sort((a, b) => widths(a.next) - widths(b.next) || b.axis - a.axis)
+        : [];
+    const chosen = ordered[0] ?? candidates.find((c) => c.axis === proposal?.axis) ?? local;
     const { axis, next } = chosen;
     return {
       rule: cards ? 'factor-coverage' : 'factor-circuit',
       cost: 1,
       support: 10,
       operations: ['R02', 'S03', 'F02'],
-      induction: { kind: 'factors', proposal, options: tied.length, local: local.axis, axis },
+      induction: {
+        kind: 'factors',
+        proposal: ordered.length ? undefined : proposal,
+        alternative: !!ordered.length,
+        options: tied.length,
+        local: local.axis,
+        axis,
+      },
       command: click(center(boxes[axis]!)),
       test: (after) => {
         this.history.push(axis);

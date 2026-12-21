@@ -19,12 +19,12 @@ const inspect = ({ code, level, arm, v, result, pre, post }) => {
     assert(arm !== 'base');
     const fold = folds.index[code];
     if (p.proposal) {
-      assert.equal(arm, 'active');
+      assert(['active', 'off'].includes(arm));
       assert(p.proposal.eligible.length >= 2 && !p.proposal.eligible.includes(fold));
       assert.equal(p.axis, p.proposal.axis);
     }
     if (p.kind === 'rear') {
-      assert.equal(arm, 'active');
+      assert(['active', 'off'].includes(arm));
       const x = samples.find((x) => x.from + '>' + x.to === p.proof.receipt);
       assert(
         x &&
@@ -36,7 +36,7 @@ const inspect = ({ code, level, arm, v, result, pre, post }) => {
       assert(p.distance >= 1);
     }
     if (p.kind === 'covariance') {
-      assert.equal(arm, 'active');
+      assert(['active', 'off'].includes(arm));
       for (const witness of p.projection)
         assert(
           models.some(
@@ -63,7 +63,7 @@ const inspect = ({ code, level, arm, v, result, pre, post }) => {
   }
   const a = v.analogy;
   assert.equal(!!a, v.strategy.startsWith('analog-'));
-  if (!a) return; // AN8 projections are common to all three arms.
+  if (!a) return; // AN56 observe also removes the AN8 projection library.
   const donor = samples.find((x) => x.from + '>' + x.to === a.receipt);
   assert(donor);
   const f = folds.index[code];
@@ -98,11 +98,11 @@ const inspect = ({ code, level, arm, v, result, pre, post }) => {
       ...proof,
     });
 };
-const { source, base, observe, active } = experiment(
+const { source, base, observe, active, off } = experiment(
   folder,
   sha,
   true,
-  ['base', 'observe', 'active'],
+  id === 'AN56' ? ['base', 'observe', 'active', 'off'] : ['base', 'observe', 'active'],
   inspect,
 );
 const games = [],
@@ -137,6 +137,14 @@ for (const [i, { code, levels: target }] of catalog.entries()) {
     const a = ref.attempts[level - 1],
       b = now.attempts[level - 1],
       c = local.attempts[level - 1];
+    const other = off?.games[i].attempts[level - 1];
+    if (other && level === 1) assert.equal(other.start, b.start);
+    const sameOrigin = !!other && !!b && b.start === other.start;
+    const divergent =
+      sameOrigin &&
+      b.won &&
+      other.won &&
+      (b.trace.length !== other.trace.length || b.trace.some(([cmd], j) => cmd !== other.trace[j]?.[0]));
     const row = prior.levels.find((x) => x.code === code && x.level === level);
     assert.equal(a?.actions, row.actions);
     assert.deepEqual(a?.used, row.methods);
@@ -173,6 +181,15 @@ for (const [i, { code, levels: target }] of catalog.entries()) {
       teacher: row.teacher,
       base: was,
       localWon,
+      ...(off
+        ? {
+            secondaryWon: !!other?.won,
+            secondaryActions: other?.actions,
+            sameOrigin,
+            divergent,
+            secondaryMethods: other?.used,
+          }
+        : {}),
       status,
       baseActions: a?.actions,
       localActions: c?.actions,
@@ -194,6 +211,7 @@ for (const [i, { code, levels: target }] of catalog.entries()) {
     target,
     teacher: old.teacher,
     base: ref.won,
+    ...(off ? { secondary: off.games[i].won } : {}),
     local: local.won,
     won: now.won,
     delta: now.won - ref.won,
@@ -211,13 +229,19 @@ assert.equal(summary.won, active.summary.won);
 assert.equal(summary.won + summary.stopped, active.summary.attempted);
 assert.equal(summary.won - base.summary.won, summary.added - summary.lost);
 assert.equal(summary.won - observe.summary.won, summary.analogAdded - summary.analogLost);
+if (off) {
+  summary.divergent = levels.filter((l) => l.divergent).length;
+  summary.double = levels.filter((l) => l.status === 'won' && l.secondaryWon).length;
+  summary.extra = levels.filter((l) => l.status !== 'won' && l.secondaryWon).length;
+  delete off.games;
+}
 delete base.games;
 delete active.games;
 delete observe.games;
 const save = (name, data) => writeFileSync(join(out, id + name), data);
 save(
   '.json',
-  JSON.stringify({ source, base, observe, active, summary, games, levels, proofs, decisions }, null, 2) +
+  JSON.stringify({ source, base, observe, active, off, summary, games, levels, proofs, decisions }, null, 2) +
     '\n',
 );
 for (const [rows, suffix] of [

@@ -91,3 +91,27 @@ test('factor transfer only breaks ties and excludes the entire target group', ()
     assert.equal(preference(fold, [2], [1, 3]), undefined);
   }
 });
+
+import { Review } from '../../../../../src/gsa/review.ts';
+test('recovery requires both refutation and silence and ends on a new observation', () => {
+  const meta = new Review();
+  const cmds = [1, 2].map((x) => ({ action_ref: 'ACTION6', data: { x, y: 1 } }));
+  const scene = {
+    inputs: cmds,
+    o: {
+      frame_hash: 'h',
+      entities: cmds.map((c) => ({
+        bbox: [c.data.x, 0, c.data.x, 3],
+        mask: [0, 1, 2, 3].map((y) => [c.data.x, y]),
+      })),
+    },
+  };
+  const chosen = { rule: 'frontier', command: cmds[0] };
+  for (let i = 0; i < 4; i++) meta.observe(scene, scene, chosen, undefined);
+  assert(!meta.probe(scene, chosen));
+  meta.observe(scene, scene, { ...chosen, rule: 'witness' }, false);
+  assert(meta.priority({ rule: 'witness' }) < 0);
+  assert.equal(meta.probe(scene, chosen).command, cmds[1]);
+  meta.observe(scene, { o: { frame_hash: 'next' } }, chosen, true);
+  assert(!meta.probe(scene, chosen));
+});
