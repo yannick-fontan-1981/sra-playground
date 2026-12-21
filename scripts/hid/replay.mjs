@@ -7,6 +7,7 @@ import { physicalVisit } from '../../docs/diagnostics/gsr-algebra/cooperation/in
 import { replays } from '../../docs/diagnostics/gsr-algebra/cooperation/integration/an289-receipts.mjs';
 import { lab, observation, hash, sample, inputs, beforeDecision, source, receipt, checkBoard, verifySample, digest } from './episode.mjs';
 import { dispatcher } from './native.mjs';
+import { visitPrior } from './episode.mjs';
 
 const args = process.argv.slice(2);
 assert(args.every(a => ['--write', '--cava', '--capture'].includes(a)));
@@ -15,6 +16,7 @@ assert(!(cavaOnly && args.includes('--write')));
 const { records, games, meta } = await inputs();
 const dir = args.includes('--capture') ? mkdtempSync(join(tmpdir(), 'hid01-')) : null;
 const projections = {};
+const visitPriors = {};
 const percepts = { sha256: digest(readFileSync(lab + 'AN289-percepts.br')), games: 0, commands: 0 };
 const audit = { source, receipt, percepts, arm: 'active', games: [], cases: [], anomalies: [] };
 const codes = cavaOnly ? ['CAVA'] : [...new Set(sample.sample.map(x => x.code))];
@@ -61,6 +63,7 @@ for (const code of codes) {
         assert.equal(board.level, level);
         pre = board;
         before = beforeDecision(code, level, ++step, pre, pilot);
+        if (before.visit) visitPriors[before.id] = visitPrior(pilot);
         const entry = selected.find(x => x.ticket === ticket);
         if (entry) verifySample(entry, before);
         phase = 'effect';
@@ -148,7 +151,7 @@ if (audit.anomalies.length) {
   if (args.includes('--write')) writeFileSync(path, JSON.stringify(audit, null, 2) + '\n');
   assert.deepEqual(audit, JSON.parse(readFileSync(path)));
   if (dir) writeFileSync(join(dir, 'verified.json'), JSON.stringify({
-    source, receipt, projections,
+    source, receipt, projections, visitPriors,
   }));
   console.log('HID-01: verified', audit.cases.length, 'cases');
 } else console.log(JSON.stringify(audit.games[0]));

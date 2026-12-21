@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
 import { reviewPrefix, projection } from './geometry.mjs';
+import { consolidate, compareTransfer } from './consolidation.mjs';
 
 export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
   const index = JSON.parse(readFileSync(join(root, 'verified.json')));
@@ -48,14 +49,22 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     apply(e);
     return e.seq;
   }
+  const cache=new Map();
   function packet(id, side) {
     const [code] = id.split('/');
     const offset = pathOf(id).indexOf(id);
-    const line = gunzipSync(readFileSync(join(root,code,side+'.jsonl.gz'))).toString().split('\n')[offset];
+    const key=code+'/'+side;
+    if (!cache.has(key)) cache.set(key,gunzipSync(readFileSync(join(root,code,side+'.jsonl.gz'))).toString().split('\n'));
+    const line = cache.get(key)[offset];
     assert.equal(digest(line),index.projections[id][side], 'Projection altérée');
     const data = JSON.parse(line);
     assert.equal(data.id,id);
     return data;
+  }
+  function recap(last) {
+    const prefix=last.slice(0,last.lastIndexOf('/')+1);
+    const boards=pathOf(last).filter(id=>id.startsWith(prefix)).map(id=>packet(id,'before'));
+    return consolidate(boards,packet(last,'after'));
   }
   return function turn(input) {
     const {op, text, link, zones = []} = input;
@@ -160,7 +169,8 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
         credits:[baseline,after.levelsCompleted],nextLevel:after.level,state:after.state,
         images:frames.length,distinctImage:end<0?null:end+1};
       record(last,op,summary);
-      return {id:last,before,summary,terminal:witness && {frame:witness,palette:before.palette}};
+      return {id:last,before,summary,consolidation:recap(last),
+        terminal:witness && {frame:witness,palette:before.palette}};
     }
     const before = packet(id,'before');
     if (op === 'reveal' || op === 'frame') {
@@ -183,6 +193,10 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     const priorReading = read.has(id);
     record(id,'show',{free});
     const {frame,palette,code,level,step} = before;
+    const prior=!free && before.visit && index.visitPriors?.[id];
+    const previous=!free && step===1 && events.findLast(e=>e.type==='retrospect' &&
+      e.nextLevel===level && e.id.startsWith(code+'/'+(level-1)+'/'));
+    const consolidation=previous && recap(previous.id);
     // Only the contiguous, already revealed prefix within this level. Rewinding
     // cannot use later events, even if they were already seen in the session.
     const prefix=[before];
@@ -192,6 +206,8 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       prefix.unshift(packet(prior,'before'));
     }
     return {id,exposed:exposed.has(id),priorReading,free,
+      ...(prior ? {pilotVisit:prior} : {}),
+      ...(consolidation ? {consolidation,transfer:compareTransfer(consolidation,before,prior)} : {}),
       ...(!free && prefix.length>1 ? {hidReview:reviewPrefix(prefix)} : {}),
       before:free ? {id,code,level,step,frame,palette} : before};
   };

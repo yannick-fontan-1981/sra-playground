@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
-import { sample } from '../../scripts/hid/episode.mjs';
+import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
+import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
 import { assessRedistribution, forecastRecord, resourceScenario, simulateRoute, projectLandings } from '../../src/gsa/landing-simulation.mjs';
 import { landingGraph, landingEvidence, usefulProbes } from '../../src/gsa/landing-hypotheses.mjs';
@@ -197,6 +198,37 @@ test('retrospection separates the last distinct frame, the credited action and t
   const check=reviewTransition(previous.before,report.before);
   assert.equal(check.redistribution.status,'supported');
   assert.equal(check.redistribution.observed.length,3);
+});
+
+test('transfer uses the credited prefix and the next pilot decision only',{skip:!root},t=>{
+  const turn=session(t).start(), id='CAVA/1/4';
+  turn({op:'show',id});
+  const {seq}=turn({op:'note',id,text:'Bilan du niveau'});
+  const end=turn({op:'retrospect',id,request:seq,exposeLevelEnd:true});
+  assert.equal(end.consolidation.distinctLandings,6);
+  assert.equal(end.consolidation.corroboratedLayouts,6);
+  assert.equal(end.consolidation.necessity,'untested');
+  assert.deepEqual(end.consolidation.candidateDetours,[]);
+  const current=turn({op:'next'});
+  assert.deepEqual(current.consolidation,end.consolidation);
+  assert.equal(current.id,'CAVA/2/1');
+  assert(!current.after);
+  assert(current.transfer.reused && current.transfer.compatible && current.transfer.goalRecognized);
+  assert.equal(current.pilotVisit.validated,0);
+  assert.equal(current.pilotVisit.direct,4);
+  assert.equal(current.pilotVisit.distance,12);
+  assert(!('proof' in current.pilotVisit));
+  assert(!compareTransfer(end.consolidation,current.before,{...current.pilotVisit,observed:0}).reused);
+  const free=turn({op:'show',id:current.id,free:true});
+  assert(!free.pilotVisit && !free.transfer && !free.consolidation);
+});
+
+test('the guided visit omits proof paths and result fields',()=>{
+  const visit={goal:'A',remaining:['B'],proof:{returnPath:['hidden']},outcome:'hidden'};
+  const prior=visitPrior({library:{agenda:{model:{visit}}}});
+  assert(!JSON.stringify(prior).includes('hidden'));
+  visit.remaining.pop();
+  assert.deepEqual(prior.remaining,['B']);
 });
 
 test('a changed switch can require revisiting the same location',()=>{

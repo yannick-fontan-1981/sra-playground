@@ -57,6 +57,12 @@ Sur demande explicite de bilan du niveau, consigner la demande humaine puis util
 
 Le bilan marque la fin du niveau comme vue et les étapes sautées comme exposées. Il ne fabrique pas de réponses et n’affiche pas le plateau du niveau suivant. Ne pas confondre la réussite de la trace historique avec une victoire du modèle HID.
 
+### Consolidation et transfert après réussite
+
+Pour chaque niveau crédité examiné avec `retrospect`, [la consolidation](../../scripts/hid/consolidation.mjs) reconstitue les décisions à partir des observations antérieures et du crédit terminal. Elle sépare la stratégie archivée, les arrivées observées et la concordance avec le simulateur HID. Une différence de coût avec le trajet projeté désigne un détour à examiner. Un détour peut tester une hypothèse ou remplir une condition inconnue. Sa suppression exige une autre expérience. L’utilité causale d’une connaissance et la signification d’un indicateur restent ouvertes.
+
+À la première décision guidée suivante, comparer la règle candidate à la disposition visible et à la mémoire mobilisée par le pilote. `pilotVisit` reprend les hypothèses et coûts du pilote avant action. `transfer` rapproche les écarts géométriques et le nombre d’arrivées distinctes, sans créditer la nouvelle tâche. Une destination reconnue peut avoir acquis une condition d’accès. La vue libre exclut ces indications. Avec une ancienne capture sans `visitPriors`, régénérer la capture pour vérifier la réutilisation. Aucune modification du manifeste de référence n’est nécessaire.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

@@ -87,6 +87,15 @@ export function beforeDecision(code, level, step, board, pilot) {
   });
 }
 
+// The stored pre-action visit describes a hypothesis. Keep the pilot's proposed
+// route, result events and scoring data out of the guided transfer view.
+export function visitPrior(pilot) {
+  const v = pilot.library.agenda.model?.visit;
+  if (!v) return;
+  const {model,observed,offsets,goal,remaining,direct,distance,extra,validated}=v;
+  return structuredClone({model,observed,offsets,goal,remaining,direct,distance,extra,validated});
+}
+
 export function verifySample(entry, before) {
   for (const k of ['id', 'ticket', 'command', 'strategy', 'issued'])
     assert.deepEqual(before[k], entry[k], entry.id + ' / ' + k);
