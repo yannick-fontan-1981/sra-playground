@@ -29,7 +29,8 @@ export function explain(rule) {
 }
 // Reconstruct per target from elementary evidence only. No pre-fitted thresholds,
 // pooled normalization, or winner may cross the withheld family boundary.
-export function rebuild(journal, excluded, removed = new Set()) {
+export function rebuild(journal, excluded, removed = new Set(), width = 1) {
+  if (!Number.isInteger(width) || width < 1) throw Error('Invalid width');
   if (journal.version !== 1) throw Error('Unknown schema');
   const groups = new Map(),
     seen = new Set(),
@@ -60,7 +61,7 @@ export function rebuild(journal, excluded, removed = new Set()) {
   }
   const rules = [];
   for (const b of groups.values()) {
-    const best = [null, null];
+    const best = [[], []];
     for (const [id, votes] of b.votes) {
       const law = journal.programs[id],
         cost = complexity(law),
@@ -69,19 +70,19 @@ export function rebuild(journal, excluded, removed = new Set()) {
       const score = net - (cost - 1) * 0.5;
       if (score <= 0) continue;
       const k = +!primitives.includes(law);
-      if (!best[k] || best[k].score < score || (best[k].score === score && best[k].cost > cost)) {
-        best[k] = {
-          meaning: meaning(b.when, law),
-          score,
-          cost,
-          net,
-          proofs: [...votes.values()],
-          counter: b.negative.get(id) ?? null,
-          induced: !!k,
-        };
-      }
+      best[k].push({
+        meaning: meaning(b.when, law),
+        score,
+        cost,
+        net,
+        proofs: [...votes.values()],
+        counter: b.negative.get(id) ?? null,
+        induced: !!k,
+      });
+      best[k].sort((a, b) => b.score - a.score || a.cost - b.cost);
+      if (best[k].length > width) best[k].pop();
     }
-    rules.push(...best.filter(Boolean));
+    rules.push(...best.flat());
   }
   return { rules, prefixes, sourceCount: seen.size };
 }

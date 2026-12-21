@@ -95,3 +95,36 @@ export function rebase(spec, history, y) {
   const v = forecastWindow({ ...spec, offset: stationary }, history);
   return v && y ? { ...spec, offset: diff(y, v) } : null;
 }
+
+// Infer how public discontinuities affect the latent value. Do not resume
+// through a missing event unless subsequent evidence explicitly resets it.
+export function lifecycle(spec, events, rule) {
+  let state = { phase: 'idle', values: [] };
+  for (const e of events) {
+    const trigger = rule.key && e[rule.key] === true;
+    if (trigger && rule.effect === 'clear') state = update(state, { reset: true }, spec);
+    if (trigger && rule.effect === 'skip') continue;
+    state = update(state, e, spec);
+  }
+  return state.missing
+    ? null
+    : forecastWindow(
+        spec,
+        state.values.map((v) => ({ v, point: spec.filter === 'point', common: v })),
+      );
+}
+export function learnLifecycle(spec, samples, keys) {
+  const rules = [
+    { key: null, effect: 'keep' },
+    ...keys.flatMap((key) => ['clear', 'skip'].map((effect) => ({ key, effect }))),
+  ];
+  return rules
+    .map((rule) => ({
+      ...rule,
+      hits: samples.filter(({ events, actual }) => {
+        const v = lifecycle(spec, events, rule);
+        return v && actual && v.every((z, i) => z === actual[i]);
+      }).length,
+    }))
+    .sort((a, b) => b.hits - a.hits);
+}
