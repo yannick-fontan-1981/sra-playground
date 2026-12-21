@@ -11,13 +11,14 @@ import {
 } from '../../../../../src/logos-engine/v6-native-observer.ts';
 
 export async function solo(code, board, game, target, budgets, limit) {
-  const campaign = ['96', '96b'].includes(process.env.GSA_NIGHT);
+  const campaign = ['96', '96b', '96c'].includes(process.env.GSA_NIGHT);
   const extension =
     campaign && process.env.I1_ARM !== 'base'
       ? (await import('../../../../../src/gsa/controller.mjs')).controller(
-          process.env.I1_ARM === 'active' || process.env.GSA_NIGHT === '96b',
-          process.env.GSA_NIGHT === '96b',
+          process.env.I1_ARM === 'active' || ['96b', '96c'].includes(process.env.GSA_NIGHT),
+          ['96b', '96c'].includes(process.env.GSA_NIGHT),
           process.env.I1_ARM === 'active',
+          process.env.GSA_NIGHT === '96c',
         )
       : undefined;
   const autonomous =

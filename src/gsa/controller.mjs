@@ -5,8 +5,8 @@ import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 import { observationStream, evidenceRouter } from '../sic/gsa-catalog.mjs';
 // Two distinct controls each responded in distinct contexts. A local model of
 // clickable locations should no longer displace this established repertoire.
-export function replicatedControls(run, history) {
-  const effects = history.filter((h) => h.features && h.effect === 'change');
+export function replicatedControls(run, history, mixed = true) {
+  const effects = history.filter((h) => (mixed || h.features) && h.effect === 'change');
   if (effects.length < 4) return false;
   const witnesses = new Map();
   for (const { command, source } of effects) {
@@ -22,7 +22,7 @@ export function replicatedControls(run, history) {
   }
   return false;
 }
-export function controller(active, protect = true, rank = true) {
+export function controller(active, protect = true, rank = true, mixed = true) {
   let stream,
     evidence,
     trial,
@@ -111,7 +111,7 @@ export function controller(active, protect = true, rank = true) {
         p.rule === 'frontier' &&
         p.command.action_ref === 'ACTION6' &&
         history.slice(-2).every((h) => h.effect === 'still') &&
-        (!protect || !replicatedControls(run, history))
+        (!protect || (mixed && history.some((h) => h.probe)) || !replicatedControls(run, history, mixed))
       ) {
         const proposal = induceProbe(run, b, history, p.command);
         if (proposal) {
@@ -160,6 +160,7 @@ export function controller(active, protect = true, rank = true) {
       const command = key(p.command),
         source = b.o.frame_hash;
       history.push({
+        probe: p.rule === 'induced-probe',
         features: signature(b.rows, p.command),
         source,
         command,

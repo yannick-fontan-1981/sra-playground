@@ -88,3 +88,13 @@ test('same feasible candidates with and without ranking', () => {
   assert.equal(choose(session(false), 's', [a, b]), a);
   assert.equal(choose(session(true), 's', [a, b]), b);
 });
+
+test('confirmed controls need no pointing coordinates', () => {
+  const history = ['left', 'left', 'right', 'right'].map((command, i) => ({
+    command,
+    source: 's' + i,
+    effect: 'change',
+  }));
+  assert(replicatedControls(session(), history));
+  assert(!replicatedControls(session(), history, false));
+});
