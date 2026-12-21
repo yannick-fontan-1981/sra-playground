@@ -1,5 +1,7 @@
 # Reprendre GSA après B271
 
+**[Chantier AN313–348](../../../integration/AN313-348-PLAN.md)** · Priorité à l’invention autonome de concepts et à la réorganisation du modèle du monde. [Lancer AN313–315](../../../integration/AN313-348-PLAN.md#premier-lancement).
+
 **[Bilan AN292–312](../../../integration/AN312-RAPPORT.md)** · Première passe achevée en laboratoire. Tester la révision par disposition relative sur des familles réservées et vérifier le retour au but sans réinitialisation. Pilote conservé, 147/923.
 
 **[AN289–291 · Des images aux prévisions](../../../integration/AN291-RAPPORT.md)** · 137 jeux rejoués. Prévisions relationnelles dans 55 jeux. Le modèle reste en observation. [Consigne historique AN292–294](../../../integration/AN289-312-PLAN.md#reprise-an292-à-an294).
