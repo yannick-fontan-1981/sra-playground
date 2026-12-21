@@ -4,12 +4,14 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import catalog from './catalog.json' with { type: 'json' };
-import prior from './AN56.json' with { type: 'json' };
+import { account } from './an120-account.mjs';
 import { inventory } from '../../../../../src/gsa/live.mjs';
 import { routing } from '../../../../../src/sic/gsa-catalog.mjs';
 import patterns from '../../../../../src/sic/coherence-patterns.json' with { type: 'json' };
 const [folder, archive, out, phase = 'AN96'] = process.argv.slice(2);
-const { matched, sha } = version(phase);
+const { matched, sha, baseline = 'AN56' } = version(phase);
+const prior = (await import('./' + baseline + '.json', { with: { type: 'json' } })).default;
+const expectations = baseline === 'AN96c' ? account() : undefined;
 const protocols = new Map();
 for (const dir of [archive, folder]) {
   const files = readdirSync(dir, { recursive: true }).filter((f) =>
@@ -79,7 +81,9 @@ const addTrial = (map, name, outcome) => {
   inc(record, outcome);
 };
 const inspect = ({ arm, code, level, v, result, pre, post }) => {
+  expectations?.accept({ arm, code, level, v, result });
   if (arm !== 'active') {
+    if (expectations) return;
     if (matched && arm === 'observe') {
       assert(v.library?.calls && result.validation);
       assert.equal(v.library.fired.length, 0);
@@ -125,11 +129,13 @@ const inspect = ({ arm, code, level, v, result, pre, post }) => {
   if (l.program) addTrial(terms, l.program, result.outcome);
   if (l.expected) addTrial(accuracy, l.expected, ret.outcome);
   const before = l.calls.concat(l.review);
-  byLevel.get(key).push({ before, after: ret.review, program: l.program, coherence: l.fired });
+  if (expectations) ret.review.push(...(ret.agenda.calls ?? []));
+  const rules = [...new Set([...l.fired, ...(l.agenda?.fired ?? [])])];
+  byLevel.get(key).push({ before, after: ret.review, program: l.program, coherence: rules });
   for (const id of l.calls) counts[id].routed++;
   for (const id of l.review) counts[id].forecastOrReview++;
   for (const id of l.eligible) counts[id].compatible++;
-  for (const id of l.fired) {
+  for (const id of rules) {
     assert(id in coherence);
     inc(coherence, id);
   }
@@ -217,7 +223,8 @@ for (const [i, { code, levels: target }] of catalog.entries()) {
       localDifference = compare(c, b);
     if (difference && !firstDifference) firstDifference = { level, ...difference };
     if (localDifference) {
-      if (matched)
+      if (expectations) assert(records[localDifference.step - 1].before.includes('P07'));
+      else if (matched)
         assert(records[localDifference.step - 1].before.includes('E5-14'), 'difference outside ranking');
       localDifference.before = [...new Set(records[localDifference.step - 1].before)];
       for (const id of localDifference.before) counts[id].divergences++;
@@ -295,13 +302,21 @@ save(
       games,
       levels,
       capabilities,
-      ...(phase === 'AN96c' ? { tests, terms, accuracy } : {}),
+      ...(phase === 'AN96c' || expectations ? { tests, terms, accuracy } : {}),
+      ...(expectations ? { agenda: expectations.finish(active.summary.actions) } : {}),
     },
     null,
     2,
   ) + '\n',
 );
+const extra = expectations ? expectations.finish(active.summary.actions) : null;
 for (const [rows, suffix] of [
+  ...(extra
+    ? [
+        [extra.coverage, 'coherences'],
+        [extra.panel, 'attention'],
+      ]
+    : []),
   [games, 'games'],
   [levels, 'levels'],
   [capabilities, 'capabilities'],

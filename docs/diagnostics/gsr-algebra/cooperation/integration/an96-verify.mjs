@@ -19,7 +19,7 @@ const unpack = (id) => {
 };
 const phase = process.argv[2] ?? 'AN96c';
 version(phase);
-const original = unpack('AN56');
+const original = unpack(version(phase).baseline ?? 'AN56');
 let active;
 if (existsSync(join(lab, phase + '-native.br'))) active = unpack(phase);
 else {
@@ -35,7 +35,12 @@ const review = read(work, phase);
 console.log('Reconstructed', work, review.summary);
 if (existsSync(join(lab, phase + '.json'))) {
   assert.deepEqual(read(lab, phase), review);
-  for (const name of ['games', 'levels', 'capabilities']) {
+  for (const name of [
+    'games',
+    'levels',
+    'capabilities',
+    ...(review.agenda ? ['coherences', 'attention'] : []),
+  ]) {
     const file = phase + '-' + name + '.csv';
     assert(readFileSync(join(lab, file)).equals(readFileSync(join(work, file))), file);
   }

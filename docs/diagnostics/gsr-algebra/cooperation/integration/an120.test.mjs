@@ -90,3 +90,49 @@ test('planning requires both a feasible prefix and the remaining budget', () => 
     'b',
   );
 });
+
+import { observeSpace } from '../../../../../src/gsa/expectation-space.mjs';
+test('separate connected masks with the same bounding corner remain distinct under translation', () => {
+  const scene = (x) => ({
+    o: {
+      entities: [
+        [[0, 0]],
+        [
+          [1, 0],
+          [1, 1],
+          [0, 1],
+        ],
+      ].map((mask, i) => ({ mask, palette_value: i + 1, area: mask.length, bbox: [x, 0, x + i, i] })),
+      available_action_refs: ['ACTION2'],
+    },
+    rows: [
+      [1, 2, 0, 0],
+      [2, 2, 0, 0],
+      [0, 0, 0, 0],
+    ],
+    inputs: [{ action_ref: 'ACTION2' }],
+  });
+  const p = { command: { action_ref: 'ACTION2' } },
+    run = session();
+  const visual = observeSpace(
+    scene(0),
+    p,
+    null,
+    run,
+    [],
+    () => {},
+    () => {},
+  );
+  assert.equal(new Set(visual.parts.map((x) => x.id)).size, 2);
+  const moved = observeSpace(
+    scene(1),
+    p,
+    { visual, source: 's', command: 'ACTION2' },
+    run,
+    [],
+    () => {},
+    () => {},
+  );
+  assert.equal(new Set(moved.parts.map((x) => x.id)).size, 2);
+  assert(run.receipt().calls.includes('AA06'));
+});

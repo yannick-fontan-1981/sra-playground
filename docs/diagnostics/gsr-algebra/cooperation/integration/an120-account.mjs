@@ -1,0 +1,141 @@
+import patterns from '../../../../../src/sic/coherence-patterns.json' with { type: 'json' };
+import assert from 'node:assert/strict';
+
+export function account() {
+  const rows = Object.fromEntries(
+    patterns.map(({ id, si, essai, attente }) => [
+      id,
+      {
+        id,
+        si,
+        essai,
+        attente,
+        trigger: 0,
+        available: 0,
+        unbound: 0,
+        compatibleChoice: 0,
+        deferred: 0,
+        retired: 0,
+        primary: 0,
+        changed: 0,
+        credit: 0,
+        games: new Set(),
+      },
+    ]),
+  );
+  const games = {},
+    levels = {},
+    traces = new Map();
+  const total = {
+    examined: 0,
+    withTrigger: 0,
+    withBinding: 0,
+    withChoice: 0,
+    withAlternatives: 0,
+    replaced: 0,
+    priorityChanges: 0,
+    conflicts: 0,
+    repeatDominated: 0,
+  };
+  const equalSets = (a, b) => assert.deepEqual(a.toSorted(), b.toSorted());
+  function accept({ code, arm, level, v, result }) {
+    const a = v.library.agenda;
+    if (arm === 'base') {
+      assert(!a);
+      return;
+    }
+    assert.equal(a.checked, patterns.length);
+    assert.equal(v.library.calls.filter((id) => id === 'P01').length, 1);
+    assert.equal(v.command, arm === 'active' ? a.best : a.first);
+    assert.deepEqual(result.validation.agenda.issued, a.issued);
+    assert.equal(result.validation.agenda.credit, result.outcome === 'credit');
+    equalSets(a.fired, [...a.covered, ...a.deficit]);
+    equalSets(a.fired, [...a.issued, ...a.deferred]);
+    assert(a.issued.every((id) => a.covered.includes(id)));
+    assert.equal(!!a.question, a.issued.length > 0);
+    const k = code + '/' + level;
+    if (!traces.has(k)) traces.set(k, []);
+    const path = traces.get(k);
+    if (arm === 'observe') {
+      path.push({ a, source: v.source });
+      return;
+    }
+    const row = (levels[k] ??= { n: 0, waiting: [], same: true, trigger: 0, choice: 0, replaced: 0 });
+    const reference = path[row.n];
+    if (row.same && reference && v.source === reference.source) {
+      for (const field of ['prior', 'fired', 'covered', 'deficit', 'first', 'best', 'candidates'])
+        assert.deepEqual(a[field], reference.a[field], 'divergent generators on common prefix ' + k);
+      if (a.first !== a.best) row.same = false;
+    } else row.same = false;
+    equalSets(
+      a.retired,
+      row.waiting.filter((id) => !a.fired.includes(id)),
+    );
+    row.waiting = a.deferred;
+    row.n++;
+    const g = (games[code] ??= {
+      actions: 0,
+      trigger: 0,
+      binding: 0,
+      choice: 0,
+      replaced: 0,
+      types: new Set(),
+    });
+    total.examined++;
+    g.actions++;
+    if (a.fired.length) {
+      total.withTrigger++;
+      row.trigger++;
+      g.trigger++;
+    }
+    if (a.covered.length) {
+      total.withBinding++;
+      g.binding++;
+    }
+    if (a.issued.length) {
+      total.withChoice++;
+      row.choice++;
+      g.choice++;
+    }
+    if (a.candidates > 1) total.withAlternatives++;
+    if (a.stale) total.repeatDominated++;
+    if (a.informative) total.conflicts++;
+    if (a.prior !== v.command) {
+      total.replaced++;
+      row.replaced++;
+      g.replaced++;
+    }
+    if (a.first !== v.command) total.priorityChanges++;
+    for (const id of a.fired) {
+      rows[id].trigger++;
+      rows[id].games.add(code);
+      g.types.add(id);
+    }
+    for (const [field, name] of [
+      ['issued', 'compatibleChoice'],
+      ['covered', 'available'],
+      ['deficit', 'unbound'],
+      ['deferred', 'deferred'],
+      ['retired', 'retired'],
+    ]) {
+      for (const id of a[field]) rows[id][name]++;
+    }
+    if (a.question) {
+      assert(a.issued.includes(a.question));
+      const q = rows[a.question];
+      assert.equal(a.trial, q.essai.split(' ')[0]);
+      assert.equal(a.expects, q.attente.split(' ')[0]);
+      q.primary++;
+      if (a.prior !== v.command) q.changed++;
+      if (result.outcome === 'credit') q.credit++;
+    }
+  }
+  function finish(n) {
+    assert.equal(n, total.examined);
+    const coverage = Object.values(rows).map((x) => ({ ...x, games: x.games.size }));
+    const panel = Object.entries(games).map(([code, x]) => ({ code, ...x, types: [...x.types].sort() }));
+    assert.equal(panel.length, 137);
+    return { total, coverage, panel, perLevel: levels };
+  }
+  return { accept, finish };
+}

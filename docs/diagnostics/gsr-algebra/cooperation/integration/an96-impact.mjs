@@ -74,7 +74,21 @@ for (const [kind, rows] of Object.entries(Object.groupBy(ledger, (x) => x.histor
     decision: rows.filter((x) => x.status === 'decision-path').length,
   };
 }
+const baseline = version(phase).baseline;
+const prior = baseline
+  ? (await import('./' + baseline + '-impact.json', { with: { type: 'json' } })).default
+  : null;
+const newlyUsed = prior?.ledger.filter((x) => !x.calls && ledger.some((y) => y.id === x.id && y.calls));
 const metrics = {
+  ...(prior
+    ? {
+        newlyUsed: newlyUsed.map((x) => x.id),
+        activatedLabels: newlyUsed.filter((x) => x.status === 'label-only').map((x) => x.id),
+        stillLabelOnly: prior.ledger
+          .filter((x) => x.status === 'label-only' && !newlyUsed.includes(x))
+          .map((x) => x.id),
+      }
+    : {}),
   transfer,
   source: report.source,
   added,

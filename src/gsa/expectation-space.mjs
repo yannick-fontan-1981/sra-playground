@@ -11,7 +11,9 @@ function describe(e) {
     ? center
     : [x + e.mask[0][0], y + e.mask[0][1]];
   return {
-    id: 'obj/' + token(x, y),
+    // Bounding boxes of disjoint masks can share their upper-left corner.
+    // A foreground pixel belongs to one connected component in this frame.
+    id: 'obj/' + token(x + e.mask[0][0], y + e.mask[0][1]),
     point,
     x,
     y,
