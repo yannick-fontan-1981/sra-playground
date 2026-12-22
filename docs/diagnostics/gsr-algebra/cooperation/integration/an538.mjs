@@ -5,9 +5,12 @@ import { CausalRevision, afterFailure } from '../../../../../src/gsa/causal-revi
 import { hash } from './an313-receipts.mjs';
 import assert from 'node:assert/strict';
 import { InventiveRevision } from '../../../../../src/gsa/inventive-revision.mjs';
+import { PairRevision } from '../../../../../src/gsa/pair-revision.mjs';
+const guard = process.argv.includes('--guard');
+const pairs = guard || process.argv.includes('--pairs');
 const recursive = process.argv.includes('--closure');
 const discover = recursive || process.argv.includes('--discover');
-const adaptive = discover || process.argv.includes('--adaptive');
+const adaptive = pairs || discover || process.argv.includes('--adaptive');
 const control = process.argv.includes('--control');
 const shard = Number(process.argv.find((k) => k.startsWith('--part='))?.slice(7));
 assert.ok([0, 1, 2].includes(shard));
@@ -15,7 +18,7 @@ const data = unpack('AN513'),
   archive = unpack('AN505'),
   effects = unpack('AN510'),
   models = read('AN522.json').models;
-const refs = unpack((discover ? 'AN540-adaptive-' : 'AN527-recall-') + shard),
+const refs = unpack((pairs || discover ? 'AN540-adaptive-' : 'AN527-recall-') + shard),
   records = [];
 for (const [j, g] of data.entries()) {
   if (j % 3 !== shard) continue;
@@ -32,16 +35,20 @@ for (const [j, g] of data.entries()) {
   const branches = {},
     states = new Map();
   assert.ok(!(adaptive && control));
-  for (const arm of recursive
-    ? ['closure']
-    : discover
-      ? ['baseline', 'attempt', 'strict', 'question', 'shift']
-      : adaptive
-        ? ['adaptive']
-        : control
-          ? ['fixed', 'local', 'rotate', 'avoidOnly', 'contrastOnly']
-          : ['recall', 'anchor', 'predict', 'inquiry']) {
-    const Agent = discover ? InventiveRevision : CausalRevision;
+  for (const arm of guard
+    ? ['guard']
+    : pairs
+      ? ['baseline', 'single', 'blind', 'checked']
+      : recursive
+        ? ['closure']
+        : discover
+          ? ['baseline', 'attempt', 'strict', 'question', 'shift']
+          : adaptive
+            ? ['adaptive']
+            : control
+              ? ['fixed', 'local', 'rotate', 'avoidOnly', 'contrastOnly']
+              : ['recall', 'anchor', 'predict', 'inquiry']) {
+    const Agent = pairs ? PairRevision : discover ? InventiveRevision : CausalRevision;
     const world = new Agent(
       s.commands,
       {
@@ -88,7 +95,7 @@ for (const [j, g] of data.entries()) {
           assert.equal(i, e.i);
           assert.equal(after, e.after);
         }
-        if (arm === 'baseline' || (discover && p === 0)) {
+        if (arm === 'baseline' || ((discover || pairs) && p === 0)) {
           const refStep = ref.branches.adaptive[p].events[t];
           assert.equal(refStep.i, i);
           assert.equal(refStep.after, after);
@@ -106,15 +113,19 @@ for (const [j, g] of data.entries()) {
   records.push({ code, fold, split, branches });
 }
 const id =
-  (recursive
-    ? 'AN551-live-'
-    : discover
-      ? 'AN550-'
-      : adaptive
-        ? 'AN540-adaptive-'
-        : control
-          ? 'AN539-'
-          : 'AN538-') + shard;
+  (guard
+    ? 'AN564-guard-'
+    : pairs
+      ? 'AN562-'
+      : recursive
+        ? 'AN551-live-'
+        : discover
+          ? 'AN550-'
+          : adaptive
+            ? 'AN540-adaptive-'
+            : control
+              ? 'AN539-'
+              : 'AN538-') + shard;
 publish(id + '.json', { digest: store(id, records), games: records.length });
 console.log(
   id,

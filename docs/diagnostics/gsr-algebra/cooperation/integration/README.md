@@ -1,6 +1,8 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Bilan AN541–552](AN552-RAPPORT.md)** · 127 échecs prédictifs récupérés sur 802. Huit premiers niveaux franchis, sans gain ni perte. [Reprise AN553](AN552-RAPPORT.md#reprise).
+**[Bilan AN553–564](AN564-RAPPORT.md)** · 15 doubles sous-buts contrôlés avec garde-fou, huit premiers niveaux franchis et 14 essais réussis. [Reprise AN565](AN564-RAPPORT.md#reprise).
+
+**[Bilan AN541–552](AN552-RAPPORT.md)** · 127 échecs prédictifs récupérés sur 802. Huit premiers niveaux franchis, sans gain ni perte.
 
 **[Bilan AN529–540](AN540-RAPPORT.md)** · Huit premiers niveaux franchis contre six. Quatorze essais réussis contre douze avec arbitrage après échec.
 
