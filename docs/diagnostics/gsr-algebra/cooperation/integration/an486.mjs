@@ -72,10 +72,7 @@ for (const [j, g] of games.entries()) {
       originals[j].rows.map((r) => r.c),
     );
     assert.equal(policy.second, common[j].lock);
-    assert.deepEqual(
-      plans.map((t) => t.A),
-      originals[j].rows.map((t) => t.A),
-    );
+    assert.equal(hash(plans.map((t) => t.A)), hash(originals[j].rows.map((t) => t.A)));
   }
   for (const [i, c] of commands.entries()) {
     let actual, won;
