@@ -138,12 +138,26 @@ export function contrastForecasts(first,second,observations) {
 
 // A geometric neighbour may be unmarked, and a marked site need not have
 // been entered yet. Effects are reviewed only for the attempted landing.
-export function accessReview(scene,collection,opening,before,after,origin,target,priorForecasts) {
+function readInvitation({width,light,floor},opening,frame,point) {
+  const box=tile(frame,point,width);
+  if (border(box)===light) return true;
+  if (!box.some(row=>row.includes(light))) return false;
+  // A large symbol can touch the rim. Require every exposed pixel of
+  // the original floor to change, with the entire symbol left intact.
+  const base=tile(opening,point,width).flat().map(v=>v===light?floor:v);
+  return compareLayers(base,box.flat(),floor,light).offered;
+}
+
+export function accessReview(scene,collection,opening,before,after,origin,target,priorForecasts,priorVisit) {
   const landing=reviewGateLanding(scene,opening,before,after,origin,target);
   const attempted={point:target,inRange:adjacent(scene,origin,target),
-    offered:border(tile(before,target,scene.width))===scene.light,landing};
+    offered:readInvitation(scene,opening,before,target),landing};
   if (landing.arrival!=='supported') return {attempted};
   const review=inspectAccess(scene,collection,opening,after,target);
+  if (priorVisit) {
+    const earlier=inspectAccess(scene,collection,opening,priorVisit.frame,target);
+    review.revisit={step:priorVisit.step,...compareViewpoints(earlier,review)};
+  }
   if (landing.switchContact && attempted.offered) {
     const candidates=priorForecasts??inspectAccess(scene,collection,opening,before,origin).forecasts;
     const forecast=candidates?.find(f=>same(f.point,target));
@@ -159,18 +173,54 @@ export function accessReview(scene,collection,opening,before,after,origin,target
   return {attempted,...review};
 }
 
+// Pair the same position across time. Absent readings stay unknown. Extra
+// changes in the panel or terrain prevent attributing the difference to one cause.
+export function compareViewpoints(earlier,current) {
+  const byPoint=v=>new Map(v.sites.map(s=>[String(s.point),s.offered]));
+  const a=byPoint(earlier), b=byPoint(current);
+  const result={gained:[],lost:[],retained:[],unknown:[],
+    modes:[earlier.flipped,current.flipped],panels:[earlier.panel,current.panel]};
+  for (const id of new Set([...a.keys(),...b.keys()])) {
+    const was=a.get(id), now=b.get(id);
+    const point=id.split(',').map(Number);
+    if (was==null || now==null) result.unknown.push(point);
+    else if (was!==now) result[now?'gained':'lost'].push(point);
+    else if (now) result.retained.push(point);
+  }
+  return result;
+}
+
+// A small contrasting mark may point to the adjacent family. Mask covered
+// controls and require agreement of independent locations before pooling.
+export function distributedIndicators(scene,frame,occupied) {
+  const families=new Set(scene.gates.map(g=>g.ink));
+  const readings=[];
+  for (const point of scene.switches) {
+    if (same(point,occupied)) continue;
+    const box=tile(frame,point,scene.width);
+    const pixels=box.flat();
+    const candidates=[];
+    for (const [i,v] of pixels.entries()) {
+      if (families.has(v) || v===scene.floor || v===scene.light || pixels.indexOf(v)!==pixels.lastIndexOf(v)) continue;
+      const y=Math.floor(i/scene.width), x=i%scene.width;
+      const near=[box[y-1]?.[x],box[y+1]?.[x],box[y][x-1],box[y][x+1]].filter(c=>families.has(c));
+      if (near.length>=2 && new Set(near).size===1) candidates.push({offset:[x,y],family:near[0],ink:v});
+    }
+    readings.push({point,marker:candidates.length===1?candidates[0]:null});
+  }
+  const first=readings[0]?.marker;
+  const consensus=readings.length>=2 && first && readings.every(r=>
+    r.marker?.family===first.family && r.marker.ink===first.ink);
+  return {readings,consensus:consensus?first.family:null};
+}
+
 function inspectAccess(scene,collection,opening,after,target) {
   const {width,light,floor}=scene;
-  function invitation(point) {
-    const box=tile(after,point,width);
-    if (border(box)===light) return true;
-    return box.some(row=>row.includes(light))?null:false;
-  }
   const panel=readPanel(opening,after,collection);
   const {marks,goal}=collection;
   const known=new Map([...scene.sites,...marks,goal].map(p=>[String(p),p]));
   const sites=[...known.values()].map(point=>({
-    point,inRange:adjacent(scene,target,point),offered:invitation(point),
+    point,inRange:adjacent(scene,target,point),offered:readInvitation(scene,opening,after,point),
     role:same(point,goal)?'goal':scene.switches.some(p=>same(p,point))?'switch':
       scene.gates.some(g=>same(g.point,point))?'gate':marks.some(p=>same(p,point))?'mark':'site'
   })).filter(s=>s.inRange || s.offered!==false);
@@ -183,7 +233,7 @@ function inspectAccess(scene,collection,opening,after,target) {
     return current?.ink===g.ink ? current.open!==g.open : null;
   });
   const flipped=new Set(remote.map(g=>g.ink)).size===2 && states.every(v=>v===states[0])?states[0]:null;
-  const review={panel,sites,flipped};
+  const review={panel,sites,flipped,indicators:distributedIndicators(scene,after,target)};
   if (flipped==null || panel.slots.includes('unknown') || marks.length!==1) return review;
   const remaining=panel.slots.includes('empty')?marks.map(String):[];
   const actions=modeActions(scene,marks,goal);

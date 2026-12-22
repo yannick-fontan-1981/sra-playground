@@ -4,7 +4,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
-import { reviewPrefix, projection, collectionQuestion, legendReview, gateQuestion } from './geometry.mjs';
+import { reviewPrefix, projection, collectionQuestion, legendReview, gateQuestion, trackActor } from './geometry.mjs';
 import { consolidate, compareTransfer } from './consolidation.mjs';
 import { accessReview } from '../../src/gsa/mode-gates.mjs';
 
@@ -79,12 +79,20 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       const collection=collectionQuestion(opening,packet(previous.id,'before'),summary.transfer);
       const prior=events.findLast(e=>e.id===id && e.type==='branchStep' &&
         e.moves.length===moves.length-1 && e.moves.at(-1).expected===moves.at(-2)?.expected);
-      if (scene && collection) view.hidAccess=accessReview(scene,collection,opening.frame,
-        view.before.frame,view.after.frame,moves.at(-2)?.click??scene.anchor,moves.at(-1).click,prior?.forecasts);
+      if (scene && collection) {
+        const locate=trackActor(opening.frame,scene.anchor);
+        const visit=view.priorVisit;
+        const priorPosition=visit && locate?.(visit.frame);
+        const verified=priorPosition && String(priorPosition)===String(moves.at(-1).click);
+        view.hidAccess=accessReview(scene,collection,opening.frame,
+          view.before.frame,view.after.frame,moves.at(-2)?.click??scene.anchor,moves.at(-1).click,prior?.forecasts,
+          verified?visit:undefined);
+      }
     }
     if (agreement) {
       moves.at(-1).expected=view.frameDigest;
-      record(id,'branchStep',{agreement,moves,forecasts:view.hidAccess?.forecasts});
+      record(id,'branchStep',{agreement,moves,level:view.after.level,state:view.after.state,
+        credits:view.after.levelsCompleted,forecasts:view.hidAccess?.forecasts});
     }
     return {...view,agreement};
   }
@@ -103,7 +111,7 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     if (op==='resume' && branch) return branchView(id,branch.moves);
     if (op==='advance') {
       assert(id===input.id);
-      const agreement=events.find(e=>e.type==='agree' && e.id===id && e.seq===input.agreement);
+      const agreement=events.find(e=>['agree','autoAgree'].includes(e.type) && e.id===id && e.seq===input.agreement);
       assert(agreement,'Validation absente');
       const accepted=events.find(e=>e.seq===agreement.parent);
       assert(accepted.type==='proposal' && accepted.seq>(branch?.seq??0) &&
@@ -143,7 +151,7 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       const seq = record(id,op,{author:'Oracle',...ref,alreadyConsulted:input.alreadyConsulted===true});
       return {id,seq,...ref,available:true,excerpt:lines.slice(first-1,last).join('\n')};
     }
-    if (['note','codex','proposal','skip','correct','agree','unsure','nothing'].includes(op)) {
+    if (['note','codex','proposal','skip','correct','agree','autoAgree','unsure','nothing'].includes(op)) {
       assert(input.id === current, 'Vérifier la décision avant d’annoter');
       assert(typeof text === 'string' && text.trim().length);
       assert(!link || seen.has(link), 'Instant non consulté');
@@ -154,15 +162,28 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
         assert(Array.isArray(z.box) && z.box.length === 4 && z.box.every(n=>Number.isInteger(n) && n>=0 && n<64));
         assert(z.box[0]<=z.box[2] && z.box[1]<=z.box[3]);
       }
-      const parent = input.parent ?? (op==='agree' ?
+      const automatic=op==='autoAgree';
+      const parent = input.parent ?? (op==='agree' || automatic ?
         events.findLast(e=>e.id===id && e.type==='proposal')?.seq : undefined);
       if (['correct','agree'].includes(op) || parent !== undefined)
         assert(events.some(e=>e.id===id && e.seq===parent && typeof e.text==='string'));
       const proposal = op === 'proposal';
       const extra = {};
-      if (op==='agree') {
+      if (op==='agree' || automatic) {
         const accepted = events.find(e=>e.seq===parent);
-        assert(accepted.author==='Codex','La validation doit viser une proposition ou une reformulation');
+        assert(accepted?.author==='Codex' && ['proposal','codex'].includes(accepted.type),
+          'La validation doit viser une proposition ou une reformulation');
+        if (automatic) {
+          const mandate=events.findLast(e=>e.type==='agree' && e.id===id);
+          assert(mandate?.untilLevel && mandate.seq===input.request && branch?.seq>mandate.seq &&
+            branch.level===mandate.untilLevel-1 && branch.state==='NOT_FINISHED',
+            'Autorisation automatique absente ou terminée');
+          assert(accepted.type==='proposal' && accepted.click && input.advance!==false);
+          extra.request=mandate.seq;
+        } else if (input.autoUntilNextLevel===true) {
+          assert(branch && accepted.type==='proposal' && accepted.click);
+          extra.untilLevel=(branch.level??packet(id,'before').level)+1;
+        }
         if (input.advance!==false && accepted.type==='proposal') {
           assert(accepted.seq>(branch?.seq??0) && accepted===events.findLast(e=>e.id===id && e.type==='proposal'),
             'Proposition périmée');
@@ -191,7 +212,7 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
           'Préciser l’apport ou la limite de l’oracle');
         extra.contribution = input.contribution;
       }
-      const seq = record(id, op, { author:op==='codex'||proposal?'Codex':'Yannick', text, link, zones,
+      const seq = record(id, op, { author:op==='codex'||proposal||automatic?'Codex':'Yannick', text, link, zones,
         parent, timing:exposed.has(id)?'retrospective':'prospective',
         oracleContext:consulted.map(e=>e.seq), ...extra });
       if (extra.advance)

@@ -7,7 +7,7 @@ import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
 import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
-import { gateScene, modeRoute, checkProbe, compareLayers, familyDependence, reviewGateLanding, contrastForecasts } from '../../src/gsa/mode-gates.mjs';
+import { gateScene, modeRoute, checkProbe, compareLayers, familyDependence, reviewGateLanding, contrastForecasts, distributedIndicators, compareViewpoints } from '../../src/gsa/mode-gates.mjs';
 import { collectionQuestion } from '../../scripts/hid/geometry.mjs';
 import { assessCompleteness, predictCollection, compareIndicator, compareOrders } from '../../src/gsa/collection-condition.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
@@ -297,6 +297,9 @@ test('a conditional route transfers without attributing a new plan to the pilot'
   const other=gateScene(frame.map(row=>row.map(i=>15-i)),next.transfer,scene.width);
   assert.deepEqual(other.gates.map(g=>g.open),scene.gates.map(g=>g.open));
   assert.deepEqual(other.switches,scene.switches);
+  const marksOnBoard=distributedIndicators(scene,frame,scene.anchor);
+  assert.equal(marksOnBoard.consensus,scene.gates.find(g=>g.open).ink);
+  assert.equal(distributedIndicators(scene,frame,scene.switches[0]).consensus,null);
   const route=options=>modeRoute(scene,click,marks,goal,options);
   assert.equal(route({allowFlip:false}).status,'no-route-in-model');
   const [closed,open]=scene.probes[0].targets;
@@ -455,6 +458,12 @@ test('rival forecasts require site matches and intact shared predictions',()=>{
   assert.equal(contrastForecasts([p],[p],[read(p)]).verdict,'indistinguishable');
 });
 
+test('an unreadable destination is not a lost invitation',()=>{
+  const view=offered=>({sites:[{point:[2,3],offered}]});
+  assert.deepEqual(compareViewpoints(view(true),view(null)).unknown,[[2,3]]);
+  assert.deepEqual(compareViewpoints(view(false),view(true)).gained,[[2,3]]);
+});
+
 test('a divergent click advances the verified branch, including after restart',{skip:!root},async t=>{
   const {start}=session(t),turn=start(),id='CAVA/3/1';
   const proposal={op:'proposal',id,text:'Clic',prediction:'arrivée',rival:'sélection',test:'position'};
@@ -495,7 +504,9 @@ test('a divergent click advances the verified branch, including after restart',{
     ifUnchanged:[[14,29],[28,29],[7,36],[7,50],[35,50]]}]);
   const fourthTurn=start();
   fourthTurn({...proposal,click:[21,43]});
-  const fourth=await fourthTurn(agree);
+  const automatic={id,op:'autoAgree',text:'Test de validation automatique'};
+  assert.throws(()=>fourthTurn(automatic),/Autorisation/);
+  const fourth=await fourthTurn({...agree,autoUntilNextLevel:true});
   assert.equal(fourth.frameDigest,'9b0b3ed6abd33d962681b4ceeeee61f0014bdad1e2e52e437f9516e5bdbb8734');
   const {comparison,attempted:{landing}}=fourth.hidAccess;
   assert.equal(comparison.source,'recorded');
@@ -508,6 +519,15 @@ test('a divergent click advances the verified branch, including after restart',{
   assert.equal(landing.gates.length,6);
   assert(landing.gates.every(g=>g.open===!g.wasOpen));
   assert.equal(landing.gates.filter(g=>g.open).length,3);
+  fourthTurn({...proposal,click:[28,29]});
+  const fifth=await fourthTurn({...automatic,request:fourth.agreement});
+  assert.deepEqual(fifth.hidAccess.revisit.lost,[[35,43]]);
+  assert.equal(fifth.hidAccess.revisit.retained.length,6);
+  assert.equal(fifth.hidAccess.indicators.consensus,landing.gates.find(g=>g.open).ink);
+  const history=fourthTurn({op:'history'});
+  assert.equal(history.find(e=>e.seq===fifth.agreement).author,'Codex');
+  assert.equal(history.find(e=>e.seq===fourth.agreement).author,'Yannick');
+  assert.equal(history.find(e=>e.seq===fourth.agreement).untilLevel,4);
 });
 
 test('blind observation and graphic do not depend on the answer file',{skip:!root}, t=>{

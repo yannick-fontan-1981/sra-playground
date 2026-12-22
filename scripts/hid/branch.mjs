@@ -19,20 +19,30 @@ export async function replayBranch(opening,offset,moves) {
     }
     assert.equal(b.level,level);
     assert.deepEqual(b.frame,opening.frame);
-    let before,frameDigest;
+    let before,frameDigest,priorVisit,number=step,lastLevel=level;
     for (const [i,{click,expected}] of moves.entries()) {
-      assert.equal(b.level,level,'Fin du niveau de la bifurcation');
+      if (b.level!==lastLevel) {
+        assert(b.level===lastLevel+1 && moves[i-1]?.expected===frameDigest);
+        lastLevel=b.level;
+        number=1;
+        priorVisit=undefined;
+      }
       assert(b.availableActionIds.includes(6));
       assert(Array.isArray(click) && click.length===2 && click.every(v=>Number.isInteger(v) && v>=0 && v<64));
       const [x,y]=click;
-      before={frame:b.frame,palette:b.palette,code,level,step:step+i,command:'ACTION6:'+click.join()};
+      if (i>0 && number>1 && String(moves[i-1].click)===String(moves.at(-1).click)) {
+        priorVisit={step:number-1,frame:b.frame};
+      }
+      before={frame:b.frame,palette:b.palette,code,level:b.level,step:number++,command:'ACTION6:'+click.join()};
       b=await engine.send({type:'action',actionId:6,data:{x,y}});
       frameDigest=digest(JSON.stringify(b.frame));
       if (i<moves.length-1 || expected!==undefined) assert.equal(frameDigest,expected,'Bifurcation divergente');
     }
     const {frames,...after}=b;
-    return {id:[code,level,before.step].join('/'),branch:opening.id,before,after,
-      frameCount:frames?.length??0,frameDigest};
+    const end=b.level!==before.level ? frames?.findLastIndex(f=>digest(JSON.stringify(f))!==frameDigest) : -1;
+    const terminal=end>=0?{frame:frames[end],palette:before.palette,instant:end+1}:undefined;
+    return {id:[code,before.level,before.step].join('/'),branch:opening.id,before,after,
+      frameCount:frames?.length??0,frameDigest,priorVisit,terminal};
   } finally {
     engine.close();
   }

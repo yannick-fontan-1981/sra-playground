@@ -32,6 +32,12 @@ Pour une proposition de clic, consigner `click:[x,y]` dans chaque version de `pr
 
 Si le clic diffère de celui du pilote, le lecteur rejoue le préfixe vérifié puis le clic proposé dans une bifurcation native. Le journal conserve les clics et les empreintes des images obtenues. Pour les propositions suivantes, garder l’identifiant initial de la bifurcation et fournir le nouveau clic. `resume` reconstitue le dernier résultat sans avancer. Séparer cette lecture de celle du pilote, dont le retour archivé reste masqué. Une ancienne validation peut être reprise par `advance` avec son numéro dans `agreement`. Ne jamais substituer le retour du pilote à une bifurcation en échec.
 
+### Auto-validation jusqu’au niveau suivant
+
+Quand Yannick délègue explicitement la suite du niveau, conserver son message exact avec `agree` et `autoUntilNextLevel:true` sur la bifurcation active. L’accord humain couvre la proposition en cours. Pour chaque geste suivant, enregistrer une nouvelle proposition, la lecture de l’oracle, puis la proposition révisée. Passer `autoAgree` avec le numéro de l’accord humain dans `request` et celui de la proposition dans `parent`. Ce vote est attribué à Codex. Le conserver séparément des observations et des validations humaines.
+
+Après chaque clic, vérifier le résultat avant de choisir la suite. Comparer les prévisions aux sites observés, conserver les écarts et les corrections, puis recalculer le trajet depuis l’état obtenu. Une divergence demande une nouvelle lecture. Ne pas recopier aveuglément le reste du trajet. Au crédit, conserver la dernière image distincte de la transition, le compteur et la première image du niveau suivant. L’autorisation expire au changement de niveau. Reprendre avec une nouvelle validation humaine.
+
 ## Modélisation validée pour la revue
 
 La [modélisation des destinations](../../src/gsa/landing-hypotheses.mjs) étend localement l’ontologie GSA et utilise `WorldGraph`. Elle ne change pas la politique du pilote. La validation humaine concerne la pertinence de l’hypothèse et du principe. Son domaine de transfert reste à mesurer.
@@ -134,6 +140,14 @@ Pour CAVA, garder comme témoin la cible à un saut en L depuis la porte orange.
 Avant un geste, conserver les prédictions de chaque hypothèse pour les mêmes sites. Séparer les attentes communes des observations qui départagent les hypothèses. Après le geste, vérifier les coordonnées de chaque destination, les absences attendues et les apparitions imprévues. Deux listes de même taille peuvent se contredire. Une observation manquante ou ambiguë suspend le verdict. Si une attente commune échoue, réexaminer les deux modèles. Si leurs prévisions sont identiques, chercher une autre intervention.
 
 Sur la bifurcation native, `branchStep.forecasts` conserve les prévisions de commutation attachées à l’image vérifiée. Pour un ancien journal, signaler dans `hidAccess.comparison.source` toute reconstruction à partir de l’image antérieure. Recouper la comparaison des destinations avec l’état visible des portes distantes. En cas de désaccord, garder la contradiction. L’apparence ouverte d’un passage n’établit pas à elle seule qu’on peut y atterrir.
+
+### Comparer deux visites et des indicateurs distants
+
+Après un changement de mode, préférer à coût égal un point de vue déjà observé. Vérifier la présence du mobile au même endroit avant de comparer les destinations conservées, perdues ou gagnées. Un site illisible reste indéterminé. Conserver séparément le mode des passages et la progression de la collecte. Si plusieurs conditions ont changé, le seul retour à la même position ne permet pas de leur attribuer individuellement les différences.
+
+Une petite marque contrastée sur plusieurs dispositifs peut indiquer une variable commune. Lire les repères non masqués, comparer la famille adjacente et demander deux lectures concordantes avant de retenir leur accord. Contrôler cette hypothèse par l’état des passages et les retours au mode précédent. Un témoin ne prouve ni le mécanisme causal ni la possibilité d’atterrir.
+
+Sur CAVA 3, la comparaison des gestes 3 et 5 isole la perte d’une destination orange. Le second contact sur le commutateur au geste 16 rétablit le mode orange tout en préservant le crédit jaune. L’arrivée au geste 17 fait passer le compteur de deux à trois. Au geste 9, un losange touchant le bord a nécessité de relire le fond par comparaison avec le motif initial. Cette correction est rétrospective.
 
 ### Éprouver la nécessité d’un passage
 
