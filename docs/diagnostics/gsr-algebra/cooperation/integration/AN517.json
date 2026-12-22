@@ -1,0 +1,1 @@
+{"digest":"40c2a930c7622c221638fcd4fd958c1fc19cbc63ee25717e143ceb80e6d35eb5","stats":{"plans":79,"steps":253,"unique":118,"outcomes":{"lost":17,"exact":66,"stalled":25,"magnitude":5,"direction":5},"lost":{"visible/nearbyInk":10,"visible/missing":6,"visible/recoloured":4,"missing/nearbyInk":2,"nearbyInk/nearbyInk":2,"missing/visible":2}}}
