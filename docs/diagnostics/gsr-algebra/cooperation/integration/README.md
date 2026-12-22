@@ -1,6 +1,8 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Bilan AN445–456](AN456-RAPPORT.md)** · +53 puis +54 prévisions sur les jeux réservés face au rappel local. Une famille régresse. [Reprise AN457](AN456-RAPPORT.md#reprise).
+**[Bilan AN457–468](AN468-RAPPORT.md)** · Premier geste, 0/26 déplacements proposés exacts. Cible invisible, 69/72 essais longs dont trois suivis perdus. Après historique, +115 face au rappel local sur la réserve. [Reprise AN469](AN468-RAPPORT.md#reprise).
+
+**[Bilan AN445–456](AN456-RAPPORT.md)** · +53 puis +54 prévisions sur les jeux réservés face au rappel local. Une famille régresse.
 
 **[Bilan AN433–444](AN444-RAPPORT.md)** · Deux séries sur 137 jeux. Un événement de transfert utile isolé sur le panel réservé, avantage global à la répétition locale.
 
