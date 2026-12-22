@@ -9,3 +9,9 @@ AN472–474. Transférer acteur, direction et amplitude depuis les situations so
 AN475–477. Transférer l’expression apprise dans AN462 sur des couples sujet–repère indépendants de sa famille. Comparer le même geste direct et après une autre commande. Séparer le cas où la réponse initiale a été mesurée du pronostic sans réponse locale. Confronter à un vecteur constant et au signe opposé. Chercher aussi des passés visuellement indiscernables et tester le même geste derrière ces passés. Une simple compensation géométrique ne prouve pas une mémoire cachée.
 
 AN478–480. Archiver reçus, régressions et intervalles par famille. Ne pas sélectionner sur les résultats réservés. Aucun changement du joueur, aucune décision SIC, aucune règle par jeu.
+
+## Critères complémentaires fixés avant AN474
+
+Une voix par famille source, partagée entre voisins ex æquo. Les gestes directionnels, les clics et les autres actions sont séparés. Chaque action candidate donne au plus un rôle et un déplacement. Le choix global retient la première proposition de score maximal, avec repli sur le premier geste en cas d’abstention totale pour mesurer le passage de niveau. Évaluer le nombre brut de succès spécifiques, les faux mouvements et les échecs de portée. Chaque jeu pèse autant pour les comparaisons de choix.
+
+Le second geste est fixé en même temps que le premier et alterné entre répétition, clic et autre commande. Pour le transfert AN462, le repère est le plus grand autre rôle initial. Dans la variante sans calibration, la prévision de déplacement du geste direct suppose le repère immobile. La variante calibrée considère les rôles mobiles du geste direct. Exclure la famille source. Garder les décalages non nuls et donner séparément les pertes de suivi et les égalités visuelles. Comparer aussi au repos.
