@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Bilan AN481–492](AN492-RAPPORT.md)** · COMB en quatre gestes, 4 passages contre 3 sur 137 jeux. Horloges, 274/308 cas ambigus, aucun sur la réserve. [Reprise AN493](AN492-RAPPORT.md#reprise).
+**[Bilan AN493–504](AN504-RAPPORT.md)** · Conditions temporelles, +50 prévisions exactes à compteurs identiques. 42/53 objectifs de synchronisation, quatre passages inchangés sur 137 jeux. [Reprise AN505](AN504-RAPPORT.md#reprise).
+
+**[Bilan AN481–492](AN492-RAPPORT.md)** · COMB en quatre gestes, 4 passages contre 3 sur 137 jeux. Horloges, 274/308 cas ambigus, aucun sur la réserve.
 
 **[Bilan AN469–480](AN480-RAPPORT.md)** · Trois passages du niveau 1 en deux gestes contre un pour AN465. Les trois déplacements prévus étaient faux. 34 divergences après une observation identique, transfert à froid non validé.
 
