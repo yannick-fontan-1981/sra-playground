@@ -69,7 +69,12 @@ export class WorldRevision {
     const t = conditions(frame, tracks, p.subject, p.target, parent.u, parent.v);
     return { a, b, t, parent };
   }
-  decide(frame, legal, state, remaining, update = true) {
+  decide(frame, legal, state, remaining, update = true, arm = 'revision') {
+    // Matched ablations: observation is identical. Only the information
+    // available at decision time is restricted.
+    const useEdges = update && !['counts', 'motion'].includes(arm);
+    const useCounts = update && !['edges', 'motion'].includes(arm);
+    const useMotion = update && !['edges', 'counts', 'noMotion'].includes(arm);
     const tracks = new MotionTree(frame).tracks;
     const p = this.plan;
     const n = this.history.length;
@@ -80,9 +85,9 @@ export class WorldRevision {
       if (!legal.includes(c.id)) continue;
       const base = this.base(i),
         id = key(state, i);
-      const edge = update ? this.edges.get(id) : null;
+      const edge = useEdges ? this.edges.get(id) : null;
       const observed = edge?.size === 1 ? [...edge.keys()][0] : null;
-      const tested = update ? (this.repetitions.get(id) ?? 0) : 0;
+      const tested = useCounts ? (this.repetitions.get(id) ?? 0) : 0;
       const loop = observed != null && this.visited.has(observed);
       const neighbor = observed != null && !loop;
       const progress = observed != null && edge.get(observed).pass;
@@ -92,12 +97,12 @@ export class WorldRevision {
       const context = this.role(frame, tracks, i);
       if (context) {
         const { t, parent } = context;
-        const prediction = update
+        const prediction = useMotion
           ? this.knowledge.predict(group(p, i), state, t, parent)
           : { value: parent, source: 'translation' };
         estimates.set(i, { ...context, ...prediction, guard: guard(this.guards, t) });
       }
-      const seen = update ? this.changed.get(i) : null;
+      const seen = useEdges ? this.changed.get(i) : null;
       const change =
         observed != null
           ? observed !== state

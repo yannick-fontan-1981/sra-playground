@@ -10,6 +10,8 @@ const data = unpack('AN513'),
   archive = unpack('AN505'),
   effects = unpack('AN510');
 const models = read('AN522.json').models;
+const ablate = process.argv.includes('--ablate');
+const arms = ablate ? ['counts', 'edges', 'motion', 'noMotion', 'reset'] : ['position', 'revision'];
 const records = [];
 for (const [j, g] of data.entries()) {
   if (j % 3 !== shard) continue;
@@ -23,30 +25,33 @@ for (const [j, g] of data.entries()) {
   const model = models.find((t) => t.exclude === fold) ?? models[0];
   assert.ok(!model.folds.includes(fold));
   const branches = {};
-  for (const arm of ['position', 'revision']) {
-    const learn = arm === 'revision';
-    const world = new WorldRevision(
-      s.commands,
-      {
-        lead: initial.blocks[1].lead,
-        slots: effects[j].blocks,
-        origins: initial.blocks.map((b) => b.origin),
-      },
-      model,
-    );
+  for (const arm of arms) {
+    const learn = arm !== 'position';
+    const createWorld = () =>
+      new WorldRevision(
+        s.commands,
+        {
+          lead: initial.blocks[1].lead,
+          slots: effects[j].blocks,
+          origins: initial.blocks.map((b) => b.origin),
+        },
+        model,
+      );
+    let world = createWorld();
     const runs = [];
     for (const plan of plans.causal) {
       const events = [];
       let d,
         b = s.b;
+      if (arm === 'reset') world = createWorld();
       world.begin(plan, s.root);
       for (let t = 0; t < 8; t++) {
         const state = digest(b),
           frame = b.frame;
         const args = [frame, b.availableActionIds, state, 8 - t];
-        const f = world.decide(...args, learn);
+        const f = world.decide(...args, learn, arm);
         if (!f) break;
-        const noLearn = learn ? world.decide(...args, false) : f;
+        const noLearn = learn && !ablate ? world.decide(...args, false) : f;
         const c = s.commands[f.i];
         if (!t) {
           assert.equal(f.i, plan.path[0]);
@@ -66,18 +71,21 @@ for (const [j, g] of data.entries()) {
         });
         if (!comparable(s.b, b)) break;
       }
-      runs.push({ events, pass: events.some((e) => e.pass) });
+      runs.push({
+        events: ablate ? events.map(({ i, pass, after }) => ({ i, pass, after })) : events,
+        pass: events.some((e) => e.pass),
+      });
     }
     branches[arm] = { runs, updates: world.knowledge.journal.log.length };
   }
   records.push({ code, fold, split, branches });
 }
-const id = 'AN526-' + shard;
+const id = (ablate ? 'AN527-' : 'AN526-') + shard;
 publish(id + '.json', { digest: store(id, records), games: records.length });
 console.log(
   id,
   records.length,
-  ...['position', 'revision'].map((k) =>
+  ...arms.map((k) =>
     records
       .filter((t) => t.branches[k].runs.some((r) => r.pass))
       .map((t) => t.code)
