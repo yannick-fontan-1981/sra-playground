@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Bilan AN517–528](AN528-RAPPORT.md)** · Six passages natifs contre trois à budget égal. 351 déplacements relatifs corrects sur 459 mesurables. [Reprise AN529](AN528-RAPPORT.md#reprise).
+**[Bilan AN529–540](AN540-RAPPORT.md)** · Huit premiers niveaux franchis contre six. Quatorze essais réussis contre douze avec arbitrage après échec. [Reprise AN541](AN540-RAPPORT.md#reprise).
+
+**[Bilan AN517–528](AN528-RAPPORT.md)** · Six passages natifs contre trois à budget égal. 351 déplacements relatifs corrects sur 459 mesurables.
 
 **[Bilan AN505–516](AN516-RAPPORT.md)** · AS66 en trois gestes. 15 compositions sur 76 mesurables, aucune trajectoire spatiale de plusieurs gestes exacte.
 
