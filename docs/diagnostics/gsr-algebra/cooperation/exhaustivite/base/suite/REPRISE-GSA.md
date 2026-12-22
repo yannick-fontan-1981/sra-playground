@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN457–468](../../../integration/AN468-RAPPORT.md)** · Premier geste, 0/26 déplacements proposés exacts. Cible invisible, 69/72 essais longs dont trois suivis perdus. Après historique, +115 face au rappel local sur la réserve. [Reprise AN469](../../../integration/AN468-RAPPORT.md#reprise).
+**[Bilan AN469–480](../../../integration/AN480-RAPPORT.md)** · Trois passages du niveau 1 en deux gestes contre un pour AN465. Les trois déplacements prévus étaient faux. 34 divergences après une observation identique, transfert à froid non validé. [Reprise AN481](../../../integration/AN480-RAPPORT.md#reprise).
+
+**[Bilan AN457–468](../../../integration/AN468-RAPPORT.md)** · Premier geste, 0/26 déplacements proposés exacts. Cible invisible, 69/72 essais longs dont trois suivis perdus. Après historique, +115 face au rappel local sur la réserve.
 
 **[Bilan AN445–456](../../../integration/AN456-RAPPORT.md)** · +53 puis +54 prévisions sur les jeux réservés face au rappel local. Une famille régresse.
 
