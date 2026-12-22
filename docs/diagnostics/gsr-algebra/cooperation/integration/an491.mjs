@@ -3,7 +3,7 @@ import { read, publish } from './an316-io.mjs';
 import { unpack, store } from './an352-io.mjs';
 import { fitPhases, tabulate } from '../../../../../src/gsa/phase-invention.mjs';
 import { profiles, rankRoles } from '../../../../../src/gsa/actor-response.mjs';
-import { investigate, schedule } from '../../../../../src/gsa/investigation-choice.mjs';
+import { investigate, schedule } from '../../../../../src/gsa/phase-choice.mjs';
 import { outcome } from '../../../../../src/gsa/opening-laws.mjs';
 import { hash } from './an313-receipts.mjs';
 import assert from 'node:assert/strict';
