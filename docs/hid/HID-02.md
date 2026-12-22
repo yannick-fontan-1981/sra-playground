@@ -109,6 +109,16 @@ L’indice humain est la présence du sol entre les montants. Une surface contin
 
 Dans CAVA 3, la sonde native `node scripts/hid/cava-gates.mjs` utilise la capture et le journal HID positionné sur la première décision guidée après validation. Elle rejoue les niveaux précédents, contrôle l’image initiale et exécute uniquement le clic comparatif. Son argument facultatif désigne un PNG. Le résultat appartient à une bifurcation pédagogique. Le retour du geste archivé du pilote reste masqué. Le modèle suppose une grille carrée, des rails contrastés et deux familles complémentaires. L’inversion de palette contrôle la dépendance aux teintes. Le fonctionnement des commutateurs demeure à tester.
 
+### Distinguer le motif, le fond et l’occupation
+
+Sur une même case, comparer les pixels du sol et ceux du motif avant et après une mise en évidence. Si tout le sol change comme les cases ordinaires et que le motif reste intact, conserver l’hypothèse d’une destination proposée. Une modification partielle ou une altération simultanée du motif laisse la lecture ouverte. Cette règle peut aussi servir à reconnaître une dalle marquée qui s’éclaire.
+
+Vérifier l’occupation sur une image stabilisée. Rechercher la silhouette mobile sur la destination et sa disparition au départ, même si elle masque une partie du dispositif. Pour éprouver la commutation suggérée par l’oracle, relire séparément les deux familles sur les autres sites. Une silhouette qui traverse une case pendant l’animation ne suffit pas. Une réponse contradictoire entre portes ou une famille devenue illisible suspend la conclusion.
+
+### Éprouver la nécessité d’un passage
+
+Simuler un trajet de référence puis interdire tour à tour chaque famille de passages, en conservant les autres conditions. Un trajet alternatif fournit un contre-exemple à la nécessité dans le modèle. Une recherche exhaustive sans alternative n’appuie une dépendance que si le trajet de référence existe. Suspendre le jugement si le budget est épuisé ou si la position initiale occupe déjà la famille retirée. Une dépendance simulée reste à éprouver dans le jeu.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

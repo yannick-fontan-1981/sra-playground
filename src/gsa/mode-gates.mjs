@@ -58,6 +58,19 @@ function adjacent({offset},p,q) {
   return same(p.map((n,i)=>Math.abs(n-q[i])).sort((a,b)=>a-b),offset);
 }
 
+// A lit substrate may surround a stable symbol. A changed symbol, a partial
+// repaint or an entirely covered substrate cannot settle this comparison.
+export function compareLayers(prev,now,floor,light) {
+  if (floor===light || !prev.length || prev.length!==now.length) return {offered:null};
+  const background=[],motif=[];
+  prev.forEach((ink,i)=>(ink===floor?background:motif).push(i));
+  const stable=motif.every(i=>prev[i]===now[i]);
+  const lit=background.every(i=>now[i]===light);
+  const unchanged=same(prev,now);
+  const offered=!stable?null:unchanged?false:background.length && lit?true:null;
+  return {offered,background,motif,stable};
+}
+
 export function checkProbe(scene,before,after,click) {
   const probe=scene.probes.find(p=>same(p.point,click));
   if (!probe) return;
@@ -67,12 +80,37 @@ export function checkProbe(scene,before,after,click) {
   const sites=scene.sites.filter(p=>border(tile(after,p,scene.width))===scene.light);
   const checks=probe.targets.map(({point,open})=>{
     const prev=box(before,point), now=box(after,point);
-    const changed=prev.some(v=>v===scene.floor) &&
-      prev.every((v,i)=>now[i]===(v===scene.floor?scene.light:v));
-    const offered=changed?true:same(prev,now)?false:null;
-    return {point,expected:open,offered,verdict:offered==null?'unknown':offered===open?'supported':'revise'};
+    const layers=compareLayers(prev,now,scene.floor,scene.light);
+    const {offered}=layers;
+    return {point,expected:open,layers,offered,verdict:offered==null?'unknown':offered===open?'supported':'revise'};
   });
   return {sites,checks,entryTested:false,switchTested:false};
+}
+
+// A sprite can obscure part of a gate. Track its foreground from the opening,
+// then read other gates independently. An intermediate animation is not a landing.
+export function reviewGateLanding(scene,opening,before,after,origin,target) {
+  const {floor,light,width}=scene;
+  const box=(frame,p)=>tile(frame,p,width).flat().map(v=>v===light?floor:v);
+  const actor=box(opening,scene.anchor);
+  const mask=actor.flatMap((v,i)=>v!==floor?[i]:[]);
+  const matches=(frame,p)=>{
+    const pixels=box(frame,p);
+    return mask.every(i=>actor[i]===pixels[i]);
+  };
+  if (!mask.length || same(origin,target) || !matches(before,origin) || matches(before,target) ||
+      matches(after,origin) || !matches(after,target)) return {arrival:'unresolved'};
+  const remote=scene.gates.filter(g=>!same(g.point,target) && !same(g.point,origin));
+  const read=(frame,p)=>rails(tile(frame,p,width).map(row=>row.map(v=>v===light?floor:v)),floor);
+  const changes=remote.map(({point,ink})=>{
+    const a=read(before,point), b=read(after,point);
+    return a?.ink===ink && b?.ink===ink ? a.open!==b.open : null;
+  });
+  const switchContact=scene.switches.some(p=>same(p,target));
+  const complete=new Set(remote.map(g=>g.ink)).size===2 && !changes.includes(null);
+  const flipped=complete && changes.every(v=>v===changes[0]) ? changes[0] : null;
+  return {arrival:'supported',switchContact,flipped,
+    verdict:flipped===null?'unknown':flipped===switchContact?'supported':'revise'};
 }
 
 // Only landing on a putative switch flips the mode. Collection persists
@@ -93,4 +131,18 @@ export function modeRoute(scene,start,marks,goal,{blocked,allowFlip=true}={}) {
     step:(s,p)=>({at:p,flipped:allowFlip && switches.has(String(p))?!s.flipped:s.flipped,
       remaining:s.remaining.filter(k=>k!==String(p))}),
   });
+}
+
+// Compare from the same state. Losing every route in a bounded model is
+// meaningful only when the baseline succeeds and the search finishes.
+export function familyDependence(scene,start,marks,goal) {
+  const baseline=modeRoute(scene,start,marks,goal);
+  const exclusions=[...new Set(scene.gates.map(g=>g.ink))].map(blocked=>{
+    const route=modeRoute(scene,start,marks,goal,{blocked});
+    const status=baseline.status!=='projected' || route.status==='limit' ||
+      scene.gates.some(g=>g.ink===blocked && same(g.point,start)) ? 'unknown' :
+      route.status==='projected'?'alternative-found':'required-in-model';
+    return {blocked,route,status};
+  });
+  return {baseline,exclusions};
 }

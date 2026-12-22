@@ -7,7 +7,7 @@ import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
 import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
-import { gateScene, modeRoute, checkProbe } from '../../src/gsa/mode-gates.mjs';
+import { gateScene, modeRoute, checkProbe, compareLayers, familyDependence, reviewGateLanding } from '../../src/gsa/mode-gates.mjs';
 import { collectionQuestion } from '../../scripts/hid/geometry.mjs';
 import { assessCompleteness, predictCollection, compareIndicator, compareOrders } from '../../src/gsa/collection-condition.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
@@ -246,6 +246,24 @@ test('completion depends on identity, persistence and the current joint state',(
   assert(!predictCollection([],[0,0],[[0,0]])[0].open);
 });
 
+test('a stable motif can reveal a change of substrate, not a landing',()=>{
+  const prev=[2,7,2,7], lit=[9,7,9,7];
+  const layers=compareLayers(prev,lit,2,9);
+  assert.deepEqual(layers.background,[0,2]);
+  assert.deepEqual(layers.motif,[1,3]);
+  assert.equal(layers.offered,true);
+  assert.equal(compareLayers(prev,prev,2,9).offered,false);
+  assert.equal(compareLayers(prev,[9,7,2,7],2,9).offered,null);
+  assert.equal(compareLayers(prev,[9,9,9,9],2,9).offered,null);
+  assert.equal(compareLayers(prev,[],2,9).offered,null);
+});
+
+test('no family is necessary on the evidence of a failed baseline alone',()=>{
+  const scene={sites:[[0,0],[1,2]],offset:[1,2],switches:[],gates:[{point:[1,2],ink:7,open:true}]};
+  assert.equal(familyDependence(scene,[0,0],[],[8,8]).exclusions[0].status,'unknown');
+  assert.equal(familyDependence(scene,[1,2],[],[0,0]).exclusions[0].status,'unknown');
+});
+
 test('a conditional route transfers without attributing a new plan to the pilot',{skip:!root},t=>{
   const turn=session(t).start(),id='CAVA/2/1';
   turn({op:'show',id});
@@ -282,6 +300,25 @@ test('a conditional route transfers without attributing a new plan to the pilot'
   const route=options=>modeRoute(scene,click,marks,goal,options);
   assert.equal(route({allowFlip:false}).status,'no-route-in-model');
   const [closed,open]=scene.probes[0].targets;
+  const dependence=familyDependence(scene,click,marks,goal);
+  assert.deepEqual(dependence.exclusions.map(e=>e.status),['required-in-model','alternative-found']);
+  const overlay=(rows,p)=>{
+    const copy=structuredClone(rows),[ox,oy]=scene.anchor;
+    for(let y=-3;y<3;y++) for(let x=-3;x<3;x++) {
+      const pixel=frame[oy+y][ox+x];
+      if(pixel!==scene.floor) copy[p[1]+y][p[0]+x]=pixel;
+    }
+    return copy;
+  };
+  const source=overlay(frame,click);
+  const observe=rows=>reviewGateLanding(scene,frame,source,rows,click,open.point);
+  assert.equal(observe(source).arrival,'unresolved');
+  assert.equal(observe(overlay(source,open.point)).arrival,'unresolved');
+  const arrival=overlay(frame,open.point);
+  assert.equal(observe(arrival).arrival,'supported');
+  const [gx,gy]=closed.point;
+  arrival[gy-3][gx-3]=scene.floor;
+  assert.equal(observe(arrival).verdict,'unknown');
   assert.equal(route({blocked:closed.ink}).status,'no-route-in-model');
   const alternate=route({blocked:open.ink});
   assert.deepEqual(alternate.path.at(-1),goal);
