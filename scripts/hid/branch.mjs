@@ -20,10 +20,13 @@ export async function replayBranch(opening,offset,moves) {
     assert.equal(b.level,level);
     assert.deepEqual(b.frame,opening.frame);
     let before,frameDigest,priorVisit,number=step,lastLevel=level;
+    let levelOpening=b.frame,trace=[];
     for (const [i,{click,expected}] of moves.entries()) {
       if (b.level!==lastLevel) {
         assert(b.level===lastLevel+1 && moves[i-1]?.expected===frameDigest);
         lastLevel=b.level;
+        levelOpening=b.frame;
+        trace=[];
         number=1;
         priorVisit=undefined;
       }
@@ -37,12 +40,13 @@ export async function replayBranch(opening,offset,moves) {
       b=await engine.send({type:'action',actionId:6,data:{x,y}});
       frameDigest=digest(JSON.stringify(b.frame));
       if (i<moves.length-1 || expected!==undefined) assert.equal(frameDigest,expected,'Bifurcation divergente');
+      if (b.level===lastLevel) trace.push({step:before.step,click,frame:b.frame});
     }
     const {frames,...after}=b;
     const end=b.level!==before.level ? frames?.findLastIndex(f=>digest(JSON.stringify(f))!==frameDigest) : -1;
     const terminal=end>=0?{frame:frames[end],palette:before.palette,instant:end+1}:undefined;
     return {id:[code,before.level,before.step].join('/'),branch:opening.id,before,after,
-      frameCount:frames?.length??0,frameDigest,priorVisit,terminal};
+      frameCount:frames?.length??0,frameDigest,priorVisit,terminal,levelOpening,trace};
   } finally {
     engine.close();
   }

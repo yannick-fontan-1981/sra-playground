@@ -4,7 +4,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
-import { reviewPrefix, projection, collectionQuestion, legendReview, gateQuestion, trackActor } from './geometry.mjs';
+import { reviewPrefix, projection, collectionQuestion, legendReview, gateQuestion, trackActor, passageQuestion } from './geometry.mjs';
 import { consolidate, compareTransfer } from './consolidation.mjs';
 import { accessReview } from '../../src/gsa/mode-gates.mjs';
 
@@ -70,9 +70,12 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
   async function branchView(id,moves,agreement) {
     const {replayBranch}=await import('./branch.mjs');
     const opening=packet(id,'before');
-    const view=await replayBranch(opening,pathOf(id).indexOf(id),moves);
+    const {levelOpening,trace,...view}=await replayBranch(opening,pathOf(id).indexOf(id),moves);
     const previous=events.findLast(e=>e.type==='retrospect' && e.nextLevel===opening.level &&
       e.id.startsWith(opening.code+'/'+(opening.level-1)+'/'));
+    if (previous && view.before.level!==opening.level) {
+      view.hidPassage=passageQuestion(levelOpening,recap(previous.id).transfer,trace);
+    }
     if (previous && opening.step===1 && view.after.level===opening.level) {
       const summary=recap(previous.id);
       const scene=gateQuestion(opening.frame,compareTransfer(summary,opening));

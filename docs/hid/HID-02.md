@@ -153,6 +153,14 @@ Sur CAVA 3, la comparaison des gestes 3 et 5 isole la perte d’une destination 
 
 Simuler un trajet de référence puis interdire tour à tour chaque famille de passages, en conservant les autres conditions. Un trajet alternatif fournit un contre-exemple à la nécessité dans le modèle. Une recherche exhaustive sans alternative n’appuie une dépendance que si le trajet de référence existe. Suspendre le jugement si le budget est épuisé ou si la position initiale occupe déjà la famille retirée. Une dépendance simulée reste à éprouver dans le jeu.
 
+### Planifier une collecte qui teste un passage incertain
+
+Yannick propose d’intégrer le test d’un passage au trajet vers l’objet qui en dépend. Quand deux sites éloignés ont le même motif, envisager un lien fonctionnel. Le [modèle de passage](../../src/gsa/paired-passage.mjs) compare trois hypothèses sur la même carte. Les sites sont indisponibles, utilisables comme cases ordinaires ou reliés par un transport. Comparer aussi l’accessibilité de chaque objet sans ces sites. Un échec de recherche bornée ne vaut pas preuve de nécessité.
+
+À coût égal dans le modèle retenu, privilégier le trajet qui départage les hypothèses le plus tôt. Simuler chaque geste en conservant la case cliquée, la position attendue après stabilisation et les crédits. En cas de transport, calculer les destinations suivantes depuis la sortie. Confronter la position effectivement occupée et les destinations observées aux deux prévisions. Tester le sens inverse indépendamment, une liaison peut être à sens unique.
+
+Sur CAVA 4, sans les anneaux le jaune de gauche est inaccessible dans la carte reconstruite. La simulation avec cases ordinaires propose dix gestes et celle avec transport en propose douze. Au geste 3, l’entrée du haut mène en bas. Après la première collecte, le geste 5 confirme le retour en sens inverse et la persistance du crédit. Les douze clics projetés sont retrouvés au rejeu. Cette lecture repose sur une grille régulière et une seule paire de motifs isolés. Elle ne démontre pas le transfert sur un autre jeu.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

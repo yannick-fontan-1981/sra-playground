@@ -1,0 +1,88 @@
+// A matching pair suggests a transport hypothesis. Whether it is needed
+// and whether it actually transports the actor are separate questions.
+import { simulateRoute } from './landing-simulation.mjs';
+
+const key=p=>p.join();
+const same=(a,b)=>key(a)===key(b);
+const jumps=(p,q,offset)=>same(p.map((n,i)=>Math.abs(n-q[i])).sort((a,b)=>a-b),offset);
+const exitAt=(pair,p)=>pair.find((_,i)=>same(pair[1-i],p));
+
+export function passageRoute({sites,offset,pair,anchor,marks,goal},mode) {
+  if (!['blocked','ordinary','linked'].includes(mode)) throw new RangeError('unknown passage model');
+  const adj=new Map(sites.map(p=>[key(p),sites.filter(q=>jumps(p,q,offset))]));
+  return simulateRoute({
+    start:{at:anchor,left:marks.map(key)},key:JSON.stringify,
+    goal:s=>!s.left.length && same(s.at,goal),
+    actions:s=>(adj.get(key(s.at))??[]).filter(q=>
+      !(s.left.length && same(q,goal)) && !(mode==='blocked' && exitAt(pair,q))),
+    step:(s,entry)=>{
+      const at=mode==='linked' ? exitAt(pair,entry)??entry : entry;
+      return {at,left:s.left.filter(m=>m!==key(at))};
+    },
+  });
+}
+
+// Track the foreground on both ordinary ground and marked surfaces.
+export function pairedScene(rows,layout,width,collection) {
+  const {anchor,offset,choices}=layout;
+  const pitch=offset[0],margin=Math.floor(width/2);
+  if (!choices.length || !pitch || pitch<width || offset[1]%pitch) return;
+  const tile=(frame,[x,y])=>frame.slice(y-margin,y-margin+width)
+    .flatMap(row=>row.slice(x-margin,x-margin+width));
+  const floor=tile(rows,anchor)[0],light=tile(rows,choices[0].site)[0];
+  if (floor===light) return;
+  const sites=[],symbols=[];
+  const {marks,goal}=collection;
+  for(let y=margin+(anchor[1]-margin)%pitch;y+width-margin<=rows.length;y+=pitch)
+    for(let x=margin+(anchor[0]-margin)%pitch;x+width-margin<=rows[0].length;x+=pitch) {
+      const p=[x,y],pixels=tile(rows,p);
+      if (pixels[0]!==floor && pixels[0]!==light) continue;
+      sites.push(p);
+      if ([anchor,goal,...marks].some(q=>same(p,q))) continue;
+      const shape=pixels.map(v=>v===light?floor:v);
+      if (shape.some(v=>v!==floor)) symbols.push({p,shape});
+    }
+  const pairs=[...Map.groupBy(symbols,s=>key(s.shape)).values()].filter(g=>g.length===2);
+  if (pairs.length!==1 || symbols.length!==2) return;
+  const pair=pairs[0].map(s=>s.p);
+  const foreground=tile(rows,anchor).flatMap((v,i)=>v===floor?[]:[[i,v]]);
+  function locate(frame) {
+    const matches=sites.filter(p=>{
+      const pixels=tile(frame,p);
+      return foreground.every(([i,v])=>pixels[i]===v);
+    });
+    return matches.length===1?matches[0]:null;
+  }
+  if (!locate(rows)) return;
+  return {sites,offset,pair,anchor,marks,goal,locate,
+    invitations:frame=>sites.filter(p=>tile(frame,p).includes(light))};
+}
+
+export function passageReview(scene,trace) {
+  const {pair,anchor,marks,goal,sites,offset}=scene;
+  const routes=Object.fromEntries(['blocked','ordinary','linked'].map(mode=>
+    [mode,passageRoute(scene,mode)]));
+  const obligations=marks.map(mark=>({mark,withoutPair:passageRoute({...scene,marks:[],goal:mark,
+    sites:sites.filter(p=>!same(p,goal))},'blocked').status}));
+  const evidence=[];
+  let previous=anchor;
+  const left=new Set(marks.map(key));
+  for (const {step,click,frame} of trace) {
+    const at=scene.locate(frame),exit=exitAt(pair,click);
+    if (exit) {
+      const offered=scene.invitations(frame);
+      const expected=p=>sites.filter(q=>jumps(p,q,offset) && !(left.size && same(q,goal)));
+      const fits=p=>expected(p).length===offered.length &&
+        expected(p).every(q=>offered.some(r=>same(q,r)));
+      const moved=previous && at && !same(previous,at) && jumps(previous,click,offset);
+      const verdict=!moved?'unknown':same(at,exit) && fits(exit)?'transport':
+        same(at,click) && fits(click)?'ordinary':'unresolved';
+      evidence.push({step,entry:click,at,offered,ifLinked:expected(exit),ifOrdinary:expected(click),verdict});
+    }
+    if (at) left.delete(key(at));
+    previous=at;
+  }
+  const reciprocal=pair.every(p=>evidence.some(e=>same(p,e.entry) && e.verdict==='transport')) &&
+    evidence.every(e=>e.verdict==='transport');
+  return {pair,routes,obligations,evidence,reciprocal};
+}

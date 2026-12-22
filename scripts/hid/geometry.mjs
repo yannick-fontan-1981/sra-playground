@@ -1,5 +1,6 @@
 import { geometricComponents } from '../../src/logos-engine/v6-native-observer.ts';
 import { gateScene } from '../../src/gsa/mode-gates.mjs';
+import { pairedScene, passageReview } from '../../src/gsa/paired-passage.mjs';
 import { landingGraph, landingEvidence } from '../../src/gsa/landing-hypotheses.mjs';
 import { digest } from './episode.mjs';
 import { collectionGraph, predictCollection, compareIndicator, readPanel } from '../../src/gsa/collection-condition.mjs';
@@ -8,6 +9,18 @@ import { projectLandings, assessRedistribution, forecastRecord, resourceScenario
 const point = ({bbox:[l,t,r,b]}) => [Math.ceil((l+r)/2),Math.ceil((t+b)/2)];
 const samePoint = (a,b) => a[0]===b[0] && a[1]===b[1];
 const extent = ({bbox:[l,t,r,b]}) => [r-l+1,b-t+1].join('/');
+
+export function passageQuestion(frame,transfer,trace) {
+  if (!transfer?.offset) return;
+  const layout=projection(frame,1,[],transfer.offset);
+  const collection=layout && collectionQuestion({frame,step:1},undefined,transfer);
+  if (!collection || !layout.choices.length) return;
+  const size=geometricComponents(frame).find(p=>p.rectangular &&
+    samePoint(point(p),layout.choices[0].site))?.bbox;
+  if (!size || size[2]-size[0]!==size[3]-size[1]) return;
+  const scene=pairedScene(frame,layout,size[2]-size[0]+1,collection);
+  if (scene) return passageReview(scene,trace);
+}
 
 export function gateQuestion(frame,transfer) {
   if (!transfer?.compatible || !transfer.invitations?.length) return;
