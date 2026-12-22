@@ -1,6 +1,12 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Bilan AN445–456](AN456-RAPPORT.md)** · +53 puis +54 prévisions sur les jeux réservés face au rappel local. Une famille régresse. [Reprise AN457](AN456-RAPPORT.md#reprise).
+**[Bilan AN481–492](AN492-RAPPORT.md)** · COMB en quatre gestes, 4 passages contre 3 sur 137 jeux. Horloges, 274/308 cas ambigus, aucun sur la réserve. [Reprise AN493](AN492-RAPPORT.md#reprise).
+
+**[Bilan AN469–480](AN480-RAPPORT.md)** · Trois passages du niveau 1 en deux gestes contre un pour AN465. Les trois déplacements prévus étaient faux. 34 divergences après une observation identique, transfert à froid non validé.
+
+**[Bilan AN457–468](AN468-RAPPORT.md)** · Premier geste, 0/26 déplacements proposés exacts. Cible invisible, 69/72 essais longs dont trois suivis perdus. Après historique, +115 face au rappel local sur la réserve.
+
+**[Bilan AN445–456](AN456-RAPPORT.md)** · +53 puis +54 prévisions sur les jeux réservés face au rappel local. Une famille régresse.
 
 **[Bilan AN433–444](AN444-RAPPORT.md)** · Deux séries sur 137 jeux. Un événement de transfert utile isolé sur le panel réservé, avantage global à la répétition locale.
 
