@@ -26,7 +26,7 @@ const at = (s, i, dx, dy) => {
   return x < 0 || x >= s.w || y < 0 || y >= s.h ? -1 : y * s.w + x;
 };
 // A colour footprint is an anchor only if the entire set translates rigidly.
-function shift(a, b, c) {
+export function shift(a, b, c) {
   const x = a.colors.get(c),
     y = b.colors.get(c);
   if (!x || x.length !== y?.length) return null;
