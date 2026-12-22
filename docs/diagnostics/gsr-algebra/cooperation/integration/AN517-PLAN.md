@@ -1,0 +1,8 @@
+# AN517–528 · Protocole de révision
+
+Base 758f541, 137 premiers niveaux du banc AN505. Aucune règle par jeu. Les 35 jeux de réserve sont connus des campagnes antérieures et exclus de l’apprentissage inter-jeux. Les observations communes de calibration et les parties de qualification sont comptées séparément.
+
+* AN517–519. Rejouer les 79 plans spatiaux et retrouver les premières divergences de AN516. Identifier les conditions observables avant le geste et les indices de perte de liaison après. Séparer contact possible, déplacement relatif nul et suivi impossible.
+* AN520–522. Induire des conditions de suspension ou de remplacement d’une prévision. Exclure la famille cible des exemples et les gestes initiaux déjà mesurés du jugement. Comparer à la translation initiale et à l’arrêt systématique. Ne pas assimiler une prédiction de perte de suivi à un vecteur juste.
+* AN523–525. Relire le monde à chaque geste, comparer la prédiction à l’observation, réviser uniquement les hypothèses concernées et recalculer la commande dans le budget restant. Une réinitialisation doit repartir d’une origine vérifiée. Mesurer séparément les décisions changées par révision et par simple actualisation de la position.
+* AN526–528. Même calibration AN505 pour les méthodes, trois départs de huit gestes au maximum au niveau 1. Comparer plans figés AN514, recalcul sans apprentissage en partie et révision en ligne. Même première commande par essai pour la comparaison directe. Évaluer séparément les passages du compteur officiel, les divergences et les abstentions. La complémentarité avec AN491 exige un essai supplémentaire. Maintenir le joueur livré inchangé, sans SIC, fusion sur main ni déploiement.
