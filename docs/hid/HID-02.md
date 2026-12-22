@@ -101,6 +101,14 @@ Au bilan, comparer le parcours avec la simulation qui inclut les obligations sup
 
 À l’ouverture suivante, la revue peut rapprocher les positions candidates des écarts observés et reconnaître une paire objet-témoin isolée si les deux formes correspondent à celles d’un épisode crédité. Cela reste une hypothèse HID. Seule la trace de décision du pilote renseigne sur ce qu’il a mobilisé. La première image de CAVA 3 a servi à élaborer ce test de régression.
 
+### Transférer une règle à la fois et interpréter le sol visible
+
+Conserver les règles antérieures encore compatibles avec la scène. Face à de nouveaux passages, tester séparément le déplacement, les conditions d’admission et les effets à l’arrivée. Dans [le modèle expérimental](../../src/gsa/mode-gates.mjs), une collecte acquise persiste tandis qu’un mode peut s’inverser à chaque arrivée sur un commutateur. À position égale, ces états conduisent à des suites différentes.
+
+L’indice humain est la présence du sol entre les montants. Une surface continue avec les cases ordinaires suggère une ouverture. Des obstacles qui la recouvrent suggèrent une fermeture. Deux familles de motifs associées sur un même site font de ce site un commutateur candidat. Conserver comme explications concurrentes une décoration et deux contraintes indépendantes. Tester depuis une position où les deux motifs sont accessibles selon la même loi géométrique. Observer séparément le marquage, l’occupation effective puis les changements à distance.
+
+Dans CAVA 3, la sonde native `node scripts/hid/cava-gates.mjs` utilise la capture et le journal HID positionné sur la première décision guidée après validation. Elle rejoue les niveaux précédents, contrôle l’image initiale et exécute uniquement le clic comparatif. Son argument facultatif désigne un PNG. Le résultat appartient à une bifurcation pédagogique. Le retour du geste archivé du pilote reste masqué. Le modèle suppose une grille carrée, des rails contrastés et deux familles complémentaires. L’inversion de palette contrôle la dépendance aux teintes. Le fonctionnement des commutateurs demeure à tester.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

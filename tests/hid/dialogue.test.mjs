@@ -7,6 +7,7 @@ import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
 import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
+import { gateScene, modeRoute, checkProbe } from '../../src/gsa/mode-gates.mjs';
 import { collectionQuestion } from '../../scripts/hid/geometry.mjs';
 import { assessCompleteness, predictCollection, compareIndicator, compareOrders } from '../../src/gsa/collection-condition.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
@@ -268,8 +269,27 @@ test('a conditional route transfers without attributing a new plan to the pilot'
   assert.deepEqual(next.hidCollection.goal,[28,57]);
   assert.equal(next.hidCollection.viaStatus,'terrain-unverified');
   assert(!collectionQuestion(next.before,end.before,{offset:[7,14]}));
+  const scene=next.hidGates, {marks,goal}=next.hidCollection;
+  const click=[42,29];
+  assert.deepEqual(scene.probes.map(p=>p.point),[click]);
+  assert.deepEqual(scene.switches,[[21,43],[7,57]]);
+  assert.deepEqual(scene.probes[0].targets.map(g=>[g.point,g.open]),[[[56,22],false],[[35,43],true]]);
+  const frame=next.before.frame;
+  assert(!checkProbe(scene,frame,frame,click));
+  const other=gateScene(frame.map(row=>row.map(i=>15-i)),next.transfer,scene.width);
+  assert.deepEqual(other.gates.map(g=>g.open),scene.gates.map(g=>g.open));
+  assert.deepEqual(other.switches,scene.switches);
+  const route=options=>modeRoute(scene,click,marks,goal,options);
+  assert.equal(route({allowFlip:false}).status,'no-route-in-model');
+  const [closed,open]=scene.probes[0].targets;
+  assert.equal(route({blocked:closed.ink}).status,'no-route-in-model');
+  const alternate=route({blocked:open.ink});
+  assert.deepEqual(alternate.path.at(-1),goal);
+  assert(alternate.path.some(p=>String(p)===String(marks[0])));
+  assert(!alternate.path.some(p=>scene.gates.some(g=>g.open && String(g.point)===String(p))));
+  assert.equal(modeRoute(scene,open.point,marks,goal).path.length+1,route().path.length);
   const free=turn({op:'show',id:next.id,free:true});
-  assert(!free.hidCollection && !free.transfer);
+  assert(!free.hidCollection && !free.transfer && !free.hidGates);
 });
 
 test('the guided visit omits proof paths and result fields',()=>{

@@ -4,7 +4,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
-import { reviewPrefix, projection, collectionQuestion, legendReview } from './geometry.mjs';
+import { reviewPrefix, projection, collectionQuestion, legendReview, gateQuestion } from './geometry.mjs';
 import { consolidate, compareTransfer } from './consolidation.mjs';
 
 export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
@@ -197,6 +197,8 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     const previous=!free && step===1 && events.findLast(e=>e.type==='retrospect' &&
       e.nextLevel===level && e.id.startsWith(code+'/'+(level-1)+'/'));
     const consolidation=previous && recap(previous.id);
+    const transfer=consolidation && compareTransfer(consolidation,before,prior);
+    const gates=transfer && gateQuestion(frame,transfer);
     const collection=!free && step===1 && collectionQuestion(before,previous && packet(previous.id,'before'),consolidation?.transfer);
     let legend;
     const opening=[code,level,1].join('/');
@@ -222,7 +224,8 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       ...(prior ? {pilotVisit:prior} : {}),
       ...(collection ? {hidCollection:collection} : {}),
       ...(legend ? {hidLegend:legend} : {}),
-      ...(consolidation ? {consolidation,transfer:compareTransfer(consolidation,before,prior)} : {}),
+      ...(consolidation ? {consolidation,transfer} : {}),
+      ...(gates ? {hidGates:gates} : {}),
       ...(!free && prefix.length>1 ? {hidReview:reviewPrefix(prefix)} : {}),
       before:free ? {id,code,level,step,frame,palette} : before};
   };
