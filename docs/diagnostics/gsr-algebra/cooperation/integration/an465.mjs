@@ -28,10 +28,14 @@ const select = (fold) => {
   return i < 0 ? 0 : 1 + (i % 2);
 };
 import { nominate } from '../../../../../src/gsa/opening-priority.mjs';
-const level = process.argv.includes('--second') ? 2 : 1;
-const fits = level === 2 ? read('AN465b.json').fits : null;
-const historical = level === 2 ? new Set(unpack('AN465').map((t) => t.prefix)) : new Set();
-const trials = [];
+import { anticipate } from '../../../../../src/gsa/opening-reaction.mjs';
+const reactions = process.argv.includes('--third') ? read('AN465c.json').fits : null;
+const level = reactions ? 3 : process.argv.includes('--second') ? 2 : 1;
+const fits = level >= 2 ? read('AN465b.json').fits : null;
+const historical = level >= 2 ? new Set(unpack('AN465').map((t) => t.prefix)) : new Set();
+if (reactions) for (const t of unpack('AN465-second')) historical.add(t.prefix);
+const trials = [],
+  unavailable = [];
 function freeze(g, frame, legal, c) {
   const j = select(g.fold),
     m = models[j];
@@ -53,6 +57,7 @@ function freeze(g, frame, legal, c) {
   });
   return {
     ...(fits ? { pick, level, scene: hash(frame) } : {}),
+    ...(reactions ? { prediction: anticipate(initial, reactions[j]) } : {}),
     prefix,
     overlap: prior[j].has(prefix) || historical.has(prefix),
     roles,
@@ -85,7 +90,15 @@ if (!process.argv.includes('--history')) {
       if (fits) assert.equal(b.level, level, g.code);
       return { d, b };
     };
-    const { b } = await load(),
+    let start;
+    try {
+      start = await load();
+    } catch (e) {
+      if (!fits) throw e;
+      unavailable.push({ code: g.code, message: String(e.message).slice(0, 120) });
+      continue;
+    }
+    const { b } = start,
       frame = b.frame,
       legal = b.availableActionIds;
     const inputs = legal.filter((id) => id >= 1 && id <= 5).map((id) => ({ id, data: null }));
@@ -134,12 +147,23 @@ if (!process.argv.includes('--history')) {
     }
   }
 }
-const label = fits ? 'AN465-second' : process.argv.includes('--history') ? 'AN465-history' : 'AN465';
+const label = reactions
+  ? 'AN465-third'
+  : fits
+    ? 'AN465-second'
+    : process.argv.includes('--history')
+      ? 'AN465-history'
+      : 'AN465';
 const digest = store(label, trials);
 const stats = {
   games: new Set(trials.map((t) => t.code)).size,
   events: trials.length,
   overlaps: trials.filter((t) => t.overlap).length,
 };
-publish(label + '.json', { digest, stats, model: hash(fits ?? models) });
+publish(label + '.json', {
+  digest,
+  stats,
+  model: hash(reactions ?? fits ?? models),
+  ...(fits ? { unavailable } : {}),
+});
 console.log(label, stats);
