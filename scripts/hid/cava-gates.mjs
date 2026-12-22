@@ -11,7 +11,7 @@ import { checkProbe, modeRoute, familyDependence } from '../../src/gsa/mode-gate
 const turn=openDialogue(process.env.HID_CAPTURE,process.env.HID_JOURNAL);
 const history=turn({op:'history'});
 assert(history.some(e=>e.id==='CAVA/3/1' && e.type==='agree'),'Accord requis pour cette sonde');
-const {before,hidGates:scene,hidCollection}=turn({op:'resume'});
+const {before,hidGates:scene,hidCollection}=turn({op:'show',id:'CAVA/3/1'});
 assert.equal(before.id,'CAVA/3/1');
 assert.equal(scene.probes.length,1);
 const click=scene.probes[0].point;

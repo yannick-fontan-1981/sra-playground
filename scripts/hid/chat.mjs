@@ -68,14 +68,14 @@ if (import.meta.main) {
   const input = JSON.parse(readFileSync(0,'utf8').replace(/^\uFEFF/,''));
   const target = process.argv[2];
   const sharp = target?.endsWith('.png') && createRequire(import.meta.url)('sharp');
-  const view = openDialogue(HID_CAPTURE,HID_JOURNAL)(input);
+  const view = await openDialogue(HID_CAPTURE,HID_JOURNAL)(input);
   // Keep new teaching hypotheses separate from the frozen AN228c packet.
   if (view.before && !view.free && !view.after && !view.summary) {
     const tick=Number(view.before.ticket.split('/')[1]);
     view.hidHypotheses = geometry(view.before.frame,tick);
     view.hidSimulation = projection(view.before.frame,tick);
   }
-  if (view.after) {
+  if (view.after && !view.branch) {
     const review = reviewTransition(view.before,view.after);
     view.hidEvidence = review.evidence;
     view.hidRedistribution = review.redistribution;

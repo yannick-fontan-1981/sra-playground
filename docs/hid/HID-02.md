@@ -9,7 +9,7 @@ Pour commencer, dire « Ouvre HID sur CAVA » ou « Reprends HID ». Codex exéc
 3. **Écouter et s’arrêter.** « Est-ce tout ce que tu vois ? Que ferais-tu autrement, et à quoi t’attendrais-tu ? » Une réponse naturelle suffit. Accepter « rien à ajouter », « je ne sais pas », « passe », « montre le geste précédent » et « entoure cette zone ». Une mention ambiguë appelle une clarification courte. Une image intermédiaire ne crée pas une nouvelle décision.
 4. **Conserver les mots.** Écrire le message initial à l’identique dans le journal local. Relier, si utile, une région, une décision déjà consultée ou une correction. Une reformulation de Codex reste séparée. Demander confirmation seulement si elle change le sens, l’attente ou le test. Ne jamais attribuer à Yannick une déduction de Codex.
 5. **Préparer une épreuve.** Si une attente est exprimée, identifier ce qui devrait être observable et quand. Si un principe est proposé, préciser dans quelles conditions l’appliquer. Proposer un deuxième contexte et un contre-exemple, puis inviter Yannick à en proposer un autre. Conserver séparément les hypothèses rivales et ce qui les départagerait. Les candidats restent pour HID-03. Aucun texte n’agit sur le pilote.
-6. **Révéler sur demande.** Enregistrer la réponse ou la demande explicite de passer avant de montrer le retour. Comparer ce qui était attendu à ce que les pixels et la trace permettent de conclure. L’effet d’un autre geste reste inconnu sans rejeu distinct. Répondre « suite » ouvre la décision suivante. Revenir en arrière ne rétablit pas l’ignorance du résultat.
+6. **Avancer après chaque validation.** « Je valide » vaut également demande de progression. Effectuer le geste proposé une fois, montrer la nouvelle image dans le chat, comparer la prévision aux observations et présenter la décision suivante avec la proposition de Codex et l’apport de l’oracle. Attendre ensuite le prochain avis. Respecter toute demande explicite de pause, de bilan ou de changement de geste. Une simple remarque ne déclenche pas la progression.
 
 Si le résultat a déjà été discuté ailleurs, consigner cette exposition et exclure la contribution des prévisions aveugles. Le journal mesure seulement l’exposition dans cette séance. CAVA est un contrôle pédagogique connu. Une réponse de l’enseignant n’établit ni une preuve physique ni une généralisation.
 
@@ -26,7 +26,11 @@ Si le résultat a déjà été discuté ailleurs, consigner cette exposition et 
 
 Sauf restriction explicite, cette formule demande d’intégrer **la proposition de Codex et l’apport de l’oracle présentés ensemble** dans la modélisation et les principes de raisonnement HID. Conserver le texte original. Utiliser `agree` avec la dernière proposition de la décision courante, préciser `parent` si une autre proposition est désignée. `scope` permet une validation limitée à `["codex"]` ou `["oracle"]`. Consigner chaque restriction précise dans le texte et la respecter.
 
-Dans le même échange, traduire les apports en relations, prévisions, contre-exemples et procédures de vérification. Ajouter les règles au modèle de travail, les tester et rendre compte de leur portée. Une ligne de journal seule ne termine pas l’intégration. L’accord ne prouve pas une loi physique et ne donne pas au pilote autonome une nouvelle autorisation de commande. Attendre une demande de progression pour révéler le geste.
+Dans le même échange, traduire les apports en relations, prévisions, contre-exemples et procédures de vérification. Ajouter les règles au modèle de travail, les tester et rendre compte de leur portée. Une ligne de journal seule ne termine pas l’intégration. L’accord porte sur la séance pédagogique. Il ne prouve pas une loi physique et ne modifie pas le pilote autonome.
+
+Pour une proposition de clic, consigner `click:[x,y]` dans chaque version de `proposal`. Par défaut, `agree` valide puis avance sans confirmation supplémentaire. Sur la trace du pilote, il renvoie le geste, son résultat et la décision suivante dans `next` si elle existe. Éviter tout second appel à `next`. Utiliser `advance:false` si Yannick demande de rester sur l’image, ou pour traiter séparément une autre progression explicitement demandée.
+
+Si le clic diffère de celui du pilote, le lecteur rejoue le préfixe vérifié puis le clic proposé dans une bifurcation native. Le journal conserve les clics et les empreintes des images obtenues. Pour les propositions suivantes, garder l’identifiant initial de la bifurcation et fournir le nouveau clic. `resume` reconstitue le dernier résultat sans avancer. Séparer cette lecture de celle du pilote, dont le retour archivé reste masqué. Une ancienne validation peut être reprise par `advance` avec son numéro dans `agreement`. Ne jamais substituer le retour du pilote à une bifurcation en échec.
 
 ## Modélisation validée pour la revue
 
@@ -135,7 +139,7 @@ node --test tests/hid/*.test.mjs
 | Opération | Usage |
 | --- | --- |
 | `show`, `next`, `previous` | Ouvrir un identifiant ou avancer d’un geste dans le même jeu. Ajouter `"free":true` pour le plateau seul. `read` donne la trace courante. |
-| `resume`, `history` | Revoir la décision en cours, ou consulter séparément les contributions liées. Le retour reste masqué à la reprise. |
+| `resume`, `history` | Revoir la décision en cours ou consulter les contributions liées. Sur une bifurcation, la reprise affiche le dernier geste déjà validé. Le résultat de la prochaine décision reste masqué. |
 | `note`, `nothing`, `unsure`, `skip` | Fournir `id` et `text` exact. Ne pas inventer de réponse. Une abstention ne compte pas comme validation. |
 | `codex`, `correct`, `agree` | Ajouter une version avec son texte et l’identifiant `parent` de la contribution concernée. Une suggestion autonome de Codex peut rester sans parent. |
 | `proposal` | Envoyer `id`, `text`, `prediction`, `rival` et `test`. Après consultation, ajouter `contribution` et le numéro `parent` de la proposition initiale si disponible. |

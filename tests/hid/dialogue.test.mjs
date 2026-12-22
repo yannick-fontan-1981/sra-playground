@@ -91,12 +91,12 @@ test('oracle consultation is explicit, source-bound and never substitutes for hu
   assert.deepEqual(history.at(-1).oracleContext,[ref.seq]);
   assert(!readFileSync(journal,'utf8').includes('solution cachée'));
   assert.throws(()=>resume({op:'reveal',id}),/Attendre/);
-  resume({op:'agree',id,text:'Je valide'});
+  resume({op:'agree',id,text:'Je valide sans avancer',advance:false});
   const accepted=start()({op:'history'}).at(-1);
   assert.equal(accepted.parent,history.at(-1).seq);
   assert.deepEqual(accepted.adoption,{scope:['codex','oracle'],targets:['worldModel','reasoningPrinciples'],
     oracleRefs:[ref.seq],pilot:false});
-  resume({op:'agree',id,text:'Seulement Codex',scope:['codex']});
+  resume({op:'agree',id,text:'Seulement Codex, sans avancer',scope:['codex'],advance:false});
   assert.deepEqual(resume({op:'history'}).at(-1).adoption.oracleRefs,[]);
   const next=resume({op:'next'});
   assert.throws(()=>resume({op:'agree',id:next.id,text:'Je valide'}));
@@ -425,6 +425,42 @@ test('a changed switch can require revisiting the same location',()=>{
   assert.deepEqual(simulateRoute(system).path,[1,0,2]);
   assert.equal(simulateRoute({...system,budget:2}).status,'limit');
   assert.equal(simulateRoute({...system,actions:()=>[]}).status,'no-route-in-model');
+});
+
+test('agreement shows exactly one result and opens the next decision',{skip:!root},t=>{
+  const {start}=session(t),turn=start();
+  const {before}=turn({op:'show',id});
+  const gesture=turn({op:'proposal',id,text:'Cliquer',prediction:'arrivée',rival:'sélection',test:'position'});
+  const result=turn({op:'agree',id,text:'je valide'});
+  assert.deepEqual(result.before,before);
+  assert.deepEqual(result.after.frame,result.next.before.frame);
+  assert.equal(result.next.id,'CAVA/2/5');
+  assert(!result.next.after && !result.next.exposed);
+  assert.equal(start()({op:'resume'}).id,result.next.id);
+  assert.throws(()=>turn({op:'agree',id,text:'je valide',parent:gesture.seq}));
+  assert.throws(()=>turn({op:'reveal',id:result.next.id}));
+});
+
+test('a divergent click advances the verified branch, including after restart',{skip:!root},async t=>{
+  const {start}=session(t,true),turn=start(),id='CAVA/3/1';
+  const proposal={op:'proposal',id,text:'Clic',prediction:'arrivée',rival:'sélection',test:'position'};
+  const agree={op:'agree',id,text:'je valide'};
+  turn({op:'show',id});
+  turn({...proposal,click:[42,29]});
+  const first=await turn(agree);
+  assert.equal(first.branch,id);
+  assert.equal(first.before.command,'ACTION6:42,29');
+  const resume=start();
+  assert.throws(()=>resume(agree),/périmée/);
+  assert.throws(()=>resume(proposal),/Clic/);
+  resume({...proposal,click:[35,43]});
+  const next=await resume(agree);
+  assert.equal(next.id,'CAVA/3/2');
+  assert.deepEqual(next.before.frame,first.after.frame);
+  assert.equal(next.before.command,'ACTION6:35,43');
+  assert.equal(next.frameDigest,'bb532d6d63c84dabb8f18cb2657b739236637eb51c55f6c31b30d64c01e64a38');
+  assert.equal((await start()({op:'resume'})).frameDigest,next.frameDigest);
+  assert.throws(()=>resume({op:'frame',id,frame:1}),/masqué/);
 });
 
 test('blind observation and graphic do not depend on the answer file',{skip:!root}, t=>{

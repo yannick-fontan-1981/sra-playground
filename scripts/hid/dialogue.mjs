@@ -66,6 +66,15 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     const boards=pathOf(last).filter(id=>id.startsWith(prefix)).map(id=>packet(id,'before'));
     return consolidate(boards,packet(last,'after'));
   }
+  async function branchView(id,moves,agreement) {
+    const {replayBranch}=await import('./branch.mjs');
+    const view=await replayBranch(packet(id,'before'),pathOf(id).indexOf(id),moves);
+    if (agreement) {
+      moves.at(-1).expected=view.frameDigest;
+      record(id,'branchStep',{agreement,moves});
+    }
+    return {...view,agreement};
+  }
   return function turn(input) {
     const {op, text, link, zones = []} = input;
     const current = events.at(-1)?.id;
@@ -77,6 +86,29 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       id = path[path.indexOf(current) + (op === 'next' ? 1 : -1)];
     }
     assert(ids.includes(id),'Décision absente ou hors parcours');
+    const branch=events.findLast(e=>e.id===id && e.type==='branchStep');
+    if (op==='resume' && branch) return branchView(id,branch.moves);
+    if (op==='advance') {
+      assert(id===input.id);
+      const agreement=events.find(e=>e.type==='agree' && e.id===id && e.seq===input.agreement);
+      assert(agreement,'Validation absente');
+      const accepted=events.find(e=>e.seq===agreement.parent);
+      assert(accepted.type==='proposal' && accepted.seq>(branch?.seq??0) &&
+        accepted===events.findLast(e=>e.id===id && e.type==='proposal'),'Proposition périmée');
+      if (input.click) assert(!accepted.click && accepted.text.includes('('+input.click.join()+')'),
+        'Le clic doit correspondre à la proposition validée');
+      const click=accepted.click??input.click;
+      const opening=packet(id,'before');
+      if (branch || input.prefix || (click && opening.command!=='ACTION6:'+click.join())) {
+        assert(click,'Préciser le clic proposé pour la bifurcation');
+        assert(!input.prefix || (!branch && input.prefix.every(m=>m.expected && accepted.text.includes(m.expected))));
+        return branchView(id,[...(branch?.moves??input.prefix??[]),{click}],agreement.seq);
+      }
+      const result=turn({op:'reveal',id});
+      const path=pathOf(id);
+      const next=path.indexOf(id)<path.length-1 ? turn({op:'next'}) : undefined;
+      return {...result,agreement:agreement.seq,next};
+    }
     // Consulting a solution is a separate, explicit teaching event. Even later
     // decisions in the same game cannot be labelled independent of that source.
     const game = id.split('/')[0];
@@ -118,6 +150,11 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       if (op==='agree') {
         const accepted = events.find(e=>e.seq===parent);
         assert(accepted.author==='Codex','La validation doit viser une proposition ou une reformulation');
+        if (input.advance!==false && accepted.type==='proposal') {
+          assert(accepted.seq>(branch?.seq??0) && accepted===events.findLast(e=>e.id===id && e.type==='proposal'),
+            'Proposition périmée');
+        }
+        extra.advance=input.advance!==false && accepted.type==='proposal';
         const sources = ['codex'];
         if (accepted.contribution && accepted.oracleContext?.length) sources.push('oracle');
         const scope = input.scope ?? sources;
@@ -128,6 +165,11 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       }
       if (proposal) {
         assert(read.has(id), 'Lecture guidée requise');
+        if (branch || input.click!==undefined) {
+          assert(Array.isArray(input.click) && input.click.length===2 &&
+            input.click.every(v=>Number.isInteger(v) && v>=0 && v<64),'Clic de la proposition requis');
+          extra.click=input.click;
+        }
         for (const key of ['prediction','rival','test']) {
           assert(typeof input[key]==='string' && input[key].trim(),key);
           extra[key] = input[key];
@@ -139,9 +181,11 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       const seq = record(id, op, { author:op==='codex'||proposal?'Codex':'Yannick', text, link, zones,
         parent, timing:exposed.has(id)?'retrospective':'prospective',
         oracleContext:consulted.map(e=>e.seq), ...extra });
+      if (extra.advance)
+        return turn({op:'advance',id,agreement:seq});
       return {id,seq,exposed:exposed.has(id)};
     }
-    if (op === 'history') return events.filter(e=>e.id===id && (e.text || e.type==='oracle'));
+    if (op === 'history') return events.filter(e=>e.id===id && (e.text || e.type==='oracle' || e.type==='branchStep'));
     // Explicit request to review the end of this level only. No synthetic replies
     // for skipped steps. The next level's board is never returned here.
     if (op==='retrospect') {
