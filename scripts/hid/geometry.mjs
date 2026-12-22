@@ -1,6 +1,7 @@
 import { geometricComponents } from '../../src/logos-engine/v6-native-observer.ts';
 import { gateScene } from '../../src/gsa/mode-gates.mjs';
-import { pairedScene, passageReview } from '../../src/gsa/paired-passage.mjs';
+import { markedScene, passageReview } from '../../src/gsa/paired-passage.mjs';
+import { limitedReview } from '../../src/gsa/limited-sites.mjs';
 import { landingGraph, landingEvidence } from '../../src/gsa/landing-hypotheses.mjs';
 import { digest } from './episode.mjs';
 import { collectionGraph, predictCollection, compareIndicator, readPanel } from '../../src/gsa/collection-condition.mjs';
@@ -16,10 +17,13 @@ export function passageQuestion(frame,transfer,trace) {
   const collection=layout && collectionQuestion({frame,step:1},undefined,transfer);
   if (!collection || !layout.choices.length) return;
   const size=geometricComponents(frame).find(p=>p.rectangular &&
-    samePoint(point(p),layout.choices[0].site))?.bbox;
+    layout.choices.some(c=>samePoint(point(p),c.site)))?.bbox;
   if (!size || size[2]-size[0]!==size[3]-size[1]) return;
-  const scene=pairedScene(frame,layout,size[2]-size[0]+1,collection);
-  if (scene) return passageReview(scene,trace);
+  const scene=markedScene(frame,layout,size[2]-size[0]+1,collection);
+  if (!scene) return;
+  const limited=limitedReview(scene,frame,trace);
+  if (scene.special.length===2) return {...passageReview({...scene,pair:scene.special},trace),limited};
+  return limited;
 }
 
 export function gateQuestion(frame,transfer) {

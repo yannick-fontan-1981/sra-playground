@@ -161,6 +161,16 @@ Yannick propose d’intégrer le test d’un passage au trajet vers l’objet qu
 
 Sur CAVA 4, sans les anneaux le jaune de gauche est inaccessible dans la carte reconstruite. La simulation avec cases ordinaires propose dix gestes et celle avec transport en propose douze. Au geste 3, l’entrée du haut mène en bas. Après la première collecte, le geste 5 confirme le retour en sens inverse et la persistance du crédit. Les douze clics projetés sont retrouvés au rejeu. Cette lecture repose sur une grille régulière et une seule paire de motifs isolés. Elle ne démontre pas le transfert sur un autre jeu.
 
+### Tester une surface avant de lui attribuer une fonction
+
+Yannick valide la fissure comme hypothèse. Un symbole peut aussi signaler un danger, un déplacement imposé ou une autre transformation. Distinguer le clic, l’arrivée stabilisée, le départ, puis la possibilité de revenir. Si le mobile masque le sol, attendre qu’il le libère. Un changement visible après le départ ne date pas à lui seul le changement. Une fin de partie concomitante ne prouve pas sa cause.
+
+Le [modèle de surfaces](../../src/gsa/limited-sites.mjs) compare une famille de sites interdits, ordinaires ou utilisables une fois. Dans ce dernier scénario, mémoriser chaque site quitté avec la position et les objets restants. Retirer ensuite chaque site séparément. Réserver un passage pour la fin si l’utiliser plus tôt condamne le retour. Une recherche interrompue reste indécise. Deux motifs identiques permettent d’examiner aussi l’hypothèse d’un transport. La détection automatique suppose encore un seul type de motif distinct sur une grille régulière.
+
+Pour tester un retour, comparer deux allers-retours depuis le même état, l’un sur sol ordinaire et l’autre sur le motif. Contrôler position, réserve, invitations et changements à distance. Une invitation manquante motive un essai de retour sur une copie. Réessayer après d’autres actions pour distinguer indisponibilité immédiate et persistance. Un retour réussi ou une réapparition doivent conduire à réviser l’hypothèse.
+
+Sur CAVA 5, le [contrôle natif](../../scripts/hid/cava-surface-check.mjs) retrouve 32 pixels différents, tous sur la dalle testée. Le retour ordinaire réussit. Sur la dalle, les essais immédiat et différé de deux sauts échouent. La durée au-delà de ce test reste inconnue. La simulation ordinaire visite deux fois le même passage. À coût égal, la simulation à usage unique le réserve au geste 13, après les collectes des gestes 7 et 10. Le geste 14 révèle le même changement local. Le geste 15 donne le cinquième crédit de niveau. Ces résultats viennent de la bifurcation guidée, avec consultation de la fiche CAVA. Pour rejouer les contrôles sans avancer le journal, utiliser `node scripts/hid/cava-surface-check.mjs` avec la capture et le journal local contenant l’arrivée au niveau 5.
+
 ## Aide pour Codex
 
 Depuis la racine de la branche, utiliser Node 24. Exécuter la [capture HID-01](README.md) si le dossier temporaire n’existe plus ou s’il manque `verified.json`. Définir `HID_CAPTURE` sur le dossier vérifié et `HID_JOURNAL` sur un fichier JSONL privé hors du dépôt, dans un dossier existant. Un seul processus écrit à la fois. Le journal est déjà au format d’export, sans import des annotations d’AN216b. Garder les fichiers personnels hors de Git.

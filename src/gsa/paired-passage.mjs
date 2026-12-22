@@ -23,7 +23,7 @@ export function passageRoute({sites,offset,pair,anchor,marks,goal},mode) {
 }
 
 // Track the foreground on both ordinary ground and marked surfaces.
-export function pairedScene(rows,layout,width,collection) {
+export function markedScene(rows,layout,width,collection) {
   const {anchor,offset,choices}=layout;
   const pitch=offset[0],margin=Math.floor(width/2);
   if (!choices.length || !pitch || pitch<width || offset[1]%pitch) return;
@@ -42,9 +42,7 @@ export function pairedScene(rows,layout,width,collection) {
       const shape=pixels.map(v=>v===light?floor:v);
       if (shape.some(v=>v!==floor)) symbols.push({p,shape});
     }
-  const pairs=[...Map.groupBy(symbols,s=>key(s.shape)).values()].filter(g=>g.length===2);
-  if (pairs.length!==1 || symbols.length!==2) return;
-  const pair=pairs[0].map(s=>s.p);
+  if (!symbols.length || new Set(symbols.map(s=>key(s.shape))).size!==1) return;
   const foreground=tile(rows,anchor).flatMap((v,i)=>v===floor?[]:[[i,v]]);
   function locate(frame) {
     const matches=sites.filter(p=>{
@@ -54,8 +52,14 @@ export function pairedScene(rows,layout,width,collection) {
     return matches.length===1?matches[0]:null;
   }
   if (!locate(rows)) return;
-  return {sites,offset,pair,anchor,marks,goal,locate,
+  return {sites,offset,special:symbols.map(s=>s.p),anchor,marks,goal,locate,
+    pattern:(frame,p)=>tile(frame,p).map(v=>v===light?floor:v),
     invitations:frame=>sites.filter(p=>tile(frame,p).includes(light))};
+}
+
+export function pairedScene(rows,layout,width,collection) {
+  const scene=markedScene(rows,layout,width,collection);
+  if (scene?.special.length===2) return {...scene,pair:scene.special};
 }
 
 export function passageReview(scene,trace) {

@@ -74,7 +74,13 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     const previous=events.findLast(e=>e.type==='retrospect' && e.nextLevel===opening.level &&
       e.id.startsWith(opening.code+'/'+(opening.level-1)+'/'));
     if (previous && view.before.level!==opening.level) {
-      view.hidPassage=passageQuestion(levelOpening,recap(previous.id).transfer,trace);
+      const hypothesis=passageQuestion(levelOpening,recap(previous.id).transfer,trace);
+      if (hypothesis?.kind==='limited') view.hidLimited=hypothesis;
+      else if (hypothesis) {
+        const {limited,...passage}=hypothesis;
+        view.hidPassage=passage;
+        view.hidLimited=limited;
+      }
     }
     if (previous && opening.step===1 && view.after.level===opening.level) {
       const summary=recap(previous.id);

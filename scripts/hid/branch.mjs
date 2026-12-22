@@ -40,7 +40,7 @@ export async function replayBranch(opening,offset,moves) {
       b=await engine.send({type:'action',actionId:6,data:{x,y}});
       frameDigest=digest(JSON.stringify(b.frame));
       if (i<moves.length-1 || expected!==undefined) assert.equal(frameDigest,expected,'Bifurcation divergente');
-      if (b.level===lastLevel) trace.push({step:before.step,click,frame:b.frame});
+      if (b.level===lastLevel) trace.push({step:before.step,click,frame:b.frame,state:b.state});
     }
     const {frames,...after}=b;
     const end=b.level!==before.level ? frames?.findLastIndex(f=>digest(JSON.stringify(f))!==frameDigest) : -1;
