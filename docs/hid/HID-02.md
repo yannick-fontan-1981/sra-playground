@@ -129,6 +129,12 @@ Sur une bifurcation où les déplacements et les portes sont reconnus, `hidAcces
 
 Pour CAVA, garder comme témoin la cible à un saut en L depuis la porte orange. Comparer si possible la même approche avant et après collecte. Une cible ouverte doit encore être atteinte. Pour le commutateur candidat, comparer les destinations attendues avec et sans inversion depuis la même position. La prévision suppose que la collecte persiste indépendamment du mode. Le lecteur ne valide aucune commutation à la seule apparition du signal de destination.
 
+### Départager des prévisions concurrentes
+
+Avant un geste, conserver les prédictions de chaque hypothèse pour les mêmes sites. Séparer les attentes communes des observations qui départagent les hypothèses. Après le geste, vérifier les coordonnées de chaque destination, les absences attendues et les apparitions imprévues. Deux listes de même taille peuvent se contredire. Une observation manquante ou ambiguë suspend le verdict. Si une attente commune échoue, réexaminer les deux modèles. Si leurs prévisions sont identiques, chercher une autre intervention.
+
+Sur la bifurcation native, `branchStep.forecasts` conserve les prévisions de commutation attachées à l’image vérifiée. Pour un ancien journal, signaler dans `hidAccess.comparison.source` toute reconstruction à partir de l’image antérieure. Recouper la comparaison des destinations avec l’état visible des portes distantes. En cas de désaccord, garder la contradiction. L’apparence ouverte d’un passage n’établit pas à elle seule qu’on peut y atterrir.
+
 ### Éprouver la nécessité d’un passage
 
 Simuler un trajet de référence puis interdire tour à tour chaque famille de passages, en conservant les autres conditions. Un trajet alternatif fournit un contre-exemple à la nécessité dans le modèle. Une recherche exhaustive sans alternative n’appuie une dépendance que si le trajet de référence existe. Suspendre le jugement si le budget est épuisé ou si la position initiale occupe déjà la famille retirée. Une dépendance simulée reste à éprouver dans le jeu.

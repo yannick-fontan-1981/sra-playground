@@ -77,12 +77,14 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
       const summary=recap(previous.id);
       const scene=gateQuestion(opening.frame,compareTransfer(summary,opening));
       const collection=collectionQuestion(opening,packet(previous.id,'before'),summary.transfer);
+      const prior=events.findLast(e=>e.id===id && e.type==='branchStep' &&
+        e.moves.length===moves.length-1 && e.moves.at(-1).expected===moves.at(-2)?.expected);
       if (scene && collection) view.hidAccess=accessReview(scene,collection,opening.frame,
-        view.before.frame,view.after.frame,moves.at(-2)?.click??scene.anchor,moves.at(-1).click);
+        view.before.frame,view.after.frame,moves.at(-2)?.click??scene.anchor,moves.at(-1).click,prior?.forecasts);
     }
     if (agreement) {
       moves.at(-1).expected=view.frameDigest;
-      record(id,'branchStep',{agreement,moves});
+      record(id,'branchStep',{agreement,moves,forecasts:view.hidAccess?.forecasts});
     }
     return {...view,agreement};
   }

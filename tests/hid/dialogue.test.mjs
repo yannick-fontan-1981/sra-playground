@@ -7,7 +7,7 @@ import { openDialogue } from '../../scripts/hid/dialogue.mjs';
 import { diagram } from '../../scripts/hid/chat.mjs';
 import { sample, visitPrior } from '../../scripts/hid/episode.mjs';
 import { compareTransfer } from '../../scripts/hid/consolidation.mjs';
-import { gateScene, modeRoute, checkProbe, compareLayers, familyDependence, reviewGateLanding } from '../../src/gsa/mode-gates.mjs';
+import { gateScene, modeRoute, checkProbe, compareLayers, familyDependence, reviewGateLanding, contrastForecasts } from '../../src/gsa/mode-gates.mjs';
 import { collectionQuestion } from '../../scripts/hid/geometry.mjs';
 import { assessCompleteness, predictCollection, compareIndicator, compareOrders } from '../../src/gsa/collection-condition.mjs';
 import { geometry, compareLanding, projection, reviewTransition, indirectChanges } from '../../scripts/hid/geometry.mjs';
@@ -441,6 +441,20 @@ test('agreement shows exactly one result and opens the next decision',{skip:!roo
   assert.throws(()=>turn({op:'reveal',id:result.next.id}));
 });
 
+test('rival forecasts require site matches and intact shared predictions',()=>{
+  const p=[1,1],q=[2,2],r=[3,3],s=[4,4];
+  const read=(point,offered=true)=>({point,offered});
+  const compare=rows=>contrastForecasts([p,q],[p,r],rows).verdict;
+  assert.equal(compare([read(r,false),read(q),read(p)]),'first');
+  assert.equal(compare([read(p),read(q,false),read(r)]),'second');
+  assert.equal(compare([read(p),read(q)]),'unknown');
+  assert.equal(compare([read(p),read(q),read(r,null)]),'unknown');
+  assert.equal(compare([read(p),read(q),read(q,false),read(r,false)]),'unknown');
+  assert.equal(compare([read(p,false),read(q),read(r,false)]),'neither');
+  assert.equal(compare([read(p),read(q,false),read(r,false),read(s)]),'neither');
+  assert.equal(contrastForecasts([p],[p],[read(p)]).verdict,'indistinguishable');
+});
+
 test('a divergent click advances the verified branch, including after restart',{skip:!root},async t=>{
   const {start}=session(t),turn=start(),id='CAVA/3/1';
   const proposal={op:'proposal',id,text:'Clic',prediction:'arrivée',rival:'sélection',test:'position'};
@@ -479,6 +493,21 @@ test('a divergent click advances the verified branch, including after restart',{
   assert.deepEqual(panel.slots,['empty']);
   assert.deepEqual(forecasts,[{point:[21,43],ifSwitched:[[28,29],[7,36],[7,50]],
     ifUnchanged:[[14,29],[28,29],[7,36],[7,50],[35,50]]}]);
+  const fourthTurn=start();
+  fourthTurn({...proposal,click:[21,43]});
+  const fourth=await fourthTurn(agree);
+  assert.equal(fourth.frameDigest,'9b0b3ed6abd33d962681b4ceeeee61f0014bdad1e2e52e437f9516e5bdbb8734');
+  const {comparison,attempted:{landing}}=fourth.hidAccess;
+  assert.equal(comparison.source,'recorded');
+  assert.equal(comparison.verdict,'first');
+  assert.equal(comparison.agreement,'consistent');
+  assert.deepEqual(comparison.different.map(s=>s.point),[[14,29],[35,50]]);
+  assert(comparison.different.every(s=>s.observed===false));
+  assert.deepEqual(comparison.shared.filter(s=>s.observed).map(s=>s.point),forecasts[0].ifSwitched);
+  assert.deepEqual(fourth.hidAccess.panel,panel);
+  assert.equal(landing.gates.length,6);
+  assert(landing.gates.every(g=>g.open===!g.wasOpen));
+  assert.equal(landing.gates.filter(g=>g.open).length,3);
 });
 
 test('blind observation and graphic do not depend on the answer file',{skip:!root}, t=>{

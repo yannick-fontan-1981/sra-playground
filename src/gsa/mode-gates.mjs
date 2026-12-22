@@ -103,33 +103,77 @@ export function reviewGateLanding(scene,opening,before,after,origin,target) {
       matches(after,origin) || !matches(after,target)) return {arrival:'unresolved'};
   const remote=scene.gates.filter(g=>!same(g.point,target) && !same(g.point,origin));
   const read=(frame,p)=>rails(tile(frame,p,width).map(row=>row.map(v=>v===light?floor:v)),floor);
-  const changes=remote.map(({point,ink})=>{
+  const gates=remote.map(({point,ink})=>{
     const a=read(before,point), b=read(after,point);
-    return a?.ink===ink && b?.ink===ink ? a.open!==b.open : null;
+    return {point,ink,wasOpen:a?.ink===ink?a.open:null,open:b?.ink===ink?b.open:null};
   });
+  const changes=gates.map(g=>g.wasOpen==null || g.open==null ? null : g.wasOpen!==g.open);
   const switchContact=scene.switches.some(p=>same(p,target));
   const complete=new Set(remote.map(g=>g.ink)).size===2 && !changes.includes(null);
   const flipped=complete && changes.every(v=>v===changes[0]) ? changes[0] : null;
-  return {arrival:'supported',switchContact,flipped,
+  return {arrival:'supported',switchContact,flipped,gates,
     verdict:flipped===null?'unknown':flipped===switchContact?'supported':'revise'};
+}
+
+// Compare the same sites, not just totals. A missing or ambiguous reading
+// cannot rule out a rival. Failure of a shared prediction challenges both.
+export function contrastForecasts(first,second,observations) {
+  const a=new Set(first.map(String)), b=new Set(second.map(String));
+  const points=new Map([...first,...second,...observations.map(o=>o.point)].map(p=>[String(p),p]));
+  const readings=Map.groupBy(observations,o=>String(o.point));
+  const shared=[],different=[];
+  for (const [id,point] of points) {
+    const rows=readings.get(id);
+    const observed=rows?.length===1 && typeof rows[0].offered==='boolean'?rows[0].offered:null;
+    const row={point,first:a.has(id),second:b.has(id),observed};
+    (row.first===row.second?shared:different).push(row);
+  }
+  const rows=[...shared,...different];
+  const fits=key=>rows.every(r=>r[key]===r.observed);
+  const verdict=rows.some(r=>r.observed===null)?'unknown':
+    !fits('first') && !fits('second')?'neither':!different.length?'indistinguishable':
+      fits('first')?'first':'second';
+  return {shared,different,verdict};
 }
 
 // A geometric neighbour may be unmarked, and a marked site need not have
 // been entered yet. Effects are reviewed only for the attempted landing.
-export function accessReview(scene,collection,opening,before,after,origin,target) {
-  const {width,light,floor}=scene;
-  const offered=(frame,p)=>border(tile(frame,p,width))===light;
+export function accessReview(scene,collection,opening,before,after,origin,target,priorForecasts) {
   const landing=reviewGateLanding(scene,opening,before,after,origin,target);
-  const attempted={point:target,inRange:adjacent(scene,origin,target),offered:offered(before,target),landing};
+  const attempted={point:target,inRange:adjacent(scene,origin,target),
+    offered:border(tile(before,target,scene.width))===scene.light,landing};
   if (landing.arrival!=='supported') return {attempted};
+  const review=inspectAccess(scene,collection,opening,after,target);
+  if (landing.switchContact && attempted.offered) {
+    const candidates=priorForecasts??inspectAccess(scene,collection,opening,before,origin).forecasts;
+    const forecast=candidates?.find(f=>same(f.point,target));
+    if (forecast) {
+      const comparison=contrastForecasts(forecast.ifSwitched,forecast.ifUnchanged,review.sites);
+      const expected={first:true,second:false}[comparison.verdict];
+      const agreement=expected==null || landing.flipped==null?'unresolved':
+        expected===landing.flipped?'consistent':'conflict';
+      review.comparison={...comparison,first:'switch',second:'no-switch',agreement,
+        source:priorForecasts?'recorded':'reconstructed-from-before'};
+    }
+  }
+  return {attempted,...review};
+}
+
+function inspectAccess(scene,collection,opening,after,target) {
+  const {width,light,floor}=scene;
+  function invitation(point) {
+    const box=tile(after,point,width);
+    if (border(box)===light) return true;
+    return box.some(row=>row.includes(light))?null:false;
+  }
   const panel=readPanel(opening,after,collection);
   const {marks,goal}=collection;
   const known=new Map([...scene.sites,...marks,goal].map(p=>[String(p),p]));
   const sites=[...known.values()].map(point=>({
-    point,inRange:adjacent(scene,target,point),offered:offered(after,point),
+    point,inRange:adjacent(scene,target,point),offered:invitation(point),
     role:same(point,goal)?'goal':scene.switches.some(p=>same(p,point))?'switch':
       scene.gates.some(g=>same(g.point,point))?'gate':marks.some(p=>same(p,point))?'mark':'site'
-  })).filter(s=>s.inRange || s.offered);
+  })).filter(s=>s.inRange || s.offered!==false);
   // Read the mode from the current visible rails, independently of the
   // attempted action. Do not use an obscured gate to infer its own state.
   const remote=scene.gates.filter(g=>!same(g.point,target));
@@ -139,7 +183,7 @@ export function accessReview(scene,collection,opening,before,after,origin,target
     return current?.ink===g.ink ? current.open!==g.open : null;
   });
   const flipped=new Set(remote.map(g=>g.ink)).size===2 && states.every(v=>v===states[0])?states[0]:null;
-  const review={attempted,panel,sites,flipped};
+  const review={panel,sites,flipped};
   if (flipped==null || panel.slots.includes('unknown') || marks.length!==1) return review;
   const remaining=panel.slots.includes('empty')?marks.map(String):[];
   const actions=modeActions(scene,marks,goal);
@@ -164,10 +208,10 @@ function modeActions(scene,marks,goal,blocked) {
 
 // Only landing on a putative switch flips the mode. Collection persists
 // independently of this parity. Blocked-family trials test route dependence.
-export function modeRoute(scene,start,marks,goal,{blocked,allowFlip=true}={}) {
+export function modeRoute(scene,start,marks,goal,{blocked,allowFlip=true,flipped=false}={}) {
   const switches=new Set(scene.switches.map(String));
   return simulateRoute({
-    start:{at:start,flipped:false,remaining:marks.map(String)},
+    start:{at:start,flipped,remaining:marks.map(String)},
     key:s=>JSON.stringify(s),goal:s=>!s.remaining.length && same(s.at,goal),
     actions:modeActions(scene,marks,goal,blocked),
     step:(s,p)=>({at:p,flipped:allowFlip && switches.has(String(p))?!s.flipped:s.flipped,
