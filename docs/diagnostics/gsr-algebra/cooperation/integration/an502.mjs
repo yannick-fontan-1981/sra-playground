@@ -48,16 +48,18 @@ for (const [j, g] of sources.entries()) {
       for (const u of path.slice(1)) b = await step(d, s.commands[ids[u]]);
       return { d, b };
     }
-    const control = await trace(history);
-    assert.equal(digest(control.b), before);
-    let cursor = control.b;
+    let cursor = null;
     const outcomes = [];
     for (let delay = 0; delay < 3; delay++) {
-      if (digest(cursor) !== before || !comparable(s.b, cursor)) break;
+      if (cursor && (digest(cursor) !== before || !comparable(s.b, cursor))) break;
       const path = history.concat(Array(delay).fill(1 - probe));
       const { d, b } = await trace(path);
       assert.equal(digest(b), before);
       const hit = digest(await step(d, s.commands[ids[probe]])) === goal;
+      // Legacy dispatchers share one interpreter. Never resume a branch
+      // after loading another one. Rebuild and verify each origin.
+      const control = await trace(path);
+      assert.equal(digest(control.b), before);
       cursor = await step(control.d, s.commands[ids[1 - probe]]);
       outcomes.push({
         hit,
