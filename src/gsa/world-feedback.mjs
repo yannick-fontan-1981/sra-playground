@@ -69,7 +69,7 @@ export class WorldRevision {
     const t = conditions(frame, tracks, p.subject, p.target, parent.u, parent.v);
     return { a, b, t, parent };
   }
-  decide(frame, legal, state, remaining, update = true, arm = 'revision') {
+  decide(frame, legal, state, remaining, update = true, arm = 'revision', bonuses = null) {
     // Matched ablations: observation is identical. Only the information
     // available at decision time is restricted.
     const useEdges = update && !['counts', 'motion'].includes(arm);
@@ -134,6 +134,7 @@ export class WorldRevision {
         plan.score += Math.sign(cost(gap) - cost(next)) * 1.5;
       }
     }
+    if (bonuses) for (const action of ordered) action.score += bonuses.get(action.i) ?? 0;
     // The fixed first command makes the comparison paired.
     const best =
       n === 0 ? ordered.find((t) => t.i === proposed) : ordered.sort((a, b) => b.score - a.score)[0];

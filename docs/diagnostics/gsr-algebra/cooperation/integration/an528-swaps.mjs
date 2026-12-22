@@ -2,12 +2,14 @@ import { unpack } from './an352-io.mjs';
 import { publish } from './an316-io.mjs';
 import { start, step, comparable, digest, progress } from './an469-native.mjs';
 import assert from 'node:assert/strict';
-const games = [0, 1, 2].flatMap((i) => unpack('AN526-' + i)),
+const causal = process.argv.includes('--causal');
+const games = [0, 1, 2].flatMap((i) => unpack((causal ? 'AN538-' : 'AN526-') + i)),
   checks = [];
 for (const { code, branches, split } of games) {
-  const j = branches.revision.runs.findIndex((r) => r.pass);
+  const runs = causal ? branches.predict : branches.revision.runs;
+  const j = runs.findIndex((r) => r.pass);
   if (j < 0) continue;
-  const { events } = branches.revision.runs[j];
+  const events = causal ? runs[j].events.map((e) => ({ ...e, alternative: e.neutral })) : runs[j].events;
   const scene = await start(code, 1);
   const commands = scene.commands;
   async function replay(pos = -1, alternative = null) {
@@ -56,7 +58,7 @@ const stats = {
   illegal: swaps.filter((t) => t.pass == null).length,
   stillPass: swaps.filter((t) => t.pass).length,
 };
-publish('AN528-swaps.json', { stats, checks });
+publish(causal ? 'AN540-swaps.json' : 'AN528-swaps.json', { stats, checks });
 console.log(JSON.stringify(stats));
 for (const t of checks)
   console.log(
