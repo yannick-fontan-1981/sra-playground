@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN493–504](../../../integration/AN504-RAPPORT.md)** · Conditions temporelles, +50 prévisions exactes à compteurs identiques. 42/53 objectifs de synchronisation, quatre passages inchangés sur 137 jeux. [Reprise AN505](../../../integration/AN504-RAPPORT.md#reprise).
+**[Bilan AN505–516](../../../integration/AN516-RAPPORT.md)** · AS66 en trois gestes. 15 compositions sur 76 mesurables, aucune trajectoire spatiale de plusieurs gestes exacte. [Reprise AN517](../../../integration/AN516-RAPPORT.md#reprise).
+
+**[Bilan AN493–504](../../../integration/AN504-RAPPORT.md)** · Conditions temporelles, +50 prévisions exactes à compteurs identiques. 42/53 objectifs de synchronisation, quatre passages inchangés sur 137 jeux.
 
 **[Bilan AN481–492](../../../integration/AN492-RAPPORT.md)** · COMB en quatre gestes, 4 passages contre 3 sur 137 jeux. Horloges, 274/308 cas ambigus, aucun sur la réserve.
 
