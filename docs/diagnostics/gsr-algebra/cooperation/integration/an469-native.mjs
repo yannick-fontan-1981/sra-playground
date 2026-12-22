@@ -39,8 +39,8 @@ export const comparable = (b, end) =>
   end.state === 'NOT_FINISHED' && b.level === end.level && b.levelsCompleted === end.levelsCompleted;
 export const progress = (b, end) =>
   end.levelsCompleted > b.levelsCompleted || end.state === 'WIN' || end.level > b.level;
-export async function start(code, level) {
-  seed = parseInt(hash('AN469/v1/' + code).slice(0, 8), 16);
+export async function start(code, level, series = 'AN469/v1/') {
+  seed = parseInt(hash(series + code).slice(0, 8), 16);
   async function load() {
     const d = createGameDispatcher(loadLegacy);
     const b = await d.dispatch({ type: 'load', code, level });
