@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Bilan AN529–540](AN540-RAPPORT.md)** · Huit premiers niveaux franchis contre six. Quatorze essais réussis contre douze avec arbitrage après échec. [Reprise AN541](AN540-RAPPORT.md#reprise).
+**[Bilan AN541–552](AN552-RAPPORT.md)** · 127 échecs prédictifs récupérés sur 802. Huit premiers niveaux franchis, sans gain ni perte. [Reprise AN553](AN552-RAPPORT.md#reprise).
+
+**[Bilan AN529–540](AN540-RAPPORT.md)** · Huit premiers niveaux franchis contre six. Quatorze essais réussis contre douze avec arbitrage après échec.
 
 **[Bilan AN517–528](AN528-RAPPORT.md)** · Six passages natifs contre trois à budget égal. 351 déplacements relatifs corrects sur 459 mesurables.
 
