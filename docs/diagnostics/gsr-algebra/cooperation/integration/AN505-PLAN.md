@@ -1,0 +1,8 @@
+# AN505–516 · Protocole avant qualification
+
+Base fd7d316 et 137 jeux de niveau 1 d’AN474. Les jeux et certains parcours sont déjà connus. Conserver les 102 jeux de développement et les 35 de réserve séparés. Ne jamais utiliser le nom du jeu, son niveau ou une réponse à venir dans le plan. Sans SIC, fusion sur main ni publication.
+
+* AN505–507. Mêmes commandes et clics échantillonnés qu’AN474. Pour chaque jeu, mesurer les différences entre commandes depuis un départ rétabli, puis au temps suivant après un même geste de préparation. Choisir une préparation silencieuse si disponible, sinon la première suggestion AN491. Vérifier chaque préfixe, réinitialiser chaque branche séparément et répliquer des témoins. Les changements communs ne valident pas le contrôle.
+* AN508–510. Chercher une variation du contraste après la préparation, à observation identique ou modifiée. Isoler les clics à effet distant. Distinguer ouverture, fermeture, modulation, perte du suivi et différence de compteur officiel. Mesurer aussi le signal sur les historiques neufs AN504.
+* AN511–513. Réutiliser les observations communes pour proposer des relations à atteindre, composer des effets, intégrer des préconditions mesurées et annoncer l’effet attendu avant de jouer. Ne pas assimiler une relation réalisée à une victoire. Vérifier la nécessité de gestes par remplacement à durée constante.
+* AN514–516. Comparer à AN491 et à une exploration simple sur les 137 jeux, avec le même plafond de gestes, la même calibration, les réinitialisations et les sondes comptées séparément. Rapporter aussi les sondes gagnantes, les pertes et le bénéfice net. Isoler les succès déjà rencontrés. Aucune généralisation à des jeux inconnus déduite de ce banc.
