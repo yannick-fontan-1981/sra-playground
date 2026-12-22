@@ -52,7 +52,8 @@ for await (const g of replays()) {
         history.push(event);
         if (history.length > span) history.shift();
         for (const [i, r] of rules.entries())
-          if (selected(r, event)) states[i] = r.mode === 'inverse' ? diff(states[i], v) : add(states[i], v);
+          if (selected(r.filter, event))
+            states[i] = r.mode === 'inverse' ? diff(states[i], v) : add(states[i], v);
         return true;
       }
       for (let cycle = 0; cycle <= Math.floor(span / 2); cycle++) {
