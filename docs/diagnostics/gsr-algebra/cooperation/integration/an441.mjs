@@ -1,10 +1,10 @@
-import { packet, measure } from './an396-measure.mjs';
+import { packet, measure, tracked, roles } from './an396-measure.mjs';
 import { createGameDispatcher } from '../../../../../src/runtime/native-game-dispatcher.ts';
 import { loadLegacy } from './an-legacy.mjs';
 import { replays } from './an289-receipts.mjs';
 import { hash } from './an313-receipts.mjs';
 import { read, publish } from './an316-io.mjs';
-import { MotionTree } from '../../../../../src/gsa/motion-tree.mjs';
+
 import { moves, diff } from '../../../../../src/gsa/observable-properties.mjs';
 import { forecastWindow, eventClock } from '../../../../../src/gsa/event-windows.mjs';
 import { equal } from '../../../../../src/gsa/learn-motion.mjs';
@@ -15,19 +15,6 @@ const cases = read('AN432.json').rivals,
   archive = read('AN396-hypotheses.json').laws;
 const horizon = read('AN433.json').budget.temporalSearch;
 const same = (a, b) => hash(a) === hash(b);
-function tracked(frame, after) {
-  const tree = new MotionTree(frame);
-  tree.forecast({ id: null });
-  tree.observe(after);
-  return [...tree.tracks].filter(([, t]) => t.step);
-}
-function roles(a, b) {
-  const tracks = tracked(a, b),
-    moving = tracks.filter(([, t]) => moves(t.step));
-  if (moving.length !== 1) return null;
-  const fixed = tracks.filter(([, t]) => !moves(t.step)).sort((a, b) => b[1].area - a[1].area);
-  return { subject: moving[0][0], anchor: fixed[0]?.[0], control: moving[0][1].step };
-}
 async function probe(g, ref, delay, role, forecasts, suffix) {
   const game = createGameDispatcher(loadLegacy);
   let b = await game.dispatch({ type: 'load', code: g.code, level: 1 });
