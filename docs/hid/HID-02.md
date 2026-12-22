@@ -119,6 +119,16 @@ Sur une même case, comparer les pixels du sol et ceux du motif avant et après 
 
 Vérifier l’occupation sur une image stabilisée. Rechercher la silhouette mobile sur la destination et sa disparition au départ, même si elle masque une partie du dispositif. Pour éprouver la commutation suggérée par l’oracle, relire séparément les deux familles sur les autres sites. Une silhouette qui traverse une case pendant l’animation ne suffit pas. Une réponse contradictoire entre portes ou une famille devenue illisible suspend la conclusion.
 
+### Portée, admission et effet d’une arrivée
+
+Sur une bifurcation où les déplacements et les portes sont reconnus, `hidAccess` distingue trois questions.
+
+1. La règle géométrique place-t-elle le site à portée du mobile ?
+2. La disposition actuelle le signale-t-elle comme destination possible ? Relever aussi les sites à portée sans signal et les sites signalés hors de la portée attendue. Une absence de signal ne prouve pas à elle seule une interdiction.
+3. Après le geste, le mobile occupe-t-il le site et quels effets observe-t-on ailleurs ? Si l’arrivée est illisible, suspendre les déductions fondées sur cette position. Distinguer l’occupation d’une case, le changement d’un mode et le crédit du niveau.
+
+Pour CAVA, garder comme témoin la cible à un saut en L depuis la porte orange. Comparer si possible la même approche avant et après collecte. Une cible ouverte doit encore être atteinte. Pour le commutateur candidat, comparer les destinations attendues avec et sans inversion depuis la même position. La prévision suppose que la collecte persiste indépendamment du mode. Le lecteur ne valide aucune commutation à la seule apparition du signal de destination.
+
 ### Éprouver la nécessité d’un passage
 
 Simuler un trajet de référence puis interdire tour à tour chaque famille de passages, en conservant les autres conditions. Un trajet alternatif fournit un contre-exemple à la nécessité dans le modèle. Une recherche exhaustive sans alternative n’appuie une dépendance que si le trajet de référence existe. Suspendre le jugement si le budget est épuisé ou si la position initiale occupe déjà la famille retirée. Une dépendance simulée reste à éprouver dans le jeu.

@@ -6,6 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import { digest, source, receipt } from './episode.mjs';
 import { reviewPrefix, projection, collectionQuestion, legendReview, gateQuestion } from './geometry.mjs';
 import { consolidate, compareTransfer } from './consolidation.mjs';
+import { accessReview } from '../../src/gsa/mode-gates.mjs';
 
 export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
   const index = JSON.parse(readFileSync(join(root, 'verified.json')));
@@ -68,7 +69,17 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
   }
   async function branchView(id,moves,agreement) {
     const {replayBranch}=await import('./branch.mjs');
-    const view=await replayBranch(packet(id,'before'),pathOf(id).indexOf(id),moves);
+    const opening=packet(id,'before');
+    const view=await replayBranch(opening,pathOf(id).indexOf(id),moves);
+    const previous=events.findLast(e=>e.type==='retrospect' && e.nextLevel===opening.level &&
+      e.id.startsWith(opening.code+'/'+(opening.level-1)+'/'));
+    if (previous && opening.step===1 && view.after.level===opening.level) {
+      const summary=recap(previous.id);
+      const scene=gateQuestion(opening.frame,compareTransfer(summary,opening));
+      const collection=collectionQuestion(opening,packet(previous.id,'before'),summary.transfer);
+      if (scene && collection) view.hidAccess=accessReview(scene,collection,opening.frame,
+        view.before.frame,view.after.frame,moves.at(-2)?.click??scene.anchor,moves.at(-1).click);
+    }
     if (agreement) {
       moves.at(-1).expected=view.frameDigest;
       record(id,'branchStep',{agreement,moves});

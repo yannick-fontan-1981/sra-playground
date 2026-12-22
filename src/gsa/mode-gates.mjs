@@ -1,6 +1,7 @@
 // HID only. Form a conditional terrain model without colour constants, an
 // action trace, or a lookup of game-specific roles.
 import { simulateRoute } from './landing-simulation.mjs';
+import { readPanel } from './collection-condition.mjs';
 
 const same=(a,b)=>String(a)===String(b);
 const at=(frame,[x,y])=>frame[y]?.[x];
@@ -113,21 +114,62 @@ export function reviewGateLanding(scene,opening,before,after,origin,target) {
     verdict:flipped===null?'unknown':flipped===switchContact?'supported':'revise'};
 }
 
-// Only landing on a putative switch flips the mode. Collection persists
-// independently of this parity. Blocked-family trials test route dependence.
-export function modeRoute(scene,start,marks,goal,{blocked,allowFlip=true}={}) {
+// A geometric neighbour may be unmarked, and a marked site need not have
+// been entered yet. Effects are reviewed only for the attempted landing.
+export function accessReview(scene,collection,opening,before,after,origin,target) {
+  const {width,light,floor}=scene;
+  const offered=(frame,p)=>border(tile(frame,p,width))===light;
+  const landing=reviewGateLanding(scene,opening,before,after,origin,target);
+  const attempted={point:target,inRange:adjacent(scene,origin,target),offered:offered(before,target),landing};
+  if (landing.arrival!=='supported') return {attempted};
+  const panel=readPanel(opening,after,collection);
+  const {marks,goal}=collection;
+  const known=new Map([...scene.sites,...marks,goal].map(p=>[String(p),p]));
+  const sites=[...known.values()].map(point=>({
+    point,inRange:adjacent(scene,target,point),offered:offered(after,point),
+    role:same(point,goal)?'goal':scene.switches.some(p=>same(p,point))?'switch':
+      scene.gates.some(g=>same(g.point,point))?'gate':marks.some(p=>same(p,point))?'mark':'site'
+  })).filter(s=>s.inRange || s.offered);
+  // Read the mode from the current visible rails, independently of the
+  // attempted action. Do not use an obscured gate to infer its own state.
+  const remote=scene.gates.filter(g=>!same(g.point,target));
+  const states=remote.map(g=>{
+    const box=tile(after,g.point,width).map(row=>row.map(v=>v===light?floor:v));
+    const current=rails(box,floor);
+    return current?.ink===g.ink ? current.open!==g.open : null;
+  });
+  const flipped=new Set(remote.map(g=>g.ink)).size===2 && states.every(v=>v===states[0])?states[0]:null;
+  const review={attempted,panel,sites,flipped};
+  if (flipped==null || panel.slots.includes('unknown') || marks.length!==1) return review;
+  const remaining=panel.slots.includes('empty')?marks.map(String):[];
+  const actions=modeActions(scene,marks,goal);
+  review.forecasts=sites.filter(s=>s.inRange && s.offered && s.role==='switch').map(({point})=>{
+    const next=actions({at:point,remaining,flipped:!flipped});
+    const unchanged=actions({at:point,remaining,flipped});
+    return {point,ifSwitched:next,ifUnchanged:unchanged};
+  });
+  return review;
+}
+
+function modeActions(scene,marks,goal,blocked) {
   const sites=[...new Map([...scene.sites,...marks,goal].map(p=>[String(p),p])).values()];
   const graph=new Map(sites.map(p=>[String(p),sites.filter(q=>adjacent(scene,p,q))]));
   const gates=new Map(scene.gates.map(g=>[String(g.point),g]));
+  return s=>(graph.get(String(s.at))??[]).filter(p=>{
+    if (s.remaining.length && same(p,goal)) return false;
+    const gate=gates.get(String(p));
+    return !gate || (gate.ink!==blocked && gate.open!==s.flipped);
+  });
+}
+
+// Only landing on a putative switch flips the mode. Collection persists
+// independently of this parity. Blocked-family trials test route dependence.
+export function modeRoute(scene,start,marks,goal,{blocked,allowFlip=true}={}) {
   const switches=new Set(scene.switches.map(String));
   return simulateRoute({
     start:{at:start,flipped:false,remaining:marks.map(String)},
     key:s=>JSON.stringify(s),goal:s=>!s.remaining.length && same(s.at,goal),
-    actions:s=>(graph.get(String(s.at))??[]).filter(p=>{
-      if (s.remaining.length && same(p,goal)) return false;
-      const gate=gates.get(String(p));
-      return !gate || (gate.ink!==blocked && gate.open!==s.flipped);
-    }),
+    actions:modeActions(scene,marks,goal,blocked),
     step:(s,p)=>({at:p,flipped:allowFlip && switches.has(String(p))?!s.flipped:s.flipped,
       remaining:s.remaining.filter(k=>k!==String(p))}),
   });

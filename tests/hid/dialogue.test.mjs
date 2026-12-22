@@ -442,10 +442,14 @@ test('agreement shows exactly one result and opens the next decision',{skip:!roo
 });
 
 test('a divergent click advances the verified branch, including after restart',{skip:!root},async t=>{
-  const {start}=session(t,true),turn=start(),id='CAVA/3/1';
+  const {start}=session(t),turn=start(),id='CAVA/3/1';
   const proposal={op:'proposal',id,text:'Clic',prediction:'arrivée',rival:'sélection',test:'position'};
   const agree={op:'agree',id,text:'je valide'};
-  turn({op:'show',id});
+  const prior='CAVA/2/1';
+  turn({op:'show',id:prior});
+  const request=turn({op:'note',id:prior,text:'Bilan'}).seq;
+  turn({op:'retrospect',id:prior,request,exposeLevelEnd:true});
+  assert.equal(turn({op:'next'}).id,id);
   turn({...proposal,click:[42,29]});
   const first=await turn(agree);
   assert.equal(first.branch,id);
@@ -458,9 +462,23 @@ test('a divergent click advances the verified branch, including after restart',{
   assert.equal(next.id,'CAVA/3/2');
   assert.deepEqual(next.before.frame,first.after.frame);
   assert.equal(next.before.command,'ACTION6:35,43');
+  const goal=next.hidAccess.sites.find(s=>s.role==='goal');
+  assert(goal.inRange && !goal.offered);
+  assert.equal(next.hidAccess.attempted.landing.arrival,'supported');
   assert.equal(next.frameDigest,'bb532d6d63c84dabb8f18cb2657b739236637eb51c55f6c31b30d64c01e64a38');
   assert.equal((await start()({op:'resume'})).frameDigest,next.frameDigest);
   assert.throws(()=>resume({op:'frame',id,frame:1}),/masqué/);
+  resume({...proposal,click:[28,29]});
+  const third=await resume(agree);
+  assert.equal(third.frameDigest,'624c4d92c03e4dce375ecd7c3699ea17535e12efb8b4b3434d6501423a5512fc');
+  const {sites,attempted,panel,forecasts}=third.hidAccess;
+  assert.equal(sites.filter(s=>s.offered).length,7);
+  assert(sites.some(s=>s.role==='gate' && s.offered && String(s.point)==='35,43'));
+  assert(attempted.inRange && attempted.offered && !attempted.landing.switchContact);
+  assert.equal(attempted.landing.flipped,false);
+  assert.deepEqual(panel.slots,['empty']);
+  assert.deepEqual(forecasts,[{point:[21,43],ifSwitched:[[28,29],[7,36],[7,50]],
+    ifUnchanged:[[14,29],[28,29],[7,36],[7,50],[35,50]]}]);
 });
 
 test('blind observation and graphic do not depend on the answer file',{skip:!root}, t=>{
