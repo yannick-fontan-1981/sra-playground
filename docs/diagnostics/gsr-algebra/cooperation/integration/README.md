@@ -1,6 +1,8 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Bilan AN469–480](AN480-RAPPORT.md)** · Trois passages du niveau 1 en deux gestes contre un pour AN465. Les trois déplacements prévus étaient faux. 34 divergences après une observation identique, transfert à froid non validé. [Reprise AN481](AN480-RAPPORT.md#reprise).
+**[Bilan AN481–492](AN492-RAPPORT.md)** · COMB en quatre gestes, 4 passages contre 3 sur 137 jeux. Horloges, 274/308 cas ambigus, aucun sur la réserve. [Reprise AN493](AN492-RAPPORT.md#reprise).
+
+**[Bilan AN469–480](AN480-RAPPORT.md)** · Trois passages du niveau 1 en deux gestes contre un pour AN465. Les trois déplacements prévus étaient faux. 34 divergences après une observation identique, transfert à froid non validé.
 
 **[Bilan AN457–468](AN468-RAPPORT.md)** · Premier geste, 0/26 déplacements proposés exacts. Cible invisible, 69/72 essais longs dont trois suivis perdus. Après historique, +115 face au rappel local sur la réserve.
 
