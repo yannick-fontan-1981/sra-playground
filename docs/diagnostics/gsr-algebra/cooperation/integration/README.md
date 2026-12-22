@@ -1,6 +1,8 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Bilan AN433–444](AN444-RAPPORT.md)** · Deux séries sur 137 jeux. Un événement de transfert utile isolé sur le panel réservé, avantage global à la répétition locale. [Reprise AN445](AN444-RAPPORT.md#reprise).
+**[Bilan AN445–456](AN456-RAPPORT.md)** · +53 puis +54 prévisions sur les jeux réservés face au rappel local. Une famille régresse. [Reprise AN457](AN456-RAPPORT.md#reprise).
+
+**[Bilan AN433–444](AN444-RAPPORT.md)** · Deux séries sur 137 jeux. Un événement de transfert utile isolé sur le panel réservé, avantage global à la répétition locale.
 
 **[Bilan AN397–432](AN432-RAPPORT.md)** · 137 jeux, trois prévisions nettes gagnées et un mouvement perdu sur le panel réservé. Activation suspendue.
 
