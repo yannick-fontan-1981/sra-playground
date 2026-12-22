@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Bilan AN505–516](AN516-RAPPORT.md)** · AS66 en trois gestes. 15 compositions sur 76 mesurables, aucune trajectoire spatiale de plusieurs gestes exacte. [Reprise AN517](AN516-RAPPORT.md#reprise).
+**[Bilan AN517–528](AN528-RAPPORT.md)** · Six passages natifs contre trois à budget égal. 351 déplacements relatifs corrects sur 459 mesurables. [Reprise AN529](AN528-RAPPORT.md#reprise).
+
+**[Bilan AN505–516](AN516-RAPPORT.md)** · AS66 en trois gestes. 15 compositions sur 76 mesurables, aucune trajectoire spatiale de plusieurs gestes exacte.
 
 **[Bilan AN493–504](AN504-RAPPORT.md)** · Conditions temporelles, +50 prévisions exactes à compteurs identiques. 42/53 objectifs de synchronisation, quatre passages inchangés sur 137 jeux.
 

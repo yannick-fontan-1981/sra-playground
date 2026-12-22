@@ -3,12 +3,18 @@ import { publish, read } from './an316-io.mjs';
 import assert from 'node:assert/strict';
 const load = (name) => new Map([0, 1, 2].flatMap((j) => unpack(name + '-' + j)).map((g) => [g.code, g]));
 const ablations = load('AN527'),
+  recall = load('AN527-recall'),
   main = load('AN526'),
   programs = unpack('AN513');
 assert.equal(ablations.size, 137);
+assert.equal(recall.size, 137);
 const rows = [];
 for (const { code, split, fold, plans } of programs) {
-  const variants = { ...main.get(code).branches, ...ablations.get(code).branches };
+  const variants = {
+    ...main.get(code).branches,
+    ...ablations.get(code).branches,
+    ...recall.get(code).branches,
+  };
   const paths = {},
     common = new Map();
   for (const [k, { runs }] of Object.entries(variants)) {

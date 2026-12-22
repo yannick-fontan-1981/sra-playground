@@ -120,3 +120,13 @@ test('AN527-528: ablations pair starts, changes of decision use legal replacemen
       );
   }
 });
+
+test('AN527: exact scene control never applies inferred conditions across scenes', () => {
+  const data = [0, 1, 2].flatMap((j) => unpack('AN527-recall-' + j));
+  assert.equal(new Set(data.map((g) => g.code)).size, 137);
+  const motions = data.flatMap((g) =>
+    g.branches.recall.runs.flatMap((r) => r.events.map((e) => e.motion).filter(Boolean)),
+  );
+  assert.ok(motions.some((m) => m.source === 'observed'));
+  assert.ok(motions.every((m) => m.source === 'translation' || m.source === 'observed'));
+});

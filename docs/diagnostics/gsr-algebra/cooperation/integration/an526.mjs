@@ -11,7 +11,13 @@ const data = unpack('AN513'),
   effects = unpack('AN510');
 const models = read('AN522.json').models;
 const ablate = process.argv.includes('--ablate');
-const arms = ablate ? ['counts', 'edges', 'motion', 'noMotion', 'reset'] : ['position', 'revision'];
+const recall = process.argv.includes('--recall');
+assert.ok(!(ablate && recall));
+const arms = recall
+  ? ['recall']
+  : ablate
+    ? ['counts', 'edges', 'motion', 'noMotion', 'reset']
+    : ['position', 'revision'];
 const records = [];
 for (const [j, g] of data.entries()) {
   if (j % 3 !== shard) continue;
@@ -49,6 +55,8 @@ for (const [j, g] of data.entries()) {
         const state = digest(b),
           frame = b.frame;
         const args = [frame, b.availableActionIds, state, 8 - t];
+        // Preserve exact observations (including lost bindings), disable rule transfer across scenes.
+        if (recall) world.knowledge.patches.clear();
         const f = world.decide(...args, learn, arm);
         if (!f) break;
         const noLearn = learn && !ablate ? world.decide(...args, false) : f;
@@ -80,7 +88,7 @@ for (const [j, g] of data.entries()) {
   }
   records.push({ code, fold, split, branches });
 }
-const id = (ablate ? 'AN527-' : 'AN526-') + shard;
+const id = (recall ? 'AN527-recall-' : ablate ? 'AN527-' : 'AN526-') + shard;
 publish(id + '.json', { digest: store(id, records), games: records.length });
 console.log(
   id,
