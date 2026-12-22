@@ -29,7 +29,7 @@ function translate(source, s, m, d) {
 }
 // Rank anchors by the fraction of their old footprint participating in
 // the contrast. Avoid treating a large static background as the actor.
-function displacement(a, s, sites) {
+export function displacement(a, s, sites) {
   const count = new Map();
   for (const i of sites) {
     const c = a.pixels[i];
