@@ -9,7 +9,9 @@ import { moves } from '../../../../../src/gsa/observable-properties.mjs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const second = process.argv.includes('--an446'),
+const repeat = process.argv.includes('--an458'),
+  fresh = repeat || process.argv.includes('--an457');
+const second = fresh || process.argv.includes('--an446'),
   first = process.argv.includes('--an445');
 const replicate = second || first || process.argv.includes('--an435');
 const next = replicate || process.argv.includes('--an433');
@@ -24,7 +26,13 @@ if (next) for (const g of previous) for (const x of g.rows) prior.add(x.prefix);
 const primary = next ? unpack('AN433-observations') : previous;
 if (replicate) for (const g of primary) for (const x of g.rows) prior.add(x.prefix);
 let target = replicate ? unpack('AN435-observations') : primary;
-for (const id of second ? ['AN445', 'AN446'] : first ? ['AN445'] : []) {
+for (const id of fresh
+  ? ['AN445', 'AN446', 'AN457', ...(repeat ? ['AN458'] : [])]
+  : second
+    ? ['AN445', 'AN446']
+    : first
+      ? ['AN445']
+      : []) {
   for (const g of target) for (const x of g.rows) prior.add(x.prefix);
   target = unpack(id + '-observations');
 }
@@ -162,21 +170,25 @@ const contrast = gains
     loss: harms.find((l) => l.candidates[0].key === w.candidates[0].key)?.ref,
   }))
   .filter((c) => c.loss);
-const name = second
-  ? 'AN455'
-  : first
-    ? 'AN454'
-    : replicate
-      ? 'AN443'
-      : next
-        ? 'AN442'
-        : panels && confirm
-          ? 'AN434'
-          : panels
-            ? 'AN400'
-            : confirm
-              ? 'AN430'
-              : 'AN399';
+const name = fresh
+  ? repeat
+    ? 'AN467'
+    : 'AN466'
+  : second
+    ? 'AN455'
+    : first
+      ? 'AN454'
+      : replicate
+        ? 'AN443'
+        : next
+          ? 'AN442'
+          : panels && confirm
+            ? 'AN434'
+            : panels
+              ? 'AN400'
+              : confirm
+                ? 'AN430'
+                : 'AN399';
 const digest = store(name, { archive, pool: Object.fromEntries(pool) });
 publish(name + '.json', {
   digest,

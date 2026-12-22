@@ -5,18 +5,24 @@ import { hash } from './an313-receipts.mjs';
 import { read, publish } from './an316-io.mjs';
 import { store, unpack } from './an352-io.mjs';
 import assert from 'node:assert/strict';
-const check = process.argv.includes('--confirm');
-const pairs = check
+const current = process.argv.includes('--an457');
+const check = current || process.argv.includes('--confirm');
+const pairs = current
   ? [
-      ['AN445', 'AN454'],
-      ['AN446', 'AN455'],
+      ['AN457', 'AN466'],
+      ['AN458', 'AN467'],
     ]
-  : [
-      ['AN349', 'AN399'],
-      ['AN397', 'AN430'],
-      ['AN433', 'AN442'],
-      ['AN435', 'AN443'],
-    ];
+  : check
+    ? [
+        ['AN445', 'AN454'],
+        ['AN446', 'AN455'],
+      ]
+    : [
+        ['AN349', 'AN399'],
+        ['AN397', 'AN430'],
+        ['AN433', 'AN442'],
+        ['AN435', 'AN443'],
+      ];
 const data = [],
   stats = [];
 for (const [name, base] of pairs) {
@@ -115,6 +121,6 @@ for (const [name, base] of pairs) {
   stats.push({ name, rows, exact, conflicts, offers, changes, gain, loss });
   console.log(JSON.stringify(stats.at(-1)));
 }
-const label = check ? 'AN455-pairs' : 'AN447';
+const label = current ? 'AN467-pairs' : check ? 'AN455-pairs' : 'AN447';
 const digest = store(label, data);
 publish(label + '.json', { digest, stats });

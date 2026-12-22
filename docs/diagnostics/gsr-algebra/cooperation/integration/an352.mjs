@@ -7,17 +7,21 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 const manifest = read('AN313.json');
-const campaign = process.argv.includes('--an446')
-  ? 'AN446'
-  : process.argv.includes('--an445')
-    ? 'AN445'
-    : process.argv.includes('--an435')
-      ? 'AN435'
-      : process.argv.includes('--an433')
-        ? 'AN433'
-        : process.argv.includes('--an397')
-          ? 'AN397'
-          : 'AN349';
+const campaign = process.argv.includes('--an458')
+  ? 'AN458'
+  : process.argv.includes('--an457')
+    ? 'AN457'
+    : process.argv.includes('--an446')
+      ? 'AN446'
+      : process.argv.includes('--an445')
+        ? 'AN445'
+        : process.argv.includes('--an435')
+          ? 'AN435'
+          : process.argv.includes('--an433')
+            ? 'AN433'
+            : process.argv.includes('--an397')
+              ? 'AN397'
+              : 'AN349';
 const fresh = campaign !== 'AN349' || process.argv.includes('--fresh');
 let receipts;
 if (fresh) {
