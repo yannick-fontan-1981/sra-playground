@@ -81,7 +81,7 @@ export function execute(node, ctx) {
 export function form(node) {
   return JSON.stringify(node, (_, v) => (Array.isArray(v) && typeof v[0] === 'number' ? 'offset' : v));
 }
-export function synthesize(ctx, target) {
+export function synthesize(ctx, target, mode = 'standard', reused = []) {
   const solutions = [],
     pool = [],
     seen = new Set();
@@ -105,6 +105,7 @@ export function synthesize(ctx, target) {
   for (const [name, x] of Object.entries(ctx.atoms)) {
     if (!x?.size) continue;
     inspect(name, 1);
+    if (mode === 'atom') continue;
     for (const [vector, d] of Object.entries(ctx.vectors))
       if (d?.some(Boolean)) inspect(['move', name, vector], 2);
     // Invert the observed mismatch, then verify every output site, including
@@ -112,6 +113,8 @@ export function synthesize(ctx, target) {
     const delta = offset(x, target, ctx.s.w);
     if (delta?.some(Boolean)) inspect(['move', name, delta], 3);
   }
+  if (mode === 'atom' || mode === 'unary')
+    return { solutions: solutions.sort((a, b) => a.complexity - b.complexity).slice(0, 8), searched };
   const shortlist = pool.sort((a, b) => b.quality - a.quality || a.complexity - b.complexity).slice(0, 10);
   for (const [j, a] of shortlist.entries()) {
     for (const [k, b] of shortlist.entries()) {
@@ -120,6 +123,45 @@ export function synthesize(ctx, target) {
       if (op === 'union' && (j > k || a.out.size + b.out.size < target.size)) continue;
       if (op === 'except' && a.out.size - b.out.size > target.size) continue;
       inspect([op, a.node, b.node], 1 + a.complexity + b.complexity);
+    }
+  }
+  // Residual search. Recover missing parts by solving for a second support,
+  // or delete a predicted surplus. A successful subprogram may be a child of
+  // a later invention. Do not use held-out effects as constants.
+  if (mode === 'closure' && !solutions.length) {
+    for (const { p, out } of reused) if (p.complexity < 10 && out.size) inspect(p.node, p.complexity);
+    const frontier = pool.sort((a, b) => b.quality - a.quality || a.complexity - b.complexity).slice(0, 6);
+    for (const root of frontier) {
+      let expr = root.node,
+        base = root.out,
+        cost = root.complexity;
+      for (let level = 0; level < 3 && cost < 11; level++) {
+        const surplus = new Map([...base].filter(([i, v]) => target.get(i) !== v));
+        const op = surplus.size ? 'except' : 'union';
+        const residual = surplus.size ? surplus : subtract(target, base);
+        if (!residual.size) break;
+        let next = null;
+        for (const [name, x] of Object.entries(ctx.atoms)) {
+          if (!x?.size) continue;
+          const d = offset(x, residual, ctx.s.w);
+          const child = d.some(Boolean) ? ['move', name, d] : name;
+          const patch = execute(child, ctx);
+          if (
+            !patch?.size ||
+            [...patch].some(([i, v]) => !residual.has(i) || (op === 'union' && residual.get(i) !== v))
+          )
+            continue;
+          const candidate = [op, expr, child],
+            complexity = cost + (typeof child === 'string' ? 2 : 4);
+          inspect(candidate, complexity);
+          if (!next || patch.size > next.n || (patch.size === next.n && complexity < next.cost))
+            next = { expr: candidate, cost: complexity, n: patch.size };
+        }
+        if (!next) break;
+        expr = next.expr;
+        cost = next.cost;
+        base = execute(expr, ctx);
+      }
     }
   }
   return { solutions: solutions.sort((a, b) => a.complexity - b.complexity).slice(0, 8), searched };

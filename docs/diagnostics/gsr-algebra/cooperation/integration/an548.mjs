@@ -4,6 +4,8 @@ import { scene } from '../../../../../src/gsa/effect-laws.mjs';
 import { fromCalibration } from '../../../../../src/gsa/rival-effects.mjs';
 import { Invention } from '../../../../../src/gsa/invention.mjs';
 import assert from 'node:assert/strict';
+const mode = process.argv.find((k) => k.startsWith('--mode='))?.slice(7) ?? 'standard';
+assert.ok(['standard', 'unary', 'atom', 'closure'].includes(mode));
 const archive = new Map(unpack('AN505').map((g) => [g.code, g.blocks]));
 const rows = [];
 for (const j of [0, 1, 2]) {
@@ -12,7 +14,7 @@ for (const j of [0, 1, 2]) {
     const baseline = previous[k].branches.recall;
     const blocks = archive.get(code),
       model = fromCalibration(blocks),
-      lab = new Invention(blocks);
+      lab = new Invention(blocks, mode);
     const events = [];
     for (const [p, run] of traces.entries()) {
       let frame = blocks[0].origin.frame,
@@ -73,6 +75,7 @@ function count(data) {
 const total = count(rows),
   reserve = count(rows.filter((g) => g.split !== 'development'));
 assert.equal(total.hard, 802);
-publish('AN548.json', { digest: store('AN548', rows), total, reserve });
+const id = mode === 'standard' ? 'AN548' : 'AN551-' + mode;
+publish(id + '.json', { digest: store(id, rows), total, reserve });
 console.log(JSON.stringify(total));
 console.log(JSON.stringify(reserve));

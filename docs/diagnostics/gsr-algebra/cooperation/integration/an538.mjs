@@ -4,7 +4,10 @@ import { publish, read } from './an316-io.mjs';
 import { CausalRevision, afterFailure } from '../../../../../src/gsa/causal-revision.mjs';
 import { hash } from './an313-receipts.mjs';
 import assert from 'node:assert/strict';
-const adaptive = process.argv.includes('--adaptive');
+import { InventiveRevision } from '../../../../../src/gsa/inventive-revision.mjs';
+const recursive = process.argv.includes('--closure');
+const discover = recursive || process.argv.includes('--discover');
+const adaptive = discover || process.argv.includes('--adaptive');
 const control = process.argv.includes('--control');
 const shard = Number(process.argv.find((k) => k.startsWith('--part='))?.slice(7));
 assert.ok([0, 1, 2].includes(shard));
@@ -12,7 +15,7 @@ const data = unpack('AN513'),
   archive = unpack('AN505'),
   effects = unpack('AN510'),
   models = read('AN522.json').models;
-const refs = unpack('AN527-recall-' + shard),
+const refs = unpack((discover ? 'AN540-adaptive-' : 'AN527-recall-') + shard),
   records = [];
 for (const [j, g] of data.entries()) {
   if (j % 3 !== shard) continue;
@@ -29,12 +32,17 @@ for (const [j, g] of data.entries()) {
   const branches = {},
     states = new Map();
   assert.ok(!(adaptive && control));
-  for (const arm of adaptive
-    ? ['adaptive']
-    : control
-      ? ['fixed', 'local', 'rotate', 'avoidOnly', 'contrastOnly']
-      : ['recall', 'anchor', 'predict', 'inquiry']) {
-    const world = new CausalRevision(
+  for (const arm of recursive
+    ? ['closure']
+    : discover
+      ? ['baseline', 'attempt', 'strict', 'question', 'shift']
+      : adaptive
+        ? ['adaptive']
+        : control
+          ? ['fixed', 'local', 'rotate', 'avoidOnly', 'contrastOnly']
+          : ['recall', 'anchor', 'predict', 'inquiry']) {
+    const Agent = discover ? InventiveRevision : CausalRevision;
+    const world = new Agent(
       s.commands,
       {
         lead: initial.blocks[1].lead,
@@ -80,10 +88,16 @@ for (const [j, g] of data.entries()) {
           assert.equal(i, e.i);
           assert.equal(after, e.after);
         }
+        if (arm === 'baseline' || (discover && p === 0)) {
+          const refStep = ref.branches.adaptive[p].events[t];
+          assert.equal(refStep.i, i);
+          assert.equal(refStep.after, after);
+        }
         const e = world.feedback(decision, frame, b.frame, after, pass, valid);
         events.push({ ...e, status: [b.level, b.levelsCompleted, b.state] });
         if (!valid) break;
       }
+      if (arm === 'baseline') assert.equal(events.length, ref.branches.adaptive[p].events.length);
       if (arm === 'recall') assert.equal(events.length, ref.branches.recall.runs[p].events.length);
       runs.push({ events, pass: events.some((e) => e.pass) });
     }
@@ -91,7 +105,16 @@ for (const [j, g] of data.entries()) {
   }
   records.push({ code, fold, split, branches });
 }
-const id = (adaptive ? 'AN540-adaptive-' : control ? 'AN539-' : 'AN538-') + shard;
+const id =
+  (recursive
+    ? 'AN551-live-'
+    : discover
+      ? 'AN550-'
+      : adaptive
+        ? 'AN540-adaptive-'
+        : control
+          ? 'AN539-'
+          : 'AN538-') + shard;
 publish(id + '.json', { digest: store(id, records), games: records.length });
 console.log(
   id,

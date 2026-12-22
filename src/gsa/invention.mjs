@@ -2,7 +2,8 @@ import { scene, edits, fit } from './effect-laws.mjs';
 import { commonEffects, environment, execute, form, synthesize } from './effect-synthesis.mjs';
 
 export class Invention {
-  constructor(blocks) {
+  constructor(blocks, mode = 'standard') {
+    this.mode = mode;
     const block = blocks[0],
       s = scene(block.origin.frame);
     this.common = commonEffects(block.results.map((t) => (t?.comparable ? edits(s, scene(t.frame)) : null)));
@@ -63,7 +64,7 @@ export class Invention {
       else c.p.denied.add(q.i);
     }
     if (hard && !matches.length && actual.size) {
-      const { solutions, searched } = synthesize(ctx, actual);
+      const { solutions, searched } = synthesize(ctx, actual, this.mode, candidates);
       result.search = searched;
       result.born = [];
       for (const { node, complexity } of solutions) {

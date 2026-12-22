@@ -2,8 +2,9 @@ import { unpack } from './an352-io.mjs';
 import { publish } from './an316-io.mjs';
 import { start, step, digest, comparable, progress } from './an469-native.mjs';
 import assert from 'node:assert/strict';
+const discovery = process.argv.includes('--discovery');
 const archive = [];
-for (const prefix of ['AN538-', 'AN539-', 'AN540-adaptive-']) {
+for (const prefix of discovery ? ['AN550-', 'AN551-live-'] : ['AN538-', 'AN539-', 'AN540-adaptive-']) {
   for (const [j, g] of [0, 1, 2].flatMap((i) => unpack(prefix + i)).entries()) {
     if (!archive[j]) archive.push({ code: g.code, split: g.split, routes: new Map() });
     const target = archive[j];
@@ -47,5 +48,5 @@ const stats = {
   paths: checks.length,
   passed: checks.flatMap((c) => c.trials).length,
 };
-publish('AN540-replay.json', { stats, checks });
+publish(discovery ? 'AN552-replay.json' : 'AN540-replay.json', { stats, checks });
 console.log(JSON.stringify(stats));
