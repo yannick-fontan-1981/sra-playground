@@ -1,0 +1,8 @@
+# AN541–552 · Protocole préalable
+
+Base b9696bd. Garder le jeu natif autonome et les trois ouvertures d’AN513, huit gestes au maximum par essai. Réserve historique de 35 jeux sans ajustement par jeu. Ne changer ni le joueur livré ni SIC.
+
+1. AN541–543. Rejouer les 411 essais de rappel AN538. Retrouver les 802 transformations inédites qu’aucune des quatre familles ne reproduit, séparer les écritures communes aux commandes des effets spécifiques, mesurer les occasions de réutiliser une erreur antérieure. Une composante commune est seulement un candidat à la dynamique autonome.
+2. AN544–546. Quand toutes les hypothèses échouent, construire une expression exécutable à partir des traces et des lois existantes. Autoriser déplacement, filtrage et composition, y compris l’apparition ou la disparition de supports. Conserver un témoin et écarter les programmes démentis. Distinguer la grammaire fournie de la structure induite.
+3. AN547–549. Prédire avant de lire le retour. Mesurer sur les trajectoires figées le nombre de problèmes réellement récupérés, les pertes, le plafond avec sélection parfaite, le transfert entre commandes et le coût. Distinguer une expression ajustée au passé d’une loi qui réussit sur une nouvelle scène.
+4. AN550–552. Injecter les prévisions dans les mêmes décisions que le témoin adaptatif AN540, contrôler par retrait et investiguer les désaccords. Compter passages et régressions au niveau de chaque jeu et de chaque essai. Rejouer les réussites. Une trajectoire explicable a posteriori ne prouve pas une victoire due à l’invention.
