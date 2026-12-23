@@ -87,16 +87,21 @@ export function revise(train, validation, limit = 6) {
 }
 // Enumerate contingent actions, not future observations. A simulated
 // continuation is conditional on the predicted public outcome of its prefix.
-export function plan(model, history, roles, horizon) {
+export function plan(model, history, roles, horizon, goal) {
   if (horizon <= 0) return { chance: 0 };
   let best;
   for (const role of roles) {
     const p = predict(model, history, role);
-    let chance = p.credit ?? 0;
+    const terminal = goal ? goal(history, role) : (p.credit ?? 0);
+    if (goal && p.credit) throw Error('Expected a conditional nonterminal effect model');
+    let chance = terminal;
     if (horizon > 1)
       for (const [effect, weight] of Object.entries(p)) {
         if (effect === 'credit' || !weight) continue;
-        chance += weight * plan(model, [...history, { role, effect }], roles, horizon - 1).chance;
+        chance +=
+          weight *
+          (goal ? 1 - terminal : 1) *
+          plan(model, [...history, { role, effect }], roles, horizon - 1, goal).chance;
       }
     if (!best || chance > best.chance) best = { role, chance };
   }
