@@ -1,0 +1,1 @@
+[{"code":"THER","before":false,"after":false,"reason":"outside","rule":"semantic-quota","trace":[{"point":{"x":21,"y":49},"state":"5aef5d40795d60059841198f9a9d902659c516453a7ca1061686af833e33fe22","after":"abf960c8a22a859fc7a58191a8a1bd838dfd02fac09234be4f8cfbf6996dde9d","pass":false,"rule":"semantic-quota","cost":3,"verdict":"confirmed"}]}]
