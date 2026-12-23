@@ -132,6 +132,14 @@ function bind(rows, rings) {
       }
       const corners = [0, n - 1, n * n - n, n * n - 1];
       if (corners.every((i) => a[i] === ink) && palette.has(ink)) {
+        if (
+          a[center] !== ink &&
+          [-1, 1, n, -n].every((d) => a[center + d] === a[center]) &&
+          a.filter((t) => t === a[center]).length === 5
+        ) {
+          m.goals.push({ p, ink });
+          continue;
+        }
         m.boxes.push(p);
         m.inks.push(ink);
         if (a[center] !== ink && a.filter((v) => v === a[center]).length === (n - 2) ** 2) {
@@ -205,7 +213,7 @@ function bind(rows, rings) {
   }
   return m;
 }
-export function handleField(rows) {
+export function handleField(rows, minRings = 2) {
   const groups = new Map();
   for (const v of parts(rows)) {
     if (v.w !== v.h || v.w % 2 === 0 || v.w < 5 || v.w > 9 || v.size < 4 * (v.w - 1)) continue;
@@ -222,14 +230,14 @@ export function handleField(rows) {
     groups.get(key).push(v);
   }
   const found = [...groups.values()]
-    .filter((a) => a.length > 1)
+    .filter((a) => a.length >= minRings)
     .map((a) => bind(rows, a))
     .filter(Boolean);
   return found.length === 1 ? found[0] : undefined;
 }
 export const pose = (m) => ({ a: m.actors, b: m.boxes, u: m.active, extra: [], r: m.boxes.map(() => 0) });
 const hit = (m, s) => m.goals.every((g) => s.b.some((p, i) => p === g.p && m.inks[i] === g.ink));
-const match = (h, k) =>
+export const match = (h, k) =>
   h.kind === 'push'
     ? h.k === -k
     : h.kind === 'draw'
@@ -237,7 +245,7 @@ const match = (h, k) =>
       : h.kind === 'slide'
         ? Math.abs(h.k) !== Math.abs(k)
         : false;
-const turned = (m, k, d) => {
+export const turned = (m, k, d) => {
   for (let i = 0; i < d; i++) k = Math.abs(k) === m.n ? k * m.w : -k / m.w;
   return k;
 };
@@ -254,7 +262,7 @@ function revise(m, p, i, r, extra) {
   if (merge(m.grips, extra).some((g) => g.i === i && g.k === k && g.kind === kind)) return extra;
   return merge(extra, [{ i, k, kind }]).sort((a, b) => a.i - b.i || a.k - b.k);
 }
-const handles = (m, s) => {
+export const handles = (m, s) => {
   if (!m.turns.size && !s.extra.length) return m.grips;
   const cache = (m.cache ??= new WeakMap());
   if (cache.has(s.r)) return cache.get(s.r);
@@ -303,7 +311,9 @@ export function motion(m, s, d) {
   if (!m.walk.has(t) || b.includes(t) || b.some((v, j) => j !== at && v === q)) return;
   const load = b.slice();
   load[at] = t;
-  const unit = a.map((x) => (grips.some((g) => g.i === at && b[at] + g.k === x) ? x + k : x));
+  const unit = a.map((x) =>
+    grips.some((g) => g.i === at && b[at] + g.k === x && (!m.aligned || match(g, k))) ? x + k : x,
+  );
   if (!unit.every((x) => m.walk.has(x) && !load.includes(x)) || new Set(unit).size !== a.length) return;
   if (grips.some((g) => load.includes(load[g.i] + g.k))) return;
   return { a: unit, b: load, u, r, extra };
@@ -475,7 +485,7 @@ function cooperate(m, start) {
   };
 }
 const footprint = (s) => String.fromCharCode(...s.b, ...s.r, ...s.extra.flatMap(armKey));
-function* translate(m, s) {
+export function* translate(m, s) {
   const switched = motion(m, s, 5);
   if (switched) yield { v: switched, d: 5 };
   const arms = handles(m, s);
@@ -502,7 +512,7 @@ function* translate(m, s) {
     }
   }
 }
-function walk(m, s, u, end) {
+export function walk(m, s, u, end) {
   const a = s.a.slice(),
     p = a[u],
     reached = new Map([[p, 0]]),
@@ -525,13 +535,14 @@ function walk(m, s, u, end) {
       const q = x + m.deltas[d - 1];
       if (reached.has(q) || !m.walk.has(q) || a.includes(q) || s.b.includes(q)) continue;
       if (t && motion(m, t, d)?.b !== s.b) continue;
+      if (m.valid && !m.valid(at(x), at(q))) continue;
       reached.set(q, d);
     }
   }
 }
 // Turn a projected load translation into a verified sequence of walks,
 // selections and a joint motion. Keep only the best approach per load pose.
-function assemble(m, s, x) {
+export function assemble(m, s, x) {
   if (x.d === 5) return [{ to: x.v, d: 5 }];
   let t = s;
   const path = [],
@@ -542,7 +553,7 @@ function assemble(m, s, x) {
       const u = ready.includes(t.u) ? t.u : ready[0];
       const active = { ...t, u };
       const next = motion(m, active, x.d);
-      if (next && next.b[x.i] === x.v.b[x.i]) {
+      if (next && next.b[x.i] === x.v.b[x.i] && (!m.valid || m.valid(active, next))) {
         if (u !== t.u) path.push({ to: active, select: u });
         path.push({ to: next, d: x.d });
         return path;

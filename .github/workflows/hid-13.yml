@@ -1,4 +1,4 @@
-name: HID-13 · 04 · revise assignments, coupled grips and hidden destinations
+name: HID-13 · 05 · simultaneous transfers and shared controls
 on:
   push:
     branches: [feat/gsa-world-models]
