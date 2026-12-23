@@ -7,7 +7,23 @@ import { scene } from '../../../../../src/gsa/effect-laws.mjs';
 import { fromCalibration } from '../../../../../src/gsa/rival-effects.mjs';
 import { context, forecast } from '../../../../../src/gsa/goal-views.mjs';
 import { selectViews } from '../../../../../src/gsa/finish-models.mjs';
-import { arms, choose, evaluate, revise, newStart } from '../../../../../src/gsa/finish-policy.mjs';
+import {
+  arms as originalArms,
+  choose,
+  evaluate,
+  revise,
+  newStart,
+} from '../../../../../src/gsa/finish-policy.mjs';
+import { ProgramPolicy } from '../../../../../src/gsa/program-transfer.mjs';
+import { GoalController } from '../../../../../src/gsa/goal-controller.mjs';
+const joint = process.argv.includes('--joint-plans');
+const plans = joint || process.argv.includes('--plans');
+const library = plans ? unpack('AN608').records : null;
+const arms = joint
+  ? ['mechanical', 'novelGraph', 'hybrid']
+  : plans
+    ? ['amplitude', 'momentum', 'static', 'noDispute', 'endOnly', 'free', 'adaptive']
+    : originalArms;
 const shard = Number(process.argv.find((a) => a.startsWith('--part='))?.slice(7));
 assert.ok([0, 1, 2].includes(shard));
 const fresh = process.argv.includes('--fresh');
@@ -35,11 +51,28 @@ for (const [idx, g] of unpack('AN505').entries()) {
     i,
     volume: initial.predict(origin, i, s.root, [])?.best.size ?? 0,
   }));
-  const first = solved || !fresh ? old[2] : newStart(entries, old);
+  const previous = newStart(entries, old);
+  const alternative = entries.filter((t) => t.i !== old[2] && t.i !== previous);
+  const next = plans && alternative.length ? newStart(alternative, old) : previous;
+  const unseen = entries.filter((t) => ![old[2], next].includes(t.i));
+  const first = joint
+    ? fresh
+      ? unseen.length
+        ? newStart(unseen, old)
+        : previous
+      : old[2]
+    : solved || !fresh
+      ? old[2]
+      : next;
+  if (plans) {
+    assert.equal(library[idx].code, code);
+    assert.equal(library[idx].fold, fold);
+    assert.ok(library[idx].programs.every((p) => p.fold !== fold));
+  }
   const branches = {},
     consistent = new Map();
   for (const arm of arms) {
-    if (solved) {
+    if (solved && !joint) {
       branches[arm] = base.branches.protected;
       continue;
     }
@@ -47,6 +80,11 @@ for (const [idx, g] of unpack('AN505').entries()) {
       path = [],
       misses = new Map(),
       model = fromCalibration(blocks);
+    const planner = joint
+      ? new GoalController(history, blocks[0], library[idx].programs, arm)
+      : plans
+        ? new ProgramPolicy(library[idx].programs, arm)
+        : null;
     let b = s.b,
       driver;
     for (let t = 0; t < 8; t++) {
@@ -56,7 +94,8 @@ for (const [idx, g] of unpack('AN505').entries()) {
       if (!legal.length) break;
       const options = legal.map((i) => model.predict(now, i, state, path));
       let i = first,
-        decision;
+        decision,
+        program;
       if (t) {
         const ctx = context(origin, now, path);
         const menu = options.map((q, k) =>
@@ -64,8 +103,13 @@ for (const [idx, g] of unpack('AN505').entries()) {
         );
         const scored = evaluate(menu, trees, misses);
         const used = events.filter((e) => e.state === state).map((e) => e.i);
-        decision = choose(scored, arm, t, used);
+        decision = choose(scored, plans ? 'amplitude' : arm, t, used);
         i = decision.row.i;
+        if (plans) {
+          program = planner.decide(path, state, legal, scored, i, events);
+          i = program.i;
+          decision = { ...decision, row: scored.find((t) => t.i === i) };
+        }
       }
       const cmd = commands[i];
       assert.ok(legal.includes(i));
@@ -81,17 +125,20 @@ for (const [idx, g] of unpack('AN505').entries()) {
       const key = [...path, i].join('/');
       if (consistent.has(key)) assert.equal(after, consistent.get(key));
       consistent.set(key, after);
-      const evidence = decision && {
-        target: decision.target,
-        options: decision.options,
-        gap: decision.gap,
-        p: decision.row.p,
-        fixed: decision.row.fixed,
-        spread: decision.row.spread,
-      };
+      const evidence = plans
+        ? program
+        : decision && {
+            target: decision.target,
+            options: decision.options,
+            gap: decision.gap,
+            p: decision.row.p,
+            fixed: decision.row.fixed,
+            spread: decision.row.spread,
+          };
       events.push({ state, i, after, pass, evidence, status: [b.level, b.levelsCompleted, b.state] });
       if (!valid || pass) break;
-      if (decision) revise(misses, decision.row);
+      if (plans) planner.observe(now, scene(b.frame), events.at(-1), events);
+      if (decision && (!plans || arm !== 'static')) revise(misses, decision.row);
       if (t) model.train(now, i, scene(b.frame), state, path, options[legal.indexOf(i)]);
       path.push(i);
     }
@@ -99,7 +146,18 @@ for (const [idx, g] of unpack('AN505').entries()) {
   }
   data.push({ code, split, fold, first, old, solved, branches });
 }
-const id = (fresh ? 'AN598-' : 'AN597-') + shard;
+const id =
+  (joint
+    ? fresh
+      ? 'AN612-new-'
+      : 'AN612-fixed-'
+    : plans
+      ? fresh
+        ? 'AN611-'
+        : 'AN610-'
+      : fresh
+        ? 'AN598-'
+        : 'AN597-') + shard;
 publish(id + '.json', { digest: store(id, data), games: data.length });
 console.log(
   id,
