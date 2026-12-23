@@ -37,7 +37,34 @@ export function anticipate(p, options, history, tick) {
   if (silent.length >= 2) return { kind: 'silent', delta: [] };
   return null;
 }
-export function selectPoint(frame, history, library, model, tick, arm = 'joint') {
+// Optional experimental recovery. Pool reflected controls of identical size
+// to avoid using the half-pixel rounding of the descriptor as a tie-break.
+export function pairedScores(pool, frame, model, mirror = true) {
+  const votes = pool.map((p) => estimate(p.shape, model));
+  const w = frame[0].length,
+    h = frame.length;
+  return pool.map((p, i) => {
+    const twin = mirror
+      ? pool.findIndex(
+          (q, j) =>
+            j !== i &&
+            q.width === p.width &&
+            q.height === p.height &&
+            ((q.point.y === p.point.y && Math.abs(q.point.x + p.point.x - (w - 1)) <= 1) ||
+              (q.point.x === p.point.x && Math.abs(q.point.y + p.point.y - (h - 1)) <= 1)),
+        )
+      : -1;
+    const t = votes[i],
+      other = votes[twin];
+    return {
+      p,
+      estimate: other
+        ? { active: (t.active + other.active) / 2, from: [...new Set(t.from.concat(other.from))] }
+        : t,
+    };
+  });
+}
+export function selectPoint(frame, history, library, model, tick, arm = 'joint', paired = false) {
   const options = anchors(frame, history);
   const ordinary = nominate(options, history, library, 'analogy');
   if (!ordinary) return null;
@@ -45,17 +72,25 @@ export function selectPoint(frame, history, library, model, tick, arm = 'joint')
     last = played.at(-1);
   const compress = !['real', 'localReal'].includes(arm);
   const repair = arm !== 'compress';
-  const local = ['local', 'localReal'].includes(arm);
+  const local = ['local', 'localReal', 'edge', 'untrained'].includes(arm);
   let decision = ordinary;
   if (repair && last?.why === 'probe' && last.distal && arm !== 'once') {
     const repeat = options.find((p) => same(last.point, p.point) && like(p, last));
     if (repeat) decision = { p: repeat, from: last.from, why: 'probe' };
   }
   // Do not abandon an observed productive route after a single late miss.
-  if (repair && played.length && played.every((e) => !e.delta.length)) {
+  const early =
+    paired && arm !== 'late' && tick.length && !history.length && !anticipate(ordinary.p, options, [], tick);
+  if (repair && (early || (played.length && played.every((e) => !e.delta.length)))) {
     const pool = options.filter((q) => !history.some((e) => same(q.point, e.point)));
     if (pool.length) {
-      const ordered = pool.map((p) => ({ p, estimate: local ? null : estimate(p.shape, model) }));
+      const ordered = local
+        ? pool.map((p) => ({ p, estimate: null }))
+        : pairedScores(pool, frame, model, paired && arm !== 'separate');
+      if (arm === 'edge')
+        ordered.sort(
+          (a, b) => Math.min(a.p.shape[14], a.p.shape[15]) - Math.min(b.p.shape[14], b.p.shape[15]),
+        );
       if (!local)
         ordered.sort((a, b) => (arm === 'reverse' ? -1 : 1) * (b.estimate.active - a.estimate.active));
       const best = ordered[0];
@@ -75,3 +110,4 @@ export function selectPoint(frame, history, library, model, tick, arm = 'joint')
 export function outcome(p, delta, tick) {
   return { distal: delta.length > tick.length && !near(p, delta) };
 }
+export const pairedPoint = (...args) => selectPoint(...args, true);
