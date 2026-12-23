@@ -16,7 +16,12 @@ const ref = prior
   ? JSON.parse(prior).games.map((g) => ({ code: g.code, ...g.runs.full }))
   : JSON.parse(gunzipSync(readFileSync(join(here, 'AN741.json.gz')))).games;
 const games = read('AN741-panel.json').map(({ code, levels, budgets, fold }) => {
-  const { source, receipt: r, sha256 } = JSON.parse(gunzipSync(readFileSync(join(root, code + '.json.gz'))));
+  const {
+    source,
+    configuration,
+    receipt: r,
+    sha256,
+  } = JSON.parse(gunzipSync(readFileSync(join(root, code + '.json.gz'))));
   assert.equal(hash(r), sha256);
   const s = r.summary,
     won = s.levels,
@@ -53,6 +58,7 @@ const games = read('AN741-panel.json').map(({ code, levels, budgets, fold }) => 
     steps,
     hash: digest,
     source,
+    configuration,
     opening: r.opening,
     state: r.state,
     reason: s.reason,
@@ -64,6 +70,7 @@ const games = read('AN741-panel.json').map(({ code, levels, budgets, fold }) => 
 });
 assert.equal(games.length, 138);
 assert.equal(new Set(games.map((g) => g.source)).size, 1);
+assert.equal(new Set(games.map((g) => JSON.stringify(g.configuration))).size, 1);
 assert.equal(ref.length, prior ? 137 : 138);
 const sum = (f) => games.reduce((a, b) => a + Number(f(b)), 0);
 const codes = (f) => games.filter(f).map((g) => g.code);

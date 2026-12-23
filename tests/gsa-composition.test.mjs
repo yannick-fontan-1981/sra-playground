@@ -107,3 +107,32 @@ test('Anticipate a dead end even when it looks safer on the first step', () => {
   assert.equal(refuge(s, 1).routes[0].i, 3);
   assert.equal(refuge(s, 3).routes[0].i, 4);
 });
+import { layerProgram } from '../src/gsa/layer-model.mjs';
+import { phaseRoute } from '../src/gsa/phase-model.mjs';
+test('Independently phased markings can determine a missing image jointly', () => {
+  const card = (a, b) => [range(6).map((x) => (x === a ? 11 : 0)), range(6).map((x) => (x === b ? 7 : 0))];
+  const prefix = range(5).map((j) => card(j % 4, j % 3));
+  const options = [card(1, 1), card(0, 2), card(1, 2)];
+  assert.equal(layerProgram([...prefix, null], 5, options, 0).choice, 2);
+  assert.equal(layerProgram([...prefix, null], 5, [...options, options[2]], 0), undefined);
+});
+test('Preimages are compared at real control cost, including changing the active layer', () => {
+  const commands = (i) => [
+    { delta: [1, 1], name: 'together' },
+    { delta: [0, 0], select: 1 - i, name: 'change' },
+    { delta: i === 0 ? [1, 0] : [0, 1], name: 'shift' },
+  ];
+  const result = phaseRoute(
+    [5, 7],
+    [
+      [0, 3],
+      [1, 2],
+    ],
+    0,
+    commands,
+    4,
+  );
+  assert.equal(result.cost, 3);
+  assert.deepEqual(result.path.at(-1).state.q, [1, 2]);
+  assert.equal(phaseRoute([5, 7], [[1, 2]], 0, commands, 2).status, 'budget');
+});

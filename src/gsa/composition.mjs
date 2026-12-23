@@ -4,7 +4,17 @@ import { observedCommandKey } from '../sic/observed-command-frontier.ts';
 import { Lines } from './insertion-model.mjs';
 import { Capture } from './capture-model.mjs';
 import { Refuge } from './refuge-model.mjs';
-const registry = { refuge: Refuge, capture: Capture, lines: Lines };
+import { Layers } from './layer-model.mjs';
+import { Phase } from './phase-model.mjs';
+import { ViewSearch } from './view-model.mjs';
+const registry = {
+  view: ViewSearch,
+  phase: Phase,
+  layers: Layers,
+  refuge: Refuge,
+  capture: Capture,
+  lines: Lines,
+};
 export function compose(pilot, control = 'all') {
   const skills = Object.entries(registry)
     .filter(([id]) => control !== 'off' && !control.split(',').includes('-' + id))
