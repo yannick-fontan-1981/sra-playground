@@ -15,6 +15,13 @@ const cell = (k: string) => {
   const [x, y] = k.split(',').map(Number);
   return x! + 64 * y!;
 };
+// A load on a control can lose its corners. Compare its actual central
+// row and column to observed cargo instead of assuming it vanished.
+const cross = (pixels: readonly number[]) => {
+  const n = Math.sqrt(pixels.length),
+    mid = n >> 1;
+  return pixels.filter((_, i) => i % n === mid || Math.floor(i / n) === mid).join();
+};
 const coords = (p: number) => [p % 64, p >> 6].join();
 const sort = (xs: number[]) => xs.sort((a, b) => a - b);
 const key = (s: RelayState) => [s.actors, s.loads, s.reflectors, s.supports].join('/');
@@ -70,6 +77,22 @@ function world({ scene, shape }: Field) {
   model.arms = arms;
   sort(state.loads);
   return { model, state };
+}
+
+// Repeated control markers matching a closed gate suggest a conjunction.
+// This hypothesis competes with the single-control model only if it
+// supplies a complete continuation, including selections.
+export function obligations(m: RelayModel, f: Field) {
+  const required = new Set<number>();
+  const gates = m.gates.map((g) => {
+    const gate = f.scene.tiles.get(coords(g.cell))?.gate;
+    if (!gate || gate.open) return g;
+    const cells = f.scene.plates.filter((p) => f.scene.tiles.get(p)?.plateAccent === gate.accent).map(cell);
+    if (cells.length < 2) return g;
+    cells.forEach((p) => required.add(p));
+    return { ...g, opensWhen: (s: RelayState) => cells.every((p) => occupied(s, p)) };
+  });
+  return { required: [...required], gates };
 }
 
 function maps(m: RelayModel, start: RelayState) {
@@ -253,7 +276,79 @@ export class AxisMemory {
     return moves;
   }
 }
+const price = (path: RelayStep[], active: number) =>
+  path.reduce((sum, t, i) => sum + 1 + Number(t.actor !== (path[i - 1]?.actor ?? active)), 0);
+
+export function interactionRoute(
+  m: RelayModel,
+  start: RelayState,
+  active: number,
+  budget: number,
+  blocked: Set<string>,
+  required: number[],
+) {
+  if (!required.length || start.loads.length < required.length || start.actors.length !== m.goals.length)
+    return;
+  const reached = (s: RelayState) => required.every((p) => s.loads.includes(p));
+  type Node = { pose: RelayState; actor: number };
+  const setup = bestFirst<Node, RelayStep>(
+    { pose: start, actor: active },
+    (x) => key(x.pose) + ':' + x.actor,
+    ({ pose }) =>
+      required.reduce((sum, p) => sum + Math.min(20, ...pose.loads.map((x) => distance(p, x))) * 5, 0),
+    (x) => reached(x.pose),
+    ({ pose, actor }) =>
+      relaySingleSteps({ ...m, trigger: '' }, pose).flatMap((step) => {
+        if (
+          blocked.has(edge(pose, step.actor, step.action)) ||
+          step.after.loads.length < required.length ||
+          required.some((p) => pose.loads.includes(p) && !step.after.loads.includes(p))
+        )
+          return [];
+        return [
+          { pose: { pose: step.after, actor: step.actor }, step, price: 1 + Number(actor !== step.actor) },
+        ];
+      }),
+    budget,
+    6000,
+  );
+  if (!setup) return;
+  const end = setup.at(-1);
+  // One explanatory model is that cargo seated on its mark stays in
+  // place. A displaced weight or a closed gate will revoke this suffix.
+  // Include a test of one continuous shove through a peer and a queue of
+  // free loads. This is a local hypothesis, never a learned strength.
+  const seated = end?.after ?? start;
+  let train = 0;
+  for (const p of seated.loads)
+    for (const axis of relayAxes) {
+      let length = 0;
+      for (let q = p; seated.loads.includes(q) && !required.includes(q); q += axis) length++;
+      train = Math.max(train, length);
+    }
+  const finish = plan(
+    {
+      ...m,
+      heldLoadControls: required,
+      capacity: m.capacity.map((n) => Math.max(n, train + 1)),
+      trigger: '',
+    },
+    end?.after ?? start,
+    end?.actor ?? active,
+    budget - price(setup, active),
+    blocked,
+    undefined,
+    12000,
+  );
+  if (finish) return [...setup, ...finish];
+}
+
 export class Team {
+  private cargo = new Set<string>();
+  private motion = new Map<string, number>();
+  private agenda?: ReturnType<typeof obligations>;
+  private pursuing = false;
+  private measured = new Set<number>();
   private axes = new AxisMemory();
   private stamp?: string;
   private role(f: Field, i: number, o: Board['o']) {
@@ -275,6 +370,10 @@ export class Team {
   private tested = new Set<number>();
   boundary() {
     this.stamp = undefined;
+    this.agenda = undefined;
+    this.pursuing = false;
+    this.measured.clear();
+    this.cargo.clear();
     this.pattern = undefined;
     this.field = undefined;
     this.initial = undefined;
@@ -283,6 +382,42 @@ export class Team {
     this.blocked.clear();
     this.tested.clear();
   }
+  // After an isolated directional check, revisit the goals from this
+  // observation. Do not take over the exploratory policy for a partial path.
+  resume(b: Board, field: Field, axisByAction: ReadonlyMap<string, readonly number[]>) {
+    this.boundary();
+    const initial = world(field);
+    if (!initial || initial.state.actors.length !== initial.model.goals.length) return;
+    const { model, state } = initial;
+    const who = field.scene.actors.indexOf(field.scene.active);
+    if (who < 0) return;
+    const moves = model.controls[who]!;
+    for (const [action, axis] of axisByAction) {
+      const a = moves.find((t) => t.action === action);
+      const d = moves.find((t) => t.axis === axis[0]! + 64 * axis[1]!);
+      if (a && d) [a.action, d.action] = [d.action, a.action];
+    }
+    const route = plan(model, state, who, b.left, this.blocked, undefined, 6000);
+    if (!route?.length || route[0]!.actor !== who) return;
+    this.initial = initial;
+    this.field = field;
+    this.stamp = b.o.observation_ref;
+    this.path = route;
+    this.measured.add(who);
+    return true;
+  }
+
+  continueRoute(b: Board) {
+    if (
+      !this.path.length ||
+      this.stamp !== b.o.observation_ref ||
+      price(this.path, this.field!.scene.actors.indexOf(this.field!.scene.active)) > b.left
+    )
+      return;
+    const p = this.predict(b);
+    if (p?.induction) return { ...p, rule: 'control-route' };
+  }
+
   predict(b: Board): Prediction | undefined {
     if (this.stop || ![1, 2, 3, 4, 5, 6].every((n) => b.o.available_action_refs.includes('ACTION' + n)))
       return;
@@ -294,6 +429,13 @@ export class Team {
         this.initial.model.controls = this.field.scene.actors.map((_, i) =>
           this.axes.bind(this.role(this.field!, i, b.o)),
         );
+      if (this.field && this.initial) {
+        const agenda = obligations(this.initial.model, this.field);
+        if (agenda.required.length) {
+          this.agenda = agenda;
+          for (const t of this.field.scene.tiles.values()) if (t.object) this.cargo.add(cross(t.pixels));
+        }
+      }
       this.sites = this.initial ? spans(this.initial.model, this.initial.state) : [];
       this.pattern = [...(this.field?.scene.tiles.values() ?? [])].find((t) => t.mirror)?.pixels;
     }
@@ -351,6 +493,19 @@ export class Team {
           },
         };
       }
+    }
+    if (!this.path.length && this.agenda) {
+      const { gates, required } = this.agenda;
+      // Extrapolate measured cargo reach to nearby peers until contradicted.
+      const jointMotion = s.actors.map((_, i) => {
+        const pieceReach = this.motion.get(this.role(f, i, b.o));
+        return m.jointMotion?.[i] ?? (pieceReach ? { pieceReach, peerReach: pieceReach } : undefined);
+      });
+      const route = interactionRoute({ ...m, gates, jointMotion }, s, who, b.left, this.blocked, required);
+      if (route?.length) {
+        this.path = route;
+        this.pursuing = true;
+      } else this.agenda = undefined;
     }
     if (!this.path.length) {
       const plates = f.scene.plates.map(cell);
@@ -520,10 +675,39 @@ export class Team {
         : !same(after.loads, s.loads) || !same(after.reflectors, s.reflectors)
           ? 'team-push'
           : 'team-move';
+    const terminal = this.path.at(-1)!.after;
+    const full = m.goals.every((p) => terminal.actors.includes(p));
+    const horizon = price(this.path, who);
+    const forecast = full && horizon <= b.left && m.goals.length === s.actors.length;
+    const required = this.pursuing ? this.agenda!.required : [];
     return {
+      ...(forecast
+        ? {
+            induction: {
+              intent: {
+                actor: f.scene.actors[actor]!.ink,
+                measured: this.measured.has(actor),
+                role: select
+                  ? 'select'
+                  : required.some((p) => !s.loads.includes(p))
+                    ? 'seat-load'
+                    : 'reach-goals',
+                goals: m.goals,
+                required,
+                arrival: terminal.actors,
+                horizon,
+                win: horizon === 1,
+                expected: after.actors,
+                loads: after.loads,
+                route: this.path.map((t) => [t.actor, t.action]),
+                active: who,
+              },
+            },
+          }
+        : {}),
       rule,
       command: select ? aim(f, s.actors[actor]!) : { action_ref: step.action, data: {} },
-      cost: this.path.length + Number(select),
+      cost: forecast ? horizon : this.path.length + Number(select),
       support: 16,
       operations: ['C01', 'S03', 'R03', 'R02', 'F02'],
       test: (next) => {
@@ -566,6 +750,17 @@ export class Team {
           m.gates.some((g) => !g.closedWhenPressed && read.scene.tiles.get(coords(g.cell))?.gate?.open)
         )
           objects.push(m.plate);
+        for (const p of required) {
+          const tile = read.scene.tiles.get(coords(p));
+          if (
+            !objects.includes(p) &&
+            tile &&
+            !tile.plate &&
+            this.cargo.has(cross(tile.pixels)) &&
+            !actual.includes(p)
+          )
+            objects.push(p);
+        }
         sort(objects);
         for (const p of f.scene.plates.map(cell))
           if (actual.includes(p) || objects.includes(p)) this.tested.add(p);
@@ -584,7 +779,16 @@ export class Team {
             )
               m.floor.add(p);
           }
+        const gatesMatch =
+          !this.pursuing ||
+          this.agenda!.gates.every((g) => {
+            if (!g.opensWhen || actual.includes(g.cell)) return true;
+            return read.scene.tiles.get(coords(g.cell))?.gate?.open === g.opensWhen(after);
+          });
+        // A true level transition was already credited by Autonomous.
         const ok =
+          gatesMatch &&
+          !(forecast && horizon === 1) &&
           same(actual, after.actors) &&
           actors.indexOf(read.scene.active) === actor &&
           same(objects, after.loads) &&
@@ -592,6 +796,12 @@ export class Team {
         this.field = read;
         if (ok) {
           initial.state = after;
+          if (
+            !select &&
+            relayAxes.includes(actual[actor]! - s.actors[actor]!) &&
+            actual.every((p, i) => i === actor || p === s.actors[i])
+          )
+            this.measured.add(actor);
           if (!select) {
             const d = actual[actor]! - s.actors[actor]!;
             if (
@@ -619,6 +829,10 @@ export class Team {
           }
         } else {
           this.path = [];
+          if (this.pursuing) {
+            this.pursuing = false;
+            this.agenda = undefined;
+          }
           if (select || !same(after.actors, actual)) {
             this.blocked.add(edge(s, actor, step.action));
             if (!select && same(actual, s.actors) && step.action !== m.trigger) {
@@ -707,6 +921,7 @@ export class Team {
                 );
                 const group = [...(m.jointMotion ?? [])];
                 m.jointMotion = group;
+                this.motion.set(this.role(f, actor, b.o), radius);
                 group[actor] = { pieceReach: radius, peerReach: 0 };
                 m.trialSupport = true;
               }

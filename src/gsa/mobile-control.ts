@@ -1,3 +1,4 @@
+import { Team } from './team.ts';
 import { readActorField } from '../sic/observed-actor-composition.ts';
 import type { Board, Prediction } from './autonomous.ts';
 import type { NativeCommand } from '../logos-engine/v6-native-types.ts';
@@ -70,9 +71,10 @@ function free(f: Field, cell: Cell) {
 }
 type Trial = {old:number;selected:number;field:Field;ref:string};
 
-// State is local to one level. A confirmed mapping licenses a short
-// continuation, never an unobserved suffix or a victory prediction.
+// State is local to one level. Look for a complete plan after a successful
+// intervention. Otherwise keep the short, observed continuation.
 export class MobileControl {
+  private pursuit = new Team();
   private trial?: Trial;
   private follow?: {field:Field;ref:string;left:number};
   private tested=new Set<number>();
@@ -121,6 +123,12 @@ export class MobileControl {
 
   propose(b: Board): Prediction | undefined {
     if(!canSelect(b) || b.left<1) return;
+    if(this.follow?.ref===b.o.observation_ref && this.follow.left===3){
+      const f=this.follow.field;
+      this.pursuit.resume(b,f,this.measured.get(f.scene.active.ink)!);
+    }
+    const step=this.pursuit.continueRoute(b);
+    if(step) return step;
     const ref=b.o.observation_ref;
     const trial=this.trial?.ref===ref ? this.trial : undefined;
     const follow=this.follow?.ref===ref ? this.follow : undefined;

@@ -86,7 +86,7 @@ async function decide() {
   const {solo}=await import('../../docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs');
   const receive=async()=>(await once(process,'message'))[0];
   const {board,budgets}=await receive();
-  const methods={},feedback={},events=[],principles=[],controls=[];
+  const methods={},feedback={},events=[],principles=[],controls=[],intents=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
   const audit=process.env.HID_IMPACT && await impactProbe(process.env.HID_IMPACT);
@@ -115,6 +115,7 @@ async function decide() {
   globalThis.i2Record=(kind,v)=>{
     if (kind==='pilot') {
       inc(methods,v.strategy);
+      if(v.induction?.intent) intents.push({ticket:v.ticket,...v.induction.intent});
       if(v.control || v.strategy.startsWith('control-'))
         controls.push({ticket:v.ticket,rule:v.strategy,forecast:v.control});
       if (/^(subgoal-|probe-(focus|motion)$)/.test(v.strategy)) {
@@ -126,6 +127,7 @@ async function decide() {
     }
     if (kind==='result') {
       inc(feedback,v.outcome);
+      if(intents.at(-1)?.ticket===v.ticket) intents.at(-1).outcome=v.outcome;
       if(controls.at(-1)?.ticket===v.ticket) controls.at(-1).outcome=v.outcome;
       if (principles.at(-1)?.ticket===v.ticket) principles.at(-1).outcome=v.outcome;
     }
@@ -137,7 +139,7 @@ async function decide() {
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
-  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,impact:audit?.(),
+  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,impact:audit?.(),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   process.disconnect();
 }

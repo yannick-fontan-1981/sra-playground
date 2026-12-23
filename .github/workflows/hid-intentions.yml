@@ -1,0 +1,117 @@
+name: HID interaction planning · SS then paired catalogue
+on:
+  push:
+    branches: [feat/gsa-world-models]
+    paths: ['.github/workflows/hid-intentions.yml']
+permissions:
+  contents: read
+jobs:
+  ss_first:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [ss-0, ss-1, ss-2, ss-3, ss-4, ss-5, ss-6, ss-7, ss-8, ss-9]
+    env:
+      PILOT_SHA: ${{ github.sha }}
+      BATCH: ${{ matrix.batch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /scripts/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /experiments/
+            /reference/v6/
+            /reference/v7/
+            /public/python/
+            /docs/architecture/
+            /docs/diagnostics/gsr/controls.json
+            /docs/diagnostics/gsr-algebra/cooperation/exhaustivite/
+            /docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs
+            /docs/diagnostics/gsr-algebra/cooperation/integration/I9-training.json
+            /docs/diagnostics/gsr-algebra/cooperation/integration/catalog.json
+            /docs/diagnostics/gsr-algebra/cooperation/integration/I1-native.json.gz
+            /docs/diagnostics/gsr-algebra/cooperation/integration/i3*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/prepare-python.mjs
+          node scripts/hid/transfer-run.mjs "$BATCH" receipts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intentions-${{ matrix.batch }}
+          path: receipts/
+          if-no-files-found: error
+          retention-days: 30
+  play:
+    needs: ss_first
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+        pilot:
+          - { name: before, sha: '621098d34093a5dcd9d8df68b8ee4262119c23cc' }
+          - { name: after, sha: '${{ github.sha }}' }
+    env:
+      PILOT_SHA: ${{ matrix.pilot.sha }}
+      BATCH: ${{ matrix.batch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts/hid
+      - uses: actions/checkout@v4
+        with:
+          path: tree
+          ref: ${{ matrix.pilot.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /scripts/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /experiments/
+            /reference/v6/
+            /reference/v7/
+            /public/python/
+            /docs/architecture/
+            /docs/diagnostics/gsr/controls.json
+            /docs/diagnostics/gsr-algebra/cooperation/exhaustivite/
+            /docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs
+            /docs/diagnostics/gsr-algebra/cooperation/integration/I9-training.json
+            /docs/diagnostics/gsr-algebra/cooperation/integration/catalog.json
+            /docs/diagnostics/gsr-algebra/cooperation/integration/I1-native.json.gz
+            /docs/diagnostics/gsr-algebra/cooperation/integration/i3*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - working-directory: tree
+        run: |
+          mkdir -p scripts/hid
+          cp ../harness/scripts/hid/{native,transfer-run}.mjs scripts/hid/
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/prepare-python.mjs
+          node scripts/hid/transfer-run.mjs "$BATCH" receipts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intentions-${{ matrix.pilot.name }}-${{ matrix.batch }}
+          path: tree/receipts/
+          if-no-files-found: error
+          retention-days: 30
