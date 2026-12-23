@@ -1,0 +1,148 @@
+// HID-07. Only the parent process knows the identity of the native environment.
+// One fresh autonomous process per game. No action trace enters the pilot.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { fork, execFileSync } from 'node:child_process';
+import { gunzipSync } from 'node:zlib';
+import { once } from 'node:events';
+import { registerHooks } from 'node:module';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const lab='docs/diagnostics/gsr-algebra/cooperation/integration/';
+const hash=x=>createHash('sha256').update(typeof x==='string'?x:JSON.stringify(x)).digest('hex');
+const read=path=>JSON.parse(readFileSync(path,'utf8'));
+const file=fileURLToPath(import.meta.url);
+const batches=24;
+
+async function decide() {
+  const modules=new Set();
+  registerHooks({load(url,context,next) {
+    if (/v6-native-runtime|[sg][is][ca]-action-loop|\/scripts\/hid|\/games\/|oracle|\/runtime\/|\/replay|an228c-native/i.test(url))
+      throw Error('Unexpected dependency '+url);
+    if (url.includes('/src/')) modules.add(url.split('/src/').at(-1));
+    return next(url,context);
+  }});
+  const {solo}=await import('../../docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs');
+  const receive=async()=>(await once(process,'message'))[0];
+  const {board,budgets}=await receive();
+  const methods={},feedback={},events=[];
+  const inc=(map,k)=>map[k]=(map[k]??0)+1;
+  globalThis.i1Level=()=>{};
+  globalThis.i1Effect=()=>{};
+  globalThis.i2Record=(kind,v)=>{
+    if (kind==='pilot') {
+      inc(methods,v.strategy);
+      if (v.landing) events.push({ticket:v.ticket,cost:v.cost,models:v.landing.models,
+        revisions:v.landing.revisions,credit:v.landing.credit,expected:v.landing.expected});
+    }
+    if (kind==='result') inc(feedback,v.outcome);
+  };
+  const summary=await solo('anonymous',board,async request=>{
+    process.send({kind:'act',request});
+    return receive();
+  },budgets.length,budgets.map(actions=>({actions})),250);
+  assert.equal(summary.mode,'gsa-only');
+  assert.equal(summary.authority,0);
+  assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
+  process.send({kind:'result',summary,methods,feedback,events,
+    modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
+  process.disconnect();
+}
+
+function schedule() {
+  const historical=JSON.parse(gunzipSync(readFileSync(lab+'I1-native.json.gz'))).games;
+  const games=read(lab+'catalog.json').map(({code,levels,group})=>({
+    code,levels,group,weight:5000+historical.find(g=>g.code===code).meter.ms
+  }));
+  assert.equal(new Set(games.map(g=>g.code)).size,137);
+  assert.equal(games.reduce((s,g)=>s+g.levels,0),923);
+  const bins=Array.from({length:batches},()=>({weight:0,games:[]}));
+  for (const g of games.sort((a,b)=>b.weight-a.weight)){
+    assert(Number.isFinite(g.weight));
+    const bin=bins.reduce((a,b)=>a.weight<=b.weight?a:b);
+    bin.games.push(g);
+    bin.weight+=g.weight;
+  }
+  return bins;
+}
+
+const view=({frame,level,levelsCompleted,state,availableActionIds})=>
+  ({frame,level,levelsCompleted,state,availableActionIds});
+
+async function run(game,fold,budgets) {
+  const {dispatcher}=await import('./native.mjs');
+  const seed=parseInt(hash('I1/'+game.code).slice(0,8),16);
+  const engine=dispatcher(seed);
+  const started=Date.now();
+  let current=await engine.send({type:'load',code:game.code,level:1});
+  assert.equal(current.level,1);
+  assert.equal(current.levelsCompleted,0);
+  assert.equal(current.levelCount,game.levels);
+  const opening=hash(view(current)),steps=[];
+  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,I1_ARM:'active',GSA_FOLD:String(fold),
+    GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
+    GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
+  try {
+    const exit=once(child,'exit');
+    const inbox=[];
+    let notify;
+    child.on('message',msg=>{
+      if (msg.kind==='command-applied') {assert.equal(msg.sicAuthorized,false);return}
+      if (msg.kind==='level-started'||msg.kind==='level-finished') return;
+      inbox.push(msg);
+      notify?.();
+    });
+    child.send({board:view(current),budgets});
+    for (;;) {
+      if (!inbox.length) await Promise.race([new Promise(ok=>{notify=ok}),exit]);
+      assert(inbox.length,'Pilot exited without a receipt');
+      const msg=inbox.shift();
+      if (msg.kind==='result'){
+        assert.equal((await exit)[0],0);
+        assert.equal(msg.summary.actions,steps.length);
+        assert.equal(msg.summary.levels,current.levelsCompleted);
+        assert.equal(current.state==='WIN',current.levelsCompleted===game.levels);
+        return {...game,seed,fold,budgets,opening,started,ended:Date.now(),state:current.state,
+          steps,...msg};
+      }
+      assert.equal(msg.kind,'act');
+      const req=msg.request;
+      assert.equal(req.type,'action');
+      assert.equal(current.state,'NOT_FINISHED');
+      assert(current.availableActionIds.includes(req.actionId));
+      const before=current;
+      current=await engine.send(req);
+      steps.push({level:before.level,action:req.actionId,point:req.data,
+        changed:hash(before.frame)!==hash(current.frame),after:hash(view(current))});
+      child.send(view(current));
+    }
+  } finally {
+    if (child.connected) child.kill();
+    engine.close();
+  }
+}
+
+async function batch(key,out) {
+  const {PLAYGROUND_GAMES}=await import('../../src/games/playground-catalog.ts');
+  const {deliveryBudgets}=await import('../sic-active-receipts.mjs');
+  const bins=schedule();
+  const selected=bins[Number(key)]?.games??bins.flatMap(b=>b.games).filter(g=>g.code===key);
+  assert(selected.length);
+  const shape=({code,levels,group})=>[code,levels,group];
+  assert.deepEqual(bins.flatMap(b=>b.games).map(shape).sort(),PLAYGROUND_GAMES.map(shape).sort());
+  const folds=read(lab+'I9-training.json').index;
+  const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+  if(process.env.PILOT_SHA) assert.equal(source,process.env.PILOT_SHA);
+  mkdirSync(out,{recursive:true});
+  for(const g of selected){
+    const budgets=deliveryBudgets(g.code,g.levels).map(b=>b.actions);
+    assert(Number.isInteger(folds[g.code]));
+    const r=await run(g,folds[g.code],budgets);
+    const receipt={source,runner:process.env.GITHUB_SHA,batch:key,node:process.version,...r};
+    writeFileSync(out+'/'+g.code+'.json',JSON.stringify({receipt,sha256:hash(receipt)}));
+    console.log(g.code,r.summary.levels,r.summary.actions,r.summary.reason,r.events.length);
+  }
+}
+if (process.send) await decide();
+else await batch(process.argv[2],process.argv[3]);
