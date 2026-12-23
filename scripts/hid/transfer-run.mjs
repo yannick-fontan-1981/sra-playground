@@ -92,8 +92,10 @@ async function decide() {
     const {AssignmentLab}=await import('../../src/gsa/assignment-lab.mjs');
     const {GraspLab}=await import('../../src/gsa/grasp-lab.mjs');
     const {PassageLab}=await import('../../src/gsa/passage-lab.mjs');
+    const {JointLab}=await import('../../src/gsa/joint-lab.mjs');
+    const {SplitLab}=await import('../../src/gsa/split-lab.mjs');
     const mode=process.env.REVISION_CONTROL;
-    for(const Model of [ContactLab,PassageLab,GraspLab,AssignmentLab,ScheduleLab,ResourceLab]){
+    for(const Model of [ContactLab,SplitLab,JointLab,PassageLab,GraspLab,AssignmentLab,ScheduleLab,ResourceLab]){
       if(mode==='off')Model.prototype.propose=()=>undefined;
       else if(mode==='fresh')Model.prototype.fresh=true;
       else {assert.equal(mode,'fixed');Model.prototype.fixed=true}

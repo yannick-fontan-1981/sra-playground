@@ -1,3 +1,5 @@
+import { SplitLab } from './split-lab.mjs';
+import { JointLab } from './joint-lab.mjs';
 import { PassageLab } from './passage-lab.mjs';
 import { GraspLab } from './grasp-lab.mjs';
 import { AssignmentLab } from './assignment-lab.mjs';
@@ -94,6 +96,8 @@ export class Autonomous {
   private assignments = new AssignmentLab();
   private grasp = new GraspLab();
   private passage = new PassageLab();
+  private joint = new JointLab();
+  private split = new SplitLab();
   private contact = new ContactLab();
   private competition = new Competition();
   private strategy = new Strategy();
@@ -153,6 +157,8 @@ export class Autonomous {
     this.assignments.boundary();
     this.grasp.boundary();
     this.passage.boundary();
+    this.joint.boundary();
+    this.split.boundary();
     this.contact.boundary();
     this.competition.boundary();
     this.strategy.boundary();
@@ -221,6 +227,8 @@ export class Autonomous {
     offer(this.assignments.propose(b));
     offer(this.grasp.propose(b));
     offer(this.passage.propose(b));
+    offer(this.joint.propose(b));
+    offer(this.split.propose(b));
     offer(this.relations.propose(b));
     if (b.o.available_action_refs.includes('ACTION6')) {
       offer(this.conditional(b));

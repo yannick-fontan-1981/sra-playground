@@ -65,7 +65,7 @@ function contacts(m, p, unit, tiles, who) {
   }
   return result;
 }
-function bind(rows, rings) {
+function bind(rows, rings, allowSockets) {
   const n = rings[0].w,
     w = rows[0].length,
     dx = rings[0].x % n,
@@ -202,7 +202,7 @@ function bind(rows, rings) {
   if (m.actors.length > 4) return;
   for (const [i, p] of m.boxes.entries()) {
     const grips = contacts(m, p, m.inks[i], tiles, i);
-    if (!grips.length && !m.attachments.has(p)) return;
+    if (!allowSockets && !grips.length && !m.attachments.has(p)) return;
     if (
       m.attachments.has(p) &&
       m.actors.length > 1 &&
@@ -213,7 +213,7 @@ function bind(rows, rings) {
   }
   return m;
 }
-export function handleField(rows, minRings = 2) {
+export function handleField(rows, minRings = 2, allowSockets = false) {
   const groups = new Map();
   for (const v of parts(rows)) {
     if (v.w !== v.h || v.w % 2 === 0 || v.w < 5 || v.w > 9 || v.size < 4 * (v.w - 1)) continue;
@@ -231,7 +231,7 @@ export function handleField(rows, minRings = 2) {
   }
   const found = [...groups.values()]
     .filter((a) => a.length >= minRings)
-    .map((a) => bind(rows, a))
+    .map((a) => bind(rows, a, allowSockets))
     .filter(Boolean);
   return found.length === 1 ? found[0] : undefined;
 }
