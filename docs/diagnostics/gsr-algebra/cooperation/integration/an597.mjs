@@ -16,14 +16,17 @@ import {
 } from '../../../../../src/gsa/finish-policy.mjs';
 import { ProgramPolicy } from '../../../../../src/gsa/program-transfer.mjs';
 import { GoalController } from '../../../../../src/gsa/goal-controller.mjs';
-const joint = process.argv.includes('--joint-plans');
+const guarded = process.argv.includes('--guard-plans');
+const joint = guarded || process.argv.includes('--joint-plans');
 const plans = joint || process.argv.includes('--plans');
 const library = plans ? unpack('AN608').records : null;
-const arms = joint
-  ? ['mechanical', 'novelGraph', 'hybrid']
-  : plans
-    ? ['amplitude', 'momentum', 'static', 'noDispute', 'endOnly', 'free', 'adaptive']
-    : originalArms;
+const arms = guarded
+  ? ['mechanical', 'guarded']
+  : joint
+    ? ['mechanical', 'novelGraph', 'hybrid']
+    : plans
+      ? ['amplitude', 'momentum', 'static', 'noDispute', 'endOnly', 'free', 'adaptive']
+      : originalArms;
 const shard = Number(process.argv.find((a) => a.startsWith('--part='))?.slice(7));
 assert.ok([0, 1, 2].includes(shard));
 const fresh = process.argv.includes('--fresh');
@@ -147,17 +150,21 @@ for (const [idx, g] of unpack('AN505').entries()) {
   data.push({ code, split, fold, first, old, solved, branches });
 }
 const id =
-  (joint
+  (guarded
     ? fresh
-      ? 'AN612-new-'
-      : 'AN612-fixed-'
-    : plans
+      ? 'AN612-control-new-'
+      : 'AN612-control-fixed-'
+    : joint
       ? fresh
-        ? 'AN611-'
-        : 'AN610-'
-      : fresh
-        ? 'AN598-'
-        : 'AN597-') + shard;
+        ? 'AN612-new-'
+        : 'AN612-fixed-'
+      : plans
+        ? fresh
+          ? 'AN611-'
+          : 'AN610-'
+        : fresh
+          ? 'AN598-'
+          : 'AN597-') + shard;
 publish(id + '.json', { digest: store(id, data), games: data.length });
 console.log(
   id,

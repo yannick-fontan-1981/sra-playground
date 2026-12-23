@@ -58,7 +58,8 @@ export class LocalPlanner {
         state,
         budget,
       ).path;
-      if (viable(route) && (this.arm === 'graph' || newRoute(route))) return pick('graph', route);
+      if (viable(route) && (this.arm === 'guarded' || this.arm === 'graph' || newRoute(route)))
+        return pick('graph', route);
       if (this.arm !== 'graph' && this.arm !== 'novelGraph') {
         const candidates = this.rules
           .flatMap((rule) => complete(rule, path, budget, { avoid: this.known.map(key) }))
@@ -76,7 +77,7 @@ export class LocalPlanner {
     this.trials.push(e);
     this.rows.push(e);
     if (e.decision.kind === 'program' && e.decision.plan.length === 1 && !e.pass) this.misses++;
-    if (this.arm === 'revise' && !e.pass && this.rules.some((r) => r.i === e.i))
+    if ((this.arm === 'guarded' || this.arm === 'revise') && !e.pass && this.rules.some((r) => r.i === e.i))
       this.rules = programs(this.rows);
   }
 }
