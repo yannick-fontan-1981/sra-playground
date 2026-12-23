@@ -86,7 +86,7 @@ async function decide() {
   const {solo}=await import('../../docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs');
   const receive=async()=>(await once(process,'message'))[0];
   const {board,budgets}=await receive();
-  const methods={},feedback={},events=[],principles=[],controls=[],intents=[],lessons=[];
+  const methods={},feedback={},events=[],principles=[],controls=[],intents=[],lessons=[],semantics=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
   const audit=process.env.HID_IMPACT && await impactProbe(process.env.HID_IMPACT);
@@ -115,6 +115,7 @@ async function decide() {
   globalThis.i2Record=(kind,v)=>{
     if (kind==='pilot') {
       inc(methods,v.strategy);
+      if(v.induction?.semantic)semantics.push({ticket:v.ticket,...v.induction.semantic});
       if(v.induction?.taught)lessons.push({ticket:v.ticket,...v.induction.taught});
       if(v.induction?.intent) intents.push({ticket:v.ticket,...v.induction.intent});
       if(v.control || v.strategy.startsWith('control-'))
@@ -128,6 +129,7 @@ async function decide() {
     }
     if (kind==='result') {
       inc(feedback,v.outcome);
+      if(semantics.at(-1)?.ticket===v.ticket)semantics.at(-1).outcome=v.outcome;
       if(lessons.at(-1)?.ticket===v.ticket)lessons.at(-1).outcome=v.outcome;
       if(intents.at(-1)?.ticket===v.ticket) intents.at(-1).outcome=v.outcome;
       if(controls.at(-1)?.ticket===v.ticket) controls.at(-1).outcome=v.outcome;
@@ -141,7 +143,7 @@ async function decide() {
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
-  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,impact:audit?.(),
+  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,impact:audit?.(),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   process.disconnect();
 }
@@ -234,7 +236,8 @@ async function batch(key,out) {
   const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
   if(process.env.PILOT_SHA) assert.equal(source,process.env.PILOT_SHA);
   mkdirSync(out,{recursive:true});
-  const arm=process.env.HID_MODEL;
+  const semantic=process.env.HID_SEMANTIC;
+  const arm=semantic??process.env.HID_MODEL;
   if(arm)assert(/^(base|[ABCDE]|cross)$/.test(arm));
   for(const g of selected){
     // Only in the disposable experiment checkout, before the anonymous
@@ -243,9 +246,9 @@ async function batch(key,out) {
     if(arm){
       assert.equal(process.env.GITHUB_ACTIONS,'true');
       const table=arm==='cross'?'outside-'+g.group:arm;
-      const text=arm==='base'?'export default {actions:{},sites:{},effects:{},support:{}};\n':
+      const text=semantic?(arm==='base'?'export default {};\n':readFileSync('docs/hid/HID-09/'+table+'.mjs','utf8').replaceAll('\r\n','\n')):arm==='base'?'export default {actions:{},sites:{},effects:{},support:{}};\n':
         readFileSync('docs/hid/HID-08/'+table+'.mjs','utf8').replaceAll('\r\n','\n');
-      writeFileSync('src/gsa/taught-model.mjs',text);
+      writeFileSync(semantic?'src/gsa/semantic-prior.mjs':'src/gsa/taught-model.mjs',text);
       modelDigest=hash(text);
     }
     const budgets=deliveryBudgets(g.code,g.levels).map(b=>b.actions);

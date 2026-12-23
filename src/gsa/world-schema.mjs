@@ -14,6 +14,10 @@ export const parents = Object.freeze({
   stationTarget: 'dependence',
   stationDisplay: 'dependence',
   responseTo: 'dependence',
+  marginalQuota: 'dependence',
+  jointProgress: 'dependence',
+  collectiveContact: 'dependence',
+  enablesResponse: 'dependence',
   correspondence: 'relation',
   inclusion: 'relation',
   distinction: 'relation',
@@ -45,6 +49,38 @@ export function isA(type, ancestor) {
 // One link may participate in several models. The right-hand side is never
 // asserted as a percept. "alternative" is retained even after a single success.
 export const schemas = Object.freeze({
+  collectiveContact: {
+    from: 'population',
+    to: 'site',
+    roles: ['participant', 'destination'],
+    expects: 'occupancy',
+    alternative: 'contact is transient or the surface is decorative',
+    missing: 'retention',
+  },
+  jointProgress: {
+    from: 'intervention',
+    to: 'population',
+    roles: ['instrument', 'participant'],
+    expects: 'activation',
+    alternative: 'only the selected member advances or conflicts spare earlier work',
+    missing: 'simultaneous response',
+  },
+  marginalQuota: {
+    from: 'population',
+    to: 'display',
+    roles: ['participant', 'indicator'],
+    expects: 'satisfaction',
+    alternative: 'a local mark affects only its own cell or the margins are unrelated',
+    missing: 'footprint',
+  },
+  enablesResponse: {
+    from: 'intervention',
+    to: 'intervention',
+    roles: ['instrument', 'participant'],
+    expects: 'transformation',
+    alternative: 'independent writes or elapsed time',
+    missing: 'omission contrast',
+  },
   responseTo: {
     from: 'intervention',
     to: 'display',

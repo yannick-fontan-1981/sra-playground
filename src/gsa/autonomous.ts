@@ -1,3 +1,4 @@
+import { SemanticPolicy } from './semantic-policy.mjs';
 import { TaughtInquiry } from './taught-inquiry.mjs';
 import { Review } from './review.ts';
 import { Experiments } from './experiments.ts';
@@ -77,6 +78,7 @@ type Extension = {
   feedback(b: Board, p: Prediction, next: Board, won: boolean): void;
 };
 export class Autonomous {
+  private semantic = new SemanticPolicy();
   private taught = new TaughtInquiry();
   private landings = new LandingPolicy();
   private inquiry = new LocalInquiry();
@@ -125,6 +127,7 @@ export class Autonomous {
   }
   boundary() {
     this.landings.boundary();
+    this.semantic.boundary();
     this.taught = new TaughtInquiry();
     this.inquiry.boundary();
     this.control = new MobileControl();
@@ -178,6 +181,7 @@ export class Autonomous {
       if (!Number.isSafeInteger(p.cost) || !Number.isFinite(p.support)) throw Error('Invalid forecast');
       choices.push(p);
     };
+    offer(this.semantic.propose(b));
     if (b.o.available_action_refs.includes('ACTION6')) {
       offer(this.conditional(b));
       offer(this.cycles(b));

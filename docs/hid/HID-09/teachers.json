@@ -1,0 +1,8038 @@
+{
+  "laws": {
+    "linkedChange": [
+      "actuator → remote field",
+      "local recolouring",
+      "a local and a distant footprint both distinguish the target"
+    ],
+    "retained": [
+      "stored intermediate state",
+      "overwrite",
+      "part of A survives B but is absent under B alone"
+    ],
+    "pointContrast": [
+      "addressable locus",
+      "interchangeable sites",
+      "another click gives a different successor"
+    ],
+    "directed": [
+      "transport along commanded axis",
+      "undirected animation",
+      "loss and gain of a conserved ink align with the command"
+    ],
+    "sharedMovement": [
+      "common drive",
+      "single focus",
+      "at least two inks move independently along the same axis"
+    ],
+    "ordered": [
+      "conditional response",
+      "independent writes",
+      "B changes previously untouched sites only after A"
+    ],
+    "commandContrast": [
+      "selective command",
+      "shared clock",
+      "a different control gives a different successor"
+    ]
+  },
+  "stats": [
+    {
+      "code": "CAVA",
+      "wave": "A",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 69,
+        "pairFinish": 6,
+        "finish": 6,
+        "coupling": 2
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 83,
+          "tests": 83,
+          "levels": 6,
+          "correct": 83,
+          "repeat": 78,
+          "repeatedCorrect": 78
+        },
+        "linkedChange": {
+          "yes": 77,
+          "tests": 77,
+          "levels": 6,
+          "correct": 77,
+          "repeat": 73,
+          "repeatedCorrect": 73
+        },
+        "retained": {
+          "yes": 71,
+          "tests": 71,
+          "levels": 6,
+          "correct": 71,
+          "repeat": 67,
+          "repeatedCorrect": 67
+        },
+        "ordered": {
+          "yes": 69,
+          "tests": 71,
+          "levels": 6,
+          "correct": 69,
+          "repeat": 67,
+          "repeatedCorrect": 65
+        }
+      }
+    },
+    {
+      "code": "CONN",
+      "wave": "A",
+      "group": "custom",
+      "roles": {
+        "coupling": 4,
+        "pairFinish": 4,
+        "finish": 6,
+        "equivalent": 10,
+        "selective": 5,
+        "conditional": 10,
+        "memory": 5
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 33,
+          "tests": 44,
+          "levels": 6,
+          "correct": 31,
+          "repeat": 39,
+          "repeatedCorrect": 27
+        },
+        "linkedChange": {
+          "yes": 8,
+          "tests": 38,
+          "levels": 3,
+          "correct": 24,
+          "repeat": 34,
+          "repeatedCorrect": 23
+        },
+        "retained": {
+          "yes": 19,
+          "tests": 28,
+          "levels": 5,
+          "correct": 17,
+          "repeat": 25,
+          "repeatedCorrect": 15
+        },
+        "ordered": {
+          "yes": 10,
+          "tests": 28,
+          "levels": 4,
+          "correct": 18,
+          "repeat": 25,
+          "repeatedCorrect": 17
+        }
+      }
+    },
+    {
+      "code": "SKBN",
+      "wave": "A",
+      "group": "custom",
+      "roles": {
+        "commonDrive": 116,
+        "pairFinish": 4,
+        "finish": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 126,
+          "tests": 126,
+          "levels": 6,
+          "correct": 126,
+          "repeat": 111,
+          "repeatedCorrect": 111
+        },
+        "directed": {
+          "yes": 120,
+          "tests": 120,
+          "levels": 6,
+          "correct": 120,
+          "repeat": 105,
+          "repeatedCorrect": 105
+        },
+        "sharedMovement": {
+          "yes": 120,
+          "tests": 120,
+          "levels": 6,
+          "correct": 120,
+          "repeat": 105,
+          "repeatedCorrect": 105
+        },
+        "retained": {
+          "yes": 36,
+          "tests": 81,
+          "levels": 6,
+          "correct": 39,
+          "repeat": 70,
+          "repeatedCorrect": 34
+        },
+        "ordered": {
+          "yes": 77,
+          "tests": 81,
+          "levels": 6,
+          "correct": 78,
+          "repeat": 70,
+          "repeatedCorrect": 70
+        }
+      }
+    },
+    {
+      "code": "LIFE",
+      "wave": "A",
+      "group": "custom",
+      "roles": {
+        "conditional": 54,
+        "coupling": 52,
+        "pairFinish": 6,
+        "finish": 6,
+        "selective": 9,
+        "equivalent": 6,
+        "memory": 6
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 133,
+          "tests": 139,
+          "levels": 6,
+          "correct": 133,
+          "repeat": 122,
+          "repeatedCorrect": 116
+        },
+        "linkedChange": {
+          "yes": 54,
+          "tests": 133,
+          "levels": 6,
+          "correct": 86,
+          "repeat": 119,
+          "repeatedCorrect": 80
+        },
+        "retained": {
+          "yes": 73,
+          "tests": 118,
+          "levels": 6,
+          "correct": 73,
+          "repeat": 106,
+          "repeatedCorrect": 67
+        },
+        "ordered": {
+          "yes": 54,
+          "tests": 118,
+          "levels": 6,
+          "correct": 70,
+          "repeat": 106,
+          "repeatedCorrect": 63
+        }
+      }
+    },
+    {
+      "code": "SEQN",
+      "wave": "A",
+      "group": "custom",
+      "roles": {
+        "conditional": 34,
+        "pairFinish": 6,
+        "finish": 6,
+        "selective": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 48,
+          "tests": 48,
+          "levels": 6,
+          "correct": 48,
+          "repeat": 33,
+          "repeatedCorrect": 33
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 42,
+          "levels": 0,
+          "correct": 29,
+          "repeat": 29,
+          "repeatedCorrect": 29
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 42,
+          "levels": 0,
+          "correct": 29,
+          "repeat": 29,
+          "repeatedCorrect": 29
+        },
+        "retained": {
+          "yes": 34,
+          "tests": 34,
+          "levels": 6,
+          "correct": 34,
+          "repeat": 23,
+          "repeatedCorrect": 23
+        },
+        "ordered": {
+          "yes": 34,
+          "tests": 34,
+          "levels": 6,
+          "correct": 34,
+          "repeat": 23,
+          "repeatedCorrect": 23
+        }
+      }
+    },
+    {
+      "code": "ELAS",
+      "wave": "A",
+      "group": "custom_2",
+      "roles": {
+        "pairFinish": 4,
+        "finish": 6,
+        "conditional": 103,
+        "memory": 54,
+        "selective": 91
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 258,
+          "tests": 258,
+          "levels": 6,
+          "correct": 258,
+          "repeat": 228,
+          "repeatedCorrect": 228
+        },
+        "linkedChange": {
+          "yes": 46,
+          "tests": 60,
+          "levels": 5,
+          "correct": 46,
+          "repeat": 43,
+          "repeatedCorrect": 34
+        },
+        "retained": {
+          "yes": 106,
+          "tests": 157,
+          "levels": 5,
+          "correct": 145,
+          "repeat": 131,
+          "repeatedCorrect": 127
+        },
+        "ordered": {
+          "yes": 103,
+          "tests": 157,
+          "levels": 5,
+          "correct": 153,
+          "repeat": 131,
+          "repeatedCorrect": 131
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 192,
+          "levels": 0,
+          "correct": 179,
+          "repeat": 179,
+          "repeatedCorrect": 179
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 192,
+          "levels": 0,
+          "correct": 179,
+          "repeat": 179,
+          "repeatedCorrect": 179
+        }
+      }
+    },
+    {
+      "code": "GLOB",
+      "wave": "A",
+      "group": "custom_2",
+      "roles": {
+        "pairFinish": 6,
+        "finish": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 12,
+          "tests": 12,
+          "levels": 6,
+          "correct": 12,
+          "repeat": 10,
+          "repeatedCorrect": 10
+        },
+        "linkedChange": {
+          "yes": 6,
+          "tests": 6,
+          "levels": 6,
+          "correct": 6,
+          "repeat": 5,
+          "repeatedCorrect": 5
+        }
+      }
+    },
+    {
+      "code": "VALV",
+      "wave": "A",
+      "group": "custom",
+      "roles": {
+        "coupling": 3,
+        "selective": 30,
+        "finish": 6,
+        "conditional": 3,
+        "equivalent": 4,
+        "memory": 9,
+        "missedFinish": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 52,
+          "tests": 56,
+          "levels": 6,
+          "correct": 55,
+          "repeat": 48,
+          "repeatedCorrect": 48
+        },
+        "linkedChange": {
+          "yes": 5,
+          "tests": 49,
+          "levels": 4,
+          "correct": 38,
+          "repeat": 42,
+          "repeatedCorrect": 36
+        },
+        "retained": {
+          "yes": 15,
+          "tests": 19,
+          "levels": 6,
+          "correct": 18,
+          "repeat": 14,
+          "repeatedCorrect": 14
+        },
+        "ordered": {
+          "yes": 3,
+          "tests": 19,
+          "levels": 2,
+          "correct": 10,
+          "repeat": 14,
+          "repeatedCorrect": 9
+        }
+      }
+    },
+    {
+      "code": "RECR",
+      "wave": "A",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 30,
+        "pairFinish": 6,
+        "finish": 6,
+        "equivalent": 8,
+        "selective": 3
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 42,
+          "tests": 42,
+          "levels": 6,
+          "correct": 42,
+          "repeat": 37,
+          "repeatedCorrect": 37
+        },
+        "retained": {
+          "yes": 30,
+          "tests": 38,
+          "levels": 6,
+          "correct": 35,
+          "repeat": 31,
+          "repeatedCorrect": 31
+        },
+        "ordered": {
+          "yes": 30,
+          "tests": 38,
+          "levels": 6,
+          "correct": 35,
+          "repeat": 31,
+          "repeatedCorrect": 31
+        },
+        "linkedChange": {
+          "yes": 18,
+          "tests": 29,
+          "levels": 6,
+          "correct": 25,
+          "repeat": 22,
+          "repeatedCorrect": 22
+        },
+        "pointContrast": {
+          "yes": 3,
+          "tests": 11,
+          "levels": 3,
+          "correct": 8,
+          "repeat": 7,
+          "repeatedCorrect": 7
+        }
+      }
+    },
+    {
+      "code": "SWCH",
+      "wave": "A",
+      "group": "custom",
+      "roles": {
+        "conditional": 22,
+        "transport": 149,
+        "pairFinish": 3,
+        "finish": 6,
+        "selective": 6,
+        "common": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 188,
+          "tests": 188,
+          "levels": 6,
+          "correct": 188,
+          "repeat": 173,
+          "repeatedCorrect": 173
+        },
+        "directed": {
+          "yes": 152,
+          "tests": 182,
+          "levels": 6,
+          "correct": 160,
+          "repeat": 167,
+          "repeatedCorrect": 150
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 182,
+          "levels": 0,
+          "correct": 167,
+          "repeat": 167,
+          "repeatedCorrect": 167
+        },
+        "retained": {
+          "yes": 69,
+          "tests": 81,
+          "levels": 6,
+          "correct": 64,
+          "repeat": 70,
+          "repeatedCorrect": 56
+        },
+        "ordered": {
+          "yes": 77,
+          "tests": 81,
+          "levels": 6,
+          "correct": 77,
+          "repeat": 70,
+          "repeatedCorrect": 66
+        }
+      }
+    },
+    {
+      "code": "PIPE",
+      "wave": "B",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 5,
+        "pairFinish": 2,
+        "alternativeFinish": 1,
+        "equivalent": 2,
+        "coupling": 16,
+        "memory": 34,
+        "finish": 5,
+        "selective": 15
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 77,
+          "tests": 80,
+          "levels": 6,
+          "correct": 76,
+          "repeat": 76,
+          "repeatedCorrect": 73
+        },
+        "linkedChange": {
+          "yes": 18,
+          "tests": 74,
+          "levels": 6,
+          "correct": 55,
+          "repeat": 71,
+          "repeatedCorrect": 54
+        },
+        "retained": {
+          "yes": 49,
+          "tests": 49,
+          "levels": 6,
+          "correct": 49,
+          "repeat": 47,
+          "repeatedCorrect": 47
+        },
+        "ordered": {
+          "yes": 5,
+          "tests": 49,
+          "levels": 3,
+          "correct": 42,
+          "repeat": 47,
+          "repeatedCorrect": 41
+        }
+      }
+    },
+    {
+      "code": "GMAP",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "conditional": 15,
+        "memory": 13,
+        "common": 1,
+        "finish": 6,
+        "selective": 22,
+        "pairFinish": 3
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 60,
+          "tests": 60,
+          "levels": 6,
+          "correct": 60,
+          "repeat": 54,
+          "repeatedCorrect": 54
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 54,
+          "levels": 0,
+          "correct": 48,
+          "repeat": 48,
+          "repeatedCorrect": 48
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 54,
+          "levels": 0,
+          "correct": 48,
+          "repeat": 48,
+          "repeatedCorrect": 48
+        },
+        "retained": {
+          "yes": 25,
+          "tests": 32,
+          "levels": 6,
+          "correct": 27,
+          "repeat": 28,
+          "repeatedCorrect": 24
+        },
+        "ordered": {
+          "yes": 15,
+          "tests": 32,
+          "levels": 6,
+          "correct": 23,
+          "repeat": 28,
+          "repeatedCorrect": 22
+        }
+      }
+    },
+    {
+      "code": "COLM",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "memory": 17,
+        "transport": 23,
+        "commonDrive": 44,
+        "conditional": 4,
+        "pairFinish": 5,
+        "finish": 6,
+        "selective": 3,
+        "common": 1,
+        "missedFinish": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 104,
+          "tests": 104,
+          "levels": 6,
+          "correct": 104,
+          "repeat": 92,
+          "repeatedCorrect": 92
+        },
+        "directed": {
+          "yes": 72,
+          "tests": 97,
+          "levels": 6,
+          "correct": 90,
+          "repeat": 85,
+          "repeatedCorrect": 82
+        },
+        "sharedMovement": {
+          "yes": 47,
+          "tests": 97,
+          "levels": 6,
+          "correct": 87,
+          "repeat": 85,
+          "repeatedCorrect": 83
+        },
+        "retained": {
+          "yes": 32,
+          "tests": 58,
+          "levels": 6,
+          "correct": 44,
+          "repeat": 50,
+          "repeatedCorrect": 41
+        },
+        "ordered": {
+          "yes": 26,
+          "tests": 58,
+          "levels": 6,
+          "correct": 50,
+          "repeat": 50,
+          "repeatedCorrect": 46
+        }
+      }
+    },
+    {
+      "code": "DICO",
+      "wave": "B",
+      "group": "custom_3",
+      "roles": {
+        "coupling": 31,
+        "memory": 21,
+        "missedFinish": 2,
+        "finish": 6,
+        "pairFinish": 4
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 64,
+          "tests": 64,
+          "levels": 6,
+          "correct": 64,
+          "repeat": 60,
+          "repeatedCorrect": 60
+        },
+        "linkedChange": {
+          "yes": 31,
+          "tests": 56,
+          "levels": 6,
+          "correct": 44,
+          "repeat": 54,
+          "repeatedCorrect": 43
+        },
+        "retained": {
+          "yes": 52,
+          "tests": 52,
+          "levels": 6,
+          "correct": 52,
+          "repeat": 50,
+          "repeatedCorrect": 50
+        },
+        "ordered": {
+          "yes": 0,
+          "tests": 52,
+          "levels": 0,
+          "correct": 50,
+          "repeat": 50,
+          "repeatedCorrect": 50
+        }
+      }
+    },
+    {
+      "code": "GRIL",
+      "wave": "B",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 26,
+        "memory": 28,
+        "pairFinish": 6,
+        "finish": 6,
+        "selective": 6,
+        "coupling": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 44,
+          "tests": 44,
+          "levels": 6,
+          "correct": 44,
+          "repeat": 33,
+          "repeatedCorrect": 33
+        },
+        "linkedChange": {
+          "yes": 36,
+          "tests": 45,
+          "levels": 6,
+          "correct": 38,
+          "repeat": 32,
+          "repeatedCorrect": 27
+        },
+        "retained": {
+          "yes": 58,
+          "tests": 59,
+          "levels": 6,
+          "correct": 58,
+          "repeat": 44,
+          "repeatedCorrect": 44
+        },
+        "ordered": {
+          "yes": 26,
+          "tests": 59,
+          "levels": 6,
+          "correct": 50,
+          "repeat": 44,
+          "repeatedCorrect": 40
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 25,
+          "levels": 0,
+          "correct": 21,
+          "repeat": 21,
+          "repeatedCorrect": 21
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 25,
+          "levels": 0,
+          "correct": 21,
+          "repeat": 21,
+          "repeatedCorrect": 21
+        },
+        "pointContrast": {
+          "yes": 32,
+          "tests": 32,
+          "levels": 6,
+          "correct": 32,
+          "repeat": 22,
+          "repeatedCorrect": 22
+        }
+      }
+    },
+    {
+      "code": "CLRS",
+      "wave": "B",
+      "group": "custom",
+      "roles": {
+        "equivalent": 7,
+        "conditional": 36,
+        "selective": 40,
+        "memory": 12,
+        "finish": 5,
+        "pairFinish": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 94,
+          "tests": 101,
+          "levels": 6,
+          "correct": 97,
+          "repeat": 69,
+          "repeatedCorrect": 67
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 18,
+          "levels": 0,
+          "correct": 13,
+          "repeat": 13,
+          "repeatedCorrect": 13
+        },
+        "retained": {
+          "yes": 47,
+          "tests": 70,
+          "levels": 6,
+          "correct": 61,
+          "repeat": 43,
+          "repeatedCorrect": 43
+        },
+        "ordered": {
+          "yes": 36,
+          "tests": 70,
+          "levels": 6,
+          "correct": 55,
+          "repeat": 43,
+          "repeatedCorrect": 42
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 50,
+          "levels": 0,
+          "correct": 29,
+          "repeat": 29,
+          "repeatedCorrect": 29
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 50,
+          "levels": 0,
+          "correct": 29,
+          "repeat": 29,
+          "repeatedCorrect": 29
+        }
+      }
+    },
+    {
+      "code": "LKEY",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "selective": 13,
+        "transport": 28,
+        "memory": 8,
+        "common": 10,
+        "pairFinish": 6,
+        "finish": 6,
+        "commonDrive": 27,
+        "equivalent": 3,
+        "conditional": 15
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 112,
+          "tests": 116,
+          "levels": 6,
+          "correct": 114,
+          "repeat": 98,
+          "repeatedCorrect": 98
+        },
+        "retained": {
+          "yes": 48,
+          "tests": 91,
+          "levels": 6,
+          "correct": 86,
+          "repeat": 78,
+          "repeatedCorrect": 78
+        },
+        "ordered": {
+          "yes": 43,
+          "tests": 91,
+          "levels": 6,
+          "correct": 77,
+          "repeat": 78,
+          "repeatedCorrect": 71
+        },
+        "directed": {
+          "yes": 60,
+          "tests": 88,
+          "levels": 6,
+          "correct": 79,
+          "repeat": 75,
+          "repeatedCorrect": 69
+        },
+        "sharedMovement": {
+          "yes": 31,
+          "tests": 88,
+          "levels": 5,
+          "correct": 65,
+          "repeat": 75,
+          "repeatedCorrect": 62
+        }
+      }
+    },
+    {
+      "code": "TEQU",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "conditional": 85,
+        "selective": 164,
+        "missedFinish": 2,
+        "finish": 6,
+        "memory": 15,
+        "pairFinish": 3
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 275,
+          "tests": 275,
+          "levels": 6,
+          "correct": 275,
+          "repeat": 259,
+          "repeatedCorrect": 259
+        },
+        "retained": {
+          "yes": 90,
+          "tests": 100,
+          "levels": 6,
+          "correct": 88,
+          "repeat": 89,
+          "repeatedCorrect": 77
+        },
+        "ordered": {
+          "yes": 85,
+          "tests": 100,
+          "levels": 6,
+          "correct": 85,
+          "repeat": 89,
+          "repeatedCorrect": 75
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 225,
+          "levels": 0,
+          "correct": 214,
+          "repeat": 214,
+          "repeatedCorrect": 214
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 225,
+          "levels": 0,
+          "correct": 214,
+          "repeat": 214,
+          "repeatedCorrect": 214
+        }
+      }
+    },
+    {
+      "code": "SELE",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "conditional": 18,
+        "pairFinish": 6,
+        "finish": 6,
+        "selective": 23,
+        "memory": 12
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 65,
+          "tests": 65,
+          "levels": 6,
+          "correct": 65,
+          "repeat": 52,
+          "repeatedCorrect": 52
+        },
+        "linkedChange": {
+          "yes": 18,
+          "tests": 18,
+          "levels": 6,
+          "correct": 18,
+          "repeat": 12,
+          "repeatedCorrect": 12
+        },
+        "retained": {
+          "yes": 30,
+          "tests": 30,
+          "levels": 6,
+          "correct": 30,
+          "repeat": 22,
+          "repeatedCorrect": 22
+        },
+        "ordered": {
+          "yes": 18,
+          "tests": 30,
+          "levels": 6,
+          "correct": 28,
+          "repeat": 22,
+          "repeatedCorrect": 22
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 41,
+          "levels": 0,
+          "correct": 35,
+          "repeat": 35,
+          "repeatedCorrect": 35
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 41,
+          "levels": 0,
+          "correct": 35,
+          "repeat": 35,
+          "repeatedCorrect": 35
+        }
+      }
+    },
+    {
+      "code": "MEMO",
+      "wave": "B",
+      "group": "custom",
+      "roles": {
+        "conditional": 44,
+        "pairFinish": 6,
+        "finish": 6,
+        "equivalent": 4
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 55,
+          "tests": 60,
+          "levels": 6,
+          "correct": 55,
+          "repeat": 48,
+          "repeatedCorrect": 43
+        },
+        "linkedChange": {
+          "yes": 49,
+          "tests": 54,
+          "levels": 6,
+          "correct": 49,
+          "repeat": 45,
+          "repeatedCorrect": 40
+        },
+        "retained": {
+          "yes": 44,
+          "tests": 48,
+          "levels": 6,
+          "correct": 44,
+          "repeat": 39,
+          "repeatedCorrect": 35
+        },
+        "ordered": {
+          "yes": 44,
+          "tests": 48,
+          "levels": 6,
+          "correct": 44,
+          "repeat": 39,
+          "repeatedCorrect": 35
+        }
+      }
+    },
+    {
+      "code": "SYME",
+      "wave": "B",
+      "group": "custom",
+      "roles": {
+        "conditional": 66,
+        "pairFinish": 6,
+        "finish": 6,
+        "coupling": 1,
+        "equivalent": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 79,
+          "tests": 80,
+          "levels": 6,
+          "correct": 79,
+          "repeat": 69,
+          "repeatedCorrect": 68
+        },
+        "linkedChange": {
+          "yes": 1,
+          "tests": 74,
+          "levels": 1,
+          "correct": 67,
+          "repeat": 68,
+          "repeatedCorrect": 67
+        },
+        "retained": {
+          "yes": 67,
+          "tests": 68,
+          "levels": 6,
+          "correct": 67,
+          "repeat": 62,
+          "repeatedCorrect": 61
+        },
+        "ordered": {
+          "yes": 66,
+          "tests": 68,
+          "levels": 6,
+          "correct": 66,
+          "repeat": 62,
+          "repeatedCorrect": 60
+        }
+      }
+    },
+    {
+      "code": "AS66",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "transport": 21,
+        "pairFinish": 9,
+        "finish": 9,
+        "selective": 6,
+        "common": 5,
+        "commonDrive": 9,
+        "conditional": 7
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 66,
+          "tests": 66,
+          "levels": 9,
+          "correct": 66,
+          "repeat": 52,
+          "repeatedCorrect": 52
+        },
+        "directed": {
+          "yes": 37,
+          "tests": 57,
+          "levels": 9,
+          "correct": 34,
+          "repeat": 45,
+          "repeatedCorrect": 26
+        },
+        "sharedMovement": {
+          "yes": 9,
+          "tests": 57,
+          "levels": 5,
+          "correct": 34,
+          "repeat": 45,
+          "repeatedCorrect": 32
+        },
+        "retained": {
+          "yes": 10,
+          "tests": 37,
+          "levels": 7,
+          "correct": 20,
+          "repeat": 27,
+          "repeatedCorrect": 19
+        },
+        "ordered": {
+          "yes": 32,
+          "tests": 37,
+          "levels": 9,
+          "correct": 30,
+          "repeat": 27,
+          "repeatedCorrect": 22
+        }
+      }
+    },
+    {
+      "code": "COMB",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "conditional": 57,
+        "pairFinish": 5,
+        "finish": 6,
+        "transport": 8,
+        "selective": 9
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 85,
+          "tests": 85,
+          "levels": 6,
+          "correct": 85,
+          "repeat": 78,
+          "repeatedCorrect": 78
+        },
+        "directed": {
+          "yes": 8,
+          "tests": 79,
+          "levels": 5,
+          "correct": 71,
+          "repeat": 72,
+          "repeatedCorrect": 70
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 79,
+          "levels": 0,
+          "correct": 72,
+          "repeat": 72,
+          "repeatedCorrect": 72
+        },
+        "retained": {
+          "yes": 65,
+          "tests": 65,
+          "levels": 6,
+          "correct": 65,
+          "repeat": 59,
+          "repeatedCorrect": 59
+        },
+        "ordered": {
+          "yes": 65,
+          "tests": 65,
+          "levels": 6,
+          "correct": 65,
+          "repeat": 59,
+          "repeatedCorrect": 59
+        }
+      }
+    },
+    {
+      "code": "EVAS",
+      "wave": "B",
+      "group": "custom_3",
+      "roles": {
+        "coupling": 85,
+        "pairFinish": 1,
+        "finish": 5,
+        "conditional": 29,
+        "missedFinish": 5,
+        "selective": 5,
+        "alternativeFinish": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 121,
+          "tests": 122,
+          "levels": 6,
+          "correct": 120,
+          "repeat": 118,
+          "repeatedCorrect": 117
+        },
+        "linkedChange": {
+          "yes": 110,
+          "tests": 114,
+          "levels": 6,
+          "correct": 110,
+          "repeat": 112,
+          "repeatedCorrect": 108
+        },
+        "retained": {
+          "yes": 29,
+          "tests": 116,
+          "levels": 5,
+          "correct": 92,
+          "repeat": 113,
+          "repeatedCorrect": 90
+        },
+        "ordered": {
+          "yes": 29,
+          "tests": 116,
+          "levels": 5,
+          "correct": 92,
+          "repeat": 113,
+          "repeatedCorrect": 90
+        },
+        "commandContrast": {
+          "yes": 9,
+          "tests": 9,
+          "levels": 3,
+          "correct": 9,
+          "repeat": 6,
+          "repeatedCorrect": 6
+        }
+      }
+    },
+    {
+      "code": "CGWL",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "selective": 10,
+        "conditional": 34,
+        "transport": 26,
+        "pairFinish": 6,
+        "finish": 6,
+        "commonDrive": 46,
+        "memory": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 134,
+          "tests": 134,
+          "levels": 6,
+          "correct": 134,
+          "repeat": 119,
+          "repeatedCorrect": 119
+        },
+        "directed": {
+          "yes": 78,
+          "tests": 102,
+          "levels": 6,
+          "correct": 88,
+          "repeat": 92,
+          "repeatedCorrect": 82
+        },
+        "sharedMovement": {
+          "yes": 52,
+          "tests": 102,
+          "levels": 6,
+          "correct": 66,
+          "repeat": 92,
+          "repeatedCorrect": 63
+        },
+        "retained": {
+          "yes": 60,
+          "tests": 60,
+          "levels": 6,
+          "correct": 60,
+          "repeat": 50,
+          "repeatedCorrect": 50
+        },
+        "ordered": {
+          "yes": 50,
+          "tests": 60,
+          "levels": 6,
+          "correct": 55,
+          "repeat": 50,
+          "repeatedCorrect": 46
+        }
+      }
+    },
+    {
+      "code": "POLA",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "pairFinish": 3,
+        "finish": 6,
+        "equivalent": 5,
+        "memory": 15,
+        "missedFinish": 3,
+        "inert": 3,
+        "conditional": 8,
+        "transport": 2,
+        "selective": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 40,
+          "tests": 46,
+          "levels": 6,
+          "correct": 38,
+          "repeat": 38,
+          "repeatedCorrect": 32
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 20,
+          "levels": 0,
+          "correct": 17,
+          "repeat": 17,
+          "repeatedCorrect": 17
+        },
+        "retained": {
+          "yes": 23,
+          "tests": 34,
+          "levels": 5,
+          "correct": 24,
+          "repeat": 29,
+          "repeatedCorrect": 22
+        },
+        "ordered": {
+          "yes": 8,
+          "tests": 34,
+          "levels": 3,
+          "correct": 22,
+          "repeat": 29,
+          "repeatedCorrect": 22
+        },
+        "directed": {
+          "yes": 2,
+          "tests": 17,
+          "levels": 1,
+          "correct": 12,
+          "repeat": 15,
+          "repeatedCorrect": 12
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 17,
+          "levels": 0,
+          "correct": 15,
+          "repeat": 15,
+          "repeatedCorrect": 15
+        }
+      }
+    },
+    {
+      "code": "MOTO",
+      "wave": "B",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 26,
+        "coupling": 19,
+        "pairFinish": 6,
+        "finish": 6,
+        "memory": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 46,
+          "tests": 46,
+          "levels": 6,
+          "correct": 46,
+          "repeat": 42,
+          "repeatedCorrect": 42
+        },
+        "linkedChange": {
+          "yes": 25,
+          "tests": 52,
+          "levels": 6,
+          "correct": 48,
+          "repeat": 47,
+          "repeatedCorrect": 46
+        },
+        "retained": {
+          "yes": 20,
+          "tests": 46,
+          "levels": 6,
+          "correct": 43,
+          "repeat": 42,
+          "repeatedCorrect": 42
+        },
+        "ordered": {
+          "yes": 26,
+          "tests": 46,
+          "levels": 6,
+          "correct": 45,
+          "repeat": 42,
+          "repeatedCorrect": 42
+        },
+        "commandContrast": {
+          "yes": 12,
+          "tests": 12,
+          "levels": 6,
+          "correct": 12,
+          "repeat": 10,
+          "repeatedCorrect": 10
+        }
+      }
+    },
+    {
+      "code": "LS19",
+      "wave": "B",
+      "group": "custom",
+      "roles": {
+        "commonDrive": 245,
+        "transport": 99,
+        "finish": 8,
+        "pairFinish": 4,
+        "conditional": 1,
+        "memory": 5,
+        "selective": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 366,
+          "tests": 366,
+          "levels": 8,
+          "correct": 366,
+          "repeat": 350,
+          "repeatedCorrect": 350
+        },
+        "directed": {
+          "yes": 348,
+          "tests": 358,
+          "levels": 8,
+          "correct": 348,
+          "repeat": 342,
+          "repeatedCorrect": 332
+        },
+        "sharedMovement": {
+          "yes": 249,
+          "tests": 358,
+          "levels": 8,
+          "correct": 292,
+          "repeat": 342,
+          "repeatedCorrect": 280
+        },
+        "retained": {
+          "yes": 94,
+          "tests": 168,
+          "levels": 7,
+          "correct": 93,
+          "repeat": 156,
+          "repeatedCorrect": 87
+        },
+        "ordered": {
+          "yes": 122,
+          "tests": 168,
+          "levels": 8,
+          "correct": 143,
+          "repeat": 156,
+          "repeatedCorrect": 133
+        }
+      }
+    },
+    {
+      "code": "GARE",
+      "wave": "B",
+      "group": "custom_2",
+      "roles": {
+        "coupling": 31,
+        "conditional": 16,
+        "pairFinish": 6,
+        "finish": 6
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 59,
+          "tests": 59,
+          "levels": 6,
+          "correct": 59,
+          "repeat": 57,
+          "repeatedCorrect": 57
+        },
+        "linkedChange": {
+          "yes": 53,
+          "tests": 53,
+          "levels": 6,
+          "correct": 53,
+          "repeat": 52,
+          "repeatedCorrect": 52
+        },
+        "retained": {
+          "yes": 47,
+          "tests": 47,
+          "levels": 5,
+          "correct": 47,
+          "repeat": 46,
+          "repeatedCorrect": 46
+        },
+        "ordered": {
+          "yes": 16,
+          "tests": 47,
+          "levels": 4,
+          "correct": 27,
+          "repeat": 46,
+          "repeatedCorrect": 27
+        }
+      }
+    },
+    {
+      "code": "GIGO",
+      "wave": "B",
+      "group": "custom_3",
+      "roles": {
+        "selective": 11,
+        "conditional": 23,
+        "memory": 11,
+        "coupling": 7,
+        "pairFinish": 4,
+        "finish": 6,
+        "transport": 22
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 84,
+          "tests": 84,
+          "levels": 6,
+          "correct": 84,
+          "repeat": 58,
+          "repeatedCorrect": 58
+        },
+        "directed": {
+          "yes": 24,
+          "tests": 56,
+          "levels": 4,
+          "correct": 23,
+          "repeat": 43,
+          "repeatedCorrect": 20
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 56,
+          "levels": 0,
+          "correct": 43,
+          "repeat": 43,
+          "repeatedCorrect": 43
+        },
+        "retained": {
+          "yes": 57,
+          "tests": 57,
+          "levels": 6,
+          "correct": 57,
+          "repeat": 35,
+          "repeatedCorrect": 35
+        },
+        "ordered": {
+          "yes": 29,
+          "tests": 57,
+          "levels": 6,
+          "correct": 44,
+          "repeat": 35,
+          "repeatedCorrect": 28
+        },
+        "linkedChange": {
+          "yes": 22,
+          "tests": 22,
+          "levels": 6,
+          "correct": 22,
+          "repeat": 9,
+          "repeatedCorrect": 9
+        }
+      }
+    },
+    {
+      "code": "UPST",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 43,
+        "pairFinish": 5,
+        "finish": 6,
+        "coupling": 2,
+        "selective": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 57,
+          "tests": 57,
+          "levels": 6,
+          "correct": 57,
+          "repeat": 53,
+          "repeatedCorrect": 53
+        },
+        "linkedChange": {
+          "yes": 25,
+          "tests": 51,
+          "levels": 6,
+          "correct": 26,
+          "repeat": 47,
+          "repeatedCorrect": 23
+        },
+        "retained": {
+          "yes": 44,
+          "tests": 44,
+          "levels": 6,
+          "correct": 44,
+          "repeat": 43,
+          "repeatedCorrect": 43
+        },
+        "ordered": {
+          "yes": 43,
+          "tests": 44,
+          "levels": 6,
+          "correct": 43,
+          "repeat": 43,
+          "repeatedCorrect": 42
+        }
+      }
+    },
+    {
+      "code": "AMZE",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 22,
+        "pairFinish": 6,
+        "finish": 6
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 34,
+          "tests": 34,
+          "levels": 6,
+          "correct": 34,
+          "repeat": 32,
+          "repeatedCorrect": 32
+        },
+        "linkedChange": {
+          "yes": 28,
+          "tests": 28,
+          "levels": 6,
+          "correct": 28,
+          "repeat": 27,
+          "repeatedCorrect": 27
+        },
+        "retained": {
+          "yes": 22,
+          "tests": 22,
+          "levels": 6,
+          "correct": 22,
+          "repeat": 21,
+          "repeatedCorrect": 21
+        },
+        "ordered": {
+          "yes": 22,
+          "tests": 22,
+          "levels": 6,
+          "correct": 22,
+          "repeat": 21,
+          "repeatedCorrect": 21
+        }
+      }
+    },
+    {
+      "code": "FUIT",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "transport": 108,
+        "commonDrive": 42,
+        "conditional": 5,
+        "pairFinish": 2,
+        "finish": 6,
+        "memory": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 164,
+          "tests": 164,
+          "levels": 6,
+          "correct": 164,
+          "repeat": 143,
+          "repeatedCorrect": 143
+        },
+        "directed": {
+          "yes": 152,
+          "tests": 152,
+          "levels": 6,
+          "correct": 152,
+          "repeat": 134,
+          "repeatedCorrect": 134
+        },
+        "sharedMovement": {
+          "yes": 43,
+          "tests": 152,
+          "levels": 5,
+          "correct": 100,
+          "repeat": 134,
+          "repeatedCorrect": 94
+        },
+        "retained": {
+          "yes": 37,
+          "tests": 49,
+          "levels": 6,
+          "correct": 35,
+          "repeat": 32,
+          "repeatedCorrect": 22
+        },
+        "ordered": {
+          "yes": 44,
+          "tests": 49,
+          "levels": 6,
+          "correct": 45,
+          "repeat": 32,
+          "repeatedCorrect": 30
+        }
+      }
+    },
+    {
+      "code": "CASC",
+      "wave": "C",
+      "group": "custom",
+      "roles": {
+        "transport": 124,
+        "selective": 18,
+        "finish": 6,
+        "conditional": 12,
+        "memory": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 161,
+          "tests": 161,
+          "levels": 6,
+          "correct": 161,
+          "repeat": 140,
+          "repeatedCorrect": 140
+        },
+        "directed": {
+          "yes": 124,
+          "tests": 140,
+          "levels": 6,
+          "correct": 121,
+          "repeat": 123,
+          "repeatedCorrect": 107
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 140,
+          "levels": 0,
+          "correct": 123,
+          "repeat": 123,
+          "repeatedCorrect": 123
+        },
+        "retained": {
+          "yes": 33,
+          "tests": 60,
+          "levels": 6,
+          "correct": 30,
+          "repeat": 44,
+          "repeatedCorrect": 21
+        },
+        "ordered": {
+          "yes": 51,
+          "tests": 60,
+          "levels": 6,
+          "correct": 51,
+          "repeat": 44,
+          "repeatedCorrect": 41
+        }
+      }
+    },
+    {
+      "code": "REWI",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "inert": 6,
+        "selective": 7,
+        "pairFinish": 6,
+        "finish": 6,
+        "transport": 6,
+        "commonDrive": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 31,
+          "tests": 31,
+          "levels": 6,
+          "correct": 31,
+          "repeat": 28,
+          "repeatedCorrect": 28
+        },
+        "retained": {
+          "yes": 0,
+          "tests": 6,
+          "levels": 0,
+          "correct": 5,
+          "repeat": 5,
+          "repeatedCorrect": 5
+        },
+        "ordered": {
+          "yes": 0,
+          "tests": 6,
+          "levels": 0,
+          "correct": 5,
+          "repeat": 5,
+          "repeatedCorrect": 5
+        },
+        "directed": {
+          "yes": 15,
+          "tests": 25,
+          "levels": 4,
+          "correct": 13,
+          "repeat": 23,
+          "repeatedCorrect": 13
+        },
+        "sharedMovement": {
+          "yes": 7,
+          "tests": 25,
+          "levels": 2,
+          "correct": 16,
+          "repeat": 23,
+          "repeatedCorrect": 16
+        },
+        "pointContrast": {
+          "yes": 6,
+          "tests": 6,
+          "levels": 6,
+          "correct": 6,
+          "repeat": 4,
+          "repeatedCorrect": 4
+        }
+      }
+    },
+    {
+      "code": "KEYD",
+      "wave": "C",
+      "group": "custom",
+      "roles": {
+        "transport": 190,
+        "memory": 21,
+        "finish": 6,
+        "conditional": 5,
+        "equivalent": 2,
+        "inert": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 224,
+          "tests": 226,
+          "levels": 6,
+          "correct": 224,
+          "repeat": 202,
+          "repeatedCorrect": 201
+        },
+        "directed": {
+          "yes": 190,
+          "tests": 194,
+          "levels": 6,
+          "correct": 189,
+          "repeat": 175,
+          "repeatedCorrect": 172
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 194,
+          "levels": 0,
+          "correct": 175,
+          "repeat": 175,
+          "repeatedCorrect": 175
+        },
+        "retained": {
+          "yes": 95,
+          "tests": 102,
+          "levels": 6,
+          "correct": 97,
+          "repeat": 82,
+          "repeatedCorrect": 79
+        },
+        "ordered": {
+          "yes": 66,
+          "tests": 102,
+          "levels": 6,
+          "correct": 91,
+          "repeat": 82,
+          "repeatedCorrect": 79
+        }
+      }
+    },
+    {
+      "code": "WEAV",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "conditional": 95,
+        "memory": 55,
+        "coupling": 6,
+        "pairFinish": 6,
+        "finish": 6,
+        "selective": 23
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 191,
+          "tests": 191,
+          "levels": 6,
+          "correct": 191,
+          "repeat": 164,
+          "repeatedCorrect": 164
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 144,
+          "levels": 0,
+          "correct": 132,
+          "repeat": 132,
+          "repeatedCorrect": 132
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 144,
+          "levels": 0,
+          "correct": 132,
+          "repeat": 132,
+          "repeatedCorrect": 132
+        },
+        "retained": {
+          "yes": 137,
+          "tests": 156,
+          "levels": 6,
+          "correct": 155,
+          "repeat": 133,
+          "repeatedCorrect": 133
+        },
+        "ordered": {
+          "yes": 95,
+          "tests": 156,
+          "levels": 6,
+          "correct": 137,
+          "repeat": 133,
+          "repeatedCorrect": 122
+        },
+        "linkedChange": {
+          "yes": 17,
+          "tests": 41,
+          "levels": 6,
+          "correct": 24,
+          "repeat": 26,
+          "repeatedCorrect": 19
+        }
+      }
+    },
+    {
+      "code": "TRCP",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "memory": 140,
+        "conditional": 85,
+        "pairFinish": 6,
+        "finish": 6,
+        "coupling": 14,
+        "selective": 3
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 254,
+          "tests": 254,
+          "levels": 6,
+          "correct": 254,
+          "repeat": 252,
+          "repeatedCorrect": 252
+        },
+        "linkedChange": {
+          "yes": 14,
+          "tests": 248,
+          "levels": 5,
+          "correct": 233,
+          "repeat": 247,
+          "repeatedCorrect": 233
+        },
+        "retained": {
+          "yes": 228,
+          "tests": 242,
+          "levels": 6,
+          "correct": 228,
+          "repeat": 241,
+          "repeatedCorrect": 227
+        },
+        "ordered": {
+          "yes": 85,
+          "tests": 242,
+          "levels": 6,
+          "correct": 156,
+          "repeat": 241,
+          "repeatedCorrect": 156
+        }
+      }
+    },
+    {
+      "code": "GABA",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "memory": 17,
+        "commonDrive": 196,
+        "conditional": 39,
+        "transport": 167,
+        "selective": 8,
+        "pairFinish": 6,
+        "finish": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 439,
+          "tests": 439,
+          "levels": 6,
+          "correct": 439,
+          "repeat": 418,
+          "repeatedCorrect": 418
+        },
+        "retained": {
+          "yes": 147,
+          "tests": 184,
+          "levels": 6,
+          "correct": 136,
+          "repeat": 168,
+          "repeatedCorrect": 124
+        },
+        "ordered": {
+          "yes": 152,
+          "tests": 184,
+          "levels": 6,
+          "correct": 146,
+          "repeat": 168,
+          "repeatedCorrect": 134
+        },
+        "directed": {
+          "yes": 369,
+          "tests": 369,
+          "levels": 6,
+          "correct": 369,
+          "repeat": 353,
+          "repeatedCorrect": 353
+        },
+        "sharedMovement": {
+          "yes": 202,
+          "tests": 369,
+          "levels": 6,
+          "correct": 221,
+          "repeat": 353,
+          "repeatedCorrect": 210
+        }
+      }
+    },
+    {
+      "code": "SERI",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "conditional": 12,
+        "pairFinish": 6,
+        "finish": 6
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 24,
+          "tests": 24,
+          "levels": 6,
+          "correct": 24,
+          "repeat": 12,
+          "repeatedCorrect": 12
+        },
+        "linkedChange": {
+          "yes": 18,
+          "tests": 18,
+          "levels": 6,
+          "correct": 18,
+          "repeat": 11,
+          "repeatedCorrect": 11
+        },
+        "retained": {
+          "yes": 12,
+          "tests": 12,
+          "levels": 6,
+          "correct": 12,
+          "repeat": 7,
+          "repeatedCorrect": 7
+        },
+        "ordered": {
+          "yes": 12,
+          "tests": 12,
+          "levels": 6,
+          "correct": 12,
+          "repeat": 7,
+          "repeatedCorrect": 7
+        }
+      }
+    },
+    {
+      "code": "ETAG",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "selective": 45,
+        "conditional": 36,
+        "finish": 6,
+        "transport": 179
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 266,
+          "tests": 266,
+          "levels": 6,
+          "correct": 266,
+          "repeat": 254,
+          "repeatedCorrect": 254
+        },
+        "directed": {
+          "yes": 179,
+          "tests": 260,
+          "levels": 5,
+          "correct": 158,
+          "repeat": 248,
+          "repeatedCorrect": 155
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 260,
+          "levels": 0,
+          "correct": 248,
+          "repeat": 248,
+          "repeatedCorrect": 248
+        },
+        "retained": {
+          "yes": 75,
+          "tests": 136,
+          "levels": 6,
+          "correct": 117,
+          "repeat": 128,
+          "repeatedCorrect": 112
+        },
+        "ordered": {
+          "yes": 121,
+          "tests": 136,
+          "levels": 6,
+          "correct": 121,
+          "repeat": 128,
+          "repeatedCorrect": 113
+        }
+      }
+    },
+    {
+      "code": "CATL",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 19,
+        "selective": 21,
+        "finish": 6,
+        "pairFinish": 2
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 48,
+          "tests": 48,
+          "levels": 6,
+          "correct": 48,
+          "repeat": 44,
+          "repeatedCorrect": 44
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 42,
+          "levels": 0,
+          "correct": 38,
+          "repeat": 38,
+          "repeatedCorrect": 38
+        },
+        "retained": {
+          "yes": 19,
+          "tests": 19,
+          "levels": 6,
+          "correct": 19,
+          "repeat": 17,
+          "repeatedCorrect": 17
+        },
+        "ordered": {
+          "yes": 19,
+          "tests": 19,
+          "levels": 6,
+          "correct": 19,
+          "repeat": 17,
+          "repeatedCorrect": 17
+        }
+      }
+    },
+    {
+      "code": "SPOR",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 62,
+        "equivalent": 21,
+        "alternativeFinish": 6,
+        "selective": 7,
+        "coupling": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 70,
+          "tests": 97,
+          "levels": 6,
+          "correct": 88,
+          "repeat": 92,
+          "repeatedCorrect": 84
+        },
+        "linkedChange": {
+          "yes": 50,
+          "tests": 91,
+          "levels": 6,
+          "correct": 76,
+          "repeat": 86,
+          "repeatedCorrect": 72
+        },
+        "retained": {
+          "yes": 62,
+          "tests": 62,
+          "levels": 6,
+          "correct": 62,
+          "repeat": 58,
+          "repeatedCorrect": 58
+        },
+        "ordered": {
+          "yes": 62,
+          "tests": 62,
+          "levels": 6,
+          "correct": 62,
+          "repeat": 58,
+          "repeatedCorrect": 58
+        }
+      }
+    },
+    {
+      "code": "ONDE",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "finish": 6,
+        "memory": 4,
+        "pairFinish": 3,
+        "selective": 5,
+        "conditional": 2
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 5,
+          "tests": 5,
+          "levels": 5,
+          "correct": 5,
+          "repeat": 3,
+          "repeatedCorrect": 3
+        },
+        "linkedChange": {
+          "yes": 3,
+          "tests": 9,
+          "levels": 3,
+          "correct": 5,
+          "repeat": 3,
+          "repeatedCorrect": 3
+        },
+        "retained": {
+          "yes": 6,
+          "tests": 6,
+          "levels": 4,
+          "correct": 6,
+          "repeat": 1,
+          "repeatedCorrect": 1
+        },
+        "ordered": {
+          "yes": 2,
+          "tests": 6,
+          "levels": 2,
+          "correct": 2,
+          "repeat": 1,
+          "repeatedCorrect": 0
+        },
+        "commandContrast": {
+          "yes": 15,
+          "tests": 15,
+          "levels": 4,
+          "correct": 15,
+          "repeat": 7,
+          "repeatedCorrect": 7
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 5,
+          "levels": 0,
+          "correct": 2,
+          "repeat": 2,
+          "repeatedCorrect": 2
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 5,
+          "levels": 0,
+          "correct": 2,
+          "repeat": 2,
+          "repeatedCorrect": 2
+        }
+      }
+    },
+    {
+      "code": "HPDL",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "memory": 24,
+        "pairFinish": 6,
+        "finish": 6,
+        "selective": 9,
+        "coupling": 9
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 42,
+          "tests": 42,
+          "levels": 6,
+          "correct": 42,
+          "repeat": 29,
+          "repeatedCorrect": 29
+        },
+        "linkedChange": {
+          "yes": 12,
+          "tests": 48,
+          "levels": 6,
+          "correct": 32,
+          "repeat": 31,
+          "repeatedCorrect": 25
+        },
+        "retained": {
+          "yes": 25,
+          "tests": 25,
+          "levels": 6,
+          "correct": 25,
+          "repeat": 19,
+          "repeatedCorrect": 19
+        },
+        "ordered": {
+          "yes": 0,
+          "tests": 25,
+          "levels": 0,
+          "correct": 19,
+          "repeat": 19,
+          "repeatedCorrect": 19
+        },
+        "commandContrast": {
+          "yes": 12,
+          "tests": 12,
+          "levels": 6,
+          "correct": 12,
+          "repeat": 7,
+          "repeatedCorrect": 7
+        }
+      }
+    },
+    {
+      "code": "DAME",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 41,
+        "coupling": 10,
+        "pairFinish": 6,
+        "finish": 6,
+        "memory": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 64,
+          "tests": 64,
+          "levels": 6,
+          "correct": 64,
+          "repeat": 57,
+          "repeatedCorrect": 57
+        },
+        "linkedChange": {
+          "yes": 57,
+          "tests": 58,
+          "levels": 6,
+          "correct": 57,
+          "repeat": 54,
+          "repeatedCorrect": 53
+        },
+        "retained": {
+          "yes": 46,
+          "tests": 52,
+          "levels": 6,
+          "correct": 45,
+          "repeat": 48,
+          "repeatedCorrect": 42
+        },
+        "ordered": {
+          "yes": 41,
+          "tests": 52,
+          "levels": 6,
+          "correct": 40,
+          "repeat": 48,
+          "repeatedCorrect": 37
+        }
+      }
+    },
+    {
+      "code": "KLOT",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 35,
+        "commonDrive": 18,
+        "transport": 25,
+        "pairFinish": 3,
+        "finish": 6,
+        "memory": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 89,
+          "tests": 89,
+          "levels": 6,
+          "correct": 89,
+          "repeat": 61,
+          "repeatedCorrect": 61
+        },
+        "linkedChange": {
+          "yes": 32,
+          "tests": 34,
+          "levels": 6,
+          "correct": 32,
+          "repeat": 17,
+          "repeatedCorrect": 17
+        },
+        "retained": {
+          "yes": 68,
+          "tests": 71,
+          "levels": 6,
+          "correct": 68,
+          "repeat": 46,
+          "repeatedCorrect": 46
+        },
+        "ordered": {
+          "yes": 43,
+          "tests": 71,
+          "levels": 6,
+          "correct": 67,
+          "repeat": 46,
+          "repeatedCorrect": 46
+        },
+        "directed": {
+          "yes": 46,
+          "tests": 49,
+          "levels": 6,
+          "correct": 46,
+          "repeat": 38,
+          "repeatedCorrect": 35
+        },
+        "sharedMovement": {
+          "yes": 18,
+          "tests": 49,
+          "levels": 6,
+          "correct": 28,
+          "repeat": 38,
+          "repeatedCorrect": 23
+        }
+      }
+    },
+    {
+      "code": "CWSE",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "commonDrive": 55,
+        "conditional": 50,
+        "pairFinish": 5,
+        "finish": 5,
+        "transport": 135,
+        "selective": 13,
+        "common": 2,
+        "coupling": 5,
+        "memory": 4,
+        "alternativeFinish": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 268,
+          "tests": 268,
+          "levels": 6,
+          "correct": 268,
+          "repeat": 238,
+          "repeatedCorrect": 238
+        },
+        "directed": {
+          "yes": 192,
+          "tests": 234,
+          "levels": 6,
+          "correct": 195,
+          "repeat": 213,
+          "repeatedCorrect": 179
+        },
+        "sharedMovement": {
+          "yes": 56,
+          "tests": 234,
+          "levels": 6,
+          "correct": 159,
+          "repeat": 213,
+          "repeatedCorrect": 156
+        },
+        "retained": {
+          "yes": 126,
+          "tests": 149,
+          "levels": 6,
+          "correct": 128,
+          "repeat": 123,
+          "repeatedCorrect": 109
+        },
+        "ordered": {
+          "yes": 127,
+          "tests": 149,
+          "levels": 6,
+          "correct": 125,
+          "repeat": 123,
+          "repeatedCorrect": 103
+        },
+        "pointContrast": {
+          "yes": 7,
+          "tests": 7,
+          "levels": 5,
+          "correct": 7,
+          "repeat": 5,
+          "repeatedCorrect": 5
+        },
+        "linkedChange": {
+          "yes": 30,
+          "tests": 30,
+          "levels": 6,
+          "correct": 30,
+          "repeat": 24,
+          "repeatedCorrect": 24
+        }
+      }
+    },
+    {
+      "code": "ISOS",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "selective": 5,
+        "pairFinish": 6,
+        "finish": 6,
+        "memory": 4,
+        "conditional": 10,
+        "equivalent": 2
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 31,
+          "tests": 33,
+          "levels": 6,
+          "correct": 32,
+          "repeat": 25,
+          "repeatedCorrect": 25
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 27,
+          "levels": 0,
+          "correct": 21,
+          "repeat": 21,
+          "repeatedCorrect": 21
+        },
+        "retained": {
+          "yes": 14,
+          "tests": 16,
+          "levels": 5,
+          "correct": 15,
+          "repeat": 12,
+          "repeatedCorrect": 12
+        },
+        "ordered": {
+          "yes": 10,
+          "tests": 16,
+          "levels": 4,
+          "correct": 9,
+          "repeat": 12,
+          "repeatedCorrect": 7
+        }
+      }
+    },
+    {
+      "code": "FOGW",
+      "wave": "C",
+      "group": "custom",
+      "roles": {
+        "transport": 17,
+        "selective": 43,
+        "conditional": 25,
+        "finish": 6,
+        "common": 30,
+        "commonDrive": 2,
+        "equivalent": 13
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 123,
+          "tests": 136,
+          "levels": 6,
+          "correct": 123,
+          "repeat": 125,
+          "repeatedCorrect": 112
+        },
+        "directed": {
+          "yes": 19,
+          "tests": 130,
+          "levels": 6,
+          "correct": 100,
+          "repeat": 119,
+          "repeatedCorrect": 98
+        },
+        "sharedMovement": {
+          "yes": 2,
+          "tests": 130,
+          "levels": 2,
+          "correct": 117,
+          "repeat": 119,
+          "repeatedCorrect": 117
+        },
+        "retained": {
+          "yes": 11,
+          "tests": 34,
+          "levels": 4,
+          "correct": 21,
+          "repeat": 26,
+          "repeatedCorrect": 19
+        },
+        "ordered": {
+          "yes": 31,
+          "tests": 34,
+          "levels": 6,
+          "correct": 31,
+          "repeat": 26,
+          "repeatedCorrect": 23
+        }
+      }
+    },
+    {
+      "code": "PORT",
+      "wave": "C",
+      "group": "custom",
+      "roles": {
+        "transport": 92,
+        "selective": 6,
+        "finish": 6,
+        "memory": 2,
+        "conditional": 10
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 116,
+          "tests": 116,
+          "levels": 6,
+          "correct": 116,
+          "repeat": 102,
+          "repeatedCorrect": 102
+        },
+        "directed": {
+          "yes": 92,
+          "tests": 110,
+          "levels": 6,
+          "correct": 93,
+          "repeat": 96,
+          "repeatedCorrect": 83
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 110,
+          "levels": 0,
+          "correct": 96,
+          "repeat": 96,
+          "repeatedCorrect": 96
+        },
+        "retained": {
+          "yes": 23,
+          "tests": 50,
+          "levels": 6,
+          "correct": 28,
+          "repeat": 40,
+          "repeatedCorrect": 24
+        },
+        "ordered": {
+          "yes": 48,
+          "tests": 50,
+          "levels": 6,
+          "correct": 47,
+          "repeat": 40,
+          "repeatedCorrect": 38
+        }
+      }
+    },
+    {
+      "code": "SIGN",
+      "wave": "C",
+      "group": "custom",
+      "roles": {
+        "selective": 41,
+        "memory": 15,
+        "conditional": 16,
+        "pairFinish": 2,
+        "finish": 6,
+        "transport": 137,
+        "commonDrive": 4,
+        "common": 2,
+        "inert": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 224,
+          "tests": 224,
+          "levels": 6,
+          "correct": 224,
+          "repeat": 200,
+          "repeatedCorrect": 200
+        },
+        "directed": {
+          "yes": 142,
+          "tests": 163,
+          "levels": 4,
+          "correct": 133,
+          "repeat": 144,
+          "repeatedCorrect": 123
+        },
+        "sharedMovement": {
+          "yes": 4,
+          "tests": 163,
+          "levels": 2,
+          "correct": 140,
+          "repeat": 144,
+          "repeatedCorrect": 140
+        },
+        "retained": {
+          "yes": 58,
+          "tests": 99,
+          "levels": 6,
+          "correct": 83,
+          "repeat": 80,
+          "repeatedCorrect": 75
+        },
+        "ordered": {
+          "yes": 65,
+          "tests": 99,
+          "levels": 6,
+          "correct": 64,
+          "repeat": 80,
+          "repeatedCorrect": 56
+        }
+      }
+    },
+    {
+      "code": "CATR",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 9,
+        "pairFinish": 6,
+        "finish": 6,
+        "coupling": 12
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 33,
+          "tests": 33,
+          "levels": 6,
+          "correct": 33,
+          "repeat": 29,
+          "repeatedCorrect": 29
+        },
+        "linkedChange": {
+          "yes": 27,
+          "tests": 27,
+          "levels": 6,
+          "correct": 27,
+          "repeat": 25,
+          "repeatedCorrect": 25
+        },
+        "retained": {
+          "yes": 21,
+          "tests": 21,
+          "levels": 6,
+          "correct": 21,
+          "repeat": 19,
+          "repeatedCorrect": 19
+        },
+        "ordered": {
+          "yes": 9,
+          "tests": 21,
+          "levels": 4,
+          "correct": 13,
+          "repeat": 19,
+          "repeatedCorrect": 12
+        }
+      }
+    },
+    {
+      "code": "RSWP",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "memory": 25,
+        "selective": 6,
+        "coupling": 30,
+        "conditional": 37,
+        "pairFinish": 5,
+        "finish": 5,
+        "common": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 56,
+          "tests": 56,
+          "levels": 6,
+          "correct": 56,
+          "repeat": 50,
+          "repeatedCorrect": 50
+        },
+        "linkedChange": {
+          "yes": 48,
+          "tests": 80,
+          "levels": 5,
+          "correct": 63,
+          "repeat": 70,
+          "repeatedCorrect": 60
+        },
+        "retained": {
+          "yes": 79,
+          "tests": 93,
+          "levels": 6,
+          "correct": 83,
+          "repeat": 82,
+          "repeatedCorrect": 75
+        },
+        "ordered": {
+          "yes": 37,
+          "tests": 93,
+          "levels": 5,
+          "correct": 76,
+          "repeat": 82,
+          "repeatedCorrect": 72
+        },
+        "commandContrast": {
+          "yes": 53,
+          "tests": 53,
+          "levels": 6,
+          "correct": 53,
+          "repeat": 47,
+          "repeatedCorrect": 47
+        }
+      }
+    },
+    {
+      "code": "ESCT",
+      "wave": "C",
+      "group": "custom",
+      "roles": {
+        "transport": 88,
+        "selective": 5,
+        "conditional": 17,
+        "pairFinish": 3,
+        "alternativeFinish": 6,
+        "common": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 118,
+          "tests": 123,
+          "levels": 6,
+          "correct": 117,
+          "repeat": 102,
+          "repeatedCorrect": 97
+        },
+        "directed": {
+          "yes": 90,
+          "tests": 92,
+          "levels": 6,
+          "correct": 88,
+          "repeat": 76,
+          "repeatedCorrect": 74
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 92,
+          "levels": 0,
+          "correct": 76,
+          "repeat": 76,
+          "repeatedCorrect": 76
+        },
+        "retained": {
+          "yes": 38,
+          "tests": 65,
+          "levels": 6,
+          "correct": 46,
+          "repeat": 49,
+          "repeatedCorrect": 40
+        },
+        "ordered": {
+          "yes": 60,
+          "tests": 65,
+          "levels": 6,
+          "correct": 59,
+          "repeat": 49,
+          "repeatedCorrect": 43
+        }
+      }
+    },
+    {
+      "code": "GRAV",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "pairFinish": 6,
+        "finish": 6,
+        "commonDrive": 15,
+        "transport": 6,
+        "conditional": 2,
+        "selective": 1,
+        "memory": 3
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 39,
+          "tests": 39,
+          "levels": 6,
+          "correct": 39,
+          "repeat": 13,
+          "repeatedCorrect": 13
+        },
+        "directed": {
+          "yes": 27,
+          "tests": 29,
+          "levels": 6,
+          "correct": 27,
+          "repeat": 10,
+          "repeatedCorrect": 9
+        },
+        "sharedMovement": {
+          "yes": 18,
+          "tests": 29,
+          "levels": 6,
+          "correct": 19,
+          "repeat": 10,
+          "repeatedCorrect": 6
+        },
+        "retained": {
+          "yes": 22,
+          "tests": 26,
+          "levels": 5,
+          "correct": 23,
+          "repeat": 7,
+          "repeatedCorrect": 6
+        },
+        "ordered": {
+          "yes": 20,
+          "tests": 26,
+          "levels": 5,
+          "correct": 19,
+          "repeat": 7,
+          "repeatedCorrect": 6
+        }
+      }
+    },
+    {
+      "code": "PRTL",
+      "wave": "C",
+      "group": "custom_3",
+      "roles": {
+        "inert": 6,
+        "coupling": 25,
+        "transport": 12,
+        "finish": 6,
+        "conditional": 26,
+        "equivalent": 16,
+        "memory": 3,
+        "missedFinish": 2,
+        "commonDrive": 16,
+        "selective": 5
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 29,
+          "tests": 29,
+          "levels": 6,
+          "correct": 29,
+          "repeat": 24,
+          "repeatedCorrect": 24
+        },
+        "linkedChange": {
+          "yes": 36,
+          "tests": 42,
+          "levels": 6,
+          "correct": 32,
+          "repeat": 32,
+          "repeatedCorrect": 23
+        },
+        "retained": {
+          "yes": 56,
+          "tests": 71,
+          "levels": 6,
+          "correct": 56,
+          "repeat": 48,
+          "repeatedCorrect": 38
+        },
+        "ordered": {
+          "yes": 33,
+          "tests": 71,
+          "levels": 5,
+          "correct": 51,
+          "repeat": 48,
+          "repeatedCorrect": 37
+        },
+        "commandContrast": {
+          "yes": 72,
+          "tests": 88,
+          "levels": 6,
+          "correct": 87,
+          "repeat": 66,
+          "repeatedCorrect": 66
+        },
+        "directed": {
+          "yes": 28,
+          "tests": 63,
+          "levels": 6,
+          "correct": 47,
+          "repeat": 49,
+          "repeatedCorrect": 42
+        },
+        "sharedMovement": {
+          "yes": 16,
+          "tests": 63,
+          "levels": 4,
+          "correct": 38,
+          "repeat": 49,
+          "repeatedCorrect": 35
+        }
+      }
+    },
+    {
+      "code": "HOLE",
+      "wave": "C",
+      "group": "custom_2",
+      "roles": {
+        "coupling": 48,
+        "pairFinish": 6,
+        "alternativeFinish": 4,
+        "finish": 2,
+        "memory": 13
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 69,
+          "tests": 73,
+          "levels": 6,
+          "correct": 71,
+          "repeat": 61,
+          "repeatedCorrect": 60
+        },
+        "linkedChange": {
+          "yes": 54,
+          "tests": 67,
+          "levels": 6,
+          "correct": 57,
+          "repeat": 58,
+          "repeatedCorrect": 48
+        },
+        "retained": {
+          "yes": 61,
+          "tests": 61,
+          "levels": 6,
+          "correct": 61,
+          "repeat": 52,
+          "repeatedCorrect": 52
+        },
+        "ordered": {
+          "yes": 0,
+          "tests": 61,
+          "levels": 0,
+          "correct": 52,
+          "repeat": 52,
+          "repeatedCorrect": 52
+        }
+      }
+    },
+    {
+      "code": "FITE",
+      "wave": "C",
+      "group": "custom",
+      "roles": {
+        "transport": 24,
+        "pairFinish": 3,
+        "finish": 6,
+        "commonDrive": 17,
+        "inert": 7,
+        "equivalent": 11,
+        "selective": 1,
+        "conditional": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 59,
+          "tests": 70,
+          "levels": 6,
+          "correct": 59,
+          "repeat": 50,
+          "repeatedCorrect": 42
+        },
+        "directed": {
+          "yes": 44,
+          "tests": 60,
+          "levels": 6,
+          "correct": 43,
+          "repeat": 42,
+          "repeatedCorrect": 31
+        },
+        "sharedMovement": {
+          "yes": 20,
+          "tests": 60,
+          "levels": 6,
+          "correct": 27,
+          "repeat": 42,
+          "repeatedCorrect": 21
+        },
+        "retained": {
+          "yes": 22,
+          "tests": 40,
+          "levels": 6,
+          "correct": 20,
+          "repeat": 24,
+          "repeatedCorrect": 12
+        },
+        "ordered": {
+          "yes": 22,
+          "tests": 40,
+          "levels": 6,
+          "correct": 21,
+          "repeat": 24,
+          "repeatedCorrect": 13
+        }
+      }
+    },
+    {
+      "code": "REGN",
+      "wave": "C",
+      "group": "custom",
+      "roles": {
+        "pairFinish": 4,
+        "finish": 4,
+        "conditional": 6,
+        "selective": 11,
+        "alternativeFinish": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 25,
+          "tests": 27,
+          "levels": 6,
+          "correct": 25,
+          "repeat": 23,
+          "repeatedCorrect": 21
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 21,
+          "levels": 0,
+          "correct": 17,
+          "repeat": 17,
+          "repeatedCorrect": 17
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 21,
+          "levels": 0,
+          "correct": 17,
+          "repeat": 17,
+          "repeatedCorrect": 17
+        },
+        "retained": {
+          "yes": 6,
+          "tests": 6,
+          "levels": 5,
+          "correct": 6,
+          "repeat": 4,
+          "repeatedCorrect": 4
+        },
+        "ordered": {
+          "yes": 6,
+          "tests": 6,
+          "levels": 5,
+          "correct": 6,
+          "repeat": 4,
+          "repeatedCorrect": 4
+        }
+      }
+    },
+    {
+      "code": "ZIPP",
+      "wave": "D",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 89,
+        "pairFinish": 6,
+        "alternativeFinish": 1,
+        "finish": 5
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 100,
+          "tests": 101,
+          "levels": 6,
+          "correct": 99,
+          "repeat": 99,
+          "repeatedCorrect": 98
+        },
+        "linkedChange": {
+          "yes": 95,
+          "tests": 95,
+          "levels": 6,
+          "correct": 95,
+          "repeat": 94,
+          "repeatedCorrect": 94
+        },
+        "retained": {
+          "yes": 89,
+          "tests": 89,
+          "levels": 6,
+          "correct": 89,
+          "repeat": 88,
+          "repeatedCorrect": 88
+        },
+        "ordered": {
+          "yes": 89,
+          "tests": 89,
+          "levels": 6,
+          "correct": 89,
+          "repeat": 88,
+          "repeatedCorrect": 88
+        }
+      }
+    },
+    {
+      "code": "MIND",
+      "wave": "D",
+      "group": "custom",
+      "roles": {
+        "equivalent": 3,
+        "selective": 1,
+        "conditional": 53,
+        "coupling": 17,
+        "pairFinish": 6,
+        "alternativeFinish": 4,
+        "finish": 2
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 79,
+          "tests": 86,
+          "levels": 6,
+          "correct": 80,
+          "repeat": 71,
+          "repeatedCorrect": 67
+        },
+        "linkedChange": {
+          "yes": 28,
+          "tests": 80,
+          "levels": 6,
+          "correct": 61,
+          "repeat": 67,
+          "repeatedCorrect": 53
+        },
+        "retained": {
+          "yes": 53,
+          "tests": 67,
+          "levels": 6,
+          "correct": 47,
+          "repeat": 60,
+          "repeatedCorrect": 43
+        },
+        "ordered": {
+          "yes": 53,
+          "tests": 67,
+          "levels": 6,
+          "correct": 61,
+          "repeat": 60,
+          "repeatedCorrect": 56
+        }
+      }
+    },
+    {
+      "code": "GORI",
+      "wave": "D",
+      "group": "custom",
+      "roles": {
+        "selective": 14,
+        "missedFinish": 4,
+        "memory": 15,
+        "pairFinish": 4,
+        "finish": 6,
+        "equivalent": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 33,
+          "tests": 33,
+          "levels": 6,
+          "correct": 33,
+          "repeat": 24,
+          "repeatedCorrect": 24
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 22,
+          "levels": 0,
+          "correct": 18,
+          "repeat": 18,
+          "repeatedCorrect": 18
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 22,
+          "levels": 0,
+          "correct": 18,
+          "repeat": 18,
+          "repeatedCorrect": 18
+        },
+        "retained": {
+          "yes": 15,
+          "tests": 19,
+          "levels": 4,
+          "correct": 17,
+          "repeat": 10,
+          "repeatedCorrect": 10
+        },
+        "ordered": {
+          "yes": 0,
+          "tests": 19,
+          "levels": 0,
+          "correct": 10,
+          "repeat": 10,
+          "repeatedCorrect": 10
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 12,
+          "levels": 0,
+          "correct": 5,
+          "repeat": 5,
+          "repeatedCorrect": 5
+        },
+        "pointContrast": {
+          "yes": 10,
+          "tests": 11,
+          "levels": 6,
+          "correct": 10,
+          "repeat": 7,
+          "repeatedCorrect": 6
+        }
+      }
+    },
+    {
+      "code": "LOGI",
+      "wave": "D",
+      "group": "custom",
+      "roles": {
+        "pairFinish": 6,
+        "finish": 6,
+        "coupling": 4
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 16,
+          "tests": 16,
+          "levels": 6,
+          "correct": 16,
+          "repeat": 14,
+          "repeatedCorrect": 14
+        },
+        "linkedChange": {
+          "yes": 10,
+          "tests": 10,
+          "levels": 6,
+          "correct": 10,
+          "repeat": 9,
+          "repeatedCorrect": 9
+        },
+        "retained": {
+          "yes": 4,
+          "tests": 4,
+          "levels": 4,
+          "correct": 4,
+          "repeat": 3,
+          "repeatedCorrect": 3
+        },
+        "ordered": {
+          "yes": 0,
+          "tests": 4,
+          "levels": 0,
+          "correct": 3,
+          "repeat": 3,
+          "repeatedCorrect": 3
+        }
+      }
+    },
+    {
+      "code": "CRAF",
+      "wave": "D",
+      "group": "custom",
+      "roles": {
+        "conditional": 64,
+        "pairFinish": 6,
+        "finish": 6,
+        "coupling": 15,
+        "memory": 15,
+        "selective": 1,
+        "inert": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 108,
+          "tests": 108,
+          "levels": 6,
+          "correct": 108,
+          "repeat": 95,
+          "repeatedCorrect": 95
+        },
+        "linkedChange": {
+          "yes": 44,
+          "tests": 102,
+          "levels": 6,
+          "correct": 83,
+          "repeat": 91,
+          "repeatedCorrect": 74
+        },
+        "retained": {
+          "yes": 58,
+          "tests": 96,
+          "levels": 6,
+          "correct": 79,
+          "repeat": 85,
+          "repeatedCorrect": 71
+        },
+        "ordered": {
+          "yes": 64,
+          "tests": 96,
+          "levels": 6,
+          "correct": 69,
+          "repeat": 85,
+          "repeatedCorrect": 59
+        }
+      }
+    },
+    {
+      "code": "DNOI",
+      "wave": "D",
+      "group": "custom",
+      "roles": {
+        "conditional": 47,
+        "pairFinish": 6,
+        "finish": 6
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 59,
+          "tests": 59,
+          "levels": 6,
+          "correct": 59,
+          "repeat": 51,
+          "repeatedCorrect": 51
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 53,
+          "levels": 0,
+          "correct": 48,
+          "repeat": 48,
+          "repeatedCorrect": 48
+        },
+        "retained": {
+          "yes": 47,
+          "tests": 47,
+          "levels": 6,
+          "correct": 47,
+          "repeat": 42,
+          "repeatedCorrect": 42
+        },
+        "ordered": {
+          "yes": 47,
+          "tests": 47,
+          "levels": 6,
+          "correct": 47,
+          "repeat": 42,
+          "repeatedCorrect": 42
+        }
+      }
+    },
+    {
+      "code": "TICT",
+      "wave": "D",
+      "group": "custom_2",
+      "roles": {
+        "conditional": 22,
+        "pairFinish": 6,
+        "alternativeFinish": 2,
+        "coupling": 12,
+        "finish": 4,
+        "memory": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 45,
+          "tests": 47,
+          "levels": 6,
+          "correct": 44,
+          "repeat": 45,
+          "repeatedCorrect": 43
+        },
+        "linkedChange": {
+          "yes": 30,
+          "tests": 41,
+          "levels": 4,
+          "correct": 29,
+          "repeat": 40,
+          "repeatedCorrect": 29
+        },
+        "retained": {
+          "yes": 35,
+          "tests": 35,
+          "levels": 6,
+          "correct": 35,
+          "repeat": 34,
+          "repeatedCorrect": 34
+        },
+        "ordered": {
+          "yes": 22,
+          "tests": 35,
+          "levels": 6,
+          "correct": 22,
+          "repeat": 34,
+          "repeatedCorrect": 21
+        }
+      }
+    },
+    {
+      "code": "STCK",
+      "wave": "D",
+      "group": "custom",
+      "roles": {
+        "coupling": 4,
+        "pairFinish": 3,
+        "finish": 6,
+        "selective": 11,
+        "conditional": 17,
+        "equivalent": 9,
+        "memory": 2
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 19,
+          "tests": 28,
+          "levels": 6,
+          "correct": 21,
+          "repeat": 16,
+          "repeatedCorrect": 11
+        },
+        "linkedChange": {
+          "yes": 4,
+          "tests": 36,
+          "levels": 3,
+          "correct": 17,
+          "repeat": 19,
+          "repeatedCorrect": 15
+        },
+        "retained": {
+          "yes": 20,
+          "tests": 23,
+          "levels": 6,
+          "correct": 20,
+          "repeat": 11,
+          "repeatedCorrect": 8
+        },
+        "ordered": {
+          "yes": 17,
+          "tests": 23,
+          "levels": 5,
+          "correct": 17,
+          "repeat": 11,
+          "repeatedCorrect": 7
+        },
+        "commandContrast": {
+          "yes": 24,
+          "tests": 24,
+          "levels": 6,
+          "correct": 24,
+          "repeat": 17,
+          "repeatedCorrect": 17
+        }
+      }
+    },
+    {
+      "code": "TRIA",
+      "wave": "D",
+      "group": "custom_2",
+      "roles": {
+        "pairFinish": 6,
+        "finish": 6,
+        "conditional": 33,
+        "coupling": 20
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 65,
+          "tests": 65,
+          "levels": 6,
+          "correct": 65,
+          "repeat": 60,
+          "repeatedCorrect": 60
+        },
+        "linkedChange": {
+          "yes": 35,
+          "tests": 59,
+          "levels": 6,
+          "correct": 53,
+          "repeat": 55,
+          "repeatedCorrect": 51
+        },
+        "retained": {
+          "yes": 51,
+          "tests": 53,
+          "levels": 5,
+          "correct": 51,
+          "repeat": 49,
+          "repeatedCorrect": 47
+        },
+        "ordered": {
+          "yes": 33,
+          "tests": 53,
+          "levels": 5,
+          "correct": 42,
+          "repeat": 49,
+          "repeatedCorrect": 38
+        }
+      }
+    },
+    {
+      "code": "VOIS",
+      "wave": "D",
+      "group": "custom_2",
+      "roles": {
+        "equivalent": 6,
+        "transport": 117,
+        "conditional": 28,
+        "finish": 6,
+        "memory": 17,
+        "selective": 7,
+        "commonDrive": 3,
+        "pairFinish": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 180,
+          "tests": 186,
+          "levels": 6,
+          "correct": 177,
+          "repeat": 168,
+          "repeatedCorrect": 161
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 33,
+          "levels": 0,
+          "correct": 29,
+          "repeat": 29,
+          "repeatedCorrect": 29
+        },
+        "retained": {
+          "yes": 28,
+          "tests": 81,
+          "levels": 6,
+          "correct": 71,
+          "repeat": 69,
+          "repeatedCorrect": 67
+        },
+        "ordered": {
+          "yes": 48,
+          "tests": 81,
+          "levels": 6,
+          "correct": 68,
+          "repeat": 69,
+          "repeatedCorrect": 62
+        },
+        "directed": {
+          "yes": 120,
+          "tests": 147,
+          "levels": 6,
+          "correct": 123,
+          "repeat": 133,
+          "repeatedCorrect": 112
+        },
+        "sharedMovement": {
+          "yes": 3,
+          "tests": 147,
+          "levels": 2,
+          "correct": 130,
+          "repeat": 133,
+          "repeatedCorrect": 130
+        }
+      }
+    },
+    {
+      "code": "HANO",
+      "wave": "D",
+      "group": "custom",
+      "roles": {
+        "conditional": 113,
+        "pairFinish": 4,
+        "alternativeFinish": 3,
+        "coupling": 1,
+        "finish": 1,
+        "memory": 1,
+        "inert": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 117,
+          "tests": 120,
+          "levels": 4,
+          "correct": 116,
+          "repeat": 109,
+          "repeatedCorrect": 108
+        },
+        "linkedChange": {
+          "yes": 67,
+          "tests": 118,
+          "levels": 4,
+          "correct": 78,
+          "repeat": 108,
+          "repeatedCorrect": 72
+        },
+        "retained": {
+          "yes": 58,
+          "tests": 116,
+          "levels": 4,
+          "correct": 86,
+          "repeat": 105,
+          "repeatedCorrect": 83
+        },
+        "ordered": {
+          "yes": 113,
+          "tests": 116,
+          "levels": 4,
+          "correct": 113,
+          "repeat": 105,
+          "repeatedCorrect": 104
+        },
+        "commandContrast": {
+          "yes": 4,
+          "tests": 4,
+          "levels": 2,
+          "correct": 4,
+          "repeat": 1,
+          "repeatedCorrect": 1
+        }
+      }
+    },
+    {
+      "code": "SNAR",
+      "wave": "D",
+      "group": "custom_3",
+      "roles": {
+        "conditional": 54,
+        "selective": 59,
+        "pairFinish": 4,
+        "finish": 6,
+        "transport": 8,
+        "memory": 4,
+        "common": 8,
+        "equivalent": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 143,
+          "tests": 145,
+          "levels": 6,
+          "correct": 143,
+          "repeat": 127,
+          "repeatedCorrect": 125
+        },
+        "retained": {
+          "yes": 53,
+          "tests": 65,
+          "levels": 6,
+          "correct": 50,
+          "repeat": 51,
+          "repeatedCorrect": 40
+        },
+        "ordered": {
+          "yes": 58,
+          "tests": 65,
+          "levels": 6,
+          "correct": 56,
+          "repeat": 51,
+          "repeatedCorrect": 45
+        },
+        "directed": {
+          "yes": 9,
+          "tests": 130,
+          "levels": 5,
+          "correct": 109,
+          "repeat": 115,
+          "repeatedCorrect": 107
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 130,
+          "levels": 0,
+          "correct": 115,
+          "repeat": 115,
+          "repeatedCorrect": 115
+        }
+      }
+    },
+    {
+      "code": "SMLP",
+      "wave": "D",
+      "group": "custom_3",
+      "roles": {
+        "pairFinish": 6,
+        "finish": 6,
+        "memory": 14,
+        "coupling": 3
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 12,
+          "tests": 12,
+          "levels": 6,
+          "correct": 12,
+          "repeat": 9,
+          "repeatedCorrect": 9
+        },
+        "linkedChange": {
+          "yes": 3,
+          "tests": 23,
+          "levels": 3,
+          "correct": 15,
+          "repeat": 19,
+          "repeatedCorrect": 15
+        },
+        "pointContrast": {
+          "yes": 17,
+          "tests": 17,
+          "levels": 5,
+          "correct": 17,
+          "repeat": 15,
+          "repeatedCorrect": 15
+        },
+        "retained": {
+          "yes": 17,
+          "tests": 17,
+          "levels": 5,
+          "correct": 17,
+          "repeat": 15,
+          "repeatedCorrect": 15
+        },
+        "ordered": {
+          "yes": 0,
+          "tests": 17,
+          "levels": 0,
+          "correct": 15,
+          "repeat": 15,
+          "repeatedCorrect": 15
+        }
+      }
+    },
+    {
+      "code": "KATA",
+      "wave": "D",
+      "group": "custom_2",
+      "roles": {
+        "conditional": 44,
+        "selective": 85,
+        "finish": 6,
+        "common": 10,
+        "memory": 3,
+        "commonDrive": 2,
+        "transport": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 144,
+          "tests": 144,
+          "levels": 6,
+          "correct": 144,
+          "repeat": 121,
+          "repeatedCorrect": 121
+        },
+        "linkedChange": {
+          "yes": 15,
+          "tests": 26,
+          "levels": 6,
+          "correct": 24,
+          "repeat": 15,
+          "repeatedCorrect": 15
+        },
+        "retained": {
+          "yes": 45,
+          "tests": 59,
+          "levels": 6,
+          "correct": 55,
+          "repeat": 39,
+          "repeatedCorrect": 37
+        },
+        "ordered": {
+          "yes": 45,
+          "tests": 59,
+          "levels": 6,
+          "correct": 54,
+          "repeat": 39,
+          "repeatedCorrect": 37
+        },
+        "directed": {
+          "yes": 6,
+          "tests": 107,
+          "levels": 2,
+          "correct": 94,
+          "repeat": 98,
+          "repeatedCorrect": 93
+        },
+        "sharedMovement": {
+          "yes": 2,
+          "tests": 107,
+          "levels": 1,
+          "correct": 96,
+          "repeat": 98,
+          "repeatedCorrect": 96
+        },
+        "pointContrast": {
+          "yes": 10,
+          "tests": 10,
+          "levels": 4,
+          "correct": 10,
+          "repeat": 9,
+          "repeatedCorrect": 9
+        }
+      }
+    },
+    {
+      "code": "THER",
+      "wave": "D",
+      "group": "custom_3",
+      "roles": {
+        "coupling": 3,
+        "pairFinish": 6,
+        "alternativeFinish": 2,
+        "conditional": 10,
+        "finish": 4
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 23,
+          "tests": 25,
+          "levels": 6,
+          "correct": 22,
+          "repeat": 23,
+          "repeatedCorrect": 21
+        },
+        "linkedChange": {
+          "yes": 17,
+          "tests": 19,
+          "levels": 6,
+          "correct": 17,
+          "repeat": 18,
+          "repeatedCorrect": 16
+        },
+        "retained": {
+          "yes": 13,
+          "tests": 13,
+          "levels": 6,
+          "correct": 13,
+          "repeat": 12,
+          "repeatedCorrect": 12
+        },
+        "ordered": {
+          "yes": 10,
+          "tests": 13,
+          "levels": 5,
+          "correct": 9,
+          "repeat": 12,
+          "repeatedCorrect": 9
+        }
+      }
+    },
+    {
+      "code": "LP85",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "selective": 17,
+        "finish": 7,
+        "coupling": 37,
+        "pairFinish": 6,
+        "conditional": 4,
+        "equivalent": 9,
+        "alternativeFinish": 1,
+        "memory": 4
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 75,
+          "tests": 85,
+          "levels": 8,
+          "correct": 75,
+          "repeat": 80,
+          "repeatedCorrect": 70
+        },
+        "linkedChange": {
+          "yes": 45,
+          "tests": 77,
+          "levels": 6,
+          "correct": 47,
+          "repeat": 72,
+          "repeatedCorrect": 43
+        },
+        "retained": {
+          "yes": 19,
+          "tests": 21,
+          "levels": 7,
+          "correct": 19,
+          "repeat": 19,
+          "repeatedCorrect": 17
+        },
+        "ordered": {
+          "yes": 4,
+          "tests": 21,
+          "levels": 3,
+          "correct": 15,
+          "repeat": 19,
+          "repeatedCorrect": 14
+        }
+      }
+    },
+    {
+      "code": "SP80",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "transport": 50,
+        "pairFinish": 6,
+        "finish": 6,
+        "conditional": 22,
+        "commonDrive": 11,
+        "selective": 13,
+        "memory": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 109,
+          "tests": 109,
+          "levels": 6,
+          "correct": 109,
+          "repeat": 86,
+          "repeatedCorrect": 86
+        },
+        "directed": {
+          "yes": 65,
+          "tests": 86,
+          "levels": 6,
+          "correct": 67,
+          "repeat": 69,
+          "repeatedCorrect": 55
+        },
+        "sharedMovement": {
+          "yes": 11,
+          "tests": 86,
+          "levels": 2,
+          "correct": 59,
+          "repeat": 69,
+          "repeatedCorrect": 59
+        },
+        "linkedChange": {
+          "yes": 17,
+          "tests": 17,
+          "levels": 5,
+          "correct": 17,
+          "repeat": 12,
+          "repeatedCorrect": 12
+        },
+        "retained": {
+          "yes": 39,
+          "tests": 39,
+          "levels": 5,
+          "correct": 39,
+          "repeat": 25,
+          "repeatedCorrect": 25
+        },
+        "ordered": {
+          "yes": 24,
+          "tests": 39,
+          "levels": 5,
+          "correct": 35,
+          "repeat": 25,
+          "repeatedCorrect": 25
+        }
+      }
+    },
+    {
+      "code": "TN36",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "memory": 106,
+        "pairFinish": 7,
+        "finish": 5,
+        "coupling": 25,
+        "selective": 2,
+        "common": 2,
+        "equivalent": 1,
+        "alternativeFinish": 2,
+        "conditional": 3
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 150,
+          "tests": 153,
+          "levels": 7,
+          "correct": 150,
+          "repeat": 147,
+          "repeatedCorrect": 144
+        },
+        "linkedChange": {
+          "yes": 25,
+          "tests": 146,
+          "levels": 6,
+          "correct": 123,
+          "repeat": 141,
+          "repeatedCorrect": 121
+        },
+        "retained": {
+          "yes": 128,
+          "tests": 139,
+          "levels": 7,
+          "correct": 123,
+          "repeat": 134,
+          "repeatedCorrect": 121
+        },
+        "ordered": {
+          "yes": 3,
+          "tests": 139,
+          "levels": 2,
+          "correct": 131,
+          "repeat": 134,
+          "repeatedCorrect": 131
+        }
+      }
+    },
+    {
+      "code": "TR87",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "selective": 162,
+        "memory": 38,
+        "transport": 39,
+        "finish": 6,
+        "missedFinish": 2,
+        "conditional": 11
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 258,
+          "tests": 258,
+          "levels": 6,
+          "correct": 258,
+          "repeat": 244,
+          "repeatedCorrect": 244
+        },
+        "directed": {
+          "yes": 39,
+          "tests": 250,
+          "levels": 6,
+          "correct": 214,
+          "repeat": 236,
+          "repeatedCorrect": 210
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 250,
+          "levels": 0,
+          "correct": 236,
+          "repeat": 236,
+          "repeatedCorrect": 236
+        },
+        "retained": {
+          "yes": 76,
+          "tests": 82,
+          "levels": 6,
+          "correct": 78,
+          "repeat": 72,
+          "repeatedCorrect": 72
+        },
+        "ordered": {
+          "yes": 38,
+          "tests": 82,
+          "levels": 6,
+          "correct": 75,
+          "repeat": 72,
+          "repeatedCorrect": 72
+        }
+      }
+    },
+    {
+      "code": "FT09",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "memory": 53,
+        "pairFinish": 6,
+        "finish": 6,
+        "equivalent": 2,
+        "selective": 2,
+        "coupling": 6
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 72,
+          "tests": 75,
+          "levels": 6,
+          "correct": 72,
+          "repeat": 65,
+          "repeatedCorrect": 62
+        },
+        "linkedChange": {
+          "yes": 6,
+          "tests": 69,
+          "levels": 2,
+          "correct": 57,
+          "repeat": 62,
+          "repeatedCorrect": 55
+        },
+        "retained": {
+          "yes": 59,
+          "tests": 61,
+          "levels": 6,
+          "correct": 59,
+          "repeat": 55,
+          "repeatedCorrect": 53
+        },
+        "ordered": {
+          "yes": 0,
+          "tests": 61,
+          "levels": 0,
+          "correct": 55,
+          "repeat": 55,
+          "repeatedCorrect": 55
+        }
+      }
+    },
+    {
+      "code": "VC33",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "selective": 92,
+        "finish": 7,
+        "memory": 23,
+        "coupling": 43,
+        "equivalent": 2,
+        "conditional": 32,
+        "missedFinish": 1,
+        "inert": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 199,
+          "tests": 201,
+          "levels": 7,
+          "correct": 199,
+          "repeat": 198,
+          "repeatedCorrect": 196
+        },
+        "linkedChange": {
+          "yes": 47,
+          "tests": 193,
+          "levels": 5,
+          "correct": 142,
+          "repeat": 190,
+          "repeatedCorrect": 141
+        },
+        "retained": {
+          "yes": 57,
+          "tests": 65,
+          "levels": 6,
+          "correct": 56,
+          "repeat": 63,
+          "repeatedCorrect": 55
+        },
+        "ordered": {
+          "yes": 32,
+          "tests": 65,
+          "levels": 4,
+          "correct": 32,
+          "repeat": 63,
+          "repeatedCorrect": 31
+        }
+      }
+    },
+    {
+      "code": "DC22",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "coupling": 1,
+        "transport": 306,
+        "memory": 41,
+        "finish": 6,
+        "conditional": 27,
+        "pairFinish": 1,
+        "equivalent": 8,
+        "selective": 61,
+        "inert": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 370,
+          "tests": 370,
+          "levels": 6,
+          "correct": 370,
+          "repeat": 329,
+          "repeatedCorrect": 329
+        },
+        "linkedChange": {
+          "yes": 1,
+          "tests": 134,
+          "levels": 1,
+          "correct": 92,
+          "repeat": 93,
+          "repeatedCorrect": 91
+        },
+        "retained": {
+          "yes": 129,
+          "tests": 179,
+          "levels": 6,
+          "correct": 129,
+          "repeat": 133,
+          "repeatedCorrect": 94
+        },
+        "ordered": {
+          "yes": 92,
+          "tests": 179,
+          "levels": 6,
+          "correct": 102,
+          "repeat": 133,
+          "repeatedCorrect": 87
+        },
+        "directed": {
+          "yes": 307,
+          "tests": 317,
+          "levels": 6,
+          "correct": 307,
+          "repeat": 300,
+          "repeatedCorrect": 290
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 317,
+          "levels": 0,
+          "correct": 300,
+          "repeat": 300,
+          "repeatedCorrect": 300
+        },
+        "pointContrast": {
+          "yes": 79,
+          "tests": 87,
+          "levels": 5,
+          "correct": 76,
+          "repeat": 70,
+          "repeatedCorrect": 62
+        }
+      }
+    },
+    {
+      "code": "LF52",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "conditional": 266,
+        "equivalent": 20,
+        "coupling": 77,
+        "pairFinish": 10,
+        "finish": 10,
+        "commonDrive": 297,
+        "selective": 61,
+        "memory": 3,
+        "common": 2,
+        "transport": 23
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 301,
+          "tests": 321,
+          "levels": 10,
+          "correct": 299,
+          "repeat": 310,
+          "repeatedCorrect": 289
+        },
+        "linkedChange": {
+          "yes": 332,
+          "tests": 352,
+          "levels": 10,
+          "correct": 330,
+          "repeat": 326,
+          "repeatedCorrect": 305
+        },
+        "retained": {
+          "yes": 299,
+          "tests": 503,
+          "levels": 9,
+          "correct": 465,
+          "repeat": 465,
+          "repeatedCorrect": 436
+        },
+        "ordered": {
+          "yes": 399,
+          "tests": 503,
+          "levels": 10,
+          "correct": 410,
+          "repeat": 465,
+          "repeatedCorrect": 391
+        },
+        "commandContrast": {
+          "yes": 448,
+          "tests": 448,
+          "levels": 9,
+          "correct": 448,
+          "repeat": 413,
+          "repeatedCorrect": 413
+        },
+        "directed": {
+          "yes": 320,
+          "tests": 407,
+          "levels": 8,
+          "correct": 319,
+          "repeat": 387,
+          "repeatedCorrect": 301
+        },
+        "sharedMovement": {
+          "yes": 297,
+          "tests": 407,
+          "levels": 8,
+          "correct": 296,
+          "repeat": 387,
+          "repeatedCorrect": 278
+        }
+      }
+    },
+    {
+      "code": "SC25",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "equivalent": 2,
+        "conditional": 56,
+        "memory": 19,
+        "coupling": 5,
+        "commonDrive": 53,
+        "finish": 6,
+        "selective": 6,
+        "missedFinish": 1,
+        "inert": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 91,
+          "tests": 92,
+          "levels": 6,
+          "correct": 90,
+          "repeat": 70,
+          "repeatedCorrect": 69
+        },
+        "directed": {
+          "yes": 53,
+          "tests": 71,
+          "levels": 6,
+          "correct": 56,
+          "repeat": 57,
+          "repeatedCorrect": 47
+        },
+        "sharedMovement": {
+          "yes": 53,
+          "tests": 71,
+          "levels": 6,
+          "correct": 56,
+          "repeat": 57,
+          "repeatedCorrect": 47
+        },
+        "retained": {
+          "yes": 64,
+          "tests": 93,
+          "levels": 6,
+          "correct": 66,
+          "repeat": 70,
+          "repeatedCorrect": 49
+        },
+        "ordered": {
+          "yes": 65,
+          "tests": 93,
+          "levels": 6,
+          "correct": 64,
+          "repeat": 70,
+          "repeatedCorrect": 47
+        },
+        "pointContrast": {
+          "yes": 56,
+          "tests": 57,
+          "levels": 6,
+          "correct": 55,
+          "repeat": 52,
+          "repeatedCorrect": 51
+        },
+        "linkedChange": {
+          "yes": 17,
+          "tests": 71,
+          "levels": 6,
+          "correct": 59,
+          "repeat": 58,
+          "repeatedCorrect": 51
+        }
+      }
+    },
+    {
+      "code": "SK48",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "commonDrive": 161,
+        "selective": 38,
+        "conditional": 24,
+        "transport": 96,
+        "pairFinish": 3,
+        "finish": 5,
+        "common": 24,
+        "memory": 5,
+        "inert": 29,
+        "equivalent": 139,
+        "coupling": 16
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 364,
+          "tests": 364,
+          "levels": 8,
+          "correct": 364,
+          "repeat": 347,
+          "repeatedCorrect": 347
+        },
+        "directed": {
+          "yes": 260,
+          "tests": 359,
+          "levels": 8,
+          "correct": 267,
+          "repeat": 342,
+          "repeatedCorrect": 254
+        },
+        "sharedMovement": {
+          "yes": 164,
+          "tests": 359,
+          "levels": 8,
+          "correct": 290,
+          "repeat": 342,
+          "repeatedCorrect": 281
+        },
+        "retained": {
+          "yes": 101,
+          "tests": 335,
+          "levels": 8,
+          "correct": 275,
+          "repeat": 310,
+          "repeatedCorrect": 267
+        },
+        "ordered": {
+          "yes": 84,
+          "tests": 335,
+          "levels": 5,
+          "correct": 280,
+          "repeat": 310,
+          "repeatedCorrect": 273
+        },
+        "pointContrast": {
+          "yes": 37,
+          "tests": 176,
+          "levels": 3,
+          "correct": 125,
+          "repeat": 162,
+          "repeatedCorrect": 122
+        },
+        "linkedChange": {
+          "yes": 16,
+          "tests": 176,
+          "levels": 3,
+          "correct": 148,
+          "repeat": 162,
+          "repeatedCorrect": 147
+        }
+      }
+    },
+    {
+      "code": "G50T",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "transport": 144,
+        "selective": 78,
+        "conditional": 50,
+        "finish": 7,
+        "memory": 1,
+        "commonDrive": 13,
+        "equivalent": 1,
+        "inert": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 294,
+          "tests": 295,
+          "levels": 7,
+          "correct": 294,
+          "repeat": 272,
+          "repeatedCorrect": 271
+        },
+        "directed": {
+          "yes": 157,
+          "tests": 275,
+          "levels": 7,
+          "correct": 151,
+          "repeat": 255,
+          "repeatedCorrect": 142
+        },
+        "sharedMovement": {
+          "yes": 13,
+          "tests": 275,
+          "levels": 3,
+          "correct": 242,
+          "repeat": 255,
+          "repeatedCorrect": 242
+        },
+        "retained": {
+          "yes": 89,
+          "tests": 112,
+          "levels": 7,
+          "correct": 101,
+          "repeat": 93,
+          "repeatedCorrect": 89
+        },
+        "ordered": {
+          "yes": 88,
+          "tests": 112,
+          "levels": 7,
+          "correct": 103,
+          "repeat": 93,
+          "repeatedCorrect": 90
+        }
+      }
+    },
+    {
+      "code": "CD82",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "conditional": 22,
+        "selective": 8,
+        "pairFinish": 6,
+        "finish": 6,
+        "memory": 15,
+        "coupling": 13
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 63,
+          "tests": 63,
+          "levels": 6,
+          "correct": 63,
+          "repeat": 32,
+          "repeatedCorrect": 32
+        },
+        "directed": {
+          "yes": 0,
+          "tests": 34,
+          "levels": 0,
+          "correct": 18,
+          "repeat": 18,
+          "repeatedCorrect": 18
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 34,
+          "levels": 0,
+          "correct": 18,
+          "repeat": 18,
+          "repeatedCorrect": 18
+        },
+        "retained": {
+          "yes": 50,
+          "tests": 50,
+          "levels": 6,
+          "correct": 50,
+          "repeat": 23,
+          "repeatedCorrect": 23
+        },
+        "ordered": {
+          "yes": 22,
+          "tests": 50,
+          "levels": 6,
+          "correct": 32,
+          "repeat": 23,
+          "repeatedCorrect": 21
+        },
+        "linkedChange": {
+          "yes": 17,
+          "tests": 19,
+          "levels": 5,
+          "correct": 17,
+          "repeat": 4,
+          "repeatedCorrect": 3
+        },
+        "pointContrast": {
+          "yes": 7,
+          "tests": 7,
+          "levels": 4,
+          "correct": 7,
+          "repeat": 1,
+          "repeatedCorrect": 1
+        }
+      }
+    },
+    {
+      "code": "LS20",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "commonDrive": 227,
+        "transport": 28,
+        "finish": 7,
+        "conditional": 50,
+        "selective": 48,
+        "pairFinish": 2,
+        "memory": 3
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 365,
+          "tests": 365,
+          "levels": 7,
+          "correct": 365,
+          "repeat": 349,
+          "repeatedCorrect": 349
+        },
+        "directed": {
+          "yes": 255,
+          "tests": 358,
+          "levels": 7,
+          "correct": 252,
+          "repeat": 342,
+          "repeatedCorrect": 236
+        },
+        "sharedMovement": {
+          "yes": 227,
+          "tests": 358,
+          "levels": 7,
+          "correct": 234,
+          "repeat": 342,
+          "repeatedCorrect": 219
+        },
+        "retained": {
+          "yes": 108,
+          "tests": 160,
+          "levels": 7,
+          "correct": 99,
+          "repeat": 148,
+          "repeatedCorrect": 93
+        },
+        "ordered": {
+          "yes": 148,
+          "tests": 160,
+          "levels": 7,
+          "correct": 145,
+          "repeat": 148,
+          "repeatedCorrect": 135
+        }
+      }
+    },
+    {
+      "code": "TU93",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "transport": 71,
+        "selective": 49,
+        "conditional": 46,
+        "pairFinish": 5,
+        "finish": 8,
+        "commonDrive": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 183,
+          "tests": 183,
+          "levels": 9,
+          "correct": 183,
+          "repeat": 167,
+          "repeatedCorrect": 167
+        },
+        "directed": {
+          "yes": 77,
+          "tests": 175,
+          "levels": 9,
+          "correct": 95,
+          "repeat": 159,
+          "repeatedCorrect": 86
+        },
+        "sharedMovement": {
+          "yes": 4,
+          "tests": 175,
+          "levels": 3,
+          "correct": 155,
+          "repeat": 159,
+          "repeatedCorrect": 155
+        },
+        "retained": {
+          "yes": 48,
+          "tests": 99,
+          "levels": 9,
+          "correct": 58,
+          "repeat": 87,
+          "repeatedCorrect": 51
+        },
+        "ordered": {
+          "yes": 95,
+          "tests": 99,
+          "levels": 9,
+          "correct": 94,
+          "repeat": 87,
+          "repeatedCorrect": 82
+        }
+      }
+    },
+    {
+      "code": "WA30",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "commonDrive": 343,
+        "conditional": 110,
+        "transport": 47,
+        "selective": 51,
+        "memory": 9,
+        "pairFinish": 7,
+        "finish": 6,
+        "alternativeFinish": 3,
+        "common": 33,
+        "equivalent": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 606,
+          "tests": 610,
+          "levels": 9,
+          "correct": 606,
+          "repeat": 586,
+          "repeatedCorrect": 582
+        },
+        "directed": {
+          "yes": 396,
+          "tests": 526,
+          "levels": 9,
+          "correct": 392,
+          "repeat": 507,
+          "repeatedCorrect": 377
+        },
+        "sharedMovement": {
+          "yes": 347,
+          "tests": 526,
+          "levels": 9,
+          "correct": 347,
+          "repeat": 507,
+          "repeatedCorrect": 332
+        },
+        "retained": {
+          "yes": 153,
+          "tests": 253,
+          "levels": 9,
+          "correct": 167,
+          "repeat": 234,
+          "repeatedCorrect": 160
+        },
+        "ordered": {
+          "yes": 225,
+          "tests": 253,
+          "levels": 9,
+          "correct": 222,
+          "repeat": 234,
+          "repeatedCorrect": 206
+        }
+      }
+    },
+    {
+      "code": "RE86",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "selective": 442,
+        "conditional": 101,
+        "memory": 21,
+        "finish": 8,
+        "transport": 80,
+        "pairFinish": 3,
+        "inert": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 657,
+          "tests": 657,
+          "levels": 8,
+          "correct": 657,
+          "repeat": 633,
+          "repeatedCorrect": 633
+        },
+        "directed": {
+          "yes": 80,
+          "tests": 636,
+          "levels": 6,
+          "correct": 530,
+          "repeat": 616,
+          "repeatedCorrect": 526
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 636,
+          "levels": 0,
+          "correct": 616,
+          "repeat": 616,
+          "repeatedCorrect": 616
+        },
+        "retained": {
+          "yes": 104,
+          "tests": 156,
+          "levels": 8,
+          "correct": 110,
+          "repeat": 136,
+          "repeatedCorrect": 102
+        },
+        "ordered": {
+          "yes": 109,
+          "tests": 156,
+          "levels": 8,
+          "correct": 133,
+          "repeat": 136,
+          "repeatedCorrect": 125
+        }
+      }
+    },
+    {
+      "code": "KA59",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "transport": 187,
+        "selective": 45,
+        "memory": 7,
+        "conditional": 54,
+        "pairFinish": 3,
+        "finish": 7,
+        "commonDrive": 27,
+        "common": 2,
+        "equivalent": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 332,
+          "tests": 336,
+          "levels": 7,
+          "correct": 332,
+          "repeat": 309,
+          "repeatedCorrect": 305
+        },
+        "directed": {
+          "yes": 217,
+          "tests": 315,
+          "levels": 7,
+          "correct": 214,
+          "repeat": 296,
+          "repeatedCorrect": 202
+        },
+        "sharedMovement": {
+          "yes": 27,
+          "tests": 315,
+          "levels": 2,
+          "correct": 268,
+          "repeat": 296,
+          "repeatedCorrect": 268
+        },
+        "retained": {
+          "yes": 68,
+          "tests": 120,
+          "levels": 7,
+          "correct": 60,
+          "repeat": 97,
+          "repeatedCorrect": 46
+        },
+        "ordered": {
+          "yes": 100,
+          "tests": 120,
+          "levels": 7,
+          "correct": 107,
+          "repeat": 97,
+          "repeatedCorrect": 91
+        },
+        "linkedChange": {
+          "yes": 6,
+          "tests": 14,
+          "levels": 2,
+          "correct": 5,
+          "repeat": 6,
+          "repeatedCorrect": 3
+        }
+      }
+    },
+    {
+      "code": "SB26",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "conditional": 60,
+        "coupling": 51,
+        "pairFinish": 8,
+        "finish": 8,
+        "memory": 1,
+        "inert": 2
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 114,
+          "tests": 114,
+          "levels": 8,
+          "correct": 114,
+          "repeat": 104,
+          "repeatedCorrect": 104
+        },
+        "linkedChange": {
+          "yes": 60,
+          "tests": 122,
+          "levels": 8,
+          "correct": 103,
+          "repeat": 110,
+          "repeatedCorrect": 98
+        },
+        "retained": {
+          "yes": 52,
+          "tests": 113,
+          "levels": 8,
+          "correct": 93,
+          "repeat": 104,
+          "repeatedCorrect": 90
+        },
+        "ordered": {
+          "yes": 60,
+          "tests": 113,
+          "levels": 8,
+          "correct": 94,
+          "repeat": 104,
+          "repeatedCorrect": 88
+        },
+        "commandContrast": {
+          "yes": 16,
+          "tests": 16,
+          "levels": 8,
+          "correct": 16,
+          "repeat": 13,
+          "repeatedCorrect": 13
+        }
+      }
+    },
+    {
+      "code": "CN04",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "transport": 102,
+        "selective": 20,
+        "conditional": 29,
+        "finish": 6,
+        "memory": 9,
+        "commonDrive": 17,
+        "coupling": 1,
+        "pairFinish": 1,
+        "equivalent": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 174,
+          "tests": 174,
+          "levels": 6,
+          "correct": 174,
+          "repeat": 145,
+          "repeatedCorrect": 145
+        },
+        "directed": {
+          "yes": 119,
+          "tests": 132,
+          "levels": 6,
+          "correct": 118,
+          "repeat": 115,
+          "repeatedCorrect": 106
+        },
+        "sharedMovement": {
+          "yes": 17,
+          "tests": 132,
+          "levels": 3,
+          "correct": 99,
+          "repeat": 115,
+          "repeatedCorrect": 98
+        },
+        "retained": {
+          "yes": 73,
+          "tests": 79,
+          "levels": 6,
+          "correct": 74,
+          "repeat": 53,
+          "repeatedCorrect": 51
+        },
+        "ordered": {
+          "yes": 61,
+          "tests": 79,
+          "levels": 6,
+          "correct": 68,
+          "repeat": 53,
+          "repeatedCorrect": 49
+        },
+        "linkedChange": {
+          "yes": 17,
+          "tests": 28,
+          "levels": 5,
+          "correct": 21,
+          "repeat": 19,
+          "repeatedCorrect": 15
+        },
+        "pointContrast": {
+          "yes": 11,
+          "tests": 13,
+          "levels": 2,
+          "correct": 12,
+          "repeat": 11,
+          "repeatedCorrect": 11
+        }
+      }
+    },
+    {
+      "code": "AR25",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "selective": 155,
+        "conditional": 24,
+        "finish": 8,
+        "commonDrive": 26,
+        "transport": 30,
+        "memory": 12,
+        "equivalent": 1,
+        "inert": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 257,
+          "tests": 258,
+          "levels": 8,
+          "correct": 257,
+          "repeat": 238,
+          "repeatedCorrect": 237
+        },
+        "directed": {
+          "yes": 56,
+          "tests": 234,
+          "levels": 7,
+          "correct": 162,
+          "repeat": 218,
+          "repeatedCorrect": 159
+        },
+        "sharedMovement": {
+          "yes": 26,
+          "tests": 234,
+          "levels": 6,
+          "correct": 194,
+          "repeat": 218,
+          "repeatedCorrect": 192
+        },
+        "retained": {
+          "yes": 36,
+          "tests": 45,
+          "levels": 8,
+          "correct": 38,
+          "repeat": 29,
+          "repeatedCorrect": 24
+        },
+        "ordered": {
+          "yes": 26,
+          "tests": 45,
+          "levels": 8,
+          "correct": 38,
+          "repeat": 29,
+          "repeatedCorrect": 27
+        }
+      }
+    },
+    {
+      "code": "S5I5",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "selective": 184,
+        "memory": 21,
+        "finish": 8,
+        "equivalent": 13,
+        "conditional": 25,
+        "pairFinish": 1,
+        "inert": 2
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 240,
+          "tests": 254,
+          "levels": 8,
+          "correct": 239,
+          "repeat": 236,
+          "repeatedCorrect": 222
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 246,
+          "levels": 0,
+          "correct": 228,
+          "repeat": 228,
+          "repeatedCorrect": 228
+        },
+        "retained": {
+          "yes": 44,
+          "tests": 62,
+          "levels": 8,
+          "correct": 42,
+          "repeat": 53,
+          "repeatedCorrect": 34
+        },
+        "ordered": {
+          "yes": 25,
+          "tests": 62,
+          "levels": 7,
+          "correct": 32,
+          "repeat": 53,
+          "repeatedCorrect": 29
+        }
+      }
+    },
+    {
+      "code": "SU15",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "conditional": 86,
+        "pairFinish": 8,
+        "finish": 9,
+        "memory": 15,
+        "selective": 3,
+        "coupling": 2,
+        "missedFinish": 1
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 124,
+          "tests": 124,
+          "levels": 9,
+          "correct": 124,
+          "repeat": 117,
+          "repeatedCorrect": 117
+        },
+        "linkedChange": {
+          "yes": 36,
+          "tests": 114,
+          "levels": 6,
+          "correct": 73,
+          "repeat": 110,
+          "repeatedCorrect": 73
+        },
+        "retained": {
+          "yes": 79,
+          "tests": 106,
+          "levels": 9,
+          "correct": 79,
+          "repeat": 102,
+          "repeatedCorrect": 75
+        },
+        "ordered": {
+          "yes": 86,
+          "tests": 106,
+          "levels": 9,
+          "correct": 83,
+          "repeat": 102,
+          "repeatedCorrect": 80
+        }
+      }
+    },
+    {
+      "code": "R11L",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "conditional": 5,
+        "coupling": 50,
+        "pairFinish": 1,
+        "finish": 1,
+        "equivalent": 20,
+        "common": 20,
+        "selective": 22,
+        "memory": 6
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 105,
+          "tests": 125,
+          "levels": 6,
+          "correct": 105,
+          "repeat": 109,
+          "repeatedCorrect": 89
+        },
+        "linkedChange": {
+          "yes": 54,
+          "tests": 124,
+          "levels": 6,
+          "correct": 78,
+          "repeat": 108,
+          "repeatedCorrect": 66
+        },
+        "retained": {
+          "yes": 23,
+          "tests": 116,
+          "levels": 6,
+          "correct": 84,
+          "repeat": 104,
+          "repeatedCorrect": 82
+        },
+        "ordered": {
+          "yes": 5,
+          "tests": 116,
+          "levels": 3,
+          "correct": 103,
+          "repeat": 104,
+          "repeatedCorrect": 102
+        }
+      }
+    },
+    {
+      "code": "M0R0",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "transport": 170,
+        "conditional": 24,
+        "selective": 90,
+        "finish": 5,
+        "inert": 12,
+        "common": 5,
+        "memory": 4,
+        "equivalent": 32
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 308,
+          "tests": 308,
+          "levels": 6,
+          "correct": 308,
+          "repeat": 282,
+          "repeatedCorrect": 282
+        },
+        "directed": {
+          "yes": 170,
+          "tests": 295,
+          "levels": 6,
+          "correct": 212,
+          "repeat": 275,
+          "repeatedCorrect": 200
+        },
+        "sharedMovement": {
+          "yes": 0,
+          "tests": 295,
+          "levels": 0,
+          "correct": 275,
+          "repeat": 275,
+          "repeatedCorrect": 275
+        },
+        "retained": {
+          "yes": 65,
+          "tests": 151,
+          "levels": 6,
+          "correct": 96,
+          "repeat": 120,
+          "repeatedCorrect": 86
+        },
+        "ordered": {
+          "yes": 78,
+          "tests": 151,
+          "levels": 6,
+          "correct": 120,
+          "repeat": 120,
+          "repeatedCorrect": 108
+        },
+        "linkedChange": {
+          "yes": 6,
+          "tests": 40,
+          "levels": 2,
+          "correct": 29,
+          "repeat": 25,
+          "repeatedCorrect": 25
+        },
+        "pointContrast": {
+          "yes": 2,
+          "tests": 34,
+          "levels": 2,
+          "correct": 23,
+          "repeat": 23,
+          "repeatedCorrect": 21
+        }
+      }
+    },
+    {
+      "code": "BP35",
+      "wave": "D",
+      "group": "official",
+      "roles": {
+        "commonDrive": 117,
+        "coupling": 8,
+        "conditional": 106,
+        "memory": 37,
+        "finish": 8,
+        "transport": 43,
+        "pairFinish": 3,
+        "selective": 13,
+        "alternativeFinish": 1,
+        "equivalent": 19,
+        "common": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 232,
+          "tests": 232,
+          "levels": 9,
+          "correct": 232,
+          "repeat": 217,
+          "repeatedCorrect": 217
+        },
+        "directed": {
+          "yes": 162,
+          "tests": 165,
+          "levels": 9,
+          "correct": 162,
+          "repeat": 159,
+          "repeatedCorrect": 156
+        },
+        "sharedMovement": {
+          "yes": 119,
+          "tests": 165,
+          "levels": 9,
+          "correct": 127,
+          "repeat": 159,
+          "repeatedCorrect": 123
+        },
+        "retained": {
+          "yes": 206,
+          "tests": 234,
+          "levels": 9,
+          "correct": 206,
+          "repeat": 215,
+          "repeatedCorrect": 188
+        },
+        "ordered": {
+          "yes": 152,
+          "tests": 234,
+          "levels": 9,
+          "correct": 166,
+          "repeat": 215,
+          "repeatedCorrect": 158
+        },
+        "pointContrast": {
+          "yes": 104,
+          "tests": 124,
+          "levels": 9,
+          "correct": 104,
+          "repeat": 114,
+          "repeatedCorrect": 96
+        },
+        "linkedChange": {
+          "yes": 63,
+          "tests": 182,
+          "levels": 8,
+          "correct": 134,
+          "repeat": 165,
+          "repeatedCorrect": 127
+        }
+      }
+    },
+    {
+      "code": "DIM2",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "commonDrive": 84,
+        "conditional": 19,
+        "transport": 138,
+        "pairFinish": 3,
+        "finish": 3,
+        "selective": 21,
+        "equivalent": 171,
+        "inert": 69,
+        "memory": 34,
+        "coupling": 15
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 266,
+          "tests": 272,
+          "levels": 8,
+          "correct": 267,
+          "repeat": 241,
+          "repeatedCorrect": 239
+        },
+        "directed": {
+          "yes": 225,
+          "tests": 237,
+          "levels": 8,
+          "correct": 226,
+          "repeat": 214,
+          "repeatedCorrect": 206
+        },
+        "sharedMovement": {
+          "yes": 84,
+          "tests": 237,
+          "levels": 8,
+          "correct": 168,
+          "repeat": 214,
+          "repeatedCorrect": 162
+        },
+        "retained": {
+          "yes": 143,
+          "tests": 429,
+          "levels": 8,
+          "correct": 318,
+          "repeat": 388,
+          "repeatedCorrect": 299
+        },
+        "ordered": {
+          "yes": 117,
+          "tests": 429,
+          "levels": 8,
+          "correct": 398,
+          "repeat": 388,
+          "repeatedCorrect": 385
+        },
+        "pointContrast": {
+          "yes": 120,
+          "tests": 285,
+          "levels": 5,
+          "correct": 150,
+          "repeat": 266,
+          "repeatedCorrect": 139
+        },
+        "linkedChange": {
+          "yes": 16,
+          "tests": 287,
+          "levels": 5,
+          "correct": 250,
+          "repeat": 266,
+          "repeatedCorrect": 248
+        }
+      }
+    },
+    {
+      "code": "SS02",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "transport": 240,
+        "commonDrive": 74,
+        "conditional": 117,
+        "selective": 93,
+        "finish": 8,
+        "pairFinish": 2,
+        "memory": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 536,
+          "tests": 536,
+          "levels": 8,
+          "correct": 536,
+          "repeat": 520,
+          "repeatedCorrect": 520
+        },
+        "directed": {
+          "yes": 314,
+          "tests": 528,
+          "levels": 8,
+          "correct": 321,
+          "repeat": 512,
+          "repeatedCorrect": 310
+        },
+        "sharedMovement": {
+          "yes": 74,
+          "tests": 528,
+          "levels": 8,
+          "correct": 435,
+          "repeat": 512,
+          "repeatedCorrect": 434
+        },
+        "retained": {
+          "yes": 116,
+          "tests": 252,
+          "levels": 8,
+          "correct": 147,
+          "repeat": 240,
+          "repeatedCorrect": 139
+        },
+        "ordered": {
+          "yes": 234,
+          "tests": 252,
+          "levels": 8,
+          "correct": 248,
+          "repeat": 240,
+          "repeatedCorrect": 240
+        }
+      }
+    },
+    {
+      "code": "SS12",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "commonDrive": 75,
+        "transport": 214,
+        "conditional": 86,
+        "memory": 17,
+        "selective": 122,
+        "finish": 8,
+        "pairFinish": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 526,
+          "tests": 526,
+          "levels": 8,
+          "correct": 526,
+          "repeat": 494,
+          "repeatedCorrect": 494
+        },
+        "directed": {
+          "yes": 291,
+          "tests": 469,
+          "levels": 8,
+          "correct": 291,
+          "repeat": 449,
+          "repeatedCorrect": 278
+        },
+        "sharedMovement": {
+          "yes": 75,
+          "tests": 469,
+          "levels": 8,
+          "correct": 373,
+          "repeat": 449,
+          "repeatedCorrect": 372
+        },
+        "retained": {
+          "yes": 104,
+          "tests": 212,
+          "levels": 8,
+          "correct": 154,
+          "repeat": 184,
+          "repeatedCorrect": 140
+        },
+        "ordered": {
+          "yes": 162,
+          "tests": 212,
+          "levels": 8,
+          "correct": 188,
+          "repeat": 184,
+          "repeatedCorrect": 168
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 38,
+          "levels": 0,
+          "correct": 30,
+          "repeat": 30,
+          "repeatedCorrect": 30
+        }
+      }
+    },
+    {
+      "code": "SS08",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "conditional": 64,
+        "transport": 144,
+        "selective": 70,
+        "memory": 21,
+        "finish": 8,
+        "commonDrive": 12,
+        "pairFinish": 5
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 324,
+          "tests": 324,
+          "levels": 8,
+          "correct": 324,
+          "repeat": 287,
+          "repeatedCorrect": 287
+        },
+        "directed": {
+          "yes": 157,
+          "tests": 272,
+          "levels": 8,
+          "correct": 142,
+          "repeat": 248,
+          "repeatedCorrect": 132
+        },
+        "sharedMovement": {
+          "yes": 12,
+          "tests": 272,
+          "levels": 6,
+          "correct": 238,
+          "repeat": 248,
+          "repeatedCorrect": 236
+        },
+        "retained": {
+          "yes": 101,
+          "tests": 175,
+          "levels": 8,
+          "correct": 130,
+          "repeat": 143,
+          "repeatedCorrect": 110
+        },
+        "ordered": {
+          "yes": 126,
+          "tests": 175,
+          "levels": 8,
+          "correct": 147,
+          "repeat": 143,
+          "repeatedCorrect": 130
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 29,
+          "levels": 0,
+          "correct": 21,
+          "repeat": 21,
+          "repeatedCorrect": 21
+        }
+      }
+    },
+    {
+      "code": "SS05",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "transport": 96,
+        "selective": 139,
+        "conditional": 57,
+        "memory": 5,
+        "finish": 8,
+        "commonDrive": 88,
+        "pairFinish": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 395,
+          "tests": 395,
+          "levels": 8,
+          "correct": 395,
+          "repeat": 372,
+          "repeatedCorrect": 372
+        },
+        "directed": {
+          "yes": 185,
+          "tests": 373,
+          "levels": 8,
+          "correct": 213,
+          "repeat": 354,
+          "repeatedCorrect": 206
+        },
+        "sharedMovement": {
+          "yes": 88,
+          "tests": 373,
+          "levels": 7,
+          "correct": 263,
+          "repeat": 354,
+          "repeatedCorrect": 260
+        },
+        "retained": {
+          "yes": 89,
+          "tests": 132,
+          "levels": 8,
+          "correct": 93,
+          "repeat": 113,
+          "repeatedCorrect": 83
+        },
+        "ordered": {
+          "yes": 123,
+          "tests": 132,
+          "levels": 8,
+          "correct": 120,
+          "repeat": 113,
+          "repeatedCorrect": 105
+        }
+      }
+    },
+    {
+      "code": "DIMS",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "transport": 86,
+        "commonDrive": 7,
+        "memory": 65,
+        "conditional": 1,
+        "pairFinish": 1,
+        "finish": 1,
+        "equivalent": 289,
+        "inert": 131,
+        "coupling": 18,
+        "selective": 71
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 146,
+          "tests": 151,
+          "levels": 9,
+          "correct": 145,
+          "repeat": 136,
+          "repeatedCorrect": 131
+        },
+        "directed": {
+          "yes": 94,
+          "tests": 114,
+          "levels": 9,
+          "correct": 98,
+          "repeat": 102,
+          "repeatedCorrect": 87
+        },
+        "sharedMovement": {
+          "yes": 8,
+          "tests": 114,
+          "levels": 2,
+          "correct": 94,
+          "repeat": 102,
+          "repeatedCorrect": 93
+        },
+        "retained": {
+          "yes": 95,
+          "tests": 563,
+          "levels": 9,
+          "correct": 452,
+          "repeat": 537,
+          "repeatedCorrect": 444
+        },
+        "ordered": {
+          "yes": 13,
+          "tests": 563,
+          "levels": 3,
+          "correct": 537,
+          "repeat": 537,
+          "repeatedCorrect": 532
+        },
+        "pointContrast": {
+          "yes": 235,
+          "tests": 519,
+          "levels": 8,
+          "correct": 297,
+          "repeat": 497,
+          "repeatedCorrect": 284
+        },
+        "linkedChange": {
+          "yes": 18,
+          "tests": 519,
+          "levels": 8,
+          "correct": 478,
+          "repeat": 497,
+          "repeatedCorrect": 477
+        }
+      }
+    },
+    {
+      "code": "SS07",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "conditional": 100,
+        "commonDrive": 57,
+        "memory": 33,
+        "selective": 117,
+        "transport": 272,
+        "pairFinish": 6,
+        "finish": 8
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 593,
+          "tests": 593,
+          "levels": 8,
+          "correct": 593,
+          "repeat": 554,
+          "repeatedCorrect": 554
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 39,
+          "levels": 0,
+          "correct": 30,
+          "repeat": 30,
+          "repeatedCorrect": 30
+        },
+        "retained": {
+          "yes": 165,
+          "tests": 292,
+          "levels": 8,
+          "correct": 217,
+          "repeat": 258,
+          "repeatedCorrect": 200
+        },
+        "ordered": {
+          "yes": 224,
+          "tests": 292,
+          "levels": 8,
+          "correct": 264,
+          "repeat": 258,
+          "repeatedCorrect": 244
+        },
+        "directed": {
+          "yes": 332,
+          "tests": 522,
+          "levels": 8,
+          "correct": 325,
+          "repeat": 498,
+          "repeatedCorrect": 312
+        },
+        "sharedMovement": {
+          "yes": 57,
+          "tests": 522,
+          "levels": 8,
+          "correct": 443,
+          "repeat": 498,
+          "repeatedCorrect": 439
+        }
+      }
+    },
+    {
+      "code": "SS01",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "conditional": 99,
+        "memory": 15,
+        "selective": 43,
+        "transport": 138,
+        "finish": 8,
+        "commonDrive": 62,
+        "pairFinish": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 369,
+          "tests": 369,
+          "levels": 8,
+          "correct": 369,
+          "repeat": 324,
+          "repeatedCorrect": 324
+        },
+        "directed": {
+          "yes": 204,
+          "tests": 332,
+          "levels": 8,
+          "correct": 197,
+          "repeat": 300,
+          "repeatedCorrect": 184
+        },
+        "sharedMovement": {
+          "yes": 62,
+          "tests": 332,
+          "levels": 7,
+          "correct": 253,
+          "repeat": 300,
+          "repeatedCorrect": 246
+        },
+        "retained": {
+          "yes": 127,
+          "tests": 200,
+          "levels": 8,
+          "correct": 121,
+          "repeat": 165,
+          "repeatedCorrect": 97
+        },
+        "ordered": {
+          "yes": 155,
+          "tests": 200,
+          "levels": 8,
+          "correct": 159,
+          "repeat": 165,
+          "repeatedCorrect": 138
+        }
+      }
+    },
+    {
+      "code": "HDL3",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "transport": 60,
+        "inert": 41,
+        "selective": 60,
+        "memory": 19,
+        "equivalent": 453,
+        "commonDrive": 7
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 157,
+          "tests": 182,
+          "levels": 8,
+          "correct": 169,
+          "repeat": 161,
+          "repeatedCorrect": 153
+        },
+        "directed": {
+          "yes": 67,
+          "tests": 157,
+          "levels": 8,
+          "correct": 135,
+          "repeat": 146,
+          "repeatedCorrect": 130
+        },
+        "sharedMovement": {
+          "yes": 7,
+          "tests": 157,
+          "levels": 1,
+          "correct": 141,
+          "repeat": 146,
+          "repeatedCorrect": 140
+        },
+        "retained": {
+          "yes": 28,
+          "tests": 518,
+          "levels": 8,
+          "correct": 476,
+          "repeat": 489,
+          "repeatedCorrect": 471
+        },
+        "ordered": {
+          "yes": 3,
+          "tests": 518,
+          "levels": 3,
+          "correct": 485,
+          "repeat": 489,
+          "repeatedCorrect": 485
+        },
+        "pointContrast": {
+          "yes": 30,
+          "tests": 458,
+          "levels": 5,
+          "correct": 413,
+          "repeat": 441,
+          "repeatedCorrect": 412
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 469,
+          "levels": 0,
+          "correct": 445,
+          "repeat": 445,
+          "repeatedCorrect": 445
+        }
+      }
+    },
+    {
+      "code": "SS13",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "transport": 366,
+        "selective": 154,
+        "conditional": 147,
+        "commonDrive": 70,
+        "memory": 31,
+        "pairFinish": 4,
+        "finish": 8,
+        "missedFinish": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 781,
+          "tests": 781,
+          "levels": 8,
+          "correct": 781,
+          "repeat": 744,
+          "repeatedCorrect": 744
+        },
+        "directed": {
+          "yes": 439,
+          "tests": 714,
+          "levels": 8,
+          "correct": 429,
+          "repeat": 691,
+          "repeatedCorrect": 417
+        },
+        "sharedMovement": {
+          "yes": 70,
+          "tests": 714,
+          "levels": 7,
+          "correct": 618,
+          "repeat": 691,
+          "repeatedCorrect": 617
+        },
+        "retained": {
+          "yes": 204,
+          "tests": 357,
+          "levels": 8,
+          "correct": 255,
+          "repeat": 325,
+          "repeatedCorrect": 239
+        },
+        "ordered": {
+          "yes": 279,
+          "tests": 357,
+          "levels": 8,
+          "correct": 317,
+          "repeat": 325,
+          "repeatedCorrect": 298
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 48,
+          "levels": 0,
+          "correct": 39,
+          "repeat": 39,
+          "repeatedCorrect": 39
+        }
+      }
+    },
+    {
+      "code": "SS19",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "transport": 398,
+        "selective": 234,
+        "memory": 50,
+        "conditional": 156,
+        "commonDrive": 63,
+        "pairFinish": 3,
+        "finish": 8
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 877,
+          "tests": 877,
+          "levels": 8,
+          "correct": 877,
+          "repeat": 835,
+          "repeatedCorrect": 835
+        },
+        "directed": {
+          "yes": 462,
+          "tests": 788,
+          "levels": 8,
+          "correct": 460,
+          "repeat": 765,
+          "repeatedCorrect": 445
+        },
+        "sharedMovement": {
+          "yes": 63,
+          "tests": 788,
+          "levels": 8,
+          "correct": 699,
+          "repeat": 765,
+          "repeatedCorrect": 697
+        },
+        "retained": {
+          "yes": 187,
+          "tests": 389,
+          "levels": 8,
+          "correct": 289,
+          "repeat": 350,
+          "repeatedCorrect": 267
+        },
+        "ordered": {
+          "yes": 263,
+          "tests": 389,
+          "levels": 8,
+          "correct": 350,
+          "repeat": 350,
+          "repeatedCorrect": 328
+        },
+        "pointContrast": {
+          "yes": 35,
+          "tests": 35,
+          "levels": 8,
+          "correct": 35,
+          "repeat": 32,
+          "repeatedCorrect": 32
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 105,
+          "levels": 0,
+          "correct": 88,
+          "repeat": 88,
+          "repeatedCorrect": 88
+        }
+      }
+    },
+    {
+      "code": "SS18",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "selective": 210,
+        "conditional": 124,
+        "commonDrive": 35,
+        "transport": 321,
+        "memory": 38,
+        "finish": 8,
+        "pairFinish": 3
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 33,
+          "tests": 33,
+          "levels": 8,
+          "correct": 33,
+          "repeat": 30,
+          "repeatedCorrect": 30
+        },
+        "linkedChange": {
+          "yes": 1,
+          "tests": 89,
+          "levels": 1,
+          "correct": 71,
+          "repeat": 73,
+          "repeatedCorrect": 71
+        },
+        "retained": {
+          "yes": 155,
+          "tests": 340,
+          "levels": 8,
+          "correct": 244,
+          "repeat": 301,
+          "repeatedCorrect": 223
+        },
+        "ordered": {
+          "yes": 230,
+          "tests": 340,
+          "levels": 8,
+          "correct": 297,
+          "repeat": 301,
+          "repeatedCorrect": 276
+        },
+        "commandContrast": {
+          "yes": 706,
+          "tests": 706,
+          "levels": 8,
+          "correct": 706,
+          "repeat": 665,
+          "repeatedCorrect": 665
+        },
+        "directed": {
+          "yes": 357,
+          "tests": 632,
+          "levels": 8,
+          "correct": 331,
+          "repeat": 609,
+          "repeatedCorrect": 320
+        },
+        "sharedMovement": {
+          "yes": 35,
+          "tests": 632,
+          "levels": 7,
+          "correct": 573,
+          "repeat": 609,
+          "repeatedCorrect": 572
+        }
+      }
+    },
+    {
+      "code": "SS10",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "transport": 262,
+        "selective": 118,
+        "commonDrive": 83,
+        "memory": 28,
+        "conditional": 123,
+        "pairFinish": 5,
+        "finish": 8
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 627,
+          "tests": 627,
+          "levels": 8,
+          "correct": 627,
+          "repeat": 592,
+          "repeatedCorrect": 592
+        },
+        "directed": {
+          "yes": 347,
+          "tests": 554,
+          "levels": 8,
+          "correct": 339,
+          "repeat": 531,
+          "repeatedCorrect": 327
+        },
+        "sharedMovement": {
+          "yes": 83,
+          "tests": 554,
+          "levels": 8,
+          "correct": 448,
+          "repeat": 531,
+          "repeatedCorrect": 446
+        },
+        "retained": {
+          "yes": 157,
+          "tests": 330,
+          "levels": 8,
+          "correct": 236,
+          "repeat": 300,
+          "repeatedCorrect": 220
+        },
+        "ordered": {
+          "yes": 241,
+          "tests": 330,
+          "levels": 8,
+          "correct": 291,
+          "repeat": 300,
+          "repeatedCorrect": 273
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 58,
+          "levels": 0,
+          "correct": 50,
+          "repeat": 50,
+          "repeatedCorrect": 50
+        }
+      }
+    },
+    {
+      "code": "HDLE",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "transport": 164,
+        "inert": 229,
+        "equivalent": 1212,
+        "selective": 99,
+        "commonDrive": 12,
+        "memory": 202,
+        "conditional": 1,
+        "common": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 312,
+          "tests": 384,
+          "levels": 8,
+          "correct": 339,
+          "repeat": 345,
+          "repeatedCorrect": 313
+        },
+        "directed": {
+          "yes": 176,
+          "tests": 296,
+          "levels": 8,
+          "correct": 215,
+          "repeat": 278,
+          "repeatedCorrect": 207
+        },
+        "sharedMovement": {
+          "yes": 12,
+          "tests": 296,
+          "levels": 4,
+          "correct": 266,
+          "repeat": 278,
+          "repeatedCorrect": 265
+        },
+        "retained": {
+          "yes": 213,
+          "tests": 1682,
+          "levels": 8,
+          "correct": 1451,
+          "repeat": 1636,
+          "repeatedCorrect": 1440
+        },
+        "ordered": {
+          "yes": 6,
+          "tests": 1682,
+          "levels": 3,
+          "correct": 1633,
+          "repeat": 1636,
+          "repeatedCorrect": 1631
+        },
+        "pointContrast": {
+          "yes": 396,
+          "tests": 1536,
+          "levels": 8,
+          "correct": 1194,
+          "repeat": 1519,
+          "repeatedCorrect": 1189
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 1580,
+          "levels": 0,
+          "correct": 1545,
+          "repeat": 1545,
+          "repeatedCorrect": 1545
+        }
+      }
+    },
+    {
+      "code": "SS11",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "transport": 217,
+        "conditional": 97,
+        "memory": 24,
+        "selective": 78,
+        "commonDrive": 36,
+        "finish": 8,
+        "pairFinish": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 464,
+          "tests": 464,
+          "levels": 8,
+          "correct": 464,
+          "repeat": 430,
+          "repeatedCorrect": 430
+        },
+        "directed": {
+          "yes": 255,
+          "tests": 404,
+          "levels": 8,
+          "correct": 246,
+          "repeat": 382,
+          "repeatedCorrect": 235
+        },
+        "sharedMovement": {
+          "yes": 36,
+          "tests": 404,
+          "levels": 7,
+          "correct": 344,
+          "repeat": 382,
+          "repeatedCorrect": 341
+        },
+        "retained": {
+          "yes": 120,
+          "tests": 237,
+          "levels": 8,
+          "correct": 161,
+          "repeat": 207,
+          "repeatedCorrect": 147
+        },
+        "ordered": {
+          "yes": 171,
+          "tests": 237,
+          "levels": 8,
+          "correct": 210,
+          "repeat": 207,
+          "repeatedCorrect": 192
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 45,
+          "levels": 0,
+          "correct": 37,
+          "repeat": 37,
+          "repeatedCorrect": 37
+        }
+      }
+    },
+    {
+      "code": "SS04",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "selective": 89,
+        "transport": 215,
+        "conditional": 68,
+        "pairFinish": 5,
+        "finish": 8,
+        "memory": 3,
+        "commonDrive": 10
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 398,
+          "tests": 398,
+          "levels": 8,
+          "correct": 398,
+          "repeat": 382,
+          "repeatedCorrect": 382
+        },
+        "directed": {
+          "yes": 229,
+          "tests": 390,
+          "levels": 8,
+          "correct": 210,
+          "repeat": 374,
+          "repeatedCorrect": 204
+        },
+        "sharedMovement": {
+          "yes": 10,
+          "tests": 390,
+          "levels": 2,
+          "correct": 364,
+          "repeat": 374,
+          "repeatedCorrect": 364
+        },
+        "retained": {
+          "yes": 127,
+          "tests": 185,
+          "levels": 8,
+          "correct": 117,
+          "repeat": 173,
+          "repeatedCorrect": 108
+        },
+        "ordered": {
+          "yes": 179,
+          "tests": 185,
+          "levels": 8,
+          "correct": 179,
+          "repeat": 173,
+          "repeatedCorrect": 167
+        }
+      }
+    },
+    {
+      "code": "SS06",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "selective": 74,
+        "transport": 223,
+        "memory": 27,
+        "conditional": 56,
+        "finish": 8,
+        "commonDrive": 43,
+        "pairFinish": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 433,
+          "tests": 433,
+          "levels": 8,
+          "correct": 433,
+          "repeat": 397,
+          "repeatedCorrect": 397
+        },
+        "directed": {
+          "yes": 267,
+          "tests": 380,
+          "levels": 8,
+          "correct": 247,
+          "repeat": 356,
+          "repeatedCorrect": 234
+        },
+        "sharedMovement": {
+          "yes": 43,
+          "tests": 380,
+          "levels": 7,
+          "correct": 316,
+          "repeat": 356,
+          "repeatedCorrect": 312
+        },
+        "retained": {
+          "yes": 102,
+          "tests": 188,
+          "levels": 8,
+          "correct": 120,
+          "repeat": 157,
+          "repeatedCorrect": 102
+        },
+        "ordered": {
+          "yes": 130,
+          "tests": 188,
+          "levels": 8,
+          "correct": 147,
+          "repeat": 157,
+          "repeatedCorrect": 130
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 17,
+          "levels": 0,
+          "correct": 10,
+          "repeat": 10,
+          "repeatedCorrect": 10
+        }
+      }
+    },
+    {
+      "code": "PRSM",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "conditional": 10,
+        "pairFinish": 3,
+        "finish": 6,
+        "selective": 7
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 26,
+          "tests": 26,
+          "levels": 6,
+          "correct": 26,
+          "repeat": 21,
+          "repeatedCorrect": 21
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 20,
+          "levels": 0,
+          "correct": 15,
+          "repeat": 15,
+          "repeatedCorrect": 15
+        },
+        "retained": {
+          "yes": 8,
+          "tests": 10,
+          "levels": 6,
+          "correct": 8,
+          "repeat": 9,
+          "repeatedCorrect": 7
+        },
+        "ordered": {
+          "yes": 10,
+          "tests": 10,
+          "levels": 6,
+          "correct": 10,
+          "repeat": 9,
+          "repeatedCorrect": 9
+        }
+      }
+    },
+    {
+      "code": "SS22",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "transport": 649,
+        "commonDrive": 92,
+        "conditional": 221,
+        "selective": 407,
+        "memory": 31,
+        "finish": 8,
+        "pairFinish": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 1332,
+          "tests": 1332,
+          "levels": 8,
+          "correct": 1332,
+          "repeat": 1288,
+          "repeatedCorrect": 1288
+        },
+        "directed": {
+          "yes": 746,
+          "tests": 1226,
+          "levels": 8,
+          "correct": 721,
+          "repeat": 1203,
+          "repeatedCorrect": 704
+        },
+        "sharedMovement": {
+          "yes": 92,
+          "tests": 1226,
+          "levels": 8,
+          "correct": 1108,
+          "repeat": 1203,
+          "repeatedCorrect": 1107
+        },
+        "retained": {
+          "yes": 235,
+          "tests": 582,
+          "levels": 8,
+          "correct": 445,
+          "repeat": 538,
+          "repeatedCorrect": 428
+        },
+        "ordered": {
+          "yes": 401,
+          "tests": 582,
+          "levels": 8,
+          "correct": 553,
+          "repeat": 538,
+          "repeatedCorrect": 522
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 173,
+          "levels": 0,
+          "correct": 153,
+          "repeat": 153,
+          "repeatedCorrect": 153
+        },
+        "pointContrast": {
+          "yes": 82,
+          "tests": 82,
+          "levels": 8,
+          "correct": 82,
+          "repeat": 78,
+          "repeatedCorrect": 78
+        }
+      }
+    },
+    {
+      "code": "RLAI",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "pairFinish": 6,
+        "finish": 6,
+        "conditional": 4
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 16,
+          "tests": 16,
+          "levels": 6,
+          "correct": 16,
+          "repeat": 12,
+          "repeatedCorrect": 12
+        },
+        "linkedChange": {
+          "yes": 10,
+          "tests": 10,
+          "levels": 6,
+          "correct": 10,
+          "repeat": 8,
+          "repeatedCorrect": 8
+        },
+        "retained": {
+          "yes": 4,
+          "tests": 4,
+          "levels": 4,
+          "correct": 4,
+          "repeat": 3,
+          "repeatedCorrect": 3
+        },
+        "ordered": {
+          "yes": 4,
+          "tests": 4,
+          "levels": 4,
+          "correct": 4,
+          "repeat": 3,
+          "repeatedCorrect": 3
+        }
+      }
+    },
+    {
+      "code": "DIM4",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "conditional": 6,
+        "transport": 42,
+        "commonDrive": 20,
+        "inert": 86,
+        "equivalent": 233,
+        "selective": 20,
+        "coupling": 24,
+        "memory": 49
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 79,
+          "tests": 91,
+          "levels": 6,
+          "correct": 79,
+          "repeat": 63,
+          "repeatedCorrect": 56
+        },
+        "retained": {
+          "yes": 92,
+          "tests": 442,
+          "levels": 6,
+          "correct": 347,
+          "repeat": 404,
+          "repeatedCorrect": 330
+        },
+        "ordered": {
+          "yes": 30,
+          "tests": 442,
+          "levels": 4,
+          "correct": 403,
+          "repeat": 404,
+          "repeatedCorrect": 394
+        },
+        "directed": {
+          "yes": 62,
+          "tests": 80,
+          "levels": 6,
+          "correct": 63,
+          "repeat": 59,
+          "repeatedCorrect": 47
+        },
+        "sharedMovement": {
+          "yes": 20,
+          "tests": 80,
+          "levels": 6,
+          "correct": 39,
+          "repeat": 59,
+          "repeatedCorrect": 37
+        },
+        "pointContrast": {
+          "yes": 168,
+          "tests": 389,
+          "levels": 6,
+          "correct": 219,
+          "repeat": 370,
+          "repeatedCorrect": 211
+        },
+        "linkedChange": {
+          "yes": 24,
+          "tests": 391,
+          "levels": 6,
+          "correct": 348,
+          "repeat": 370,
+          "repeatedCorrect": 346
+        }
+      }
+    },
+    {
+      "code": "DIM5",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "commonDrive": 9,
+        "transport": 72,
+        "conditional": 25,
+        "memory": 33,
+        "finish": 2,
+        "selective": 20,
+        "pairFinish": 1,
+        "inert": 80,
+        "coupling": 33,
+        "equivalent": 150
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 140,
+          "tests": 143,
+          "levels": 6,
+          "correct": 140,
+          "repeat": 114,
+          "repeatedCorrect": 111
+        },
+        "directed": {
+          "yes": 82,
+          "tests": 118,
+          "levels": 6,
+          "correct": 90,
+          "repeat": 97,
+          "repeatedCorrect": 74
+        },
+        "sharedMovement": {
+          "yes": 9,
+          "tests": 118,
+          "levels": 2,
+          "correct": 90,
+          "repeat": 97,
+          "repeatedCorrect": 84
+        },
+        "retained": {
+          "yes": 112,
+          "tests": 373,
+          "levels": 6,
+          "correct": 276,
+          "repeat": 335,
+          "repeatedCorrect": 258
+        },
+        "ordered": {
+          "yes": 64,
+          "tests": 373,
+          "levels": 5,
+          "correct": 341,
+          "repeat": 335,
+          "repeatedCorrect": 327
+        },
+        "pointContrast": {
+          "yes": 135,
+          "tests": 282,
+          "levels": 4,
+          "correct": 150,
+          "repeat": 265,
+          "repeatedCorrect": 144
+        },
+        "linkedChange": {
+          "yes": 33,
+          "tests": 284,
+          "levels": 4,
+          "correct": 233,
+          "repeat": 265,
+          "repeatedCorrect": 229
+        }
+      }
+    },
+    {
+      "code": "SS16",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "transport": 599,
+        "commonDrive": 116,
+        "selective": 246,
+        "conditional": 215,
+        "memory": 53,
+        "pairFinish": 6,
+        "finish": 8
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 1195,
+          "tests": 1195,
+          "levels": 8,
+          "correct": 1195,
+          "repeat": 1156,
+          "repeatedCorrect": 1156
+        },
+        "directed": {
+          "yes": 717,
+          "tests": 1099,
+          "levels": 8,
+          "correct": 710,
+          "repeat": 1076,
+          "repeatedCorrect": 699
+        },
+        "sharedMovement": {
+          "yes": 116,
+          "tests": 1099,
+          "levels": 8,
+          "correct": 956,
+          "repeat": 1076,
+          "repeatedCorrect": 952
+        },
+        "retained": {
+          "yes": 278,
+          "tests": 578,
+          "levels": 8,
+          "correct": 407,
+          "repeat": 540,
+          "repeatedCorrect": 392
+        },
+        "ordered": {
+          "yes": 420,
+          "tests": 578,
+          "levels": 8,
+          "correct": 539,
+          "repeat": 540,
+          "repeatedCorrect": 515
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 126,
+          "levels": 0,
+          "correct": 111,
+          "repeat": 111,
+          "repeatedCorrect": 111
+        },
+        "pointContrast": {
+          "yes": 48,
+          "tests": 48,
+          "levels": 8,
+          "correct": 48,
+          "repeat": 45,
+          "repeatedCorrect": 45
+        }
+      }
+    },
+    {
+      "code": "DIM3",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "transport": 74,
+        "conditional": 12,
+        "commonDrive": 27,
+        "memory": 51,
+        "selective": 54,
+        "pairFinish": 2,
+        "finish": 2,
+        "equivalent": 191,
+        "inert": 104,
+        "coupling": 20
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 151,
+          "tests": 156,
+          "levels": 8,
+          "correct": 150,
+          "repeat": 129,
+          "repeatedCorrect": 125
+        },
+        "directed": {
+          "yes": 103,
+          "tests": 127,
+          "levels": 8,
+          "correct": 102,
+          "repeat": 106,
+          "repeatedCorrect": 85
+        },
+        "sharedMovement": {
+          "yes": 27,
+          "tests": 127,
+          "levels": 8,
+          "correct": 83,
+          "repeat": 106,
+          "repeatedCorrect": 78
+        },
+        "retained": {
+          "yes": 111,
+          "tests": 452,
+          "levels": 8,
+          "correct": 351,
+          "repeat": 415,
+          "repeatedCorrect": 332
+        },
+        "ordered": {
+          "yes": 42,
+          "tests": 452,
+          "levels": 6,
+          "correct": 423,
+          "repeat": 415,
+          "repeatedCorrect": 412
+        },
+        "pointContrast": {
+          "yes": 195,
+          "tests": 381,
+          "levels": 6,
+          "correct": 191,
+          "repeat": 362,
+          "repeatedCorrect": 182
+        },
+        "linkedChange": {
+          "yes": 20,
+          "tests": 382,
+          "levels": 6,
+          "correct": 342,
+          "repeat": 362,
+          "repeatedCorrect": 340
+        }
+      }
+    },
+    {
+      "code": "SS15",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "conditional": 156,
+        "selective": 188,
+        "transport": 296,
+        "commonDrive": 53,
+        "memory": 26,
+        "finish": 8,
+        "pairFinish": 5
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 732,
+          "tests": 732,
+          "levels": 8,
+          "correct": 732,
+          "repeat": 700,
+          "repeatedCorrect": 700
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 56,
+          "levels": 0,
+          "correct": 48,
+          "repeat": 48,
+          "repeatedCorrect": 48
+        },
+        "retained": {
+          "yes": 160,
+          "tests": 300,
+          "levels": 8,
+          "correct": 207,
+          "repeat": 272,
+          "repeatedCorrect": 192
+        },
+        "ordered": {
+          "yes": 245,
+          "tests": 300,
+          "levels": 8,
+          "correct": 269,
+          "repeat": 272,
+          "repeatedCorrect": 252
+        },
+        "directed": {
+          "yes": 353,
+          "tests": 666,
+          "levels": 8,
+          "correct": 352,
+          "repeat": 644,
+          "repeatedCorrect": 341
+        },
+        "sharedMovement": {
+          "yes": 53,
+          "tests": 666,
+          "levels": 5,
+          "correct": 590,
+          "repeat": 644,
+          "repeatedCorrect": 589
+        }
+      }
+    },
+    {
+      "code": "SS14",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "commonDrive": 180,
+        "selective": 263,
+        "transport": 343,
+        "conditional": 190,
+        "memory": 39,
+        "finish": 8,
+        "pairFinish": 5
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 1028,
+          "tests": 1028,
+          "levels": 8,
+          "correct": 1028,
+          "repeat": 993,
+          "repeatedCorrect": 993
+        },
+        "directed": {
+          "yes": 526,
+          "tests": 947,
+          "levels": 8,
+          "correct": 521,
+          "repeat": 925,
+          "repeatedCorrect": 510
+        },
+        "sharedMovement": {
+          "yes": 180,
+          "tests": 947,
+          "levels": 8,
+          "correct": 747,
+          "repeat": 925,
+          "repeatedCorrect": 742
+        },
+        "retained": {
+          "yes": 217,
+          "tests": 418,
+          "levels": 8,
+          "correct": 284,
+          "repeat": 387,
+          "repeatedCorrect": 270
+        },
+        "ordered": {
+          "yes": 334,
+          "tests": 418,
+          "levels": 8,
+          "correct": 377,
+          "repeat": 387,
+          "repeatedCorrect": 355
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 63,
+          "levels": 0,
+          "correct": 55,
+          "repeat": 55,
+          "repeatedCorrect": 55
+        }
+      }
+    },
+    {
+      "code": "HDL2",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "memory": 41,
+        "selective": 83,
+        "transport": 143,
+        "conditional": 127,
+        "commonDrive": 41,
+        "finish": 8,
+        "pairFinish": 1,
+        "common": 7
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 447,
+          "tests": 447,
+          "levels": 8,
+          "correct": 447,
+          "repeat": 410,
+          "repeatedCorrect": 410
+        },
+        "directed": {
+          "yes": 184,
+          "tests": 364,
+          "levels": 8,
+          "correct": 208,
+          "repeat": 341,
+          "repeatedCorrect": 193
+        },
+        "sharedMovement": {
+          "yes": 41,
+          "tests": 364,
+          "levels": 8,
+          "correct": 295,
+          "repeat": 341,
+          "repeatedCorrect": 293
+        },
+        "retained": {
+          "yes": 153,
+          "tests": 260,
+          "levels": 8,
+          "correct": 201,
+          "repeat": 226,
+          "repeatedCorrect": 185
+        },
+        "ordered": {
+          "yes": 173,
+          "tests": 260,
+          "levels": 8,
+          "correct": 228,
+          "repeat": 226,
+          "repeatedCorrect": 207
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 63,
+          "levels": 0,
+          "correct": 52,
+          "repeat": 52,
+          "repeatedCorrect": 52
+        },
+        "pointContrast": {
+          "yes": 4,
+          "tests": 4,
+          "levels": 1,
+          "correct": 4,
+          "repeat": 2,
+          "repeatedCorrect": 2
+        }
+      }
+    },
+    {
+      "code": "DIM6",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "conditional": 28,
+        "transport": 108,
+        "commonDrive": 4,
+        "selective": 18,
+        "memory": 24,
+        "finish": 4,
+        "pairFinish": 1,
+        "inert": 74,
+        "equivalent": 165,
+        "coupling": 36
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 182,
+          "tests": 185,
+          "levels": 8,
+          "correct": 184,
+          "repeat": 156,
+          "repeatedCorrect": 156
+        },
+        "retained": {
+          "yes": 125,
+          "tests": 396,
+          "levels": 8,
+          "correct": 289,
+          "repeat": 356,
+          "repeatedCorrect": 270
+        },
+        "ordered": {
+          "yes": 80,
+          "tests": 396,
+          "levels": 6,
+          "correct": 361,
+          "repeat": 356,
+          "repeatedCorrect": 348
+        },
+        "directed": {
+          "yes": 113,
+          "tests": 155,
+          "levels": 8,
+          "correct": 112,
+          "repeat": 135,
+          "repeatedCorrect": 94
+        },
+        "sharedMovement": {
+          "yes": 4,
+          "tests": 155,
+          "levels": 2,
+          "correct": 131,
+          "repeat": 135,
+          "repeatedCorrect": 130
+        },
+        "linkedChange": {
+          "yes": 36,
+          "tests": 280,
+          "levels": 4,
+          "correct": 223,
+          "repeat": 258,
+          "repeatedCorrect": 219
+        },
+        "pointContrast": {
+          "yes": 115,
+          "tests": 277,
+          "levels": 4,
+          "correct": 165,
+          "repeat": 258,
+          "repeatedCorrect": 157
+        }
+      }
+    },
+    {
+      "code": "SS25",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "conditional": 202,
+        "memory": 57,
+        "selective": 352,
+        "transport": 486,
+        "commonDrive": 99,
+        "coupling": 1,
+        "pairFinish": 4,
+        "finish": 8
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 1112,
+          "tests": 1112,
+          "levels": 8,
+          "correct": 1112,
+          "repeat": 1068,
+          "repeatedCorrect": 1068
+        },
+        "linkedChange": {
+          "yes": 1,
+          "tests": 201,
+          "levels": 1,
+          "correct": 180,
+          "repeat": 181,
+          "repeatedCorrect": 179
+        },
+        "retained": {
+          "yes": 282,
+          "tests": 611,
+          "levels": 8,
+          "correct": 468,
+          "repeat": 567,
+          "repeatedCorrect": 449
+        },
+        "ordered": {
+          "yes": 376,
+          "tests": 611,
+          "levels": 8,
+          "correct": 552,
+          "repeat": 567,
+          "repeatedCorrect": 529
+        },
+        "directed": {
+          "yes": 585,
+          "tests": 992,
+          "levels": 8,
+          "correct": 564,
+          "repeat": 968,
+          "repeatedCorrect": 556
+        },
+        "sharedMovement": {
+          "yes": 99,
+          "tests": 992,
+          "levels": 8,
+          "correct": 865,
+          "repeat": 968,
+          "repeatedCorrect": 862
+        },
+        "pointContrast": {
+          "yes": 97,
+          "tests": 97,
+          "levels": 8,
+          "correct": 97,
+          "repeat": 93,
+          "repeatedCorrect": 93
+        }
+      }
+    },
+    {
+      "code": "SS17",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "commonDrive": 199,
+        "transport": 618,
+        "memory": 72,
+        "conditional": 261,
+        "selective": 304,
+        "finish": 8,
+        "pairFinish": 4
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 1413,
+          "tests": 1413,
+          "levels": 8,
+          "correct": 1413,
+          "repeat": 1374,
+          "repeatedCorrect": 1374
+        },
+        "directed": {
+          "yes": 820,
+          "tests": 1295,
+          "levels": 8,
+          "correct": 811,
+          "repeat": 1272,
+          "repeatedCorrect": 802
+        },
+        "sharedMovement": {
+          "yes": 199,
+          "tests": 1295,
+          "levels": 8,
+          "correct": 1069,
+          "repeat": 1272,
+          "repeatedCorrect": 1067
+        },
+        "retained": {
+          "yes": 336,
+          "tests": 704,
+          "levels": 8,
+          "correct": 514,
+          "repeat": 666,
+          "repeatedCorrect": 498
+        },
+        "ordered": {
+          "yes": 522,
+          "tests": 704,
+          "levels": 8,
+          "correct": 663,
+          "repeat": 666,
+          "repeatedCorrect": 641
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 152,
+          "levels": 0,
+          "correct": 137,
+          "repeat": 137,
+          "repeatedCorrect": 137
+        },
+        "pointContrast": {
+          "yes": 53,
+          "tests": 53,
+          "levels": 8,
+          "correct": 53,
+          "repeat": 50,
+          "repeatedCorrect": 50
+        }
+      }
+    },
+    {
+      "code": "SS03",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "selective": 81,
+        "transport": 192,
+        "conditional": 124,
+        "commonDrive": 76,
+        "finish": 8,
+        "pairFinish": 2,
+        "memory": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 484,
+          "tests": 484,
+          "levels": 8,
+          "correct": 484,
+          "repeat": 468,
+          "repeatedCorrect": 468
+        },
+        "directed": {
+          "yes": 269,
+          "tests": 476,
+          "levels": 8,
+          "correct": 258,
+          "repeat": 460,
+          "repeatedCorrect": 249
+        },
+        "sharedMovement": {
+          "yes": 77,
+          "tests": 476,
+          "levels": 8,
+          "correct": 381,
+          "repeat": 460,
+          "repeatedCorrect": 380
+        },
+        "retained": {
+          "yes": 203,
+          "tests": 265,
+          "levels": 8,
+          "correct": 203,
+          "repeat": 253,
+          "repeatedCorrect": 200
+        },
+        "ordered": {
+          "yes": 260,
+          "tests": 265,
+          "levels": 8,
+          "correct": 260,
+          "repeat": 253,
+          "repeatedCorrect": 248
+        }
+      }
+    },
+    {
+      "code": "RSRV",
+      "wave": "E",
+      "group": "experimental",
+      "roles": {
+        "pairFinish": 6,
+        "finish": 6,
+        "conditional": 6
+      },
+      "profile": {
+        "pointContrast": {
+          "yes": 18,
+          "tests": 18,
+          "levels": 6,
+          "correct": 18,
+          "repeat": 14,
+          "repeatedCorrect": 14
+        },
+        "linkedChange": {
+          "yes": 8,
+          "tests": 12,
+          "levels": 6,
+          "correct": 8,
+          "repeat": 10,
+          "repeatedCorrect": 7
+        },
+        "retained": {
+          "yes": 6,
+          "tests": 6,
+          "levels": 4,
+          "correct": 6,
+          "repeat": 4,
+          "repeatedCorrect": 4
+        },
+        "ordered": {
+          "yes": 6,
+          "tests": 6,
+          "levels": 4,
+          "correct": 6,
+          "repeat": 4,
+          "repeatedCorrect": 4
+        }
+      }
+    },
+    {
+      "code": "SS09",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "conditional": 79,
+        "memory": 23,
+        "selective": 98,
+        "transport": 182,
+        "commonDrive": 45,
+        "pairFinish": 7,
+        "finish": 8,
+        "missedFinish": 1
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 443,
+          "tests": 443,
+          "levels": 8,
+          "correct": 443,
+          "repeat": 406,
+          "repeatedCorrect": 406
+        },
+        "directed": {
+          "yes": 229,
+          "tests": 389,
+          "levels": 8,
+          "correct": 219,
+          "repeat": 367,
+          "repeatedCorrect": 206
+        },
+        "sharedMovement": {
+          "yes": 45,
+          "tests": 389,
+          "levels": 8,
+          "correct": 323,
+          "repeat": 367,
+          "repeatedCorrect": 317
+        },
+        "retained": {
+          "yes": 114,
+          "tests": 193,
+          "levels": 8,
+          "correct": 129,
+          "repeat": 161,
+          "repeatedCorrect": 113
+        },
+        "ordered": {
+          "yes": 145,
+          "tests": 193,
+          "levels": 8,
+          "correct": 171,
+          "repeat": 161,
+          "repeatedCorrect": 149
+        },
+        "linkedChange": {
+          "yes": 1,
+          "tests": 33,
+          "levels": 1,
+          "correct": 23,
+          "repeat": 24,
+          "repeatedCorrect": 23
+        }
+      }
+    },
+    {
+      "code": "SS23",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "selective": 283,
+        "commonDrive": 48,
+        "conditional": 160,
+        "transport": 403,
+        "memory": 41,
+        "pairFinish": 4,
+        "finish": 8
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 862,
+          "tests": 862,
+          "levels": 8,
+          "correct": 862,
+          "repeat": 822,
+          "repeatedCorrect": 822
+        },
+        "linkedChange": {
+          "yes": 1,
+          "tests": 173,
+          "levels": 1,
+          "correct": 152,
+          "repeat": 153,
+          "repeatedCorrect": 152
+        },
+        "retained": {
+          "yes": 195,
+          "tests": 463,
+          "levels": 8,
+          "correct": 350,
+          "repeat": 423,
+          "repeatedCorrect": 333
+        },
+        "ordered": {
+          "yes": 280,
+          "tests": 463,
+          "levels": 8,
+          "correct": 429,
+          "repeat": 423,
+          "repeatedCorrect": 407
+        },
+        "directed": {
+          "yes": 453,
+          "tests": 764,
+          "levels": 8,
+          "correct": 435,
+          "repeat": 742,
+          "repeatedCorrect": 424
+        },
+        "sharedMovement": {
+          "yes": 48,
+          "tests": 764,
+          "levels": 8,
+          "correct": 694,
+          "repeat": 742,
+          "repeatedCorrect": 692
+        },
+        "pointContrast": {
+          "yes": 85,
+          "tests": 85,
+          "levels": 8,
+          "correct": 85,
+          "repeat": 81,
+          "repeatedCorrect": 81
+        }
+      }
+    },
+    {
+      "code": "SS24",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "selective": 327,
+        "memory": 39,
+        "conditional": 197,
+        "transport": 408,
+        "commonDrive": 70,
+        "finish": 8,
+        "pairFinish": 2
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 965,
+          "tests": 965,
+          "levels": 8,
+          "correct": 965,
+          "repeat": 925,
+          "repeatedCorrect": 925
+        },
+        "linkedChange": {
+          "yes": 1,
+          "tests": 176,
+          "levels": 1,
+          "correct": 153,
+          "repeat": 155,
+          "repeatedCorrect": 153
+        },
+        "retained": {
+          "yes": 232,
+          "tests": 534,
+          "levels": 8,
+          "correct": 407,
+          "repeat": 494,
+          "repeatedCorrect": 393
+        },
+        "ordered": {
+          "yes": 348,
+          "tests": 534,
+          "levels": 8,
+          "correct": 495,
+          "repeat": 494,
+          "repeatedCorrect": 470
+        },
+        "directed": {
+          "yes": 479,
+          "tests": 865,
+          "levels": 8,
+          "correct": 450,
+          "repeat": 844,
+          "repeatedCorrect": 442
+        },
+        "sharedMovement": {
+          "yes": 70,
+          "tests": 865,
+          "levels": 7,
+          "correct": 772,
+          "repeat": 844,
+          "repeatedCorrect": 772
+        },
+        "pointContrast": {
+          "yes": 86,
+          "tests": 86,
+          "levels": 8,
+          "correct": 86,
+          "repeat": 82,
+          "repeatedCorrect": 82
+        }
+      }
+    },
+    {
+      "code": "SS20",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "conditional": 252,
+        "transport": 518,
+        "selective": 356,
+        "commonDrive": 136,
+        "coupling": 2,
+        "memory": 66,
+        "finish": 8,
+        "pairFinish": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 1289,
+          "tests": 1289,
+          "levels": 8,
+          "correct": 1289,
+          "repeat": 1248,
+          "repeatedCorrect": 1248
+        },
+        "linkedChange": {
+          "yes": 3,
+          "tests": 165,
+          "levels": 3,
+          "correct": 146,
+          "repeat": 150,
+          "repeatedCorrect": 145
+        },
+        "retained": {
+          "yes": 358,
+          "tests": 674,
+          "levels": 8,
+          "correct": 487,
+          "repeat": 635,
+          "repeatedCorrect": 470
+        },
+        "ordered": {
+          "yes": 464,
+          "tests": 674,
+          "levels": 8,
+          "correct": 602,
+          "repeat": 635,
+          "repeatedCorrect": 575
+        },
+        "directed": {
+          "yes": 657,
+          "tests": 1143,
+          "levels": 8,
+          "correct": 632,
+          "repeat": 1120,
+          "repeatedCorrect": 619
+        },
+        "sharedMovement": {
+          "yes": 136,
+          "tests": 1143,
+          "levels": 8,
+          "correct": 979,
+          "repeat": 1120,
+          "repeatedCorrect": 977
+        },
+        "pointContrast": {
+          "yes": 55,
+          "tests": 55,
+          "levels": 8,
+          "correct": 55,
+          "repeat": 52,
+          "repeatedCorrect": 52
+        }
+      }
+    },
+    {
+      "code": "SS21",
+      "wave": "E",
+      "group": "custom_4",
+      "roles": {
+        "memory": 48,
+        "conditional": 239,
+        "commonDrive": 125,
+        "transport": 708,
+        "selective": 352,
+        "finish": 8,
+        "pairFinish": 6
+      },
+      "profile": {
+        "commandContrast": {
+          "yes": 1384,
+          "tests": 1384,
+          "levels": 8,
+          "correct": 1384,
+          "repeat": 1339,
+          "repeatedCorrect": 1339
+        },
+        "directed": {
+          "yes": 838,
+          "tests": 1262,
+          "levels": 8,
+          "correct": 816,
+          "repeat": 1238,
+          "repeatedCorrect": 804
+        },
+        "sharedMovement": {
+          "yes": 125,
+          "tests": 1262,
+          "levels": 8,
+          "correct": 1111,
+          "repeat": 1238,
+          "repeatedCorrect": 1105
+        },
+        "retained": {
+          "yes": 304,
+          "tests": 697,
+          "levels": 8,
+          "correct": 538,
+          "repeat": 652,
+          "repeatedCorrect": 522
+        },
+        "ordered": {
+          "yes": 458,
+          "tests": 697,
+          "levels": 8,
+          "correct": 646,
+          "repeat": 652,
+          "repeatedCorrect": 622
+        },
+        "linkedChange": {
+          "yes": 0,
+          "tests": 208,
+          "levels": 0,
+          "correct": 188,
+          "repeat": 188,
+          "repeatedCorrect": 188
+        },
+        "pointContrast": {
+          "yes": 102,
+          "tests": 102,
+          "levels": 8,
+          "correct": 102,
+          "repeat": 98,
+          "repeatedCorrect": 98
+        }
+      }
+    }
+  ]
+}
