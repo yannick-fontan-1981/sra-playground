@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {join} from 'node:path';
+const out=process.argv[2],root='docs/hid/HID-10/';
+const {probes}=JSON.parse(gunzipSync(readFileSync(root+'interventions.json.gz')));
+const {summary,games}=JSON.parse(readFileSync(root+'results.json'));
+const html=readFileSync('scripts/hid/causal-view.html','utf8').replace('__DATA__',JSON.stringify({probes,games,summary}));
+writeFileSync(join(out,'HID-10.html'),html);
+const rows=[['Jeu','Collection','Niveaux','Avant','Avec HID-10','Gain','Sans mémoire','Exclusion avant','Exclusion après','Gestes avant','Gestes après','Parcours modifié','Décisions HID-10','Prévisions étayées','Désaccords','Succès spécifique','Succès indépendant']];
+for(const {code,group,levels,runs:r} of games)rows.push([code,group,levels,r.base.won,r.full.won,r.full.won-r.base.won,r.fresh.won,r.reference.won,r.outside.won,r.base.steps,r.full.steps,Number(r.base.hash!==r.full.hash),r.full.actions.length,r.full.attempted,r.full.competitions,r.full.specific,r.full.clock]);
+writeFileSync(join(out,'HID-10-137-jeux.csv'),'\ufeff'+rows.map(v=>v.join(';')).join('\r\n')+'\r\n');

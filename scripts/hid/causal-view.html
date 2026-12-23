@@ -1,0 +1,50 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HID-10 · Un état, deux gestes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#172f38;font:16px/1.5 system-ui}main{margin:26px auto;width:min(94%,1120px)}header,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}header{font:bold 13px monospace;letter-spacing:1px;border-block:1px solid;padding:14px 0;justify-content:space-between}h1,h2{font:500 clamp(26px,5vw,50px)/1.1 Georgia;margin:24px 0 10px}h2{font-size:30px}p{max-width:85ch}select,button,input{padding:8px 12px;color:#123239;background:white;border:1px solid #aac1bf;border-radius:5px;font:inherit}button{cursor:pointer}button:hover,button:focus{background:#0a5756;color:white}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}figure{margin:0}canvas{width:100%;image-rendering:pixelated;display:block}figcaption{font-weight:600;margin:6px 0}small{display:block;color:#4a5e63}#out{padding:16px;background:#e0ede5;border-left:4px solid #126450}#list{overflow:auto;max-height:460px;margin:14px 0}table{border-collapse:collapse;font-size:14px;white-space:nowrap;width:100%;background:white;text-align:right}td,th{padding:6px 10px;border-bottom:1px solid #d2deda}th{position:sticky;top:0;background:#174553;color:white}tr>*:first-child{text-align:left}td button{font-size:14px;padding:3px 7px}tr:hover{background:#d7e4df}footer{margin-top:24px;border-top:1px solid;padding:12px 0}b{color:#07594c}@media(max-width:650px){section{grid-template-columns:1fr 1fr}figure:first-child{grid-column:1/3;max-width:225px}figcaption{font-size:14px}}
+</style><main>
+<header><span>HID-10　/　GSA</span><span>86 ÉTATS REJOUÉS　·　137 JEUX ÉVALUÉS</span></header>
+<h1>Un état, deux gestes</h1>
+<p id="headline"></p><nav id="probe"><button id="prev" aria-label="Jeu précédent">←</button><select id="games" aria-label="Jeu"></select><button id="next" aria-label="Jeu suivant">→</button><span id="position"></span></nav>
+<section id="frames"></section><p id="out"></p>
+<small>Le cadre vert indique le clic A et le rose le clic B. Les prédictions utilisent uniquement les observations antérieures du pilote. Une grille identique ne garantit pas que l’état interne est identique. Un essai extérieur à la partie mesure B après reconstruction du même préfixe.</small>
+<h2>Résultats depuis le premier niveau</h2>
+<p>Les colonnes d’exclusion retirent la collection du jeu des données HID-08 et HID-09. La colonne sans mémoire ne conserve aucun acquis HID-10 entre niveaux. La dernière colonne compare les commandes et les retours du moteur à la référence.</p>
+<nav><input id="search" placeholder="Rechercher un jeu" aria-label="Recherche"><select id="filter" aria-label="Filtre"><option value="all">Tous les jeux</option><option value="blocked">86 bloqués au départ</option><option value="gain">Gains</option><option value="loss">Pertes</option><option value="different">Parcours modifiés</option></select><span id="n"></span></nav>
+<div id="list"><table><thead><tr><th>Jeu</th><th>Max.</th><th>Avant</th><th>Avec HID-10</th><th>Sans mémoire</th><th>Excl. avant</th><th>Excl. après</th><th>Parcours</th></tr></thead><tbody id="scores"></tbody></table></div>
+<footer>Version 52319b4b · Lecture hors ligne · Une graine par jeu</footer></main><script>
+const data=__DATA__,$=s=>document.getElementById(s),probes=data.probes.sort((a,b)=>a.code.localeCompare(b.code));
+const palette=['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC','#F93C31','#1E93FF','#88D8F1','#FFDC00','#FF851B','#921231','#4FCC30','#A356D6'];
+const labels={credit:'Niveau réussi',fixed:'Grille identique',shift:'Translation axiale',diffuse:'Autre changement',local:'Réponse proche',remote:'Réponse distante',coupled:'Proche et distante',open:'Indéterminé'};
+const command=a=>a.action_ref==='ACTION6'?'Clic ('+a.data.x+', '+a.data.y+')':'Action '+a.action_ref.slice(6);
+const g=$('games'),list=data.games.sort((a,b)=>a.code.localeCompare(b.code));
+$('headline').innerHTML='<b>'+data.summary.reports.full.won+' niveaux réussis sur 923</b> contre '+data.summary.reports.base.won+' au départ. Sur chaque jeu initialement bloqué, comparez le geste du pilote et une autre action possible au même instant.';
+g.innerHTML=probes.map(p=>'<option>'+p.code+'</option>').join('');
+function display(code){
+ g.value=code;
+ const t=probes[g.selectedIndex],r=list.find(a=>a.code===code).runs;
+ $('position').textContent='Niveau 1 · Geste '+t.step+' · '+(g.selectedIndex+1)+' / 86';
+ $('frames').replaceChildren();
+ for(let i=0;i<3;i++){
+ const f=document.createElement('figure'),canvas=document.createElement('canvas');
+ f.innerHTML='<figcaption>'+['Départ commun','A · '+command(t.action),'B · '+command(t.probe.action)][i]+'</figcaption>';f.append(canvas);$('frames').append(f);
+ canvas.width=canvas.height=256;const x=canvas.getContext('2d');
+ for(let k=0;k<4096;k++){x.fillStyle=palette[parseInt(t.grids[i][k],16)];x.fillRect((k%64)*4,(k>>6)*4,4,4)}
+ if(i===0)[t.action,t.probe.action].forEach((a,j)=>{if(a.data.x!=null){x.strokeStyle=j?'#ff657e':'#00f89e';x.lineWidth=2;x.strokeRect(4*a.data.x-5,4*a.data.y-5,14,14)}});
+ const pred=[t.probe.rival,t.probe.chosen,t.probe.prediction][i];
+ const text=document.createElement('div');
+ text.innerHTML='<small>'+(i?'Prévision':'Hypothèse indépendante du geste')+' · '+labels[pred.label]+' ('+pred.n+' obs.)</small>'+(i?'<b>'+labels[(i===1?t.actual:t.alternative).label]+'</b>':'');f.append(text);
+ }
+ $('out').innerHTML='<b>'+t.delta+' pixels différents entre A et B.</b> Sur la partie autonome, '+code+' passe de '+r.base.won+' à '+r.full.won+' niveau(x) réussi(s). '+(r.full.actions.length?r.full.actions.length+' décisions utilisent la nouvelle simulation.':'Les nouvelles simulations ne sont pas intervenues.');
+}
+function render(){
+ const q=$('search').value.toUpperCase();let count=0;
+ $('scores').innerHTML=list.map(t=>{
+ const r=t.runs,d=r.full.hash!==r.base.hash;
+ if(!t.code.includes(q)||!({all:true,blocked:t.blocked,gain:r.full.won>r.base.won,loss:r.full.won<r.base.won,different:d})[$('filter').value])return '';
+ count++;return '<tr>'+[t.blocked?'<button data-id="'+t.code+'">'+t.code+'</button>':t.code,t.levels,...['base','full','fresh','reference','outside'].map(k=>r[k].won),d?'Modifié':'Identique'].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');$('n').textContent=count+' / 137';
+}
+$('search').oninput=$('filter').onchange=render;
+$('scores').onclick=e=>{if(e.target.dataset.id){display(e.target.dataset.id);$('probe').scrollIntoView()}};
+g.onchange=()=>display(g.value);$('next').onclick=()=>display(probes[(g.selectedIndex+1)%86].code);$('prev').onclick=()=>display(probes[(g.selectedIndex+85)%86].code);
+display('AR25');render();
+</script></html>
