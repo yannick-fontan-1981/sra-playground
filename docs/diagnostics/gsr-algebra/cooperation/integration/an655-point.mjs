@@ -1,12 +1,12 @@
 import { step, progress, comparable, digest } from './an469-native.mjs';
 import { anchors, changes, nominate } from '../../../../../src/gsa/interaction-conditions.mjs';
-export async function pointTrial(s, cases, arm) {
+export async function pointTrial(s, cases, arm, choose = nominate) {
   const history = [],
     events = [];
   let b = s.b,
     d;
   for (let n = 0; n < 8 && b.availableActionIds.includes(6); n++) {
-    const decision = nominate(anchors(b.frame, history), history, cases, arm);
+    const decision = choose(anchors(b.frame, history), history, cases, arm);
     if (!decision) break;
     const { p, from, why } = decision;
     const c = { id: 6, data: p.point },
