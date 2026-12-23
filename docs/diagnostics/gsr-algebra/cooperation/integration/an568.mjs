@@ -3,7 +3,13 @@ import { start } from './an469-native.mjs';
 import { read, publish } from './an316-io.mjs';
 import { follow } from './an565-native.mjs';
 import { toPass } from '../../../../../src/gsa/goal-distances.mjs';
-const samples = read('AN564-replay.json').checks;
+const derived = process.argv.includes('--derived');
+const active = process.argv.includes('--active');
+const samples = active
+  ? read('AN576-replay.json').checks.filter((c) => !c.trials.some((t) => t.arm === 'reference'))
+  : derived
+    ? read('AN569.json').rows
+    : read('AN564-replay.json').checks;
 const rows = [];
 for (const code of new Set(samples.map((s) => s.code))) {
   const s = await start(code, 1),
@@ -77,5 +83,5 @@ const stats = {
   matched: controls.filter((t) => t.equal && t.pass != null).length,
   matchedLosses: controls.filter((t) => t.equal && t.pass === false).length,
 };
-publish('AN568.json', { stats, rows });
+publish(active ? 'AN576-swaps.json' : derived ? 'AN570.json' : 'AN568.json', { stats, rows });
 console.log(JSON.stringify(stats));
