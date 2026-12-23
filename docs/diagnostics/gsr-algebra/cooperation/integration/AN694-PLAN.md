@@ -1,0 +1,3 @@
+# AN694 · Contre-épreuve exploratoire
+
+La politique AN691–692 n'a converti aucune des 24 ouvertures. Remplacer les régions élémentaires par les centres des éléments Logos. Donner priorité aux composants répétés, alignés, affectés avec leurs pairs, puis à la ressemblance des attributs observés avec l'exemple. Garder le même groupe source, la même séquence et le même budget. Reprendre les 113 autres départs à l'identique. Témoins sans amorce ni exemple, avec amorce seule, sans affinité, avec affinité inversée, avec préférence spatiale opposée et avec rotation des rôles. Une solution partagée est comptée comme telle.

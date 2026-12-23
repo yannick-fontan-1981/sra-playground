@@ -36,7 +36,7 @@ export async function observe(s, tests) {
   return paid;
 }
 export const bind = (s, paid, library) => propose(s.b.availableActionIds, flatten(s.b.frame), paid, library);
-export async function trial(s, paid, plan, mode = 'transfer') {
+export async function trial(s, paid, plan, mode = 'transfer', resolve) {
   let b = s.b,
     d,
     previous,
@@ -49,7 +49,9 @@ export async function trial(s, paid, plan, mode = 'transfer') {
     const cmd =
       !events.length && plan
         ? plan.initial
-        : nextCommand(b.availableActionIds, before, previous, paid, events, request, mode);
+        : resolve
+          ? resolve(b.frame, b.availableActionIds, before, previous, paid, events, request, mode)
+          : nextCommand(b.availableActionIds, before, previous, paid, events, request, mode);
     if (!cmd) break;
     const r = await send(s, d, cmd);
     d = r.d;
