@@ -1,3 +1,4 @@
+import { Strategy } from './strategy.mjs';
 import { Inquiry } from './causal-inquiry.mjs';
 import { RelationSearch } from './causal-relations.mjs';
 import { SemanticPolicy } from './semantic-policy.mjs';
@@ -81,7 +82,8 @@ type Extension = {
 };
 export class Autonomous {
   private inquiryLab = new Inquiry();
-  private relations = new RelationSearch();
+  private strategy = new Strategy();
+  private relations = new RelationSearch(this.strategy.detours);
   private semantic = new SemanticPolicy();
   private taught = new TaughtInquiry();
   private landings = new LandingPolicy();
@@ -132,6 +134,7 @@ export class Autonomous {
   boundary() {
     this.landings.boundary();
     this.semantic.boundary();
+    this.strategy.boundary();
     this.relations.boundary();
     this.inquiryLab.boundary();
     this.taught = new TaughtInquiry();
@@ -189,6 +192,7 @@ export class Autonomous {
       choices.push(p);
     };
     offer(this.semantic.propose(b));
+    offer(this.strategy.propose(b));
     offer(this.relations.propose(b));
     if (b.o.available_action_refs.includes('ACTION6')) {
       offer(this.conditional(b));

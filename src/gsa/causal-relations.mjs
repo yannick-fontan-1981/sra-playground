@@ -120,6 +120,7 @@ export function route(m,max){
 const inverse=d=>d%2?d+1:d-1;
 const axis=d=>d<=2?'y':'x';
 export class RelationSearch {
+ constructor(detours){this.detours=detours}
  history=new Map();
  boundary(){this.model=undefined;this.done=false}
  propose(board){
@@ -173,7 +174,8 @@ export class RelationSearch {
        return changed;
       }};
    }
-   const path=m.pitch?route(m,board.left):[m.target.y!==m.start.y?(m.target.y>m.start.y?2:1):(m.target.x>m.start.x?4:3)];
+   const detours=m.kind==='socket'&&this.detours?.(m,board.left);
+   const path=detours?.length?detours[0].path:m.pitch?route(m,board.left):[m.target.y!==m.start.y?(m.target.y>m.start.y?2:1):(m.target.x>m.start.x?4:3)];
   if(!path?.length){this.done=true;return}
   const desired=path[0],k=axis(desired),toAction=d=>m.sign[axis(d)]===-1?inverse(d):d;
   const id=toAction(desired),before=m.current,expect=m.pitch?step(before,desired,m.pitch):undefined;
@@ -183,9 +185,21 @@ export class RelationSearch {
     predicted:expect?[expect.x,expect.y]:null,sign:{...m.sign},reused:m.prior&&!m.confirmed.has(k)&&!!m.sign[k],
     path:path.map(toAction),terminal:!!expect&&at(expect,m.target)};
   return {command:{action_ref:'ACTION'+id,data:{}},cost:path.length,support:14,
-    rule:'causal-'+m.kind,operations:['C01','R03','S03'],induction:{experiment:trace},
+    rule:'causal-'+m.kind,operations:['C01','R03','S03'],induction:{experiment:trace,
+      ...(detours?.length?{strategy:{kind:'detour',mode:'minTurns',at:key(before.x,before.y),target:key(m.target.x,m.target.y),
+        forecast:trace.path,terminal:trace.terminal,excluded:m.forbidden.size,
+        candidates:detours.map(p=>['minTurns',p.path[0],p.path.length,p.turns])}}:{})},
     test:next=>{
       m.ref=next.o.observation_ref;
+      // On contact two same-colour regions can become one component.
+      // Verify both footprints independently before following the route.
+      if(detours?.length&&expect&&distance(expect,m.target)===m.pitch){
+        const mass=p=>next.rows.slice(p.y,p.y+m.start.h)
+         .flatMap(r=>r.slice(p.x,p.x+m.start.w)).filter(v=>v===m.start.ink).length;
+        if(mass(expect)===m.start.size&&mass(m.target)===m.target.size&&mass(before)<m.start.size){
+          m.current=expect;m.lastDirection=desired;return true;
+        }
+      }
       const all=parts(next.rows);
       const candidates=all.filter(a=>a.ink===m.start.ink&&a.w===m.start.w&&a.h===m.start.h&&(a.size===m.start.size||(m.kind==='copy'&&a.size<m.start.size&&a.size>=m.start.size*.78&&Math.abs(m.target.x-a.x)<a.w&&Math.abs(m.target.y-a.y)<a.h)));
       if(candidates.length!==1||(!all.some(a=>at(a,m.target)&&a.ink===m.target.ink)&&
@@ -197,7 +211,7 @@ export class RelationSearch {
       // Repeated opening after several moves may be a forced restart.
       // Preserve failed transitions, never impose them on another layout.
       if(m.kind==='socket'&&at(seen,m.start)&&distance(before,seen)>m.pitch){
-        m.current=seen;m.miss=0;return false;
+        m.current=seen;m.miss=0;m.lastDirection=undefined;return false;
       }
       if(at(seen,before)){
         if(m.twin&&!m.selected&&board.o.available_action_refs.includes('ACTION6')){
@@ -218,7 +232,7 @@ export class RelationSearch {
       if(m.confirmed.has(k)&&sign!==m.sign[k]){this.done=true;return false}
       const ok=expect?at(seen,expect):sign===1;
       m.pitch=Math.abs(delta);m.sign[k]=sign;m.confirmed.add(k);
-      m.current=seen;
+      m.current=seen;m.lastDirection=desired;
       if(m.kind==='bridge')this.identity={actor:m.start.ink,goal:m.target.ink};
       this.history.set(m.kind,{...m.sign});
       return ok;
