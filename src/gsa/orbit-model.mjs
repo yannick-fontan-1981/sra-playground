@@ -101,7 +101,7 @@ export class Orbits {
     this.laws = new Map();
     this.stop = false;
   }
-  propose({ o, inputs, rows, left }) {
+  propose({ o, inputs, rows, left }, control) {
     if (this.stop || !o.available_action_refs.includes('ACTION6')) return;
     if (!this.field) {
       const f = measureOrbitField(o, inputs);
@@ -121,6 +121,7 @@ export class Orbits {
     // cost with one sweep of the controls plus a round trip per constraint.
     // Reserve half of the route cost for recovery before testing a new input.
     const curiosity =
+      control !== 'no-detours' &&
       ops.some((t) => !this.laws.has(t.id)) &&
       result.cost > ops.length + 2 * targets.size &&
       left >= 1.5 * result.cost;

@@ -89,13 +89,13 @@ export class Refuge {
     this.layout = null;
     this.mismatch = 0;
   }
-  propose(b) {
+  propose(b, control) {
     if (!only(b, '12347', '1234') || this.mismatch >= 2) return;
     this.layout ??= room(b.rows);
     if (!this.layout) return;
     const s = read(b.rows, this.layout);
     if (!s) return;
-    const depth = Math.min(4, b.left);
+    const depth = control === 'immediate' ? 1 : Math.min(4, b.left);
     const { nodes, routes } = refuge(s, depth);
     const best = routes[0];
     if (!best) return;

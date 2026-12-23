@@ -120,7 +120,7 @@ export class PassageMap {
     this.sightings = [];
     this.first = null;
   }
-  propose(b) {
+  propose(b, control) {
     if (this.stop || !only(b, '12347', '1234')) return;
     const s = readPairedField(b.rows, this.goal, this.known);
     if (!s || s.flags.length < 2) return;
@@ -130,7 +130,7 @@ export class PassageMap {
       this.first = s;
       return;
     }
-    this.sites ??= marks(s, b.rows);
+    this.sites ??= control === 'no-detours' ? [] : marks(s, b.rows);
     const result = mapRoute(s, b.rows, this.visited, this.trials, this.sites, b.left);
     const a = result?.path?.[0];
     if (!a) return;

@@ -35,9 +35,9 @@ export class Stencils {
     this.cache = new Map();
     this.current = null;
   }
-  propose({ o, rows, left }) {
+  propose({ o, rows, left }, control) {
     if (this.stop || !only({ o }, '67', '6')) return;
-    const learned = this.prior?.source_epoch !== o.level_epoch ? this.prior : null;
+    const learned = control !== 'no-reuse' && this.prior?.source_epoch !== o.level_epoch ? this.prior : null;
     const p =
       facetCompoundPlan(o, rows, learned ?? null, this.cache, contract, true, {
         maximumUnits: 10,

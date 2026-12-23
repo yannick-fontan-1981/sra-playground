@@ -1,6 +1,7 @@
 // HID-07. Only the parent process knows the identity of the native environment.
 // One fresh autonomous process per game. No action trace enters the pilot.
 import assert from 'node:assert/strict';
+import {surface} from './public-variant.mjs';
 import { createHash } from 'node:crypto';
 import { fork, execFileSync } from 'node:child_process';
 import { gunzipSync } from 'node:zlib';
@@ -227,9 +228,10 @@ function schedule() {
 const view=({frame,level,levelsCompleted,state,availableActionIds})=>
   ({frame,level,levelsCompleted,state,availableActionIds});
 
-export async function run(game,fold,budgets) {
+export async function run(game,fold,budgets,presentation='native') {
+  const lens=surface(presentation);
   const {dispatcher}=await import('./native.mjs');
-  const seed=parseInt(hash('I1/'+game.code).slice(0,8),16);
+  const seed=parseInt(hash(lens.seedDomain+'/'+game.code).slice(0,8),16);
   const engine=dispatcher(seed);
   const started=Date.now();
   let current=await engine.send({type:'load',code:game.code,level:1});
@@ -250,7 +252,7 @@ export async function run(game,fold,budgets) {
       inbox.push(msg);
       notify?.();
     });
-    child.send({board:view(current),budgets});
+    child.send({board:lens.observe(view(current)),budgets});
     for (;;) {
       if (!inbox.length) await Promise.race([new Promise(ok=>{notify=ok}),exit]);
       assert(inbox.length,'Pilot exited without a receipt');
@@ -265,7 +267,7 @@ export async function run(game,fold,budgets) {
           steps,...msg};
       }
       assert.equal(msg.kind,'act');
-      const req=msg.request;
+      const req=lens.physical(msg.request,current.frame[0].length);
       assert.equal(req.type,'action');
       assert.equal(current.state,'NOT_FINISHED');
       assert(current.availableActionIds.includes(req.actionId));
@@ -273,7 +275,7 @@ export async function run(game,fold,budgets) {
       current=await engine.send(req);
       steps.push({level:before.level,action:req.actionId,point:req.data,
         changed:hash(before.frame)!==hash(current.frame),after:hash(view(current))});
-      child.send(view(current));
+      child.send(lens.observe(view(current)));
     }
   } finally {
     if (child.connected) child.kill();

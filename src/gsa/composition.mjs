@@ -22,6 +22,12 @@ const registry = {
   lines: Lines,
 };
 export function compose(pilot, control = 'all') {
+  const limits = ['all', 'off', 'immediate', 'no-detours', 'uncalibrated', 'no-reuse'];
+  if (
+    !limits.includes(control) &&
+    !control.split(',').every((token) => token.startsWith('-') && Object.hasOwn(registry, token.slice(1)))
+  )
+    throw Error('Unknown composition intervention');
   const skills = Object.entries(registry)
     .filter(([id]) => control !== 'off' && !control.split(',').includes('-' + id))
     .map(([id, Model]) => [id, new Model()]);
@@ -43,7 +49,7 @@ export function compose(pilot, control = 'all') {
       for (const [id, skill] of skills) {
         if (active && skill !== active) continue;
         if (!first && !active && !observed.has(skill)) continue;
-        const p = await skill.propose(b);
+        const p = await skill.propose(b, control);
         if (!p) {
           if (active === skill) active = undefined;
           if (skill.observing) observed.add(skill);

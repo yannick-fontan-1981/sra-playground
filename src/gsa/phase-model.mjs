@@ -50,7 +50,7 @@ export class Phase {
     this.effects = new Map();
     this.stop = false;
   }
-  propose({ rows, o, left }) {
+  propose({ rows, o, left }, control) {
     if (this.stop || !only({ o }, '3467', '346')) return;
     const measured = measurePeriodicSums(rows),
       s = this.base ? selector(rows, this.toggles, measured) : measured;
@@ -116,7 +116,7 @@ export class Phase {
           this.stop = true;
           return false;
         }
-        if (a.name !== 'select') this.effects.set(a.name, effect);
+        if (a.name !== 'select' && control !== 'uncalibrated') this.effects.set(a.name, effect);
         return same(effect, a.delta);
       },
     };

@@ -130,7 +130,8 @@ export class Lines {
     this.fields = undefined;
     this.done = new Set();
   }
-  propose(b) {
+  propose(b, control) {
+    this.immediate = control === 'immediate';
     if (this.stop || !only(b, '67', '6')) return;
     const { rows } = b;
     if (!this.fields) this.fields = slots(rows);
@@ -156,7 +157,7 @@ export class Lines {
           nodes: openings(t, empty, 1).length,
           depth: 0,
         }
-      : ranked(t.grid, own, other, empty, k, 1, 4);
+      : ranked(t.grid, own, other, empty, k, 1, this.immediate ? 1 : 4);
     if (!r.length) return;
     const q = r[0].point,
       i = fields.indexOf(t),
@@ -224,7 +225,15 @@ export class Lines {
       }
       return;
     }
-    const { r, nodes, depth } = ranked(f.grid, own, other, empty, k, null, Math.min(free.length - 1, 6));
+    const { r, nodes, depth } = ranked(
+      f.grid,
+      own,
+      other,
+      empty,
+      k,
+      null,
+      this.immediate ? 1 : Math.min(free.length - 1, 6),
+    );
     const key = g.origin.join() + ':' + f.grid.flat().join();
     const choice = r.find((t) => !this.visited.has(key + t.point.join()));
     if (!choice) return;

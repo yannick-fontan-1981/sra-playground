@@ -196,3 +196,27 @@ test('Leave the direct route to investigate a marker only when the known graph c
   assert.equal(choose(unresolved).path[0].d, 4);
   assert.equal(choose(unresolved, new Set(['|4,2'])), undefined);
 });
+
+import { surface } from '../scripts/hid/public-variant.mjs';
+test('Presentation changes are bijections, and do not mutate the packet or the ticket', () => {
+  const packet = { frame: [range(16)], availableActionIds: [1, 2, 3, 4, 5, 6] };
+  const rename = surface('rename'),
+    mirror = surface('reflect');
+  assert.deepEqual(mirror.observe(mirror.observe(packet)), packet);
+  assert.equal(new Set(rename.observe(packet).frame.flat()).size, 16);
+  assert.notDeepEqual(rename.observe(packet), packet);
+  assert.equal(packet.frame[0][0], 0);
+  for (const command of [
+    { actionId: 4 },
+    { actionId: 3 },
+    { actionId: 6, data: { x: 4, y: 0 } },
+    { actionId: 1 },
+  ]) {
+    const original = structuredClone(command);
+    assert.deepEqual(mirror.physical(mirror.physical(command, 16), 16), command);
+    assert.deepEqual(command, original);
+  }
+  assert.equal(mirror.physical({ actionId: 3 }, 16).actionId, 4);
+  assert.equal(mirror.physical({ actionId: 6, data: { x: 4, y: 0 } }, 16).data.x, 11);
+  assert.throws(() => surface('undefined'));
+});

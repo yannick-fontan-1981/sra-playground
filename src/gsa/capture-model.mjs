@@ -72,15 +72,19 @@ function facts(scene, h) {
   }
   return bodies;
 }
-export function captureSearch(s, h, start, available, left, ignore = new Set()) {
+export function captureSearch(s, h, start, available, left, ignore = new Set(), immediate = false) {
   const initial = sign(start.bodies);
   return plan(start, {
     left,
     limit: 6000,
     id: (t) => sign(t.bodies) + ';' + t.focus,
     goal: ({ bodies }) =>
-      h.goal == null ? bodies.size === 1 : [...bodies.values()].every((v) => v[0] === h.goal),
-    estimate: ({ bodies }) => (h.goal == null ? bodies.size - 1 : 0),
+      immediate
+        ? bodies.size < start.bodies.size
+        : h.goal == null
+          ? bodies.size === 1
+          : [...bodies.values()].every((v) => v[0] === h.goal),
+    estimate: ({ bodies }) => (immediate ? 0 : h.goal == null ? bodies.size - 1 : 0),
     expand: ({ bodies, focus }, cost) => {
       const arcs = [];
       for (const [origin, v] of bodies) {
@@ -132,7 +136,7 @@ export class Capture {
     this.avoid = new Set();
     this.stop = false;
   }
-  async propose(b) {
+  async propose(b, control) {
     if (this.stop || !only(b, '67', '6')) return;
     const s = await retainedReductionScene(b.rows, this.geometry);
     if (!s || s.bodies.size < 2 || s.bodies.size > 16 || s.cells.size > 160) return;
@@ -144,7 +148,15 @@ export class Capture {
     const h = this.h,
       bodies = facts(s, h),
       available = allowed(s, h.bases, bodies);
-    const result = captureSearch(s, h, { bodies, focus: this.focus }, available, b.left, this.avoid);
+    const result = captureSearch(
+      s,
+      h,
+      { bodies, focus: this.focus },
+      available,
+      b.left,
+      this.avoid,
+      control === 'immediate',
+    );
     const a = result.path?.[0];
     if (!a) return;
     const moving = this.focus === a.origin,
