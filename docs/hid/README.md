@@ -1,5 +1,7 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
+[HID-12 · Construction des rôles, intentions concurrentes et bilan des 81 ouvertures](HID-12/README.md)
+
 [HID-11 · Intentions, stratégies concurrentes et transferts vérifiés](HID-11/README.md)
 
 [HID-10 · Construction autonome d’explications causales et tests de transfert](HID-10/README.md)
