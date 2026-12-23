@@ -61,7 +61,7 @@ export class Revision {
 export function teacherFor(library, fold) {
   return library[String(fold)] ?? library.null;
 }
-export function learner(library, mode, log) {
+export function learner(library, mode, log, scale = () => 1) {
   return (lessons, gates, fold, arm, drop) => {
     const base = controller(lessons, gates, fold, arm, drop);
     const rules = teacherFor(library, fold),
@@ -101,7 +101,7 @@ export function learner(library, mode, log) {
           for (const n of live ? [live] : nodes)
             for (const p of n.offers) {
               saved.push([p, p.rank]);
-              p.rank += group(p).predict(p.m).bonus;
+              p.rank += group(p).predict(p.m).bonus * scale(group(p).active?.rule);
             }
         const picked = base.choose(nodes, remaining, live);
         for (const [p, rank] of saved) p.rank = rank;
