@@ -43,7 +43,10 @@ export function causalSearch(rules, mode, log, options = {}) {
         const verdict = con ? 'opposed' : pro ? 'supported' : evidence.same ? 'tied' : 'unknown';
         // Without support, steer one informative opposition if the node
         // already has a tested side. Otherwise abstain on that predicate.
-        if (controlled) {
+        if (controlled && options.provisional) {
+          // Lack of a paired trial is not an adverse result.
+          factor = verdict === 'opposed' ? 0 : verdict === 'tied' ? 0.5 : 1;
+        } else if (controlled) {
           factor = verdict === 'supported' ? 1 : 0;
           if (verdict === 'unknown' && side !== null) {
             const seen = (records.get(n) ?? [])
@@ -73,7 +76,8 @@ export function causalSearch(rules, mode, log, options = {}) {
           const pool = n.offers.filter((p) => p.modality === kind);
           const avg = pool.reduce((s, p) => s + p.vote, 0) / pool.length;
           const eligible =
-            n.history.some((t) => t.effect !== 'still') || pool.some((p) => p.expect === 'credit');
+            (!options.terminalOnly && n.history.some((t) => t.effect !== 'still')) ||
+            pool.some((p) => p.expect === 'credit');
           for (const p of pool) {
             p.goal = eligible ? (p.vote - avg) * (options.direction ?? 1) : 0;
             if (targeted) p.rank += p.goal;
