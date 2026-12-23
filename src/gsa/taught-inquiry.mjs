@@ -15,10 +15,12 @@ export class TaughtInquiry {
   previous;
   follow=false;
   inert=new Set();
+  directionalResponse=false;
   observe(b,p,next){
     const id=Number(p.command.action_ref.slice(6)),data=p.command.data;
     const at=id===6?point(data.x,data.y):undefined;
     const changed=b.o.frame_hash!==next.o.frame_hash;
+    if(changed&&kind(id)==='move')this.directionalResponse=true;
     if(!changed)this.inert.add(kind(id));
     this.silent=changed?0:this.silent+1;
     this.previous={id,at,effect:changed?'changed':'still'};
@@ -32,7 +34,9 @@ export class TaughtInquiry {
   propose(b){
     if(this.used>=12||b.left<1||(!this.follow&&this.silent<2))return;
     const ids=b.o.available_action_refs.map(s=>Number(s.slice(6))).filter(n=>n>=1&&n<=6);
-    if(!ids.includes(6))return;
+    // Switch modality only when there is another form of input to test.
+    // Preserve exploratory movement once a direction has affected the board.
+    if(!ids.includes(6)||!ids.some(n=>n<6)||this.directionalResponse)return;
     const switchMode=this.inert.has('move')&&kind(this.previous.id)==='move';
     if(!switchMode&&!this.follow&&!this.inert.has('operate')&&this.silent<10)return;
     const base=affordances(ids), ctx=context(ids,this.previous);
