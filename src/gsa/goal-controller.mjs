@@ -2,12 +2,18 @@ import { LocalPlanner, experiences } from './local-planner.mjs';
 import { ProgramPolicy } from './program-transfer.mjs';
 // A single decision interface for an unseen goal and a locally witnessed one.
 export class GoalController {
-  constructor(history, root, programs, arm) {
+  constructor(history, root, programs, arm = 'guarded') {
     const known = history.some((r) => r.pass);
     this.local = known
       ? new LocalPlanner(
           experiences(history, root),
-          arm === 'hybrid' ? 'revise' : arm === 'mechanical' ? 'graph' : 'novelGraph',
+          arm === 'guarded'
+            ? 'guarded'
+            : arm === 'hybrid'
+              ? 'revise'
+              : arm === 'mechanical'
+                ? 'graph'
+                : 'novelGraph',
         )
       : null;
     this.motion = new ProgramPolicy([], 'momentum');
@@ -36,7 +42,7 @@ export class GoalController {
       this.local.observe({
         ...e,
         valid: true,
-        decision: e.evidence,
+        decision: e.evidence ?? { kind: 'opening' },
         path: events.slice(0, -1).map((t) => t.i),
       });
       return;

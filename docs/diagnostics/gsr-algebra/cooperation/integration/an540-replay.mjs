@@ -2,23 +2,26 @@ import { unpack } from './an352-io.mjs';
 import { publish } from './an316-io.mjs';
 import { start, step, digest, comparable, progress } from './an469-native.mjs';
 import assert from 'node:assert/strict';
+const plans = process.argv.includes('--plans');
 const finish = process.argv.includes('--finish');
 const objectives = process.argv.includes('--objectives');
 const goals = process.argv.includes('--goals');
 const pairs = process.argv.includes('--pairs');
 const discovery = process.argv.includes('--discovery');
 const archive = [];
-for (const prefix of finish
-  ? ['AN597-', 'AN598-']
-  : objectives
-    ? ['AN586-', 'AN587-']
-    : goals
-      ? ['AN574-', 'AN576-', 'AN576-protected-']
-      : pairs
-        ? ['AN562-', 'AN564-guard-']
-        : discovery
-          ? ['AN550-', 'AN551-live-']
-          : ['AN538-', 'AN539-', 'AN540-adaptive-']) {
+for (const prefix of plans
+  ? ['AN610-', 'AN611-', 'AN612-fixed-', 'AN612-new-', 'AN612-control-fixed-', 'AN612-control-new-']
+  : finish
+    ? ['AN597-', 'AN598-']
+    : objectives
+      ? ['AN586-', 'AN587-']
+      : goals
+        ? ['AN574-', 'AN576-', 'AN576-protected-']
+        : pairs
+          ? ['AN562-', 'AN564-guard-']
+          : discovery
+            ? ['AN550-', 'AN551-live-']
+            : ['AN538-', 'AN539-', 'AN540-adaptive-']) {
   for (const [j, g] of [0, 1, 2].flatMap((i) => unpack(prefix + i)).entries()) {
     if (!archive[j]) archive.push({ code: g.code, split: g.split, routes: new Map() });
     const target = archive[j];
@@ -28,10 +31,22 @@ for (const prefix of finish
         if (!r.pass) continue;
         const key = r.events.map((e) => e.i).join('/');
         if (!target.routes.has(key)) target.routes.set(key, { events: r.events, trials: [] });
-        target.routes.get(key).trials.push({ arm, trial: p + 1, ...(finish ? { prefix } : {}) });
+        target.routes.get(key).trials.push({ arm, trial: p + 1, ...(finish || plans ? { prefix } : {}) });
       }
   }
 }
+if (plans)
+  for (let shard = 0; shard < 3; shard++)
+    for (const g of [...unpack('AN605-' + shard), ...unpack('AN612-local-' + shard)]) {
+      const target = archive.find((t) => t.code === g.code);
+      for (const c of g.cases)
+        for (const [arm, r] of Object.entries(c.branches)) {
+          if (!r.pass) continue;
+          const key = r.events.map((e) => e.i).join('/');
+          if (!target.routes.has(key)) target.routes.set(key, { events: r.events, trials: [] });
+          target.routes.get(key).trials.push({ arm, first: c.first, prefix: 'AN605-' });
+        }
+    }
 const checks = [];
 for (const { code, split, routes } of archive) {
   if (!routes.size) continue;
@@ -63,17 +78,19 @@ const stats = {
   passed: checks.flatMap((c) => c.trials).length,
 };
 publish(
-  finish
-    ? 'AN600-replay.json'
-    : objectives
-      ? 'AN588-replay.json'
-      : goals
-        ? 'AN576-replay.json'
-        : pairs
-          ? 'AN564-replay.json'
-          : discovery
-            ? 'AN552-replay.json'
-            : 'AN540-replay.json',
+  plans
+    ? 'AN612-replay.json'
+    : finish
+      ? 'AN600-replay.json'
+      : objectives
+        ? 'AN588-replay.json'
+        : goals
+          ? 'AN576-replay.json'
+          : pairs
+            ? 'AN564-replay.json'
+            : discovery
+              ? 'AN552-replay.json'
+              : 'AN540-replay.json',
   {
     stats,
     checks,

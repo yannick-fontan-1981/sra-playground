@@ -6,6 +6,7 @@ import { LocalPlanner, experiences } from '../../../../../src/gsa/local-planner.
 import { fromCalibration } from '../../../../../src/gsa/rival-effects.mjs';
 import { scene } from '../../../../../src/gsa/effect-laws.mjs';
 import { newStart } from '../../../../../src/gsa/finish-policy.mjs';
+const guarded = process.argv.includes('--guard');
 const shard = Number(process.argv.find((a) => a.startsWith('--part='))?.slice(7));
 assert.ok([0, 1, 2].includes(shard));
 const base = unpack('AN576-protected-' + shard),
@@ -47,7 +48,7 @@ for (const g of base) {
     ]),
   ].slice(0, 4)) {
     const branches = {};
-    for (const arm of ['replay', 'graph', 'static', 'revise', 'enriched']) {
+    for (const arm of guarded ? ['guarded'] : ['replay', 'graph', 'static', 'revise', 'enriched']) {
       const agent = new LocalPlanner(
         arm === 'enriched' ? rows.concat(extra) : rows,
         arm === 'enriched' ? 'revise' : arm,
@@ -110,7 +111,7 @@ for (const g of base) {
   }
   results.push({ code, split: g.split, cases, old: old[2], other });
 }
-const id = 'AN605-' + shard;
+const id = (guarded ? 'AN612-local-' : 'AN605-') + shard;
 publish(id + '.json', { digest: store(id, results), games: results.length });
 console.log(
   id,
