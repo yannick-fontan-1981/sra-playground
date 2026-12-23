@@ -1,0 +1,236 @@
+{
+  "source": "8f3d164f056b914ba962a0f92adce9c454dc3ba2",
+  "results": {
+    "isolated": {
+      "reference": "AN753-repeat",
+      "wins": 10,
+      "levels": 62,
+      "traces": [
+        {
+          "code": "LP85",
+          "state": "WIN",
+          "won": 8,
+          "steps": 110,
+          "hash": "aaba62f274c97ea6e7cf34cb8be585af9528a34d703c9f3877bfc01f91fc215e"
+        },
+        {
+          "code": "CONN",
+          "state": "WIN",
+          "won": 6,
+          "steps": 50,
+          "hash": "7c5048a1380f63d769e94c119c6db6448847e19d0391dcb2884f5dda166c3292"
+        },
+        {
+          "code": "PORT",
+          "state": "WIN",
+          "won": 6,
+          "steps": 110,
+          "hash": "6f459cea6b3a33dee1c0ce74b3d79c835b7e7f8f43f9d4b6c68991137520bb68"
+        },
+        {
+          "code": "FITE",
+          "state": "WIN",
+          "won": 6,
+          "steps": 69,
+          "hash": "eac84b3f4d8f96f2e28cd686933ead8ecc5860b9da76c422b06d440758b9076f"
+        },
+        {
+          "code": "TICT",
+          "state": "WIN",
+          "won": 6,
+          "steps": 54,
+          "hash": "66e0f119979f777a5c06d3a7751222afe61a5f711203cff87b8b8865c6a6c2ff"
+        },
+        {
+          "code": "SERI",
+          "state": "WIN",
+          "won": 6,
+          "steps": 24,
+          "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad"
+        },
+        {
+          "code": "ISOS",
+          "state": "WIN",
+          "won": 6,
+          "steps": 33,
+          "hash": "06f6ff5f1e230f4f055ee1a3bc23f4cd7d0c202d3576352051921192317f1720"
+        },
+        {
+          "code": "REWI",
+          "state": "WIN",
+          "won": 6,
+          "steps": 31,
+          "hash": "d6a13c9acdf64cb4509cae2e2e3a66ed9a44d0e6563b1b3ffceb62e3cd7c8975"
+        },
+        {
+          "code": "ONDE",
+          "state": "WIN",
+          "won": 6,
+          "steps": 23,
+          "hash": "3b38d6515d3bc3481ef2b606bd547e1332f2740ad51c2a79e5dfc955e6922081"
+        },
+        {
+          "code": "DAME",
+          "state": "WIN",
+          "won": 6,
+          "steps": 59,
+          "hash": "98145ace6f5224614616d62b3c54a07bc8fe1efdebac2a56b92e60ba4e9b0571"
+        }
+      ]
+    },
+    "reference": {
+      "reference": "AN753-HID13",
+      "wins": 0,
+      "levels": 21,
+      "traces": [
+        {
+          "code": "LP85",
+          "state": "NOT_FINISHED",
+          "won": 3,
+          "steps": 58,
+          "hash": "d59c6638164439a135a36ba254d9e6bdfefb366d1b60b97dd66fe85147edcfa3"
+        },
+        {
+          "code": "CONN",
+          "state": "NOT_FINISHED",
+          "won": 0,
+          "steps": 80,
+          "hash": "b8d831f079d500029539d8c8d9a7adcc8d02a229ffd02af871a5e84d2953db68"
+        },
+        {
+          "code": "PORT",
+          "state": "NOT_FINISHED",
+          "won": 3,
+          "steps": 83,
+          "hash": "fe5434825ae967b73e76da816765a03cec638b91ae3138cf37786efbbe694cfd"
+        },
+        {
+          "code": "FITE",
+          "state": "NOT_FINISHED",
+          "won": 2,
+          "steps": 47,
+          "hash": "0f403cf365ecf9309891d9ec21158d4273f4602d24ce7b3e842060f58de9f8a9"
+        },
+        {
+          "code": "TICT",
+          "state": "NOT_FINISHED",
+          "won": 2,
+          "steps": 117,
+          "hash": "4e60c18c5176edfdb6dfb72b55f16eaf242e8c4efa2af51ae7d211f5267d2161"
+        },
+        {
+          "code": "SERI",
+          "state": "NOT_FINISHED",
+          "won": 5,
+          "steps": 100,
+          "hash": "bbbc38ab9e0d58acf194b98bee83015816531366633b6ea9ea06005cb35fe31f"
+        },
+        {
+          "code": "ISOS",
+          "state": "NOT_FINISHED",
+          "won": 0,
+          "steps": 8,
+          "hash": "8458429f7fceeac7bf2d52f872fcee670d46679b7d0fb1c2436c63160f74aed0"
+        },
+        {
+          "code": "REWI",
+          "state": "NOT_FINISHED",
+          "won": 2,
+          "steps": 180,
+          "hash": "01d115a7fd03aaa657d5e978e25bdcb0d108e3dfc7722dcecb01d9ef1539714c"
+        },
+        {
+          "code": "ONDE",
+          "state": "NOT_FINISHED",
+          "won": 2,
+          "steps": 98,
+          "hash": "20f9c3ef2f6a0e6940a38be0a335846e959e000aa761258f66dfe57ebc5e37c2"
+        },
+        {
+          "code": "DAME",
+          "state": "NOT_FINISHED",
+          "won": 2,
+          "steps": 32,
+          "hash": "65dc563d7d2c08899731f465332a0d049e6c9c3cb3dfcf38f89564f31661c5c4"
+        }
+      ]
+    },
+    "both": {
+      "reference": "AN753-both",
+      "wins": 10,
+      "levels": 62,
+      "traces": [
+        {
+          "code": "LP85",
+          "state": "WIN",
+          "won": 8,
+          "steps": 110,
+          "hash": "aaba62f274c97ea6e7cf34cb8be585af9528a34d703c9f3877bfc01f91fc215e"
+        },
+        {
+          "code": "CONN",
+          "state": "WIN",
+          "won": 6,
+          "steps": 50,
+          "hash": "7c5048a1380f63d769e94c119c6db6448847e19d0391dcb2884f5dda166c3292"
+        },
+        {
+          "code": "PORT",
+          "state": "WIN",
+          "won": 6,
+          "steps": 110,
+          "hash": "6f459cea6b3a33dee1c0ce74b3d79c835b7e7f8f43f9d4b6c68991137520bb68"
+        },
+        {
+          "code": "FITE",
+          "state": "WIN",
+          "won": 6,
+          "steps": 69,
+          "hash": "eac84b3f4d8f96f2e28cd686933ead8ecc5860b9da76c422b06d440758b9076f"
+        },
+        {
+          "code": "TICT",
+          "state": "WIN",
+          "won": 6,
+          "steps": 54,
+          "hash": "66e0f119979f777a5c06d3a7751222afe61a5f711203cff87b8b8865c6a6c2ff"
+        },
+        {
+          "code": "SERI",
+          "state": "WIN",
+          "won": 6,
+          "steps": 24,
+          "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad"
+        },
+        {
+          "code": "ISOS",
+          "state": "WIN",
+          "won": 6,
+          "steps": 33,
+          "hash": "06f6ff5f1e230f4f055ee1a3bc23f4cd7d0c202d3576352051921192317f1720"
+        },
+        {
+          "code": "REWI",
+          "state": "WIN",
+          "won": 6,
+          "steps": 31,
+          "hash": "d6a13c9acdf64cb4509cae2e2e3a66ed9a44d0e6563b1b3ffceb62e3cd7c8975"
+        },
+        {
+          "code": "ONDE",
+          "state": "WIN",
+          "won": 6,
+          "steps": 23,
+          "hash": "3b38d6515d3bc3481ef2b606bd547e1332f2740ad51c2a79e5dfc955e6922081"
+        },
+        {
+          "code": "DAME",
+          "state": "WIN",
+          "won": 6,
+          "steps": 59,
+          "hash": "98145ace6f5224614616d62b3c54a07bc8fe1efdebac2a56b92e60ba4e9b0571"
+        }
+      ]
+    }
+  }
+}

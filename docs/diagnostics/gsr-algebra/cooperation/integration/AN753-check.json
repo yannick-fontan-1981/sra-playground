@@ -1,0 +1,606 @@
+{
+  "source": "c72054149e2f57a43fef91021c958ffccc120deb",
+  "replay": {
+    "games": 138,
+    "gestures": 9263,
+    "wins": 30,
+    "levels": 236
+  },
+  "repeatSource": "c105e4e08f21ea0b18583a9daf291c0de76c437d",
+  "addedByRevision": {
+    "games": 3,
+    "gestures": 1401,
+    "wins": 3,
+    "levels": 24
+  },
+  "combinedReplay": {
+    "games": 138,
+    "gestures": 10649,
+    "wins": 36,
+    "levels": 271
+  },
+  "withRevision": {
+    "gained": [
+      "LP85",
+      "CONN",
+      "PORT",
+      "FITE",
+      "TICT",
+      "SERI",
+      "ISOS",
+      "REWI",
+      "ONDE",
+      "DAME"
+    ],
+    "lost": [],
+    "moreLevels": 41,
+    "fewerLevels": 0,
+    "net": 10,
+    "sameTrajectories": 128,
+    "regressions": [],
+    "longerWinningPrefixes": [
+      {
+        "code": "LP85",
+        "level": 3,
+        "extra": 4
+      }
+    ]
+  },
+  "identicalRepetitions": 138,
+  "identicalControls": 138,
+  "costs": {
+    "before": 331,
+    "after": 190,
+    "common": 21,
+    "cheaper": 10,
+    "equal": 10,
+    "dearer": 1
+  },
+  "outcomes": {
+    "credit": 53,
+    "confirmed": 399,
+    "refuted": 10,
+    "change": 27,
+    "still": 0
+  },
+  "newlyWon": {
+    "levels": 41,
+    "gestures": 373,
+    "proposals": 368,
+    "credits": 40
+  },
+  "open": {
+    "games": 108,
+    "zeroLevels": 77,
+    "actions": 5622,
+    "changed": 2874,
+    "atLeastOneChange": 108,
+    "changedAtLeast90": 27,
+    "atMostFourReturns": 9,
+    "reasons": {
+      "level_action_budget": 105,
+      "game_over": 2,
+      "frontier_exhausted": 1
+    }
+  },
+  "openCombined": {
+    "games": 102,
+    "zeroLevels": 73,
+    "actions": 5317,
+    "changed": 2622,
+    "atLeastOneChange": 102,
+    "changedAtLeast90": 26,
+    "atMostFourReturns": 8,
+    "reasons": {
+      "level_action_budget": 99,
+      "game_over": 2,
+      "frontier_exhausted": 1
+    }
+  },
+  "pilotStudy": {
+    "native": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "withdraw": {
+      "n": 10,
+      "games": 0,
+      "levels": 21,
+      "steps": 803,
+      "changedOpenings": 0,
+      "identical": 0,
+      "historical": 10
+    },
+    "rename": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "reflect": {
+      "n": 10,
+      "games": 7,
+      "levels": 48,
+      "steps": 494,
+      "changedOpenings": 0,
+      "identical": 1,
+      "historical": 0
+    },
+    "unseen": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "probe": {
+      "n": 8,
+      "games": 3,
+      "levels": 33,
+      "steps": 515,
+      "changedOpenings": 0,
+      "identical": 0,
+      "historical": 0
+    }
+  },
+  "probes": {
+    "native": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "withdraw": {
+      "n": 10,
+      "games": 0,
+      "levels": 21,
+      "steps": 803,
+      "changedOpenings": 0,
+      "identical": 0,
+      "historical": 10
+    },
+    "rename": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "reflect": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 562,
+      "changedOpenings": 0,
+      "identical": 1,
+      "historical": 0
+    },
+    "unseen": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "probe": {
+      "n": 8,
+      "games": 3,
+      "levels": 33,
+      "steps": 515,
+      "changedOpenings": 0,
+      "identical": 0,
+      "historical": 0
+    },
+    "joint": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 562,
+      "changedOpenings": 0,
+      "identical": 1,
+      "historical": 0
+    }
+  },
+  "independent": {
+    "variants": 68,
+    "distinct": 57,
+    "nativeReturns": 3544
+  },
+  "changes": [
+    {
+      "code": "LP85",
+      "control": "-orbit",
+      "won": [
+        8,
+        3
+      ],
+      "matchedWinningLevels": 3,
+      "costs": [
+        37,
+        40
+      ],
+      "commonPrefix": 0,
+      "firstDifferentReturn": 6,
+      "divergence": {
+        "level": 1,
+        "before": "2acfc7af60a7441652e7a6916439518e4dcdd319e4bb6dc0fb189e5247f30aa4",
+        "hypothesis": "distinguish-permutations",
+        "differentReturns": false
+      }
+    },
+    {
+      "code": "CONN",
+      "control": "-lines",
+      "won": [
+        6,
+        0
+      ],
+      "matchedWinningLevels": 0,
+      "costs": [
+        0,
+        0
+      ],
+      "commonPrefix": 0,
+      "firstDifferentReturn": 1,
+      "divergence": {
+        "level": 1,
+        "before": "203105157b3c834c5ad4c83c476ae285e2975ce2cfde5d41f9930869438f54be",
+        "hypothesis": "support-and-reply",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "PORT",
+      "control": "-map",
+      "won": [
+        6,
+        3
+      ],
+      "matchedWinningLevels": 3,
+      "costs": [
+        60,
+        61
+      ],
+      "commonPrefix": 16,
+      "firstDifferentReturn": 17,
+      "divergence": {
+        "level": 2,
+        "before": "a5ba86627a634e3e04d5ef17f00c3183842f1e5bbafd01cf754bb0b18953d961",
+        "hypothesis": "cover-endpoints",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "FITE",
+      "control": "-refuge",
+      "won": [
+        6,
+        2
+      ],
+      "matchedWinningLevels": 2,
+      "costs": [
+        35,
+        40
+      ],
+      "commonPrefix": 24,
+      "firstDifferentReturn": 25,
+      "divergence": {
+        "level": 2,
+        "before": "a2b9f2e3ab4ddd65523e8b8d04514ecda5906078d476097925d9a82c2343b7e3",
+        "hypothesis": "preserve-distance",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "TICT",
+      "control": "-lines",
+      "won": [
+        6,
+        2
+      ],
+      "matchedWinningLevels": 2,
+      "costs": [
+        14,
+        37
+      ],
+      "commonPrefix": 0,
+      "firstDifferentReturn": 1,
+      "divergence": {
+        "level": 1,
+        "before": "dd651919547e1fb92ad7c5fc041452dd2a1c4e4094484a36c9515bc8b08fdd6e",
+        "hypothesis": "insertion-and-reply",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "SERI",
+      "control": "-layers",
+      "won": [
+        6,
+        5
+      ],
+      "matchedWinningLevels": 5,
+      "costs": [
+        20,
+        20
+      ],
+      "commonPrefix": 20,
+      "firstDifferentReturn": 21,
+      "divergence": {
+        "level": 6,
+        "before": "c86f5b959e1b6e640b1d4fe92c9a7f33cc01ed563e5e05e9d77dda6b60d7a5a1",
+        "hypothesis": "conjoined-layers",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "ISOS",
+      "control": "-stencils",
+      "won": [
+        6,
+        0
+      ],
+      "matchedWinningLevels": 0,
+      "costs": [
+        0,
+        0
+      ],
+      "commonPrefix": 0,
+      "firstDifferentReturn": 1,
+      "divergence": {
+        "level": 1,
+        "before": "9368568e33460e17adea9ce290e2ca7f1824b43df5c7a97e1603bb63cde7ebe7",
+        "hypothesis": "test-stencil",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "REWI",
+      "control": "-view",
+      "won": [
+        6,
+        2
+      ],
+      "matchedWinningLevels": 2,
+      "costs": [
+        8,
+        100
+      ],
+      "commonPrefix": 2,
+      "firstDifferentReturn": 3,
+      "divergence": {
+        "level": 1,
+        "before": "9fd41a40db612b22d65285195fb3f813c0b70b20e8c928bba416d9ec49dabd16",
+        "hypothesis": "unique-window",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "ONDE",
+      "control": "-phase",
+      "won": [
+        6,
+        2
+      ],
+      "matchedWinningLevels": 2,
+      "costs": [
+        2,
+        18
+      ],
+      "commonPrefix": 0,
+      "firstDifferentReturn": 1,
+      "divergence": {
+        "level": 1,
+        "before": "8ea1a543ab611165f593301d5f3587520cd51e04ac2b1dbe3ba5f760986a074c",
+        "hypothesis": "periodic-shared",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "DAME",
+      "control": "-capture",
+      "won": [
+        6,
+        2
+      ],
+      "matchedWinningLevels": 2,
+      "costs": [
+        14,
+        15
+      ],
+      "commonPrefix": 0,
+      "firstDifferentReturn": 1,
+      "divergence": {
+        "level": 1,
+        "before": "7b5b1113274df90a0470a33242d18bba590fcc63b6bcd21e0167d89eeb8fe577",
+        "hypothesis": "select-and-expose",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "LP85",
+      "control": "no-detours",
+      "won": [
+        8,
+        8
+      ],
+      "matchedWinningLevels": 8,
+      "costs": [
+        110,
+        161
+      ],
+      "commonPrefix": 59,
+      "firstDifferentReturn": 60,
+      "divergence": {
+        "level": 5,
+        "before": "2e543870d52fd1d890a973fdecee926c58ee479ccf8220902e9bfa25f6f06cdc",
+        "hypothesis": "distinguish-permutations",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "CONN",
+      "control": "immediate",
+      "won": [
+        6,
+        6
+      ],
+      "matchedWinningLevels": 6,
+      "costs": [
+        50,
+        51
+      ],
+      "commonPrefix": 5,
+      "firstDifferentReturn": 6,
+      "divergence": {
+        "level": 2,
+        "before": "bb757e926f441700eb3c46573934b174b4f745cece30c82e74776d23e39b707b",
+        "hypothesis": "support-and-reply",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "PORT",
+      "control": "no-detours",
+      "won": [
+        6,
+        3
+      ],
+      "matchedWinningLevels": 3,
+      "costs": [
+        60,
+        60
+      ],
+      "commonPrefix": 61,
+      "firstDifferentReturn": 62,
+      "divergence": {
+        "level": 4,
+        "before": "1a3fa5aa81c08c7042e3550b7a5a942c6087048044bec003a150a9583273de60",
+        "hypothesis": "approach-marker",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "FITE",
+      "control": "immediate",
+      "won": [
+        6,
+        2
+      ],
+      "matchedWinningLevels": 2,
+      "costs": [
+        35,
+        35
+      ],
+      "commonPrefix": 36,
+      "firstDifferentReturn": 37,
+      "divergence": {
+        "level": 3,
+        "before": "d82825b5e62a2053ddef4d205755c6081996aeefe0a8f2c08e0c39840f404738",
+        "hypothesis": "preserve-distance",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "TICT",
+      "control": "immediate",
+      "won": [
+        6,
+        5
+      ],
+      "matchedWinningLevels": 5,
+      "costs": [
+        40,
+        33
+      ],
+      "commonPrefix": 5,
+      "firstDifferentReturn": 6,
+      "divergence": {
+        "level": 2,
+        "before": "10c1a8d828b6327412c18c4aaea81d439f5402d43d0f257e105a719c8fce0590",
+        "hypothesis": "insertion-and-reply",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "ISOS",
+      "control": "no-reuse",
+      "won": [
+        6,
+        1
+      ],
+      "matchedWinningLevels": 1,
+      "costs": [
+        3,
+        3
+      ],
+      "commonPrefix": 3,
+      "firstDifferentReturn": 4,
+      "divergence": {
+        "level": 2,
+        "before": "6a13ffca52b3ba23cee1cf0e411bafbfb9b6e71bf01dc4806c34239cb21aaf31",
+        "hypothesis": "compose-stencils",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "ONDE",
+      "control": "uncalibrated",
+      "won": [
+        6,
+        6
+      ],
+      "matchedWinningLevels": 6,
+      "costs": [
+        23,
+        23
+      ],
+      "commonPrefix": 8,
+      "firstDifferentReturn": 9,
+      "divergence": {
+        "level": 4,
+        "before": "42ae998fa0e8727a0677b0a106da0ed66fe237b4a1da4804320554195c7edf1d",
+        "hypothesis": "periodic-local",
+        "differentReturns": true
+      }
+    },
+    {
+      "code": "DAME",
+      "control": "immediate",
+      "won": [
+        6,
+        2
+      ],
+      "matchedWinningLevels": 2,
+      "costs": [
+        14,
+        15
+      ],
+      "commonPrefix": 0,
+      "firstDifferentReturn": 1,
+      "divergence": {
+        "level": 1,
+        "before": "7b5b1113274df90a0470a33242d18bba590fcc63b6bcd21e0167d89eeb8fe577",
+        "hypothesis": "select-and-expose",
+        "differentReturns": true
+      }
+    }
+  ]
+}

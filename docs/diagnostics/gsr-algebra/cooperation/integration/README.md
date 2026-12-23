@@ -1,5 +1,7 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
+**[AN741–753](AN753-RAPPORT.md)** · Avec HID-13, 36 jeux terminés sur 138 contre 26. Avec HID-13 désactivé, 30 contre 20. Même gain de 41 niveaux, aucune perte. [Détail des 138 jeux](AN753-panel.csv).
+
 **[AN733–740](AN740-RAPPORT.md)** · 6/138 après correction exploratoire. Réfutation de l’égalité des pixels sur VC33 L2. [Reprise AN741](AN740-RAPPORT.md#reprise).
 
 **[AN728–732](AN732-RAPPORT.md)** · Révision locale à froid 6/138 contre 5/138, sans perte. TICT déjà gagné historiquement.
