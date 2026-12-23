@@ -13,7 +13,7 @@ export function copyAgent(shared) {
 export async function world(code, series) {
   const s = await start(code, 1, series);
   const states = new Map();
-  async function trial(agent, prefix = [], p = null, trace = false) {
+  async function trial(agent, prefix = [], p = null, trace = false, control = null) {
     const events = [],
       path = [];
     let b = s.b,
@@ -25,7 +25,8 @@ export async function world(code, series) {
         frame = b.frame;
       const legal = s.commands.flatMap((c, i) => (b.availableActionIds.includes(c.id) ? [i] : []));
       if (!legal.length) break;
-      const want = abort ? undefined : prefix[t];
+      const instruction = control && !abort ? control(events) : null;
+      const want = abort ? undefined : (instruction?.i ?? prefix[t]);
       if (want != null && !legal.includes(want)) abort = true;
       const decision = agent.decide(frame, state, legal, path, events, want);
       const { i, baseline } = decision,
@@ -55,6 +56,7 @@ export async function world(code, series) {
         effect,
         baseline,
         forced: want === i,
+        ...(instruction ? { instruction } : {}),
         status: [b.level, b.levelsCompleted, b.state],
         ...(observing ? { measure: m, prediction } : {}),
       };
