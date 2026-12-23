@@ -17,6 +17,15 @@ const allowed = (s, base, bodies) =>
   new Set([...s.cells].filter(([k, sq]) => !bodies.has(k) && !base.has(mode(sq.flat()))).map(([k]) => k));
 const parity = (k) => JSON.parse(k).reduce((a, b) => a + b) % 2;
 
+// A hollow token must reveal the floor inside the mask. A single
+// oriented corner is unreliable at the boundary of adjacent cells.
+export function hollow(cut, mask, floors) {
+  const corners = new Set([cut[0][0], cut[0].at(-1), cut.at(-1)[0], cut.at(-1).at(-1)]);
+  return mask.some(([y, x]) => {
+    const v = cut[y + 1][x + 1];
+    return floors.has(v) && corners.has(v);
+  });
+}
 // An empty outline repeated in two places competes with the interpretation
 // as a movable body. A sample in a margin can also occur inside a floor.
 function infer(s, rows) {
@@ -29,7 +38,7 @@ function infer(s, rows) {
     if (
       !t.every(([k]) => {
         const a = s.cells.get(k);
-        return s.mask.some(([y, x]) => a[y + 1][x + 1] === a[0][0]);
+        return hollow(a, s.mask, bases);
       })
     )
       continue;

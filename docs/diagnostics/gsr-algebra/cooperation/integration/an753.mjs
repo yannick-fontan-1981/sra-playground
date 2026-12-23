@@ -11,6 +11,9 @@ import { index, panel, path, compare } from './an752-audit.mjs';
 
 const experiments = ['native', 'withdraw', 'rename', 'reflect', 'unseen', 'probe'];
 const [root, arm, shard = '0/1'] = process.argv.slice(2);
+const repeat = process.argv.includes('--joint');
+const target = repeat ? 'AN753-final' : 'AN753';
+if (repeat) experiments.push('joint');
 const [i, n] = shard.split('/').map(Number);
 assert.ok(Number.isInteger(i) && i >= 0 && Number.isInteger(n) && i < n);
 const reference = index('AN741'),
@@ -96,7 +99,7 @@ if (arm === 'report') {
       assert.equal(g.control, intervention(label, code));
       assert.equal(g.hash, hash(g.controls));
       assert.equal(g.state === 'WIN', g.won === g.levels);
-      if (label !== 'unseen') assert.equal(g.opening, original.opening);
+      if (!['unseen', 'joint'].includes(label)) assert.equal(g.opening, original.opening);
       if (label === 'native') assert.equal(g.hash, original.hash);
       if (label === 'withdraw') {
         assert.deepEqual(g.disabled, skills(code));
@@ -116,14 +119,14 @@ if (arm === 'report') {
     };
     audits.push(...records);
   }
-  writeFileSync(path('AN753.json.gz'), gzipSync(JSON.stringify(audits), { level: 9 }));
+  writeFileSync(path(target + '.json.gz'), gzipSync(JSON.stringify(audits), { level: 9 }));
   const comparison = tests.map(({ code }) => ({
     code,
     skills: skills(code),
     restriction: intervention('probe', code),
     ...Object.fromEntries(audits.filter((g) => g.code === code).map((g) => [g.variant, g.won])),
   }));
-  writeFileSync(path('AN753.json'), JSON.stringify({ source, totals, comparison }, null, 2) + '\n');
+  writeFileSync(path(target + '.json'), JSON.stringify({ source, totals, comparison }, null, 2) + '\n');
   console.log(totals);
 } else if (arm === 'all') {
   for (const label of experiments) await execute(label);

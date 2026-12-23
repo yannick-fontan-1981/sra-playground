@@ -218,5 +218,56 @@ test('Presentation changes are bijections, and do not mutate the packet or the t
   }
   assert.equal(mirror.physical({ actionId: 3 }, 16).actionId, 4);
   assert.equal(mirror.physical({ actionId: 6, data: { x: 4, y: 0 } }, 16).data.x, 11);
+  const joint = surface('joint');
+  const projected = joint.observe(packet);
+  assert.deepEqual(projected.availableActionIds, mirror.observe(packet).availableActionIds);
+  assert.deepEqual(
+    projected.frame,
+    mirror.observe(packet).frame.map((row) => row.map((v) => (5 * v + 9) % 16)),
+  );
+  assert.equal(new Set(projected.frame.flat()).size, 16);
+  assert.notEqual(joint.seedDomain, mirror.seedDomain);
   assert.throws(() => surface('undefined'));
+});
+
+import { hollow } from '../src/gsa/capture-model.mjs';
+import { physicalDirection } from '../src/gsa/passage-model.mjs';
+test('An occluded top margin is admissible on either side but not in an interior slot', () => {
+  const rows = paired(7, 6, 4, [9, 1, 6, 3], 3);
+  rows[4][4] = 0;
+  for (const f of [rows, rows.map((r) => [...r].reverse())]) {
+    const a = new Lines();
+    a.boundary();
+    assert.equal(slots(f).length, 2);
+    assert.equal(a.propose(board(f)).trace.length, 4);
+  }
+  rows[4][4] = 9;
+  rows[4][8] = 0;
+  assert.ok(slots(rows).length < 2);
+});
+test('A hollow role needs the support colour and a visible rim in either orientation', () => {
+  const cut = [
+      [2, 5, 5, 5],
+      [5, 2, 7, 5],
+      [5, 7, 7, 5],
+      [5, 5, 5, 5],
+    ],
+    mask = [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [1, 1],
+    ];
+  for (const a of [cut, cut.map((r) => [...r].reverse())]) {
+    assert.equal(hollow(a, mask, new Set([2])), true);
+    assert.equal(hollow(a, mask, new Set([7])), false);
+    assert.equal(hollow(a, mask, new Set([5])), false);
+  }
+});
+test('The predicted and dispatched directions agree in a reflected reference frame', () => {
+  for (const i of [1, 2, 3, 4]) {
+    assert.equal(physicalDirection(i, false), i);
+    assert.equal(physicalDirection(physicalDirection(i, true), true), i);
+    assert.equal(physicalDirection(i, true), [0, 1, 2, 4, 3][i]);
+  }
 });

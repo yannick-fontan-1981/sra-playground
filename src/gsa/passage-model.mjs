@@ -109,9 +109,18 @@ export function mapRoute(s, rows, covered, trials, sites, left) {
   const experiment = search(true);
   if (experiment.path?.length) return { ...experiment, probe: true };
 }
+// Fit the coordinate system before interpreting the learned roles. Only
+// the observation is projected. The sent direction is in physical axes.
+const reflect = (rows) => rows.map((r) => [...r].reverse());
+export function physicalDirection(d, mirrored) {
+  if (!mirrored) return d;
+  const [x, y] = dirs[d];
+  return [1, 2, 3, 4].find((k) => dirs[k][0] === -x && dirs[k][1] === y);
+}
 export class PassageMap {
   boundary() {
     this.observing = false;
+    this.mirrored = false;
     this.goal = null;
     this.stop = false;
     this.visited = new Set();
@@ -122,16 +131,27 @@ export class PassageMap {
   }
   propose(b, control) {
     if (this.stop || !only(b, '12347', '1234')) return;
-    const s = readPairedField(b.rows, this.goal, this.known);
+    let rows = this.mirrored ? reflect(b.rows) : b.rows;
+    let s = readPairedField(rows, this.goal, this.known);
+    if (!s && !this.goal) {
+      rows = reflect(rows);
+      s = readPairedField(rows, null, this.known);
+      if (s) this.mirrored = true;
+    }
     if (!s || s.flags.length < 2) return;
     this.goal = s.goal;
-    if (!this.known?.outlet) {
-      this.observing = true;
+    const learning = !this.known?.outlet;
+    if (learning) {
       this.first = s;
-      return;
+      // Transfer can read a directly visible field. When its projection
+      // failed, acquire the same two crossing witnesses through the planner.
+      if (!this.mirrored) {
+        this.observing = true;
+        return;
+      }
     }
-    this.sites ??= control === 'no-detours' ? [] : marks(s, b.rows);
-    const result = mapRoute(s, b.rows, this.visited, this.trials, this.sites, b.left);
+    this.sites ??= control === 'no-detours' ? [] : marks(s, rows);
+    const result = mapRoute(s, rows, this.visited, this.trials, this.sites, b.left);
     const a = result?.path?.[0];
     if (!a) return;
     const touch = this.sites.includes(at(a.p));
@@ -148,14 +168,17 @@ export class PassageMap {
       alternatives: result.alternatives,
       length: result.cost,
       covered: this.visited.size,
-      learned: this.known.outlet.refs.length,
+      learned: this.known?.outlet.refs.length ?? 0,
+      ...(this.mirrored ? { reflected: true } : {}),
     };
     return {
-      action: move(a.d),
+      action: move(physicalDirection(a.d, this.mirrored)),
       trace,
       verify: (next, won) => {
+        const after = this.mirrored ? reflect(next.rows) : next.rows;
+        if (learning) this.observe({ rows }, move(a.d), { o: next.o, rows: after }, won);
         if (won) return true;
-        const observed = readPairedField(next.rows, s.goal, this.known);
+        const observed = readPairedField(after, s.goal, this.known);
         if (!observed || !same(place(observed), a.p)) {
           this.stop = true;
           return false;
@@ -163,7 +186,7 @@ export class PassageMap {
         if (touch) this.trials.add(signature(s) + '|' + at(a.p));
         const changed = signature(s) !== signature(observed);
         const expected = a.ends.filter((k) => !this.visited.has(k)).length;
-        const flags = s.flags.filter(({ bbox: [x, y] }) => b.rows[y][x] !== next.rows[y][x]).length;
+        const flags = s.flags.filter(({ bbox: [x, y] }) => rows[y][x] !== after[y][x]).length;
         if (a.ends.length && expected !== flags) {
           this.stop = true;
           return false;

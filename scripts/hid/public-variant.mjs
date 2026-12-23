@@ -4,16 +4,17 @@
 import assert from 'node:assert/strict';
 const mirror = (i) => (i === 3 ? 4 : i === 4 ? 3 : i);
 export function surface(kind = 'native') {
-  assert.ok(['native', 'rename', 'reflect', 'unseen'].includes(kind));
-  const reflected = kind === 'reflect';
+  assert.ok(['native', 'rename', 'reflect', 'unseen', 'joint'].includes(kind));
+  const joint = kind === 'joint';
+  const reflected = joint || kind === 'reflect';
   return {
-    seedDomain: kind === 'unseen' ? 'AN753/test' : 'I1',
+    seedDomain: joint ? 'AN753/joint' : kind === 'unseen' ? 'AN753/test' : 'I1',
     observe(packet) {
       if (kind === 'rename') return { ...packet, frame: packet.frame.map((r) => r.map((v) => (v + 5) % 16)) };
       if (!reflected) return packet;
       return {
         ...packet,
-        frame: packet.frame.map((r) => [...r].reverse()),
+        frame: packet.frame.map((r) => (joint ? r.map((v) => (5 * v + 9) % 16) : [...r]).reverse()),
         availableActionIds: packet.availableActionIds.map(mirror).sort((a, b) => a - b),
       };
     },

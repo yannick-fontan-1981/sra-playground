@@ -58,6 +58,9 @@ export function slots(rows) {
       const { x, y, h, v } = list[i],
         p = list[i + 1].x - x;
       if (p < 3 || (h + 1) % p !== 0 || x < p - 1) continue;
+      // Reinterpreting a truncated suffix would turn an interior defect
+      // into a corner. Only the maximal train of rails is a hypothesis.
+      if (list[i - 1]?.x === x - p) continue;
       let j = i + 1;
       while (list[j + 1]?.x === list[j].x + p) j++;
       const w = j - i + 2,
@@ -97,7 +100,8 @@ function drawSlots(rows, g) {
     let occupied = false;
     for (let y = 0; y < h; y++) {
       if (grid[y][x] === null) {
-        if (x > 0 || y > 0) return;
+        // A partial top corner can lie at either margin of the support.
+        if (y !== 0 || (x !== 0 && x !== w - 1)) return;
         grid[y][x] = empty;
       }
       if (grid[y][x] !== empty) occupied = true;
