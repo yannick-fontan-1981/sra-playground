@@ -40,4 +40,4 @@ Le banc accepte aussi `mirror`, `transpose` et `recolor`. La comparaison avec le
 | Miroir, transposition, permutation des couleurs, transformation combinée | Quatre victoires en 83 clics chacune. |
 | Grilles synthétiques | Deux pas de grille et un autre rapport de déplacement. Une hypothèse de transport réfutée change le chemin prévu. Un retour incompatible avec tous les modèles entraîne une abstention. |
 
-Les essais de miroir ont servi à corriger la lecture de l’alignement et des bords. Ce sont des tests de régression sur le même jeu. Le modèle suppose encore des cases carrées régulièrement espacées, une seule famille de déplacements par scène, au plus trois groupes de motifs non attribués et deux phases de portes. Le transfert vers de nouveaux jeux reste à mesurer.
+Les essais de miroir ont servi à corriger la lecture de l’alignement et des bords. Ce sont des tests de régression sur le même jeu. Le modèle suppose encore des cases carrées régulièrement espacées, une seule famille de déplacements par scène, au plus trois groupes de motifs non attribués et deux phases de portes. Le [bilan HID-07](HID-07.md) mesure la portée de cette politique sur le catalogue.

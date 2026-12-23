@@ -1,5 +1,7 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
+[HID-07 · Bilan autonome sur les 137 jeux](HID-07.md) · [Résultats par jeu](HID-07.json)
+
 Pour les essais sans intervention humaine, voir [HID-03 à HID-06 · Décider depuis les pixels](HID-03-06-pilote.md).
 
 Pour une séance de revue, ouvrir directement le [protocole de dialogue HID-02](HID-02.md) et conserver les résultats ci-dessous hors de l’échange initial.
