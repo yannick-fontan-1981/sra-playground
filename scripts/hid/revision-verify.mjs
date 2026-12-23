@@ -1,0 +1,101 @@
+// Verify the published evidence offline. Extraction uses the three archives
+// from this checkout in a new private directory. No pilot or engine is run.
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, mkdirSync, copyFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { gunzipSync } from 'node:zlib';
+import assert from 'node:assert/strict';
+const root = 'docs/hid/HID-13';
+const text = (f) => readFileSync(f, 'utf8').replaceAll('\r\n', '\n');
+const read = (f) => JSON.parse(text(f));
+const hash = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
+let actions = 0,
+  decisions = 0;
+function evidence(g, r) {
+  const extract = (s) => {
+    assert.match(s, /^[0-9a-f]{4096}$/);
+    return s.match(/.{64}/g).map((row) => Array.from(row, (k) => parseInt(k, 16)));
+  };
+  let prev,
+    i = 0;
+  const plans = new Map(r.revisions.map((v) => [v.ticket, v]));
+  for (const l of g.levels) {
+    if (prev) assert.equal(l.grids[0], prev);
+    let menu = l.allowed;
+    for (const [j, a] of l.actions.entries()) {
+      const label = g.code + ' L' + l.level + ' #' + (j + 1);
+      const frame = extract(l.grids[j + 1]);
+      const last = i === r.steps.length - 1,
+        win = last && r.state === 'WIN',
+        state = last ? r.state : 'NOT_FINISHED';
+      const level = l.level + Number(a.credit && !win),
+        levelsCompleted = l.level - 1 + Number(a.credit),
+        availableActionIds = a.allowed ?? l.allowed;
+      const step = r.steps[i],
+        plan = plans.get('solo/' + (i + 1));
+      assert(menu.includes(a.id), label);
+      assert.equal(hash({ frame, level, levelsCompleted, state, availableActionIds }), step.after, label);
+      assert.equal(l.grids[j] !== l.grids[j + 1], a.changed, label);
+      assert.deepEqual(
+        [l.level, a.id, a.point, a.changed],
+        [step.level, step.action, step.point, step.changed],
+        label,
+      );
+      assert.deepEqual(a.plan, plan, label);
+      if (plan) decisions++;
+      i++;
+      menu = availableActionIds;
+    }
+    prev = l.grids.at(-1);
+    if (l.level < g.levels.length) assert.deepEqual(menu, g.levels[l.level].allowed);
+  }
+  assert.equal(i, r.steps.length);
+  actions += i;
+}
+const temp = mkdtempSync(join(tmpdir(), 'hid13-check-'));
+const extract = (name) => {
+  const dir = join(temp, name);
+  mkdirSync(dir);
+  execFileSync('tar', ['-xzf', join(root, name + '.tar.gz'), '-C', dir]);
+  return dir;
+};
+const run = (script, ...args) =>
+  execFileSync(process.execPath, ['scripts/hid/revision-' + script + '.mjs', ...args], { stdio: 'inherit' });
+const verify = (name) => assert.equal(hash(text(join(root, name))), hash(text(join(temp, name))), name);
+try {
+  const runs = extract('runs'),
+    views = extract('views'),
+    waves = extract('waves');
+  const results = join(temp, 'results.json');
+  run('report', runs, results);
+  verify('results.json');
+  run('waves', waves, join(temp, 'waves.json'), results);
+  verify('waves.json');
+  copyFileSync(join(root, 'frames.json.gz'), join(temp, 'frames.json.gz'));
+  run('robustness', views, join(temp, 'views.json'), temp);
+  verify('views.json');
+  const { summary, games } = read(results);
+  const frames = JSON.parse(gunzipSync(readFileSync(join(temp, 'frames.json.gz'))));
+  for (const g of games) {
+    const r = read(join(runs, 'revision-full-' + g.batch, g.code + '.json')).receipt;
+    evidence(
+      frames.find((v) => v.code === g.code),
+      r,
+    );
+  }
+  assert.equal(actions, summary.reports.full.actions);
+  assert.equal(decisions, summary.reports.full.decisions);
+  console.log(
+    'Verified',
+    frames.length,
+    'games,',
+    actions,
+    'public transitions and',
+    decisions,
+    'recorded predictions',
+  );
+} finally {
+  rmSync(temp, { recursive: true, force: true });
+}

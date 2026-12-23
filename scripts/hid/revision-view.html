@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+    />
+    <title>HID-13 · Les décisions de GSA</title>
+    <style>
+      :root {
+        --ink: #162735;
+        --muted: #4d626f;
+        --line: #d6dfe2;
+        --faint: #f3f6f6;
+        --dark: #102531;
+        --sea: #006f64;
+        --ice: #c4fbe9;
+        --teal: #3cd5b2;
+        --amber: #a1430a;
+        --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          16px/1.5 'Segoe UI',
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: #f0f3f3;
+        margin: 0;
+      }
+      header {
+        background: var(--dark);
+        color: white;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font:
+          500 clamp(26px, 3vw, 40px) / 1.2 Georgia,
+          serif;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 23px;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      a {
+        color: var(--sea);
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      header a {
+        color: var(--ice);
+      }
+      .shell {
+        max-width: 1220px;
+        padding: 22px 30px;
+        margin: auto;
+      }
+      header .shell {
+        padding-bottom: 0;
+      }
+      .line,
+      .fields,
+      .buttons,
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      .meta,
+      .caps {
+        font: 600 12px/1.4 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .meta {
+        color: var(--ice);
+        margin-bottom: 13px;
+      }
+      .caps {
+        color: var(--sea);
+        display: block;
+        margin-bottom: 5px;
+      }
+      .numbers {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 22px 0;
+        max-width: 1010px;
+      }
+      .numbers div {
+        padding-left: 16px;
+        border-left: 1px solid #516273;
+        color: #cbdae1;
+        font-size: 14px;
+      }
+      .numbers span {
+        display: block;
+        font-size: clamp(22px, 3vw, 33px);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.045em;
+        color: white;
+      }
+      .numbers em {
+        font: 600 14px/1.2 var(--mono);
+        letter-spacing: 0;
+        color: var(--ice);
+      }
+      nav {
+        gap: 18px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        max-width: 100%;
+        background: white;
+        padding: 7px 11px;
+        border: 1px solid #bdcbce;
+        border-radius: 7px;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--sea);
+        background: #f1fffa;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #de8116;
+        outline-offset: 3px;
+      }
+      nav button {
+        background: none;
+        border: 0;
+        color: #c5d5df;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 9px 1px 12px;
+        border-radius: 0;
+        border-bottom: 3px solid transparent;
+      }
+      nav button[aria-pressed='true'],
+      nav button:hover {
+        background: none;
+        color: white;
+        border-color: var(--teal);
+      }
+      section {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+      .note,
+      .hint,
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .note {
+        margin-top: 10px;
+      }
+      .fields label {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .badge {
+        font: 600 14px var(--mono);
+        border-radius: 6px;
+        color: #01584d;
+        background: #d9f6ed;
+        padding: 7px 9px;
+      }
+      .panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+        gap: 24px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        margin-top: 16px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .pair figure {
+        background: #142b38;
+        color: #fff;
+        padding: 10px;
+        border-radius: 10px;
+        min-width: 0;
+      }
+      .pair figcaption {
+        padding-bottom: 8px;
+        font-size: 13px;
+        color: #e5eff3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        image-rendering: pixelated;
+      }
+      article {
+        min-width: 0;
+      }
+      #range {
+        display: block;
+        width: 100%;
+        padding: 0;
+        accent-color: var(--sea);
+        margin: 12px 0;
+      }
+      #step {
+        font-size: 14px;
+        margin-left: auto;
+        color: var(--muted);
+      }
+      .buttons button {
+        padding: 5px 11px;
+      }
+      .strong {
+        background: var(--sea);
+        color: white;
+        border-color: var(--sea);
+      }
+      .strong:hover {
+        background: #065c54;
+      }
+      .buttons {
+        font-size: 15px;
+        gap: 6px;
+      }
+      .token {
+        font: 600 17px/1.5 var(--mono);
+        word-break: break-word;
+        white-space: pre-wrap;
+      }
+      .cmd {
+        font: 600 18px/1.35 var(--mono);
+        margin: 6px 0 10px;
+      }
+      .verdict {
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 8px 11px;
+        margin: 10px 0;
+        background: var(--faint);
+      }
+      .ok {
+        color: #025247;
+        background: #def8ee;
+      }
+      .flag {
+        color: #913b08;
+        background: #ffebdf;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .rail {
+        margin: 12px 0;
+        border-block: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .record {
+        max-height: 240px;
+        overflow: auto;
+        white-space: pre-wrap;
+        font: 13px/1.5 var(--mono);
+        padding: 12px;
+        background: var(--faint);
+        overflow-wrap: anywhere;
+        margin: 6px 0;
+      }
+      summary {
+        font-size: 14px;
+        color: var(--sea);
+        font-weight: 600;
+      }
+      details {
+        margin-top: 12px;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 5px 16px;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .facts dt {
+        color: var(--muted);
+      }
+      .facts dd {
+        font-weight: 600;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      table {
+        width: 100%;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 14px;
+      }
+      .numbers,
+      #step {
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        white-space: nowrap;
+        padding: 8px 11px;
+        border-bottom: 1px solid #e3eaec;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #e8eff0;
+        z-index: 1;
+        font-weight: 600;
+      }
+      tr > *:first-child {
+        text-align: left;
+      }
+      tr > *:first-child:is(th, td) {
+        position: sticky;
+        left: 0;
+        background: white;
+      }
+      tr > th:first-child {
+        z-index: 2 !important;
+        background: #e8eff0 !important;
+      }
+      tbody > tr:hover {
+        background: #f3fafa;
+      }
+      td button {
+        padding: 3px 8px;
+        font: 600 14px/1.3 var(--mono);
+        color: var(--sea);
+      }
+      .gain {
+        color: var(--sea);
+        font-weight: 700;
+      }
+      .loss {
+        color: #a33e05;
+        font-weight: 700;
+      }
+      .scroll {
+        overflow: auto;
+        margin-top: 15px;
+        max-height: 62vh;
+      }
+      .scroll.tight {
+        max-height: none;
+      }
+      .tiles {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .tiles button {
+        font-size: 14px;
+        background: #f3f7f7;
+      }
+      .tiles button.current {
+        border-color: var(--sea);
+        background: #def8ee;
+        font-weight: bold;
+        color: #055e54;
+      }
+      .mini {
+        font-size: 13px;
+      }
+      .tools {
+        margin: 16px 0;
+      }
+      .aside {
+        margin-top: 12px;
+        border-left: 3px solid #15977d;
+        background: #f1f8f6;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      .aside h3 {
+        font-size: 15px;
+      }
+      p + p {
+        margin-top: 9px;
+      }
+      #waves td:last-child {
+        white-space: normal;
+        min-width: 180px;
+        text-align: left;
+      }
+      footer {
+        margin: 14px 0 24px;
+        line-height: 1.7;
+      }
+      footer a {
+        margin-right: 14px;
+      }
+      #fail {
+        color: #902b11;
+        overflow-wrap: anywhere;
+      }
+      .mini-meter {
+        display: inline-block;
+        vertical-align: middle;
+        min-width: 74px;
+        margin-left: 6px;
+        height: 8px;
+        border-radius: 5px;
+        background: var(--faint);
+        overflow: hidden;
+      }
+      .mini-meter i {
+        display: block;
+        background: #128a79;
+        height: 100%;
+      }
+      #timeline {
+        height: 9px;
+        cursor: pointer;
+        background: #dbe8eb;
+        width: 100%;
+        display: flex;
+        margin-top: 8px;
+      }
+      #timeline i {
+        flex: 1;
+      }
+      #timeline .yes {
+        background: #0a9878;
+      }
+      #timeline .changed {
+        background: #cf5618;
+      }
+      #timeline .now {
+        background: #073553;
+      }
+      @media (max-width: 880px) {
+        .shell {
+          padding: 15px;
+        }
+        .panel {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 15px;
+        }
+        section {
+          padding: 16px;
+        }
+        .numbers {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+        .fields label {
+          flex-wrap: wrap;
+        }
+        nav {
+          gap: 13px;
+        }
+        nav button {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 520px) {
+        .shell {
+          padding: 11px;
+        }
+        section {
+          padding: 12px;
+        }
+        .pair figure {
+          padding: 6px;
+        }
+        .pair figcaption {
+          font-size: 12px;
+        }
+        #step {
+          margin-left: 0;
+          width: 100%;
+        }
+        .numbers div {
+          padding-left: 10px;
+        }
+        .fields,
+        .line {
+          gap: 7px;
+        }
+        .numbers {
+          margin: 16px 0;
+        }
+        nav {
+          gap: 8px;
+        }
+        nav button {
+          font-size: 13px;
+        }
+        .meta {
+          font-size: 11px;
+        }
+        .buttons {
+          font-size: 14px;
+        }
+        .buttons button {
+          padding: 5px 8px;
+        }
+        .panel {
+          padding-top: 12px;
+          margin-top: 12px;
+        }
+        .fields label {
+          gap: 4px;
+        }
+        .meta.line {
+          display: block;
+        }
+        .meta a {
+          display: inline-block;
+          margin-top: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <div class="meta line">
+          <span>SRA Playground &nbsp;/&nbsp; GSA seul &nbsp;/&nbsp; HID-13</span>
+          <a id="run" target="_blank" rel="noopener">Campagne sur GitHub</a>
+        </div>
+        <h1>De l’hypothèse au geste</h1>
+        <div class="numbers" id="stats"></div>
+        <nav aria-label="Sections">
+          <button data-tab="play" aria-pressed="true">Rejouer</button>
+          <button data-tab="catalogue" aria-pressed="false">137 jeux</button>
+          <button data-tab="transfer" aria-pressed="false">Transferts</button>
+          <button data-tab="waves" aria-pressed="false">Vagues</button>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>Activer JavaScript pour consulter les résultats hors ligne.</noscript>
+      <p role="alert" id="fail" hidden></p>
+      <div id="play" data-chapter>
+        <section>
+          <div class="line">
+            <div class="fields">
+              <label>
+                Jeu
+                <select id="game"></select>
+              </label>
+              <label>
+                Niveau
+                <select id="level"></select>
+              </label>
+              <span class="badge" id="score"></span>
+            </div>
+            <div class="hint" id="levelNote"></div>
+          </div>
+          <div class="panel">
+            <article>
+              <div class="pair">
+                <figure>
+                  <figcaption>
+                    Avant
+                    <span id="beforeLabel"></span>
+                  </figcaption>
+                  <canvas width="384" height="384" aria-label="Observation avant la commande"></canvas>
+                </figure>
+                <figure>
+                  <figcaption>
+                    Après
+                    <span id="afterLabel"></span>
+                  </figcaption>
+                  <canvas width="384" height="384" aria-label="Retour du moteur"></canvas>
+                </figure>
+              </div>
+              <div
+                id="timeline"
+                title="Les niveaux gagnés se terminent en vert. Les prévisions contredites apparaissent en orange."
+              ></div>
+              <input type="range" aria-label="Geste du niveau" min="1" id="range" />
+              <div class="buttons">
+                <button id="prev" aria-label="Reculer d’un geste">←</button>
+                <button id="next" aria-label="Avancer d’un geste">→</button>
+                <button id="last">Dernier geste</button>
+                <button class="strong" id="miss">Désaccord suivant</button>
+                <span id="step"></span>
+              </div>
+              <p class="note" id="effect"></p>
+            </article>
+            <article>
+              <span class="caps" id="kind"></span>
+              <h3 id="intent"></h3>
+              <div class="cmd" id="cmd"></div>
+              <div class="verdict" id="verdict"></div>
+              <dl class="facts" id="facts"></dl>
+              <div class="rail">
+                <span class="caps" id="railLabel"></span>
+                <div class="token" id="sequence"></div>
+                <span class="hint" id="seqNote"></span>
+              </div>
+              <div id="delta" class="aside" hidden></div>
+              <details id="log">
+                <summary>Consulter la prévision enregistrée</summary>
+                <pre class="record" id="raw"></pre>
+              </details>
+            </article>
+          </div>
+          <p class="note">
+            L’adresse du fichier indique le jeu, le niveau et le geste. Le cercle marque le clic. Les flèches
+            indiquent les commandes 1 à 4. Le moteur peut afficher le niveau suivant dès le geste gagnant. Les
+            libellés sont des aides de lecture du journal. Les images, actions et validations proviennent du
+            rejeu natif.
+          </p>
+        </section>
+        <section>
+          <span class="caps">Accès direct</span>
+          <h2>Les douze jeux en progrès</h2>
+          <div class="tiles" id="hot"></div>
+          <p class="hint">
+            Choisir un jeu ouvre son premier niveau supplémentaire. Pour retrouver les autres parties,
+            utiliser la liste des 137 jeux ou le menu Jeu.
+          </p>
+        </section>
+      </div>
+      <div id="catalogue" data-chapter hidden>
+        <section>
+          <span class="caps">Comparaison appariée</span>
+          <h2>Résultats par jeu</h2>
+          <div class="fields tools">
+            <label>
+              Rechercher
+              <input type="search" placeholder="Jeu ou collection" id="query" />
+            </label>
+            <label>
+              Filtrer
+              <select id="filter">
+                <option value="all">Tous les jeux</option>
+                <option value="complete">Terminés</option>
+                <option value="new">Nouveaux succès complets</option>
+                <option value="gain">Gains de niveaux</option>
+                <option value="loss">Régressions</option>
+                <option value="focus">Bloqués avant HID-13</option>
+                <option value="stuck">Encore à zéro</option>
+                <option value="part">Encore partiels</option>
+                <option value="same">Parcours identiques</option>
+                <option value="miss">Prévision contredite</option>
+              </select>
+            </label>
+            <strong id="shown"></strong>
+          </div>
+          <p class="hint">
+            Les scores comptent les niveaux franchis. Les gestes incluent le dernier niveau tenté, y compris
+            en cas d’échec. Cliquer sur un code ouvre la partie.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jeu</th>
+                  <th>HID-12</th>
+                  <th>HID-13</th>
+                  <th>Gain</th>
+                  <th>Gestes avant</th>
+                  <th>Gestes après</th>
+                  <th>Sans rappel</th>
+                  <th>Rôles fixes</th>
+                  <th>Désaccords</th>
+                  <th>Collection</th>
+                </tr>
+              </thead>
+              <tbody id="scores"></tbody>
+            </table>
+          </div>
+          <p class="note" id="empty" hidden>Aucun jeu ne correspond à cette sélection.</p>
+        </section>
+        <section>
+          <span class="caps">Ce qui change</span>
+          <h2>Comparaison des six passages</h2>
+          <div class="scroll tight">
+            <table>
+              <thead>
+                <tr>
+                  <th>Configuration</th>
+                  <th>Jeux terminés</th>
+                  <th>Niveaux</th>
+                  <th>Jeux à zéro</th>
+                  <th>Gestes</th>
+                </tr>
+              </thead>
+              <tbody id="controls"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Sans rappel, les modules HID-13 oublient leurs acquis entre deux niveaux. Avec les rôles fixes,
+            certaines possibilités de révision et de planification sont retirées ensemble. L’exclusion de la
+            collection porte sur les connaissances distillées en HID-08 et HID-09.
+          </p>
+        </section>
+      </div>
+      <div id="transfer" data-chapter hidden>
+        <section>
+          <span class="caps">Transfert entre niveaux</span>
+          <h2>Quand la mémoire fait la différence</h2>
+          <p id="memory" class="note"></p>
+          <div class="tiles" id="recall"></div>
+          <p class="hint" id="family"></p>
+        </section>
+        <section>
+          <span class="caps">Géométrie et couleur</span>
+          <h2>Les acquis résistent-ils à un changement de vue&nbsp;?</h2>
+          <p class="note">
+            Sur les douze jeux en progrès, chaque case compare le témoin sans HID‑13 au pilote complet dans la
+            même vue. Les commandes sont transformées avec l’image. La dernière colonne compte les niveaux du
+            jeu.
+          </p>
+          <div class="scroll tight">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jeu</th>
+                  <th>Image native</th>
+                  <th>Palette</th>
+                  <th>Miroir</th>
+                  <th>Axes échangés</th>
+                  <th>Niveaux</th>
+                </tr>
+              </thead>
+              <tbody id="views"></tbody>
+            </table>
+          </div>
+          <p class="note" id="transferNote"></p>
+        </section>
+      </div>
+      <div id="waves" data-chapter hidden>
+        <section>
+          <span class="caps">Journal des expériences</span>
+          <h2>Évolution sur le même panel</h2>
+          <p class="note">
+            Chaque vague repart de la première image des 137 jeux. La dernière colonne indique les niveaux
+            gagnés ou perdus depuis la vague précédente. Les liens ouvrent les campagnes sur GitHub.
+          </p>
+          <div class="scroll tight">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vague</th>
+                  <th>Jeux terminés</th>
+                  <th>Niveaux</th>
+                  <th>À zéro</th>
+                  <th>Gestes</th>
+                  <th>Variations</th>
+                </tr>
+              </thead>
+              <tbody id="waveTable"></tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <span class="caps">Protocole</span>
+          <h2>Ce que les chiffres mesurent</h2>
+          <p id="protocol" class="note"></p>
+          <p>
+            Le code a été développé à partir d’observations publiques et d’essais exploratoires sur ce panel.
+            Les campagnes utilisent une version figée, sans intervention de Codex, d’un oracle ou du pilote
+            SIC pendant la décision. Les connaissances GSA distillées auparavant restent disponibles.
+          </p>
+          <p id="accuracy"></p>
+        </section>
+      </div>
+      <footer>
+        <a id="commit" target="_blank" rel="noopener"></a>
+        <a id="doc" target="_blank" rel="noopener">Méthode et preuves</a>
+        <span id="footer"></span>
+      </footer>
+    </main>
+    <script>
+      'use strict';
+      const { games, summary, views, totals, frames, waves } = __DATA__;
+      const $ = (id) => document.getElementById(id),
+        txt = (id, x) => ($(id).textContent = x);
+      const fmt = (n) => n.toLocaleString('fr-FR'),
+        gain = (n) => (n > 0 ? '+' : '') + fmt(n);
+      const { base, full, fresh, fixed, reference, outside } = summary.reports;
+      const catalog = games.slice().sort((a, b) => a.code.localeCompare(b.code));
+      const row = (c) => catalog.find((x) => x.code === c);
+      const codeUrl = 'https://github.com/yannick-fontan-1981/sra-playground/';
+      $('run').href = summary.url;
+      $('commit').href = codeUrl + 'commit/' + summary.source;
+      $('doc').href = codeUrl + 'tree/feat/gsa-world-models/docs/hid/HID-13';
+      txt('commit', 'Version ' + summary.source.slice(0, 9));
+      txt(
+        'footer',
+        'HID-13 · ' + fmt(summary.receipts) + ' essais · ' + fmt(full.actions) + ' gestes rejoués',
+      );
+      const stat = (n, t, d = '') => '<div><span>' + n + ' <em>' + d + '</em></span>' + t + '</div>';
+      $('stats').innerHTML =
+        stat(full.complete + ' / ' + full.games, 'Jeux terminés', gain(full.complete - base.complete)) +
+        stat(
+          full.won + ' / ' + games.reduce((s, g) => s + g.levels, 0),
+          'Niveaux franchis',
+          gain(full.won - base.won),
+        ) +
+        stat(full.better.length, 'Jeux en progrès') +
+        stat(full.worse.length, 'Jeu en recul');
+      function tab(id) {
+        document.querySelectorAll('[data-chapter]').forEach((s) => (s.hidden = s.id !== id));
+        document
+          .querySelectorAll('[data-tab]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === id)));
+      }
+      document.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => tab(b.dataset.tab)));
+      const palette = [
+        '#FFFFFF',
+        '#CCCCCC',
+        '#999999',
+        '#666666',
+        '#333333',
+        '#000000',
+        '#E53AA3',
+        '#FF7BCC',
+        '#F93C31',
+        '#1E93FF',
+        '#88D8F1',
+        '#FFDC00',
+        '#FF851B',
+        '#921231',
+        '#4FCC30',
+        '#A356D6',
+      ];
+      function paint(canvas, g, p) {
+        const ctx = canvas.getContext('2d'),
+          scale = canvas.width / 64;
+        for (let j = 0; j < 4096; j++) {
+          ctx.fillStyle = palette[parseInt(g[j], 16)];
+          ctx.fillRect((j % 64) * scale, (j >> 6) * scale, scale, scale);
+        }
+        if (p) {
+          ctx.beginPath();
+          ctx.arc((p.x + 0.5) * scale, (p.y + 0.5) * scale, scale * 2.4, 0, Math.PI * 2);
+          ctx.strokeStyle = '#0e2232';
+          ctx.lineWidth = 6;
+          ctx.stroke();
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+      }
+      const names = {
+        contact: 'Contact et transport',
+        passage: 'Passages et transfert',
+        displacement: 'Déplacement des pièces',
+        schedule: 'Coordination temporelle',
+        grasp: 'Prises et effort collectif',
+        resource: 'Ressources et serrures',
+        assignment: 'Affectations possibles',
+        joint: 'Connecteurs et charges',
+        split: 'Contrôles indépendants',
+      };
+      const intent = {
+        reach: 'Rejoindre la destination',
+        discriminate: 'Distinguer les effets du contact',
+        uncover: 'Révéler une liaison masquée',
+        'test switch': 'Tester une commande à distance',
+        partition: 'Départager les combinaisons',
+        commit: 'Tester la combinaison restante',
+        'exchange carriers and keep bridges open': 'Échanger deux sites en maintenant les accès',
+        'synchronise crossings': 'Synchroniser les passages',
+        'match loads to targets': 'Associer chaque charge à une cible',
+        'engage complementary connectors': 'Accoupler les prises compatibles',
+        rendezvous: 'Faire se rejoindre les deux mobiles',
+        'unlock before depletion': 'Ouvrir les accès avant épuisement',
+      };
+      const laws = {
+        pull: 'traction',
+        sight: 'échange à distance',
+        push: 'poussée',
+        field: 'action à distance',
+        slide: 'glissement',
+        draw: 'traction',
+        'limited storage': 'capacité limitée',
+        'complementary contours': 'contours complémentaires',
+        'renewed supply': 'stock renouvelé',
+        'finite supply': 'stock fini',
+        'fixed or displaced or absent': 'bien placé, déplacé ou absent',
+        'track traversal': 'trajet suivi',
+        'delayed relay': 'réponse différée',
+        'edge-triggered latch': 'déclenchement au passage',
+      };
+      const lawNames = (p) => [...new Set((p.laws || []).map((v) => laws[v] || v))].join(', ');
+      const symbol = (v) =>
+        Array.isArray(v) ? '(' + v.join(', ') + ')' : ['', '↑', '↓', '←', '→', '⑤', '⑥', '⑦'][v] || String(v);
+      const facts = (entries) =>
+        entries
+          .filter(([, v]) => v !== undefined && v !== null && v !== '')
+          .map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>')
+          .join('');
+      const click = (c) => '<button data-id="' + c + '">' + c + '</button>';
+      const controls = [
+        ['HID-12 reproduit', base],
+        ['HID-13 complet', full],
+        ['Sans rappel', fresh],
+        ['Rôles fixes', fixed],
+        ['Exclusion sans HID-13', reference],
+        ['Exclusion avec HID-13', outside],
+      ];
+      $('controls').innerHTML = controls
+        .map(
+          ([label, t]) =>
+            '<tr><td>' +
+            label +
+            '</td><td>' +
+            t.complete +
+            '</td><td>' +
+            t.won +
+            '</td><td>' +
+            t.blocked +
+            '</td><td>' +
+            fmt(t.actions) +
+            '</td></tr>',
+        )
+        .join('');
+      const filters = {
+        all: (g) => true,
+        complete: (g) => g.runs.full.won === g.levels,
+        new: (g) => g.runs.full.won === g.levels && g.runs.base.won < g.levels,
+        gain: (g) => g.runs.full.won > g.runs.base.won,
+        loss: (g) => g.runs.full.won < g.runs.base.won,
+        focus: (g) => g.blocked,
+        stuck: (g) => !g.runs.full.won,
+        part: (g) => g.runs.full.won > 0 && g.runs.full.won < g.levels,
+        same: (g) => g.runs.full.hash === g.runs.base.hash,
+        miss: (g) => g.refuted > 0,
+      };
+      function table() {
+        const q = $('query').value.toLowerCase().trim(),
+          selected = catalog.filter(
+            (g) => filters[$('filter').value](g) && (g.code + ' ' + g.group).toLowerCase().includes(q),
+          );
+        $('scores').innerHTML = selected
+          .map((g) => {
+            const { base, full, fixed, fresh } = g.runs,
+              d = full.won - base.won;
+            return (
+              '<tr><td>' +
+              click(g.code) +
+              '</td><td>' +
+              base.won +
+              '</td><td><b>' +
+              full.won +
+              ' / ' +
+              g.levels +
+              '</b></td><td class="' +
+              (d > 0 ? 'gain' : d < 0 ? 'loss' : '') +
+              '">' +
+              gain(d) +
+              '</td><td>' +
+              base.steps +
+              '</td><td>' +
+              full.steps +
+              '</td><td>' +
+              fresh.won +
+              '</td><td>' +
+              fixed.won +
+              '</td><td>' +
+              g.refuted +
+              '</td><td>' +
+              g.group +
+              '</td></tr>'
+            );
+          })
+          .join('');
+        $('empty').hidden = !!selected.length;
+        txt('shown', selected.length + ' / ' + catalog.length);
+      }
+      $('query').oninput = table;
+      $('filter').onchange = table;
+      table();
+      const important = games
+        .filter(filters.gain)
+        .sort((a, b) => Number(b.priority) - Number(a.priority) || a.code.localeCompare(b.code));
+      $('hot').innerHTML = important
+        .map(
+          (g) =>
+            '<button data-id="' +
+            g.code +
+            '" data-gain="1">' +
+            g.code +
+            ' &nbsp; ' +
+            g.runs.base.won +
+            ' → ' +
+            g.runs.full.won +
+            '</button>',
+        )
+        .join('');
+      const recall = games.filter((g) => g.runs.full.won > g.runs.fresh.won);
+      $('recall').innerHTML = recall
+        .map(
+          (g) =>
+            '<button data-id="' +
+            g.code +
+            '" data-memory="1">' +
+            g.code +
+            ' &nbsp; ' +
+            g.runs.fresh.won +
+            ' → ' +
+            g.runs.full.won +
+            '</button>',
+        )
+        .join('');
+      txt(
+        'memory',
+        'Le rappel entre niveaux fait passer le pilote de ' +
+          fresh.won +
+          ' à ' +
+          full.won +
+          ' niveaux sur le panel, soit ' +
+          (full.complete - fresh.complete) +
+          ' jeux terminés en plus. Chaque bouton ouvre le premier niveau que la variante sans rappel ne franchit pas.',
+      );
+      txt(
+        'family',
+        'Après exclusion des connaissances HID‑08 et HID‑09 issues de la collection testée, le témoin passe ' +
+          reference.won +
+          ' niveaux et HID‑13 en passe ' +
+          outside.won +
+          '. L’exclusion mesure une dépendance à ces deux modèles. Les jeux ont été vus pendant le développement.',
+      );
+      const compare = (a, b) =>
+        '<td class="' + (b > a ? 'gain' : b < a ? 'loss' : '') + '">' + a + ' → ' + b + '</td>';
+      const modes = ['palette', 'mirror', 'transpose'];
+      $('views').innerHTML =
+        views
+          .map(
+            (g) =>
+              '<tr><td>' +
+              click(g.code) +
+              '</td>' +
+              compare(g.base, g.native) +
+              modes.map((k) => compare(g[k].base, g[k].full)).join('') +
+              '<td>' +
+              row(g.code).levels +
+              '</td></tr>',
+          )
+          .join('') +
+        '<tr><td>Total</td>' +
+        compare(
+          views.reduce((s, g) => s + g.base, 0),
+          views.reduce((s, g) => s + g.native, 0),
+        ) +
+        totals.map((g) => compare(g.base, g.full)).join('') +
+        '<td>' +
+        views.reduce((s, g) => s + row(g.code).levels, 0) +
+        '</td></tr>';
+      txt(
+        'transferNote',
+        'Nombre de jeux terminés avec HID-13 dans chaque vue · ' +
+          totals
+            .map((t, i) => ['Palette', 'Miroir', 'Axes échangés'][i] + ' ' + t.finished + '/' + views.length)
+            .join(' · ') +
+          '.',
+      );
+      const meter = (n) =>
+        '<span class="mini-meter"><i style="width:' + (n / full.complete) * 100 + '%"></i></span>';
+      $('waveTable').innerHTML = [
+        { complete: base.complete, steps: base.actions, levels: base.won, zero: base.blocked },
+        ...waves,
+      ]
+        .map(
+          (w, i) =>
+            '<tr><td>' +
+            (i ? '<a href="' + w.url + '" target="_blank" rel="noopener">Vague ' + i + '</a>' : 'HID-12') +
+            '</td><td>' +
+            w.complete +
+            meter(w.complete) +
+            '</td><td>' +
+            w.levels +
+            '</td><td>' +
+            w.zero +
+            '</td><td>' +
+            fmt(w.steps) +
+            '</td><td>' +
+            (w.changes?.map((c) => c.code + ' ' + gain(c.delta)).join(' · ') || '—') +
+            '</td></tr>',
+        )
+        .join('');
+      txt(
+        'protocol',
+        'SS03, SS04 et SS05 ont été exécutés avant les 75 autres jeux initialement bloqués. Les 78 parcours sont identiques lors du passage sur 137 jeux. Le pilote a atteint ' +
+          full.reached +
+          ' niveaux distincts et en a franchi ' +
+          full.won +
+          '. Le parcours s’arrête au premier niveau échoué.',
+      );
+      txt(
+        'accuracy',
+        fmt(full.decisions) +
+          ' décisions HID-13 · ' +
+          fmt(full.confirmed) +
+          ' contrôles locaux satisfaits · ' +
+          full.refuted +
+          ' contrôles contredits · ' +
+          full.credited +
+          ' fins de niveau. Pour ' +
+          full.fromOpening +
+          ' de ces niveaux, toutes les commandes de la première prévision et sa longueur concordent avec la réussite. Cette mesure ne valide pas chaque détail de la simulation.',
+      );
+
+      const cache = new Map();
+      let current,
+        level,
+        step = 0,
+        historyRows,
+        version = 0,
+        hashPending = 0;
+      const error = (e) => {
+        $('fail').hidden = false;
+        txt('fail', 'Lecture interrompue · ' + e.message);
+      };
+      window.addEventListener('unhandledrejection', (e) => error(e.reason));
+      async function load(code) {
+        if (!cache.has(code)) {
+          const raw = Uint8Array.from(atob(frames[code]), (s) => s.charCodeAt(0));
+          const data = await new Response(
+            new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')),
+          ).json();
+          cache.set(code, data);
+        }
+        return cache.get(code);
+      }
+      const option = (v, label) => '<option value="' + v + '">' + label + '</option>';
+      $('game').innerHTML = catalog.map((g) => option(g.code, g.code)).join('');
+      async function game(code, n = 1, i = 0) {
+        const request = ++version,
+          data = await load(code);
+        if (request !== version) return;
+        historyRows = data;
+        current = row(code);
+        $('game').value = code;
+        $('level').innerHTML = data
+          .map((l) => option(l.level, 'N' + l.level + ' · ' + (l.won ? 'franchi' : 'bloqué')))
+          .join('');
+        txt('score', current.runs.base.won + ' → ' + current.runs.full.won + ' / ' + current.levels);
+        document
+          .querySelectorAll('#hot button')
+          .forEach((b) => b.classList.toggle('current', b.dataset.id === current.code));
+        choose(n, i);
+      }
+      function choose(n, i = 0) {
+        level = historyRows[n - 1] || historyRows[0];
+        $('level').value = String(level.level);
+        $('range').max = String(level.actions.length);
+        txt(
+          'levelNote',
+          level.actions.length +
+            ' gestes sur ' +
+            level.budget +
+            ' · ' +
+            current.runs.full.steps +
+            ' sur le jeu',
+        );
+        $('timeline').innerHTML = level.actions
+          .map(
+            (a) =>
+              '<i class="' + (a.credit ? 'yes' : a.plan?.outcome === 'refuted' ? 'changed' : '') + '"></i>',
+          )
+          .join('');
+        show(i);
+      }
+      const misses = [];
+      for (const g of important)
+        for (const p of g.runs.full.plans) if (p.revisions) misses.push([g.code, p.level]);
+      async function nextMiss() {
+        const k = level.actions.findIndex((a, i) => i > step && a.plan?.outcome === 'refuted');
+        if (k >= 0) {
+          show(k);
+          return;
+        }
+        const here = important.indexOf(current);
+        const [c, n] =
+            misses.find(
+              ([key, slot]) =>
+                important.indexOf(row(key)) > here || (key === current.code && slot > level.level),
+            ) || misses[0],
+          data = await load(c);
+        await game(
+          c,
+          n,
+          data[n - 1].actions.findIndex((a) => a.plan?.outcome === 'refuted'),
+        );
+      }
+      function show(index) {
+        step = Math.max(0, Math.min(index, level.actions.length - 1));
+        const hash = '#' + [current.code, level.level, step + 1].join('/');
+        if (location.hash !== hash) {
+          if (!hashPending)
+            hashPending = requestAnimationFrame(() => {
+              hashPending = 0;
+              try {
+                window.history.replaceState(null, '', '#' + [current.code, level.level, step + 1].join('/'));
+              } catch {}
+            });
+        }
+        const a = level.actions[step],
+          p = a.plan,
+          sub = p?.rule.split('-')[0],
+          other = level.actions[step + 1]?.plan;
+        const last = step === level.actions.length - 1;
+        const [before, after] = document.querySelectorAll('canvas');
+        paint(before, level.grids[step], a.id === 6 ? a.point : null);
+        paint(after, level.grids[step + 1]);
+        const slot = level.level;
+        txt('beforeLabel', 'N' + slot + ' · ' + step);
+        txt(
+          'afterLabel',
+          a.credit
+            ? slot === current.levels
+              ? 'Fin du jeu'
+              : 'N' + (slot + 1)
+            : 'N' + slot + ' · ' + (step + 1),
+        );
+        txt('step', 'Geste ' + (step + 1) + ' / ' + level.actions.length);
+        $('range').value = String(step + 1);
+        $('prev').disabled = !step;
+        $('next').disabled = last;
+        $('last').disabled = last;
+        const bar = $('timeline');
+        bar.querySelector('.now')?.classList.remove('now');
+        bar.children[step].classList.add('now');
+        txt('kind', p ? 'HID-13 · ' + names[sub] : 'GSA · mécanismes antérieurs');
+        txt(
+          'intent',
+          p
+            ? intent[p.objective] ||
+                (sub === 'displacement' ? 'Insérer la pièce dans le contour' : String(p.objective))
+            : 'Commande du pilote autonome',
+        );
+        txt(
+          'cmd',
+          a.id === 6 ? 'Clic (' + a.point.x + ', ' + a.point.y + ')' : 'Action ' + a.id + ' ' + symbol(a.id),
+        );
+        const status = p?.outcome;
+        txt(
+          'verdict',
+          a.credit
+            ? slot === current.levels
+              ? 'Jeu terminé par le moteur'
+              : 'Niveau franchi'
+            : last
+              ? 'Niveau non franchi'
+              : status === 'refuted'
+                ? 'Prévision locale contredite'
+                : status === 'confirmed'
+                  ? 'Contrôle local satisfait'
+                  : a.changed
+                    ? 'Image modifiée'
+                    : 'Image inchangée',
+        );
+        $('verdict').className =
+          'verdict ' +
+          (a.credit || status === 'confirmed' ? 'ok' : last || status === 'refuted' ? 'flag' : '');
+        const mismatches = level.actions.filter((v) => v.plan?.outcome === 'refuted').length;
+        const revision = current.runs.full.plans.find((v) => v.level === slot);
+        const agreement =
+          revision?.firstStep === 1
+            ? revision.matched
+              ? 'Séquence gagnante exacte'
+              : 'Séquence partielle ou révisée'
+            : 'Pas de plan HID-13 au départ';
+        const slotName =
+          typeof p?.objective === 'number'
+            ? (p.objective % 64) + ', ' + Math.floor(p.objective / 64)
+            : undefined;
+        const guard = { any: 'Au moins une plaque', all: 'Toutes les plaques' };
+        const pressure = p?.sites?.some((t) => t[1].length > 1);
+        const body = p?.before?.a || p?.before?.p;
+        const position = p?.before?.actor;
+        const target = Array.isArray(p?.target) ? p.target.join(', ') : p?.target;
+        const info = [
+          ['Plan initial', agreement],
+          ['Désaccords sur le niveau', mismatches],
+        ];
+        if (p) {
+          info.push(
+            ['Hypothèses', lawNames(p)],
+            ['Position du mobile', position?.join(', ')],
+            ['Destination', slotName || target],
+            ['Combinaisons', p.candidates],
+            ['Capacité', p.capacity],
+            ['Réserve estimée', p.remaining],
+            ['Condition', pressure ? guard[p.guard] : undefined],
+            ['Pièces prises en compte', sub === 'displacement' ? p.next.p.length : undefined],
+            ['Petits mobiles', p.small?.length],
+            ['Axe horizontal', p.reversed ? 'Inversé' : undefined],
+            ['Objets suivis', body?.length],
+            ['Moment prévu', p.clock],
+            ['Position prévue', p.actor],
+            ['Autre mobile', p.other],
+            ['Teintes proposées', p.guess?.join(', ')],
+            ['Recharge prévue', p.expectedRefill],
+            ['Coordonnées en stock', p.inventory?.join(' · ')],
+            ['Demandes à satisfaire', p.options && sub === 'resource' ? p.options.length : undefined],
+            ['Acquis antérieur signalé', p.prior ? 'Oui' : undefined],
+          );
+        }
+        $('facts').innerHTML = facts(info);
+        txt(
+          'effect',
+          current.code +
+            ' · ' +
+            (a.changed ? 'L’image a changé.' : 'Le moteur renvoie la même image.') +
+            (last && !a.credit ? ' La partie s’arrête ici.' : ''),
+        );
+        $('log').hidden = !p;
+        txt('raw', p ? JSON.stringify(p, null, 2) : '');
+        const count = p?.forecast.length || 0;
+        txt(
+          'railLabel',
+          p ? 'Plan avant le geste · ' + count + ' commande' + (count > 1 ? 's' : '') : 'Journal disponible',
+        );
+        txt('sequence', p ? p.forecast.slice(0, 20).map(symbol).join(' ') + (count > 20 ? ' …' : '') : '');
+        txt(
+          'seqNote',
+          p
+            ? count > 20
+              ? 'Les vingt premières commandes sont affichées. Le journal contient la suite.'
+              : 'La première commande est celle qui est exécutée.'
+            : 'La trace contient la commande et le retour du moteur. Aucun module HID-13 n’a fourni cette décision.',
+        );
+        $('delta').hidden = !(status === 'refuted' && other);
+        if (!$('delta').hidden) {
+          const change = [];
+          const changed = (name, x, y) => {
+            if (x !== y) change.push([name, (x ?? 'inconnu') + ' → ' + (y ?? 'inconnu')]);
+          };
+          changed('Combinaisons', p.candidates, other.candidates);
+          changed('Condition', guard[p.guard], guard[other.guard]);
+          changed('Règles', lawNames(p), lawNames(other));
+          changed('Recharge', p.expectedRefill, other.expectedRefill);
+          changed(
+            'Axe horizontal',
+            p.reversed ? 'inversé' : 'initial',
+            other.reversed ? 'inversé' : 'initial',
+          );
+          changed(
+            'Liaisons observées',
+            p.changes?.at(-1)?.found?.length || 0,
+            other.changes?.at(-1)?.found?.length || 0,
+          );
+          if (other.force?.length)
+            change.push([
+              'Efforts requis',
+              other.force.map(([ink, num]) => 'teinte ' + ink + ' × ' + num).join(', '),
+            ]);
+          change.push(['Commandes prévues', count + ' → ' + other.forecast.length]);
+          $('delta').innerHTML = '<h3>Au geste suivant</h3><dl class="facts">' + facts(change) + '</dl>';
+        }
+      }
+      $('timeline').onclick = (e) => {
+        const box = $('timeline').getBoundingClientRect();
+        show(Math.floor(((e.clientX - box.left) * level.actions.length) / box.width));
+      };
+      $('game').onchange = () => game($('game').value);
+      $('level').onchange = () => choose(+$('level').value);
+      $('range').oninput = () => show(+$('range').value - 1);
+      $('prev').onclick = () => show(step - 1);
+      $('next').onclick = () => show(step + 1);
+      $('last').onclick = () => show(level.actions.length - 1);
+      $('miss').onclick = nextMiss;
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-id]');
+        if (!b) return;
+        const c = b.dataset.id,
+          g = row(c),
+          level = b.dataset.gain ? g.runs.base.won + 1 : b.dataset.memory ? g.runs.fresh.won + 1 : 1;
+        tab('play');
+        game(c, level);
+        window.scrollTo(0, 0);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (
+          !level ||
+          $('play').hidden ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.metaKey ||
+          e.target.matches('input,select,button,summary')
+        )
+          return;
+        if (e.key === 'ArrowLeft') show(step - 1);
+        if (e.key === 'ArrowRight') show(step + 1);
+      });
+      function openLink() {
+        const [id, n, i] = location.hash.slice(1).split('/');
+        if (row(id) && Number.isSafeInteger(+n) && Number.isSafeInteger(+i)) {
+          tab('play');
+          game(id, +n, +i - 1);
+        } else game(important[0].code);
+      }
+      window.addEventListener('hashchange', openLink);
+      openLink();
+    </script>
+  </body>
+</html>
