@@ -1,0 +1,7 @@
+# AN728 · Contrat expérimental avant mesure
+
+- Rejouer les 1 070 interventions AN725, vérifier chaque étiquette historique et décrire uniquement ce qui est accessible avant la commande. Chercher, dans les contradictions, des seuils et combinaisons de mesures relatives. Quantifier séparément la réduction des collisions et la prédiction hors famille.
+- AN729. Comparer des commandes depuis le même préfixe. Ne pas confondre impossibilité d'une action terminale et inutilité du geste pour un plan plus long. Évaluer les classements à famille exclue, les égalités comptant pour moitié.
+- AN730. Après des prédictions locales incompatibles, apprendre une partition supplémentaire et comparer les prévisions suivantes à l'ancienne partition. Réexaminer les égalités supposées par AN727. Mesurer aussi le prix de la révision quand la règle d'origine tient.
+- AN731. Banc natif autonome AN704 à froid sur les 138 premiers niveaux, deux séries, même menu, huit gestes par branche, 24 gestes maximum en comptant les reprises. Comparer recherche de référence, concepts figés et révision en ligne. Aucune autre politique ne sélectionne les niveaux auxquels l'expérience s'applique. Les 137 anciens jeux et le nouveau sont distingués. Les 22 passages historiques à ouverture différente restent hors comparaison.
+- AN732. Rejouer les victoires, publier gains et pertes appariés, témoins, sources et limites. Toute variante décidée après les résultats reste exploratoire. Aucun changement du joueur livré, aucune mise en ligne.

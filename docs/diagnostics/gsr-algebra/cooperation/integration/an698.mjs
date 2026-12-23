@@ -12,7 +12,9 @@ const tasks = [
   ...read('AN653-seeds.json').examples.filter((t) => t.idx % 3 === shard && t.points.length <= 8),
 ];
 import { relations } from '../../../../../src/gsa/relative-context.mjs';
-const enrich = process.argv.includes('--relations');
+import { measure } from '../../../../../src/gsa/concept-measures.mjs';
+const concepts = process.argv.includes('--concepts');
+const enrich = concepts || process.argv.includes('--relations');
 const contrast = enrich || process.argv.includes('--contrast');
 const data = [];
 for (const { idx, level, path, points } of tasks) {
@@ -46,6 +48,7 @@ for (const { idx, level, path, points } of tasks) {
     }
     if (!b.availableActionIds.includes(command.id)) return;
     const facts = describe(flatten(b.frame), b.availableActionIds, evidence)(command);
+    if (concepts) facts.measures = measure(flatten(b.frame), evidence)(command);
     if (enrich) facts.relations = relations(flatten(b.frame), evidence, command);
     const view = contrast ? hash([flatten(b.frame), b.availableActionIds]) : undefined;
     const end = d ? await step(d, command) : (await s.run(command)).end;
@@ -89,7 +92,7 @@ for (const { idx, level, path, points } of tasks) {
     examples,
   });
 }
-const id = (enrich ? 'AN725-' : contrast ? 'AN717-' : 'AN698-') + shard;
+const id = (concepts ? 'AN728-' : enrich ? 'AN725-' : contrast ? 'AN717-' : 'AN698-') + shard;
 publish(id + '.json', { digest: store(id, data), programs: data.length });
 console.log(
   id,
