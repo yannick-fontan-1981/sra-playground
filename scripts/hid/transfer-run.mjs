@@ -90,8 +90,9 @@ async function decide() {
     const {ResourceLab}=await import('../../src/gsa/resource-lab.mjs');
     const {ScheduleLab}=await import('../../src/gsa/schedule-lab.mjs');
     const {AssignmentLab}=await import('../../src/gsa/assignment-lab.mjs');
+    const {GraspLab}=await import('../../src/gsa/grasp-lab.mjs');
     const mode=process.env.REVISION_CONTROL;
-    for(const Model of [ContactLab,AssignmentLab,ScheduleLab,ResourceLab]){
+    for(const Model of [ContactLab,GraspLab,AssignmentLab,ScheduleLab,ResourceLab]){
       if(mode==='off')Model.prototype.propose=()=>undefined;
       else if(mode==='fresh')Model.prototype.fresh=true;
       else {assert.equal(mode,'fixed');Model.prototype.fixed=true}

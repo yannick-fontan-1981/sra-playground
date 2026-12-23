@@ -1,4 +1,4 @@
-name: HID-13 · 03 · reason about deposits and time-dependent crossings
+name: HID-13 · 04 · revise assignments, coupled grips and hidden destinations
 on:
   push:
     branches: [feat/gsa-world-models]

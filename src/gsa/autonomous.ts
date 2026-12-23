@@ -1,3 +1,4 @@
+import { GraspLab } from './grasp-lab.mjs';
 import { AssignmentLab } from './assignment-lab.mjs';
 import { ScheduleLab } from './schedule-lab.mjs';
 import { ResourceLab } from './resource-lab.mjs';
@@ -90,6 +91,7 @@ export class Autonomous {
   private resources = new ResourceLab();
   private schedule = new ScheduleLab();
   private assignments = new AssignmentLab();
+  private grasp = new GraspLab();
   private contact = new ContactLab();
   private competition = new Competition();
   private strategy = new Strategy();
@@ -147,6 +149,7 @@ export class Autonomous {
     this.resources.boundary();
     this.schedule.boundary();
     this.assignments.boundary();
+    this.grasp.boundary();
     this.contact.boundary();
     this.competition.boundary();
     this.strategy.boundary();
@@ -213,6 +216,7 @@ export class Autonomous {
     offer(this.resources.propose(b));
     offer(this.schedule.propose(b));
     offer(this.assignments.propose(b));
+    offer(this.grasp.propose(b));
     offer(this.relations.propose(b));
     if (b.o.available_action_refs.includes('ACTION6')) {
       offer(this.conditional(b));
