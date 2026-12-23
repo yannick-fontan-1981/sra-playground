@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Bilan AN709–720 et expériences AN721–727](AN720-RAPPORT.md)** · 22/137, aucune nouvelle attribution. [Audit et programme de recherche](APRES-AN720.md) · [Reprise AN728](AN720-RAPPORT.md#reprise).
+**[AN728–732](AN732-RAPPORT.md)** · Révision locale à froid 6/138 contre 5/138, sans perte. TICT déjà gagné historiquement. [Reprise AN733](AN732-RAPPORT.md#contre-épreuve-exploratoire-et-reprise).
+
+**[Bilan AN709–720 et expériences AN721–727](AN720-RAPPORT.md)** · 22/137, aucune nouvelle attribution. [Audit et programme de recherche](APRES-AN720.md).
 
 **[Bilan AN697–708](AN708-RAPPORT.md)** · 22/137 au budget court. Sur les 19 échecs communs au budget étendu, GMAP dépend d’AS66 dans l’ordre habituel et SMLP passe aussi sans transfert.
 

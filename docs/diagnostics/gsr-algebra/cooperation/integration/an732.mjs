@@ -97,4 +97,36 @@ const results = banks.map((rows) => {
   };
 });
 const different = names(banks[0].filter((g, i) => g.root !== banks[1][i].root));
-publish('AN732.json', { different, modes, results });
+const exploration = banks.map((rows, i) => {
+  const sample = [0, 1, 2].flatMap((shard) => unpack('AN732-types' + (i ? '-alt-' : '-') + shard));
+  assert.deepEqual(
+    sample.map((t) => t.code),
+    rows.map((t) => t.code),
+  );
+  return Object.fromEntries(
+    ['spatial', 'usage'].map((k) => {
+      for (const [j, g] of sample.entries()) {
+        const r = g.arms[k];
+        assert.equal(
+          r.calls,
+          sum(r.checks, (c) => c.charged),
+        );
+        assert.equal(
+          r.pass,
+          r.checks.some((c) => c.pass),
+        );
+        assert.ok(
+          r.calls <= 24 &&
+            r.checks.every(
+              (c) => c.path.length <= 8 && ![...c.from, ...c.recovered, c.source].includes(rows[j].fold),
+            ),
+        );
+      }
+      return [
+        k,
+        { calls: sum(sample, (t) => t.arms[k].calls), wins: names(sample.filter((t) => t.arms[k].pass)) },
+      ];
+    }),
+  );
+});
+publish('AN732.json', { different, modes, results, exploration });

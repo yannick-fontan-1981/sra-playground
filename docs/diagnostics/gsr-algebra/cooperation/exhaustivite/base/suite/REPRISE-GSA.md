@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN709–720 et expériences AN721–727](../../../integration/AN720-RAPPORT.md)** · 22/137, aucune nouvelle attribution. [Audit et programme de recherche](../../../integration/APRES-AN720.md) · [Reprise AN728](../../../integration/AN720-RAPPORT.md#reprise).
+**[AN728–732](../../../integration/AN732-RAPPORT.md)** · Révision locale à froid 6/138 contre 5/138, sans perte. TICT déjà gagné historiquement. [Reprise AN733](../../../integration/AN732-RAPPORT.md#contre-épreuve-exploratoire-et-reprise).
+
+**[Bilan AN709–720 et expériences AN721–727](../../../integration/AN720-RAPPORT.md)** · 22/137, aucune nouvelle attribution. [Audit et programme de recherche](../../../integration/APRES-AN720.md).
 
 **[Bilan AN697–708](../../../integration/AN708-RAPPORT.md)** · 22/137 au budget court. Sur les 19 échecs communs au budget étendu, GMAP dépend d’AS66 dans l’ordre habituel et SMLP passe aussi sans transfert.
 
