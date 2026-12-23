@@ -101,7 +101,8 @@ export function learner(library, mode, log, scale = () => 1) {
           for (const n of live ? [live] : nodes)
             for (const p of n.offers) {
               saved.push([p, p.rank]);
-              p.rank += group(p).predict(p.m).bonus * scale(group(p).active?.rule);
+              const bonus = group(p).predict(p.m).bonus;
+              p.rank += bonus * scale(group(p).active?.rule, n, p, bonus);
             }
         const picked = base.choose(nodes, remaining, live);
         for (const [p, rank] of saved) p.rank = rank;

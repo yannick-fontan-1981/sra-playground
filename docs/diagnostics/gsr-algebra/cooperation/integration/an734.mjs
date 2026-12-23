@@ -62,7 +62,8 @@ for (const [j, { idx, level, path, points }] of tasks.entries()) {
       assert.equal(record.action, hash(identity(c)));
       assert.equal(record.view, view);
       assert.equal(record.pass, pass);
-      assert.deepEqual(record.measures, m);
+      // JSON receipts canonicalize a signed zero in the dot product.
+      assert.deepEqual(record.measures, JSON.parse(JSON.stringify(m)));
     }
     return { view, m, pass, changed: grid !== next, after: hash(next) };
   }
