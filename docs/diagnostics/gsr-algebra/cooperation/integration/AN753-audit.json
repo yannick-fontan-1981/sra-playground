@@ -1,0 +1,429 @@
+{
+  "source": "c105e4e08f21ea0b18583a9daf291c0de76c437d",
+  "totals": {
+    "base": {
+      "games": 138,
+      "wins": 20,
+      "levels": 195,
+      "actions": 9503
+    },
+    "compose": {
+      "games": 138,
+      "wins": 30,
+      "levels": 236,
+      "actions": 9263
+    },
+    "revision": {
+      "games": 138,
+      "wins": 26,
+      "levels": 230,
+      "actions": 10889
+    },
+    "both": {
+      "games": 138,
+      "wins": 36,
+      "levels": 271,
+      "actions": 10649
+    }
+  },
+  "comparison": {
+    "baseline": {
+      "gained": [],
+      "lost": [],
+      "moreLevels": 0,
+      "fewerLevels": 0,
+      "net": 0,
+      "sameTrajectories": 138,
+      "regressions": [],
+      "longerWinningPrefixes": []
+    },
+    "composition": {
+      "gained": [
+        "LP85",
+        "CONN",
+        "PORT",
+        "FITE",
+        "TICT",
+        "SERI",
+        "ISOS",
+        "REWI",
+        "ONDE",
+        "DAME"
+      ],
+      "lost": [],
+      "moreLevels": 41,
+      "fewerLevels": 0,
+      "net": 10,
+      "sameTrajectories": 128,
+      "regressions": [],
+      "longerWinningPrefixes": [
+        {
+          "code": "LP85",
+          "level": 3,
+          "extra": 4
+        }
+      ]
+    },
+    "hid": {
+      "gained": [
+        "G50T",
+        "MIND",
+        "KEYD",
+        "SS02",
+        "SS03",
+        "SS04"
+      ],
+      "lost": [],
+      "moreLevels": 35,
+      "fewerLevels": 0,
+      "net": 6,
+      "sameTrajectories": 131,
+      "regressions": [],
+      "longerWinningPrefixes": []
+    },
+    "combined": {
+      "gained": [
+        "G50T",
+        "LP85",
+        "MIND",
+        "CONN",
+        "KEYD",
+        "PORT",
+        "FITE",
+        "TICT",
+        "SERI",
+        "ISOS",
+        "REWI",
+        "ONDE",
+        "DAME",
+        "SS02",
+        "SS03",
+        "SS04"
+      ],
+      "lost": [],
+      "moreLevels": 76,
+      "fewerLevels": 0,
+      "net": 16,
+      "sameTrajectories": 121,
+      "regressions": [],
+      "longerWinningPrefixes": [
+        {
+          "code": "LP85",
+          "level": 3,
+          "extra": 4
+        }
+      ]
+    },
+    "compositionWithHid": {
+      "gained": [
+        "LP85",
+        "CONN",
+        "PORT",
+        "FITE",
+        "TICT",
+        "SERI",
+        "ISOS",
+        "REWI",
+        "ONDE",
+        "DAME"
+      ],
+      "lost": [],
+      "moreLevels": 41,
+      "fewerLevels": 0,
+      "net": 10,
+      "sameTrajectories": 128,
+      "regressions": [],
+      "longerWinningPrefixes": [
+        {
+          "code": "LP85",
+          "level": 3,
+          "extra": 4
+        }
+      ]
+    }
+  },
+  "contributions": [
+    {
+      "code": "LP85",
+      "skills": [
+        "orbit"
+      ],
+      "before": 3,
+      "won": 8,
+      "actions": 110,
+      "perLevel": [
+        5,
+        10,
+        22,
+        14,
+        19,
+        20,
+        9,
+        11
+      ],
+      "firstDecision": 1,
+      "firstDifference": 1,
+      "decisions": 110,
+      "outcomes": {
+        "confirmed": 75,
+        "refuted": 0,
+        "credit": 8,
+        "change": 27,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "CONN",
+      "skills": [
+        "lines"
+      ],
+      "before": 0,
+      "won": 6,
+      "actions": 50,
+      "perLevel": [
+        4,
+        4,
+        10,
+        10,
+        11,
+        11
+      ],
+      "firstDecision": 1,
+      "firstDifference": 1,
+      "decisions": 50,
+      "outcomes": {
+        "confirmed": 44,
+        "refuted": 0,
+        "credit": 6,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "PORT",
+      "skills": [
+        "map"
+      ],
+      "before": 3,
+      "won": 6,
+      "actions": 110,
+      "perLevel": [
+        16,
+        18,
+        26,
+        17,
+        17,
+        16
+      ],
+      "firstDecision": 17,
+      "firstDifference": 17,
+      "decisions": 94,
+      "outcomes": {
+        "confirmed": 89,
+        "refuted": 0,
+        "credit": 5,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "FITE",
+      "skills": [
+        "refuge"
+      ],
+      "before": 2,
+      "won": 6,
+      "actions": 69,
+      "perLevel": [
+        24,
+        11,
+        6,
+        11,
+        10,
+        7
+      ],
+      "firstDecision": 25,
+      "firstDifference": 25,
+      "decisions": 32,
+      "outcomes": {
+        "confirmed": 25,
+        "refuted": 4,
+        "credit": 3,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "TICT",
+      "skills": [
+        "lines"
+      ],
+      "before": 2,
+      "won": 6,
+      "actions": 54,
+      "perLevel": [
+        3,
+        11,
+        7,
+        7,
+        12,
+        14
+      ],
+      "firstDecision": 1,
+      "firstDifference": 1,
+      "decisions": 54,
+      "outcomes": {
+        "confirmed": 44,
+        "refuted": 4,
+        "credit": 6,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "SERI",
+      "skills": [
+        "layers"
+      ],
+      "before": 5,
+      "won": 6,
+      "actions": 24,
+      "perLevel": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "firstDecision": 21,
+      "firstDifference": 21,
+      "decisions": 3,
+      "outcomes": {
+        "confirmed": 2,
+        "refuted": 0,
+        "credit": 1,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "ISOS",
+      "skills": [
+        "stencils"
+      ],
+      "before": 0,
+      "won": 6,
+      "actions": 33,
+      "perLevel": [
+        3,
+        4,
+        5,
+        5,
+        7,
+        9
+      ],
+      "firstDecision": 1,
+      "firstDifference": 1,
+      "decisions": 33,
+      "outcomes": {
+        "confirmed": 27,
+        "refuted": 0,
+        "credit": 6,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "REWI",
+      "skills": [
+        "view"
+      ],
+      "before": 2,
+      "won": 6,
+      "actions": 31,
+      "perLevel": [
+        3,
+        5,
+        3,
+        8,
+        7,
+        5
+      ],
+      "firstDecision": 1,
+      "firstDifference": 3,
+      "decisions": 31,
+      "outcomes": {
+        "confirmed": 25,
+        "refuted": 0,
+        "credit": 6,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "ONDE",
+      "skills": [
+        "phase"
+      ],
+      "before": 2,
+      "won": 6,
+      "actions": 23,
+      "perLevel": [
+        1,
+        1,
+        5,
+        5,
+        7,
+        4
+      ],
+      "firstDecision": 1,
+      "firstDifference": 1,
+      "decisions": 23,
+      "outcomes": {
+        "confirmed": 15,
+        "refuted": 2,
+        "credit": 6,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    },
+    {
+      "code": "DAME",
+      "skills": [
+        "capture"
+      ],
+      "before": 2,
+      "won": 6,
+      "actions": 59,
+      "perLevel": [
+        6,
+        8,
+        10,
+        10,
+        11,
+        14
+      ],
+      "firstDecision": 1,
+      "firstDifference": 1,
+      "decisions": 59,
+      "outcomes": {
+        "confirmed": 53,
+        "refuted": 0,
+        "credit": 6,
+        "change": 0,
+        "still": 0
+      },
+      "matchedWithHid": true
+    }
+  ]
+}

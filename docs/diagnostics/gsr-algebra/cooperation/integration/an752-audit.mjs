@@ -75,9 +75,15 @@ export function compare(left, right) {
     }),
   };
 }
-export function audit() {
+export const repeatArms = {
+  base: 'AN753-control',
+  compose: 'AN753-repeat',
+  revision: 'AN753-HID13',
+  both: 'AN753-both',
+};
+export function audit(sources = arms) {
   const { base, compose, revision, both } = Object.fromEntries(
-    Object.entries(arms).map(([key, f]) => [key, index(f)]),
+    Object.entries(sources).map(([key, f]) => [key, index(f)]),
   );
   const historical = index('AN741');
   const source = base.values().next().value.source;
@@ -145,7 +151,11 @@ export function audit() {
   return { source, totals, comparison, contributions };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const result = audit();
-  writeFileSync(path('AN752-audit.json'), JSON.stringify(result, null, 2) + '\n');
+  const repeat = process.argv.includes('--repeat');
+  const result = audit(repeat ? repeatArms : arms);
+  writeFileSync(
+    path(repeat ? 'AN753-audit.json' : 'AN752-audit.json'),
+    JSON.stringify(result, null, 2) + '\n',
+  );
   console.log(result.totals, result.comparison.composition);
 }

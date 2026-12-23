@@ -1,0 +1,59 @@
+{
+  "name": "AN752-both",
+  "reference": "AN752",
+  "choice": "additional",
+  "source": "c72054149e2f57a43fef91021c958ffccc120deb",
+  "records": [
+    {
+      "code": "SS02",
+      "won": 8,
+      "state": "WIN",
+      "steps": 506,
+      "hash": "bf4d18d8f165127b3ea68235181aee02678e7a0fbd69f12157152d4ecca0604c",
+      "reached": [
+        24,
+        51,
+        90,
+        174,
+        290,
+        372,
+        416,
+        506
+      ]
+    },
+    {
+      "code": "SS03",
+      "won": 8,
+      "state": "WIN",
+      "steps": 500,
+      "hash": "4fbe6c190623c564112e6d3c371abe135c13f528d088e6921be906473618510b",
+      "reached": [
+        42,
+        69,
+        130,
+        170,
+        212,
+        268,
+        316,
+        500
+      ]
+    },
+    {
+      "code": "SS04",
+      "won": 8,
+      "state": "WIN",
+      "steps": 395,
+      "hash": "c187f441702fcdb5ee7ff1967f6fcec78b33dfa483909ccf820b57689177f836",
+      "reached": [
+        37,
+        92,
+        105,
+        141,
+        220,
+        255,
+        337,
+        395
+      ]
+    }
+  ]
+}

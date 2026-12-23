@@ -1,0 +1,206 @@
+{
+  "source": "c105e4e08f21ea0b18583a9daf291c0de76c437d",
+  "totals": {
+    "native": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "withdraw": {
+      "n": 10,
+      "games": 0,
+      "levels": 21,
+      "steps": 803,
+      "changedOpenings": 0,
+      "identical": 0,
+      "historical": 10
+    },
+    "rename": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "reflect": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 562,
+      "changedOpenings": 0,
+      "identical": 1,
+      "historical": 0
+    },
+    "unseen": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 563,
+      "changedOpenings": 0,
+      "identical": 10,
+      "historical": 0
+    },
+    "probe": {
+      "n": 8,
+      "games": 3,
+      "levels": 33,
+      "steps": 515,
+      "changedOpenings": 0,
+      "identical": 0,
+      "historical": 0
+    },
+    "joint": {
+      "n": 10,
+      "games": 10,
+      "levels": 62,
+      "steps": 562,
+      "changedOpenings": 0,
+      "identical": 1,
+      "historical": 0
+    }
+  },
+  "comparison": [
+    {
+      "code": "LP85",
+      "skills": [
+        "orbit"
+      ],
+      "restriction": "no-detours",
+      "native": 8,
+      "withdraw": 3,
+      "rename": 8,
+      "reflect": 8,
+      "unseen": 8,
+      "probe": 8,
+      "joint": 8
+    },
+    {
+      "code": "CONN",
+      "skills": [
+        "lines"
+      ],
+      "restriction": "immediate",
+      "native": 6,
+      "withdraw": 0,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "probe": 6,
+      "joint": 6
+    },
+    {
+      "code": "PORT",
+      "skills": [
+        "map"
+      ],
+      "restriction": "no-detours",
+      "native": 6,
+      "withdraw": 3,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "probe": 3,
+      "joint": 6
+    },
+    {
+      "code": "FITE",
+      "skills": [
+        "refuge"
+      ],
+      "restriction": "immediate",
+      "native": 6,
+      "withdraw": 2,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "probe": 2,
+      "joint": 6
+    },
+    {
+      "code": "TICT",
+      "skills": [
+        "lines"
+      ],
+      "restriction": "immediate",
+      "native": 6,
+      "withdraw": 2,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "probe": 5,
+      "joint": 6
+    },
+    {
+      "code": "SERI",
+      "skills": [
+        "layers"
+      ],
+      "native": 6,
+      "withdraw": 5,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "joint": 6
+    },
+    {
+      "code": "ISOS",
+      "skills": [
+        "stencils"
+      ],
+      "restriction": "no-reuse",
+      "native": 6,
+      "withdraw": 0,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "probe": 1,
+      "joint": 6
+    },
+    {
+      "code": "REWI",
+      "skills": [
+        "view"
+      ],
+      "native": 6,
+      "withdraw": 2,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "joint": 6
+    },
+    {
+      "code": "ONDE",
+      "skills": [
+        "phase"
+      ],
+      "restriction": "uncalibrated",
+      "native": 6,
+      "withdraw": 2,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "probe": 6,
+      "joint": 6
+    },
+    {
+      "code": "DAME",
+      "skills": [
+        "capture"
+      ],
+      "restriction": "immediate",
+      "native": 6,
+      "withdraw": 2,
+      "rename": 6,
+      "reflect": 6,
+      "unseen": 6,
+      "probe": 2,
+      "joint": 6
+    }
+  ]
+}

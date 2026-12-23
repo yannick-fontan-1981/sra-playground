@@ -1,0 +1,619 @@
+{
+  "source": "c105e4e08f21ea0b18583a9daf291c0de76c437d",
+  "distinct": 57,
+  "nativeReturns": 3544,
+  "proofs": [
+    {
+      "code": "LP85",
+      "variant": "native",
+      "seed": 3418032700,
+      "won": 8,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "aaba62f274c97ea6e7cf34cb8be585af9528a34d703c9f3877bfc01f91fc215e"
+    },
+    {
+      "code": "CONN",
+      "variant": "native",
+      "seed": 498012384,
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "7c5048a1380f63d769e94c119c6db6448847e19d0391dcb2884f5dda166c3292"
+    },
+    {
+      "code": "PORT",
+      "variant": "native",
+      "seed": 1984889219,
+      "won": 6,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "6f459cea6b3a33dee1c0ce74b3d79c835b7e7f8f43f9d4b6c68991137520bb68"
+    },
+    {
+      "code": "FITE",
+      "variant": "native",
+      "seed": 197001502,
+      "won": 6,
+      "state": "WIN",
+      "steps": 69,
+      "hash": "eac84b3f4d8f96f2e28cd686933ead8ecc5860b9da76c422b06d440758b9076f"
+    },
+    {
+      "code": "TICT",
+      "variant": "native",
+      "seed": 1787216020,
+      "won": 6,
+      "state": "WIN",
+      "steps": 54,
+      "hash": "66e0f119979f777a5c06d3a7751222afe61a5f711203cff87b8b8865c6a6c2ff"
+    },
+    {
+      "code": "SERI",
+      "variant": "native",
+      "seed": 459172764,
+      "won": 6,
+      "state": "WIN",
+      "steps": 24,
+      "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad"
+    },
+    {
+      "code": "ISOS",
+      "variant": "native",
+      "seed": 3781668564,
+      "won": 6,
+      "state": "WIN",
+      "steps": 33,
+      "hash": "06f6ff5f1e230f4f055ee1a3bc23f4cd7d0c202d3576352051921192317f1720"
+    },
+    {
+      "code": "REWI",
+      "variant": "native",
+      "seed": 3155437448,
+      "won": 6,
+      "state": "WIN",
+      "steps": 31,
+      "hash": "d6a13c9acdf64cb4509cae2e2e3a66ed9a44d0e6563b1b3ffceb62e3cd7c8975"
+    },
+    {
+      "code": "ONDE",
+      "variant": "native",
+      "seed": 75843770,
+      "won": 6,
+      "state": "WIN",
+      "steps": 23,
+      "hash": "3b38d6515d3bc3481ef2b606bd547e1332f2740ad51c2a79e5dfc955e6922081"
+    },
+    {
+      "code": "DAME",
+      "variant": "native",
+      "seed": 1394465362,
+      "won": 6,
+      "state": "WIN",
+      "steps": 59,
+      "hash": "98145ace6f5224614616d62b3c54a07bc8fe1efdebac2a56b92e60ba4e9b0571"
+    },
+    {
+      "code": "LP85",
+      "variant": "withdraw",
+      "seed": 3418032700,
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "steps": 58,
+      "hash": "d59c6638164439a135a36ba254d9e6bdfefb366d1b60b97dd66fe85147edcfa3"
+    },
+    {
+      "code": "CONN",
+      "variant": "withdraw",
+      "seed": 498012384,
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "b8d831f079d500029539d8c8d9a7adcc8d02a229ffd02af871a5e84d2953db68"
+    },
+    {
+      "code": "PORT",
+      "variant": "withdraw",
+      "seed": 1984889219,
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "steps": 83,
+      "hash": "fe5434825ae967b73e76da816765a03cec638b91ae3138cf37786efbbe694cfd"
+    },
+    {
+      "code": "FITE",
+      "variant": "withdraw",
+      "seed": 197001502,
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 47,
+      "hash": "0f403cf365ecf9309891d9ec21158d4273f4602d24ce7b3e842060f58de9f8a9"
+    },
+    {
+      "code": "TICT",
+      "variant": "withdraw",
+      "seed": 1787216020,
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 117,
+      "hash": "4e60c18c5176edfdb6dfb72b55f16eaf242e8c4efa2af51ae7d211f5267d2161"
+    },
+    {
+      "code": "SERI",
+      "variant": "withdraw",
+      "seed": 459172764,
+      "won": 5,
+      "state": "NOT_FINISHED",
+      "steps": 100,
+      "hash": "bbbc38ab9e0d58acf194b98bee83015816531366633b6ea9ea06005cb35fe31f"
+    },
+    {
+      "code": "ISOS",
+      "variant": "withdraw",
+      "seed": 3781668564,
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 8,
+      "hash": "8458429f7fceeac7bf2d52f872fcee670d46679b7d0fb1c2436c63160f74aed0"
+    },
+    {
+      "code": "REWI",
+      "variant": "withdraw",
+      "seed": 3155437448,
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 180,
+      "hash": "01d115a7fd03aaa657d5e978e25bdcb0d108e3dfc7722dcecb01d9ef1539714c"
+    },
+    {
+      "code": "ONDE",
+      "variant": "withdraw",
+      "seed": 75843770,
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 98,
+      "hash": "20f9c3ef2f6a0e6940a38be0a335846e959e000aa761258f66dfe57ebc5e37c2"
+    },
+    {
+      "code": "DAME",
+      "variant": "withdraw",
+      "seed": 1394465362,
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 32,
+      "hash": "65dc563d7d2c08899731f465332a0d049e6c9c3cb3dfcf38f89564f31661c5c4"
+    },
+    {
+      "code": "LP85",
+      "variant": "rename",
+      "seed": 3418032700,
+      "won": 8,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "aaba62f274c97ea6e7cf34cb8be585af9528a34d703c9f3877bfc01f91fc215e"
+    },
+    {
+      "code": "CONN",
+      "variant": "rename",
+      "seed": 498012384,
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "7c5048a1380f63d769e94c119c6db6448847e19d0391dcb2884f5dda166c3292"
+    },
+    {
+      "code": "PORT",
+      "variant": "rename",
+      "seed": 1984889219,
+      "won": 6,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "6f459cea6b3a33dee1c0ce74b3d79c835b7e7f8f43f9d4b6c68991137520bb68"
+    },
+    {
+      "code": "FITE",
+      "variant": "rename",
+      "seed": 197001502,
+      "won": 6,
+      "state": "WIN",
+      "steps": 69,
+      "hash": "eac84b3f4d8f96f2e28cd686933ead8ecc5860b9da76c422b06d440758b9076f"
+    },
+    {
+      "code": "TICT",
+      "variant": "rename",
+      "seed": 1787216020,
+      "won": 6,
+      "state": "WIN",
+      "steps": 54,
+      "hash": "66e0f119979f777a5c06d3a7751222afe61a5f711203cff87b8b8865c6a6c2ff"
+    },
+    {
+      "code": "SERI",
+      "variant": "rename",
+      "seed": 459172764,
+      "won": 6,
+      "state": "WIN",
+      "steps": 24,
+      "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad"
+    },
+    {
+      "code": "ISOS",
+      "variant": "rename",
+      "seed": 3781668564,
+      "won": 6,
+      "state": "WIN",
+      "steps": 33,
+      "hash": "06f6ff5f1e230f4f055ee1a3bc23f4cd7d0c202d3576352051921192317f1720"
+    },
+    {
+      "code": "REWI",
+      "variant": "rename",
+      "seed": 3155437448,
+      "won": 6,
+      "state": "WIN",
+      "steps": 31,
+      "hash": "d6a13c9acdf64cb4509cae2e2e3a66ed9a44d0e6563b1b3ffceb62e3cd7c8975"
+    },
+    {
+      "code": "ONDE",
+      "variant": "rename",
+      "seed": 75843770,
+      "won": 6,
+      "state": "WIN",
+      "steps": 23,
+      "hash": "3b38d6515d3bc3481ef2b606bd547e1332f2740ad51c2a79e5dfc955e6922081"
+    },
+    {
+      "code": "DAME",
+      "variant": "rename",
+      "seed": 1394465362,
+      "won": 6,
+      "state": "WIN",
+      "steps": 59,
+      "hash": "98145ace6f5224614616d62b3c54a07bc8fe1efdebac2a56b92e60ba4e9b0571"
+    },
+    {
+      "code": "LP85",
+      "variant": "reflect",
+      "seed": 3418032700,
+      "won": 8,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "6594711a7bdfbfc3ccfa379df93518d298bb58498815f1b435409650d83c1a41"
+    },
+    {
+      "code": "CONN",
+      "variant": "reflect",
+      "seed": 498012384,
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "8184eb9b4322e4c6892d3410922f17ebdfd49f323f3f6afc354b19b73ae0bfa6"
+    },
+    {
+      "code": "PORT",
+      "variant": "reflect",
+      "seed": 1984889219,
+      "won": 6,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "09f4a7aedd00329f78d3db83371f010b64c8736ed673de0b09e8c37dc9e68794"
+    },
+    {
+      "code": "FITE",
+      "variant": "reflect",
+      "seed": 197001502,
+      "won": 6,
+      "state": "WIN",
+      "steps": 67,
+      "hash": "d4d4e7699fe9d5b9ee5ef31f1ead693ba94f63b0db7512423fb26c1317c8660d"
+    },
+    {
+      "code": "TICT",
+      "variant": "reflect",
+      "seed": 1787216020,
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "bc17d91f8937dbb5c8f3cf61c60bf9bdcb2eaf4cf367f004729b292a191c9514"
+    },
+    {
+      "code": "SERI",
+      "variant": "reflect",
+      "seed": 459172764,
+      "won": 6,
+      "state": "WIN",
+      "steps": 24,
+      "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad"
+    },
+    {
+      "code": "ISOS",
+      "variant": "reflect",
+      "seed": 3781668564,
+      "won": 6,
+      "state": "WIN",
+      "steps": 33,
+      "hash": "28f98085f5f37b508a2a657c8d321b082156eedb58ffa0ce8f99472dfd2fa98b"
+    },
+    {
+      "code": "REWI",
+      "variant": "reflect",
+      "seed": 3155437448,
+      "won": 6,
+      "state": "WIN",
+      "steps": 32,
+      "hash": "80ea630fd5708fab9e5329ce8f90b09033d67e716cea8f3677adbd45891214b3"
+    },
+    {
+      "code": "ONDE",
+      "variant": "reflect",
+      "seed": 75843770,
+      "won": 6,
+      "state": "WIN",
+      "steps": 27,
+      "hash": "c89c31126b15098ccb50a50aa4db0110b0320c6354a768b57319229afd51da23"
+    },
+    {
+      "code": "DAME",
+      "variant": "reflect",
+      "seed": 1394465362,
+      "won": 6,
+      "state": "WIN",
+      "steps": 59,
+      "hash": "0b13143709bf145eaa84a726598958c83e00f4716fdc6839b13ae106e3e8c908"
+    },
+    {
+      "code": "LP85",
+      "variant": "unseen",
+      "seed": 3408610055,
+      "won": 8,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "aaba62f274c97ea6e7cf34cb8be585af9528a34d703c9f3877bfc01f91fc215e"
+    },
+    {
+      "code": "CONN",
+      "variant": "unseen",
+      "seed": 3739082153,
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "7c5048a1380f63d769e94c119c6db6448847e19d0391dcb2884f5dda166c3292"
+    },
+    {
+      "code": "PORT",
+      "variant": "unseen",
+      "seed": 4052522342,
+      "won": 6,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "6f459cea6b3a33dee1c0ce74b3d79c835b7e7f8f43f9d4b6c68991137520bb68"
+    },
+    {
+      "code": "FITE",
+      "variant": "unseen",
+      "seed": 3596606237,
+      "won": 6,
+      "state": "WIN",
+      "steps": 69,
+      "hash": "eac84b3f4d8f96f2e28cd686933ead8ecc5860b9da76c422b06d440758b9076f"
+    },
+    {
+      "code": "TICT",
+      "variant": "unseen",
+      "seed": 511071056,
+      "won": 6,
+      "state": "WIN",
+      "steps": 54,
+      "hash": "66e0f119979f777a5c06d3a7751222afe61a5f711203cff87b8b8865c6a6c2ff"
+    },
+    {
+      "code": "SERI",
+      "variant": "unseen",
+      "seed": 2644639447,
+      "won": 6,
+      "state": "WIN",
+      "steps": 24,
+      "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad"
+    },
+    {
+      "code": "ISOS",
+      "variant": "unseen",
+      "seed": 1965286948,
+      "won": 6,
+      "state": "WIN",
+      "steps": 33,
+      "hash": "06f6ff5f1e230f4f055ee1a3bc23f4cd7d0c202d3576352051921192317f1720"
+    },
+    {
+      "code": "REWI",
+      "variant": "unseen",
+      "seed": 3988433216,
+      "won": 6,
+      "state": "WIN",
+      "steps": 31,
+      "hash": "d6a13c9acdf64cb4509cae2e2e3a66ed9a44d0e6563b1b3ffceb62e3cd7c8975"
+    },
+    {
+      "code": "ONDE",
+      "variant": "unseen",
+      "seed": 2061152711,
+      "won": 6,
+      "state": "WIN",
+      "steps": 23,
+      "hash": "3b38d6515d3bc3481ef2b606bd547e1332f2740ad51c2a79e5dfc955e6922081"
+    },
+    {
+      "code": "DAME",
+      "variant": "unseen",
+      "seed": 1526387087,
+      "won": 6,
+      "state": "WIN",
+      "steps": 59,
+      "hash": "98145ace6f5224614616d62b3c54a07bc8fe1efdebac2a56b92e60ba4e9b0571"
+    },
+    {
+      "code": "LP85",
+      "variant": "probe",
+      "seed": 3418032700,
+      "won": 8,
+      "state": "WIN",
+      "steps": 161,
+      "hash": "6ec1fce5c68d4782857fee81c9ddfb2c578adf262e5593ea9959564fde4091b0"
+    },
+    {
+      "code": "CONN",
+      "variant": "probe",
+      "seed": 498012384,
+      "won": 6,
+      "state": "WIN",
+      "steps": 51,
+      "hash": "36534183a1b2ee20bbe767e2c6cf74156fbad3d610bd8c8b32126c9ef4108ce7"
+    },
+    {
+      "code": "PORT",
+      "variant": "probe",
+      "seed": 1984889219,
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "steps": 82,
+      "hash": "7d079c95542aebf5161fcdbac2dcda3d5f4ba445a62f751bf3d856899ef21303"
+    },
+    {
+      "code": "FITE",
+      "variant": "probe",
+      "seed": 197001502,
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 41,
+      "hash": "93997be217a3f09dccd48c653171831e459949b4bd77cc2df7b8393abf063b7c"
+    },
+    {
+      "code": "TICT",
+      "variant": "probe",
+      "seed": 1787216020,
+      "won": 5,
+      "state": "NOT_FINISHED",
+      "steps": 113,
+      "hash": "f740bb5162ab295e07d6294ef89ba60d62520a9f3714e846faa456cf74028027"
+    },
+    {
+      "code": "ISOS",
+      "variant": "probe",
+      "seed": 3781668564,
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 12,
+      "hash": "296a90fde18989980e6ba8609545afc4d70408d79e0f59bf4f54d5da1befb8df"
+    },
+    {
+      "code": "ONDE",
+      "variant": "probe",
+      "seed": 75843770,
+      "won": 6,
+      "state": "WIN",
+      "steps": 23,
+      "hash": "b79e0aa23358bb6e2e5bf92ac4c6e3a856192f7767ce655f8148673ffbdd0129"
+    },
+    {
+      "code": "DAME",
+      "variant": "probe",
+      "seed": 1394465362,
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 32,
+      "hash": "b803389e664524b3523196b24bbd9058cd88ad72c49b32e4e6babf77f0aee5d9"
+    },
+    {
+      "code": "LP85",
+      "variant": "joint",
+      "seed": 3334547568,
+      "won": 8,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "6594711a7bdfbfc3ccfa379df93518d298bb58498815f1b435409650d83c1a41"
+    },
+    {
+      "code": "CONN",
+      "variant": "joint",
+      "seed": 3778861946,
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "8184eb9b4322e4c6892d3410922f17ebdfd49f323f3f6afc354b19b73ae0bfa6"
+    },
+    {
+      "code": "PORT",
+      "variant": "joint",
+      "seed": 1233659331,
+      "won": 6,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "09f4a7aedd00329f78d3db83371f010b64c8736ed673de0b09e8c37dc9e68794"
+    },
+    {
+      "code": "FITE",
+      "variant": "joint",
+      "seed": 3642929449,
+      "won": 6,
+      "state": "WIN",
+      "steps": 67,
+      "hash": "d4d4e7699fe9d5b9ee5ef31f1ead693ba94f63b0db7512423fb26c1317c8660d"
+    },
+    {
+      "code": "TICT",
+      "variant": "joint",
+      "seed": 2407225288,
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "bc17d91f8937dbb5c8f3cf61c60bf9bdcb2eaf4cf367f004729b292a191c9514"
+    },
+    {
+      "code": "SERI",
+      "variant": "joint",
+      "seed": 3497333097,
+      "won": 6,
+      "state": "WIN",
+      "steps": 24,
+      "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad"
+    },
+    {
+      "code": "ISOS",
+      "variant": "joint",
+      "seed": 3464679946,
+      "won": 6,
+      "state": "WIN",
+      "steps": 33,
+      "hash": "28f98085f5f37b508a2a657c8d321b082156eedb58ffa0ce8f99472dfd2fa98b"
+    },
+    {
+      "code": "REWI",
+      "variant": "joint",
+      "seed": 2415253660,
+      "won": 6,
+      "state": "WIN",
+      "steps": 32,
+      "hash": "80ea630fd5708fab9e5329ce8f90b09033d67e716cea8f3677adbd45891214b3"
+    },
+    {
+      "code": "ONDE",
+      "variant": "joint",
+      "seed": 1849144231,
+      "won": 6,
+      "state": "WIN",
+      "steps": 27,
+      "hash": "c89c31126b15098ccb50a50aa4db0110b0320c6354a768b57319229afd51da23"
+    },
+    {
+      "code": "DAME",
+      "variant": "joint",
+      "seed": 3740927482,
+      "won": 6,
+      "state": "WIN",
+      "steps": 59,
+      "hash": "0b13143709bf145eaa84a726598958c83e00f4716fdc6839b13ae106e3e8c908"
+    }
+  ]
+}

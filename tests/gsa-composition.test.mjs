@@ -271,3 +271,47 @@ test('The predicted and dispatched directions agree in a reflected reference fra
     assert.equal(physicalDirection(i, true), [0, 1, 2, 4, 3][i]);
   }
 });
+
+// Forward enumeration is an independent, deliberately small referee. It
+// never runs in a pilot. Targets leave arbitrary subsets of cells unspecified.
+test('Backward paths agree with forward execution on all partial binary goals of four slots', () => {
+  const operators = [
+    { id: 0, law: [[1, 2, 3, 0]] },
+    { id: 1, law: [[1, 0, 2, 3]] },
+  ];
+  const step = ([a, b, c, d], move) => (move === 0 ? [b, c, d, a] : [b, a, c, d]);
+  const digits = (v, base) => Array.from({ length: 4 }, (_, i) => Math.floor(v / base ** i) % base);
+  const limit = 5;
+  let count = 0,
+    solved = 0,
+    longest = 0;
+  for (let mask = 0; mask < 16; mask++) {
+    const initial = digits(mask, 2);
+    let layer = [initial];
+    const futures = [layer];
+    for (let i = 1; i <= limit; i++) {
+      layer = layer.flatMap((s) => [step(s, 0), step(s, 1)]);
+      futures.push(layer);
+    }
+    for (let spec = 1; spec < 81; spec++) {
+      const requirements = digits(spec, 3);
+      const meets = (v) => requirements.every((r, i) => r === 0 || v[i] === r - 1);
+      const target = new Map(requirements.flatMap((r, i) => (r ? [[i, r - 1]] : [])));
+      const first = futures.findIndex((rows) => rows.some(meets));
+      const result = pullback(initial, target, operators, limit);
+      count++;
+      if (first < 0) {
+        assert.equal(result.path, undefined);
+        continue;
+      }
+      solved++;
+      longest = Math.max(longest, first);
+      assert.equal(result.cost, first);
+      assert.equal(result.path.length, first);
+      assert.ok(meets(result.path.reduce((v, a) => step(v, a.id), initial)));
+      if (first > 0) assert.equal(pullback(initial, target, operators, first - 1).path, undefined);
+    }
+  }
+  assert.equal(count, 1280);
+  assert.ok(solved > 0 && solved < count && longest >= 3);
+});

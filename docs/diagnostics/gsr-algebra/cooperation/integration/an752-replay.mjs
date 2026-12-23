@@ -22,7 +22,7 @@ const seedFor = (code) =>
       .slice(0, 8),
     16,
   );
-export async function replay(g, seed = seedFor(g.code)) {
+export async function replay(g, seed = seedFor(g.code), onTransition) {
   const cfg = panel.find((v) => v.code === g.code);
   assert.equal(g.levels, cfg.levels);
   assert.equal(hash(g.controls), g.hash);
@@ -46,6 +46,7 @@ export async function replay(g, seed = seedFor(g.code)) {
       assert.ok(
         b.levelsCompleted === before.levelsCompleted || b.levelsCompleted === before.levelsCompleted + 1,
       );
+      if (onTransition) await onTransition(before, b, i);
       if (b.levelsCompleted > before.levelsCompleted) reached.push(i + 1);
     }
     assert.equal(b.state, g.state);

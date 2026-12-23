@@ -1,0 +1,58 @@
+{
+  "campaign": "AN753-repeat",
+  "source": "c105e4e08f21ea0b18583a9daf291c0de76c437d",
+  "reports": [
+    {
+      "code": "PORT",
+      "source": [
+        {
+          "level": 1,
+          "step": 5,
+          "flags": 2,
+          "after": "a6abe5141624c34d95c668f24607753e6ebb94adbf8227e019a9eb1cbe3bf871"
+        },
+        {
+          "level": 1,
+          "step": 8,
+          "flags": 2,
+          "after": "64ebcc8ceb65eba9d73f163172c830546674784a150eaea6b176e097f654c391"
+        }
+      ],
+      "distinctExits": 2,
+      "applications": 94,
+      "contacts": [
+        {
+          "level": 4,
+          "approach": [
+            61,
+            62,
+            63,
+            64
+          ],
+          "step": 65,
+          "viaPassage": true,
+          "flags": 2,
+          "beforePairs": 2,
+          "afterPairs": 2,
+          "changed": true,
+          "after": "cd4c4bde3d5057dc885eace6b3cce69356bf8aa04a72f0a2c39ff91d519b1524"
+        },
+        {
+          "level": 6,
+          "approach": [
+            95,
+            96,
+            97
+          ],
+          "step": 98,
+          "viaPassage": true,
+          "flags": 2,
+          "beforePairs": 2,
+          "afterPairs": 4,
+          "changed": true,
+          "after": "0580ed50e3d3a75fa03f83a0228fb186c3afb2e87fde6cb93fe796c6006f6d9b"
+        }
+      ]
+    }
+  ]
+}
