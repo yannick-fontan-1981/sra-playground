@@ -9,21 +9,22 @@ import assert from 'node:assert/strict';
 const shard = Number(process.argv.find((a) => a.startsWith('--part='))?.slice(7));
 assert.ok([0, 1, 2].includes(shard));
 const repeat = process.argv.includes('--replicate');
-const sources = unpack('AN633'),
+const localOnly = process.argv.includes('--cycle-only');
+const sources = localOnly ? [] : unpack('AN633'),
   data = [];
 for (const [idx, { code, fold, split }] of games.entries()) {
   if (idx % 3 !== shard) continue;
   const s = await world(code, repeat ? 'AN623/v1/' : undefined),
     agent = new ColdPolicy(s.commands);
-  const rules = phaseRules(sources, fold),
+  const rules = localOnly ? null : phaseRules(sources, fold),
     tests = [];
   for (let t = 0; t < 2 && !tests.at(-1)?.pass; t++) tests.push(await s.trial(agent));
   const plan = binding(rules, s.commands, tests),
     repair = repairFailure(tests);
-  if (plan) assert.notEqual(plan.rule.fold, fold);
+  if (plan?.rule) assert.notEqual(plan.rule.fold, fold);
   const branches = {};
   let local;
-  for (const arm of ['local', 'immediate', 'count', 'shift', 'phase']) {
+  for (const arm of localOnly ? ['local', 'cycle'] : ['local', 'immediate', 'count', 'shift', 'phase']) {
     if (tests.at(-1)?.pass) {
       branches[arm] = tests;
       continue;
@@ -38,7 +39,7 @@ for (const [idx, { code, fold, split }] of games.entries()) {
   }
   data.push({ code, fold, split, plan, branches });
 }
-const id = (repeat ? 'AN635-' : 'AN634-') + shard;
+const id = (localOnly ? (repeat ? 'AN636-alt-' : 'AN636-local-') : repeat ? 'AN635-' : 'AN634-') + shard;
 publish(id + '.json', { digest: store(id, data), games: data.length });
 console.log(
   id,

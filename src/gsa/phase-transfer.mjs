@@ -48,9 +48,10 @@ export function binding(rules, commands, runs) {
     if (!a.effect?.n || a.after === root) continue;
     for (const [j, b] of events.entries()) {
       if (b.state !== a.after || !silent.has(b.i) || !b.effect?.n) continue;
-      for (const r of rules) {
-        if (r.primer !== type(commands[a.i].id) || r.receiver !== type(commands[b.i].id)) continue;
-        if (!agrees(r.trigger, a.effect) || !agrees(r.awake, b.effect)) continue;
+      // null is the source-free ablation. An empty library must abstain.
+      for (const r of rules ?? [null]) {
+        if (r && (r.primer !== type(commands[a.i].id) || r.receiver !== type(commands[b.i].id))) continue;
+        if (r && (!agrees(r.trigger, a.effect) || !agrees(r.awake, b.effect))) continue;
         proposals.push({ a: a.i, b: b.i, anchor: a.after, rule: r, strength: b.effect.n, recency: j });
       }
     }
@@ -73,7 +74,7 @@ export function phaseStep(plan, events, arm, limit = 8) {
   }
   if (period < 2 || seen.some((x, j) => x !== seen[j % period])) return null;
   // Phase is the fractional position in a completed round.
-  const phase = Math.round((rule.phase * period) / rule.period) % period;
+  const phase = rule ? Math.round((rule.phase * period) / rule.period) % period : 0;
   const target = arm === 'shift' ? (phase + 1) % period : phase;
   const delay = (target - (n % period) + period) % period;
   if (n + delay + 1 > limit) return null;
