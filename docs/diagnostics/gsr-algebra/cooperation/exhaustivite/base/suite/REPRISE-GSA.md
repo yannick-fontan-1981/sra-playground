@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN613–624](../../../integration/AN624-RAPPORT.md)** · 10 premiers niveaux sur 137 à froid. Correction locale utile sur COMB, aucun gain propre au transfert vérifié. [Reprise AN625](../../../integration/AN624-RAPPORT.md#reprise).
+**[Bilan AN625–636](../../../integration/AN636-RAPPORT.md)** · 11 premiers niveaux sur 137 à froid. ELAS gagné aussi par le cycle local. L'analogie change 2 parcours contre 23. [Reprise AN637](../../../integration/AN636-RAPPORT.md#reprise).
+
+**[Bilan AN613–624](../../../integration/AN624-RAPPORT.md)** · 10 premiers niveaux sur 137 à froid. Correction locale utile sur COMB, aucun gain propre au transfert vérifié.
 
 **[Bilan AN601–612](../../../integration/AN612-RAPPORT.md)** · 32 départs réussis sur 34 après apprentissage local. Contrôleur prudent à 12 puis 11 premiers niveaux sur 137.
 
