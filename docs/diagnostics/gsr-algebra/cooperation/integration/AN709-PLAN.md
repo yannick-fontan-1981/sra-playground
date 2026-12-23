@@ -1,0 +1,10 @@
+# AN709 · Découvrir ce qui rapproche du but
+
+Référence AN708 et branche e8f110d9. Aucun pilotage par identité, par coordonnées importées ou par réussite future. L’identité sert aux séparations et aux contrôles. Le pilote livré et les jeux restent inchangés.
+
+1. AN710–712. Reprendre les interventions AN698, opposer réussite, préparation et échec. Inventer des descriptions conjonctives et comparer des règles concurrentes en excluant un groupe à la fois. Mesurer les faux positifs ET les réussites manquées. Une condition qualifiée reste réfutable.
+2. AN713–715. Extraire des démonstrations AN687 des transitions de rôles qui approchent le dernier geste. Après observation de la réponse, arbitrer entre l'hypothèse étrangère et la recherche locale. Distinguer le score d'exploration du verdict sur le but.
+3. AN716–718. Deux séries de 137 premiers niveaux. Rejouer nativement les essais communs. Garder le budget de trois essais de huit gestes. Traiter séparément les 19 échecs d'origine avec le plafond AN706 de 256 gestes supplémentaires. Les deux passages GMAP et SMLP sont des contrôles de conservation. Comparer au transfert AN706, à une variante locale et à des leçons perturbées avec les mêmes possibilités. Aucune fusion de meilleurs parcours.
+4. AN719–720. Rejouer chaque passage. Une deuxième attribution exige un autre jeu et une autre source nécessaire que GMAP et AS66, un gain absent des témoins et de l'historique, un geste décisif, un retrait par groupe et une réplication. Distinguer une même grille de deux départs indépendants. Toute expérience additionnelle sera étiquetée exploratoire.
+
+Suite immédiate. Audit architectural et scientifique, puis premier apprentissage de méthodes à partir de traces de SIC. Aucun exemple réservé du même groupe dans la bibliothèque de décision. Mesurer à part des micro-univers générés après gel de l'apprenant et les jeux historiques déjà examinés.
