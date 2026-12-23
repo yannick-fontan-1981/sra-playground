@@ -1,3 +1,4 @@
+import { VisualAxes } from './visual-axes.mjs';
 import { DisplacementLab } from './displacement-lab.mjs';
 import { SplitLab } from './split-lab.mjs';
 import { JointLab } from './joint-lab.mjs';
@@ -92,6 +93,7 @@ type Extension = {
 };
 export class Autonomous {
   private inquiryLab = new Inquiry();
+  private axes = new VisualAxes();
   private resources = new ResourceLab();
   private schedule = new ScheduleLab();
   private assignments = new AssignmentLab();
@@ -154,6 +156,7 @@ export class Autonomous {
   boundary() {
     this.landings.boundary();
     this.semantic.boundary();
+    this.axes.boundary();
     this.resources.boundary();
     this.schedule.boundary();
     this.assignments.boundary();
@@ -221,17 +224,18 @@ export class Autonomous {
       if (!Number.isSafeInteger(p.cost) || !Number.isFinite(p.support)) throw Error('Invalid forecast');
       choices.push(p);
     };
+    const oriented = this.axes.proposer(b);
     offer(this.semantic.propose(b));
-    offer(this.strategy.propose(b));
+    offer(oriented(this.strategy));
     offer(this.competition.propose(b));
     offer(this.contact.propose(b, choices.length > 0));
-    offer(this.resources.propose(b));
-    offer(this.schedule.propose(b));
-    offer(this.assignments.propose(b));
-    offer(this.grasp.propose(b));
-    offer(this.passage.propose(b));
-    offer(this.joint.propose(b));
-    offer(this.split.propose(b));
+    offer(oriented(this.resources));
+    offer(oriented(this.schedule));
+    offer(oriented(this.assignments));
+    offer(oriented(this.grasp));
+    offer(oriented(this.passage));
+    offer(oriented(this.joint));
+    offer(oriented(this.split, true));
     offer(this.displacement.propose(b));
     offer(this.relations.propose(b));
     if (b.o.available_action_refs.includes('ACTION6')) {

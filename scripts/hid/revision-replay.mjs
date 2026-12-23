@@ -1,7 +1,7 @@
 // Post-campaign only. Play the issued commands against the native
 // dispatcher. No solver is imported and no game state enters its process.
 import { dispatcher } from './native.mjs';
-import { project } from './strategy-views.mjs';
+import { project, projections } from './strategy-views.mjs';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -26,7 +26,7 @@ const grid = (b) => {
   return s;
 };
 mkdirSync(out, { recursive: true });
-const modes = ['palette', 'mirror', 'transpose'];
+const modes = projections;
 if (arm === 'pack') {
   const panel = JSON.parse(readFileSync('docs/hid/HID-12/results.json')).games;
   const records = panel.map(({ code }) => {

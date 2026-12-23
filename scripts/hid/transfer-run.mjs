@@ -95,7 +95,10 @@ async function decide() {
     const {JointLab}=await import('../../src/gsa/joint-lab.mjs');
     const {SplitLab}=await import('../../src/gsa/split-lab.mjs');
     const {DisplacementLab}=await import('../../src/gsa/displacement-lab.mjs');
+    const {VisualAxes}=await import('../../src/gsa/visual-axes.mjs');
     const mode=process.env.REVISION_CONTROL;
+    if(mode==='off')VisualAxes.prototype.disabled=true;
+    if(mode==='fresh')VisualAxes.prototype.fresh=true;
     for(const Model of [ContactLab,DisplacementLab,SplitLab,JointLab,PassageLab,GraspLab,AssignmentLab,ScheduleLab,ResourceLab]){
       if(mode==='off')Model.prototype.propose=()=>undefined;
       else if(mode==='fresh')Model.prototype.fresh=true;
@@ -377,7 +380,9 @@ async function batch(key,out) {
     const budgets=deliveryBudgets(g.code,g.levels).map(b=>b.actions);
     assert(Number.isInteger(folds[g.code]));
     const r=await run(g,folds[g.code],budgets);
-    const receipt={source,arm,modelDigest,runner:process.env.GITHUB_SHA,batch:key,node:process.version,...r};
+    const projection=process.env.HID_VIEW;
+    const receipt={source,arm,modelDigest,...(projection?{projection,
+        variant:process.env.REVISION_CONTROL==='off'?'base':'full'}:{}),runner:process.env.GITHUB_SHA,batch:key,node:process.version,...r};
     writeFileSync(out+'/'+g.code+'.json',JSON.stringify({receipt,sha256:hash(receipt)}));
     console.log(g.code,r.summary.levels,r.summary.actions,r.summary.reason,r.events.length);
   }

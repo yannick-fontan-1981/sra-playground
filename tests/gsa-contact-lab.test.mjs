@@ -151,3 +151,32 @@ test('A carried effect needs a confirmed discriminating transition and a level c
   assert.equal(lab.learned.law, 'push');
   assert.equal(lab.witnessed, undefined);
 });
+
+test('An occupied marker and a closed destination can have any orientation', () => {
+  const { rows, put } = room();
+  const floor = 3,
+    box = 13,
+    hole = 5,
+    switchInk = 7,
+    exit = 11;
+  put([6, 2], [exit, switchInk, exit, switchInk, 0, switchInk, exit, hole, exit]);
+  put([4, 2], [floor, hole, floor, hole, switchInk, hole, floor, hole, floor]);
+  put([2, 4], [switchInk, box, exit, box, hole, box, exit, box, exit]);
+  for (let n = 0; n < 8; n++) {
+    let r = rows.map((row) => (n & 1 ? row.slice().reverse() : row.slice()));
+    if (n & 2) r.reverse();
+    if (n & 4) r = r[0].map((_, x) => r.map((row) => row[x]));
+    const ms = scenes(r);
+    assert.equal(ms.length, 1);
+    const [m] = ms;
+    assert.equal(m.boxes.length, 2);
+    const occupied = m.markers.filter((v) => v.occupied);
+    assert.equal(occupied.length, 1);
+    assert.equal(occupied[0].id, switchInk);
+    assert.equal(occupied[0].tone, exit);
+    assert.equal(m.circuits.length, 1);
+    assert.equal(m.circuits[0].marks.length, 2);
+    assert.equal(m.circuits[0].mouths[0], m.goal);
+    assert.equal(m.circuits[0].open, false);
+  }
+});

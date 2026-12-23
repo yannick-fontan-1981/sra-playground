@@ -14,6 +14,14 @@ const byPos = (m, p, r) => {
 };
 const rim = [1, 3, 5, 7],
   angles = [0, 2, 6, 8];
+// A single inset may lie on any corner or side of the glyph. Use its
+// relation to the other three samples, independent of the viewing axes.
+function notch(a, indices) {
+  const common = indices.map((i) => a[i]).find((ink) => indices.filter((i) => a[i] === ink).length === 3);
+  if (common == null) return;
+  const at = indices.find((i) => a[i] !== common);
+  return { common, at, other: a[at] };
+}
 // Detect a common cell pitch by consensus between the character, the
 // floor visible inside the exit, and the field of repeated solid cells.
 function fields(rows) {
@@ -45,13 +53,17 @@ function fields(rows) {
       const a = actors[0],
         goals = rings.filter((t) => plain.get(t.mid) >= 4 && t.mid !== rows[0][0]);
       if (!goals.length) {
-        const locked = all.filter(
-          (t) =>
+        const locked = all.filter((t) => {
+          const side = notch(t.a, rim);
+          return (
             t.mid !== t.tone &&
-            rim.filter((i) => t.a[i] === t.a[7]).length === 3 &&
-            t.a[7] !== t.tone &&
-            all.some((q) => q.mid === t.a[7] && q.tone === a.tone && rim.every((i) => q.a[i] === t.a[1])),
-        );
+            side &&
+            side.common !== t.tone &&
+            all.some(
+              (q) => q.mid === side.common && q.tone === a.tone && rim.every((i) => q.a[i] === side.other),
+            )
+          );
+        });
         if (locked.length === 1) goals.push({ p: locked[0].p, mid: a.tone });
       }
       if (goals.length !== 1) continue;
@@ -123,14 +135,9 @@ function enriched(m, rows) {
         )
           m.mirrors.set(p, i === 0 ? 1 : -1);
       }
-      if (
-        a[0] !== a[2] &&
-        a[2] === a[6] &&
-        a[2] === a[8] &&
-        rim.every((i) => a[i] === a[1]) &&
-        a[4] !== a[1]
-      ) {
-        markers.push({ p, id: a[0], tone: a[2], occupied: true });
+      const corner = notch(a, angles);
+      if (corner && rim.every((i) => a[i] === a[1]) && a[4] !== a[1]) {
+        markers.push({ p, id: corner.other, tone: corner.common, occupied: true });
         m.boxes.push(p);
         m.walk.add(p);
       }
@@ -143,12 +150,10 @@ function enriched(m, rows) {
         a[4] !== a[0] &&
         (a[1] === a[7] || a[3] === a[5])
       ) {
-        const id = rim
-          .map((k) => a[k])
-          .find((c) => c !== a[0] && c !== a[4] && rim.filter((k) => a[k] === c).length === 3);
-        if (id == null) continue;
-        const u = [1, 7, 3, 5].findIndex((k) => a[k] === id && a[8 - k] !== id);
-        shutters.push({ p, id, tone: a[0], open: a[8 - [1, 7, 3, 5][u]] === m.floor, k: m.delta[u] });
+        const side = notch(a, rim);
+        if (!side || side.common === a[0] || side.common === a[4]) continue;
+        const u = [1, 7, 3, 5].indexOf(8 - side.at);
+        shutters.push({ p, id: side.common, tone: a[0], open: side.other === m.floor, k: m.delta[u] });
       }
     }
   const circuits = [];
