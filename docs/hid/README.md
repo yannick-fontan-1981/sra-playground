@@ -1,5 +1,7 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
+[Contrôle du mobile · Prévisions et effets de la sélection dans les jeux SS](HID-mobile.md)
+
 [Principes indépendants · Les sept premiers jeux puis le catalogue entier](HID-principles.md)
 
 [Effet de la mémoire entre niveaux · Comparaison des trois variantes sur 137 jeux](HID-impact.md)
