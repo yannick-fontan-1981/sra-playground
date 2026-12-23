@@ -1,0 +1,93 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HID-09 · L’ordre des gestes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#163039;font:16px/1.45 system-ui}main{margin:24px auto;width:min(95%,1180px)}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:15px 0;border-block:1px solid;letter-spacing:1.5px;font:600 14px monospace}h1,h2{font:normal clamp(28px,4vw,48px)/1.1 Georgia;letter-spacing:-1px;margin:.8em 0 .35em}h2{font-size:29px}p{max-width:84ch}strong,b{color:#036555}small{display:block;color:#49636b}button,input,select{border:1px solid #91a29d;background:white;color:#14313b;font:inherit;padding:7px 10px;border-radius:5px}button{cursor:pointer}button:hover,button:focus-visible{background:#144846;color:white}#step{width:80px}input[type=range]{flex:1;accent-color:#00715f;min-width:100px}
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+figure{margin:0}figcaption{margin-bottom:5px;font-size:14px;font-weight:600}canvas{width:100%;image-rendering:pixelated;display:block;border-radius:4px}
+.table{overflow:auto;max-height:450px}table{border-collapse:collapse;width:100%;background:white;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #ccd7d3;padding:7px 10px;text-align:right}tr>*:first-child{text-align:left}th{position:sticky;top:0;background:#214b50;color:white;font-weight:500}tr.active,tbody tr:hover{background:#e4efe7}td button{padding:2px 9px}#take{padding:14px 18px;background:#e1eee8;border-left:4px solid #006a5b}#take p{margin:.2em 0}#info{font-variant-numeric:tabular-nums;margin:10px 0}section{padding:12px 0 22px;border-bottom:1px solid #a9b6b3}.num{color:#aa412a}footer{padding:22px 0}#pick{font-size:14px} @media(max-width:550px){#strip{grid-template-columns:repeat(2,minmax(120px,1fr))}body{font-size:15px}}
+</style>
+<main><header><span>SRA PLAYGROUND　/　HID-09</span><span>137 JEUX　·　923 NIVEAUX</span></header>
+<h1>Quand l’ordre des gestes compte</h1>
+<p id="headline"></p>
+<section id="demo"><nav><select id="code" aria-label="Jeu"></select><select id="level" aria-label="Niveau"></select><button id="prev" aria-label="Précédent">←</button><input id="step" type="number" min="1" aria-label="Geste"><span id="total"></span><button id="next" aria-label="Suivant">→</button><input type="range" id="range" min="1" aria-label="Défilement"><button id="last">Dernière paire testée</button></nav>
+<div id="info"></div><small id="ahead"></small><div id="strip"></div><div id="take"></div>
+<p><small>Les grilles viennent de la phase d’enseignement. Une victoire peut afficher directement le niveau suivant. Les clics sont repérés en coordonnées de 0 à 63. Sur la grille de départ, le vert situe le clic A et le rose le clic alternatif.</small></p>
+<details open><summary>Hypothèses avant le retour du moteur</summary><p><small>La première fois, l’enseignant teste l’effet positif. Il révise ensuite ses prévisions avec les observations du même contexte. Les tests censurés évitent d’interpréter les changements de niveau comme des déplacements.</small></p>
+<div class="table"><table><thead><tr><th>Effet recherché</th><th>Alternative</th><th>Prévu</th><th>Observé</th><th>Indices</th></tr></thead><tbody id="laws"></tbody></table></div></details></section>
+<section><h2>Le pilote seul, depuis le niveau 1</h2><div class="table"><table><thead><tr><th>Vague</th><th>Jeux appris</th><th>Niveaux</th><th>Jeux finis</th><th>Gain cumulé</th><th>Perdus</th><th>Gain hors lot appris</th></tr></thead><tbody id="waves"></tbody></table></div>
+<p><small>Le contrôle exclut la collection évaluée des exemples HID-09. Les mécanismes conçus et le socle HID-08 restent communs. Les niveaux non atteints comptent pour zéro.</small></p>
+<nav><input id="search" placeholder="Chercher un jeu" aria-label="Chercher"><select id="filter" aria-label="Filtre"><option value="all">Tous</option><option value="gain">Gains de niveaux</option><option value="loss">Pertes de niveaux</option><option value="still">Aucun niveau gagné</option></select><span id="count"></span></nav>
+<div class="table"><table><thead><tr><th>Jeu</th><th>Vague</th><th>Avant</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Exclusion</th><th>Max.</th><th>Gestes étudiés</th></tr></thead><tbody id="games"></tbody></table></div></section>
+<footer>HID-09　/　379fff50　·　Comparaisons locales et campagnes anonymes　·　Lecture hors ligne</footer></main>
+<script>
+const $=id=>document.getElementById(id),data=__RESULTS__,files=__FILES__;
+const palette=['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC','#F93C31','#1E93FF','#88D8F1','#FFDC00','#FF851B','#921231','#4FCC30','#A356D6'];
+const table=(...values)=>'<tr>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const reports=data.summary.reports;
+$('headline').innerHTML='<b>'+reports[5].all.won+' niveaux réussis sur 923</b> contre '+reports[0].all.won+' au départ. Explorez les 41 192 gestes d’enseignement en comparant les réponses réelles du jeu, puis consultez les scores autonomes plus bas.';
+$('waves').innerHTML=reports.map(({name,all,trained,transfer})=>table(({base:'Référence',cross:'Collection exclue'})[name]||name, name==='cross'?'variable':trained.count,all.won,all.complete,'+'+all.gain,all.loss,transfer.count?'+'+transfer.net+' sur '+transfer.count+' jeux':'—')).join('');
+const games=data.games.sort((a,b)=>a.code.localeCompare(b.code));
+$('code').innerHTML=games.map(g=>'<option>'+g.code+'</option>').join('');
+function catalogue(){
+ const filter=$('filter').value,query=$('search').value.toUpperCase();
+ const matches=games.filter(g=>g.code.includes(query)&&({all:true,gain:g.runs.E.won>g.runs.base.won,loss:g.runs.E.won<g.runs.base.won,still:!g.runs.E.won})[filter]);
+ $('count').textContent=matches.length+' / 137';
+ $('games').innerHTML=matches.map(g=>table('<button data-id="'+g.code+'">'+g.code+'</button>',g.wave,...reports.map(t=>g.runs[t.name].won),g.levels,Object.values(g.teaching.roles).reduce((a,b)=>a+b,0))).join('');
+}
+$('search').oninput=$('filter').onchange=catalogue;catalogue();
+$('games').onclick=e=>{if(e.target.dataset.id){select(e.target.dataset.id);$('demo').scrollIntoView()}};
+let book,selection,token=0;
+async function select(c){
+ $('code').value=c; const id=++token;
+ const bytes=Uint8Array.from(atob(files[c]),c=>c.charCodeAt(0));
+ const v=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ if(id!==token)return;
+ book=v;selection=games.find(g=>g.code===c);
+ $('level').innerHTML=v.map(t=>'<option value="'+t.level+'">Niveau '+t.level+'</option>').join('');
+ show(1)
+}
+function panel(title,g,actions=[]){
+ const f=document.createElement('figure'),canvas=document.createElement('canvas');
+ f.innerHTML='<figcaption>'+title+'</figcaption>';f.append(canvas);$('strip').append(f);
+ canvas.width=canvas.height=256;const x=canvas.getContext('2d');
+ for(let k=0;k<4096;k++){x.fillStyle=palette[parseInt(g[k],16)];x.fillRect(4*(k%64),4*(k>>6),4,4)}
+ actions.forEach(([id,u,v],i)=>{if(id===6&&u!=null){x.strokeStyle=i?'#ff6176':'#00faab';x.lineWidth=2;x.strokeRect(4*u-6,4*v-6,16,16)}})
+}
+const cmd=([id,x,y,cycle])=>cycle?'Cycle':id===6?'Clic ('+x+', '+y+')':'Action '+id;
+const loc=p=>p==null?'':' ('+p%64+', '+(p>>6)+')';
+const effects={
+ linkedChange:['Réponse locale et distante','Changement local',w=>w.near&&w.near[0]+' proches · '+w.far[0]+' éloignés'],
+ retained:['Trace conservée après B','Effacement',w=>w.keep&&w.keep[0]+' pixels'+loc(w.keep[1])],
+ pointContrast:['Effet propre au point','Points équivalents',w=>w.contrast+' pixels distincts'],
+ directed:['Translation axiale','Animation sans transport',w=>w.moves?.map(a=>loc(a[1])+' → '+loc(a[2])).join(' · ')],
+ sharedMovement:['Mouvement de plusieurs couleurs','Un seul mobile',w=>w.moves?.length+' couleurs'],
+ ordered:['Nouveaux effets après A','Écritures indépendantes',w=>w.new&&w.new[0]+' pixels'+loc(w.new[1])],
+ commandContrast:['Effet propre à la commande','Même effet',w=>w.contrast+' pixels distincts']};
+const answer={onlyAB:'Seul A puis B termine le niveau.',bothWin:'Les deux ordres terminent le niveau.',same:'Les deux ordres donnent la même grille.',different:'Les deux ordres donnent des grilles différentes.',blocked:'Le moteur ne permet plus A après B.',onlyBA:'Seul B puis A termine le niveau.'};
+function show(k){
+ if(!book)return;
+ const t=book[+$('level').value-1],n=t.steps.length,i=Math.max(0,Math.min(n-1,k-1|0));
+ for(const f of ['range','step']){$(f).max=n;$(f).value=i+1}
+ $('prev').disabled=i===0;$('next').disabled=i===n-1;$('total').textContent='/ '+n;
+ const r=t.steps[i],o=t.order.find(p=>p.i===i),g=t.grids,omit=r.test==='omit',w=r.w;
+ $('last').disabled=!t.order.length;
+ $('info').textContent='Enseignement '+(t.won?'avec réussite':'sans réussite')+' · Pilote autonome après HID-09 : '+selection.runs.E.won+' / '+selection.levels;
+ const plan=selection.runs.E.plans.find(p=>p.level===t.level);
+ $('ahead').textContent=plan?'Premier plan autonome complet à '+plan.firstSpan+' geste(s) de la réussite. '+plan.matched+' prévision(s) de trajet sur '+plan.forecasts+' reproduite(s) jusqu’au bout.':'';
+ $('strip').replaceChildren();panel('Avant',g[i],[r.action,r.alternative]);panel('A · '+cmd(r.action),g[i+1]);panel((omit?'B':'Autre')+' · '+cmd(r.alternative),t.other[i]);
+ if(omit)panel('A puis B',g[i+2]);if(o?.grid)panel('B puis A',o.grid);
+ const p=[];
+ p.push('A change '+w.delta+' pixels. Les deux gestes isolés donnent '+(w.contrast?w.contrast+' pixels différents.':'la même image.'));
+ if(w.credit)p.push(w.credit[0]?(w.credit[1]?'Chacun suffit à gagner.':'A termine le niveau, contrairement au geste alternatif.'):w.credit[1]?'L’autre geste gagne déjà ce niveau.':'A puis B termine le niveau. B seul ne le termine pas.');
+ if(o){p.push('<b>'+answer[o.outcome]+'</b>');if(o.risk!=null)p.push('Estimation hors collection du risque que l’inversion '+(o.expected==='credit'?'annule la réussite':'change la grille')+' après observation de A et B séparés : '+(o.risk*100).toFixed(1).replace('.',',')+' %.')}
+ else if(omit)p.push('L’ordre inverse reste à vérifier. Le temps écoulé peut aussi expliquer un effet.');
+ if(w.keep?.[2])p.push('La trace en'+loc(w.keep[1])+' reste visible sur '+w.keep[2]+' observations au moins.');
+ $('take').innerHTML=p.map(x=>'<p>'+x+'</p>').join('');
+ $('laws').innerHTML=Object.entries(r.proposal).map(([name,[v,,prior]])=>{
+ const [title,alt,metric]=effects[name],obs=r.signs[name];return table(title,alt,(v?'Oui':'Non')+' · '+prior+' essais',obs==null?'Censuré':(obs===v?'<b>':'<span class="num">')+(obs?'Oui':'Non')+(obs===v?'</b>':'</span>'),obs==null?'—':metric(w)||'—')}).join('')
+}
+$('level').onchange=()=>show(1);$('code').onchange=e=>select(e.target.value);
+$('step').onchange=$('range').oninput=e=>show(+e.target.value);
+$('prev').onclick=()=>show(+$('step').value-1);$('next').onclick=()=>show(+$('step').value+1);
+$('last').onclick=()=>show(1+Math.max(...book[$('level').value-1].order.map(x=>x.i)));
+select('CAVA');
+</script></html>

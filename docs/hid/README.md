@@ -1,5 +1,7 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
+[HID-09 · Distillation sémantique et causale, permutations et bilan par jeu](HID-09/README.md)
+
 [HID-08 · Distillation des 137 jeux, cinq vagues et contrôles de transfert](HID-08/README.md)
 
 [Intention et interactions · Du premier geste à la victoire prévue](HID-intentions.md)
