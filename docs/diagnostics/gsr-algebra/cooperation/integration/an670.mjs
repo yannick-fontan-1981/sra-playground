@@ -8,8 +8,8 @@ export const prior = (g) =>
   g.tests.find((t) => t.pass) ?? g.branches.analogy ?? g.branches.gate ?? g.branches.prior;
 const count = (rows, f) => rows.filter(f).length;
 const sum = (rows, f) => rows.reduce((n, r) => n + f(r), 0);
-function evaluate(alt) {
-  const rows = cat(alt ? 669 : 668),
+export function evaluate(alt, extra = false) {
+  const rows = cat(extra ? (alt ? '671-alt' : 671) : alt ? 669 : 668),
     old = cat(alt ? 657 : 656),
     ref = read('AN658.json').series[Number(alt)];
   assert.equal(hash(old), ref.digest);
@@ -92,9 +92,18 @@ function evaluate(alt) {
   ];
   const candidates = stats.joint.gained.filter(
     (c) =>
-      ![...historical, stats.compress, stats.local, stats.localReal, stats.reverse].some((s) =>
-        s.won.includes(c),
-      ),
+      ![
+        ...historical,
+        ...(extra
+          ? [
+              stats.local,
+              stats.untrained,
+              stats.edge,
+              stats.reverse,
+              ...Object.values(read('AN670.json').series[Number(alt)].stats),
+            ]
+          : [stats.compress, stats.local, stats.localReal, stats.reverse]),
+      ].some((s) => s.won.includes(c)),
   );
   return {
     digest: hash(rows),

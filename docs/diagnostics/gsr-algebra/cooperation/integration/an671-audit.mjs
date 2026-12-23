@@ -4,9 +4,10 @@ import { follow } from './an565-native.mjs';
 import { command, bank } from './an662-replay.mjs';
 import { publish } from './an316-io.mjs';
 import { hash } from './an313-receipts.mjs';
-import results, { cat, prior, physical } from './an670.mjs';
+import results, { cat, prior, physical, evaluate } from './an670.mjs';
 const alt = process.argv.includes('--replicate');
-const data = cat(alt ? 669 : 668),
+const exploratory = process.argv.includes('--paired');
+const data = cat(exploratory ? (alt ? '671-alt' : 671) : alt ? 669 : 668),
   old = cat(alt ? 657 : 656),
   wins = [],
   checks = [];
@@ -61,6 +62,10 @@ for (const [j, g] of data.entries()) {
     });
   }
 }
-const id = 'AN671-audit' + (alt ? '-alt' : '');
-publish(id + '.json', { digest: results.series[Number(alt)].digest, wins, checks });
+const id = (exploratory ? 'AN672-audit' : 'AN671-audit') + (alt ? '-alt' : '');
+publish(id + '.json', {
+  digest: exploratory ? evaluate(alt, true).digest : results.series[Number(alt)].digest,
+  wins,
+  checks,
+});
 console.log(id, wins.length, checks.length);
