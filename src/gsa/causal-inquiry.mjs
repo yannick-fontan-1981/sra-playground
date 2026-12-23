@@ -51,6 +51,7 @@ const round=n=>Math.round(n*1e5)/1e5;
 export class Inquiry {
  evidence=new Map();
  scores=new Map();
+ constructor(){this.boundary();}
  boundary(){
   this.previous='start';this.seen=new Set();this.overrides=0;this.last=undefined;
  }
