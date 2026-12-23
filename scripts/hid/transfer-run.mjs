@@ -15,6 +15,62 @@ const read=path=>JSON.parse(readFileSync(path,'utf8'));
 const file=fileURLToPath(import.meta.url);
 const batches=24;
 
+// Optional, isolated ablation on a single revision. No identifiers or scores
+// enter the observer. Inspect rejected frames only after play has stopped.
+async function impactProbe(mode) {
+  assert(['off','fresh','full'].includes(mode));
+  assert(!process.env.HID_SHADOW);
+  const {LandingPolicy,readLandingWorld}=await import('../../src/gsa/landing-policy.mjs');
+  const {landingReader}=await import('../../src/gsa/landing-reader.mjs');
+  const {geometry,projection}=landingReader();
+  const {propose,boundary}=LandingPolicy.prototype;
+  const levels=[];
+  let level;
+  globalThis.i1Level=number=>{
+    level={number,calls:0,clickable:0,offers:0,frames:[]};
+    levels.push(level);
+  };
+  if(mode==='fresh') LandingPolicy.prototype.boundary=function(){
+    boundary.call(this);
+    this.transfer=undefined;
+    this.effects.clear();
+  };
+  LandingPolicy.prototype.propose=function(board){
+    level.calls++;
+    const eligible=board.o.available_action_refs.includes('ACTION6') && board.left>0;
+    if (eligible) level.clickable++;
+    if(mode==='off') return;
+    const start=eligible && !this.started;
+    const vote=propose.call(this,board);
+    if(start){
+      level.prior=!!this.transfer;
+      level.world=!!this.world;
+      level.motifs=this.effects.size;
+    }
+    if(vote) level.offers++;
+    if(eligible && !level.world) level.frames.push(board.rows);
+    return vote;
+  };
+  return ()=>({mode,levels:levels.map(({frames,...l})=>{
+    if(!frames.length) return l;
+    // A later opportunity is a counterfactual cold read, not a decision.
+    const unique=new Map(frames.map((rows,i)=>[hash(rows),rows]));
+    const first=frames[0];
+    const hypotheses=geometry(first,1);
+    l.rejectedAt=!hypotheses.length?'displacement':!projection(first,1)?'projection':'world';
+    unique.delete(hash(first));
+    l.laterDistinct=unique.size;
+    l.laterGeometry=0;
+    l.laterWorld=0;
+    for(const rows of unique.values()){
+      if(!geometry(rows,1).length) continue;
+      l.laterGeometry++;
+      if(readLandingWorld(rows)) l.laterWorld++;
+    }
+    return l;
+  })});
+}
+
 async function decide() {
   const modules=new Set();
   registerHooks({load(url,context,next) {
@@ -29,6 +85,7 @@ async function decide() {
   const methods={},feedback={},events=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
+  const audit=process.env.HID_IMPACT && await impactProbe(process.env.HID_IMPACT);
   const shadows=[];
   let watch;
   // In shadow mode ask the exact same policy, but withhold its vote from
@@ -66,7 +123,7 @@ async function decide() {
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
-  process.send({kind:'result',summary,methods,feedback,events,shadows,
+  process.send({kind:'result',summary,methods,feedback,events,shadows,impact:audit?.(),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   process.disconnect();
 }
@@ -101,7 +158,7 @@ async function run(game,fold,budgets) {
   assert.equal(current.levelsCompleted,0);
   assert.equal(current.levelCount,game.levels);
   const opening=hash(view(current)),steps=[];
-  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
+  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
     GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
     GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   try {
