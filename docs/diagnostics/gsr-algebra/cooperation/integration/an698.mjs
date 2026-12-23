@@ -11,6 +11,9 @@ const tasks = [
   ...unpack('AN640-' + shard).flatMap((t) => t.programs.map(({ path }) => ({ idx: t.idx, level: 1, path }))),
   ...read('AN653-seeds.json').examples.filter((t) => t.idx % 3 === shard && t.points.length <= 8),
 ];
+import { relations } from '../../../../../src/gsa/relative-context.mjs';
+const enrich = process.argv.includes('--relations');
+const contrast = enrich || process.argv.includes('--contrast');
 const data = [];
 for (const { idx, level, path, points } of tasks) {
   const { code, split, fold } = games[idx];
@@ -22,8 +25,8 @@ for (const { idx, level, path, points } of tasks) {
   let calls = 0;
   const seen = new Set(),
     examples = [];
-  async function run(sequence, method, at) {
-    const key = hash(sequence.map(identity));
+  async function run(sequence, method, at, command = final) {
+    const key = hash([...sequence, command].map(identity));
     if (seen.has(key)) return;
     seen.add(key);
     let b = s.b,
@@ -41,11 +44,20 @@ for (const { idx, level, path, points } of tasks) {
       if (!comparable(s.b, b)) return;
       evidence.push(transition(grid, flatten(b.frame), c, evidence.at(-1)?.cmd));
     }
-    if (!b.availableActionIds.includes(final.id)) return;
-    const facts = describe(flatten(b.frame), b.availableActionIds, evidence)(final);
-    const end = d ? await step(d, final) : (await s.run(final)).end;
+    if (!b.availableActionIds.includes(command.id)) return;
+    const facts = describe(flatten(b.frame), b.availableActionIds, evidence)(command);
+    if (enrich) facts.relations = relations(flatten(b.frame), evidence, command);
+    const view = contrast ? hash([flatten(b.frame), b.availableActionIds]) : undefined;
+    const end = d ? await step(d, command) : (await s.run(command)).end;
     calls++;
     const pass = progress(s.b, end) && end.levelsCompleted > s.b.levelsCompleted;
+    if (contrast)
+      Object.assign(facts, {
+        view,
+        action: hash(identity(command)),
+        trace: evidence.map((t) => [t.role, t.effect]),
+        route: hash(sequence.map(identity)),
+      });
     examples.push({ method, at, pass, ...facts });
   }
   await run(prefix, 'reference', -1);
@@ -64,6 +76,8 @@ for (const { idx, level, path, points } of tasks) {
     await run(prefix.toSpliced(i, 2, prefix[i + 1], prefix[i]), 'swap', i);
     await run(prefix.toSpliced(i, 2), 'pair', i);
   }
+  if (contrast)
+    for (const [j, c] of pool.entries()) if (identity(c) !== identity(final)) await run(prefix, 'last', j, c);
   data.push({
     idx,
     level,
@@ -75,7 +89,7 @@ for (const { idx, level, path, points } of tasks) {
     examples,
   });
 }
-const id = 'AN698-' + shard;
+const id = (enrich ? 'AN725-' : contrast ? 'AN717-' : 'AN698-') + shard;
 publish(id + '.json', { digest: store(id, data), programs: data.length });
 console.log(
   id,
