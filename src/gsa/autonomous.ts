@@ -1,3 +1,4 @@
+import { ContactLab } from './contact-lab.mjs';
 import { Competition } from './role-competition.mjs';
 import { Strategy } from './strategy.mjs';
 import { Inquiry } from './causal-inquiry.mjs';
@@ -83,6 +84,7 @@ type Extension = {
 };
 export class Autonomous {
   private inquiryLab = new Inquiry();
+  private contact = new ContactLab();
   private competition = new Competition();
   private strategy = new Strategy();
   private relations = new RelationSearch(this.strategy.detours);
@@ -136,6 +138,7 @@ export class Autonomous {
   boundary() {
     this.landings.boundary();
     this.semantic.boundary();
+    this.contact.boundary();
     this.competition.boundary();
     this.strategy.boundary();
     this.relations.boundary();
@@ -197,6 +200,7 @@ export class Autonomous {
     offer(this.semantic.propose(b));
     offer(this.strategy.propose(b));
     offer(this.competition.propose(b));
+    offer(this.contact.propose(b, choices.length > 0));
     offer(this.relations.propose(b));
     if (b.o.available_action_refs.includes('ACTION6')) {
       offer(this.conditional(b));
@@ -277,6 +281,7 @@ export class Autonomous {
     if (pending.landing) return this.landings.feedback(next.rows, win);
     this.extension?.feedback(board, p, next, win);
     if (win) {
+      if (p.rule === 'contact-revision') this.contact.credit();
       if (p.rule.startsWith('compete-')) this.competition.credit();
       this.winners.set(p.rule, 1 + (this.winners.get(p.rule) ?? 0));
       return 'credit';
