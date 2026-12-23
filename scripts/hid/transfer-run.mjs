@@ -18,7 +18,7 @@ const batches=24;
 // Optional, isolated ablation on a single revision. No identifiers or scores
 // enter the observer. Inspect rejected frames only after play has stopped.
 async function impactProbe(mode) {
-  assert(['off','fresh','full'].includes(mode));
+  assert(['off','fresh','full','motionOnly','noMotion','noPair','noEffects'].includes(mode));
   assert(!process.env.HID_SHADOW);
   const {LandingPolicy,readLandingWorld}=await import('../../src/gsa/landing-policy.mjs');
   const {landingReader}=await import('../../src/gsa/landing-reader.mjs');
@@ -30,10 +30,14 @@ async function impactProbe(mode) {
     level={number,calls:0,clickable:0,offers:0,frames:[]};
     levels.push(level);
   };
-  if(mode==='fresh') LandingPolicy.prototype.boundary=function(){
+  if(!['off','full'].includes(mode)) LandingPolicy.prototype.boundary=function(){
     boundary.call(this);
-    this.transfer=undefined;
-    this.effects.clear();
+    if(mode==='fresh') this.transfer=undefined;
+    if(this.transfer){
+      if(mode==='noMotion') this.transfer.offset=undefined;
+      if(mode==='noPair'||mode==='motionOnly') this.transfer.pair=undefined;
+    }
+    if(['fresh','motionOnly','noEffects'].includes(mode)) this.effects.clear();
   };
   LandingPolicy.prototype.propose=function(board){
     level.calls++;
