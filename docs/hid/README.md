@@ -1,5 +1,7 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
+[HID-08 · Distillation des 137 jeux, cinq vagues et contrôles de transfert](HID-08/README.md)
+
 [Intention et interactions · Du premier geste à la victoire prévue](HID-intentions.md)
 
 [Contrôle du mobile · Prévisions et effets de la sélection dans les jeux SS](HID-mobile.md)
