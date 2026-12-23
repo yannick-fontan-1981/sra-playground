@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Bilan AN697–708](AN708-RAPPORT.md)** · 22/137 au budget court. Sur les 19 échecs communs au budget étendu, GMAP dépend d’AS66 dans l’ordre habituel et SMLP passe aussi sans transfert. [Reprise AN709](AN708-RAPPORT.md#reprise).
+**[Bilan AN709–720 et expériences AN721–727](AN720-RAPPORT.md)** · 22/137, aucune nouvelle attribution. [Audit et programme de recherche](APRES-AN720.md) · [Reprise AN728](AN720-RAPPORT.md#reprise).
+
+**[Bilan AN697–708](AN708-RAPPORT.md)** · 22/137 au budget court. Sur les 19 échecs communs au budget étendu, GMAP dépend d’AS66 dans l’ordre habituel et SMLP passe aussi sans transfert.
 
 **[Bilan AN685–696](AN696-RAPPORT.md)** · 22/137 maintenus. Sur les 19 échecs communs, 136 états nouveaux contre 62 sans transfert, aucun passage.
 

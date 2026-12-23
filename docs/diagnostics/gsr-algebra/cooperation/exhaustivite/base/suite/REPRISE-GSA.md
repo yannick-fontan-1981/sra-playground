@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN697–708](../../../integration/AN708-RAPPORT.md)** · 22/137 au budget court. Sur les 19 échecs communs au budget étendu, GMAP dépend d’AS66 dans l’ordre habituel et SMLP passe aussi sans transfert. [Reprise AN709](../../../integration/AN708-RAPPORT.md#reprise).
+**[Bilan AN709–720 et expériences AN721–727](../../../integration/AN720-RAPPORT.md)** · 22/137, aucune nouvelle attribution. [Audit et programme de recherche](../../../integration/APRES-AN720.md) · [Reprise AN728](../../../integration/AN720-RAPPORT.md#reprise).
+
+**[Bilan AN697–708](../../../integration/AN708-RAPPORT.md)** · 22/137 au budget court. Sur les 19 échecs communs au budget étendu, GMAP dépend d’AS66 dans l’ordre habituel et SMLP passe aussi sans transfert.
 
 **[Bilan AN685–696](../../../integration/AN696-RAPPORT.md)** · 22/137 maintenus. Sur les 19 échecs communs, 136 états nouveaux contre 62 sans transfert, aucun passage.
 
