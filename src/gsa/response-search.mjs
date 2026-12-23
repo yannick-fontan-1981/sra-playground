@@ -23,7 +23,7 @@ export function advance(pick, actual) {
     return [{ ...m, steps, score: m.score + bonus + (first.effect === actual ? 1 : -2) }];
   });
 }
-export function agenda(frame, ids, previous, path, active, paid) {
+export function agenda(frame, ids, previous, path, active, paid, focused = false) {
   const grid = flatten(frame),
     last = path.at(-1),
     parts = regions(grid);
@@ -41,6 +41,13 @@ export function agenda(frame, ids, previous, path, active, paid) {
           relation: Number(!!previous && previous[p.at] !== grid[p.at]),
           tags: p.features,
         });
+    if (focused)
+      for (const e of paid)
+        if (e.cmd.id === 6 && !unique.has(position(e.cmd))) {
+          const at = position(e.cmd),
+            part = parts.parts[parts.labels[at]];
+          unique.set(at, { cmd: e.cmd, size: part.area, relation: 0, tags: part.features });
+        }
     commands.push(...unique.values());
   }
   return commands
@@ -56,12 +63,16 @@ export function agenda(frame, ids, previous, path, active, paid) {
               ? a.features.filter((t) => p.tags.includes(t)).length / a.features.length
               : 0;
           const bonus = tags + (evidence.some((e) => e.effect === a.effect) ? 1 : 0);
-          return { m, bonus, value: (m.score + bonus) / (1 + path.length * 0.5) + 1 + 1 / m.steps.length };
+          return {
+            m,
+            bonus,
+            value: (m.score + bonus) / (1 + path.length * 0.5) + 1 + (focused ? 2 : 1) / m.steps.length,
+          };
         })
         .sort((a, b) => b.value - a.value);
       const rank =
         (fits[0]?.value ?? 0) +
-        Number(known) * 0.6 -
+        Number(known) * (focused ? 3 : 0.6) -
         Number(evidence.length > 0 && !known) * 5 +
         Math.log2(1 + p.size) * 0.055 +
         p.relation * 0.15 -
@@ -72,14 +83,17 @@ export function agenda(frame, ids, previous, path, active, paid) {
 }
 // Every retry pays the complete prefix. Only expanded nodes can contribute
 // alternatives. No simulator calls or target code in the frontier policy.
-export function choose(frontier, remaining) {
+export function choose(frontier, remaining, focused = false) {
   let best;
   for (const node of frontier) {
     if (node.path.length >= remaining || !node.offers.length) continue;
     const p = node.offers[0],
       visits = node.counts.get(p.role) ?? 0;
+    const fair = focused
+      ? Math.log2(1 + node.used) + Math.log2(1 + visits) - Math.min(node.path.length, 2)
+      : 0;
     const value =
-      p.rank - 0.48 * node.path.length - 0.7 * Math.log2(1 + visits) - 0.28 * Math.log2(1 + node.used);
+      p.rank - fair - 0.48 * node.path.length - 0.7 * Math.log2(1 + visits) - 0.28 * Math.log2(1 + node.used);
     if (!best || value > best.value) best = { p, node, value };
   }
   if (!best) return;

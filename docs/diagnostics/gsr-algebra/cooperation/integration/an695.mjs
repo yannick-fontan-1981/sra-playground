@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { start } from './an469-native.mjs';
-import { cat } from './an670.mjs';
 import { observe } from './an689-trial.mjs';
 import { search } from './an695-search.mjs';
 import { unpack, store } from './an352-io.mjs';
@@ -13,7 +12,7 @@ assert.ok([0, 1, 2].includes(shard));
 const library = unpack('AN687'),
   rows = [],
   eligible = read('AN686.json').candidates;
-for (const g of cat(alt ? 657 : 656)) {
+for (const g of [0, 1, 2].flatMap((i) => unpack((alt ? 'AN657-' : 'AN656-') + i))) {
   const idx = eligible.indexOf(g.code);
   if (idx < 0 || idx % 3 !== shard) continue;
   const s = await start(g.code, 1, alt ? 'AN623/v1/' : undefined),
