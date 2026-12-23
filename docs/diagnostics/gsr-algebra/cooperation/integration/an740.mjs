@@ -80,7 +80,17 @@ const series = [false, true].map((alt) => {
   const observations = read(alt ? 'AN737-alt.json' : 'AN737.json');
   const paired = observations.filter((t) => t.opposite);
   const both = paired.filter((t) => t.same);
+  const fresh = paired.filter((r) => !r.selected.seen && !r.opposite.seen);
   const intervention = {
+    fresh: fresh.length,
+    freshAligned: count(
+      fresh,
+      (t) => t.selected.changed !== t.opposite.changed && t.selected.changed === t.positive,
+    ),
+    freshReversed: count(
+      fresh,
+      (t) => t.selected.changed !== t.opposite.changed && t.selected.changed !== t.positive,
+    ),
     activated: observations.length,
     calls: sum(observations, (t) => t.calls),
     paired: paired.length,
@@ -104,4 +114,36 @@ const series = [false, true].map((alt) => {
     byGame: rows.map((g) => [g.code, ...modes.map((m) => (g.arms[m].pass ? g.arms[m].calls : 0))]),
   };
 });
-publish('AN740.json', { modes, series });
+const exploration = [false, true].map((alt) => {
+  const tag = alt ? '-alt-' : '-';
+  const base = [0, 1, 2].flatMap((i) => unpack('AN739' + tag + i));
+  const trials = [0, 1, 2].flatMap((i) => unpack('AN740-repair' + tag + i));
+  assert.deepEqual(
+    trials.map((t) => [t.code, t.root]),
+    base.map((t) => [t.code, t.root]),
+  );
+  return Object.fromEntries(
+    ['provisional', 'screened', 'joint'].map((k) => {
+      const pick = (r) => r.arms[k],
+        wins = trials.filter((r) => pick(r).pass);
+
+      const log = trials.flatMap((t) => pick(t).log);
+      return [
+        k,
+        {
+          wins: codes(wins),
+          calls: sum(trials, (t) => pick(t).calls),
+          held: count(wins, (t) => ['confirmation', 'validation'].includes(t.split)),
+          changed: trials.filter(
+            (g, i) =>
+              hash(pick(g).checks.map((c) => c.path)) !==
+              hash(base[i].arms.reference.checks.map((c) => c.path)),
+          ).length,
+          activeGoals: count(log, (t) => Math.abs(t.goal) > 1e-10),
+          reached: wins.map((t) => [t.code, pick(t).calls]),
+        },
+      ];
+    }),
+  );
+});
+publish('AN740.json', { modes, series, exploration });

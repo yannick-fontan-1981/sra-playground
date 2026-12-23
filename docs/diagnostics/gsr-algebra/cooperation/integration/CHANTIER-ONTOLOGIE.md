@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[AN728–732](AN732-RAPPORT.md)** · Révision locale à froid 6/138 contre 5/138, sans perte. TICT déjà gagné historiquement. [Reprise AN733](AN732-RAPPORT.md#contre-épreuve-exploratoire-et-reprise).
+**[AN733–740](AN740-RAPPORT.md)** · 6/138 après correction exploratoire. Réfutation de l’égalité des pixels sur VC33 L2. [Reprise AN741](AN740-RAPPORT.md#reprise).
+
+**[AN728–732](AN732-RAPPORT.md)** · Révision locale à froid 6/138 contre 5/138, sans perte. TICT déjà gagné historiquement.
 
 **[Bilan AN709–720 et expériences AN721–727](AN720-RAPPORT.md)** · 22/137, aucune nouvelle attribution. [Audit et programme de recherche](APRES-AN720.md).
 
