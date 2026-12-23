@@ -1,6 +1,10 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Bilan AN553–564](AN564-RAPPORT.md)** · 15 doubles sous-buts contrôlés avec garde-fou, huit premiers niveaux franchis et 14 essais réussis. [Reprise AN565](AN564-RAPPORT.md#reprise).
+**[Bilan AN577–588](AN588-RAPPORT.md)** · À ouvertures fixes, LS19 et SPOR gagnés par deux variantes distinctes. Chacune atteint 10 jeux sur 137 contre 9. [Reprise AN589](AN588-RAPPORT.md#reprise).
+
+**[Bilan AN565–576](AN576-RAPPORT.md)** · Neuf premiers niveaux franchis contre huit, 19 essais réussis contre 14.
+
+**[Bilan AN553–564](AN564-RAPPORT.md)** · 15 doubles sous-buts contrôlés avec garde-fou, huit premiers niveaux franchis et 14 essais réussis.
 
 **[Bilan AN541–552](AN552-RAPPORT.md)** · 127 échecs prédictifs récupérés sur 802. Huit premiers niveaux franchis, sans gain ni perte.
 

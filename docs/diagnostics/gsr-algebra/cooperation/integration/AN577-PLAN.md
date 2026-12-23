@@ -1,0 +1,8 @@
+# AN577–588 · Protocole avant qualification
+
+Référence 6f08171a. Garder le banc autonome de 137 premiers niveaux. La progression du compteur natif est le seul critère de passage. Aucun accès à la règle interne, aux noms des jeux pour choisir une action, ni aux solutions du jeu cible.
+
+- AN577–579. Sur les scènes précédant les réussites d’AN576, rejouer toutes les dernières commandes disponibles. Pour l’induction inter-jeux n’utiliser que le développement et retirer la famille de destination entière. Reconstituer indépendamment les préfixes des expériences AN566 et isoler les cas évaluables.
+- AN580–582. Construire dans chaque scène des hypothèses de but à partir des effets anticipés. Distinguer une condition visuelle réalisée, une hypothèse concernant la commande terminale et un gain au compteur. Induire des conditions de déclenchement concurrentes, enregistrer leurs contre-exemples, distinguer prédiction avant le premier succès et rappel.
+- AN583–585. Comparer les prédictions avant réponse sur les interventions AN566 et sur une nouvelle série native. Vérifier également les alertes sans passage et l’utilité des témoins de même amplitude. Ne pas modifier les modèles à partir des résultats de réserve.
+- AN586–588. Tester à calibration AN505, ouvertures AN513 et budget AN576 identiques. Trois tentatives de huit gestes maximum par niveau. Distinguer effets de la suggestion, de l’exploration et de la révision. Vérifier les réussites par rejeu, rendre compte des gains, régressions et limites. Les sondages hors budget restent séparés. Aucune livraison du site ni intégration sur main.

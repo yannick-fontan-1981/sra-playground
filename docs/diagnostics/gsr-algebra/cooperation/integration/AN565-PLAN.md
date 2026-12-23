@@ -1,0 +1,8 @@
+# AN565–576 · Protocole
+
+Base 3e3af4b. Niveau 1 des 137 jeux. GSA sans joueur SIC. Séparer exploration expérimentale, vérification de plans depuis des buts observés et parties à budget égal.
+
+* AN565–567. Reprendre les matrices d’AN563 quand elles existent, sinon la paire d’AN555. Pour le même préfixe, faire suivre AA, AB, BA et BB par chaque commande commune autorisée échantillonnée. Vérifier le compteur, la persistance des effets et les cas où des changements de même amplitude divergent quant au but. Une transition terminale avant le troisième geste ne lui donne aucun crédit.
+* AN568–570. Repartir d’un passage réellement observé, représenter les producteurs et leurs prérequis, régresser depuis le but et rejouer les chaînes. Mesurer les substitutions geste par geste avec suffixe inchangé. Séparer reconstruction, raccourci et transfert. Les diagnostics supplémentaires ne fournissent pas de solutions au joueur.
+* AN571–573. Quand aucun passage n’est connu, distinguer explicitement les buts hypothétiques des faits terminaux. Calculer les effets attendus des actions et leur contribution au coût restant pour rejoindre le but. Tester les prérequis et recalculer après chaque geste.
+* AN574–576. Reprendre la calibration AN505 et le témoin AN564 avec garde-fou. Trois ouvertures identiques, huit gestes maximum. Comparer la pertinence orientée vers le but à un témoin de changement visuel et à l’absence de régression. Compter les écarts par ouverture et par jeu, vérifier les passages par rejeu natif. La réserve historique de 35 jeux n’est pas vierge. Aucun changement du site.
