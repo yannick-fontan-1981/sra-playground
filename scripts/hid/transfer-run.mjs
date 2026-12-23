@@ -123,6 +123,7 @@ async function decide() {
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
   const audit=process.env.HID_IMPACT && await impactProbe(process.env.HID_IMPACT);
+  const simulations=[];
   const shadows=[];
   let watch;
   // In shadow mode ask the exact same policy, but withhold its vote from
@@ -147,6 +148,7 @@ async function decide() {
   };
   globalThis.i2Record=(kind,v)=>{
     if (kind==='pilot') {
+      if(v.simulation) simulations.push({ticket:v.ticket,rule:v.strategy,...v.simulation});
       inc(methods,v.strategy);
       if(v.induction?.competition)competitions.push({ticket:v.ticket,...v.induction.competition});
       if(v.induction?.strategy)strategies.push({ticket:v.ticket,...v.induction.strategy});
@@ -165,6 +167,7 @@ async function decide() {
         revisions:v.landing.revisions,credit:v.landing.credit,expected:v.landing.expected});
     }
     if (kind==='result') {
+      if(simulations.at(-1)?.ticket===v.ticket)simulations.at(-1).outcome=v.outcome;
       inc(feedback,v.outcome);
       if(competitions.at(-1)?.ticket===v.ticket)competitions.at(-1).outcome=v.outcome;
       if(strategies.at(-1)?.ticket===v.ticket)strategies.at(-1).outcome=v.outcome;
@@ -183,7 +186,7 @@ async function decide() {
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
-  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,impact:audit?.(),
+  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,impact:audit?.(),...(simulations.length?{simulations}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   process.disconnect();
 }
@@ -218,7 +221,7 @@ export async function run(game,fold,budgets) {
   assert.equal(current.levelsCompleted,0);
   assert.equal(current.levelCount,game.levels);
   const opening=hash(view(current)),steps=[];
-  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
+  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
     GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
     GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   try {
