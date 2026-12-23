@@ -1,5 +1,7 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
+[Intention et interactions · Du premier geste à la victoire prévue](HID-intentions.md)
+
 [Contrôle du mobile · Prévisions et effets de la sélection dans les jeux SS](HID-mobile.md)
 
 [Principes indépendants · Les sept premiers jeux puis le catalogue entier](HID-principles.md)
