@@ -6,7 +6,7 @@
 
 [Protocole](AN709-PLAN.md) · [Décision gelée](AN715-PLAN.md) · [Banc natif](an716.mjs) · [Mesures](AN718.json) · [Interventions](AN719.json) · [Réplication](AN719-alt.json) · [Synthèse](AN720.json).
 
-Deux séries des 137 premiers niveaux. AN711 rejoue les 3 094 gestes communs de chaque série, contrôle les empreintes publiques et exige la progression du compteur de niveaux. AN716 remplace uniquement le dernier essai des 24 délégations AN705. Les 113 autres gardent la trajectoire vérifiée. Au plus trois essais de huit gestes. Les 19 diagnostics longs disposent séparément de 256 gestes supplémentaires après deux essais. Tout redémarrage paie le préfixe. Les relectures de contrôle restent hors budget de décision. Les deux séries donnent le même bilan. Seuls six départs observés diffèrent. Les niveaux sont historiques, y compris les familles écartées de l’apprentissage.
+Deux séries des 137 premiers niveaux de la cohorte historique. L’ajout simultané de HDDM au catalogue courant porte sa population à 138. [I4](i4-memory.mjs) reconstruit désormais les familles uniquement sur la population enregistrée dans I3B, avant de vérifier les empreintes historiques inchangées. Les 137 identités concordent avec AN313. HDDM n’a pas été testé ici. AN711 rejoue les 3 094 gestes communs de chaque série, contrôle les empreintes publiques et exige la progression du compteur de niveaux. AN716 remplace uniquement le dernier essai des 24 délégations AN705. Les 113 autres gardent la trajectoire vérifiée. Au plus trois essais de huit gestes. Les 19 diagnostics longs disposent séparément de 256 gestes supplémentaires après deux essais. Tout redémarrage paie le préfixe. Les relectures de contrôle restent hors budget de décision. Les deux séries donnent le même bilan. Seuls six départs observés diffèrent. Les niveaux sont historiques, y compris les familles écartées de l’apprentissage.
 
 | Banc par série | Référence AN705/706 | Nouveau transfert | Local équilibré | Rôles perturbés | Sans reprise de suffixe |
 |---|---:|---:|---:|---:|---:|
@@ -88,4 +88,4 @@ foreach ($i in 0..2) {
 node "$lab/an721.mjs"
 ```
 
-Les 497 tests d'intégration passent. Les 21 tests du contrôle ciblé, dont certains sont déjà dans les 497, passent aussi. Le contrôle séparé `npm run test:sic-continuity` a démarré sans reçu réutilisable sur ses 36 parcours. Ne pas déduire son verdict des autres tests.
+Le contrôle final combinant les 497 tests d’intégration et les six tests HID-10 passe intégralement (503/503). Le contrôle ciblé passe également (21/21, déjà inclus). Le contrôle séparé `npm run test:sic-continuity` a démarré sans reçu réutilisable sur ses 36 parcours. Ne pas déduire son verdict des autres tests.

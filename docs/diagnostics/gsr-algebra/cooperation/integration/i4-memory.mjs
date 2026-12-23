@@ -18,12 +18,20 @@ const family = (g) =>
     : g.family === 'legacy_shape_color_rotation_alignment'
       ? 'official_arc_agi_3'
       : g.family;
+// The I4 receipts and family hashes refer to the exact population of I3B.
+// A new catalogue member can change even the hash of an existing family.
+const cohort = new Set(
+  JSON.parse(readFileSync(join(import.meta.dirname, 'I3B-native.json'))).games.map((g) => g.code),
+);
+const enrolled = PLAYGROUND_GAMES.filter((g) => cohort.has(g.code));
+assert.deepEqual(new Set(enrolled.map((g) => g.code)), cohort);
+assert.equal(enrolled.length, cohort.size);
 export const origins = Object.fromEntries(
-  PLAYGROUND_GAMES.map((g) => {
+  enrolled.map((g) => {
     assert(g.family && g.sourcePath);
     const peers = new Set([g]);
     for (const p of peers)
-      for (const h of PLAYGROUND_GAMES)
+      for (const h of enrolled)
         if (h.sourcePath === p.sourcePath || family(h) === family(p)) peers.add(h);
     return [g.code, { game: g.code, family: digest([...peers].map((x) => x.family).sort()) }];
   }),
