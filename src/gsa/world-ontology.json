@@ -2,6 +2,18 @@
   "version": 1,
   "source": "GSA/AN217",
   "parents": {
+    "collectiveContact": [
+      "dependence"
+    ],
+    "jointProgress": [
+      "dependence"
+    ],
+    "marginalQuota": [
+      "dependence"
+    ],
+    "enablesResponse": [
+      "dependence"
+    ],
     "intervention": [
       "event"
     ],
@@ -178,6 +190,22 @@
     ]
   },
   "relations": {
+    "collectiveContact": [
+      "population",
+      "site"
+    ],
+    "jointProgress": [
+      "intervention",
+      "population"
+    ],
+    "marginalQuota": [
+      "population",
+      "display"
+    ],
+    "enablesResponse": [
+      "intervention",
+      "intervention"
+    ],
     "responseTo": [
       "intervention",
       "display"
@@ -255,6 +283,82 @@
     "destination": "occupancy"
   },
   "schemas": {
+    "collectiveContact": {
+      "from": "population",
+      "to": "site",
+      "roles": [
+        "participant",
+        "destination"
+      ],
+      "expects": "occupancy",
+      "alternative": "contact is transient or the surface is decorative",
+      "missing": "retention",
+      "condition": "collectiveContact",
+      "source": "HID-09",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "control",
+      "scope": "frame"
+    },
+    "jointProgress": {
+      "from": "intervention",
+      "to": "population",
+      "roles": [
+        "instrument",
+        "participant"
+      ],
+      "expects": "activation",
+      "alternative": "only the selected member advances or conflicts spare earlier work",
+      "missing": "simultaneous response",
+      "condition": "jointProgress",
+      "source": "HID-09",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "control",
+      "scope": "frame"
+    },
+    "marginalQuota": {
+      "from": "population",
+      "to": "display",
+      "roles": [
+        "participant",
+        "indicator"
+      ],
+      "expects": "satisfaction",
+      "alternative": "a local mark affects only its own cell or the margins are unrelated",
+      "missing": "footprint",
+      "condition": "marginalQuota",
+      "source": "HID-09",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "control",
+      "scope": "frame"
+    },
+    "enablesResponse": {
+      "from": "intervention",
+      "to": "intervention",
+      "roles": [
+        "instrument",
+        "participant"
+      ],
+      "expects": "transformation",
+      "alternative": "independent writes or elapsed time",
+      "missing": "omission contrast",
+      "condition": "enablesResponse",
+      "source": "HID-09",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "control",
+      "scope": "frame"
+    },
     "responseTo": {
       "from": "intervention",
       "to": "display",
