@@ -93,3 +93,63 @@ export function anchors(frame, history = []) {
     .slice(0, 96);
 }
 export const nearPoint = overlap;
+
+// One vote per demonstrated family. A rival centre in a demonstration is
+// unchosen at that instant, not necessarily an ineffective button.
+export function lessons(rows, fold, drop = []) {
+  const cases = [];
+  for (const r of rows) {
+    if (!r.pass || r.split !== 'development' || r.fold === fold || drop.includes(r.fold)) continue;
+    for (const m of r.moves) {
+      if (!m.negative.length) continue;
+      cases.push({ fold: r.fold, shape: m.shape, condition: m.condition });
+    }
+  }
+  return cases;
+}
+function distance(a, b) {
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d += Math.abs(a[i] - b[i]);
+  return d / a.length;
+}
+function nearest(p, cases, mode) {
+  const votes = new Map();
+  const conditional = mode !== 'blind' && p.condition.length;
+  for (let j = 0; j < cases.length; j++) {
+    const e = cases[j];
+    if (conditional && !e.condition.length) continue;
+    if (!conditional && e.condition.length) continue;
+    let d = distance(p.shape, e.shape);
+    if (conditional) {
+      const facts = mode === 'wrong' ? e.condition.map((x) => 1 - x) : e.condition;
+      d += distance(p.condition, facts);
+    }
+    if (d < (votes.get(e.fold) ?? Infinity)) votes.set(e.fold, d);
+  }
+  const first = [...votes].sort((a, b) => a[1] - b[1]).slice(0, 2);
+  return {
+    score: first.length ? first.reduce((n, [, d], i) => n + d / (1 + i), 0) : Infinity,
+    from: first.map(([id]) => id),
+  };
+}
+export function nominate(candidates, history, cases, arm) {
+  if (!candidates.length) return null;
+  const last = history.at(-1),
+    seen = new Set(history.map((e) => key(e.point)));
+  const banned = new Set(history.filter((e) => !e.delta.length).map((e) => key(e.point)));
+  const possible = candidates.filter((p) => !banned.has(key(p.point)));
+  if (!possible.length) return null;
+  const dwell = Number(arm.split('/')[1]);
+  const held = last && possible.find((p) => key(p.point) === key(last.point));
+  if (held && last.delta.length && (arm === 'reactive' || (dwell && history.length % dwell !== 0)))
+    return { p: held, from: [], why: 'hold' };
+  const local = arm === 'local' || arm === 'reactive';
+  const mode = dwell ? 'blind' : arm;
+  const unvisited = possible.filter((p) => !seen.has(key(p.point)));
+  const pool = (local || dwell) && unvisited.length ? unvisited : possible;
+  if (local || !cases.length) return { p: pool[0], from: [], why: 'local' };
+  const scored = pool.map((p) => ({ p, ...nearest(p, cases, mode) }));
+  scored.sort((a, b) => a.score - b.score);
+  if (!Number.isFinite(scored[0].score)) return { p: pool[0], from: [], why: 'local' };
+  return { ...scored[0], why: mode };
+}
