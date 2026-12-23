@@ -1,5 +1,7 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
+[Effet de la mémoire entre niveaux · Comparaison des trois variantes sur 137 jeux](HID-impact.md)
+
 [HID-07 · Bilan autonome sur les 137 jeux](HID-07.md) · [Résultats par jeu](HID-07.json)
 
 Pour les essais sans intervention humaine, voir [HID-03 à HID-06 · Décider depuis les pixels](HID-03-06-pilote.md).
