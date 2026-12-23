@@ -84,6 +84,13 @@ async function decide() {
     return next(url,context);
   }});
   // The ablation conveys only a mechanism switch, never a game identity.
+  if(process.env.COMPETITION_CONTROL){
+    const {Competition}=await import('../../src/gsa/role-competition.mjs');
+    const mode=process.env.COMPETITION_CONTROL;
+    if(mode==='off')Competition.prototype.propose=()=>undefined;
+    else if(mode==='fresh')Competition.prototype.fresh=true;
+    else {assert.equal(mode,'fixed');Competition.prototype.fixed=true}
+  }
   if(process.env.STRATEGY_CONTROL){
     const {Strategy}=await import('../../src/gsa/strategy.mjs');
     const setting=process.env.STRATEGY_CONTROL;
@@ -112,7 +119,7 @@ async function decide() {
   const {solo}=await import('../../docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs');
   const receive=async()=>(await once(process,'message'))[0];
   const {board,budgets}=await receive();
-  const methods={},feedback={},events=[],principles=[],controls=[],intents=[],lessons=[],semantics=[],experiments=[],explanations=[],strategies=[];
+  const methods={},feedback={},events=[],principles=[],controls=[],intents=[],lessons=[],semantics=[],experiments=[],explanations=[],strategies=[],competitions=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
   const audit=process.env.HID_IMPACT && await impactProbe(process.env.HID_IMPACT);
@@ -141,6 +148,7 @@ async function decide() {
   globalThis.i2Record=(kind,v)=>{
     if (kind==='pilot') {
       inc(methods,v.strategy);
+      if(v.induction?.competition)competitions.push({ticket:v.ticket,...v.induction.competition});
       if(v.induction?.strategy)strategies.push({ticket:v.ticket,...v.induction.strategy});
       if(v.explanation)explanations.push(v.explanation);
       if(v.induction?.experiment)experiments.push({ticket:v.ticket,...v.induction.experiment});
@@ -158,6 +166,7 @@ async function decide() {
     }
     if (kind==='result') {
       inc(feedback,v.outcome);
+      if(competitions.at(-1)?.ticket===v.ticket)competitions.at(-1).outcome=v.outcome;
       if(strategies.at(-1)?.ticket===v.ticket)strategies.at(-1).outcome=v.outcome;
       if(experiments.at(-1)?.ticket===v.ticket)experiments.at(-1).outcome=v.outcome;
       if(semantics.at(-1)?.ticket===v.ticket)semantics.at(-1).outcome=v.outcome;
@@ -174,7 +183,7 @@ async function decide() {
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
-  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,impact:audit?.(),
+  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,impact:audit?.(),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   process.disconnect();
 }
@@ -209,7 +218,7 @@ async function run(game,fold,budgets) {
   assert.equal(current.levelsCompleted,0);
   assert.equal(current.levelCount,game.levels);
   const opening=hash(view(current)),steps=[];
-  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
+  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
     GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
     GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   try {
@@ -272,7 +281,18 @@ async function batch(key,out) {
   const semantic=process.env.HID_SEMANTIC;
   const causal=process.env.HID_CAUSAL;
   const strategy=process.env.HID_STRATEGY;
-  const arm=strategy??causal??semantic??process.env.HID_MODEL;
+  const competition=process.env.HID_COMPETITION;
+  const arm=competition??strategy??causal??semantic??process.env.HID_MODEL;
+  if(competition){
+    assert.equal(process.env.GITHUB_ACTIONS,'true');
+    assert(!strategy&&!causal&&!semantic&&!process.env.HID_MODEL);
+    assert(['base','focus','full','fresh','fixed','outside','reference'].includes(arm));
+    delete process.env.CAUSAL_CONTROL;
+    delete process.env.STRATEGY_CONTROL;
+    delete process.env.COMPETITION_CONTROL;
+    if(['base','reference'].includes(arm))process.env.COMPETITION_CONTROL='off';
+    if(['fresh','fixed'].includes(arm))process.env.COMPETITION_CONTROL=arm;
+  }else if(arm)process.env.COMPETITION_CONTROL='off';
   if(strategy){
     assert.equal(process.env.GITHUB_ACTIONS,'true');
     assert(!causal&&!semantic&&!process.env.HID_MODEL);
@@ -281,7 +301,7 @@ async function batch(key,out) {
     delete process.env.STRATEGY_CONTROL;
     if(['base','reference'].includes(arm))process.env.STRATEGY_CONTROL='off';
     if(['direct','fresh'].includes(arm))process.env.STRATEGY_CONTROL=arm;
-  }else if(arm)process.env.STRATEGY_CONTROL='off';
+  }else if(arm&&!competition)process.env.STRATEGY_CONTROL='off';
   if(causal){
     assert.equal(process.env.GITHUB_ACTIONS,'true');
     assert(['focus','base','full','fresh','outside','reference'].includes(arm));
@@ -289,13 +309,13 @@ async function batch(key,out) {
     else if(arm==='fresh')process.env.CAUSAL_CONTROL='fresh';
     else delete process.env.CAUSAL_CONTROL;
   }
-  if(arm&&!causal&&!strategy)assert(/^(base|[ABCDE]|cross)$/.test(arm));
+  if(arm&&!causal&&!strategy&&!competition)assert(/^(base|[ABCDE]|cross)$/.test(arm));
   for(const g of selected){
     // Only in the disposable experiment checkout, before the anonymous
     // child exists. No folder of alternatives or group key enters its input.
     let modelDigest;
-    if(causal||strategy){
-      if(arm==='focus'&&!read('docs/hid/'+(strategy?'HID-11':'HID-10')+'/focus.json').includes(g.code))continue;
+    if(causal||strategy||competition){
+      if(arm==='focus'&&!read('docs/hid/'+(competition?'HID-12':strategy?'HID-11':'HID-10')+'/focus.json').includes(g.code))continue;
       const exclude=['outside','reference'].includes(arm);
       const parts=[];
       for(const [stage,file] of [['08','taught-model'],['09','semantic-prior']]){
