@@ -7,7 +7,13 @@ import { Refuge } from './refuge-model.mjs';
 import { Layers } from './layer-model.mjs';
 import { Phase } from './phase-model.mjs';
 import { ViewSearch } from './view-model.mjs';
+import { Orbits } from './orbit-model.mjs';
+import { Stencils } from './stencil-model.mjs';
+import { PassageMap } from './passage-model.mjs';
 const registry = {
+  map: PassageMap,
+  stencils: Stencils,
+  orbit: Orbits,
   view: ViewSearch,
   phase: Phase,
   layers: Layers,

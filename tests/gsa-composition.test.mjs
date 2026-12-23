@@ -136,3 +136,63 @@ test('Preimages are compared at real control cost, including changing the active
   assert.deepEqual(result.path.at(-1).state.q, [1, 2]);
   assert.equal(phaseRoute([5, 7], [[1, 2]], 0, commands, 2).status, 'budget');
 });
+
+import { pullback } from '../src/gsa/orbit-model.mjs';
+import { mapRoute } from '../src/gsa/passage-model.mjs';
+import { exactStencil } from '../src/gsa/stencil-model.mjs';
+test('Preimages allow irrelevant disagreements, refuse ambiguous origins, and compose in the right order', () => {
+  const initial = [8, 5, 3, 6, 7];
+  const goal = new Map([[2, 8]]);
+  const first = {
+      id: 'a',
+      law: [
+        [1, 0, 2, 3, 4],
+        [1, 0, 2, 4, 3],
+      ],
+    },
+    second = { id: 'b', law: [[0, 2, 1, 3, 4]] };
+  const r = pullback(initial, goal, [second, first], 3);
+  assert.deepEqual(
+    r.path.map((t) => t.id),
+    ['a', 'b'],
+  );
+  assert.equal(
+    pullback(initial, goal, [{ ...second, law: [...second.law, [0, 1, 2, 3, 4]] }, first], 4).path,
+    undefined,
+  );
+  const four = new Map([
+    [0, 5],
+    [1, 8],
+    [2, 3],
+    [4, 7],
+  ]);
+  assert.equal(pullback(initial, four, [{ ...first, law: [first.law[0]] }], 1).cost, 1);
+});
+test('The forecast is contradicted by an extra painted spot or an edit outside the workspace', () => {
+  const p = { world: [0, 0, 4, 4], compound: { palette: [8], expected_colored_pixels: [[2, 2, 8]] } };
+  const a = range(5).map(() => range(5).map(() => 2)),
+    b = structuredClone(a);
+  b[2][2] = 8;
+  assert.equal(exactStencil(p, a, b), true);
+  b[2][3] = 8;
+  assert.equal(exactStencil(p, a, b), false);
+  b[2][3] = 2;
+  b[4][3] = 0;
+  assert.equal(exactStencil(p, a, b), false);
+});
+test('Leave the direct route to investigate a marker only when the known graph cannot cover the goal', () => {
+  const rows = range(12).map(() => range(12).map(() => 0));
+  const s = {
+    actor: { bbox: [2, 2, 2, 2] },
+    pitch: 2,
+    goal: { point: [2, 6] },
+    floor: { '2,4': [2, 4], '2,6': [2, 6] },
+    pairs: [],
+  };
+  const choose = (scene, tested = new Set()) => mapRoute(scene, rows, new Set(), tested, ['4,2'], 5);
+  assert.equal(choose(s).cost, 2);
+  const unresolved = { ...s, unpaired: [{ point: [4, 4] }] };
+  assert.equal(choose(unresolved).probe, true);
+  assert.equal(choose(unresolved).path[0].d, 4);
+  assert.equal(choose(unresolved, new Set(['|4,2'])), undefined);
+});
