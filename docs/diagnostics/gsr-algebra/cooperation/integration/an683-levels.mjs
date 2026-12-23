@@ -16,9 +16,25 @@ const points = unpack('AN653'),
   rows = [];
 for (const { code, fold, split, episodes } of games) {
   if (split === 'development') continue;
+  let entry,
+    locked = false;
   for (const level of new Set(episodes.map((t) => t[2]).filter((x) => x > 1))) {
-    const ctx = await prepare({ code, level }, alt),
-      { s, tests } = ctx;
+    if (locked) {
+      rows.push({ code, level, fold, split, locked, tests: [], branches: {}, checks: [] });
+      continue;
+    }
+    let ctx;
+    try {
+      ctx = await prepare({ code, level, entry }, alt);
+    } catch (err) {
+      if (level !== 2 || err.message !== 'Start at level one.') throw err;
+      const prior = cat(alt ? 681 : 680).find((g) => g.code === code).branches;
+      const joint = prior.hid?.trace.length ? prior.hid : (prior.transfer ?? prior.guard);
+      assert.ok(joint.pass);
+      entry = joint.trace.map((e) => ({ id: 6, data: e.point }));
+      ctx = await prepare({ code, level, entry }, alt);
+    }
+    const { s, tests } = ctx;
     const branches = {},
       checks = [];
     const first = tests.find((t) => t.pass);
@@ -69,7 +85,12 @@ for (const { code, fold, split, episodes } of games) {
         events.map((e) => e.after),
       );
     }
-    rows.push({ code, level, split, fold, pointer, tests, branches, checks });
+    rows.push({ code, level, split, fold, pointer, tests, branches, checks, entry: entry?.length });
+    if (entry) {
+      const policy = first ?? (branches.hid?.trace.length ? branches.hid : branches.transfer);
+      if (!policy?.pass) locked = true;
+      else entry.push(...(policy.events ?? policy.trace).map((e) => command(s, e)));
+    }
   }
 }
 const id = alt ? 'AN683-levels-alt' : 'AN683-levels';

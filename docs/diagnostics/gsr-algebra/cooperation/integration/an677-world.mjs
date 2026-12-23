@@ -11,7 +11,7 @@ import { measureNativeObservation } from '../../../../../src/logos-engine/v6-nat
 import { hash } from './an313-receipts.mjs';
 
 export async function prepare(g, alt) {
-  const s = await world(g.code, alt ? 'AN623/v1/' : undefined, g.level),
+  const s = await world(g.code, alt ? 'AN623/v1/' : undefined, g.level, g.entry),
     agent = new ColdPolicy(s.commands),
     tests = [],
     pairs = [];
