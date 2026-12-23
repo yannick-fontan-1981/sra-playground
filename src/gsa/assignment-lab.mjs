@@ -205,7 +205,10 @@ export class AssignmentLab {
       laws: [this.repeat ? 'renewed supply' : 'finite supply', 'fixed or displaced or absent'],
       objective: this.possible.length === 1 ? 'commit' : 'partition',
       candidates: this.possible.length,
-      forecast: this.guess,
+      guess: this.guess,
+      forecast: this.path.map(({ command }) =>
+        command.action_ref === 'ACTION6' ? [command.data.x, command.data.y] : 5,
+      ),
       history: this.history.slice(-2),
       prior: this.lastRepeat != null && !this.fresh,
     };

@@ -1,3 +1,4 @@
+import { point } from './plan-points.mjs';
 // Look for two equal tokens on opposite sides of a partition and
 // smaller tokens inset into the same floor. A secondary role may
 // have its own mode of control, entered and left by pointing.
@@ -359,7 +360,7 @@ export class SplitLab {
           reversed: !!m.reverse,
           next: t,
           forecast: this.path.map((v) =>
-            v.d == null ? 'click' + v.select : m.reverse && v.unit == null && v.d > 2 ? 7 - v.d : v.d,
+            v.d == null ? point(v.select, m.w, m.n) : m.reverse && v.unit == null && v.d > 2 ? 7 - v.d : v.d,
           ),
         },
       },

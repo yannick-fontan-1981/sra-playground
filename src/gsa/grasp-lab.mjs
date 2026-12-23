@@ -1,3 +1,4 @@
+import { point } from './plan-points.mjs';
 // Directional grips. Recover the common lattice from hollow targets,
 // then compare shapes in the local frame of a potential contact.
 import { parts } from './causal-relations.mjs';
@@ -718,7 +719,7 @@ export class GraspLab {
       prior: this.transferred,
       force: [...m.force.entries()],
       occluded: m.goals.find((g) => g.occluded)?.p,
-      forecast: this.path.map((v) => v.d ?? 'select' + v.select),
+      forecast: this.path.map((v) => v.d ?? point(v.to.a[v.to.u], m.w, m.n)),
     };
     return {
       command,

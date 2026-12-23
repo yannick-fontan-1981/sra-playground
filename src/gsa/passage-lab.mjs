@@ -1,3 +1,4 @@
+import { point } from './plan-points.mjs';
 // Paired sites can exchange a whole local configuration, including any
 // attached agents. Infer gate groups by comparing the rim to floor symbols.
 import {
@@ -449,7 +450,7 @@ export class PassageLab {
           beforeSchedule: m.beforeSchedule,
           guard: m.requireAll ? 'all' : 'any',
           sites: [...m.gates],
-          forecast: this.path.map((v) => v.d ?? 'select' + v.select),
+          forecast: this.path.map((v) => v.d ?? point(v.to.a[v.to.u], m.w, m.n)),
         },
       },
       test: (after) => {

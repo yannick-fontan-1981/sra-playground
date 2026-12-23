@@ -94,8 +94,9 @@ async function decide() {
     const {PassageLab}=await import('../../src/gsa/passage-lab.mjs');
     const {JointLab}=await import('../../src/gsa/joint-lab.mjs');
     const {SplitLab}=await import('../../src/gsa/split-lab.mjs');
+    const {DisplacementLab}=await import('../../src/gsa/displacement-lab.mjs');
     const mode=process.env.REVISION_CONTROL;
-    for(const Model of [ContactLab,SplitLab,JointLab,PassageLab,GraspLab,AssignmentLab,ScheduleLab,ResourceLab]){
+    for(const Model of [ContactLab,DisplacementLab,SplitLab,JointLab,PassageLab,GraspLab,AssignmentLab,ScheduleLab,ResourceLab]){
       if(mode==='off')Model.prototype.propose=()=>undefined;
       else if(mode==='fresh')Model.prototype.fresh=true;
       else {assert.equal(mode,'fixed');Model.prototype.fixed=true}
@@ -167,7 +168,7 @@ async function decide() {
     if (kind==='pilot') {
       if(v.simulation) simulations.push({ticket:v.ticket,rule:v.strategy,...v.simulation});
       inc(methods,v.strategy);
-      if(v.induction?.revision)revisions.push({ticket:v.ticket,...v.induction.revision});
+      if(v.induction?.revision)revisions.push({ticket:v.ticket,rule:v.strategy,...v.induction.revision});
       if(v.induction?.competition)competitions.push({ticket:v.ticket,...v.induction.competition});
       if(v.induction?.strategy)strategies.push({ticket:v.ticket,...v.induction.strategy});
       if(v.explanation)explanations.push(v.explanation);
@@ -312,6 +313,7 @@ async function batch(key,out) {
   const revision=process.env.HID_REVISION;
   const arm=revision??competition??strategy??causal??semantic??process.env.HID_MODEL;
   if(revision){
+    assert(!process.env.GSA_COMPOSE&&!process.env.HID_SHADOW&&!process.env.HID_IMPACT&&!process.env.HID_VIEW);
     assert.equal(process.env.GITHUB_ACTIONS,'true');
     assert(!competition&&!strategy&&!causal&&!semantic&&!process.env.HID_MODEL);
     assert(['base','first','blocked','full','fresh','fixed','outside','reference'].includes(arm));

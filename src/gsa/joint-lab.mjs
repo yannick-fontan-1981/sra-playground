@@ -1,3 +1,4 @@
+import { point } from './plan-points.mjs';
 // Read connectors as local signed edge profiles. A double pin fits a
 // double recess. A bent tab and its counterpart also have a free axis.
 import { handleField } from './grasp-lab.mjs';
@@ -355,7 +356,7 @@ export class JointLab {
           objective: 'engage complementary connectors',
           before: s,
           next: t,
-          forecast: this.path.map((v) => v.d ?? 'select' + v.select),
+          forecast: this.path.map((v) => v.d ?? point(v.to.p[v.to.u], m.w, m.n)),
         },
       },
       test: (after) => {
