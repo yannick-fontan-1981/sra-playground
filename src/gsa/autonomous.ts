@@ -18,6 +18,7 @@ import { GsaPilot } from '../sic/gsa-pilot.ts';
 import { agreement } from '../sic/gsa-native-library.ts';
 import { gridRules } from './grids.ts';
 import { TwinModel } from './twins.ts';
+import { LandingPolicy } from './landing-policy.mjs';
 
 export type Board = {
   o: NativeObservation;
@@ -73,6 +74,7 @@ type Extension = {
   feedback(b: Board, p: Prediction, next: Board, won: boolean): void;
 };
 export class Autonomous {
+  private landings = new LandingPolicy();
   private extension?: Extension;
   private fallback: GsaPilot;
   private cycles = permutations();
@@ -81,7 +83,7 @@ export class Autonomous {
   private team = new Team();
   private roles = new Roles();
   private twin = new TwinModel();
-  private last?: { board: Board; p: Prediction };
+  private last?: { board: Board; p: Prediction; landing?: boolean };
   private rejected = new Set<string>();
   private attempts = new Map<string, number>();
   private local = new Map<string, string[]>();
@@ -116,6 +118,7 @@ export class Autonomous {
     this.fallback = new GsaPilot(fold);
   }
   boundary() {
+    this.landings.boundary();
     this.extension?.boundary();
     if (this.night >= 56) this.review = new Review();
     this.transfer?.boundary();
@@ -138,6 +141,21 @@ export class Autonomous {
   }
   async decide(b: Board) {
     if (this.last) throw Error('Missing public return');
+    // A complete path with a checked public first step takes precedence
+    // over exploratory probes. A refuted scene releases control.
+    const plan = this.landings.propose(b);
+    if (plan) {
+      const p: Prediction = {
+        command: click(plan.click), cost: plan.cost, rule: 'composed-landing',
+        operations: [], support: 1,
+      };
+      this.last = { board: b, p, landing: true };
+      return {
+        source: b.o.observation_ref, command: key(p.command), strategy: p.rule,
+        action: p.command, cost: p.cost, operations: p.operations, prediction: true,
+        landing: plan.trace,
+      };
+    }
     const choices: Prediction[] = [];
     const offer = (p: Prediction | undefined) => {
       if (
@@ -221,6 +239,7 @@ export class Autonomous {
     const { board, p } = pending;
     this.last = undefined;
     const win = next.o.levels_completed > board.o.levels_completed;
+    if (pending.landing) return this.landings.feedback(next.rows, win);
     this.extension?.feedback(board, p, next, win);
     if (win) {
       this.winners.set(p.rule, 1 + (this.winners.get(p.rule) ?? 0));

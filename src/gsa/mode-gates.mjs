@@ -4,7 +4,6 @@ import { simulateRoute } from './landing-simulation.mjs';
 import { readPanel } from './collection-condition.mjs';
 
 const same=(a,b)=>String(a)===String(b);
-const at=(frame,[x,y])=>frame[y]?.[x];
 const tile=(rows,[x,y],width)=>{
   const l=x-Math.floor(width/2), t=y-Math.floor(width/2);
   return rows.slice(t,t+width).map(r=>r.slice(l,l+width));
@@ -12,6 +11,14 @@ const tile=(rows,[x,y],width)=>{
 function border(box) {
   const ink=box[0][0];
   if (box.every((row,y)=>row.every((v,x)=>v===ink || (x && y && x<row.length-1 && y<box.length-1)))) return ink;
+}
+
+// A foreground can touch an edge. Read the substrate from the remaining
+// uniform edges, independent of the orientation of the observation.
+export function edgeInk(box) {
+  const sides=[box[0],box.at(-1),box.map(r=>r[0]),box.map(r=>r.at(-1))];
+  const inks=new Set(sides.filter(s=>s.every(v=>v===s[0])).map(s=>s[0]));
+  if (inks.size===1) return [...inks][0];
 }
 
 // Parallel rails can be positive strokes or gaps in a solid surface.
@@ -32,13 +39,15 @@ function rails(box,floor) {
 export function gateScene(frame,{anchor,invitations,offset},width) {
   if (!anchor || !invitations?.length || !width || offset[0]<width ||
       offset[1]%offset[0]!==0) return;
-  const pitch=offset[0], light=at(frame,invitations[0]);
-  const top=tile(frame,anchor,width)[0],floor=top[0];
-  if (!top.every(v=>v===floor) || floor===light || !invitations.every(p=>at(frame,p)===light)) return;
+  const pitch=offset[0], light=edgeInk(tile(frame,invitations[0],width));
+  const floor=edgeInk(tile(frame,anchor,width));
+  if (floor==null || light==null || floor===light ||
+      !invitations.every(p=>edgeInk(tile(frame,p,width))===light)) return;
   const cells=[], margin=Math.floor(width/2);
   for(let y=margin+(anchor[1]-margin)%pitch;y+width-margin<=frame.length;y+=pitch)
     for(let x=margin+(anchor[0]-margin)%pitch;x+width-margin<=frame[0].length;x+=pitch) {
-      const point=[x,y], box=tile(frame,point,width), gate=rails(box,floor);
+      const point=[x,y], box=tile(frame,point,width);
+      const gate=rails(box.map(row=>row.map(v=>v===light?floor:v)),floor);
       if (same(anchor,point) || border(box)===floor || invitations.some(p=>same(p,point)) || gate)
         cells.push({point,gate,inks:new Set(box.flat())});
     }
@@ -53,6 +62,10 @@ export function gateScene(frame,{anchor,invitations,offset},width) {
   const probes=invitations.map(point=>({point,targets:scene.gates.filter(g=>adjacent(scene,point,g.point))}))
     .filter(p=>new Set(p.targets.map(g=>g.open)).size===2);
   return {...scene,probes,status:'hypothesis'};
+}
+
+export function readGate(frame,point,{width,light,floor}) {
+  return rails(tile(frame,point,width).map(row=>row.map(v=>v===light?floor:v)),floor);
 }
 
 function adjacent({offset},p,q) {
