@@ -2,20 +2,23 @@ import { unpack } from './an352-io.mjs';
 import { publish } from './an316-io.mjs';
 import { start, step, digest, comparable, progress } from './an469-native.mjs';
 import assert from 'node:assert/strict';
+const finish = process.argv.includes('--finish');
 const objectives = process.argv.includes('--objectives');
 const goals = process.argv.includes('--goals');
 const pairs = process.argv.includes('--pairs');
 const discovery = process.argv.includes('--discovery');
 const archive = [];
-for (const prefix of objectives
-  ? ['AN586-', 'AN587-']
-  : goals
-    ? ['AN574-', 'AN576-', 'AN576-protected-']
-    : pairs
-      ? ['AN562-', 'AN564-guard-']
-      : discovery
-        ? ['AN550-', 'AN551-live-']
-        : ['AN538-', 'AN539-', 'AN540-adaptive-']) {
+for (const prefix of finish
+  ? ['AN597-', 'AN598-']
+  : objectives
+    ? ['AN586-', 'AN587-']
+    : goals
+      ? ['AN574-', 'AN576-', 'AN576-protected-']
+      : pairs
+        ? ['AN562-', 'AN564-guard-']
+        : discovery
+          ? ['AN550-', 'AN551-live-']
+          : ['AN538-', 'AN539-', 'AN540-adaptive-']) {
   for (const [j, g] of [0, 1, 2].flatMap((i) => unpack(prefix + i)).entries()) {
     if (!archive[j]) archive.push({ code: g.code, split: g.split, routes: new Map() });
     const target = archive[j];
@@ -25,7 +28,7 @@ for (const prefix of objectives
         if (!r.pass) continue;
         const key = r.events.map((e) => e.i).join('/');
         if (!target.routes.has(key)) target.routes.set(key, { events: r.events, trials: [] });
-        target.routes.get(key).trials.push({ arm, trial: p + 1 });
+        target.routes.get(key).trials.push({ arm, trial: p + 1, ...(finish ? { prefix } : {}) });
       }
   }
 }
@@ -60,15 +63,17 @@ const stats = {
   passed: checks.flatMap((c) => c.trials).length,
 };
 publish(
-  objectives
-    ? 'AN588-replay.json'
-    : goals
-      ? 'AN576-replay.json'
-      : pairs
-        ? 'AN564-replay.json'
-        : discovery
-          ? 'AN552-replay.json'
-          : 'AN540-replay.json',
+  finish
+    ? 'AN600-replay.json'
+    : objectives
+      ? 'AN588-replay.json'
+      : goals
+        ? 'AN576-replay.json'
+        : pairs
+          ? 'AN564-replay.json'
+          : discovery
+            ? 'AN552-replay.json'
+            : 'AN540-replay.json',
   {
     stats,
     checks,
