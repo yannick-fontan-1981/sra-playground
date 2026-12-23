@@ -86,7 +86,7 @@ async function decide() {
   const {solo}=await import('../../docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs');
   const receive=async()=>(await once(process,'message'))[0];
   const {board,budgets}=await receive();
-  const methods={},feedback={},events=[];
+  const methods={},feedback={},events=[],principles=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
   const audit=process.env.HID_IMPACT && await impactProbe(process.env.HID_IMPACT);
@@ -115,10 +115,17 @@ async function decide() {
   globalThis.i2Record=(kind,v)=>{
     if (kind==='pilot') {
       inc(methods,v.strategy);
+      if (/^(subgoal-|probe-(focus|motion)$)/.test(v.strategy)) {
+        principles.push({ticket:v.ticket,rule:v.strategy,cost:v.cost,
+          origins:v.induction?.origins,sites:v.induction?.sites,alternatives:v.induction?.predictions});
+      }
       if (v.landing) events.push({ticket:v.ticket,cost:v.cost,models:v.landing.models,
         revisions:v.landing.revisions,credit:v.landing.credit,expected:v.landing.expected});
     }
-    if (kind==='result') inc(feedback,v.outcome);
+    if (kind==='result') {
+      inc(feedback,v.outcome);
+      if (principles.at(-1)?.ticket===v.ticket) principles.at(-1).outcome=v.outcome;
+    }
   };
   const summary=await solo('anonymous',board,async request=>{
     process.send({kind:'act',request});
@@ -127,7 +134,7 @@ async function decide() {
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
-  process.send({kind:'result',summary,methods,feedback,events,shadows,impact:audit?.(),
+  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,impact:audit?.(),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   process.disconnect();
 }

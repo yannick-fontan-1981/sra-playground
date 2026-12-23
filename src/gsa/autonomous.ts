@@ -19,6 +19,7 @@ import { agreement } from '../sic/gsa-native-library.ts';
 import { gridRules } from './grids.ts';
 import { TwinModel } from './twins.ts';
 import { LandingPolicy } from './landing-policy.mjs';
+import { LocalInquiry } from './local-inquiry.mjs';
 
 export type Board = {
   o: NativeObservation;
@@ -75,6 +76,7 @@ type Extension = {
 };
 export class Autonomous {
   private landings = new LandingPolicy();
+  private inquiry = new LocalInquiry();
   private extension?: Extension;
   private fallback: GsaPilot;
   private cycles = permutations();
@@ -119,6 +121,7 @@ export class Autonomous {
   }
   boundary() {
     this.landings.boundary();
+    this.inquiry.boundary();
     this.extension?.boundary();
     if (this.night >= 56) this.review = new Review();
     this.transfer?.boundary();
@@ -201,10 +204,12 @@ export class Autonomous {
     const tied =
       p && choices.some((other) => p && key(other.command) !== key(p.command) && score(p) === score(other));
     if (!p || tied || score(p) <= 0) {
-      const exploratory = this.fallback.choose(b.o, b.inputs, b.left, true);
+      const probe = this.inquiry.propose(b);
+      const exploratory = probe ? undefined : this.fallback.choose(b.o, b.inputs, b.left, true);
       const command = b.inputs.find((x) => key(x) === exploratory?.command);
-      if (!command || !exploratory) return;
-      p = {
+      if (probe) p = probe;
+      else if (!command || !exploratory) return;
+      else p = {
         rule: exploratory.strategy,
         command,
         cost: exploratory.depth + 1,

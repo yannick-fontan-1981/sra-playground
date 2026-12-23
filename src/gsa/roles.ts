@@ -1,4 +1,5 @@
 import { alternatives, relevance } from './deliberate.ts';
+import { composeSubgoals } from './subgoals.ts';
 import { deliveryPlan, counterPlan } from './delivery.ts';
 import { advance, confirms, directions, readBoard, type Board as Pose } from '../sic/context-board.ts';
 import { exposeGround } from '../sic/context-delivery.ts';
@@ -72,6 +73,7 @@ export class Roles {
   private fold?: number;
   private source?: NonNullable<ReturnType<typeof counterPlan>>['proof'];
   private expanded = false;
+  private segment?: 'joint' | 'local';
   private alternative?: number;
   private choices = 0;
   constructor(stage = 0, fold?: number) {
@@ -95,6 +97,7 @@ export class Roles {
     this.pose = undefined;
     this.source = undefined;
     this.expanded = false;
+    this.segment = undefined;
     this.alternative = undefined;
     this.choices = 0;
     this.stopped = false;
@@ -127,6 +130,7 @@ export class Roles {
       return;
     }
     if (!this.route.length) {
+      this.segment = undefined;
       this.route = search(before, b.left) ?? [];
       if (!this.route.length && this.stage >= 40) {
         const model = alternatives(before, b.left, b.o.observation_ref, this.fold);
@@ -149,6 +153,16 @@ export class Roles {
             this.source = rival.proof;
           }
         }
+      }
+    }
+    if (!this.route.length && before.delivery) {
+      const route = composeSubgoals(before, b.left);
+      if (route) {
+        this.pose = before = route.pose;
+        this.route = route.steps;
+        this.segment = route.complete ? 'joint' : 'local';
+        this.source = undefined;
+        this.alternative = route.actor;
       }
     }
     const axis = this.route[0];
@@ -185,7 +199,7 @@ export class Roles {
         : this.source
           ? { induction: { kind: 'rear', ...this.source } }
           : {}),
-      rule: this.expanded
+      rule: this.segment ? 'subgoal-' + this.segment : this.expanded
         ? axis === 0
           ? 'stance-focus'
           : known
@@ -235,8 +249,14 @@ export class Roles {
         }
         this.pose = pose;
         if (this.source && (--this.source.distance <= 0 || a !== axis)) this.source = undefined;
-        if (a === axis) this.route.shift();
-        else this.route = [];
+        if (a === axis) {
+          this.route.shift();
+          if (!this.route.length) this.segment = undefined;
+        }
+        else {
+          this.route = [];
+          this.segment = undefined;
+        }
         return a === axis;
       },
     };
