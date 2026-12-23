@@ -8,7 +8,7 @@ import { identity } from '../../../../../src/gsa/response-search.mjs';
 const lessons = unpack('AN687'),
   gates = read('AN701.json').library;
 export async function investigate(s, paid, fold, arm, limit, drop = [], controls = {}) {
-  const policy = controller(
+  const policy = (controls.factory ?? controller)(
     lessons.filter((t) => !controls.removePatterns?.includes(t.fold)),
     gates.filter((t) => !controls.removeConditions?.includes(t.fold)),
     fold,
@@ -63,6 +63,7 @@ export async function investigate(s, paid, fold, arm, limit, drop = [], controls
       from: p.from,
       source: p.source,
       claim: p.claim,
+      ...(controls.factory ? { recovered: p.recovered } : {}),
       pass,
       after: digest(b),
     });
