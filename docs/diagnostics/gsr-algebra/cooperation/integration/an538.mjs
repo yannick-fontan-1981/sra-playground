@@ -7,9 +7,13 @@ import assert from 'node:assert/strict';
 import { InventiveRevision } from '../../../../../src/gsa/inventive-revision.mjs';
 import { PairRevision } from '../../../../../src/gsa/pair-revision.mjs';
 import { GoalRevision } from '../../../../../src/gsa/goal-revision.mjs';
+import { ObjectiveRevision } from '../../../../../src/gsa/objective-revision.mjs';
+import { selectModel } from '../../../../../src/gsa/win-hypotheses.mjs';
+const objectives = process.argv.includes('--objectives');
+const fits = objectives ? read('AN582.json').models : null;
 const protect = process.argv.includes('--protect');
 const review = protect || process.argv.includes('--review');
-const goals = review || process.argv.includes('--goals');
+const goals = objectives || review || process.argv.includes('--goals');
 const guard = process.argv.includes('--guard');
 const pairs = guard || process.argv.includes('--pairs');
 const recursive = process.argv.includes('--closure');
@@ -23,7 +27,13 @@ const data = unpack('AN513'),
   effects = unpack('AN510'),
   models = read('AN522.json').models;
 const refs = unpack(
-    (goals ? 'AN564-guard-' : pairs || discover ? 'AN540-adaptive-' : 'AN527-recall-') + shard,
+    (objectives
+      ? 'AN576-protected-'
+      : goals
+        ? 'AN564-guard-'
+        : pairs || discover
+          ? 'AN540-adaptive-'
+          : 'AN527-recall-') + shard,
   ),
   records = [];
 for (const [j, g] of data.entries()) {
@@ -41,26 +51,36 @@ for (const [j, g] of data.entries()) {
   const branches = {},
     states = new Map();
   assert.ok(!(adaptive && control));
-  for (const arm of protect
-    ? ['protected']
-    : review
-      ? ['observed', 'cautious', 'challenge']
+  for (const arm of objectives
+    ? ['witness', 'rank', 'visual', 'investigate', 'rotate']
+    : protect
+      ? ['protected']
+      : review
+        ? ['observed', 'cautious', 'challenge']
+        : goals
+          ? ['reference', 'amplitude', 'matched', 'backward']
+          : guard
+            ? ['guard']
+            : pairs
+              ? ['baseline', 'single', 'blind', 'checked']
+              : recursive
+                ? ['closure']
+                : discover
+                  ? ['baseline', 'attempt', 'strict', 'question', 'shift']
+                  : adaptive
+                    ? ['adaptive']
+                    : control
+                      ? ['fixed', 'local', 'rotate', 'avoidOnly', 'contrastOnly']
+                      : ['recall', 'anchor', 'predict', 'inquiry']) {
+    const Agent = objectives
+      ? ObjectiveRevision
       : goals
-        ? ['reference', 'amplitude', 'matched', 'backward']
-        : guard
-          ? ['guard']
-          : pairs
-            ? ['baseline', 'single', 'blind', 'checked']
-            : recursive
-              ? ['closure']
-              : discover
-                ? ['baseline', 'attempt', 'strict', 'question', 'shift']
-                : adaptive
-                  ? ['adaptive']
-                  : control
-                    ? ['fixed', 'local', 'rotate', 'avoidOnly', 'contrastOnly']
-                    : ['recall', 'anchor', 'predict', 'inquiry']) {
-    const Agent = goals ? GoalRevision : pairs ? PairRevision : discover ? InventiveRevision : CausalRevision;
+        ? GoalRevision
+        : pairs
+          ? PairRevision
+          : discover
+            ? InventiveRevision
+            : CausalRevision;
     const world = new Agent(
       s.commands,
       {
@@ -70,7 +90,7 @@ for (const [j, g] of data.entries()) {
       },
       model,
       initial.blocks,
-      arm,
+      objectives ? { arm, fit: selectModel(fits, fold) } : arm,
     );
     const runs = [];
     for (const [p, plan] of plans.causal.entries()) {
@@ -112,7 +132,11 @@ for (const [j, g] of data.entries()) {
           assert.equal(refStep.i, i);
           assert.equal(refStep.after, after);
         }
-        if (goals && (arm === 'reference' || p === 0)) {
+        if (objectives && (arm === 'witness' || p < 2)) {
+          const e = ref.branches.protected[p].events[t];
+          assert.equal(e.i, i);
+          assert.equal(e.after, after);
+        } else if (!objectives && goals && (arm === 'reference' || p === 0)) {
           const sample = ref.branches.guard[p].events[t];
           assert.equal(sample.i, i);
           assert.equal(sample.after, after);
@@ -130,25 +154,27 @@ for (const [j, g] of data.entries()) {
   records.push({ code, fold, split, branches });
 }
 const id =
-  (protect
-    ? 'AN576-protected-'
-    : review
-      ? 'AN576-'
-      : goals
-        ? 'AN574-'
-        : guard
-          ? 'AN564-guard-'
-          : pairs
-            ? 'AN562-'
-            : recursive
-              ? 'AN551-live-'
-              : discover
-                ? 'AN550-'
-                : adaptive
-                  ? 'AN540-adaptive-'
-                  : control
-                    ? 'AN539-'
-                    : 'AN538-') + shard;
+  (objectives
+    ? 'AN586-'
+    : protect
+      ? 'AN576-protected-'
+      : review
+        ? 'AN576-'
+        : goals
+          ? 'AN574-'
+          : guard
+            ? 'AN564-guard-'
+            : pairs
+              ? 'AN562-'
+              : recursive
+                ? 'AN551-live-'
+                : discover
+                  ? 'AN550-'
+                  : adaptive
+                    ? 'AN540-adaptive-'
+                    : control
+                      ? 'AN539-'
+                      : 'AN538-') + shard;
 publish(id + '.json', { digest: store(id, records), games: records.length });
 console.log(
   id,

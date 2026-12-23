@@ -73,3 +73,44 @@ export function hypothesize(s, qs, origin, history, commands, fit) {
   const { rows, pairs } = opportunities(s, qs, history, commands);
   return { ranking: rank(withContext(rows, origin, s), fit), pairs };
 }
+
+// One grounded relation, or a conjunction of newly achievable relations.
+// A pair is only a proposal. Applying one action may invalidate the other.
+export function candidates({ ranking, pairs }, budget, blocked = new Set()) {
+  const at = (i) => ranking.find((r) => r.i === i);
+  const list = [];
+  function offer(facts, path, value) {
+    const goals = facts.filter((g) => !blocked.has(g));
+    if (!goals.length || path.length > budget) return;
+    const key = goals.join('&');
+    if (!blocked.has(key)) list.push({ goals, path, key, score: value + Math.min(3, goals.length) * 0.15 });
+  }
+  for (const r of ranking) offer(r.goals, [r.i], r.strength + r.score);
+  for (const p of pairs) {
+    const a = at(p.a),
+      b = at(p.b);
+    offer(p.goals, a.score >= b.score ? [a.i, b.i] : [b.i, a.i], (a.score + b.score) / 2 + 0.25);
+  }
+  return list.sort((a, b) => b.score - a.score || a.path.length - b.path.length);
+}
+
+export function openings(commands, belief, root, state, fit) {
+  const first = commands.map((_, i) => belief.predict(root, i, state, []));
+  const ideas = hypothesize(root, first, root, [], commands, fit);
+  const proposals = candidates(ideas, 2);
+  const plans = [];
+  // At least two gestures to leave the two calibration origins.
+  for (const p of proposals) {
+    const path = p.path.slice();
+    if (path.length === 1) path.push(path[0]);
+    if (!plans.some((t) => t.path[0] === path[0])) plans.push({ path, goal: p.goals });
+    if (plans.length === 2) break;
+  }
+  for (const r of ideas.ranking) {
+    if (plans.length === 2) break;
+    if (plans.some((t) => t.path[0] === r.i)) continue;
+    const alt = ideas.ranking.filter((t) => t.i !== r.i).sort((a, b) => b.volume - a.volume)[0];
+    plans.push({ path: [r.i, alt?.i ?? r.i], goal: [] });
+  }
+  return plans;
+}
