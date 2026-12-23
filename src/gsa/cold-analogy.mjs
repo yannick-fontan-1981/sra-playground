@@ -11,7 +11,7 @@ const shape = (ids) =>
         ? [ids.slice(0, i).filter((k) => k === 6).length / Math.max(1, ids.filter((k) => k === 6).length - 1)]
         : [1, 2, 3, 4].map((k) => Number(k === id)),
   }));
-export function nominate(library, fold, frame, commands) {
+export function nominate(library, fold, frame, commands, natural = false) {
   const target = shape(commands.map((c) => c.id)),
     context = setting(frame),
     candidates = [];
@@ -23,6 +23,7 @@ export function nominate(library, fold, frame, commands) {
       context.length;
     const maps = new Map();
     for (const { seq, j, other, delta, expected, contrast } of source.pairs) {
+      if (natural && j !== 0) continue;
       const roles = [...new Set([...seq, other])],
         key = roles.join('/');
       if (!maps.has(key)) maps.set(key, assignments(roles, original, target)[0]);
@@ -51,7 +52,12 @@ export function nominate(library, fold, frame, commands) {
       });
     }
   }
-  return candidates.sort((a, b) => a.cost - b.cost)[0] ?? null;
+  candidates.sort((a, b) => a.cost - b.cost);
+  if (!natural) return candidates[0] ?? null;
+  // One prediction per ordered pair, fixed BEFORE either response is observed.
+  const index = {};
+  for (const c of candidates) index[c.seq[0] + '/' + c.other] ??= c;
+  return index;
 }
 export function contrastOf(plan, runs) {
   if (!plan) return { verdict: 'unbound', score: 0 };

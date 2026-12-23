@@ -5,15 +5,19 @@ import { unpack, store } from './an352-io.mjs';
 import { hash } from './an313-receipts.mjs';
 import { response } from '../../../../../src/gsa/causal-sensor.mjs';
 import { ColdPolicy, forced, agrees, nominate, contrastOf } from '../../../../../src/gsa/cold-analogy.mjs';
+import { repairFailure, naturalRoute } from '../../../../../src/gsa/contrast-repair.mjs';
+const repeat = process.argv.includes('--replicate');
+const natural = repeat || process.argv.includes('--natural');
 const shard = Number(process.argv.find((a) => a.startsWith('--part='))?.slice(7));
 assert.ok([0, 1, 2].includes(shard));
 const library = [0, 1, 2].flatMap((j) => unpack('AN614-' + j)),
   records = [];
 for (const [idx, { code, fold, split }] of games.entries()) {
   if (idx % 3 !== shard) continue;
-  const s = await start(code, 1);
-  const plan = nominate(library, fold, s.b.frame, s.commands);
-  const seal = hash(plan);
+  const s = await start(code, 1, repeat ? 'AN623/v1/' : undefined);
+  const proposals = nominate(library, fold, s.b.frame, s.commands, natural);
+  let plan = natural ? null : proposals;
+  const seal = hash(proposals);
   if (plan) assert.notEqual(plan.fold, fold);
   const states = new Map();
   async function trial(agent, prefix, watch = false) {
@@ -66,20 +70,27 @@ for (const [idx, { code, fold, split }] of games.entries()) {
   }
   const local = new ColdPolicy(s.commands),
     solo = [];
-  for (let p = 0; p < 3 && !solo.at(-1)?.pass; p++) solo.push(await trial(local, []));
+  for (let p = 0; !natural && p < 3 && !solo.at(-1)?.pass; p++) solo.push(await trial(local, []));
   const shared = new ColdPolicy(s.commands),
     tests = [];
   for (let p = 0; p < 2 && !tests.at(-1)?.pass; p++) tests.push(await trial(shared, forced(plan, p)));
+  if (natural && tests.length === 2) plan = proposals[tests.map((r) => r.events[0].i).join('/')] ?? null;
+  if (plan) assert.notEqual(plan.fold, fold);
   const prediction = contrastOf(plan, tests);
-  const branches = { solo };
+  const repair = natural ? repairFailure(tests) : [];
+  const branches = natural ? {} : { solo };
   const cache = new Map();
-  for (const arm of ['local', 'direct', 'prefix', 'checked', 'reversed']) {
+  for (const arm of natural
+    ? ['local', 'direct', 'checked', 'reversed', 'repair', 'guarded']
+    : ['local', 'direct', 'prefix', 'checked', 'reversed']) {
     if (tests.at(-1)?.pass) {
       branches[arm] = tests;
       continue;
     }
-    const commands = forced(plan, 2, arm, prediction.verdict);
-    const watch = arm === 'checked' && commands.length > 0;
+    const commands = natural
+      ? naturalRoute(plan, prediction, repair, arm, tests)
+      : forced(plan, 2, arm, prediction.verdict);
+    const watch = (arm === 'checked' || (arm === 'guarded' && !repair.length)) && commands.length > 0;
     const k = JSON.stringify([commands, watch]);
     if (!cache.has(k)) {
       const agent = new ColdPolicy(s.commands);
@@ -89,10 +100,20 @@ for (const [idx, { code, fold, split }] of games.entries()) {
     }
     branches[arm] = tests.concat(cache.get(k));
   }
-  assert.equal(hash(plan), seal);
-  records.push({ code, fold, split, plan, seal, prediction, commands: s.commands, branches });
+  assert.equal(hash(proposals), seal);
+  records.push({
+    code,
+    fold,
+    split,
+    plan,
+    seal,
+    prediction,
+    ...(natural ? { repair } : {}),
+    commands: s.commands,
+    branches,
+  });
 }
-const id = 'AN620-' + shard;
+const id = (repeat ? 'AN623-' : natural ? 'AN622-' : 'AN620-') + shard;
 publish(id + '.json', { digest: store(id, records), games: records.length });
 console.log(
   id,
