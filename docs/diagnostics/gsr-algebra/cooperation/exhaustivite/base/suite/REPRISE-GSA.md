@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN685–696](../../../integration/AN696-RAPPORT.md)** · 22/137 maintenus. Sur les 19 échecs communs, 136 états nouveaux contre 62 sans transfert, aucun passage. [Reprise AN697](../../../integration/AN696-RAPPORT.md#reprise).
+**[Bilan AN697–708](../../../integration/AN708-RAPPORT.md)** · 22/137 au budget court. Sur les 19 échecs communs au budget étendu, GMAP dépend d’AS66 dans l’ordre habituel et SMLP passe aussi sans transfert. [Reprise AN709](../../../integration/AN708-RAPPORT.md#reprise).
+
+**[Bilan AN685–696](../../../integration/AN696-RAPPORT.md)** · 22/137 maintenus. Sur les 19 échecs communs, 136 états nouveaux contre 62 sans transfert, aucun passage.
 
 **[Bilan AN673–684](../../../integration/AN684-RAPPORT.md)** · 22 premiers niveaux sur 137, dont 10 sur 35 hors développement. Quatre gains via HID. DICO dépend des exemples de pointage.
 

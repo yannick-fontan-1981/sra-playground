@@ -33,6 +33,13 @@ for (const a of audits.filter(
         const r = await investigate(s, paid, a.fold, arm, 256, drop, { order, ...extra });
         return { pass: r.pass, calls: r.calls, length: r.path?.length };
       };
+      if (process.argv.includes('--rules')) {
+        const rules = { removePatterns: family, removeConditions: family.filter((f) => f !== id) };
+        const filtered = await test('transfer', [], rules),
+          roleOnly = await test('unfiltered', [], rules);
+        data.push({ code: a.code, source: id, order, filtered, roleOnly });
+        continue;
+      }
       const transfer = await test('transfer'),
         local = await test('local'),
         without = await test('transfer', [id]);
@@ -59,5 +66,5 @@ for (const a of audits.filter(
     }
   }
 }
-publish('AN708-order-' + shard + '.json', data);
+publish((process.argv.includes('--rules') ? 'AN708-rules-' : 'AN708-order-') + shard + '.json', data);
 console.log('orders', shard, data.length);
