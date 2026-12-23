@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Bilan AN661–672](AN672-RAPPORT.md)** · 16 premiers niveaux sur 137 avec cinq gestes économisés. Variante exploratoire à 18, dont VC33 dépend de TEQU. [Reprise AN673](AN672-RAPPORT.md#reprise).
+**[Bilan AN673–684](AN684-RAPPORT.md)** · 22 premiers niveaux sur 137, dont 10 sur 35 hors développement. Quatre gains via HID. DICO dépend des exemples de pointage. [Reprise AN685](AN684-RAPPORT.md#reprise).
+
+**[Bilan AN661–672](AN672-RAPPORT.md)** · 16 premiers niveaux sur 137 avec cinq gestes économisés. Variante exploratoire à 18, dont VC33 dépend de TEQU.
 
 **[Bilan AN649–660](AN660-RAPPORT.md)** · 16 premiers niveaux sur 137 avec pointage Logos, 12 à menu historique. AMZE dépend des exemples de PIPE dans le banc apparié.
 
