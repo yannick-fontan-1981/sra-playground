@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN589–600](../../../integration/AN600-RAPPORT.md)** · COMB, 9 passages détectés sur 10. Politique adaptative à 10 puis 9 jeux sur 137, amplitude à 11 sur les deux ouvertures. [Reprise AN601](../../../integration/AN600-RAPPORT.md#reprise).
+**[Bilan AN601–612](../../../integration/AN612-RAPPORT.md)** · 32 départs réussis sur 34 après apprentissage local. Contrôleur prudent à 12 puis 11 premiers niveaux sur 137. [Reprise AN613](../../../integration/AN612-RAPPORT.md#reprise).
+
+**[Bilan AN589–600](../../../integration/AN600-RAPPORT.md)** · COMB, 9 passages détectés sur 10. Politique adaptative à 10 puis 9 jeux sur 137, amplitude à 11 sur les deux ouvertures.
 
 **[Bilan AN577–588](../../../integration/AN588-RAPPORT.md)** · À ouvertures fixes, LS19 et SPOR gagnés par deux variantes distinctes. Chacune atteint 10 jeux sur 137 contre 9.
 
