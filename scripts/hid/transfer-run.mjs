@@ -197,6 +197,9 @@ async function decide() {
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
   process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,revisions,impact:audit?.(),...(simulations.length?{simulations}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
+  // A long level may exceed the IPC socket buffer. Wait until the parent
+  // has received the whole record before closing the channel.
+  assert.equal((await receive()).kind,'received');
   process.disconnect();
 }
 
@@ -249,6 +252,7 @@ export async function run(game,fold,budgets) {
       assert(inbox.length,'Pilot exited without a receipt');
       const msg=inbox.shift();
       if (msg.kind==='result'){
+        child.send({kind:'received'});
         assert.equal((await exit)[0],0);
         assert.equal(msg.summary.actions,steps.length);
         assert.equal(msg.summary.levels,current.levelsCompleted);

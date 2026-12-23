@@ -1,4 +1,4 @@
-name: HID-13 · 01 · revise physical roles from public contacts
+name: HID-13 · 01b · revise physical roles from public contacts
 on:
   push:
     branches: [feat/gsa-world-models]
