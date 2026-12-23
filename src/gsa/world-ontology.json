@@ -2,6 +2,12 @@
   "version": 1,
   "source": "GSA/AN217",
   "parents": {
+    "intervention": [
+      "event"
+    ],
+    "responseTo": [
+      "dependence"
+    ],
     "concept": [],
     "component": [
       "entity"
@@ -172,6 +178,10 @@
     ]
   },
   "relations": {
+    "responseTo": [
+      "intervention",
+      "display"
+    ],
     "equalCount": [
       "population",
       "population"
@@ -245,6 +255,25 @@
     "destination": "occupancy"
   },
   "schemas": {
+    "responseTo": {
+      "from": "intervention",
+      "to": "display",
+      "roles": [
+        "instrument",
+        "indicator"
+      ],
+      "expects": "transformation",
+      "alternative": "unchanged or unrelated display",
+      "condition": "responseTo",
+      "source": "HID-08",
+      "exceptions": [
+        "unobservable",
+        "confounded"
+      ],
+      "witness": "control",
+      "scope": "frame",
+      "missing": "effect"
+    },
     "equalCount": {
       "from": "population",
       "to": "population",

@@ -21,7 +21,7 @@ test('malformed declarations fail at load time', () => {
     assert.throws(() => compileOntology(data));
   }
 });
-test('seven migrated schemas preserve complete models, including missing arguments', () => {
+test('migrated schemas preserve complete models, including missing arguments', () => {
   assert.deepEqual(Object.keys(schemas), Object.keys(ontology.data.schemas));
   for (const [id, s] of Object.entries(schemas)) {
     const graphs = [undefined, ontology].map((lib) => {
@@ -213,4 +213,15 @@ test('no click input, ambiguous identity and an incomplete contrast do not licen
   assert.equal(t.test, undefined);
   assert.equal(t.ontology.test, undefined);
   assert.equal(r.review(b, undefined, 'change', { results: [] }).ontology.revision, undefined);
+});
+
+test('HID responseTo requires an intervention and a control before attributing an effect', () => {
+  const pair = [
+    { type: 'intervention', id: 'gesture' },
+    { type: 'display', id: 'observed' },
+  ];
+  const result = ontology.match('responseTo', pair, ['confounded']);
+  assert.equal(result.witness, 'control');
+  assert.ok(result.missing.includes('effect'));
+  assert.throws(() => ontology.match('responseTo', pair.toReversed()));
 });

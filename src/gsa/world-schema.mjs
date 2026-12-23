@@ -13,6 +13,7 @@ export const parents = Object.freeze({
   contrast: 'distinction',
   stationTarget: 'dependence',
   stationDisplay: 'dependence',
+  responseTo: 'dependence',
   correspondence: 'relation',
   inclusion: 'relation',
   distinction: 'relation',
