@@ -208,7 +208,7 @@ function schedule() {
 const view=({frame,level,levelsCompleted,state,availableActionIds})=>
   ({frame,level,levelsCompleted,state,availableActionIds});
 
-async function run(game,fold,budgets) {
+export async function run(game,fold,budgets) {
   const {dispatcher}=await import('./native.mjs');
   const seed=parseInt(hash('I1/'+game.code).slice(0,8),16);
   const engine=dispatcher(seed);
@@ -344,4 +344,4 @@ async function batch(key,out) {
   }
 }
 if (process.send) await decide();
-else await batch(process.argv[2],process.argv[3]);
+else if (process.argv[1]===file) await batch(process.argv[2],process.argv[3]);

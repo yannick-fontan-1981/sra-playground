@@ -1,0 +1,8 @@
+# AN741 · Dix jeux entièrement résolus de plus
+
+Référence fixe ff562c53df199ebf5a1705a51fc67c6f5deaeb06, HID-12 complet et extension à HDDM. Cible de dix jeux terminés supplémentaires nets par GSA sans décision de SIC. Conserver séparément victoires partielles, nouveaux jeux commencés et régressions. Le passage du premier niveau seul ne suffit pas.
+
+- AN741. Reprendre le pilote anonyme et le protocole de scripts/hid/transfer-run.mjs. Même graine publique de campagne, budgets de livraison, départ au premier niveau et arrêt à la première limite. Aucun accès du décideur aux identités, moteurs, traces témoins, noms ou positions fixes. Le dispositif de mesure connaît les identités et les familles. Une action réellement envoyée coûte un geste, pas de redémarrage gratuit et pas de consultation du simulateur natif pour choisir.
+- AN742–744. Sur les observations publiques des échecs, reconnaître les relations et les préconditions des compétences existantes. Faire prédire à plusieurs modèles les conséquences d'actions possibles et composer les compétences vers un but explicite. Prévoir le retour qui confirme ou infirme chaque mécanisme avant de le choisir.
+- AN745–748. Fermer la boucle observation, anticipation, action, vérification et révision. Contrôler les apports par retrait et vérifier les nouvelles solutions par rejeu. Reprendre les groupes de blocages suivants, corriger les régressions et répéter jusqu'au critère de gain. Toute extension après inspection du panel est de développement. Les contrôles par permutation et les nouvelles configurations seront rapportés à part.
+- Refaire le panel complet pour le verdict. Aucun gain de chantier parallèle ne sera attribué à la présente méthode sans témoin. Pas de fusion sur main, aucune publication du site.
