@@ -57,6 +57,7 @@ export async function investigate(s, paid, fold, arm, limit, drop = [], controls
     } else b = await step(d, p.cmd);
     calls += charged;
     const pass = progress(s.b, b);
+    policy.feedback?.(n, p, b.frame, pass);
     checks.push({
       path: path.map(identity),
       charged,
