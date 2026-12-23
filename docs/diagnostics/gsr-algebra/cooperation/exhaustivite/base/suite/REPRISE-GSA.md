@@ -1,6 +1,8 @@
 # Reprendre GSA après B271
 
-**[Bilan AN625–636](../../../integration/AN636-RAPPORT.md)** · 11 premiers niveaux sur 137 à froid. ELAS gagné aussi par le cycle local. L'analogie change 2 parcours contre 23. [Reprise AN637](../../../integration/AN636-RAPPORT.md#reprise).
+**[Bilan AN637–648](../../../integration/AN648-RAPPORT.md)** · 12 premiers niveaux sur 137 à froid. Gain SP80 également obtenu par une durée fixe. [Reprise AN649](../../../integration/AN648-RAPPORT.md#reprise).
+
+**[Bilan AN625–636](../../../integration/AN636-RAPPORT.md)** · 11 premiers niveaux sur 137 à froid. ELAS gagné aussi par le cycle local. L'analogie change 2 parcours contre 23.
 
 **[Bilan AN613–624](../../../integration/AN624-RAPPORT.md)** · 10 premiers niveaux sur 137 à froid. Correction locale utile sur COMB, aucun gain propre au transfert vérifié.
 
