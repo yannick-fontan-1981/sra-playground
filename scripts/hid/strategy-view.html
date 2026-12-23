@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HID-11 · Intentions et stratégies</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f4f2;color:#142e31;margin:0;font:16px/1.45 system-ui,sans-serif}main,header>div{max-width:1120px;margin:auto;padding:22px}header{background:#102f33;color:white}header small{color:#93e6c2}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:8px 0}h2,h3,p{margin:6px 0 12px}h2{letter-spacing:-.025em}small,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.tag{color:#10755f}section{background:#fff;margin:0 0 20px;border:1px solid #dde3de;padding:20px;border-radius:16px}button,input,select{font:inherit;border-radius:7px;padding:6px 10px;border:1px solid #bdccca;background:white;color:inherit;max-width:100%}input[type=range]{padding:0;accent-color:#096c57;width:100%}button,select{cursor:pointer}button:hover{background:#d9f9ec}button:disabled{opacity:.45}.row,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.stats{gap:14px 38px;color:#c6dbd8}.stats b{display:block;color:#adf8cf;font-size:24px;font-variant-numeric:tabular-nums}.view{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin-top:18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frame{background:#142e31;border-radius:8px;color:#fff;padding:10px;font-size:14px}canvas{width:100%;display:block;image-rendering:pixelated;margin-top:6px}article{min-width:0}#sequence{display:block;overflow-wrap:anywhere;font:600 18px/1.45 ui-monospace,monospace;letter-spacing:.12em;color:#1a564f}#verdict{font-weight:bold;padding:9px 12px;border-radius:8px;margin:12px 0}.ok{background:#def4ea;color:#10684b}.fail{background:#ffe9dd;color:#8f350c}.off{background:#e9eff0}ul{padding-left:20px}.table{overflow:auto;max-height:510px;margin-top:12px}table{border-spacing:0;border-collapse:separate;font-variant-numeric:tabular-nums;width:100%;font-size:14px}th{background:#e6eeec;position:sticky;top:0}td,th{text-align:right;white-space:nowrap;padding:8px 12px;border-bottom:1px solid #dde3de}tr>*:first-child{text-align:left}td button{padding:2px 6px;font-weight:bold}#step{margin-left:auto;font-variant-numeric:tabular-nums}.hint{color:#466466;font-size:14px}a{color:#006c58} @media(max-width:810px){.view{grid-template-columns:1fr}main,header>div{padding:12px}section{padding:12px}.frame{padding:6px}.stats{gap:12px}#step{margin:0}}
+</style>
+<header><div><small>GSA · HID-11 · 66b8f6b8</small><h1>Intentions et stratégies</h1><div class="stats" id="stats"></div></div></header>
+<main><section><div class="tag">01 / Du plan à l’observation</div>
+<h2>Rejouer une décision</h2>
+<div class="row"><select id="game" aria-label="Jeu"></select><select id="level" aria-label="Niveau"></select><strong id="step"></strong></div>
+<div class="view"><article><div class="pair"><div class="frame">Avant<canvas width="64" height="64"></canvas></div><div class="frame">Après<canvas width="64" height="64"></canvas></div></div>
+<input type="range" min="1" id="range" aria-label="Geste">
+<div class="row"><button id="prev" aria-label="Précédent">←</button><button id="next" aria-label="Suivant">→</button><button id="miss">Prochain désaccord</button></div>
+<div id="verdict"></div><div id="detail" class="hint"></div></article>
+<article><div class="tag">Intention avant le geste</div><h3 id="intent"></h3><p id="target"></p><div class="tag">Séquence envisagée</div><span id="sequence"></span><p class="hint" id="via"></p><div class="tag">Options examinées</div><ul id="options"></ul><p class="hint" id="note"></p></article></div>
+<p class="hint">Les flèches indiquent les directions et ◆ une interaction. Le plan est recalculé après chaque geste. L’image de droite peut déjà montrer le niveau suivant. Seul le moteur valide un niveau.</p></section>
+<section><div class="tag">02 / Transfert visuel</div><h2>Les gains résistent-ils aux transformations ?</h2>
+<p>Les neuf essais supplémentaires repartent du niveau 1 des trois jeux débloqués. Chaque transformation conserve les commandes correspondantes. Les nombres indiquent les niveaux franchis.</p>
+<div class="table"><table><thead><tr><th>Jeu</th><th>Original</th><th>Palette</th><th>Miroir</th><th>Axes échangés</th></tr></thead><tbody id="views"></tbody></table></div></section>
+<section><div class="tag">03 / Catalogue historique</div><h2>Comparaison des 137 jeux</h2>
+<div class="row"><input id="query" placeholder="Chercher un jeu" aria-label="Chercher un jeu" size="16"><select id="filter" aria-label="Filtre"><option value="all">Tous</option><option value="focus">Bloqués avant</option><option value="gain">Gains</option><option value="loss">Régressions</option><option value="active">Stratégies actives</option><option value="stuck">Encore bloqués</option></select><span id="count"></span></div>
+<div class="table"><table><thead><tr><th>Jeu</th><th>Total</th><th>HID-10</th><th>HID-11</th><th>Écart</th><th>Direct</th><th>Sans rappel</th><th>Exclusion avant</th><th>Exclusion après</th><th>Gestes</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="hint">Direct limite les stratégies aux trajets directs et désactive les détours ajoutés. Sans rappel retire la mémoire HID-11 entre niveaux. Les exclusions écartent la collection du jeu des apports HID-08 et HID-09. Les codes cliquables ouvrent le rejeu.</p></section>
+<a href="https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51426327143">Campagne GitHub Actions</a> · Une graine par jeu · 137 jeux, hors HDDM
+</main>
+<script>
+const {games,summary,frames,views}=__DATA__;
+const $=id=>document.getElementById(id),put=(k,t)=>$(k).textContent=t;
+const {full,base}=summary.reports;
+$('stats').innerHTML=[[base.won+' → '+full.won,'niveaux sur 923'],[base.blocked+' → '+full.blocked,'jeux bloqués'],[full.complete+' / 137','jeux terminés'],[full.worse.length,'régression']].map(([v,k])=>'<div><b>'+v+'</b>'+k+'</div>').join('');
+const palette=['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC','#F93C31','#1E93FF','#88D8F1','#FFDC00','#FF851B','#921231','#4FCC30','#A356D6'];
+function paint(i,grid){
+ const ctx=document.querySelectorAll('canvas')[i].getContext('2d');
+ for(let n=0;n<4096;n++){ctx.fillStyle=palette[parseInt(grid[n],16)];ctx.fillRect(n%64,n>>6,1,1)}
+}
+const verbs=['','↑','↓','←','→','◆','Clic','Retour'];
+const mode={direct:'Trajet direct',unlock:'Préparer le passage',complete:'Tout activer',minTurns:'Limiter les virages'};
+const goal={delegate:'Préparer un accès à distance',prepare:'Activer les éléments associés',detour:'Rejoindre la cible en évitant les accès bloqués'};
+let current,lv,i;
+function show(k){
+ i=k;const a=lv.actions[i],p=a.plan;
+ $('range').value=i+1;$('prev').disabled=!i;$('next').disabled=i+1===lv.actions.length;
+ put('step','Geste '+(i+1)+' / '+lv.actions.length+'  ·  '+verbs[a.id]);
+ paint(0,lv.grids[i]);paint(1,lv.grids[i+1]);
+ const miss=p?.outcome==='refuted';
+ $('verdict').className=a.credit?'ok':miss?'fail':'off';
+ put('verdict',a.credit?'Niveau validé par le moteur':miss?'Prévision contredite':p?'Retour compatible avec le geste prévu':'Décision du pilote antérieur');
+ put('detail',(a.changed?'Image modifiée':'Image inchangée')+' · Budget de '+lv.budget+' gestes · '+(lv.won?'Niveau franchi en '+lv.actions.length+' gestes':'Niveau non franchi'));
+ put('intent',p?goal[p.kind]:'Aucune stratégie HID-11 engagée');
+ put('target',p?mode[p.mode]+' · départ ('+p.at+') · cible ('+p.target+')'+(p.next?' · position attendue ('+p.next+')':''):'');
+ put('sequence',p?p.forecast.map(id=>verbs[id]).join(' '):'—');
+ put('via',p?(p.forecast.length+' geste(s) prévu(s)'+(p.prior?' · indice du niveau précédent':'')+(p.subgoals?.length?' · '+p.subgoals.map(([k,t,to])=>'n° '+k+' '+({jump:'transfert',operate:'interaction',touch:'contact'})[t]+' ('+to+')').join(', '):'')):'');
+ $('options').innerHTML=p?p.candidates.map(([m,to,n,r])=>'<li>'+mode[m]+(m==='minTurns'?' '+verbs[to]:' ('+to+')')+' · '+n+' gestes · '+(m==='minTurns'?r+' virage(s)':'risque '+r)+'</li>').join(''):'';
+ put('note',p?.kind==='detour'?p.excluded+' approche(s) exclue(s). Les options peuvent partager le même premier geste.':p?'Le risque est un coût interne du modèle. Il ne mesure pas une probabilité.':'');
+}
+function level(l){lv=current.levels[l-1];$('level').value=l;$('range').max=lv.actions.length;show(0)}
+function game(c){current=frames.find(x=>x.code===c);$('game').value=c;$('level').replaceChildren(...current.levels.map(l=>new Option('Niveau '+l.level,l.level)));level(1)}
+$('game').replaceChildren(...frames.map(x=>new Option(x.code,x.code)));
+$('game').onchange=e=>game(e.target.value);$('level').onchange=e=>level(+e.target.value);
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);$('range').oninput=e=>show(+e.target.value-1);
+$('miss').onclick=()=>{
+ const steps=current.levels.flatMap(l=>l.actions.flatMap((a,n)=>a.plan?.outcome==='refuted'?[[l.level,n]]:[]));
+ const [l,n]=steps.find(([l,n])=>l>lv.level||l===lv.level&&n>i)||steps[0];level(l);show(n)
+};
+$('views').innerHTML=views.map(v=>'<tr>'+[v.code,v.native,v.palette,v.mirror,v.transpose].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+function table(){
+ const rows=games.filter(({code,blocked,runs:{full:f,base:b}})=>code.includes($('query').value.trim().toUpperCase())&&({all:true,focus:blocked,active:f.actions.length,gain:f.won>b.won,loss:f.won<b.won,stuck:!f.won})[$('filter').value]);
+ put('count',rows.length+' jeux');
+ $('scores').innerHTML=rows.map(({code,levels,runs:r})=>{
+ const d=r.full.won-r.base.won;
+ return '<tr class="'+(d>0?'ok':d<0?'fail':'')+'">'+[r.full.actions.length?'<button data-id="'+code+'">'+code+'</button>':code,levels,r.base.won,r.full.won,d>0?'+'+d:d,r.direct.won,r.fresh.won,r.reference.won,r.outside.won,r.full.steps].map(v=>'<td>'+v+'</td>').join('')+'</tr>'}).join('');
+}
+$('scores').onclick=e=>{if(e.target.dataset.id){game(e.target.dataset.id);$('game').scrollIntoView({block:'center'})}};
+$('query').oninput=table;$('filter').onchange=table;game(frames[0].code);table();
+</script></html>
