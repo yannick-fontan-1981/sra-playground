@@ -13,6 +13,13 @@ const signal=(code:string,name:string,description:string):PlaygroundEntry=>({
 });
 export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [
   {
+    code: 'HDDM', id: 'hddm-v1', name: 'Handles & Dimensions', group: 'experimental',
+    family: 'dimensions', levels: 8, availability: 'playable',
+    description: 'Eight puzzles combining directional handles, shared loads, pressure plates and exchanges.',
+    sourcePath: 'src/games/hddm/backend.ts',
+    sourceUrl: SOURCE_REPOSITORY + '/blob/main/src/games/hddm/backend.ts',
+  },
+  {
     code: 'DIM6', id: 'dim6-v1', name: 'Dimensions VI', group: 'experimental',
     family: 'dimensions', levels: 8, availability: 'playable',
     description: 'Eight Sokoban puzzles with pressure plates, conditional doors, exclusive floors and living supports.',
