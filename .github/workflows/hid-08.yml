@@ -1,0 +1,58 @@
+name: HID-08 · five waves and held-out groups
+on:
+  push:
+    branches: [feat/gsa-world-models]
+    paths: ['.github/workflows/hid-08.yml']
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [base, A, B, C, D, E, cross]
+        batch: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    env:
+      HID_MODEL: ${{ matrix.arm }}
+      PILOT_SHA: ${{ github.sha }}
+      BATCH: ${{ matrix.batch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/hid/HID-08/*.mjs
+            /src/
+            /scripts/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /experiments/
+            /reference/v6/
+            /reference/v7/
+            /public/python/
+            /docs/architecture/
+            /docs/diagnostics/gsr/controls.json
+            /docs/diagnostics/gsr-algebra/cooperation/exhaustivite/
+            /docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs
+            /docs/diagnostics/gsr-algebra/cooperation/integration/I9-training.json
+            /docs/diagnostics/gsr-algebra/cooperation/integration/catalog.json
+            /docs/diagnostics/gsr-algebra/cooperation/integration/I1-native.json.gz
+            /docs/diagnostics/gsr-algebra/cooperation/integration/i3*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/prepare-python.mjs
+          node scripts/hid/transfer-run.mjs "$BATCH" receipts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave-${{ matrix.arm }}-${{ matrix.batch }}
+          path: receipts/
+          if-no-files-found: error
+          retention-days: 30

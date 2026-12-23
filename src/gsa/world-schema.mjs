@@ -31,6 +31,7 @@ export const parents = Object.freeze({
   role: 'concept',
   event: 'concept',
   outcome: 'concept',
+  intervention: 'event',
   activation: 'event',
   occupancy: 'event',
   transformation: 'event',
@@ -43,6 +44,14 @@ export function isA(type, ancestor) {
 // One link may participate in several models. The right-hand side is never
 // asserted as a percept. "alternative" is retained even after a single success.
 export const schemas = Object.freeze({
+  responseTo: {
+    from: 'intervention',
+    to: 'display',
+    roles: ['instrument', 'indicator'],
+    expects: 'transformation',
+    alternative: 'unchanged or unrelated display',
+    missing: 'effect',
+  },
   equalCount: {
     from: 'population',
     to: 'population',

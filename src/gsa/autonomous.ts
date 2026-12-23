@@ -1,3 +1,4 @@
+import { TaughtInquiry } from './taught-inquiry.mjs';
 import { Review } from './review.ts';
 import { Experiments } from './experiments.ts';
 import { Transfer } from './transfer.ts';
@@ -76,6 +77,7 @@ type Extension = {
   feedback(b: Board, p: Prediction, next: Board, won: boolean): void;
 };
 export class Autonomous {
+  private taught = new TaughtInquiry();
   private landings = new LandingPolicy();
   private inquiry = new LocalInquiry();
   private control = new MobileControl();
@@ -123,6 +125,7 @@ export class Autonomous {
   }
   boundary() {
     this.landings.boundary();
+    this.taught = new TaughtInquiry();
     this.inquiry.boundary();
     this.control = new MobileControl();
     this.extension?.boundary();
@@ -207,7 +210,7 @@ export class Autonomous {
     const tied =
       p && choices.some((other) => p && key(other.command) !== key(p.command) && score(p) === score(other));
     if (!p || tied || score(p) <= 0) {
-      const probe = this.control.propose(b) ?? this.inquiry.propose(b);
+      const probe = this.control.propose(b) ?? this.taught.propose(b) ?? this.inquiry.propose(b);
       const exploratory = probe ? undefined : this.fallback.choose(b.o, b.inputs, b.left, true);
       const command = b.inputs.find((x) => key(x) === exploratory?.command);
       if (probe) p = probe;
@@ -255,6 +258,7 @@ export class Autonomous {
       return 'credit';
     }
     this.control.observe(board, p, next);
+    this.taught.observe(board, p, next);
     const changed = next.o.frame_hash !== board.o.frame_hash;
     const match = await p.test?.(next);
     this.fallback.record(board.o, next.o, p.command, match ?? null);

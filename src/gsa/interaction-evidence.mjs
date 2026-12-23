@@ -44,7 +44,12 @@ export function regions(grid) {
     const tags=[shape,size,frequency,zone,copies];
     const features=tags.map((t,i)=>i+'-'+t);
     features.push(shape+'-'+zone,size+'-'+copies,frequency+'-'+zone);
-    parts.push({at,features,area:q.length});
+    parts.push({at,features,area:q.length,color,zone});
+  }
+  const rim=new Set(parts.filter(p=>p.zone==='edge').map(p=>p.color));
+  for(const p of parts){
+    p.reference=p.zone==='inside'&&rim.has(p.color)&&p.features[2]==='2-small';
+    p.features.push(p.reference?'edge-counterpart':'unbound');
   }
   return {parts,labels};
 }
