@@ -120,6 +120,7 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
     if (op==='resume' && branch) return branchView(id,branch.moves);
     if (op==='advance') {
       assert(id===input.id);
+      assert(!branch || branch.state==='NOT_FINISHED','Bifurcation terminée');
       const agreement=events.find(e=>['agree','autoAgree'].includes(e.type) && e.id===id && e.seq===input.agreement);
       assert(agreement,'Validation absente');
       const accepted=events.find(e=>e.seq===agreement.parent);
@@ -184,11 +185,19 @@ export function openDialogue(root, journal, oracles = process.env.HID_ORACLES) {
           'La validation doit viser une proposition ou une reformulation');
         if (automatic) {
           const mandate=events.findLast(e=>e.type==='agree' && e.id===id);
-          assert(mandate?.untilLevel && mandate.seq===input.request && branch?.seq>mandate.seq &&
-            branch.level===mandate.untilLevel-1 && branch.state==='NOT_FINISHED',
+          const inScope=mandate?.untilWin
+            ? branch && branch.seq>=mandate.fromBranch && accepted.seq>mandate.seq
+            : mandate?.untilLevel && branch?.seq>mandate.seq && branch.level===mandate.untilLevel-1;
+          assert(inScope && mandate.seq===input.request && branch.state==='NOT_FINISHED',
             'Autorisation automatique absente ou terminée');
           assert(accepted.type==='proposal' && accepted.click && input.advance!==false);
           extra.request=mandate.seq;
+        } else if (input.autoUntilWin===true) {
+          assert(!input.autoUntilNextLevel && branch?.state==='NOT_FINISHED' &&
+            accepted.type==='proposal' && accepted.click && accepted.seq>branch.seq &&
+            accepted===events.findLast(e=>e.id===id && e.type==='proposal'),'Mandat invalide');
+          extra.untilWin=true;
+          extra.fromBranch=branch.seq;
         } else if (input.autoUntilNextLevel===true) {
           assert(branch && accepted.type==='proposal' && accepted.click);
           extra.untilLevel=(branch.level??packet(id,'before').level)+1;

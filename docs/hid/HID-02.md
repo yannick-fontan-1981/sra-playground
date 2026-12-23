@@ -38,6 +38,10 @@ Quand Yannick délègue explicitement la suite du niveau, conserver son message 
 
 Après chaque clic, vérifier le résultat avant de choisir la suite. Comparer les prévisions aux sites observés, conserver les écarts et les corrections, puis recalculer le trajet depuis l’état obtenu. Une divergence demande une nouvelle lecture. Ne pas recopier aveuglément le reste du trajet. Au crédit, conserver la dernière image distincte de la transition, le compteur et la première image du niveau suivant. L’autorisation expire au changement de niveau. Reprendre avec une nouvelle validation humaine.
 
+### Auto-validation jusqu’au verdict du jeu
+
+Sur délégation explicite pour tout le jeu, utiliser `autoUntilWin:true` à la place de `autoUntilNextLevel:true`. Le mandat est attaché à la bifurcation courante. Un nouvel accord humain remplace le précédent. Si le premier geste validé a été testé sur une copie, conserver son résultat séparément et utiliser `advance:false` sur l’accord du parcours principal. Enregistrer alors une proposition nouvelle avant toute auto-validation. Conserver le clic exécuté et le motif du changement. Arrêter la progression dès que le moteur quitte `NOT_FINISHED`, y compris en cas de défaite. Un échec ne vaut jamais résolution.
+
 ## Modélisation validée pour la revue
 
 La [modélisation des destinations](../../src/gsa/landing-hypotheses.mjs) étend localement l’ontologie GSA et utilise `WorldGraph`. Elle ne change pas la politique du pilote. La validation humaine concerne la pertinence de l’hypothèse et du principe. Son domaine de transfert reste à mesurer.
@@ -170,6 +174,25 @@ Le [modèle de surfaces](../../src/gsa/limited-sites.mjs) compare une famille de
 Pour tester un retour, comparer deux allers-retours depuis le même état, l’un sur sol ordinaire et l’autre sur le motif. Contrôler position, réserve, invitations et changements à distance. Une invitation manquante motive un essai de retour sur une copie. Réessayer après d’autres actions pour distinguer indisponibilité immédiate et persistance. Un retour réussi ou une réapparition doivent conduire à réviser l’hypothèse.
 
 Sur CAVA 5, le [contrôle natif](../../scripts/hid/cava-surface-check.mjs) retrouve 32 pixels différents, tous sur la dalle testée. Le retour ordinaire réussit. Sur la dalle, les essais immédiat et différé de deux sauts échouent. La durée au-delà de ce test reste inconnue. La simulation ordinaire visite deux fois le même passage. À coût égal, la simulation à usage unique le réserve au geste 13, après les collectes des gestes 7 et 10. Le geste 14 révèle le même changement local. Le geste 15 donne le cinquième crédit de niveau. Ces résultats viennent de la bifurcation guidée, avec consultation de la fiche CAVA. Pour rejouer les contrôles sans avancer le journal, utiliser `node scripts/hid/cava-surface-check.mjs` avec la capture et le journal local contenant l’arrivée au niveau 5.
+
+### Composer les effets et anticiper la victoire
+
+Le [simulateur de trajectoires](../../src/gsa/composed-landings.mjs) reçoit la carte interprétée, les rôles proposés et la famille de déplacements. Son état associe position stabilisée, objets restants, phase des portes et supports déjà quittés. Réserver les exclusions volontaires à la décision. Une case évitée peut rester visuellement proposée. Pour chaque saut, vérifier l’admission, distinguer le site visé de l’arrivée, conserver la mémoire du support quitté, puis appliquer les effets de l’arrivée. Le modèle teste ici deux phases, des paires réciproques et des rôles distincts. Réviser ces hypothèses si le jeu les contredit.
+
+Avant de jouer, chercher un trajet complet depuis chaque premier choix et enregistrer l’ordre des interventions, les crédits attendus et la condition finale. Comparer ensuite les hypothèses en changeant une seule règle. Une limite de recherche laisse la question ouverte. Après chaque clic, contrôler la position, la liste entière des invitations, la légende, les portes et les sols visibles. Recalculer le suffixe depuis l’état confirmé. Garder séparées la longueur en gestes et la largeur de la barre en pixels.
+
+Les six niveaux de CAVA ont donné respectivement 7, 12, 17, 12, 15 et 20 clics. Les deux premiers reprennent le préfixe vérifié. Les autres suivent la bifurcation pédagogique. Les [contrôles natifs du niveau 6](../../scripts/hid/cava-composition-check.mjs) se rejouent avec `node scripts/hid/cava-composition-check.mjs` et le journal local complet. Les rôles de cette expérience sont annotés à partir de la grille initiale. Les coordonnées des gestes sont calculées par le simulateur. Le rejeu compare après coup les empreintes du trajet principal à celles du journal.
+
+| Situation | Prévision et mise à l’épreuve |
+| --- | --- |
+| Combinaison complète | Avant le départ du parcours principal, collectes prévues aux gestes 3, 10 et 19, bascule au 15, victoire au 20. Les vingt positions se confirment ainsi que les invitations des dix-neuf retours jouables. |
+| Départ proposé à gauche | Victoire en 22 gestes sur une copie. L’autre départ économise deux gestes. |
+| Dalles évitées | Victoire en 30 gestes. La dalle raccourcit le parcours sans être indispensable. |
+| Dalles supposées réutilisables | Trajet de 18 gestes invalidé par le sol au geste 9, puis par le refus de retour au geste 12. |
+| Anneaux supposés ordinaires | Même longueur prévue de 20 gestes. Dès le geste 13 du trajet concurrent, la position obtenue diffère. Une longueur juste ne valide pas le mécanisme. |
+| Portes sans bascule | Aucun trajet dans la carte simulée. Cette conclusion reste conditionnelle au modèle. |
+
+La première lecture terminale a signalé deux écarts. Le cavalier recouvre le centre et deux cases restent éclairées alors que le clic est désactivé. La correction distingue visibilité, action disponible et résultat du moteur. La complétude des objets ouvre le cadre. L’occupation et le verdict `WIN` avec six niveaux crédités confirment la victoire. La lecture corrigée a été vérifiée par rejeu. Ces observations assistées ne mesurent pas le pilote autonome.
 
 ## Aide pour Codex
 

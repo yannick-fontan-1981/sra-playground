@@ -530,6 +530,34 @@ test('a divergent click advances the verified branch, including after restart',{
   assert.equal(history.find(e=>e.seq===fourth.agreement).untilLevel,4);
 });
 
+test('a game mandate permits a revised first move and expires on terminal state',{skip:!root},async t=>{
+  const {dir,start}=session(t),turn=start(),id='CAVA/3/1';
+  const proposal={op:'proposal',id,text:'Clic',prediction:'arrivée',rival:'sélection',test:'position'};
+  turn({op:'show',id});
+  turn({...proposal,click:[42,29]});
+  await turn({op:'agree',id,text:'accord'});
+  turn({...proposal,click:[35,43]});
+  const mandate={op:'agree',id,text:'jusqu’au verdict',autoUntilWin:true,advance:false};
+  assert.throws(()=>turn({...mandate,autoUntilNextLevel:true}),/Mandat/);
+  const request=turn(mandate).seq;
+  const automatic={op:'autoAgree',id,text:'révision',request};
+  assert.throws(()=>turn(automatic),/Autorisation/);
+  turn({...proposal,click:[35,43]});
+  assert.throws(()=>turn({...automatic,request:request-1}),/Autorisation/);
+  const second=await turn(automatic);
+  assert.equal(second.before.step,2);
+  const journal=join(dir,'notes.jsonl');
+  const events=readFileSync(journal,'utf8').trim().split('\n').map(JSON.parse);
+  for (const state of ['WIN','GAME_OVER']) {
+    events.at(-1).state=state;
+    writeFileSync(journal,events.map(e=>JSON.stringify(e)).join('\n')+'\n');
+    const end=start();
+    end({...proposal,click:[28,29]});
+    assert.throws(()=>end(automatic),/terminée/);
+    assert.throws(()=>end({op:'advance',id,agreement:second.agreement}),/terminée/);
+  }
+});
+
 test('blind observation and graphic do not depend on the answer file',{skip:!root}, t=>{
   const {dir,start}=session(t,true);
   const turn=start();
