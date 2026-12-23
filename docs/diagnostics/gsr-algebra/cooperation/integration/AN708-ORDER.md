@@ -1,0 +1,3 @@
+# AN708 · Sensibilité du verdict
+
+Le protocole principal AN704 précède les essais. Cette vérification est ajoutée après observation du résultat. Pour chaque passage de transfert qui résiste aux comparateurs local et décalé avec perte après retrait, tester séparément la famille nécessaire, les procédures AN687 et les conditions AN701. Distinguer le transfert sans filtrage, qui conserve les exemples étrangers, de l'absence de transfert. Pour les jeux à quatre directions, examiner toutes les permutations de priorité à score égal dans un même état. Même grille et même budget. Les permutations ne sont pas des univers indépendants. Comparer à chaque fois à la recherche locale et au retrait du groupe.

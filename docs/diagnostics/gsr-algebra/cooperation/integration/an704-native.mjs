@@ -7,8 +7,14 @@ import { controller } from '../../../../../src/gsa/goal-search.mjs';
 import { identity } from '../../../../../src/gsa/response-search.mjs';
 const lessons = unpack('AN687'),
   gates = read('AN701.json').library;
-export async function investigate(s, paid, fold, arm, limit, drop = []) {
-  const policy = controller(lessons, gates, fold, arm, drop);
+export async function investigate(s, paid, fold, arm, limit, drop = [], controls = {}) {
+  const policy = controller(
+    lessons.filter((t) => !controls.removePatterns?.includes(t.fold)),
+    gates.filter((t) => !controls.removeConditions?.includes(t.fold)),
+    fold,
+    arm,
+    drop,
+  );
   const nodes = [],
     seen = new Set(),
     checks = [];
@@ -17,6 +23,10 @@ export async function investigate(s, paid, fold, arm, limit, drop = []) {
     if (seen.has(key)) return;
     seen.add(key);
     const n = policy.open(b.frame, b.availableActionIds, paid, parent, p);
+    // Reorder only the offered commands. choose() still sorts by score
+    // and breaks exact within-node ties by this stable order.
+    if (controls.order)
+      n.offers.sort((a, b) => controls.order.indexOf(a.cmd.id) - controls.order.indexOf(b.cmd.id));
     n.key = key;
     nodes.push(n);
     return n;
