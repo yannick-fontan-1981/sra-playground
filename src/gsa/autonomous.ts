@@ -20,6 +20,7 @@ import { gridRules } from './grids.ts';
 import { TwinModel } from './twins.ts';
 import { LandingPolicy } from './landing-policy.mjs';
 import { LocalInquiry } from './local-inquiry.mjs';
+import { MobileControl } from './mobile-control.ts';
 
 export type Board = {
   o: NativeObservation;
@@ -77,6 +78,7 @@ type Extension = {
 export class Autonomous {
   private landings = new LandingPolicy();
   private inquiry = new LocalInquiry();
+  private control = new MobileControl();
   private extension?: Extension;
   private fallback: GsaPilot;
   private cycles = permutations();
@@ -122,6 +124,7 @@ export class Autonomous {
   boundary() {
     this.landings.boundary();
     this.inquiry.boundary();
+    this.control = new MobileControl();
     this.extension?.boundary();
     if (this.night >= 56) this.review = new Review();
     this.transfer?.boundary();
@@ -204,7 +207,7 @@ export class Autonomous {
     const tied =
       p && choices.some((other) => p && key(other.command) !== key(p.command) && score(p) === score(other));
     if (!p || tied || score(p) <= 0) {
-      const probe = this.inquiry.propose(b);
+      const probe = this.control.propose(b) ?? this.inquiry.propose(b);
       const exploratory = probe ? undefined : this.fallback.choose(b.o, b.inputs, b.left, true);
       const command = b.inputs.find((x) => key(x) === exploratory?.command);
       if (probe) p = probe;
@@ -225,6 +228,7 @@ export class Autonomous {
       source: b.o.observation_ref,
       command: key(p.command),
       strategy: p.rule,
+      control: this.control.forecast(b, p.command),
       ...(decision ? { library: decision.trace } : {}),
       operations: p.operations,
       ...(p.induction ? { induction: p.induction } : {}),
@@ -250,6 +254,7 @@ export class Autonomous {
       this.winners.set(p.rule, 1 + (this.winners.get(p.rule) ?? 0));
       return 'credit';
     }
+    this.control.observe(board, p, next);
     const changed = next.o.frame_hash !== board.o.frame_hash;
     const match = await p.test?.(next);
     this.fallback.record(board.o, next.o, p.command, match ?? null);

@@ -86,7 +86,7 @@ async function decide() {
   const {solo}=await import('../../docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs');
   const receive=async()=>(await once(process,'message'))[0];
   const {board,budgets}=await receive();
-  const methods={},feedback={},events=[],principles=[];
+  const methods={},feedback={},events=[],principles=[],controls=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
   const audit=process.env.HID_IMPACT && await impactProbe(process.env.HID_IMPACT);
@@ -115,6 +115,8 @@ async function decide() {
   globalThis.i2Record=(kind,v)=>{
     if (kind==='pilot') {
       inc(methods,v.strategy);
+      if(v.control || v.strategy.startsWith('control-'))
+        controls.push({ticket:v.ticket,rule:v.strategy,forecast:v.control});
       if (/^(subgoal-|probe-(focus|motion)$)/.test(v.strategy)) {
         principles.push({ticket:v.ticket,rule:v.strategy,cost:v.cost,
           origins:v.induction?.origins,sites:v.induction?.sites,alternatives:v.induction?.predictions});
@@ -124,6 +126,7 @@ async function decide() {
     }
     if (kind==='result') {
       inc(feedback,v.outcome);
+      if(controls.at(-1)?.ticket===v.ticket) controls.at(-1).outcome=v.outcome;
       if (principles.at(-1)?.ticket===v.ticket) principles.at(-1).outcome=v.outcome;
     }
   };
@@ -134,7 +137,7 @@ async function decide() {
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
-  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,impact:audit?.(),
+  process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,impact:audit?.(),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   process.disconnect();
 }
@@ -216,7 +219,10 @@ async function batch(key,out) {
   const {PLAYGROUND_GAMES}=await import('../../src/games/playground-catalog.ts');
   const {deliveryBudgets}=await import('../sic-active-receipts.mjs');
   const bins=schedule();
-  const selected=bins[Number(key)]?.games??bins.flatMap(b=>b.games).filter(g=>g.code===key);
+  const games=bins.flatMap(b=>b.games);
+  const selected=/^ss-[0-9]$/.test(key)
+    ? games.filter(g=>/^SS\d\d$/.test(g.code)).filter((_,i)=>i%10===Number(key.slice(3)))
+    : bins[Number(key)]?.games??games.filter(g=>g.code===key);
   assert(selected.length);
   const shape=({code,levels,group})=>[code,levels,group];
   assert.deepEqual(bins.flatMap(b=>b.games).map(shape).sort(),PLAYGROUND_GAMES.map(shape).sort());
