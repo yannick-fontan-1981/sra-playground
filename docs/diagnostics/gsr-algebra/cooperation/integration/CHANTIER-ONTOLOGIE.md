@@ -1,6 +1,8 @@
 # GSA · Feuille de route AN217–AN288
 
-**[Bilan AN577–588](AN588-RAPPORT.md)** · À ouvertures fixes, LS19 et SPOR gagnés par deux variantes distinctes. Chacune atteint 10 jeux sur 137 contre 9. [Reprise AN589](AN588-RAPPORT.md#reprise).
+**[Bilan AN589–600](AN600-RAPPORT.md)** · COMB, 9 passages détectés sur 10. Politique adaptative à 10 puis 9 jeux sur 137, amplitude à 11 sur les deux ouvertures. [Reprise AN601](AN600-RAPPORT.md#reprise).
+
+**[Bilan AN577–588](AN588-RAPPORT.md)** · À ouvertures fixes, LS19 et SPOR gagnés par deux variantes distinctes. Chacune atteint 10 jeux sur 137 contre 9.
 
 **[Bilan AN565–576](AN576-RAPPORT.md)** · Neuf premiers niveaux franchis contre huit, 19 essais réussis contre 14.
 
