@@ -1,0 +1,1409 @@
+{
+  "name": "AN752",
+  "reference": "AN752-base",
+  "choice": "all",
+  "source": "c72054149e2f57a43fef91021c958ffccc120deb",
+  "records": [
+    {
+      "code": "AR25",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 77,
+      "hash": "3c98d4301bd1e06ff5a51ce883e9475a69c7a80b2d28c40620cec6b824d58e93",
+      "reached": [
+        17,
+        29
+      ]
+    },
+    {
+      "code": "BP35",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 21,
+      "hash": "879fd847b11422b6a8235cd7456db038d72f2d0cc671cd4c1e142c9fa1c7fe22",
+      "reached": []
+    },
+    {
+      "code": "CD82",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "e53be338910748c27373920894763ac0e9d9afe9db1c4be52590081e94855125",
+      "reached": []
+    },
+    {
+      "code": "CN04",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 23,
+      "hash": "11397647b69b10ba78e92f9c87a1bef7496fb6bd054a3a1f55d213b5bfb8ac74",
+      "reached": []
+    },
+    {
+      "code": "DC22",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 27,
+      "hash": "4fbbc0fc6d92e857069bb9002f47a1d15d66f70b8256e6d2427e5c9811641a1c",
+      "reached": []
+    },
+    {
+      "code": "FT09",
+      "won": 6,
+      "state": "WIN",
+      "steps": 75,
+      "hash": "a98c835217bd1f99d9a2fad6c5f09f0c9d35c0367954b6a8433018a7377b0ac4",
+      "reached": [
+        4,
+        11,
+        25,
+        41,
+        62,
+        75
+      ]
+    },
+    {
+      "code": "G50T",
+      "won": 5,
+      "state": "NOT_FINISHED",
+      "steps": 254,
+      "hash": "0567369c7dcff77d78479cd27447826db3adee79a17c29a05478398f4748c195",
+      "reached": [
+        17,
+        48,
+        112,
+        143,
+        195
+      ]
+    },
+    {
+      "code": "KA59",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 20,
+      "hash": "38f0589ada8e27bdc2142a728a3e0c93174b928ec02be4428ccb5e8f5f72fa73",
+      "reached": []
+    },
+    {
+      "code": "LF52",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 13,
+      "hash": "127786ec4e8d13068dfc301c026626e08582baadde6181adb83fc2be1530d35a",
+      "reached": []
+    },
+    {
+      "code": "LP85",
+      "won": 8,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "aaba62f274c97ea6e7cf34cb8be585af9528a34d703c9f3877bfc01f91fc215e",
+      "reached": [
+        5,
+        15,
+        37,
+        51,
+        70,
+        90,
+        99,
+        110
+      ]
+    },
+    {
+      "code": "LS20",
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "steps": 161,
+      "hash": "32edf1da4c10f2cb672c4b1e5d39c0e0a7f78db84ee201d336b5a95fb7f6092a",
+      "reached": [
+        13,
+        60,
+        109
+      ]
+    },
+    {
+      "code": "M0R0",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 115,
+      "hash": "7929eb01fd17f6c39efa5c42902f5d6f57c99b6a0352d1044609cbe577f92f31",
+      "reached": [
+        19,
+        46
+      ]
+    },
+    {
+      "code": "R11L",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 8,
+      "hash": "ba206fe7977a2d7b517cb774dfb9198d464009d88616f061673733f0a2ebee7f",
+      "reached": []
+    },
+    {
+      "code": "RE86",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 32,
+      "hash": "6f9c46951cde372c01e20b14aeb248ca94af653762103e9a47dca560528c8f14",
+      "reached": []
+    },
+    {
+      "code": "S5I5",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 18,
+      "hash": "5e2500500f0da291649f25161325fe959b85e6755c5ca345fb53e30ddeff3f89",
+      "reached": []
+    },
+    {
+      "code": "SB26",
+      "won": 8,
+      "state": "WIN",
+      "steps": 124,
+      "hash": "6bf37521662d7168672d5025bc353da391c7303ad8b055dc89a1c672bcbae843",
+      "reached": [
+        9,
+        24,
+        39,
+        54,
+        71,
+        90,
+        107,
+        124
+      ]
+    },
+    {
+      "code": "SC25",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 22,
+      "hash": "d04366ebd8a0174b8340d664e6d39a7e9631f6105f1434f403bf2ae1df75efcb",
+      "reached": []
+    },
+    {
+      "code": "SK48",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 24,
+      "hash": "a54afac73db52051cb0dba412a83a2ed393aad1236040311078a368b72f20899",
+      "reached": []
+    },
+    {
+      "code": "SP80",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 13,
+      "hash": "61d569786b911b7a61d337cd97f25a804863b2c241aec60cb922df6d4e216833",
+      "reached": []
+    },
+    {
+      "code": "SU15",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 12,
+      "hash": "e300e203496f9d1747d7c8f24246f608df7fd473421d469c2763c032f73f5ee7",
+      "reached": []
+    },
+    {
+      "code": "TN36",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 13,
+      "hash": "f134bed3d0961338db9c93078ed5f3fe920d4c91d715682e21cb73f8f789e5fa",
+      "reached": []
+    },
+    {
+      "code": "TR87",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 32,
+      "hash": "65d2059f0388b55d3ca13b6b4caf04c520fdff7e36e6757d0ab96c6044118838",
+      "reached": []
+    },
+    {
+      "code": "TU93",
+      "won": 1,
+      "state": "GAME_OVER",
+      "steps": 24,
+      "hash": "4b019a60b5138e811b794483923b7f7554dacbb656131f2e05c3aef22a38fb7c",
+      "reached": [
+        18
+      ]
+    },
+    {
+      "code": "VC33",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 38,
+      "hash": "ae326b4bf1275c435078f4e9f35c805e282c9388c4b3825c80382a439158a08e",
+      "reached": [
+        3,
+        10
+      ]
+    },
+    {
+      "code": "WA30",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 32,
+      "hash": "64753269226b5c3bd47dab953bd5db5ed9decce68c014021e59a14695a8e69f8",
+      "reached": []
+    },
+    {
+      "code": "SKBN",
+      "won": 6,
+      "state": "WIN",
+      "steps": 116,
+      "hash": "b484c68c87dff322f089f5d0ebf9dd3e65b9d3ae93877d8afdb5aafa19a1f93d",
+      "reached": [
+        22,
+        32,
+        58,
+        76,
+        97,
+        116
+      ]
+    },
+    {
+      "code": "CLRS",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 13,
+      "hash": "377cc1d5b453d66b028f8bd24b4ed3e260b6c9a4b2e39efeb4b5ee5d1a92ac06",
+      "reached": []
+    },
+    {
+      "code": "SWCH",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 36,
+      "hash": "55c9267d5e22c0737d21c2c03b7125ec80fdbe275020725e4262ab4ffc537dc0",
+      "reached": [
+        11
+      ]
+    },
+    {
+      "code": "STCK",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 8,
+      "hash": "1b438da6ac26634c8aebad239bd539cc5a5707db38002ba29facca9985c42efe",
+      "reached": []
+    },
+    {
+      "code": "HANO",
+      "won": 4,
+      "state": "WIN",
+      "steps": 60,
+      "hash": "6ed0c7d41996d93fc4032e4b97ad299c2eb480290af2926cbe348aa6cf3a82ee",
+      "reached": [
+        6,
+        16,
+        30,
+        60
+      ]
+    },
+    {
+      "code": "SEQN",
+      "won": 6,
+      "state": "WIN",
+      "steps": 47,
+      "hash": "e73a0e95342ee47747c4a4ac466cc95c9a6175a26500282d488fc97caaed4326",
+      "reached": [
+        5,
+        12,
+        19,
+        28,
+        38,
+        47
+      ]
+    },
+    {
+      "code": "MIND",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 13,
+      "hash": "b43ea15064d8db4adf65fbc2c2fa53db2a6b224b3e762f62ebcd27057a319855",
+      "reached": []
+    },
+    {
+      "code": "MEMO",
+      "won": 6,
+      "state": "WIN",
+      "steps": 60,
+      "hash": "691665d1f4969a71850ddaec0869a08168033dcafe2059b5d6f77fb54dc710cd",
+      "reached": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ]
+    },
+    {
+      "code": "REGN",
+      "won": 6,
+      "state": "WIN",
+      "steps": 82,
+      "hash": "2eff928abb86cd91c80ea5411e3f3fe59fba984e1b666884067b09336c444a15",
+      "reached": [
+        6,
+        17,
+        29,
+        35,
+        47,
+        82
+      ]
+    },
+    {
+      "code": "CONN",
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "7c5048a1380f63d769e94c119c6db6448847e19d0391dcb2884f5dda166c3292",
+      "reached": [
+        4,
+        8,
+        18,
+        28,
+        39,
+        50
+      ]
+    },
+    {
+      "code": "DNOI",
+      "won": 6,
+      "state": "WIN",
+      "steps": 59,
+      "hash": "51ddf49f4ab5c514171ef7a5a52a59932511c35d8fb00c15db84126ba5f1ab16",
+      "reached": [
+        3,
+        9,
+        17,
+        29,
+        47,
+        59
+      ]
+    },
+    {
+      "code": "SYME",
+      "won": 6,
+      "state": "WIN",
+      "steps": 78,
+      "hash": "4fb7e1deef27fd99767cd3fdb887ac4ac653ecd65935b79958bebf9672906050",
+      "reached": [
+        9,
+        21,
+        36,
+        44,
+        58,
+        78
+      ]
+    },
+    {
+      "code": "GORI",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 7,
+      "hash": "8b04ef9ec4b285b2244d19b74252f909bc50d6f89b2c3aa074e215a68498ed23",
+      "reached": []
+    },
+    {
+      "code": "KEYD",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 77,
+      "hash": "e5840a02b4b7b9d724020e4452f94ba37dfb02e9e8301a17b1c930f7b61526d0",
+      "reached": [
+        35,
+        41
+      ]
+    },
+    {
+      "code": "LOGI",
+      "won": 6,
+      "state": "WIN",
+      "steps": 100,
+      "hash": "7842d8f6c5766e1b48de3e1f4d035657f840a291e0487c7fedc994bc06501064",
+      "reached": [
+        4,
+        68,
+        77,
+        84,
+        91,
+        100
+      ]
+    },
+    {
+      "code": "PORT",
+      "won": 6,
+      "state": "WIN",
+      "steps": 110,
+      "hash": "6f459cea6b3a33dee1c0ce74b3d79c835b7e7f8f43f9d4b6c68991137520bb68",
+      "reached": [
+        16,
+        34,
+        60,
+        77,
+        94,
+        110
+      ]
+    },
+    {
+      "code": "FOGW",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 28,
+      "hash": "d4cb05c63d1c8c636d54587a49192e5cfdd6e74e9e2c9130d06b668764387e2c",
+      "reached": [
+        9
+      ]
+    },
+    {
+      "code": "LIFE",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "b60f807de75f63857b219f7558bebbbbc120fc05b81f43600c0df2c3ecefc3eb",
+      "reached": []
+    },
+    {
+      "code": "VALV",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 15,
+      "hash": "cf5dcf031957b8c45b6077edd6e70c70fe205f62fa960c4cfa7351a12f5860fd",
+      "reached": []
+    },
+    {
+      "code": "SIGN",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 20,
+      "hash": "ff25a37c0435bfc63f930c72092c8801430d61f65d6f311fd177f8ed5adffcf7",
+      "reached": []
+    },
+    {
+      "code": "CASC",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 11,
+      "hash": "ac08942a7ac6d742f81e8ac35f6034a908b2bf4eb9b8f8f3a10aaf94313e06dc",
+      "reached": []
+    },
+    {
+      "code": "CRAF",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "5a08c44e739be13fedb9316b2c6f6ef93b4bef71383ee28e79965028e1ccc7a4",
+      "reached": []
+    },
+    {
+      "code": "ESCT",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 21,
+      "hash": "7f08832a97cede9c09850daeef9f7983eab2c86017a02be5ca35afb812f370f3",
+      "reached": []
+    },
+    {
+      "code": "LS19",
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "steps": 156,
+      "hash": "01843dfb21b0787612612e9b9ee4c368cdb46f9bf2d6b75cc22c0cea5e1e6e06",
+      "reached": [
+        5,
+        36,
+        78
+      ]
+    },
+    {
+      "code": "FITE",
+      "won": 6,
+      "state": "WIN",
+      "steps": 69,
+      "hash": "eac84b3f4d8f96f2e28cd686933ead8ecc5860b9da76c422b06d440758b9076f",
+      "reached": [
+        24,
+        35,
+        41,
+        52,
+        62,
+        69
+      ]
+    },
+    {
+      "code": "AS66",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 165,
+      "hash": "7d78eb4ff3479332ca8b743505ae5a577c57b9446c12811aebcb7760f428e375",
+      "reached": [
+        26,
+        85
+      ]
+    },
+    {
+      "code": "GARE",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "9756f03a68b1d6873c4903ee667d37959b53a90fd4fb48d0b5e3147c9633cd3b",
+      "reached": []
+    },
+    {
+      "code": "COLM",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 22,
+      "hash": "53a4a583709a335f673f95b87d07c78d4b9f64880bd092a3de459a3f0d3cdccf",
+      "reached": []
+    },
+    {
+      "code": "GABA",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 57,
+      "hash": "adea5de29e4ae4e4455872d9758fba5c4c718a00dc37e4dc76b7b3a475e3c331",
+      "reached": []
+    },
+    {
+      "code": "FUIT",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 58,
+      "hash": "5255f74705db5611683b45c9f76a5f996fc94cbb2fdaa73efd98f359a53c9121",
+      "reached": []
+    },
+    {
+      "code": "ETAG",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "eca32baa09cebf4a9787b59171b28b60aded6fd236190fd03aa249b4929c44c7",
+      "reached": []
+    },
+    {
+      "code": "TICT",
+      "won": 6,
+      "state": "WIN",
+      "steps": 54,
+      "hash": "66e0f119979f777a5c06d3a7751222afe61a5f711203cff87b8b8865c6a6c2ff",
+      "reached": [
+        3,
+        14,
+        21,
+        28,
+        40,
+        54
+      ]
+    },
+    {
+      "code": "GLOB",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "833903722882bd9276d752faaa119e97566db3a3faf9c5909a8a0cc095db952b",
+      "reached": []
+    },
+    {
+      "code": "KATA",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 13,
+      "hash": "8de3258738250d65ce65e4b7dff58df5039bf81a6a8871860db943f7d3be72af",
+      "reached": []
+    },
+    {
+      "code": "HOLE",
+      "won": 6,
+      "state": "WIN",
+      "steps": 76,
+      "hash": "305e9d04f992a91f5339848c70f335f71385e97c29e1b560720cddd985be9460",
+      "reached": [
+        5,
+        11,
+        21,
+        30,
+        49,
+        76
+      ]
+    },
+    {
+      "code": "GRAV",
+      "won": 6,
+      "state": "WIN",
+      "steps": 39,
+      "hash": "268c96c350d833901901cbab76b58c034ceb0f8dfc20c044760409a622666aae",
+      "reached": [
+        2,
+        6,
+        12,
+        20,
+        29,
+        39
+      ]
+    },
+    {
+      "code": "VOIS",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 19,
+      "hash": "b77b3c7b36fff1595e0d7a63815716476751f5894f7c141a0cf38f58b4e00492",
+      "reached": []
+    },
+    {
+      "code": "POLA",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 7,
+      "hash": "22f9b5f5a99fa919d4908f821a5587b360601f10f651750b9cc41fa6e48ca47e",
+      "reached": []
+    },
+    {
+      "code": "ELAS",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 18,
+      "hash": "ba1029d99a0c7f7d2d89ae85e7dbd9d7f58cd15d3e3328f733845c46999539ca",
+      "reached": [
+        4
+      ]
+    },
+    {
+      "code": "TRIA",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 19,
+      "hash": "1d02da894b0b1515cb0db7fc9a3c61cc34e9333af3750d70f0fcd053886aef3b",
+      "reached": []
+    },
+    {
+      "code": "SERI",
+      "won": 6,
+      "state": "WIN",
+      "steps": 24,
+      "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad",
+      "reached": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ]
+    },
+    {
+      "code": "COMB",
+      "won": 6,
+      "state": "WIN",
+      "steps": 96,
+      "hash": "52b480ea650f890db252f22cf191c1160826d793291683c69e685b2895ce8406",
+      "reached": [
+        3,
+        12,
+        24,
+        40,
+        64,
+        96
+      ]
+    },
+    {
+      "code": "ISOS",
+      "won": 6,
+      "state": "WIN",
+      "steps": 33,
+      "hash": "06f6ff5f1e230f4f055ee1a3bc23f4cd7d0c202d3576352051921192317f1720",
+      "reached": [
+        3,
+        7,
+        12,
+        17,
+        24,
+        33
+      ]
+    },
+    {
+      "code": "SELE",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 153,
+      "hash": "e6abd3b87482b41bccd7c22e9504e5b83a10722419b2e210c241d21fe0b2799b",
+      "reached": [
+        73
+      ]
+    },
+    {
+      "code": "REWI",
+      "won": 6,
+      "state": "WIN",
+      "steps": 31,
+      "hash": "d6a13c9acdf64cb4509cae2e2e3a66ed9a44d0e6563b1b3ffceb62e3cd7c8975",
+      "reached": [
+        3,
+        8,
+        11,
+        19,
+        26,
+        31
+      ]
+    },
+    {
+      "code": "LKEY",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 13,
+      "hash": "16e99a4a7325c147fab527bccbd1b491c4b1d1f9e5630b9dfecef526e5219d9f",
+      "reached": []
+    },
+    {
+      "code": "TEQU",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "74f727ee0c200e04464942e1ac36815263a54602cfde161aae90ebacbf10ab3a",
+      "reached": []
+    },
+    {
+      "code": "GMAP",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 10,
+      "hash": "0f3cc49ce755b25cc68232f0ffb67e3352e7766c5a676dbc6b486a7c76752edd",
+      "reached": []
+    },
+    {
+      "code": "CGWL",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 20,
+      "hash": "70089f6bb34fa631acb7d21bad15b3260ca106041d7a842ed603c2773aba6d6a",
+      "reached": []
+    },
+    {
+      "code": "WEAV",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 33,
+      "hash": "c4277b1030adb5d56dd763892abcb92020471ae5f144e0f6c742f50b48c0b0d7",
+      "reached": []
+    },
+    {
+      "code": "GRIL",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 10,
+      "hash": "1052a034fbd40ed9ec6c4aa3958292cd6e87625a14f9d3fe471d6f052f0b0f4a",
+      "reached": []
+    },
+    {
+      "code": "DICO",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "b39caaee2f9d9ff6630eb400fa28361907d6caf1a6d9ea004aa32f736967e1b0",
+      "reached": []
+    },
+    {
+      "code": "EVAS",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 126,
+      "hash": "874728aef8461452f3dabab9ee4d051a5ad938dd42fb62170dda4d98fabaaa3b",
+      "reached": [
+        3,
+        77
+      ]
+    },
+    {
+      "code": "KLOT",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 19,
+      "hash": "8214a1e433fdf34a712aa60fcf212cf554777d72f9904f40ba1ff6e2201ebd6e",
+      "reached": []
+    },
+    {
+      "code": "UPST",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 33,
+      "hash": "69d8a7495f8106df17db2fbcd146436488f8c984392f4e7ec9ddfa902d4a81b9",
+      "reached": [
+        24
+      ]
+    },
+    {
+      "code": "THER",
+      "won": 6,
+      "state": "WIN",
+      "steps": 25,
+      "hash": "6721f85aaaa7c2305028392bf095a8cda7817a8ed278c9cf4e8a1b814918db2f",
+      "reached": [
+        3,
+        6,
+        10,
+        14,
+        19,
+        25
+      ]
+    },
+    {
+      "code": "ZIPP",
+      "won": 6,
+      "state": "WIN",
+      "steps": 101,
+      "hash": "b134ef6535d3d1b2ec127d56170fc88dac22aea49b4e9f235ca37d8e325ec785",
+      "reached": [
+        8,
+        23,
+        38,
+        53,
+        77,
+        101
+      ]
+    },
+    {
+      "code": "AMZE",
+      "won": 6,
+      "state": "WIN",
+      "steps": 34,
+      "hash": "ff04127e3e43ce09a290821114e0e9d3dd2d9a47520d39451e5377d53ce0b12b",
+      "reached": [
+        3,
+        7,
+        12,
+        18,
+        25,
+        34
+      ]
+    },
+    {
+      "code": "PIPE",
+      "won": 6,
+      "state": "WIN",
+      "steps": 80,
+      "hash": "34b91e22f10eabaeb487bd3bf1b081f672b286d7545cd81fa856c8acd1714a87",
+      "reached": [
+        4,
+        12,
+        23,
+        37,
+        56,
+        80
+      ]
+    },
+    {
+      "code": "GIGO",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 11,
+      "hash": "335d3cff8e3dfa181c15493aaa3614c2f7cbfc15cde77b80484164913caf71fb",
+      "reached": []
+    },
+    {
+      "code": "CATL",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 13,
+      "hash": "da65137106a788ebf051e271a6ff939bda6b7e34604a4cf420837e24932048a0",
+      "reached": []
+    },
+    {
+      "code": "PRTL",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 11,
+      "hash": "22fb9df1da3786edd0b59f4a692ac873f7096c056eea2f62bf5ed1fd829acb5e",
+      "reached": []
+    },
+    {
+      "code": "MOTO",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "9beb076e07d1ed0aa4ed30b4c71f78141d7261973ebfa672cc8a9bdae9041abf",
+      "reached": []
+    },
+    {
+      "code": "ONDE",
+      "won": 6,
+      "state": "WIN",
+      "steps": 23,
+      "hash": "3b38d6515d3bc3481ef2b606bd547e1332f2740ad51c2a79e5dfc955e6922081",
+      "reached": [
+        1,
+        2,
+        7,
+        12,
+        19,
+        23
+      ]
+    },
+    {
+      "code": "SNAR",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 21,
+      "hash": "299823b59c9f95920eb3d32595b2c6bb51a6b106584bb703b50616b985e45485",
+      "reached": []
+    },
+    {
+      "code": "TRCP",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "8017d3d39ad37a371b5b6079e498fa4c47b063808839eb2c90f09c3c38075a16",
+      "reached": []
+    },
+    {
+      "code": "SPOR",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 23,
+      "hash": "83dea1046205a6614d4c310135a6cba3adb01289927c69aad2b134988a624a7c",
+      "reached": []
+    },
+    {
+      "code": "CWSE",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "33878db0e16582416219eed43ab890da81b90f12934810c7802f0ec225415bcb",
+      "reached": []
+    },
+    {
+      "code": "CAVA",
+      "won": 6,
+      "state": "WIN",
+      "steps": 83,
+      "hash": "12a1abfb2c1fc6784fd5d627e08a6961703ba61a4cd64ba48cf54461381a61ff",
+      "reached": [
+        7,
+        19,
+        36,
+        48,
+        63,
+        83
+      ]
+    },
+    {
+      "code": "SMLP",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 8,
+      "hash": "366a53241d455652dddbeedbe44b7428a7811ec0cf59d8492fbf44d8c7056ce1",
+      "reached": []
+    },
+    {
+      "code": "DAME",
+      "won": 6,
+      "state": "WIN",
+      "steps": 59,
+      "hash": "98145ace6f5224614616d62b3c54a07bc8fe1efdebac2a56b92e60ba4e9b0571",
+      "reached": [
+        6,
+        14,
+        24,
+        34,
+        45,
+        59
+      ]
+    },
+    {
+      "code": "HPDL",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "863495baa25e9f848299408c1ffeadecf787032c88d5da1224c909781481fbb6",
+      "reached": []
+    },
+    {
+      "code": "CATR",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "3c22ce2e4346a6079d9903e8da5cbac48798d3e6a2fba21c2543c1bb61b98a5a",
+      "reached": []
+    },
+    {
+      "code": "RECR",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 93,
+      "hash": "9346cba8981a0d287a3ce815e339f29317f3d1b23f4db8c2782e1bb1515e7fb0",
+      "reached": [
+        13
+      ]
+    },
+    {
+      "code": "RSWP",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 8,
+      "hash": "4ad99fba6efc56e4cfe625e5b197cfe7ea6db4de555e89831fbb748f30f76eac",
+      "reached": []
+    },
+    {
+      "code": "SS01",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 44,
+      "hash": "5eae8ecb12088c69fae62b15e08489e3d4f2d56ac4905423ef7d31ec7ae5a993",
+      "reached": []
+    },
+    {
+      "code": "SS02",
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "steps": 186,
+      "hash": "c5815f81063dd71eb2377b1aef7a07ce244d0c0d28923bfc6e541f75c6b292c1",
+      "reached": [
+        24,
+        51,
+        90
+      ]
+    },
+    {
+      "code": "SS03",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 57,
+      "hash": "0a17e46696ae7f1c56e6a2e4c7aaf4b1226ae1c9d1dac3cab8d841ff105e90eb",
+      "reached": []
+    },
+    {
+      "code": "SS04",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 62,
+      "hash": "4788a4a9c1ff12bde1bdbf74e2e2e3772ee27ee3c17b5c9ad7936898452c7e5d",
+      "reached": []
+    },
+    {
+      "code": "SS05",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 44,
+      "hash": "d23167b48a199d176831a658d456b94e6bbdae18be90425c5dbfbee20a166c38",
+      "reached": []
+    },
+    {
+      "code": "SS06",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 75,
+      "hash": "a447e1a369b46cb914ee7172a4483aa040996b37f777dd7567e3ea445cd46eef",
+      "reached": [
+        33
+      ]
+    },
+    {
+      "code": "SS07",
+      "won": 1,
+      "state": "GAME_OVER",
+      "steps": 54,
+      "hash": "62e24463fdf3dd693ef7b1137f32ef8c681f23b26ff5c934686cc972221f445c",
+      "reached": [
+        43
+      ]
+    },
+    {
+      "code": "SS08",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 90,
+      "hash": "4d4806c8da8655095279e04eff10262199ef74af6935cd33d324a38fd54441f5",
+      "reached": [
+        28
+      ]
+    },
+    {
+      "code": "SS09",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 137,
+      "hash": "2bc6b27e753536222ae3025bc759158f31037a17d03af0829b9a1480fb93634d",
+      "reached": [
+        52,
+        78
+      ]
+    },
+    {
+      "code": "SS10",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 234,
+      "hash": "d42dcb5c838bf8b0cd837a5a6587f478d9ed96c8f5ef3508a356915e2ff19d0a",
+      "reached": [
+        74
+      ]
+    },
+    {
+      "code": "SS11",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 271,
+      "hash": "2a28a15d103ab6e6ea764033c1bde1b7273d9d0c60bc8532d92ecdfe9d5a0d39",
+      "reached": [
+        31
+      ]
+    },
+    {
+      "code": "SS12",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 160,
+      "hash": "043c11c83e372571da781e073291c78e8606429a402827be6722fbfa79105c9e",
+      "reached": [
+        50,
+        80
+      ]
+    },
+    {
+      "code": "SS13",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "b9580bff43321276732355052fed2e44dd0b3d6bfc86a26bbdff2dcdc15c14c7",
+      "reached": []
+    },
+    {
+      "code": "SS14",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 114,
+      "hash": "b5b54bb1fb897f43112d77c6cce99e2ebba5fff458dac3a79e29672185955f5e",
+      "reached": [
+        34
+      ]
+    },
+    {
+      "code": "SS15",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "8efaab8a690445bbd63a314901d96d558f0b24c3fc667d93e94171f1a0de1ee6",
+      "reached": []
+    },
+    {
+      "code": "SS16",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "fc6b4a9f8bdf8b6efd685c3d0326bae89e3236e22268d84df07f8678619b135c",
+      "reached": []
+    },
+    {
+      "code": "SS17",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "0364367eec3a800d78e1df7ecddd93de300fa84d4f33c644cd9aebe97f70fc25",
+      "reached": []
+    },
+    {
+      "code": "SS18",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "c7741544582d333035927129a97b2c11178efd8705d5440f24dcf136a87f270b",
+      "reached": []
+    },
+    {
+      "code": "SS19",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "fbb52eb8645422d98d83e578c38f1d9ab8e9a8f800af215f413b4a1e112d817a",
+      "reached": []
+    },
+    {
+      "code": "SS20",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "fcb9de380f0fe1c5e7f7ebb130a97be4d56f4c73271bc925416ded17764c946c",
+      "reached": []
+    },
+    {
+      "code": "SS21",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "8c9de1c61fe2d2266ab488a26afec337572386d3f8abb8afb541ad001d4a81ae",
+      "reached": []
+    },
+    {
+      "code": "SS22",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "656c945688d701486854df93cc0aa5e0fd8aaa36a21080556739c53c31461c7b",
+      "reached": []
+    },
+    {
+      "code": "SS23",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "d7fef10609c9e6f5a8d13d42abddf083a8a066379580d83251618503c7ce5fbe",
+      "reached": []
+    },
+    {
+      "code": "SS24",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "77246c2dab76fd1953bffcfdbac716fca642538aad75f4050897576cdcd00748",
+      "reached": []
+    },
+    {
+      "code": "SS25",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "fbac05a59dc1b94b2623227a5a3b20ac825325e820c8ac878290746275152300",
+      "reached": []
+    },
+    {
+      "code": "HDDM",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "762c1adb535195eef073422d598451d2cd03e3f276b16a1ba2dc963810a0cc13",
+      "reached": []
+    },
+    {
+      "code": "DIM6",
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "steps": 175,
+      "hash": "9f2e2905e5116bbfcd34c128679b87a58735dbf9bde0a09795e40f06ea319f3b",
+      "reached": [
+        50,
+        70,
+        95
+      ]
+    },
+    {
+      "code": "DIM5",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 185,
+      "hash": "4aaf9296c70febee543557224a5fc38ed0c7ca562f9b21f29e2cb05bbb3f85d6",
+      "reached": [
+        29,
+        105
+      ]
+    },
+    {
+      "code": "DIM4",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "546fd702357e00153d22c78c57b7da6391f89ae3300161ab0bdb979d8a88f967",
+      "reached": []
+    },
+    {
+      "code": "DIM3",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 92,
+      "hash": "4815e701a808b2d0650cd6af5330cc377f64692484e206db90e33a31e6e6c1e4",
+      "reached": [
+        12
+      ]
+    },
+    {
+      "code": "DIM2",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 159,
+      "hash": "7be3f6d161313054b253751ae4b6dc037559fed3e7e4985b12d6f98a94b12d97",
+      "reached": [
+        12,
+        79
+      ]
+    },
+    {
+      "code": "DIMS",
+      "won": 1,
+      "state": "NOT_FINISHED",
+      "steps": 110,
+      "hash": "bb027d7c62465565748cf681e60756f06fbada6e3e9d51e41ed41aaca8b3828a",
+      "reached": [
+        30
+      ]
+    },
+    {
+      "code": "HDL3",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "ee5dc1f8b57b48589ee34fea33846c2264cb4a36ffc24abf8b861794f85a7ead",
+      "reached": []
+    },
+    {
+      "code": "HDL2",
+      "won": 2,
+      "state": "NOT_FINISHED",
+      "steps": 155,
+      "hash": "dbc37190b767f0b42bfcaebd194696b00dca9e07db620fd84870f33363775c45",
+      "reached": [
+        34,
+        75
+      ]
+    },
+    {
+      "code": "HDLE",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 240,
+      "hash": "0c216d09294b2f80eaee7be90be9088e84b799caaa6a1e0f1cf105a0fc672636",
+      "reached": []
+    },
+    {
+      "code": "RLAI",
+      "won": 6,
+      "state": "WIN",
+      "steps": 16,
+      "hash": "8ace8f18c6d4cc0ba40480ce04371764a6b4804a76b1a4125518026f2138f61e",
+      "reached": [
+        2,
+        4,
+        7,
+        10,
+        13,
+        16
+      ]
+    },
+    {
+      "code": "RSRV",
+      "won": 6,
+      "state": "WIN",
+      "steps": 18,
+      "hash": "d566ecf411bd31f24c03a49bbc76672c8aba25461cc95acc46db96538114491a",
+      "reached": [
+        2,
+        4,
+        7,
+        10,
+        14,
+        18
+      ]
+    },
+    {
+      "code": "PRSM",
+      "won": 0,
+      "state": "NOT_FINISHED",
+      "steps": 80,
+      "hash": "f0d998aa506af0b954cded3a10ea17841b4e7b376784d6e5dc249301c99ac46d",
+      "reached": []
+    }
+  ]
+}
