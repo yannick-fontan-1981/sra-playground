@@ -1,0 +1,113 @@
+{
+  "name": "AN748",
+  "reference": "AN741",
+  "choice": "additional",
+  "source": "2db614f4832fa2e48afd0e0a6b43382a3ae7563b",
+  "records": [
+    {
+      "code": "CONN",
+      "won": 6,
+      "state": "WIN",
+      "steps": 50,
+      "hash": "7c5048a1380f63d769e94c119c6db6448847e19d0391dcb2884f5dda166c3292",
+      "reached": [
+        4,
+        8,
+        18,
+        28,
+        39,
+        50
+      ]
+    },
+    {
+      "code": "FITE",
+      "won": 6,
+      "state": "WIN",
+      "steps": 69,
+      "hash": "eac84b3f4d8f96f2e28cd686933ead8ecc5860b9da76c422b06d440758b9076f",
+      "reached": [
+        24,
+        35,
+        41,
+        52,
+        62,
+        69
+      ]
+    },
+    {
+      "code": "TICT",
+      "won": 6,
+      "state": "WIN",
+      "steps": 54,
+      "hash": "66e0f119979f777a5c06d3a7751222afe61a5f711203cff87b8b8865c6a6c2ff",
+      "reached": [
+        3,
+        14,
+        21,
+        28,
+        40,
+        54
+      ]
+    },
+    {
+      "code": "SERI",
+      "won": 6,
+      "state": "WIN",
+      "steps": 24,
+      "hash": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad",
+      "reached": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ]
+    },
+    {
+      "code": "REWI",
+      "won": 6,
+      "state": "WIN",
+      "steps": 31,
+      "hash": "d6a13c9acdf64cb4509cae2e2e3a66ed9a44d0e6563b1b3ffceb62e3cd7c8975",
+      "reached": [
+        3,
+        8,
+        11,
+        19,
+        26,
+        31
+      ]
+    },
+    {
+      "code": "ONDE",
+      "won": 6,
+      "state": "WIN",
+      "steps": 23,
+      "hash": "3b38d6515d3bc3481ef2b606bd547e1332f2740ad51c2a79e5dfc955e6922081",
+      "reached": [
+        1,
+        2,
+        7,
+        12,
+        19,
+        23
+      ]
+    },
+    {
+      "code": "DAME",
+      "won": 6,
+      "state": "WIN",
+      "steps": 59,
+      "hash": "98145ace6f5224614616d62b3c54a07bc8fe1efdebac2a56b92e60ba4e9b0571",
+      "reached": [
+        6,
+        14,
+        24,
+        34,
+        45,
+        59
+      ]
+    }
+  ]
+}
