@@ -10,8 +10,8 @@ export function copyAgent(shared) {
   a.memory = shared.memory.slice();
   return a;
 }
-export async function world(code, series) {
-  const s = await start(code, 1, series);
+export async function world(code, series, level = 1) {
+  const s = await start(code, level, series);
   const states = new Map();
   async function trial(agent, prefix = [], p = null, trace = false, control = null) {
     const events = [],

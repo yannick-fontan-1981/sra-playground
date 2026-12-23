@@ -11,7 +11,7 @@ import { measureNativeObservation } from '../../../../../src/logos-engine/v6-nat
 import { hash } from './an313-receipts.mjs';
 
 export async function prepare(g, alt) {
-  const s = await world(g.code, alt ? 'AN623/v1/' : undefined),
+  const s = await world(g.code, alt ? 'AN623/v1/' : undefined, g.level),
     agent = new ColdPolicy(s.commands),
     tests = [],
     pairs = [];
@@ -29,7 +29,8 @@ export async function prepare(g, alt) {
       }),
     );
   }
-  assert.deepEqual(tests, g.tests);
+  if (g.tests) assert.deepEqual(tests, g.tests);
+  else assert.ok(g.level > 1);
   const common = pairs.map((pair) => shared(pair));
   // Require the previous two-prefix check before predicting a running clock.
   const tick = background(tests, s.commands, pairs[0]?.[0].delta);
