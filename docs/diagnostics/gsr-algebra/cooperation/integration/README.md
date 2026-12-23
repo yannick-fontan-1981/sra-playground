@@ -1,6 +1,8 @@
 # De 𝓖 aux décisions du joueur ARC 3
 
-**[Bilan AN637–648](AN648-RAPPORT.md)** · 12 premiers niveaux sur 137 à froid. Gain SP80 également obtenu par une durée fixe. [Reprise AN649](AN648-RAPPORT.md#reprise).
+**[Bilan AN649–660](AN660-RAPPORT.md)** · 16 premiers niveaux sur 137 avec pointage Logos, 12 à menu historique. AMZE dépend des exemples de PIPE dans le banc apparié. [Reprise AN661](AN660-RAPPORT.md#reprise).
+
+**[Bilan AN637–648](AN648-RAPPORT.md)** · 12 premiers niveaux sur 137 à froid. Gain SP80 également obtenu par une durée fixe.
 
 **[Bilan AN625–636](AN636-RAPPORT.md)** · 11 premiers niveaux sur 137 à froid. ELAS gagné aussi par le cycle local. L'analogie change 2 parcours contre 23.
 
