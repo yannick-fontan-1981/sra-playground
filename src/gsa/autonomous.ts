@@ -1,3 +1,5 @@
+import { Inquiry } from './causal-inquiry.mjs';
+import { RelationSearch } from './causal-relations.mjs';
 import { SemanticPolicy } from './semantic-policy.mjs';
 import { TaughtInquiry } from './taught-inquiry.mjs';
 import { Review } from './review.ts';
@@ -78,6 +80,8 @@ type Extension = {
   feedback(b: Board, p: Prediction, next: Board, won: boolean): void;
 };
 export class Autonomous {
+  private inquiryLab = new Inquiry();
+  private relations = new RelationSearch();
   private semantic = new SemanticPolicy();
   private taught = new TaughtInquiry();
   private landings = new LandingPolicy();
@@ -128,6 +132,8 @@ export class Autonomous {
   boundary() {
     this.landings.boundary();
     this.semantic.boundary();
+    this.relations.boundary();
+    this.inquiryLab.boundary();
     this.taught = new TaughtInquiry();
     this.inquiry.boundary();
     this.control = new MobileControl();
@@ -165,6 +171,7 @@ export class Autonomous {
       return {
         source: b.o.observation_ref, command: key(p.command), strategy: p.rule,
         action: p.command, cost: p.cost, operations: p.operations, prediction: true,
+        explanation: this.inquiryLab.before(b,p.command),
         landing: plan.trace,
       };
     }
@@ -182,6 +189,7 @@ export class Autonomous {
       choices.push(p);
     };
     offer(this.semantic.propose(b));
+    offer(this.relations.propose(b));
     if (b.o.available_action_refs.includes('ACTION6')) {
       offer(this.conditional(b));
       offer(this.cycles(b));
@@ -230,11 +238,13 @@ export class Autonomous {
     p = this.review?.probe(b, p) ?? p;
     const decision = this.extension?.arbitrate(b, p);
     if (decision) p = decision.p;
+    if (!decision) p = this.inquiryLab.choose(b,p);
     this.last = { board: b, p };
     return {
       source: b.o.observation_ref,
       command: key(p.command),
       strategy: p.rule,
+      explanation: this.inquiryLab.before(b,p.command),
       control: this.control.forecast(b, p.command),
       ...(decision ? { library: decision.trace } : {}),
       operations: p.operations,
@@ -255,6 +265,7 @@ export class Autonomous {
     const { board, p } = pending;
     this.last = undefined;
     const win = next.o.levels_completed > board.o.levels_completed;
+    this.inquiryLab.after(board,p.command,next,win);
     if (pending.landing) return this.landings.feedback(next.rows, win);
     this.extension?.feedback(board, p, next, win);
     if (win) {
