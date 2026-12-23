@@ -59,7 +59,7 @@ export class LocalPlanner {
         budget,
       ).path;
       if (viable(route) && (this.arm === 'graph' || newRoute(route))) return pick('graph', route);
-      if (this.arm !== 'graph') {
+      if (this.arm !== 'graph' && this.arm !== 'novelGraph') {
         const candidates = this.rules
           .flatMap((rule) => complete(rule, path, budget, { avoid: this.known.map(key) }))
           .filter((c) => c.need && viable(c.path))
