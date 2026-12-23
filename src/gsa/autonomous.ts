@@ -281,7 +281,7 @@ export class Autonomous {
     if (pending.landing) return this.landings.feedback(next.rows, win);
     this.extension?.feedback(board, p, next, win);
     if (win) {
-      if (p.rule === 'contact-revision') this.contact.credit();
+      if (p.rule === 'contact-revision' || p.rule === 'compete-transport') this.contact.credit();
       if (p.rule.startsWith('compete-')) this.competition.credit();
       this.winners.set(p.rule, 1 + (this.winners.get(p.rule) ?? 0));
       return 'credit';
@@ -290,6 +290,7 @@ export class Autonomous {
     this.taught.observe(board, p, next);
     const changed = next.o.frame_hash !== board.o.frame_hash;
     const match = await p.test?.(next);
+    this.contact.witness(board, p, next, match);
     this.fallback.record(board.o, next.o, p.command, match ?? null);
     this.twin.observe(board, next, p.command);
     this.review?.observe(board, next, p, match);
