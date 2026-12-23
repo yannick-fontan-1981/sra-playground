@@ -25,7 +25,7 @@ export async function world(code, series) {
         frame = b.frame;
       const legal = s.commands.flatMap((c, i) => (b.availableActionIds.includes(c.id) ? [i] : []));
       if (!legal.length) break;
-      const instruction = control && !abort ? control(events) : null;
+      const instruction = control && !abort ? control(events, frame) : null;
       const want = abort ? undefined : (instruction?.i ?? prefix[t]);
       if (want != null && !legal.includes(want)) abort = true;
       const decision = agent.decide(frame, state, legal, path, events, want);
