@@ -29,7 +29,28 @@ async function decide() {
   const methods={},feedback={},events=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
-  globalThis.i1Effect=()=>{};
+  const shadows=[];
+  let watch;
+  // In shadow mode ask the exact same policy, but withhold its vote from
+  // Autonomous. Only a matching intervention can test its prediction.
+  if (process.env.HID_SHADOW==='1') {
+    const {LandingPolicy}=await import('../../src/gsa/landing-policy.mjs');
+    const propose=LandingPolicy.prototype.propose;
+    LandingPolicy.prototype.propose=function(board){
+      const offer=propose.call(this,board);
+      watch=offer?{policy:this,offer}:undefined;
+    };
+  }
+  globalThis.i1Effect=(action,ticket,before,after)=>{
+    if (!watch) return;
+    const {policy,offer}=watch;
+    const [x,y]=offer.click;
+    const match=action.id===6 && action.data.x===x && action.data.y===y;
+    const outcome=match?policy.feedback(after.frame,after.levelsCompleted>before.levelsCompleted):null;
+    if (!match) {policy.pending=undefined;policy.candidates=[]}
+    shadows.push({ticket:ticket.id,x,y,match,outcome,credit:offer.trace.credit});
+    watch=undefined;
+  };
   globalThis.i2Record=(kind,v)=>{
     if (kind==='pilot') {
       inc(methods,v.strategy);
@@ -45,7 +66,7 @@ async function decide() {
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
-  process.send({kind:'result',summary,methods,feedback,events,
+  process.send({kind:'result',summary,methods,feedback,events,shadows,
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   process.disconnect();
 }
@@ -80,7 +101,7 @@ async function run(game,fold,budgets) {
   assert.equal(current.levelsCompleted,0);
   assert.equal(current.levelCount,game.levels);
   const opening=hash(view(current)),steps=[];
-  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,I1_ARM:'active',GSA_FOLD:String(fold),
+  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
     GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
     GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   try {
