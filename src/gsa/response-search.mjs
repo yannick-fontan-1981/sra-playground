@@ -103,3 +103,13 @@ export function choose(frontier, remaining, focused = false) {
   node.counts.set(p.role, 1 + (node.counts.get(p.role) ?? 0));
   return best;
 }
+// Re-enter a demonstrated procedure at its penultimate effect. Require
+// the same role and response. A different starting context is admissible.
+export function endings(library, role, effect) {
+  return library.flatMap((m) => {
+    const a = m.steps.at(-2),
+      b = m.steps.at(-1);
+    if (!a || b.effect !== 'credit' || a.role !== role || a.effect !== effect) return [];
+    return [{ ...m, steps: [b], score: m.score + 2 }];
+  });
+}

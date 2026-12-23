@@ -1,0 +1,3 @@
+# AN696 · Raccordement à une fin de procédure
+
+Dernière contre-épreuve exploratoire. À chaque effet visible, chercher dans la bibliothèque une avant-dernière action du même rôle qui a produit le même effet. Présenter la dernière action comme hypothèse de résolution. Après un échec reprendre la recherche depuis la nouvelle réponse. Permettre la continuation de l'essai même quand le même état public a déjà été vu. Les essais gardent le même plafond, le même menu et les mêmes témoins locaux et décalés que la recherche précédente. Aucune sélection rétrospective de vainqueur.

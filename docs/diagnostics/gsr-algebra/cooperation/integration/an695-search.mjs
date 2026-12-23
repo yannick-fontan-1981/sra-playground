@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { digest, step, progress, comparable } from './an469-native.mjs';
 import { flatten, outcome } from '../../../../../src/gsa/interaction-evidence.mjs';
 import {
+  endings,
   advance,
   agenda,
   models,
@@ -10,7 +11,7 @@ import {
   identity,
 } from '../../../../../src/gsa/response-search.mjs';
 
-export async function search(s, paid, source, arm, limit = 80, focused = false) {
+export async function search(s, paid, source, arm, limit = 80, focused = false, terminal = false) {
   const seen = new Set(),
     frontier = [],
     checks = [],
@@ -23,6 +24,7 @@ export async function search(s, paid, source, arm, limit = 80, focused = false) 
   add(s.b, null, [], models(source, ids, arm));
   let calls = 0,
     live;
+  const all = models(source, ids, arm);
   while (calls < limit) {
     const choice = live ? choose([live.node], 8, focused) : choose(frontier, limit - calls, focused);
     if (!choice) break;
@@ -47,7 +49,7 @@ export async function search(s, paid, source, arm, limit = 80, focused = false) 
         ? 'credit'
         : 'end';
     checks.push({
-      charged,
+      ...(focused ? { charged } : {}),
       path: path.map(identity),
       source: p.source,
       expected: p.expect,
@@ -59,9 +61,9 @@ export async function search(s, paid, source, arm, limit = 80, focused = false) 
       return { pass, calls, checks, path };
     }
     if (valid && effect !== 'still' && path.length < 8) {
-      add(b, node.frame, path, advance(p, effect));
+      add(b, node.frame, path, terminal ? endings(all, p.role, effect) : advance(p, effect));
       const child = frontier.at(-1);
-      if (focused && !seen.has(child.state) && child.offers.length && path.length < 4)
+      if (focused && (terminal || !seen.has(child.state)) && child.offers.length && path.length < 4)
         live = { node: child, launch };
       seen.add(child.state);
     }
