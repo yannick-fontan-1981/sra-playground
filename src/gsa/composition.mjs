@@ -2,7 +2,9 @@
 // Proposals bind a single action to a prediction made before its return.
 import { observedCommandKey } from '../sic/observed-command-frontier.ts';
 import { Lines } from './insertion-model.mjs';
-const registry = { lines: Lines };
+import { Capture } from './capture-model.mjs';
+import { Refuge } from './refuge-model.mjs';
+const registry = { refuge: Refuge, capture: Capture, lines: Lines };
 export function compose(pilot, control = 'all') {
   const skills = Object.entries(registry)
     .filter(([id]) => control !== 'off' && !control.split(',').includes('-' + id))
@@ -25,7 +27,7 @@ export function compose(pilot, control = 'all') {
       for (const [id, skill] of skills) {
         if (active && skill !== active) continue;
         if (!first && !active && !observed.has(skill)) continue;
-        const p = skill.propose(b);
+        const p = await skill.propose(b);
         if (!p) {
           if (active === skill) active = undefined;
           if (skill.observing) observed.add(skill);
@@ -67,7 +69,7 @@ export function compose(pilot, control = 'all') {
         for (const s of observed) s.observe?.(b, vote.action, next, won);
         return pilot.feedback(next);
       }
-      const matched = p.verify(next, won);
+      const matched = await p.verify(next, won);
       if (won) return 'credit';
       if (matched === false) return 'refuted';
       if (matched === true) return 'confirmed';

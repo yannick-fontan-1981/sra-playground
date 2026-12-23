@@ -48,3 +48,62 @@ test('Refuse to infer a game from empty parallel fields or a missing instruction
   assert.equal(await agent.feedback(board(rows)), 'change');
   await assert.rejects(agent.feedback(board(rows)), /prior/);
 });
+import { plan } from '../src/gsa/skill-planning.mjs';
+import { refuge } from '../src/gsa/refuge-model.mjs';
+import { captureSearch } from '../src/gsa/capture-model.mjs';
+
+test('Count paid actions, reopen a cheaper path, and distinguish budget and work limits', () => {
+  const graph = {
+    a: [
+      ['c', 4],
+      ['b', 1],
+    ],
+    b: [['c', 1]],
+    c: [['end', 1]],
+    end: [],
+  };
+  const settings = {
+    id: (s) => s,
+    goal: (s) => s === 'end',
+    expand: (s) => graph[s].map(([state, cost]) => ({ state, cost })),
+    left: 5,
+  };
+  assert.equal(plan('a', settings).cost, 3);
+  assert.equal(plan('a', { ...settings, left: 2 }).status, 'budget');
+  assert.equal(plan('a', { ...settings, limit: 1 }).status, 'work-limit');
+  assert.equal(plan('a', { ...settings, expand: () => [] }).status, 'exhausted');
+});
+test('A landing can consume an intermediate and combine transport with conversion', () => {
+  const cell = (i) => JSON.stringify([i, 0]);
+  const s = { cells: new Set(range(6).map(cell)) };
+  const h = {
+    rank: 'r',
+    dirs: [
+      [1, 0],
+      [-1, 0],
+    ],
+    paired: new Map([[cell(2), cell(5)]]),
+    paint: { k: cell(5), ink: 8 },
+    goal: 8,
+  };
+  const start = {
+    bodies: new Map([
+      [cell(0), [1, 'r']],
+      [cell(1), [2, 'r']],
+    ]),
+    focus: null,
+  };
+  const a = captureSearch(s, h, start, new Set(), 2);
+  assert.equal(a.cost, 2);
+  assert.equal(a.path[0].end, cell(5));
+  assert.equal(a.path[0].state.bodies.get(cell(5))[0], 8);
+  assert.equal(start.bodies.size, 2);
+  assert.equal(captureSearch(s, h, start, new Set(), 1).status, 'budget');
+  assert.equal(captureSearch(s, h, { ...start, focus: cell(0) }, new Set([cell(2)]), 1).cost, 1);
+  assert.equal(captureSearch(s, h, { ...start, focus: cell(0) }, new Set(), 1).path, undefined);
+});
+test('Anticipate a dead end even when it looks safer on the first step', () => {
+  const s = { actor: [0, 0], open: new Set(['-1,0', '1,0', '2,0', '3,0']), others: [[1, 2]] };
+  assert.equal(refuge(s, 1).routes[0].i, 3);
+  assert.equal(refuge(s, 3).routes[0].i, 4);
+});
