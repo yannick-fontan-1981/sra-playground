@@ -3,7 +3,7 @@ import { setting, challenge, difference } from './causal-sensor.mjs';
 import { choose } from './finish-policy.mjs';
 import { RivalEffects } from './rival-effects.mjs';
 import { scene } from './effect-laws.mjs';
-const shape = (ids) =>
+export const shape = (ids) =>
   ids.map((id, i) => ({
     type: id === 6 ? 'point' : id === 5 ? 'other' : 'direction',
     features:
