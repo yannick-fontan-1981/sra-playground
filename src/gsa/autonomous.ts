@@ -1,3 +1,4 @@
+import { AssignmentLab } from './assignment-lab.mjs';
 import { ScheduleLab } from './schedule-lab.mjs';
 import { ResourceLab } from './resource-lab.mjs';
 import { ContactLab } from './contact-lab.mjs';
@@ -88,6 +89,7 @@ export class Autonomous {
   private inquiryLab = new Inquiry();
   private resources = new ResourceLab();
   private schedule = new ScheduleLab();
+  private assignments = new AssignmentLab();
   private contact = new ContactLab();
   private competition = new Competition();
   private strategy = new Strategy();
@@ -144,6 +146,7 @@ export class Autonomous {
     this.semantic.boundary();
     this.resources.boundary();
     this.schedule.boundary();
+    this.assignments.boundary();
     this.contact.boundary();
     this.competition.boundary();
     this.strategy.boundary();
@@ -209,6 +212,7 @@ export class Autonomous {
     offer(this.contact.propose(b, choices.length > 0));
     offer(this.resources.propose(b));
     offer(this.schedule.propose(b));
+    offer(this.assignments.propose(b));
     offer(this.relations.propose(b));
     if (b.o.available_action_refs.includes('ACTION6')) {
       offer(this.conditional(b));
