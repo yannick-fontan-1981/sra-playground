@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58d.** Vérifier l’effet du contenu des épisodes indépendamment des exemples historiques. Poursuivre la réévaluation des retraits et de toutes les vues. Conserver la référence U57e tant que le nouveau pilote n’a pas été qualifié partout.
+**Reprise U58d.** Évaluer la rotation seule et la palette seule avant d’attribuer une interaction visuelle. Continuer les retraits et la qualification d’une mémoire acquise sans exemples préchargés.
 
 ## Critères
 
@@ -997,3 +997,7 @@ Trois témoins face à `generated` isolent l’effet. `compartments` active les 
 ### U58d · Localisation du défaut par retrait
 
 Les [huit parties](evidence/U58d-controls.json.gz) de `726df6490` donnent 6/6 en 39 gestes dans les quatre bras natifs. En vue combinée les deux bras sans continuité du cadre restent à 5/6 en 44 gestes. Les deux avec continuité donnent 6/6 en 39 gestes. [Interaction nulle](evidence/U58d-controls.json) entre les corrections sur GRAV. Le [contrôle du geste 35](evidence/U58d-controls-repair.json) certifie les mêmes 35 gestes et les mêmes images jusqu’au point de divergence du diagnostic. Les huit positions sont bien prévues. Le contrôle identifie ainsi un défaut perceptif que le seul diagnostic de prévision rangeait dans le raisonnement. Il s’agit d’une correction écrite, pas d’une capacité générale du moteur à corriger ses lecteurs. Durée cumulée 142,825 s, CPU 102,532 s. Les [322 gestes](evidence/U58d-controls-replay.json.gz) en représentent 122 après dédoublonnage. Refaire le test avec `node scripts/unified/boundaries.mjs --replay`.
+
+### U58 · Échange des axes sur tout le panel
+
+Sur `3d9ca062b`, le [panel avec axes échangés](evidence/U58-transpose.json) compte 48 jeux entiers, 364 niveaux et [14 201 gestes](evidence/U58-transpose-runs.json.gz) [vérifiés](evidence/U58-transpose-replay.json.gz). Durée cumulée 3 296,642 s et 3 647,154 s CPU. Les dix jeux de composition conservent les dix chemins de U18, 62 niveaux gagnés en 564 gestes. Le sous-ensemble de 22 conserve 21 victoires et 146 niveaux. Les 10 017 prévisions donnent 9 253 confirmations, 370 réfutations, 346 crédits et 48 changements sans conclusion. Sur cette vue, les 28 cohérences trouvent des arguments, 27 donnent lieu à une enquête.
