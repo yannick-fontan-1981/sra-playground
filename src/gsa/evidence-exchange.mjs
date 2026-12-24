@@ -78,6 +78,14 @@ export class EvidenceExchange {
       seq: ++this.#sequence, author, strategy: vote.strategy, action: vote.action,
       command: vote.command, source: vote.source, prediction: !!vote.prediction,
       hypothesis: vote.simulation?.hypothesis ?? vote.induction?.revision?.hypothesis,
+      ...(vote.induction?.revision?.objective?{investigation:{
+        intent:vote.induction.revision.objective,span:vote.induction.revision.forecast?.length,
+        bearer:vote.induction.revision.bearer,
+        ...(vote.induction.revision.coincide?{coincide:vote.induction.revision.coincide,
+          alternative:vote.induction.revision.alternative}:{}),
+        ...(vote.induction.revision.counterfactual?{other:vote.induction.revision.counterfactual,
+          first:vote.induction.revision.options,continuation:vote.induction.revision.remaining}:{}),
+      }}:{}),
       proposals, arbitration,
     });
     const listeners = [];

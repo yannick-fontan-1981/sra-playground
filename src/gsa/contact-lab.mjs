@@ -1,3 +1,4 @@
+import { jointTrial, projectOccupants, consistentLoss, needsCrossing, coincidence } from './arrangement.mjs';
 import { construction, obligations, relayPlan } from './contact-material.mjs';
 // Counterfactual transport. All coordinates come from the public raster.
 // State = position, displaced pieces, consumable crossings. A traversed
@@ -24,7 +25,7 @@ function notch(a, indices) {
 }
 // Detect a common cell pitch by consensus between the character, the
 // floor visible inside the exit, and the field of repeated solid cells.
-function fields(rows) {
+function fields(rows, reuse) {
   const w = rows[0].length,
     h = rows.length,
     out = [];
@@ -49,6 +50,16 @@ function fields(rows) {
           if (mid !== tone && rim.filter((k) => a[k] === mid).length === 3) actors.push({ p, tone, mid });
           all.push({ p, a, tone, mid });
         }
+      // A highlighted shutter can have the same cross outline as
+      // the actor. Require an attested moving colour and a visible field.
+      if (actors.length>1 && reuse?.law==='field'){
+        const matching=actors.filter(o=>o.mid===reuse.ink);
+        if(matching.length===1){
+          const candidate={from:matching[0].p,xy,actor:reuse.ink,w,walk:new Set(),fluid:new Set()};
+          boundaryField(rows,candidate);
+          if(candidate.radius)actors.splice(0,actors.length,matching[0]);
+        }
+      }
       if (actors.length !== 1 || rings.length < 1) continue;
       const a = actors[0],
         goals = rings.filter((t) => plain.get(t.mid) >= 4 && t.mid !== rows[0][0]);
@@ -86,7 +97,7 @@ function fields(rows) {
       }
       for (const p of [...boxes, ...pads, ...gates.map((t) => t.p)]) walk.add(p);
       out.push({
-        w,
+        w,h,
         xy,
         from: a.p,
         actor: a.mid,
@@ -103,10 +114,11 @@ function fields(rows) {
     }
   return out;
 }
-function enriched(m, rows) {
+function enriched(m, rows, reuse) {
   const markers = [],
     shutters = [];
   m.mirrors = new Map();
+  m.faces = new Map();
   m.hazards = [];
   for (let y = m.xy(m.from)[1] % 3; y + 3 <= rows.length; y += 3)
     for (let x = m.xy(m.from)[0] % 3; x + 3 <= m.w; x += 3) {
@@ -132,8 +144,11 @@ function enriched(m, rows) {
           a[1] === a[i === 0 ? 5 : 3] &&
           a[7] === a[i === 0 ? 3 : 5] &&
           a[1] !== a[7]
-        )
+        ) {
           m.mirrors.set(p, i === 0 ? 1 : -1);
+          const face=[1,7,3,5].flatMap((k,d)=>a[k]===m.floor?[m.delta[d]]:[]);
+          if(face.length===2)m.faces.set(p,face);
+        }
       }
       const corner = notch(a, angles);
       if (corner && rim.every((i) => a[i] === a[1]) && a[4] !== a[1]) {
@@ -156,6 +171,28 @@ function enriched(m, rows) {
         shutters.push({ p, id: side.common, tone: a[0], open: side.other === m.floor, k: m.delta[u] });
       }
     }
+  if (reuse?.law==='field') {
+    // A shared accent on a floor marking and on a framed aperture
+    // supports a link even when the centre displays the accent itself.
+    for (const t of markers) {
+      if(t.tone===t.id||t.occupied)continue;
+      for (let y=m.xy(m.from)[1]%3;y+3<=rows.length;y+=3)
+        for (let x=m.xy(m.from)[0]%3;x+3<=m.w;x+=3){
+          const p=x+y*m.w, a=byPos(m,p,rows);
+          if(p===m.from||shutters.some(o=>o.p===p)||!angles.every(i=>a[i]===t.tone))continue;
+          const side=notch(a,rim);
+          if(side && side.common===t.id && a[4]===side.common){
+            const u=[1,7,3,5].indexOf(8-side.at);
+            shutters.push({p,id:t.id,tone:t.tone,open:true,seal:true,k:m.delta[u]});
+          }else if(rim.every(i=>a[i]===t.id)&&a[4]!==t.id&&a[4]!==m.floor&&m.boxes.length){
+            shutters.push({p,id:t.id,tone:t.tone,open:false});
+          }
+        }
+    }
+  }
+  for(const z of shutters.filter(c=>c.seal)){
+    if(!markers.some(t=>t.p===z.p))markers.push({p:z.p,id:z.id,tone:z.tone,overlay:true});
+  }
   const circuits = [];
   if (m.gates.length) circuits.push({ mouths: m.gates, marks: m.pads, open: false });
   for (const z of shutters) {
@@ -164,7 +201,8 @@ function enriched(m, rows) {
       .map((t) => t.p);
 
     if (!marks.length) continue;
-    circuits.push({ mouths: [z.p], marks, open: z.open !== marks.every((t) => m.boxes.includes(t)), k: z.k });
+    circuits.push({ mouths: [z.p], marks, open: z.open !== marks.every((t) => m.boxes.includes(t)), k: z.k,
+      ...(z.seal?{seal:true,accent:z.id}:{}) });
     for (const p of [...marks, z.p]) m.walk.add(p);
   }
   const pads = circuits.flatMap((z) => (z.open ? [] : z.marks));
@@ -175,8 +213,8 @@ function enriched(m, rows) {
   boundaryField(rows, m);
   return m;
 }
-export function scenes(rows) {
-  return fields(rows).map((m) => enriched(m, rows));
+export function scenes(rows,reuse) {
+  return fields(rows,reuse).map((m) => enriched(m, rows,reuse));
 }
 const on = (z, p, b) => z.marks.every((t) => p === t || b.includes(t));
 const open = (m, t, s) =>
@@ -194,6 +232,9 @@ function trigger(m, s, arrive) {
       if (!z.open || !z.k || !on(z, p, b) || on(z, s.p, s.b) || fired.includes(z)) continue;
       fired.push(z);
       const t = z.mouths[0];
+      if(m.transmit && t===p && at(m,t+z.k,arrive) && !b.includes(t+z.k) && !arrive.bad.includes(t+z.k)){
+        p=t+z.k;
+      }
       if (b.includes(t)) {
         let u = t + z.k;
         while (b.includes(u)) u += z.k;
@@ -265,6 +306,7 @@ function boundaryField(rows, m) {
   }
 }
 function projection(m, s) {
+  if (m.project) return projectOccupants(m,s,legal,open,trigger);
   let best = Infinity,
     pos;
   for (const [q, kind] of m.mirrors) {
@@ -309,6 +351,7 @@ function translate(m, s, d) {
   for (const t of s.bad.filter(near).sort((a, b) => Math.sign(k) * (b - a))) {
     const q = t + k;
     if (legal(m, q, s) && !b.includes(q) && !bad.includes(q)) bad[bad.indexOf(t)] = q;
+    else if(m.transmit && m.fluid.has(q) && !s.bridges.includes(q))bad.splice(bad.indexOf(t),1);
   }
   if (b.includes(p) || bad.some((t) => man(m, t, p) <= 1)) return s;
   return trigger(m, s, { p, b: ordered(b), bridges: ordered(bridges), bad: ordered(bad) });
@@ -527,7 +570,7 @@ export function experiment(m, start, laws, budget) {
   }
   return best?.path;
 }
-function observed(m, s, rows) {
+function observed(m, s, rows, variable = false) {
   const b = [],
     players = [],
     bad = [],
@@ -538,7 +581,7 @@ function observed(m, s, rows) {
     else if (a[4] === m.hole && rim.every((i) => a[i] === m.cargo)) b.push(p);
     else if (m.risk != null && a[4] === m.risk && rim.every((i) => a[i] === m.contrast)) bad.push(p);
   }
-  if (players.length !== 1 || bad.length !== s.bad.length) return;
+  if (players.length !== 1 || (!variable && bad.length !== s.bad.length)) return;
   for (const p of m.fluid) {
     const a = byPos(m, p, rows);
     if (players.includes(p) || b.includes(p)) {
@@ -574,6 +617,9 @@ function snapshot(m, s) {
   return { actor: m.xy(s.p), load: s.b.map(m.xy), danger: s.bad.map(m.xy), bridges: s.bridges.map(m.xy) };
 }
 export class ContactLab {
+  share(world) {
+    if(world?.options?.arrange)this.world=world;
+  }
   // Learn from another accepted forecast too. A capsule of the prior
   // carries only the supported law and a visual binding. No route survives.
   witness(before, p, after, matched) {
@@ -609,6 +655,9 @@ export class ContactLab {
     this.changes = [];
     this.count = 0;
     this.tried = new Set();
+    this.contrast = undefined;
+    this.group = undefined;
+    this.uncovered = new Set();
   }
   credit() {
     if (this.witnessed && !this.fresh) this.learned = this.witnessed;
@@ -625,16 +674,17 @@ export class ContactLab {
         this.done = true;
         return;
       }
-      const models = scenes(b.rows);
+      const models = scenes(b.rows,this.world && this.learned);
       if (models.length !== 1) {
         this.done = true;
         return;
       }
       const m = models[0];
-      if (
+      const transfer=this.world && this.learned?.ink===m.actor && this.learned.law==='field' && m.radius;
+      if (!transfer && (
         (!m.boxes.length && !(m.radius && m.hazards.length)) ||
         (!m.circuits.length && !m.hazards.length && !m.markers.length && !m.radius)
-      ) {
+      )) {
         this.done = true;
         return;
       }
@@ -646,6 +696,8 @@ export class ContactLab {
         m.risk = z[4];
         m.contrast = z[1];
       }
+      if(transfer && this.world.options.reflect)m.project=true;
+      if(transfer && this.world.options.disclose)m.transmit=true;
       this.field = m;
       this.state = initial(m);
       if (m.radius && !b.o.available_action_refs.includes('ACTION5')) m.radius = 0;
@@ -678,7 +730,7 @@ export class ContactLab {
         }
         // An unpaired mark may control a currently hidden passage. Prefer
         // a reachable contact, not the static assignment of a remote effect.
-        if (missing.length && !this.path.length && this.laws[0] !== 'field') {
+        if (missing.length && !this.path.length && (this.laws[0] !== 'field'||(m.transmit && needsCrossing(m,s)))) {
           const paths = missing
             .filter((t) => !this.tried.has(t.p))
             .map((t) => ({
@@ -693,7 +745,33 @@ export class ContactLab {
             this.tried.add(paths[0].p);
           }
         }
+        if(m.transmit && !this.path.length && !this.group){
+          this.group=coincidence(m,s,this.laws[0],b.left,consequence,signature);
+          if(this.group){
+            this.path=this.group.route.slice();
+            objective='test-coincidence';
+          }
+        }
         if (!this.path.length) this.path = plan(m, s, this.laws[0], b.left, 320000) ?? [];
+        if(this.world && !this.path.length && m.radius && this.laws[0]==='field'){
+          // A different surface under the actor or an unrecognised overlay
+          // may hide a prerequisite. Uncover it before declaring a dead end.
+          if(!this.uncovered.has(s.p) && (m.substrate!==m.floor || (!m.boxes.length&&!m.hazards.length))){
+            this.uncovered.add(s.p);
+            const direction=dirs.find(d=>consequence(m,s,'field',d).p!==s.p);
+            if(direction){
+              this.path=[direction];
+              objective='uncover-relation';
+            }
+          }
+          if(!this.path.length&&!this.contrast && this.world.options.joint){
+            this.contrast=jointTrial(m,s,this.laws[0],b.left,{step:consequence,signature,plan});
+            if(this.contrast){
+              objective='compare-contact';
+              this.path=this.contrast.route.slice();
+            }
+          }
+        }
       }
       this.objective = objective;
     }
@@ -703,7 +781,14 @@ export class ContactLab {
     }
     const d = this.path[0],
       options = alternatives(m, s, this.laws, d);
+    const encounter=this.objective==='compare-contact'&&this.path.length===1?this.contrast?.test:undefined;
+    const full=this.objective==='test-coincidence'&&this.path.length===1?this.group?.test:undefined;
+    const projection=d===5 && m.project && options[0].state!==s;
     const record = {
+      ...(encounter?{counterfactual:snapshot(m,encounter.alt),
+        checked:this.contrast.expanded,remaining:this.contrast.remaining}:{}),
+      ...(full?{coincide:full.seal.marks.map(m.xy),alternative:snapshot(m,full.expected)}:{}),
+      ...(projection?{bearer:options[0].state.p===s.p?'occupant':'actor'}:{}),
       laws: [...this.laws],
       objective: this.objective,
       probe: divergent(options) > 1,
@@ -726,12 +811,79 @@ export class ContactLab {
         this.count++;
         this.ref = after.o.observation_ref;
         this.path.shift();
-        const result = observed(m, s, after.rows);
+        if(this.objective==='uncover-relation'){
+          const read=scenes(after.rows);
+          const moved=options.some(x=>read.length===1&&read[0].from===x.state.p);
+          if(moved && read[0].goal===m.goal && read[0].actor===m.actor){
+            this.field=undefined;
+            this.path=[];
+            this.changes.push({step:this.count,found:'exposed surface',controls:read[0].circuits.length});
+            return true;
+          }
+          this.done=true;
+          return false;
+        }
+        const result = observed(m,s,after.rows,!!encounter || (m.transmit && options.some(t=>t.state.bad.length!==s.bad.length)));
+        const memory=this.world?.knowledge;
+        if(encounter&&result){
+          const lost=consistentLoss(encounter.expected,result,encounter.pair);
+          const conserved=signature(encounter.expected)===signature(result);
+          if(lost||conserved){
+            const claim=memory.expect({scope:'universe',subject:'co-moving pair',
+              relation:'no-longer-visible',object:'both',when:{topology:'edge contact',law:this.laws[0]},
+              alternative:'coexistence, occlusion or displaced parts'});
+            memory.justify(claim,lost,{ref:after.o.observation_ref,before:b.o.observation_ref,
+              action:'ACTION'+d,kind:'contact-contrast',sites:encounter.pair.map(m.xy)});
+            this.changes.push({step:this.count,claim,lost});
+            this.state=result;
+            this.path=[];
+            return lost;
+          }
+        }
+        if(projection&&result){
+          const claim=memory.expect({scope:'universe',subject:record.bearer,
+            relation:'reflected-at',object:'aligned diagonal',when:{law:this.laws[0]},
+            alternative:'stationary or obscured channel'});
+          memory.justify(claim,signature(result)===signature(options[0].state),
+            {ref:after.o.observation_ref,before:b.o.observation_ref,action:'ACTION'+d,kind:'projection'});
+        }
         if (!result) {
           this.done = true;
           return false;
         }
         const found = exposed(m, s, result, after.rows);
+        if(memory && found.length){
+          const meaning=memory.expect({scope:this.world.scope,subject:found.map(t=>t.inputs),
+            relation:'coincides-with-exposed-channel',object:found.map(t=>t.tile),
+            when:{law:this.laws[0]},alternative:'uncovered static mark'});
+          memory.justify(meaning,true,{kind:'discovery',ref:after.o.observation_ref,
+            before:b.o.observation_ref,action:'ACTION'+d,effect:found});
+        }
+        if(full){
+          const control=full.seal, mouth=control.mouths[0];
+          control.checked=true;
+          const here=byPos(m,mouth,after.rows);
+          const siblings=m.circuits.filter(c=>c!==control&&c.marks.includes(mouth));
+          const released=siblings.some(c=>c.mouths.some(p=>
+            byPos(m,p,b.rows)[4]!==m.floor && byPos(m,p,after.rows)[4]===m.floor));
+          const latched=released && ![result.p,...result.bad,...result.b].includes(mouth)
+            && here[4]!==m.floor && here[4]!==control.accent;
+          const claim=memory.expect({scope:this.world.scope,subject:control.marks.map(m.xy),
+            relation:'opens-together',object:siblings.flatMap(c=>c.mouths.map(m.xy)),
+            when:{law:this.laws[0]},alternative:'independent capacity'});
+          if(siblings.length)memory.justify(claim,released,{kind:'coincidence',ref:after.o.observation_ref,
+            before:b.o.observation_ref,action:'ACTION'+d,latched});
+          if(latched){
+            // The shutter itself now covers a mark. Track the visible
+            // obstacle and qualify the remaining guard on future returns.
+            this.state=result;
+            m.walk.delete(mouth);
+            m.circuits=m.circuits.filter(c=>c!==control);
+            for(const peer of siblings)peer.marks=peer.marks.filter(t=>t!==mouth);
+            this.changes.push({step:this.count,claim,covered:m.xy(mouth),observed:snapshot(m,result)});
+            return true;
+          }
+        }
         const possible = options.filter((a) => signature(a.state) === signature(result)).map((a) => a.law);
         this.state = result;
         if (found.length || possible.length !== options.length) {

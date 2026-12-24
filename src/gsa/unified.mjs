@@ -7,6 +7,8 @@ import { WorldModel, withWorld } from './world-model.mjs';
 
 export function configuration(mode) {
   const frame = { align: true, populated: true, progress: true };
+  const observation = { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'observe', context: true };
+  const arranged = { ...observation, arrange: true, joint: true, reflect: true };
   const presets = {
     audit: {},
     shared: { align: true },
@@ -24,8 +26,14 @@ export function configuration(mode) {
     agree: { ...frame, stream: 'shared', agreement: true },
     ranked: { ...frame, stream: 'shared', ranking: 'skills', agreement: true },
     world: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true },
+    coupled: { ...arranged, disclose:true },
+    oriented: { ...arranged, disclose:true, joint:false },
+    paired: { ...arranged, disclose:true, reflect:false },
+    discover: arranged,
+    contacts: { ...arranged, reflect:false },
+    reveal: { ...observation, arrange:true },
     context: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'active', context: true },
-    listen: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'observe', context: true },
+    listen: observation,
     inventory: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'observe' },
     questions: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'active' },
     fragments: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, fragmentsOnly: true },

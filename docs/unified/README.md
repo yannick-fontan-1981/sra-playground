@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U26.** Les campagnes U23 et U26 sont rejouées, le retrait des 19 trajectoires modifiées est contrôlé. Les 28 programmes ont été tentés. Donner priorité aux interactions indirectes et aux contrôles composés.
+**Reprise U27.** Le modèle de contact est prêt pour le contrôle natif et les retraits sur une version figée. Démarrer la mémoire inter-univers pendant cette qualification.
 
 ## Critères
 
@@ -299,3 +299,13 @@ node scripts/unified/panel.mjs ../u26 counted-listen native LOGI,LIFE,CRAF,GLOB,
 ```
 
 **Décision.** Garder l'enquête silencieuse comme témoin des prochains essais. Chercher des interactions qui pourraient restaurer l'accès à un but. Mesurer la possibilité de prévoir plusieurs futurs et d'apprendre une nouvelle relation d'après le retour de l'essai.
+
+## U27 · Chercher une interaction utile quand le chemin connu échoue
+
+La priorité change après U26. L'intérêt d'un détour se mesure aussi à la possibilité de retrouver une trajectoire vers le but. Un objet que l'on ne peut atteindre directement peut être déplacé par un autre, agir depuis une autre composante ou participer à une précondition commune.
+
+**Origine.** L'étude hors ligne du témoin SIC `carry.prepare_joint_contact` dans les [preuves historiques](../diagnostics/sic-clarity-lot-3/evidence-8618ee/SS05/action-102.json.gz), du lecteur de champs et de la représentation des supports a inspiré une règle d'enquête. Les positions, les actions et les chemins du professeur restent absents de l'évaluation et du modèle transféré. L'essai de développement a aussi vérifié qu'ignorer un danger menait à une défaite. L'idée du contact est distillée, le moteur n'a pas inventé seul le principe. L'agent recherche son plan, anticipe des issues concurrentes et vérifie leur réalisation sur ses propres observations. SS05 est un cas de développement.
+
+[Recherche de configurations](../../src/gsa/arrangement.mjs) et [modèle de contact](../../src/gsa/contact-lab.mjs). Le premier programme recherche la mise en relation de formes réagissant au même champ. Le calcul réserve le coût d'une suite possible si la relation libère la voie. Il compare la conservation à la disparition conjointe, sans en déduire une destruction certaine. Une autre enquête dégage une surface masquée. L'agent peut ensuite réinterpréter un même objet comme commande et passage. Il vérifie si la couverture simultanée des marqueurs s'accompagne d'une ouverture et d'une occultation locale. L'hypothèse de projection est étendue à une charge en contrôlant la face réfléchissante et l'ouverture des deux segments. Une action qui déplace le mobile peut déplacer une charge ou lui faire perdre sa fonction de support.
+
+Le modèle conserve des limites explicites. L'identification initiale de la famille de champs s'appuie encore sur des motifs discrets au pas de trois pixels. Les opérateurs de recherche reçoivent une géométrie variable. Les tests synthétiques examinent plusieurs pas, les deux orientations, les chemins bloqués, les témoins ambigus et le coût du retour. Le modèle n'a pas de garantie de complétude au-delà de son horizon. Le retrait expérimental porte sur des mécanismes et des groupes de mécanismes, sans attribution de gain à chaque instruction prise isolément.
