@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58d.** Évaluer la rotation seule et la palette seule avant d’attribuer une interaction visuelle. Continuer les retraits et la qualification d’une mémoire acquise sans exemples préchargés.
+**Reprise U59a.** Former une banque d’épisodes à partir de parties neuves sans les huit banques et sans enseignant, puis mesurer sa valeur hors du groupe source. Achever en parallèle les vues et les retraits enregistrés de U57–U58.
 
 ## Critères
 
@@ -1001,3 +1001,11 @@ Les [huit parties](evidence/U58d-controls.json.gz) de `726df6490` donnent 6/6 en
 ### U58 · Échange des axes sur tout le panel
 
 Sur `3d9ca062b`, le [panel avec axes échangés](evidence/U58-transpose.json) compte 48 jeux entiers, 364 niveaux et [14 201 gestes](evidence/U58-transpose-runs.json.gz) [vérifiés](evidence/U58-transpose-replay.json.gz). Durée cumulée 3 296,642 s et 3 647,154 s CPU. Les dix jeux de composition conservent les dix chemins de U18, 62 niveaux gagnés en 564 gestes. Le sous-ensemble de 22 conserve 21 victoires et 146 niveaux. Les 10 017 prévisions donnent 9 253 confirmations, 370 réfutations, 346 crédits et 48 changements sans conclusion. Sur cette vue, les 28 cohérences trouvent des arguments, 27 donnent lieu à une enquête.
+
+## U59a · De l’expérience locale à une mémoire exportable
+
+L’[observateur](../../src/gsa/episode-memory.mjs) reçoit la même image et la même intention d’action que les autres souscripteurs. Il n’a aucun droit de commande. Lorsqu’un mobile actif, un objet au contact et une case libre sont alignés, il publie avant le geste une attente de déplacement conjoint. Il vérifie ensuite les positions, la forme, le motif complet, l’identité du mobile et la libération de son ancienne place. Les comparaisons interrompues par un crédit, les refus, les pertes d’identité et les apparitions concurrentes restent dans le journal sans fournir d’exemple positif.
+
+Les positions et commandes initiales restent dans les reçus pour l’audit. La transmission reprend le compilateur d’analogie structurelle. Les rôles sont renommés, les positions relatives au porteur et la direction signée. S’il observe uniquement des situations d’un axe, le compilateur peut conserver cette restriction. Les [tests](../../tests/unified/episode-memory.test.mjs) incluent le retrait de la variation, des objets dupliqués, plusieurs tailles, quatre directions et le défaut de chronologie. 338 tests, 35 témoins de continuité et typage vérifiés.
+
+**Protocole de qualification.** Exécuter `counted-nobanks-recording` en natif sur les 138 jeux, avec les deux corrections visuelles de U58 et les huit banques vides. Les suggestions humaines, SIC et LLM sont désactivées. Le retour est enregistré avant tout ajustement d’une banque. Reconstituer la bibliothèque hors du pli de chaque destinataire et de ses équivalents, en conservant les expériences éligibles même quand la partie source échoue. Comparer à la banque vide, aux souvenirs compilés antérieurs et au retrait des variations d’axe. Les univers qui ont motivé la conception sont connus. Un transfert entre deux de ces univers ne fournit pas une estimation aveugle sur des familles inédites.

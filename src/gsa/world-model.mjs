@@ -9,6 +9,7 @@ import { Meetings } from './meetings.mjs';
 import { Conduits } from './conduits.mjs';
 import { Instrument } from './instrument.mjs';
 import { Diagnosis } from './diagnosis.mjs';
+import { EpisodeMemory } from './episode-memory.mjs';
 import { Recall } from './recall.mjs';
 import { Research } from './research.mjs';
 import { Knowledge } from './knowledge.mjs';
@@ -52,6 +53,7 @@ export class WorldModel {
     this.stats = {views:0,types:0,questions:0,moves:0,links:0,issued:0,confirmed:0,
       refuted:0,unresolved:0,terminal:0,reuse:0,conflicts:0};
     this.options = options;
+    if(options.episodes)this.episodes=new EpisodeMemory();
     if(options.instrument)this.instrument=new Instrument(this);
     if(options.transport)this.transport=new Conveyor(this);
     if(options.production)this.production=new Workshop(this);
@@ -156,7 +158,8 @@ export class WorldModel {
       }
     }
     this.stats.issued+=todo.length;
-    return { graph:this.graph.tick, roles:this.questions.length, objects:this.field.objects.length,
+    const episode=this.episodes?.predict(b,trial);
+    return { graph:this.graph.tick,...(episode?{episode}:{}), roles:this.questions.length, objects:this.field.objects.length,
       tracks:this.left.size, unassigned:this.field.objects.filter(o=>!o.knownRelation).length,
       ...(this.research?.trial ? {investigation:this.research.link(trial)} : {}),
       ...(this.memory?{analogy:this.memory.issue(b,trial)}:{}),
@@ -283,12 +286,14 @@ export class WorldModel {
     const transfer=this.transport?.observe(event);
     const calibration=this.instrument?.observe(event);
     const diagnosis=this.diagnosis?.flush();
+    const episode=this.episodes?.receive(event);
     this.pending=undefined;
-    return {...result,controls,...(calibration?{calibration}:{}),...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
+    return {...result,controls,...(episode?{episode}:{}),...(calibration?{calibration}:{}),...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
   }
   report() {
     return {stats:summary(this),claims:this.knowledge.keys.size,
       witnesses:this.knowledge.beliefs.proofs.size,journal:this.knowledge.checkpoint(),
+      ...(this.episodes?{episodes:this.episodes.export()}:{}),
       ...(this.diagnosis?{diagnoses:{...this.diagnosis.counts}}:{})};
   }
 }

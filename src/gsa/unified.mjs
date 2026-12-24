@@ -33,6 +33,7 @@ export function configuration(mode) {
   const presets = {
     edged:{...generated,edgeContinuity:true},
     stableframe:{...generated,edgeContinuity:true,compartments:true},
+    recording:{...generated,edgeContinuity:true,compartments:true,episodes:true},
     compartments:{...generated,compartments:true},
     generated,
     unguided:{...matched,teachers:[]},
