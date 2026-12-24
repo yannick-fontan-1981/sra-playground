@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U17.** L’arbitre réduit de trois gestes le coût de l’épreuve de composition et ne dégrade aucun des douze témoins. U18 et U19 doivent qualifier les 138 parties natives et les projections en distinguant le seul canal d’échange de l’arbitre complet. L’hypothèse prioritaire pour U20 est d’extraire des relations réutilisables des observations sans exposer les gestes du professeur.
+**Reprise U19.** Le panel natif et les deux projections sont qualifiés au commit 0c1cee35a. Bilan dans la section U18–U19 et dans le [tableau des 138 jeux](evidence/U19-comparison.csv). U20–U23 doit établir si la continuité des objets et les preuves révisables améliorent les prédictions sur les actions exécutées par autrui.
 
 ## Critères
 
@@ -183,3 +183,46 @@ node scripts/unified/probes.mjs
 node scripts/unified/metrics.mjs U17-active
 node --test --test-concurrency=2 tests/gsa-*.test.mjs tests/unified/*.test.mjs
 ```
+
+## U18–U19 · Première qualification unifiée
+
+Le pilote figé au [commit 0c1cee35a](https://github.com/yannick-fontan-1981/sra-playground/commit/0c1cee35a7036c53ce57491033c4986d79f4148a) est parti du premier niveau de chacun des 138 jeux avec les mêmes plafonds et graines. Le comparateur vérifie les [138 lignes de résultat](evidence/U19-comparison.csv), [l’attribution des écarts](evidence/U19-comparison.json), les empreintes et les franchissements de niveau. Les trois dernières lignes sont des campagnes autonomes neuves. Les quatre premières sont des références archivées. Le combiné historique a aussi été contrôlé par rejeu.
+
+| Moteur | Jeux terminés sur 138 | Niveaux sur 931 | Gestes | CPU pilote cumulé |
+|---|---:|---:|---:|---:|
+| Socle HID‑12 | 20 | 195 | 9 503 | non comparable |
+| Composition GSA | 30 | 236 | 9 263 | non comparable |
+| HID‑13 | 30 | 259 | 12 138 | non comparable |
+| HID‑13 et GSA | 40 | 300 | 11 901 | non comparable |
+| U11, repère et progression | 40 | 300 | 11 901 | 3 074,4 s |
+| U15, transmission généralisée | 40 | 300 | 11 901 | 3 682,6 s |
+| U19, arbitrage avec compteurs | **40** | **300** | **11 898** | **3 227,7 s** |
+
+La variation des charges simultanées, le coût des compteurs et les copies des observations empêchent d’interpréter les temps comme un gain de vitesse. U19 atteint 1 007 336 Kio de mémoire résidente au maximum pour un pilote. Le rejeu séparé vérifie chacune des **11 898 décisions** et son retour public. [U15](evidence/U15-native.json) · [rejeu U15](evidence/U15-native-replay.json.gz) · [U19](evidence/U19-native.json) · [rejeu U19](evidence/U19-native-replay.json.gz) · [décisions U19](evidence/U19-native-runs.json.gz).
+
+**Conservation et coopération.** 40 parties terminées, 28 partielles et 70 sans niveau gagné. Aucune régression de niveaux ni de coût en gestes par rapport au combiné. Sur les 300 niveaux communs, 6 992 gestes deviennent 6 989. Neuf parties changent de parcours. L’essai U15 contre U11 donne une identité des 138 trajectoires. Le seul changement supplémentaire d’U19 concerne HDL2. Les gains historiques des deux sous-systèmes s’additionnaient, avec une interaction nulle jeu par jeu sur les niveaux et victoires. L’essai factoriel de PORT confirme une interaction de +3 niveaux sur vue transformée et 0 sur vue native. Il n’y a à ce stade **aucune nouvelle victoire native nécessitant les deux mécanismes**. Une seule partie a été testée avec les deux retraits croisés de transmission et de repère.
+
+| Vue | Témoin spatial absent | Repère spatial corrigé | Avec observations temporelles et arbitrage |
+|---|---:|---:|---:|
+| 22 rotations recolorées | 12/22, 100/149 | 19/22, 137/149 | **20/22, 140/149** en 4 513 gestes |
+| 10 transpositions | 4/10, 30/62 | 10/10, 62/62 | **10/10, 62/62** en 564 gestes |
+
+Sur les rotations, SS05 et HDL3 restent à 2/8 et 5/8. [Écarts des 22 vues](evidence/U18-visual.json) · [rejeu](evidence/U18-visual-replay.json.gz) · [écarts des 10 transpositions](evidence/U18-transpose.json) · [rejeu](evidence/U18-transpose-replay.json.gz). Ces transferts portent sur une représentation différente des mêmes jeux. Aucun effet sur des univers réellement nouveaux ni aucune diminution historique du besoin de programmation humaine n’est démontré par ces essais. Il n’y a aucune décision humaine ou externe pendant l’évaluation.
+
+**Ce qui participe.** Sur 11 898 gestes, 11 326 passent par le contrôleur. Les 93 noms de stratégies, les 489 hypothèses de composition émises sous 20 intitulés et les appels algébriques sont des mesures séparées. 7 287 gestes portent une prévision vérifiable selon le pilote, avec 6 669 confirmations, 296 réfutations, 41 changements sans verdict et 281 crédits. L’évaluation du changement d’image a son propre registre de 554 réfutations, avec recoupement possible. 656 décisions comportent plusieurs propositions, dont 151 avec appuis multiples et 535 avec des gestes concurrents. Une décision est différée, aucune autre substitution de commande n’est attribuée au vote interne. Les 572 réceptions du pilote, les 16 réceptions de la carte et le seul apprentissage de paire attesté montrent à quel point la consommation des événements est encore étroite.
+
+Les 56 contrats appelés sur 443 incluent 45 appels distincts avant le geste, dont 42 par routage explicite. Le compteur d’exécution des modules relève **33 fonctions dans 7 modules sur 57** sur 130 parties. Il comprend les fonctions auxiliaires et ne donne pas le nombre d’usages décisifs. Il ne mesure pas toutes les méthodes de classes. Les compteurs historiques AN228c et U19 ne sont pas directement comparables. Les 28 cohérences se déclenchent, mais C12 et C25 restent sans liaison effective. La couverture est insuffisante comme critère d’apprentissage.
+
+**Décision.** Conserver les repères et rendre la circulation des observations moins coûteuse. Au lieu d’ajouter davantage de voix au vote actuel, faire produire des hypothèses au même modèle du monde, y compris quand une compétence prend la main avant le contrôleur. Vérifier la permanence des assemblages, le contrôle, les conditions cachées et l’effet des enquêtes partagées avant d’activer un nouveau décideur. Garder les 98 jeux non terminés visibles et réserver un contrôle hors famille pour les acquis transférables. Les objectifs de 50 victoires, 350 niveaux et cinq nouvelles coopérations restent ouverts.
+
+```sh
+node scripts/unified/qualification.mjs
+# Sur la version figée, reproduire les trois branches de la qualification finale
+node scripts/unified/panel.mjs ../u19 counted-ranked native all 6
+node scripts/unified/panel.mjs ../u18 counted-ranked combined transformed 3
+node scripts/unified/panel.mjs ../u18 counted-ranked transpose composition 2
+node scripts/unified/metrics.mjs U19-native ../u19 counted-ranked native all U15-native
+node scripts/unified/replay.mjs docs/unified/evidence/U19-native-runs.json.gz ../u19-replay.json.gz
+```
+
+Pour reconstruire les deux rapports de transfert, employer `U18-visual ../u18 counted-ranked combined transformed U10` et `U18-transpose ../u18 counted-ranked transpose composition U10` avec le même script de mesure. Lancer le rejeu sur chaque fichier de parties. Le comparateur final en lecture seule refuse une série incomplète ou une empreinte divergente.
