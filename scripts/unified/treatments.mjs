@@ -70,6 +70,23 @@ export function study(name){
       // previous withdrawal. Generalization uses the full panel separately.
       add('SKBN',view,[...modes,...noBand],tests,[['horizontal','vertical'],
         ['one-horizontal','one-vertical'],['experience','compartments']]);
+    }else if(name==='induction'){
+      const run=k=>k+'-coupledtrace';
+      const core=['opencontacts','selfrelations','selfeffects','selftaught'];
+      reference=run('selftaught');
+      const arms=['opencontacts','onlylink','nolink','selfrelations'];
+      for(const code of ['LS19','LS20']){
+        const modes=[...core,'onlylink','nolink','opposedlink'];
+        add(code,view,modes.map(run),[core.map(run),arms.map(run)],
+          [['relations','actions-and-effects'],['composition','other-relations']]);
+      }
+      const prefs=['opencontacts','selfactions','selfsites','selfchoices'];
+      const observations=['opencontacts','selfchoices','selfoutcomes','selfeffects'];
+      for(const code of ['ELAS','RECR']){
+        const modes=[...core,'selfactions','selfsites','selfchoices','selfoutcomes'];
+        add(code,view,modes.map(run),[core.map(run),prefs.map(run),observations.map(run)],
+          [['relations','actions-and-effects'],['commands','sites'],['choices','outcomes']]);
+      }
     }else if(name==='cooperation'){
       for(const [c,a,b]of interventions){
         const modes=ablation(a,b);

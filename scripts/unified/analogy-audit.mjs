@@ -7,10 +7,11 @@ import { compile,contact } from '../../src/gsa/structural.ts';
 import { digest,evidence,read,sum } from './harness.mjs';
 import { compare } from './contrasts.mjs';
 import { study } from './treatments.mjs';
-import { experiences,bankKeys,subtractions,treatment } from './restrict.mjs';
+import { experiences,induced,bankKeys,subtractions,treatment } from './restrict.mjs';
 import { experiencePacket } from './experience-bank.mjs';
 import { packet } from './heritage.mjs';
 import { separate } from './withdrawals.mjs';
+import { refitted } from './refit.mjs';
 
 const bank=bankKeys.episodes;
 function witness(analogy,model,source){
@@ -33,6 +34,7 @@ function witness(analogy,model,source){
   return {action:d+1,proof};
 }
 function tablesFor(arm,code){
+  if(induced.includes(arm))return refitted(arm,code);
   if(experiences.includes(arm))return experiencePacket(arm,code);
   return subtractions.includes(arm)?separate(arm,code):packet(arm,code);
 }
@@ -41,8 +43,9 @@ export function projected(r) {
   const arm=treatment(r.policy,true);
   const tables=tablesFor(arm,r.code);
   assert.equal(digest(tables),r.separation.digest);
-  const learned=experiences.includes(arm);
-  const registration=learned?read(evidence+'U59b-register.json').find(x=>x.test.includes(r.code)).arms[arm]:null;
+  const contactArm=induced.includes(arm)?'firsthand':arm;
+  const registration=experiences.includes(contactArm)?
+    read(evidence+'U59b-register.json').find(x=>x.test.includes(r.code)).arms[contactArm]:null;
   const model=compile(0,tables[bank]);
   const uses=[];
   for(const [i,d]of decisions.entries()){

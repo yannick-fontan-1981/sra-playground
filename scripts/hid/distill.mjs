@@ -33,7 +33,10 @@ function lesson(code,allowPractice=false,root=inputs,withGlossary=true){
  const path=allowPractice&&additional&&existsSync(join(additional,file))?join(additional,file):join(root,file);
  const levels=JSON.parse(gunzipSync(readFileSync(path)));
  assert.equal(levels.length,catalog.find(g=>g.code===code).levels);
- const effects={},actions={},sites={},ledger=[],doc=withGlossary?glossary(code):undefined;
+ return summarize(levels,code,withGlossary?glossary(code):undefined);
+}
+function summarize(levels,code,doc){
+ const effects={},actions={},sites={},ledger=[];
  let total=0;
  for(const [i,t] of levels.entries()){
    assert(t.l===i+1&&t.code===code&&t.steps.length);
@@ -107,6 +110,13 @@ export function combine(lessons){
 }
 // Export only sufficient statistics. The evaluation parent never needs
 // a glossary, the raw gestures or the level labels of a teacher.
+// Public observations up to the last attempted level, without a glossary.
+// The same projection applies to a failed run and a complete one.
+export function observedProfile(episodes){
+ const levels=episodes.map(({steps,end,won},i)=>({steps,end,won,l:i+1,code:'anonymous'}));
+ const {effects,actions,sites}=summarize(levels,'anonymous');
+ return {effects,actions,sites};
+}
 export function profile(code,root){
  const {effects,actions,sites}=lesson(code,false,root,false);
  return {effects,actions,sites};

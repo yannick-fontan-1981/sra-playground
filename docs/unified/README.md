@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59b.** Utiliser le SHA de ce premier registre comme graine et version figée de la qualification externe U59d. Rejouer les 32 essais de U59b. Mesurer séparément la réacquisition des relations et des effets.
+**Reprise U59e.** Mesurer les retraits sur les deux destinataires des relations et les deux bénéficiaires des préférences. Reprendre le panel à partir des seules expériences du pilote. Maintenir séparé le test externe figé sur c940ccd10.
 
 ## Critères
 
@@ -1086,3 +1086,13 @@ Le retrait des banques conserve les onze nouveaux succès natifs par rapport au 
 Le [registre des expériences](evidence/U59a-experiences.json) comprend 52 annonces avant contact sur dix jeux. Le contrôle de l’identité et de la géométrie conserve 31 déplacements conjoints et écarte 14 refus, 3 pertes d’identité et 4 résultats indéterminés. SS06 et SS07 en fournissent onze chacun. Neuf proviennent de parties incomplètes, trois de SS10, quatre de SS11 et deux de SS22. Tous les donneurs appartiennent au même groupe d’exclusion. La diversité de ces exemples ne démontre donc pas un accord entre groupes sources indépendants.
 
 Les [cinq bibliothèques](evidence/U59b-register.json) contiennent ces 31 exemples pour 113 destinataires éligibles, zéro pour les 25 autres. Pour les quatre groupes autorisés, la sélection minimale associe les gestes 76 de SS06 et 202 de SS07. Aucun résultat de SKBN n’a servi à ce choix. Vérifier avec `node scripts/unified/learning-audit.mjs --verify U59a-native U59a-learning U57e-native`, `node scripts/unified/observations.mjs` et `node scripts/unified/experience-bank.mjs`.
+
+## U59e · Reconstituer les relations et les effets à partir du pilote lui-même
+
+Les [14 213 gestes](evidence/U59e-public.json.gz) du recueil U59a ont été rejoués une seconde fois. Le [collecteur](../../scripts/unified/self-training.mjs) associe à chaque geste la situation visible avant son exécution et sa conséquence publique. Il réutilise le calcul des statistiques de HID sans document de professeur et accepte les histoires incomplètes. Un effet observé pendant un échec peut servir de mesure. L’échec d’un niveau ne fournit aucune étiquette positive de préférence de commande ou de région. Les trajectoires de réussite n’identifient pas en elles-mêmes l’utilité de chaque geste.
+
+L’autre entrée est le journal des enquêtes de chaque partie. Un chemin relationnel est fixé avant le retour, et une réponse décidée exige une preuve de même commande, cohérence, source, signe et image finale. Le comptage donne 27 925 réponses sur 124 jeux avec enquêtes, 13 126 favorables, 7 007 défavorables, 7 792 indécises. Les 1 697 lignes par jeu et chemin ne constituent pas autant de lois. Les votes de plusieurs expériences de la même famille sont agrégés avant comparaison. Les cinq [registres](evidence/U59e-register.json) excluent de nouveau les familles des destinataires, y compris pour les expériences non concluantes. Les 18 tests ciblés de séparation et de réapprentissage passent. La reconstruction des banques historiques est inchangée.
+
+**Contrôles prévus.** L’[assemblage](../../scripts/unified/refit.mjs) utilise les règles écrites avec une autorisation neutre et les seuls épisodes U59a (`opencontacts`). `selfrelations` ajoute les enquêtes, `selfeffects` ajoute les préférences et effets, `selftaught` les deux. Les 60 parties enregistrées croisent cet ajout avec le retrait des relations de composition, l’inversion de leur signe et la séparation des sites, commandes et effets. Le seul soutien décisif extérieur au groupe de LS19 et LS20 pour le préfixe C28 combinant C07 et C21 provient de 28 observations de HOLE sur des commandes ponctuelles. Le [vérificateur](../../scripts/unified/self-audit.mjs) doit retrouver le vote, le plan proposé et son usage effectif. La qualification des 138 jeux comparera aussi l’effet de l’autorisation seule et celui des expériences seules.
+
+Reconstruction avec `node scripts/unified/self-training.mjs` puis `node scripts/unified/refit.mjs`. Pour les retraits, exécuter `node scripts/unified/treatments.mjs induction ../mesures 2`, puis `node scripts/unified/self-audit.mjs ../mesures`.

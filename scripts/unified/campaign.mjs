@@ -3,19 +3,8 @@
 import assert from 'node:assert/strict';
 import { baseline, check, compare, digest, evidence, matchSet, read, selected, sum, totals } from './harness.mjs';
 import { measure } from './metrics.mjs';
-import { experiences, slices, subtractions, treatment, verifyIsolation } from './restrict.mjs';
-
-const groups=read(evidence+'U56-separation.json').summaries;
-export function verifyLibrary(row){
-  const arm=treatment(row.policy,!!row.separation);
-  if(!arm){assert(!row.separation);return;}
-  const source=experiences.includes(arm)?read(evidence+'U59b-register.json'):
-    subtractions.includes(arm)?read(evidence+'U57-gates.json'):
-    slices.includes(arm)?read(evidence+'U56-withdrawals.json'):groups;
-  const entries=source.filter(g=>g.test.includes(row.code));
-  assert.equal(entries.length,1);
-  verifyIsolation(row.separation,entries[0].arms[arm].digest);
-}
+import { verifyLibrary } from './registry.mjs';
+export { verifyLibrary };
 export function verifyPath(r,p){
   check(r);
   assert.equal(digest(r.decisions),r.audit);
