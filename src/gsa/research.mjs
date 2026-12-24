@@ -101,7 +101,7 @@ export class Research {
       if(value>0.5)values.set(typed(o),{id,c,o,role,information,goal,cost,value,linked:[...linked]});
     }
     const options=[...values.values()].sort((x,y)=>y.value-x.value);
-    const best=options[0];
+    const best=w.memory?.compete(b,options,run)??options[0];
     if(!best || !discriminate(run,best.id,'responds','inert') ||
        !valueOfProbe(run,best.id,'responds','inert',b.left))return;
     return best;
@@ -129,7 +129,7 @@ export class Research {
     }
     this.trial={id,object,role,tests,frame:b.o.frame_hash,recorded:new Map(),
       ...(best?{opportunity:{original:choice.id,proposed:best.id,selected,role:best.role,
-        cost:best.cost,goal:best.goal,bits:best.information,linked:best.linked}}:{})};
+        ...(best.memory?{memory:best.memory}:{}),cost:best.cost,goal:best.goal,bits:best.information,linked:best.linked}}:{})};
     if(selected){
       this.paid.add(typed(object));
       return {id,kind:'investigation',p:{command:c,rule:'question-role',cost:1,

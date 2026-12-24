@@ -9,7 +9,14 @@ export function configuration(mode) {
   const frame = { align: true, populated: true, progress: true };
   const observation = { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'observe', context: true };
   const arranged = { ...observation, arrange: true, joint: true, reflect: true };
+  const adaptive={...arranged,disclose:true,recall:'transfer',inquiry:'active'};
   const presets = {
+    recall: { ...adaptive, inquiry:'observe' },
+    adaptive,
+    shuffled: adaptive,
+    fixed: { ...adaptive,recall:'fixed' },
+    frequency: { ...adaptive,recall:'frequency' },
+    internal: { ...adaptive,recall:'local' },
     audit: {},
     shared: { align: true },
     dense: { align: true, populated: true },

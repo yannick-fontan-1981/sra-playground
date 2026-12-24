@@ -143,7 +143,7 @@ async function decide() {
   }
   const {solo}=await import('../../docs/diagnostics/gsr-algebra/cooperation/integration/i16-solo.mjs');
   const receive=async()=>(await once(process,'message'))[0];
-  const {board,budgets}=await receive();
+  const {board,budgets,examples}=await receive();
   const methods={},feedback={},events=[],principles=[],controls=[],intents=[],lessons=[],semantics=[],experiments=[],explanations=[],strategies=[],competitions=[],revisions=[];
   const inc=(map,k)=>map[k]=(map[k]??0)+1;
   globalThis.i1Level=()=>{};
@@ -210,7 +210,7 @@ async function decide() {
   const summary=await solo('anonymous',board,async request=>{
     process.send({kind:'act',request});
     return receive();
-  },budgets.length,budgets.map(actions=>({actions})),250);
+  },budgets.length,budgets.map(actions=>({actions})),250,examples);
   assert.equal(summary.mode,'gsa-only');
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
@@ -243,7 +243,7 @@ function schedule() {
 const view=({frame,level,levelsCompleted,state,availableActionIds})=>
   ({frame,level,levelsCompleted,state,availableActionIds});
 
-export async function run(game,fold,budgets,presentation='native') {
+export async function run(game,fold,budgets,presentation='native',examples) {
   const lens=surface(presentation);
   const {dispatcher}=await import('./native.mjs');
   const seed=parseInt(hash(lens.seedDomain+'/'+game.code).slice(0,8),16);
@@ -267,7 +267,7 @@ export async function run(game,fold,budgets,presentation='native') {
       inbox.push(msg);
       notify?.();
     });
-    child.send({board:lens.observe(view(current)),budgets});
+    child.send({board:lens.observe(view(current)),budgets,examples});
     for (;;) {
       if (!inbox.length) await Promise.race([new Promise(ok=>{notify=ok}),exit]);
       assert(inbox.length,'Pilot exited without a receipt');

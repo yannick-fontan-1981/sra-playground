@@ -1,6 +1,7 @@
 // One semantic view and a reversible store for the entire episode.
 // A new public scene resets track identities, never the learned meanings.
 // No game catalogue, native dispatcher or external action script is visible.
+import { Recall } from './recall.mjs';
 import { Research } from './research.mjs';
 import { Knowledge } from './knowledge.mjs';
 import { SemanticWorld } from './semantic-world.mjs';
@@ -43,12 +44,14 @@ export class WorldModel {
     this.stats = {views:0,types:0,questions:0,moves:0,links:0,issued:0,confirmed:0,
       refuted:0,unresolved:0,terminal:0,reuse:0,conflicts:0};
     this.options = options;
+    if(options.recall)this.memory=new Recall(knowledge,options.recall,options.examples);
     if(options.inquiry)this.research = new Research(this,options.inquiry);
   }
   boundary() {
     this.scope = 'scene/'+(++this.serial);
     this.tracker.reset();
     this.research?.boundary();
+    this.memory?.boundary();
     this.left = new Map();
     this.active = undefined;
     this.local = new Map();
@@ -132,6 +135,7 @@ export class WorldModel {
     return { graph:this.graph.tick, roles:this.questions.length, objects:this.field.objects.length,
       tracks:this.left.size, unassigned:this.field.objects.filter(o=>!o.knownRelation).length,
       ...(this.research?.trial ? {investigation:this.research.link(trial)} : {}),
+      ...(this.memory?{analogy:this.memory.issue(b,trial)}:{}),
       tests:todo.slice(), ...(this.active?{actor:this.active}:{}) };
   }
 
@@ -244,8 +248,9 @@ export class WorldModel {
     const result=this.review(event,right);
     const controls=right?this.learnMotion(event,right):[];
     const inquiry=this.research?.settle(event);
+    const analogy=this.memory?.receive(event);
     this.pending=undefined;
-    return {...result,controls,...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
+    return {...result,controls,...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
   }
   report() {
     return {stats:summary(this),claims:this.knowledge.keys.size,

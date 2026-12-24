@@ -17,7 +17,8 @@ export function inputs() {
     'src/gsa','src/logos-engine','src/sic/gsa*','src/sic/observed-command-frontier.ts',
     'scripts/hid/transfer-run.mjs','scripts/hid/native.mjs','scripts/hid/strategy-views.mjs',
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
-    'src/sic/algebra',lab+'i16-solo.mjs')
+    'src/sic/algebra',lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
+    'scripts/unified/sources.mjs','scripts/unified/panel.mjs')
     .split('\n').sort();
   const fingerprint=digest(code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]));
   return {source:git('rev-parse','HEAD'),fingerprint,node:process.version};
@@ -58,6 +59,15 @@ export function inspect(raw,manifest) {
   const audit=digest(decisions);
   return {...row,source:r.source,fingerprint:r.fingerprint,cpuUs:cpu.user+cpu.system,peakKiB,audit,receipt:sha256};
 }
+// No game, group label or choice of other partitions enters the child.
+export async function trainingPacket(policy,code) {
+  const name=policy.replace(/^counted-/,'');
+  if(name==='internal')return [];
+  if(!['adaptive','recall','shuffled','frequency','fixed'].includes(name))return;
+  const {outside}=await import('./partition.mjs');
+  const examples=outside(code);
+  return name==='shuffled'?(await import('./transfer.mjs')).placebo(examples,3917):examples;
+}
 async function worker(folder,manifest,codes,replace) {
   environment();
   process.env.GSA_COMPOSE='all';
@@ -70,8 +80,10 @@ async function worker(folder,manifest,codes,replace) {
     const path=pathFor(folder,manifest.policy,manifest.view,code);
     if(!replace&&existsSync(path)){inspect(read(path),manifest);console.log('checked',code);continue}
     const {levels,group,fold,budgets}=game.get(code);
-    const result=await run({code,levels,group},fold,budgets);
-    const receipt=JSON.parse(JSON.stringify({...manifest,...result}));
+    const examples=await trainingPacket(manifest.policy,code);
+    const result=await run({code,levels,group},fold,budgets,'native',examples);
+    const packet=examples?{memoryDigest:digest(examples),donors:examples.length}:{};
+    const receipt=JSON.parse(JSON.stringify({...manifest,...result,...packet}));
     const raw={receipt,sha256:digest(receipt)};
     const row=inspect(raw,manifest);
     save(path,raw);

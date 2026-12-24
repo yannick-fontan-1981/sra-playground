@@ -10,7 +10,7 @@ import {
   publicFrameHash,
 } from '../../../../../src/logos-engine/v6-native-observer.ts';
 
-export async function solo(code, board, game, target, budgets, limit) {
+export async function solo(code, board, game, target, budgets, limit, examples) {
   const ontology = /^228[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
   const roles = ontology || /^216[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
   const semantic = roles || /^204[a-z]?$/.test(process.env.GSA_NIGHT ?? '');
@@ -89,7 +89,7 @@ export async function solo(code, board, game, target, budgets, limit) {
       : undefined;
   if (unification) {
     if (!autonomous) throw Error('Unified experiments require the autonomous pilot');
-    autonomous = unification.unified(autonomous, process.env.GSA_COMPOSE ?? 'all', { ...options, limit });
+    autonomous = unification.unified(autonomous, process.env.GSA_COMPOSE ?? 'all', { ...options, limit, examples });
   } else if (autonomous && process.env.GSA_COMPOSE && process.env.GSA_COMPOSE !== 'off') {
     const { compose } = await import('../../../../../src/gsa/composition.mjs');
     autonomous = compose(autonomous, process.env.GSA_COMPOSE);

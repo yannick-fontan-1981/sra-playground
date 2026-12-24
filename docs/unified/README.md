@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U29.** U27 qualifié sur les 138 jeux et les 22 transformations. Témoin actif stable, SS05 gagné. U30 met à l’essai le transfert en ligne. U31 doit retirer successivement la mémoire et son arbitrage.
+**Reprise U30.** Pilote instrumenté, tests et contrôle TypeScript validés. Comparer les paquets et les arbitrages à politique fixe sur les 19 occasions et le panel. Traiter ensuite les concepts en échec sur les interactions de plusieurs mobiles.
 
 ## Critères
 
@@ -373,3 +373,13 @@ Seul SS05 change de chemin par rapport au natif U19 et au bras transformé U18. 
 La lecture de la première erreur réduit le périmètre suivant. SS06 perd sa continuation après six actions confirmées au deuxième niveau. Sur SS07 une poussée attendue dès le premier geste du niveau 2 échoue. Il faut distinguer la perte de plan de la réfutation d'une dynamique. Ne pas augmenter l'horizon avant d'avoir vérifié cette différence.
 
 Reproduction sur la version figée avec `node scripts/unified/panel.mjs <sortie> counted-coupled native all 6` puis `node scripts/unified/panel.mjs <sortie> counted-coupled combined transformed 2`. Contrôler les archives par `node scripts/unified/metrics.mjs U27-native` et `node scripts/unified/metrics.mjs U27-visual`.
+
+## U30 · Une analogie en compétition avec l'expérience locale
+
+Le [nouveau chemin](../../src/gsa/recall.mjs) émet avant chaque geste des prévisions de variation d'image, et pour un contact les deux prévisions locale et distante. Il inscrit les questions dans l'arbre. Seul le résultat public de la partie en cours peut justifier ou contredire une attente locale. Un crédit ou une fin de partie suspend le verdict. Un contexte testé plusieurs fois prend le dessus sur la projection qui pèse deux observations. La fréquence par geste se conserve entre scènes du même univers, les comptages de contexte et le dernier témoin sont réinitialisés.
+
+Pour arbitrer une enquête où plusieurs expériences sont possibles, le contrat K06 donne une probabilité a posteriori à deux prévisionnistes de poids initial égal. Il compare leur anticipation du dernier effet distant observé, après quantification en seizièmes avec une masse résiduelle. La prévision ainsi pondérée et le désaccord des deux lectures modulent la valeur de l'expérience, avec le coût et la pertinence déjà estimés par U26. L'épreuve est limitée aux occasions d'enquête admises par le pilote. Une répétition, une prédiction ou un calcul sans effet sur le choix ne suffit pas à attribuer un gain.
+
+**Témoins prévus.** Le parent valide la [partition](../../scripts/unified/partition.mjs) puis envoie au processus anonyme un unique paquet filtré. Dans le mode `recall` les propositions restent silencieuses. Le mode `adaptive` les active. Le mode `internal` ne reçoit aucun exemple étranger. `frequency` remplace l'analogie par la moyenne des fréquences des sources. `shuffled` mélange les tuples de résultats par famille d'intervention. `fixed` laisse les deux poids à égalité. Ces retraits portent sur la nouvelle voie. Les modes historiques demeurent disponibles et gardent leurs mémoires propres. Le passage d'une famille à l'autre reste à mesurer par rejeu.
+
+Les 19 jeux d'intervention sont sélectionnés avant le test à partir des propositions silencieuses d'U27. Vérifier le périmètre aussi sur l'intégralité des 138 jeux. Conserver une version silencieuse en cas de perte ou d'absence d'utilité prouvée.
