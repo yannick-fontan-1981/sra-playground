@@ -15,7 +15,7 @@ import { Inquiry } from './causal-inquiry.mjs';
 import { RelationSearch } from './causal-relations.mjs';
 import { SemanticPolicy } from './semantic-policy.mjs';
 import { TaughtInquiry } from './taught-inquiry.mjs';
-import { Review } from './review.ts';
+import { Review, refutationKey } from './review.ts';
 import { Experiments } from './experiments.ts';
 import { Transfer } from './transfer.ts';
 import type { Projection } from './structural.ts';
@@ -48,6 +48,7 @@ export type Board = {
 export type Prediction = {
   probe?: unknown;
   shareReturn?: boolean;
+  condition?: string;
   induction?: unknown;
   analogy?: Projection & { effect: string; distance: number };
   rule: string;
@@ -290,7 +291,7 @@ export class Autonomous {
         (this.review?.priority(p) ?? 0) +
         Number(corroborated) * 2 +
         remembered -
-        2 * (this.attempts.get(p.rule) ?? 0) -
+        2 * (this.attempts.get(refutationKey(p)) ?? 0) -
         p.cost / (b.left + 1)
       );
     };
@@ -421,7 +422,8 @@ export class Autonomous {
     this.review?.observe(board, next, p, match);
     if (match === false || (!changed && match !== true)) {
       this.rejected.add(this.id(board, p));
-      this.attempts.set(p.rule, (this.attempts.get(p.rule) ?? 0) + 1);
+      const scope = refutationKey(p);
+      this.attempts.set(scope, (this.attempts.get(scope) ?? 0) + 1);
     }
     if (match !== undefined) {
       const row = this.local.get(p.rule) ?? [];

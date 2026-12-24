@@ -1,6 +1,7 @@
 // One semantic view and a reversible store for the entire episode.
 // A new public scene resets track identities, never the learned meanings.
 // No game catalogue, native dispatcher or external action script is visible.
+import { ConnectedViews } from './connected-views.mjs';
 import { Assignments } from './assignment-memory.mjs';
 import { Conveyor } from './conveyor.mjs';
 import { Workshop } from './workshop.mjs';
@@ -54,6 +55,7 @@ export class WorldModel {
     this.stats = {views:0,types:0,questions:0,moves:0,links:0,issued:0,confirmed:0,
       refuted:0,unresolved:0,terminal:0,reuse:0,conflicts:0};
     this.options = options;
+    if(options.charts)this.navigation=new ConnectedViews(this);
     if(options.matches)this.assignments=new Assignments(options.matches);
     if(options.episodes)this.episodes=new EpisodeMemory();
     if(options.instrument)this.instrument=new Instrument(this);
@@ -69,6 +71,7 @@ export class WorldModel {
   }
   boundary() {
     this.scope = 'scene/'+(++this.serial);
+    this.navigation?.boundary();
     this.instrument?.boundary();
     this.transport?.boundary();
     this.production?.boundary();
@@ -287,10 +290,11 @@ export class WorldModel {
     const balance=this.production?.observe(event);
     const transfer=this.transport?.observe(event);
     const calibration=this.instrument?.observe(event);
+    const passage=this.navigation?.observe(event);
     const diagnosis=this.diagnosis?.flush();
     const episode=this.episodes?.receive(event);
     this.pending=undefined;
-    return {...result,controls,...(episode?{episode}:{}),...(calibration?{calibration}:{}),...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
+    return {...result,controls,...(passage?{passage}:{}),...(episode?{episode}:{}),...(calibration?{calibration}:{}),...(transfer?{transfer}:{}),...(balance?{balance}:{}),...(language?{language}:{}),...(motion?{motion}:{}),...(encounter?{encounter}:{}),...(network?{network}:{}),...(diagnosis?{diagnosis}:{}),...(analogy?{analogy}:{}),...(inquiry?{investigation:inquiry}:{}),...(learned?{terminal:learned}:{})};
   }
   report() {
     return {stats:summary(this),claims:this.knowledge.keys.size,

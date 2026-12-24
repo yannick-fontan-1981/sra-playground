@@ -1,5 +1,10 @@
 import { observedCommandKey as key } from '../sic/observed-command-frontier.ts';
 import type { Board, Prediction } from './autonomous.ts';
+// A prediction about one transition does not assert that every edge
+// is passable. Share negative credit only across matching conditions.
+export function refutationKey(p: Pick<Prediction,'rule'|'condition'>) {
+  return p.condition===undefined?p.rule:JSON.stringify([p.rule,p.condition]);
+}
 // Keep a separate count of silent actions and explicit falsifications.
 // A displacement or a changed observation terminates the silent run.
 export class Review {
@@ -11,14 +16,14 @@ export class Review {
     const here = before.o.frame_hash;
     this.tested.add(here + '/' + key(p.command));
     if (ok === false) {
-      this.failed.add(p.rule);
+      this.failed.add(refutationKey(p));
       this.refutations++;
     }
     if (here !== next.o.frame_hash || ok === true) this.silent = 0;
     else this.silent++;
   }
   priority(p: Prediction) {
-    return this.failed.has(p.rule) ? -Math.min(2, this.refutations) : 0;
+    return this.failed.has(refutationKey(p)) ? -Math.min(2, this.refutations) : 0;
   }
   // Protect a reserved experiment after a run of failures only when there
   // is no admissible specialist. On an inert image, try a distinct shape.

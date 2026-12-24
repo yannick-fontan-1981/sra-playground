@@ -33,7 +33,14 @@ export function configuration(mode) {
   const coupledtrace={...recording,relativeWalk:true,remoteTrace:true};
   if(typeof mode==='string'&&mode.startsWith('without'))return ablate(coupledtrace,mode.slice(7).split('plus'));
   if(typeof mode==='string'&&mode.startsWith('drop'))return ablate(generated,mode.slice(4).split('plus'));
+  const charts={episodes:true,similarity:true,reverse:true,local:true};
+  const layers={...coupledtrace,matches:'relational',charts};
   const presets = {
+    layers,
+    generalpenalty:{...layers,charts:{...charts,local:false}},
+    exactpassages:{...layers,charts:{episodes:true,local:true}},
+    similarpassages:{...layers,charts:{similarity:true,reverse:true,local:true}},
+    directedpassages:{...layers,charts:{episodes:true,similarity:true,local:true}},
     edged:{...generated,edgeContinuity:true},
     stableframe:{...generated,edgeContinuity:true,compartments:true},
     recording,

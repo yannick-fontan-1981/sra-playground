@@ -65,6 +65,10 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
     },
     async propose(b, available) {
       run = active ? session(rank,shared?.assignments,b.o.observation_ref) : undefined;
+      if(run && available && shared?.navigation){
+        const crossing=shared.navigation.propose(b,run);
+        if(crossing)return crossing;
+      }
       if (!available || !b.o.available_action_refs.includes('ACTION6')) return;
       return memory.predict(b, run) ?? (await reduction.predict(b, run));
     },
