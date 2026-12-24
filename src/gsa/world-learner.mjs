@@ -16,6 +16,7 @@ import {ChartedPassage} from './charted-passage.mjs';
 import {CrossedSources} from './crossed-sources.mjs';
 import {LinkedMotion} from './linked-motion.mjs';
 import {TimedReception} from './timed-reception.mjs';
+import {ProfileAllocation} from './profile-allocation.mjs';
 import {MobileRelay} from './mobile-relay.mjs';
 import {RemoteDisplay} from './remote-display.mjs';
 import {EffectField} from './effect-field.mjs';
@@ -26,7 +27,7 @@ export class WorldLearner {
     this.k=knowledge;
     this.options=options;
     this.field=new EffectField(knowledge);
-    this.labs=[new RemoteDisplay(knowledge),new CoupledVessels(knowledge),new ProgramOrigin(knowledge),new LabeledSequences(knowledge),new PairInfluence(knowledge),new DifferentialPads(knowledge),new NeighborhoodField(knowledge),new ReactiveInterception(knowledge),new RigidCargo(knowledge),new SharedWork(knowledge),new ArticulatedReach(knowledge),new StackedMosaic(knowledge),new ChartedPassage(knowledge),new CrossedSources(knowledge),new LinkedMotion(knowledge),new TimedReception(knowledge),new MobileRelay(knowledge)];
+    this.labs=[new RemoteDisplay(knowledge),new CoupledVessels(knowledge),new ProgramOrigin(knowledge),new LabeledSequences(knowledge),new PairInfluence(knowledge),new DifferentialPads(knowledge),new NeighborhoodField(knowledge),new ReactiveInterception(knowledge),new RigidCargo(knowledge),new SharedWork(knowledge),new ArticulatedReach(knowledge),new StackedMosaic(knowledge),new ChartedPassage(knowledge),new CrossedSources(knowledge),new LinkedMotion(knowledge),new TimedReception(knowledge),new ProfileAllocation(knowledge),new MobileRelay(knowledge)];
     this.totals={issued:0,confirmed:0,refuted:0,unresolved:0,novel:0,
       interventions:0,actual:0,restorations:0,exact:0};
   }
