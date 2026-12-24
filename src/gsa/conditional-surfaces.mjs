@@ -15,12 +15,13 @@ export class SupportEvidence {
   constructor(k) {
     this.k=k;
     this.patterns=new Map();
+    this.substrates=new Map();
     this.boundary();
   }
   boundary() {
     this.waiting=new Map();
   }
-  witness(previous,actual,field,ref) {
+  witness(previous,actual,field,ref,prior) {
     for(const [p,trial] of this.waiting){
       if(actual.actors.includes(p)){trial.occupied??=ref;continue;}
       if(!trial.occupied)continue;
@@ -30,13 +31,31 @@ export class SupportEvidence {
         object:'mover',when:{pitch:field.shape.pitch},alternative:'transient or unsafe surface'});
       this.k.justify(id,true,{ref,kind:'entry-and-release',formed:trial.start,entered:trial.occupied});
       this.patterns.set(trial.pattern,id);
+      if(trial.substrate){
+        const transfer=this.k.expect({subject:trial.substrate,relation:'receives-load',
+          object:trial.pattern,scope:'universe',when:{cargo:trial.cargo},alternative:'local or transient support'});
+        this.k.justify(transfer,true,{ref,kind:'observed-conversion',formed:trial.start,
+          entered:trial.occupied,site:p},[id]);
+        this.substrates.set(trial.substrate,{id:transfer,cargo:trial.cargo});
+      }
     }
     for(const p of actual.supports) {
       if(previous.supports.includes(p)||actual.actors.includes(p))continue;
       const tile=field.scene.tiles.get(label(p));
       if(!tile||tile.uniform||tile.gate||tile.plate)continue;
-      this.waiting.set(p,{pattern:pattern(field,p),start:ref});
+      const old=prior?.scene.tiles.get(label(p));
+      const moved=previous.loads.filter(q=>!actual.loads.includes(q)&&relayAxes.includes(q-p));
+      const evidence=old?.uniform&&moved.length===1?{substrate:pattern(prior,p),cargo:pattern(prior,moved[0])}:{};
+      this.waiting.set(p,{pattern:pattern(field,p),start:ref,...evidence});
     }
+  }
+  available(m,s,f){
+    const sites=[...m.water].filter(p=>!s.supports.includes(p));
+    if(!sites.length)return;
+    const hits=sites.map(p=>this.substrates.get(pattern(f,p)));
+    if(!hits.every(t=>t&&this.k.status(t.id).state==='supported'&&
+      s.loads.every(p=>pattern(f,p)===t.cargo)))return;
+    return [...new Set(hits.map(t=>t.id))];
   }
   apply(m,s,field){
     const forms=[];

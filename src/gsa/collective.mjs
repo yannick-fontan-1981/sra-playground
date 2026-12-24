@@ -1,6 +1,9 @@
 // Organize a joint investigation only where the public geometry and
 // earlier contacts warrant it. Never prescribe a sequence or assume that
 // opening a passage means the goal has been reached.
+import { mechanicalQuestion, testImpulse, checkImpulse } from './impulse.mjs';
+import { Closure, Switches, restoreControls, activePanels, coveredCommand, loneSurface } from './conditional-evidence.mjs';
+import { Reciprocity, displacedSite, reciprocalPlan } from './reciprocity.mjs';
 import { mixedField, oscillate, compareSites } from './polarity.mjs';
 import { alignments, bridge, reserveTest } from './approach.mjs';
 import { Capacity, lift } from './contact-strength.mjs';
@@ -20,13 +23,25 @@ export class Collective {
     this.k=knowledge;
     this.options=options;
     this.strength=new Capacity(this.k);
+    if(options.reciprocal)this.reciprocity=new Reciprocity(this.k);
+    if(options.switches)this.switches=new Switches(this.k);
+    if(options.closure)this.closure=new Closure(this.k);
   }
   boundary(){
     this.enabled=false;
+    this.exchanges=undefined;
+    this.opening=undefined;
     this.investigation=undefined;
     this.mixed=undefined;
     this.surfaceCheck=undefined;
     this.registered=new Set();
+    this.shutter=undefined;
+    this.coupling=undefined;
+    this.forceTest=undefined;
+    this.singles=[];
+    this.restored=[];
+    this.panels=[];
+    this.covered=undefined;
   }
   engage(m,s,f,roles,claims,anchor){
     this.anchor=anchor;
@@ -39,11 +54,20 @@ export class Collective {
     // release it for a speculative shortcut on an uncalibrated field.
     const holding=s.actors.some(p=>f.scene.plates.includes(key(p)));
     const unexplained=m.gates.some(g=>g.closedWhenPressed&&g.control==null);
-    if(!this.ordinary&&!informed&&(holding||unexplained))return false;
-    if(!this.ordinary&&!(s.reflectors.length&&m.water.size&&
+    const substitutions=this.reciprocity?.retrieve(roles,this.options.bends);
+    if(substitutions?.some(Boolean)){
+      m.exchanges=substitutions;
+      this.exchanges=substitutions;
+    }
+    if(!this.exchanges&&!this.ordinary&&!informed&&(holding||unexplained))return false;
+    if(!this.exchanges&&!this.ordinary&&!(s.reflectors.length&&m.water.size&&
       (informed||echoLayers(m,s,f).length)))return false;
     this.enabled=true;
     this.tested=new Set();
+    if(this.exchanges&&this.options.masked){
+      this.panels=activePanels(m,s,f);
+      this.covered=coveredCommand(m,s,f);
+    }
     this.plates=f.scene.plates.map(cell);
     this.movable=new Set(s.loads.map(p=>core(f,p)));
     this.locks=sharedLocks(m,f);
@@ -63,7 +87,35 @@ export class Collective {
     }
     return true;
   }
-  anticipate(m,s,f){
+  anticipate(m,s,f,known){
+    if(this.exchanges&&this.switches){
+      this.singles=this.switches.apply(m,s,f);
+      if(this.options.masked){
+        const extra=loneSurface(m,s,f,this.switches.paint.size);
+        this.singles.push(...extra,...this.panels);
+        const insert=[...extra,...this.panels];
+        if(this.covered)for(const cell of this.covered.cells)insert.push({cell,control:this.covered.to,activeWhenPressed:true});
+        if(insert.length)m.platforms??=[];
+        for(const {cell,control,activeWhenPressed} of insert){
+          if(!m.platforms.some(t=>t.cell===cell))m.platforms.push({cell,control,activeWhenPressed});
+          m.water.add(cell);
+        }
+        if(s.subjects?.length)m.sinkingSubjects=true;
+      }
+      this.restored=restoreControls(m,s,f);
+      for(const {control:p} of this.restored)if(!this.plates.includes(p))this.plates.push(p);
+    }
+    if(this.exchanges&&this.options.remote){
+      this.coupling=this.closure?.recover(m,s,f);
+      if(this.options.impulse)this.forceTest=mechanicalQuestion(m,s,f,this.k,this.closure?.rule);
+      this.opening=this.coupling?.alternative??displacedSite(m,s,f,known,this.covered?.to);
+      if(this.opening){
+        const {origin,control,target}=this.opening;
+        const stamp=tile(f,control).pixels;
+        const shared=this.coupling&&tile(f,this.coupling.origin)?.gate;
+        this.shutter={pigment:shared?tile(f,this.coupling.origin).pixels[0]:stamp[stamp.length>>1],body:core(f,origin),substrate:core(f,target)};
+      }
+    }
     if(this.enabled&&this.options.polar)this.mixed=mixedField(m,s,f);
     this.pressed=[];
     if(!this.enabled||!this.options.rendezvous||!s.subjects?.length)return;
@@ -78,11 +130,21 @@ export class Collective {
   }
   report(){
     if(!this.enabled)return {};
-    return {bounds:this.bounds.map(t=>({min:t.min,max:Number.isFinite(t.max)?t.max:null,
+    return {...(this.exchanges?{exchanges:this.exchanges.map(v=>v?Object.fromEntries(
+      Object.entries(v).filter(([,w])=>w)):null),opening:this.opening??null,singles:this.singles,restored:this.restored,covered:this.covered??null,coupling:this.coupling??null}:{}),bounds:this.bounds.map(t=>({min:t.min,max:Number.isFinite(t.max)?t.max:null,
       conflict:!!t.conflict,proofs:t.proofs})),concealed:this.hidden.map(t=>t.p)};
   }
   propose(m,s,who,left,guard) {
     if(!this.enabled)return;
+    if(this.forceTest&&!this.tested.has(this.forceTest.control)){
+      const test=testImpulse(m,s,who,left,guard,this.forceTest);
+      if(test){
+        const {path,cost}=test;
+        this.investigation={purpose:'force-transfer',at:this.forceTest.control,end:path.at(-1).after};
+        return {test:path,trial:{purpose:'force-transfer',hypothesis:this.forceTest,cost}};
+      }
+    }
+    if(this.exchanges)return reciprocalPlan(m,s,who,left,guard,this.bounds,this.options.proven,this.options.staged);
     if(this.options.release&&this.pressed?.length&&s.subjects?.length){
       const clear=release(m,s,who,left,guard,this.pressed);
       if(clear)return {result:clear,method:'release',provenance:{controls:this.pressed,predictions:clear.tests}};
@@ -145,6 +207,30 @@ export class Collective {
   reconcile(f,expected,loads,reflectors){
     if(!this.enabled)return;
     if(this.mixed)this.surfaceCheck=compareSites(this.mixed,f,loads,expected);
+    if(this.forceTest){
+      const {control,partner,origin:p,known,paint}=this.forceTest;
+      const after=loads.includes(partner)&&core(f,partner)===known&&!reflectors.includes(partner);
+      const surface=tile(f,p)?.pixels.every((x,i)=>i===(f.shape.pitch**2>>1)||x===paint);
+      if(after&&surface&&loads.includes(p)&&expected.actors.includes(control))
+        loads.splice(loads.indexOf(p),1);
+    }
+    for(const {cell:p,paint} of this.singles){
+      if(loads.includes(p)&&tile(f,p)?.pixels.join()===paint)loads.splice(loads.indexOf(p),1);
+    }
+    if(this.shutter){
+      // A newly exposed panel can look like cargo. Require the control
+      // pigment AND a concurrent change on the other end, then track the
+      // newly exposed background through subsequent occupations.
+      const {origin:p,target,control}=this.opening;
+      const cue=this.shutter;
+      const t=tile(f,p);
+      const exposed=t?.pixels.every((x,i)=>i===(t.pixels.length>>1)||x===cue.pigment);
+      const pressed=[...expected.actors,...loads,...reflectors].includes(control);
+      if(exposed&&(this.coupling?!pressed:pressed)&&core(f,p)!==cue.body&&core(f,target)!==cue.substrate){
+        cue.revealed=core(f,p);
+      }
+      if(loads.includes(p)&&cue.revealed===core(f,p))loads.splice(loads.indexOf(p),1);
+    }
     for(const h of this.hidden){
       if(!reflectors.includes(h.p)&&expected.reflectors.includes(h.p)&&
         tile(f,h.p)?.pixels.join()===h.observed.join())reflectors.push(h.p);
@@ -157,6 +243,9 @@ export class Collective {
   receive(trial){
     const {before,after,expected,model:m,field:f,ref,source,prior}=trial;
     this.strength.observe(trial);
+    this.reciprocity?.observe(trial);
+    this.switches?.observe(trial);
+    this.closure?.observe(trial);
     if(!this.enabled)return;
     if(this.surfaceCheck){
       const {unseen,conflict}=this.surfaceCheck;
@@ -176,6 +265,16 @@ export class Collective {
     if(!q||q.end!==expected)return;
     this.investigation=undefined;
     this.tested.add(q.at);
+    if(q.purpose==='force-transfer'){
+      const correction=checkImpulse(this.forceTest,trial,this.k);
+      if(correction?.rebuilt){
+        const {control,origin,known,paint,partner}=this.forceTest;
+        this.opening={control,origin,target:partner};
+        this.shutter={pigment:paint,body:known,revealed:core(f,origin)};
+      }
+      this.forceTest=undefined;
+      return correction;
+    }
     const released=[];
     const occupied=['actors','loads','reflectors'].some(k=>after[k].includes(q.at));
     for(const p of [...before.reflectors,...before.loads,...(before.subjects??[])]){

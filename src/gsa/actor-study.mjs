@@ -29,7 +29,10 @@ export class ActorStudy {
     this.boundary();
   }
   credit(proposal,ref){this.roster?.credit(proposal,ref);}
-  recover(o,rows){return this.roster?.recover(o,rows);}
+  recover(o,rows,surplus=false){
+    if(surplus&&!this.options.recallShape)return;
+    return this.roster?.recover(o,rows,this.options.recallShape);
+  }
   boundary(){
     this.roster?.boundary();
     this.footing.boundary();
@@ -65,17 +68,19 @@ export class ActorStudy {
     this.masks=s.reflectors.map(p=>tile(f,p)?.pixels);
     const patches=this.options.layers?disclose(m,s,f):[];
     const surfaces=this.options.supports?this.footing.apply(m,s,f):[];
-    if(surfaces.length)m.observedLoadSupport=true;
+    const substrate=this.options.supports&&this.group?.exchanges&&this.footing.available(m,s,f);
+    if(surfaces.length||substrate)m.observedLoadSupport=true;
     const conditional=this.options.control&&conditionalField(m,s,f,!!this.displacement);
     this.paint=surfacePaint(m,f);
-    const extra=this.options.layers&&m.plate!=null&&m.gates.length&&s.reflectors.length?unclassified(m,f):[];
+    const unknown=this.options.masked&&this.group?.exchanges&&s.reflectors.length;
+    const extra=this.options.layers&&m.plate!=null&&(unknown||m.gates.length&&s.reflectors.length)?unclassified(m,f):[];
     this.subjectMarks=new Set();
     if(extra.length&&extra.length<=4){
       s.subjects=extra;
       for(const p of extra){m.floor.add(p);this.subjectMarks.add(mark(f,p));}
     }
-    this.group?.anticipate(m,s,f);
-    this.applied={claims,patches,surfaces,subjects:s.subjects??[],...conditional,...this.group?.report(),
+    this.group?.anticipate(m,s,f,this.displacement);
+    this.applied={claims,patches,surfaces,...(substrate?{substrate}:{}),subjects:s.subjects??[],...conditional,...this.group?.report(),
       ...(this.roster?.using?{destination:this.roster.using}:{}),
       ...(conditional?.effect?{analogue:this.displacement}:{})};
   }
@@ -160,8 +165,19 @@ export class ActorStudy {
   }
   observe({role,actor,axis,before,after,model,ref,source,field,prior,expected,select}){
     if(select)return;
+    // Sample the public marks, including those now on a control. Omitting
+    // an observed body from the return would fabricate a release on every
+    // unchanged frame. Its simulated location is not evidence of occupancy.
+    if(this.options.closure&&this.subjectMarks?.size&&this.model===model&&before.subjects?.length){
+      after.subjects=[...field.scene.tiles.keys()].map(cell).filter(p=>this.subjectMarks.has(mark(field,p)));
+    }
     const probe=this.group?.receive({role,actor,axis,before,after,model,ref,source,field,prior,expected});
     if(probe?.completed){this.pending=true;this.plan=undefined;}
+    if(probe?.rebuilt){
+      this.applied.observedCorrection=probe.rebuilt.id;
+      this.masks.splice(probe.rebuilt.device,1);
+      return {rebuilt:true};
+    }
     if(probe?.contradiction){this.plan=undefined;return {};}
     this.studies.observe({role,actor,axis,before,after,model,ref,source});
     if(this.active&&this.options.online&&axis&&after.actors[actor]===before.actors[actor]+axis){
@@ -177,7 +193,7 @@ export class ActorStudy {
         }
       }
     }
-    if(this.options.supports)this.footing.witness(before,after,field,ref);
+    if(this.options.supports)this.footing.witness(before,after,field,ref,this.options.reciprocal?prior:undefined);
     const pressed=prior.scene.plates.map(cell).filter(p=>!occupied(before,p)&&occupied(after,p));
     // A load left its site and an adjacent obstruction became visible
     // during a remote intervention. This is an analogy, not proof that

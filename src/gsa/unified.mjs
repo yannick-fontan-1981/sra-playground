@@ -13,7 +13,21 @@ export function configuration(mode) {
   const internal={...adaptive,recall:'local'};
   const learned={...internal,study:true,induction:true,layers:true,combinations:true,supports:true,control:true};
   const collective={...learned,collective:true,bounds:true,rendezvous:true,approach:true,condense:true,polar:true,project:true,release:true,reserve:true,online:true,shareReturns:true};
+  const reciprocal={...collective,reciprocal:true,recallShape:true,bends:true,remote:true,proven:true,staged:true,switches:true,masked:true,closure:true,impulse:true};
   const presets = {
+    reciprocal,
+    noimpulse:{...reciprocal,impulse:false},
+    noclosure:{...reciprocal,closure:false},
+    nomasks:{...reciprocal,masked:false},
+    nostages:{...reciprocal,staged:false},
+    noswitches:{...reciprocal,switches:false},
+    nosites:{...reciprocal,staged:false,switches:false},
+    nobends:{...reciprocal,bends:false},
+    noshape:{...reciprocal,recallShape:false},
+    nodistant:{...reciprocal,remote:false},
+    noproven:{...reciprocal,proven:false},
+    noexchange:{...reciprocal,reciprocal:false},
+    nojoint:{...reciprocal,reciprocal:false,recallShape:false},
     collective,
     nosharedreturn:{...collective,shareReturns:false},
     neither:{...collective,reserve:false,shareReturns:false},

@@ -436,8 +436,8 @@ export class Team {
     if (!this.field) {
       this.field = readActorField(b.o, b.rows);
       this.initial = this.field && world(this.field);
-      if (!this.initial && this.study) {
-        const reassigned = this.study.recover(b.o, b.rows);
+      if (this.study && (!this.initial || this.initial.state.actors.length > this.initial.model.goals.length)) {
+        const reassigned = this.study.recover(b.o, b.rows, !!this.initial);
         if (reassigned) {
           this.field = reassigned;
           this.initial = world(reassigned, true);
@@ -798,6 +798,9 @@ export class Team {
           if (actual.includes(p) || objects.includes(p)) this.tested.add(p);
         if (m.plate !== null && actual.includes(m.plate) && !s.actors.includes(m.plate))
           for (const p of m.water) {
+            // A visible mark can belong to a different switch. Preserve
+            // its conditional status even if a nearby control is held.
+            if (m.exchanges?.some(Boolean) && m.platforms?.some((mark) => mark.cell === p)) continue;
             const t = read.scene.tiles.get(coords(p));
             if (
               t &&
@@ -928,6 +931,8 @@ export class Team {
                 m.floor.add(actual[actor]!);
               } else this.stop = true;
             }
+          } else if (revision?.rebuilt) {
+            initial.state = { ...after, actors: actual, loads: sort(objects), reflectors: mirrors };
           } else if (mirrors.length === s.reflectors.length) {
             if (
               m.plate !== null &&
