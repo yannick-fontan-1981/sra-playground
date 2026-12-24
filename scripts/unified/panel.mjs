@@ -16,7 +16,8 @@ export function inputs() {
   const code=git('ls-files','--cached','--others','--exclude-standard','--',
     'src/gsa','src/logos-engine','src/sic/gsa*','src/sic/observed-command-frontier.ts',
     'scripts/hid/transfer-run.mjs','scripts/hid/native.mjs','scripts/hid/strategy-views.mjs',
-    'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs',lab+'i16-solo.mjs')
+    'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
+    'src/sic/algebra',lab+'i16-solo.mjs')
     .split('\n').sort();
   const fingerprint=digest(code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]));
   return {source:git('rev-parse','HEAD'),fingerprint,node:process.version};

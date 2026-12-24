@@ -1,4 +1,5 @@
 import { VisualAxes } from './visual-axes.mjs';
+import { rankClaims } from './forecast-arbiter.mjs';
 import { DisplacementLab } from './displacement-lab.mjs';
 import { SplitLab } from './split-lab.mjs';
 import { JointLab } from './joint-lab.mjs';
@@ -94,6 +95,7 @@ type Extension = {
 export class Autonomous {
   private inquiryLab = new Inquiry();
   private axes = new VisualAxes();
+  private combineForecasts = false;
   private resources = new ResourceLab();
   private schedule = new ScheduleLab();
   private assignments = new AssignmentLab();
@@ -140,9 +142,10 @@ export class Autonomous {
     donor = false,
     secondary = false,
     extension?: Extension,
-    axisOptions?: { populated?: boolean },
+    axisOptions?: { populated?: boolean; agreement?: boolean },
   ) {
     if (axisOptions) this.axes = new VisualAxes({ populated: axisOptions.populated });
+    this.combineForecasts = !!axisOptions?.agreement;
     this.extension = extension;
     this.night = night;
     this.donor = donor ? fold : undefined;
@@ -268,10 +271,18 @@ export class Autonomous {
       );
     };
     choices.sort((x, y) => score(y) - score(x));
+    const prior = choices[0];
+    const forecasts = this.combineForecasts ? rankClaims(choices.map(c => ({
+      author: c.rule, command: key(c.command), score: score(c), cost: c.cost, predicts: !!c.test,
+    }))) : undefined;
+    // Preserve the opportunity to experiment when actionable merits tie.
+    const merit = new Map(forecasts?.map(x => [choices[x.index]!, x.merit]));
+    const value = (x: Prediction) => merit.get(x) ?? score(x);
+    if (forecasts) choices.sort((a,b) => value(b) - value(a));
     let p = choices[0];
     const tied =
-      p && choices.some((other) => p && key(other.command) !== key(p.command) && score(p) === score(other));
-    if (!p || tied || score(p) <= 0) {
+      p && choices.some((other) => p && key(other.command) !== key(p.command) && value(p) === value(other));
+    if (!p || tied || value(p) <= 0) {
       const probe = this.control.propose(b) ?? this.taught.propose(b) ?? this.inquiry.propose(b);
       const exploratory = probe ? undefined : this.fallback.choose(b.o, b.inputs, b.left, true);
       const command = b.inputs.find((x) => key(x) === exploratory?.command);
@@ -302,6 +313,8 @@ export class Autonomous {
       ...(p.analogy ? { analogy: p.analogy } : {}),
       cost: p.cost,
       alternatives: choices.length,
+      ...(forecasts ? { forecasts, forecastChanged: !!prior && !!choices[0] &&
+        key(prior.command) !== key(choices[0].command) && key(choices[0].command) === key(p.command) } : {}),
       tied: !!tied,
       prior: this.winners.get(p.rule) ?? 0,
       score: score(p),

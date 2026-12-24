@@ -18,13 +18,17 @@ export function configuration(mode) {
     sham: { ...frame, stream: 'sham' },
     transitions: { ...frame, stream: 'transitions' },
     credits: { ...frame, stream: 'credits' },
+    defer: { stream: 'shared', ranking: 'defer' },
+    competition: { ...frame, stream: 'shared', ranking: 'skills' },
+    agree: { ...frame, stream: 'shared', agreement: true },
+    ranked: { ...frame, stream: 'shared', ranking: 'skills', agreement: true },
   };
   if (!Object.hasOwn(presets, mode)) throw Error('Unknown unified experiment');
   return Object.freeze(presets[mode]);
 }
 
 export function unified(pilot, control, options) {
-  const channel = options.stream ? collaboration(options.stream) : undefined;
+  const channel = options.stream ? collaboration(options.stream, [], options.ranking) : undefined;
   const team = compose(pilot, control, channel);
   return options.align ? aligned(team, options) : team;
 }

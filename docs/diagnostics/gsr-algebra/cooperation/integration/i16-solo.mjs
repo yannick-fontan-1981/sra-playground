@@ -127,9 +127,11 @@ export async function solo(code, board, game, target, budgets, limit) {
       const domain = new ObservedInputDomain(limit),
         inputs = domain.candidates(o);
       const left = budget.actions - (actions - prior);
+      globalThis.uPhase?.('decision');
       const vote = autonomous
         ? await autonomous.decide({ o, rows: board.frame, inputs, left })
         : pilot.choose(o, inputs, left, true);
+      globalThis.uPhase?.();
       if (!vote) {
         reason = 'frontier_exhausted';
         break;
@@ -166,7 +168,9 @@ export async function solo(code, board, game, target, budgets, limit) {
       );
       if (autonomous) {
         ({ packet, o } = await read());
+        globalThis.uPhase?.('review');
         const outcome = await autonomous.feedback({ o, rows: board.frame, inputs: [], left: left - 1 });
+        globalThis.uPhase?.();
         globalThis.i2Record('result', {
           ticket,
           outcome,

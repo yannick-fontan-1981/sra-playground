@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U15.** Le repère tient sur les 138 parties natives et les 22 vues tournées. L’échange retrouve la coopération mesurée sur PORT. Prochaine épreuve, faire concourir les prévisions au lieu de donner systématiquement la main à la première compétence qui sait agir.
+**Reprise U17.** L’arbitre réduit de trois gestes le coût de l’épreuve de composition et ne dégrade aucun des douze témoins. U18 et U19 doivent qualifier les 138 parties natives et les projections en distinguant le seul canal d’échange de l’arbitre complet. L’hypothèse prioritaire pour U20 est d’extraire des relations réutilisables des observations sans exposer les gestes du professeur.
 
 ## Critères
 
@@ -165,3 +165,21 @@ node scripts/unified/cross.mjs ../u12
 ```
 
 Les bilans comptent les appels réussis dans les reçus du contrôleur et les contrôles de retour, séparément des opérations simplement revendiquées par la stratégie. Les abonnements sont facultatifs. La généralisation à d’autres lecteurs doit se prouver sur le retour consommé puis par ablation.
+
+## U16–U17 · Arbitrage des prévisions
+
+[L’arbitre](../../src/gsa/forecast-arbiter.mjs) sépare trois questions. Les propositions visent-elles la même commande ? Ont-elles des preuves distinctes ? L’effet prédit a-t-il vraiment suivi le geste ? Le coût et la fiabilité historique pondèrent les candidatures à l’ouverture d’une scène. Les compétences essaient leur plan sur des états séparés. Le choix seul engage la suite du plan. Les autres vérificateurs peuvent évaluer la même commande sur leur copie si elle correspond exactement à celle qui a été envoyée. Les options contradictoires ne reçoivent pas de verdict expérimental. Une poursuite déjà engagée reste protégée tant qu’elle propose un geste. Cette protection limite encore la concurrence au milieu d’un plan.
+
+Le pilote interne compare aussi ses prévisions éligibles. Un apport borné récompense plusieurs auteurs différents appuyant la même commande lorsque leur hypothèse est testable et leur mérite initial positif. Deux occurrences de la même règle n’ajoutent pas d’appui. Le nombre d’auteurs n’est pas une garantie d’indépendance statistique. L’égalité entre commandes différentes conserve la possibilité de tester une autre hypothèse. Le pilotage reste révocable via les modes `exchange`, `competition`, `agree` et `ranked`.
+
+Une sonde vers une vue inconnue peut désormais attendre si une révision vient d’accumuler au moins deux confirmations et un crédit. On demande une nouvelle décision locale au pilote. On ne rejoue aucune commande antérieure. Sur HDL2, le ticket 81 fait suite à dix confirmations de la révision du passage et au crédit. Le pilote propose à nouveau le passage. **356 gestes au lieu de 359** avec 8/8. REWI garde ses 31 gestes et 6/6. Les [quatre contrôles de report](evidence/U16-controls.json.gz) retrouvent exactement les parcours et empreintes de prévision du prototype en vue native et tournée.
+
+Les [douze parties ciblées](evidence/U17-active.json) donnent 76/76, 1 002 gestes, aucune perte, un parcours raccourci. Le [rejeu indépendant](evidence/U17-active-replay.json.gz) est complet. Parmi 44 décisions à propositions multiples, 15 ont au moins deux appuis à la commande retenue et 38 portent sur plus d’une commande. Ces catégories se recouvrent. Les [traces](evidence/U17-active-runs.json.gz) attribuent le changement de parcours observé au report du premier essai. Aucun gain sur ces douze jeux ne peut être attribué au renfort de l’accord interne sans contrôle supplémentaire.
+
+Le préfixe facultatif `counted-` active un [compteur hors production](../../scripts/unified/operations.mjs) sur les corps de fonctions des 57 modules. Il distingue le choix du retour et exclut l’initialisation. L’appel de fonctions internes reste compté comme tel. Trois témoins mesurés et non mesurés ont exactement les mêmes 224 gestes et les mêmes décisions structurées. Les victoires de CAVA et REWI dans cet essai n’exigent aucun appel mesuré à ces modules. PORT donne 23 noms de fonctions appelées. Rien de cela ne mesure à lui seul leur nécessité. Les temps instrumentés sont signalés séparément.
+
+```sh
+node scripts/unified/probes.mjs
+node scripts/unified/metrics.mjs U17-active
+node --test --test-concurrency=2 tests/gsa-*.test.mjs tests/unified/*.test.mjs
+```

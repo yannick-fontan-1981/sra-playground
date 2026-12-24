@@ -82,8 +82,13 @@ export function summarize(prefix,root,policy,view='native',set='all',control='ba
     const rows=select(set).map(c=>{
       const raw=read(pathFor(root,policy,view,c)),row=inspect(raw);
       assert.deepEqual([row.code,row.policy,row.view],[c,policy,view]);
-      const {decisions,algebra}=raw.receipt.unified;
-      return {...row,decisions,algebra};
+      const {decisions,algebra,stages}=raw.receipt.unified;
+      if(algebra) {
+        const tally={};
+        add(tally,stages.decision);add(tally,stages.review);
+        assert.deepEqual(algebra,tally);
+      }
+      return {...row,decisions,algebra,stages};
     });
     assert.equal(new Set(rows.map(x=>x.fingerprint)).size,1);
     save(result,{rows,control,set,view,policy});

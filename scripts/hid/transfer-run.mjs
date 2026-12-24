@@ -78,6 +78,9 @@ async function impactProbe(mode) {
 
 async function decide() {
   const modules=new Set();
+  const profiling=process.env.GSA_UNIFIED?.startsWith('counted-');
+  const operations=profiling && (await import('../unified/operations.mjs')).measureOperations();
+  if (profiling) process.env.GSA_UNIFIED=process.env.GSA_UNIFIED.slice('counted-'.length);
   const telemetry=process.env.GSA_UNIFIED && (await import('../unified/meter.mjs')).meter();
   registerHooks({load(url,context,next) {
     if (/v6-native-runtime|[sg][is][ca]-action-loop|\/scripts\/hid|\/games\/|oracle|\/runtime\/|\/replay|an228c-native/i.test(url))
@@ -212,7 +215,7 @@ async function decide() {
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
   process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,revisions,impact:audit?.(),...(simulations.length?{simulations}:{}),
-    ...(telemetry?{unified:telemetry.close()}:{}),
+    ...(telemetry?{unified:{...telemetry.close(),...(operations?operations():{})}}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   // A long level may exceed the IPC socket buffer. Wait until the parent
   // has received the whole record before closing the channel.

@@ -45,6 +45,7 @@ export class ViewSearch {
     const { i, state } = route.path[0];
     return {
       action: move(i),
+      exploration: state === 'unknown',
       trace: {
         hypothesis: state === 'unknown' ? 'change-view' : 'return-to-view',
         nodes: route.nodes,

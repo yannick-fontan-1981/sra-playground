@@ -21,6 +21,17 @@ const registry = {
   capture: Capture,
   lines: Lines,
 };
+// Historical skills carry data fields and prototype methods. Detached
+// opening trials must never share a Map, Set or pending plan with the actor.
+export function forkSkill(skill) {
+  return Object.assign(Object.create(Object.getPrototypeOf(skill)), structuredClone({ ...skill }));
+}
+export function commitTrial(skill, trial) {
+  if (skill === trial) return;
+  for (const k of Object.keys(skill)) if (!Object.hasOwn(trial, k)) delete skill[k];
+  Object.assign(skill, trial);
+}
+
 export function compose(pilot, control = 'all', channel) {
   const limits = ['all', 'off', 'immediate', 'no-detours', 'uncalibrated', 'no-reuse'];
   if (
@@ -49,11 +60,18 @@ export function compose(pilot, control = 'all', channel) {
     },
     async decide(b) {
       if (pending) throw Error('Missing skill feedback');
+      const bids = [];
+      const competitive = first && channel?.competitive;
       for (const [id, skill] of skills) {
         if (active && skill !== active) continue;
         if (!first && !active && !observed.has(skill)) continue;
-        const p = await skill.propose(b, control);
+        // Each candidate may prepare a plan while proposing. Only commit
+        // its private state if selected. Opening perception without a plan
+        // can still make the skill an observer.
+        const trial = competitive ? forkSkill(skill) : skill;
+        const p = await trial.propose(b, control);
         if (!p) {
+          commitTrial(skill, trial);
           if (active === skill) active = undefined;
           if (skill.observing) observed.add(skill);
           else observed.delete(skill);
@@ -66,30 +84,40 @@ export function compose(pilot, control = 'all', channel) {
           !trace?.hypothesis
         )
           throw Error('Invalid skill proposal');
-        pending = { b, p, skill };
-        active = skill;
-        first = false;
-        const vote = {
-          source: b.o.observation_ref,
-          command: observedCommandKey(action),
-          action,
-          strategy: 'compose-' + id,
-          cost: 1,
-          operations: [],
-          prediction: true,
-          simulation: trace,
-        };
-        return channel ? channel.issue(b, vote, vote.strategy) : vote;
+        bids.push({ id, p, skill, trial });
+        if (!competitive) break;
       }
+      const ranking = channel?.compare?.(b, bids, first);
+      const selected = bids[ranking?.index ?? 0];
       first = false;
-      const vote = await pilot.decide(b);
-      if (!vote) return;
-      pending = { b, vote };
-      return channel ? channel.issue(b, vote, vote.landing ? 'landing' : 'pilot') : vote;
+      let main;
+      if (!selected || ranking?.defer) main = await pilot.decide(b);
+      if (main) {
+        pending = { b, vote: main };
+        return channel ? channel.issue(b, main, main.landing ? 'landing' : 'pilot', ranking) : main;
+      }
+      if (!selected) return;
+      const { id, p, skill, trial } = selected;
+      const { action, trace } = p;
+      const command = observedCommandKey(action);
+      const same = bids.filter((x) => x !== selected && observedCommandKey(x.p.action) === command);
+      pending = { b, p, skill, trial, same };
+      active = skill;
+      const vote = {
+        source: b.o.observation_ref,
+        command,
+        action,
+        strategy: 'compose-' + id,
+        cost: 1,
+        operations: [],
+        prediction: true,
+        simulation: trace,
+      };
+      return channel ? channel.issue(b, vote, vote.strategy, ranking) : vote;
     },
     async feedback(next) {
       if (!pending) throw Error('No prior skill decision');
-      const { b, p, skill, vote } = pending;
+      const { b, p, skill, vote, trial, same } = pending;
       pending = undefined;
       const won = next.o.levels_completed > b.o.levels_completed;
       if (vote) {
@@ -98,11 +126,18 @@ export function compose(pilot, control = 'all', channel) {
         return channel ? channel.settle(next, outcome) : outcome;
       }
       const matched = await p.verify(next, won);
+      commitTrial(skill, trial);
+      const checks = [];
+      for (const peer of same) {
+        const result = await peer.p.verify(next, won);
+        checks.push({ author: 'compose-' + peer.id, command: observedCommandKey(peer.p.action),
+          verified: typeof result === 'boolean' && !won ? result : null });
+      }
       const outcome = won ? 'credit'
         : matched === false ? 'refuted'
         : matched === true ? 'confirmed'
         : next.o.frame_hash === b.o.frame_hash ? 'still' : 'change';
-      return channel ? channel.settle(next, outcome) : outcome;
+      return channel ? channel.settle(next, outcome, checks) : outcome;
     },
   };
 }
