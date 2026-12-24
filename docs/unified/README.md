@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U27.** Le modèle de contact est prêt pour le contrôle natif et les retraits sur une version figée. Démarrer la mémoire inter-univers pendant cette qualification.
+**Reprise U28.** Les retraits sur SS05 et les cinq partitions de la mémoire sont vérifiés. Tester les prédictions sans expérience locale, puis relier l’analogie au journal commun. Vérifier les deux séries complètes U27 sur 1bf094d9e.
 
 ## Critères
 
@@ -309,3 +309,34 @@ La priorité change après U26. L'intérêt d'un détour se mesure aussi à la p
 [Recherche de configurations](../../src/gsa/arrangement.mjs) et [modèle de contact](../../src/gsa/contact-lab.mjs). Le premier programme recherche la mise en relation de formes réagissant au même champ. Le calcul réserve le coût d'une suite possible si la relation libère la voie. Il compare la conservation à la disparition conjointe, sans en déduire une destruction certaine. Une autre enquête dégage une surface masquée. L'agent peut ensuite réinterpréter un même objet comme commande et passage. Il vérifie si la couverture simultanée des marqueurs s'accompagne d'une ouverture et d'une occultation locale. L'hypothèse de projection est étendue à une charge en contrôlant la face réfléchissante et l'ouverture des deux segments. Une action qui déplace le mobile peut déplacer une charge ou lui faire perdre sa fonction de support.
 
 Le modèle conserve des limites explicites. L'identification initiale de la famille de champs s'appuie encore sur des motifs discrets au pas de trois pixels. Les opérateurs de recherche reçoivent une géométrie variable. Les tests synthétiques examinent plusieurs pas, les deux orientations, les chemins bloqués, les témoins ambigus et le coût du retour. Le modèle n'a pas de garantie de complétude au-delà de son horizon. Le retrait expérimental porte sur des mécanismes et des groupes de mécanismes, sans attribution de gain à chaque instruction prise isolément.
+
+### U27 · Retraits en aveugle du nom et du niveau
+
+[Version 1bf094d9e](https://github.com/yannick-fontan-1981/sra-playground/commit/1bf094d9e8433ec1f3a352a7fef869d4e7aaec1f), [sept essais et premiers écarts](evidence/U27-controls.json). Même point de départ au niveau 1 et même plafond pour chaque bras. Les colonnes A et B correspondent respectivement à la projection de charges et à la découverte de canaux masqués avec épreuve de couverture conjointe. La recherche de contact est présente dans les quatre bras.
+
+| Politique | A | B | SS05 | Gestes | CPU pilote en s |
+|---|:---:|:---:|---:|---:|---:|
+| contacts | | | 5/8 | 285 | 29,48 |
+| discover | oui | | 6/8 | 349 | 34,14 |
+| paired | | oui | 5/8 | 285 | 26,84 |
+| coupled | oui | oui | 8/8 | 374 | 39,83 |
+| oriented, contact retiré | oui | oui | 2/8 | 145 | 17,70 |
+| coupled, rotation et palette | oui | oui | 8/8 | 374 | 36,78 |
+| coupled, axes échangés | oui | oui | 8/8 | 374 | 40,30 |
+
+Interaction de +2 niveaux et +1 jeu. Coopération **séquentielle** de deux raisonnements. La projection aide à franchir le niveau 6. Il faut y parvenir pour bénéficier ensuite de B. Les quatre bras ne prouvent donc aucune interaction simultanée au niveau d'une même commande. Le retrait du contact montre une autre nécessité sur le même jeu. Une seule nouvelle victoire est comptée. Les 374 choix viennent du proposeur de révision des contacts. Les sept enregistrements couvrent 2 186 gestes, dont 1 901 rejoués après dédoublonnage d'une trajectoire identique. Les deux vues modifiées parcourent des chemins physiques différents avec les mêmes coûts par niveau, 24, 59, 51, 87, 31, 26, 59 et 37.
+
+Le geste 121 du niveau 3 rend invisibles deux formes après contact. L'agent traite la place comme libre sous cette hypothèse révisable. Aux gestes 135 et 222, il dégage une relation. Treize projections concordent avec les déplacements observés. Le geste 281 du niveau 7 contredit le modèle prudent du commutateur. Le geste 312 confirme une ouverture groupée dans une configuration à trois marqueurs. La surprise du geste 357 au niveau 8 impose une nouvelle projection. Les références des observations et des propositions sont vérifiées dans le journal. Répéter avec `node scripts/unified/arrangements.mjs --replay`. Les vues modifiées mesurent une invariance sur le même univers. Une famille différente reste à éprouver.
+
+## U28 · Des expériences transférables, sans le jeu à prédire
+
+[Échantillonnage](../../scripts/unified/sources.mjs) au premier niveau, sur les menus et les composantes visibles. Un échantillonneur indépendant du pilote alterne les familles de gestes, les types de cibles et les points. Il suit une seule trajectoire publique, au plus dix actions, dans le budget prescrit. Il ne demande aucun plan aux professeurs ni au pilote historique et ne lit aucun de leurs souvenirs. Le contrôle des [épisodes publics](evidence/U28-sources.json.gz) a régénéré à l'identique les 1 341 gestes et observations. Six passages de niveau et un écran terminal sont censurés. Sur les 1 334 autres essais, 451 mouvements directionnels, 274 impulsions et 609 contacts, il y a 750 changements d'image. Toute variation de pixel est comptée, y compris une horloge ou une jauge. La réaction locale désigne une variation dans la composante pointée. La variation à distance porte sur l'extérieur de son rectangle. Aucun de ces témoins n'établit seul une cause ou un progrès.
+
+[Partition](../../scripts/unified/partition.mjs) par clôture transitive du pli historique, du groupe d'origine et de l'équivalence visuelle de l'ouverture. L'empreinte de protection élimine les étiquettes de couleur, les huit isométries de la grille et les répétitions adjacentes de lignes et colonnes. Aucune collision supplémentaire sur les 138 ouvertures. Il reste possible que des jeux de groupes différents aient une dynamique identique avec une présentation initiale différente. Les groupes exclus ont 50, 25, 25, 25 et 13 membres. Les paquets autorisés contiennent respectivement 851, 1 105, 1 091, 1 084 et 1 205 expériences. La [banque](evidence/U28-bank.json.gz) reste chez l'évaluateur. Le paquet exporté ne garde que des classes abstraites de relations et leurs retours, sans couleur littérale, numéro de touche, point, suite d'actions ni identifiant. Une permutation des étiquettes et un changement des réponses retenues à l'écart sont contrôlés dans les [tests](../../tests/unified/experience.test.mjs).
+
+```sh
+node scripts/unified/sources.mjs docs/unified/evidence/U28-sources.json.gz --replay
+node scripts/unified/partition.mjs
+```
+
+Cette séparation porte sur la nouvelle mémoire. Le pilote historique conserve ses propres connaissances préalables et son exclusion par pli. Seul un test indépendant de ce pilote peut revendiquer ici une partition aussi stricte pour tout le processus.
