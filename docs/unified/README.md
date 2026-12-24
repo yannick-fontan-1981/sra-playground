@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59m.** Deux conditions sur six sont rejouées sur les 24 géométries extérieures. Continuer les retraits sur la propagation et l’anticipation, puis comparer les groupes appariés. U59t reste en qualification distincte.
+**Reprise U58.** La rotation antihoraire est rejouée sur les 138 jeux. Achever le témoin diagonal avant la comparaison des dix vues. Poursuivre en parallèle les contrôles d’apprentissage et de navigation U59.
 
 ## Relancer le pilote
 
@@ -1412,3 +1412,7 @@ Une origine marquée unique parmi la position courante et la voisine visée sugg
 Le [second contrôle](evidence/U59m1.json) utilise exactement les cartes U59m0. La révision de portée seule donne 53 succès en 2 644 gestes contre 45 en 2 809 sans banque ARC, puis 66 en 2 317 contre 57 en 2 492 avec les contacts ARC. Comparaison à mémoire identique, huit puis neuf gains et aucune baisse. Treize puis seize trajectoires différentes. Le gain se concentre sur les déplacements prolongés, avec huit succès supplémentaires dans chaque condition. L’autre succès apparaît sur la combinaison de deux lois.
 
 Avec révision, l’effet des contacts ARC se décompose en 16 gains et trois pertes. L’interaction entre la révision et les contacts vaut **+1 tâche** sur 96. Les [192 parties](evidence/U59m1.json.gz) sont vérifiées sur 4 961 gestes et 2 266 comparaisons tant que les observations sont indiscernables. Le [contrôle des preuves](evidence/U59m1-study.json) trouve 395 correspondances sur 402 activations. Ces activations ne sont pas des résolutions. Les temps CPU des deux bras sont 1 510,352 s puis 1 432,162 s. L’unité de réplication reste la géométrie parmi les 24 du tirage.
+
+### U58 · Rotation antihoraire avant correction
+
+La [campagne](evidence/U58-counterclockwise.json) atteint 49 fins et 365 niveaux, pour [14 151 gestes](evidence/U58-counterclockwise-runs.json.gz) tous [rejoués](evidence/U58-counterclockwise-replay.json.gz) et 6 316,091 s CPU. Le trajet après inversion de la rotation est identique sur 66 jeux. Par rapport à U57e natif, TU93 gagne un niveau. AR25 et SWCH en perdent un chacun, SB26 huit, SKBN quatre, SS09 deux. Le bilan de −15 niveaux recouvre un gain et cinq pertes.
