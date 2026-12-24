@@ -11,6 +11,9 @@ const dir = process.argv[2],
 mkdirSync(dir, { recursive: true });
 const { summary, games } = JSON.parse(readFileSync(root + 'results.json'));
 const { games: views, totals } = JSON.parse(readFileSync(root + 'views.json'));
+const restricted = JSON.parse(readFileSync(root + 'restricted/results.json'));
+assert.equal(restricted.source, summary.source);
+assert.equal(restricted.games.length, games.length);
 const waves = JSON.parse(readFileSync(root + 'waves.json'));
 const packets = JSON.parse(gunzipSync(readFileSync(root + 'frames.json.gz')));
 const frames = {};
@@ -90,6 +93,12 @@ const rows = [
     'Vague 7 · palette',
     'Vague 7 · miroir',
     'Vague 7 · axes échangés',
+    'Restreint · niveaux témoin',
+    'Restreint · niveaux HID-13',
+    'Restreint · gestes témoin',
+    'Restreint · gestes HID-13',
+    'Restreint · arrêt HID-13',
+    'Restreint · concordance avec le pilote complet',
     'Gestes par niveau',
     'Budgets par niveau',
     'Empreinte des commandes et retours',
@@ -99,6 +108,8 @@ const rows = [
 for (const g of games) {
   const { code, group, levels, runs: r } = g;
   const v = views.find((x) => x.code === code);
+  const pair = restricted.games.find((x) => x.code === code);
+  assert.equal(pair.full.exact, r.full.hash === pair.full.hash);
   rows.push([
     code,
     group,
@@ -126,6 +137,18 @@ for (const g of games) {
       v ? Number(v[mode].sameActions) : null,
     ]),
     ...['palette', 'mirror', 'transpose'].map((mode) => v?.[mode].initial),
+    pair.base.won,
+    pair.full.won,
+    pair.base.steps,
+    pair.full.steps,
+    pair.full.reason === 'abstain' ? 'Abstention' : pair.full.state,
+    !pair.full.steps
+      ? 'Aucun geste'
+      : pair.full.exact
+        ? 'Identique'
+        : pair.full.prefix
+          ? 'Début identique'
+          : 'Différent',
     r.full.native.map((a) => a[0]).join(' | '),
     g.budgets.join(' | '),
     r.full.hash,
@@ -139,7 +162,10 @@ for (const g of games) {
   }
 }
 const html = readFileSync('scripts/hid/revision-view.html', 'utf8').replace('__DATA__', () =>
-  JSON.stringify({ games, summary, views, totals, frames, waves, labels }).replaceAll('<', '\\u003c'),
+  JSON.stringify({ games, summary, views, totals, frames, waves, labels, restricted }).replaceAll(
+    '<',
+    '\\u003c',
+  ),
 );
 writeFileSync(join(dir, 'HID-13.html'), html);
 const csv = (v) => (v == null ? '' : '"' + String(v).replaceAll('"', '""') + '"');

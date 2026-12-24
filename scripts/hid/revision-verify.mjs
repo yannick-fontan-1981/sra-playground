@@ -134,6 +134,35 @@ try {
   run('robustness', series, join(axes, 'views.json'), axes, views);
   verify('axes/views.json');
   catalogue(axes, series);
+  const limited = extract('axes/restricted/runs');
+  run('restricted', limited, series, join(axes, 'restricted', 'results.json'));
+  verify('axes/restricted/results.json');
+  const restricted = read(join(axes, 'restricted', 'results.json'));
+  const comparison = read(path).games;
+  const advanced = comparison.filter((g) => g.runs.full.won > g.runs.base.won);
+  const victories = advanced
+    .filter((g) => g.runs.full.state === 'WIN')
+    .map((g) => g.code)
+    .sort();
+  assert.deepEqual(restricted.gains, advanced.map((g) => g.code).sort());
+  assert.deepEqual(restricted.wins, victories);
+  assert.deepEqual(restricted.matching, victories);
+  assert.deepEqual(restricted.different, restricted.gains);
+  assert.deepEqual(restricted.losses, []);
+  for (const code of restricted.gains) {
+    const g = restricted.games.find((x) => x.code === code);
+    assert(g.full.prefix);
+    assert.equal(g.full.won, advanced.find((x) => x.code === code).runs.full.won);
+  }
+  console.log(
+    'Verified',
+    restricted.games.length,
+    'restricted pairs and',
+    restricted.actions,
+    'identical actions in',
+    victories.length,
+    'new wins',
+  );
   const captures = extract('axes/projections');
   const { games, totals } = read(join(axes, 'views.json'));
   assert.equal(readdirSync(captures).length, games.length * totals.length);

@@ -4,6 +4,8 @@
 
 [Campagne GitHub](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51468399907) · [Version testée](https://github.com/yannick-fontan-1981/sra-playground/commit/4a10b2cde147998c718e4b6de706be74647e6d90) · [Par jeu](results.json) · [Par vue](views.json) · [Huit vagues](waves.json)
 
+**[Contrôle d’autonomie sur les 137 jeux](restricted/README.md)** · Un second protocole réduit les entrées du pilote à l’image, aux commandes possibles, au budget courant et au signal de passage de niveau. Les dix nouvelles victoires reproduisent les mêmes 3 448 commandes et retours.
+
 ## Ce qui a changé
 
 Une disposition peut définir son propre haut et sa propre droite. Le [lecteur de repères](../../../../src/gsa/visual-axes.mjs) recherche des marques de progression régulières en bordure, une jauge associée à un anneau, ou une séparation entre deux zones. Une extrémité qui change entre niveaux peut lever une ambiguïté. Les modèles concernés expriment leur calcul dans ce repère et reconvertissent les directions, clics et prévisions dans l’image présentée. Le [modèle des contacts](../../../../src/gsa/contact-lab.mjs) reconnaît les marques partielles sur les côtés et dans les angles.

@@ -520,6 +520,12 @@
         }
       }
       @media (max-width: 520px) {
+        nav {
+          gap: 0 9px;
+        }
+        nav button {
+          font-size: 14px;
+        }
         .shell {
           padding: 11px;
         }
@@ -591,6 +597,7 @@
           <button data-tab="play" aria-pressed="true">Rejouer</button>
           <button data-tab="catalogue" aria-pressed="false">137 jeux</button>
           <button data-tab="transfer" aria-pressed="false">Transferts</button>
+          <button data-tab="isolation" aria-pressed="false">Autonomie</button>
           <button data-tab="waves" aria-pressed="false">Vagues</button>
         </nav>
       </div>
@@ -765,6 +772,61 @@
           </p>
         </section>
       </div>
+      <div id="isolation" data-chapter hidden>
+        <section>
+          <span class="caps">Contrôle complémentaire · 137 jeux</span>
+          <h2>Les dix victoires se reproduisent-elles avec moins d’informations&nbsp;?</h2>
+          <p class="note" id="minimalVerdict"></p>
+          <p class="note">
+            À chaque tour, le pilote reçoit l’image, les commandes possibles, le nombre de gestes encore
+            autorisés et le signal de passage de niveau. Il conserve ses observations de la partie. Il ignore
+            le jeu, le numéro du niveau, les budgets futurs et le nombre de niveaux.
+          </p>
+          <div class="scroll tight">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pilote</th>
+                  <th>Jeux terminés</th>
+                  <th>Niveaux franchis</th>
+                  <th>Gestes</th>
+                  <th>Sans premier geste</th>
+                </tr>
+              </thead>
+              <tbody id="restrictedTable"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="limitedNote"></p>
+        </section>
+        <section>
+          <span class="caps">Détail des parcours</span>
+          <h2>Les douze jeux qui progressent</h2>
+          <p class="note">
+            Les deux premières colonnes de scores comparent les variantes restreintes. La concordance porte
+            sur les commandes et les retours publics de la variante restreinte avec HID-13, comparés au pilote
+            complet. Cliquer sur un jeu pour revoir ce parcours complet.
+          </p>
+          <div class="scroll tight">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jeu</th>
+                  <th>Témoin restreint</th>
+                  <th>HID-13 restreint</th>
+                  <th>HID-13 complet</th>
+                  <th>Gestes comparés</th>
+                  <th>Concordance</th>
+                </tr>
+              </thead>
+              <tbody id="restrictedGames"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Le pilote restreint peut s’abstenir. Pour SS05 et HDL3, il s’arrête au premier geste qu’il ne sait
+            pas proposer. Les gestes précédents coïncident tous avec le début du parcours complet.
+          </p>
+        </section>
+      </div>
       <div id="transfer" data-chapter hidden>
         <section>
           <span class="caps">Transfert entre niveaux</span>
@@ -882,7 +944,7 @@
     </main>
     <script>
       'use strict';
-      const { games, summary, views, totals, frames, waves, labels } = __DATA__;
+      const { games, summary, views, totals, frames, waves, labels, restricted } = __DATA__;
       const $ = (id) => document.getElementById(id),
         txt = (id, x) => ($(id).textContent = x);
       const fmt = (n) => n.toLocaleString('fr-FR'),
@@ -1136,6 +1198,77 @@
           outside.won +
           '. L’exclusion mesure une dépendance à ces deux modèles. Les jeux ont été vus pendant le développement.',
       );
+      const limited = restricted.totals,
+        low = limited.base,
+        high = limited.full;
+      txt(
+        'minimalVerdict',
+        restricted.matching.length +
+          ' nouvelles victoires reproduites à l’identique, geste par geste, sur ' +
+          fmt(restricted.actions) +
+          ' commandes et leurs retours. Les deux variantes restreintes utilisent les mêmes informations. Seule la seconde active les modèles HID-13.',
+      );
+      $('restrictedTable').innerHTML = [
+        [low, 'Restreint sans HID‑13'],
+        [high, 'Restreint avec HID‑13'],
+      ]
+        .map(
+          ([t, name]) =>
+            '<tr><td>' +
+            name +
+            '</td><td><b>' +
+            t.finished +
+            ' / ' +
+            t.games +
+            '</b></td><td>' +
+            t.won +
+            ' / ' +
+            games.reduce((s, g) => s + g.levels, 0) +
+            '</td><td>' +
+            fmt(t.actions) +
+            '</td><td>' +
+            t.immediate +
+            '</td></tr>',
+        )
+        .join('');
+      txt(
+        'limitedNote',
+        'Les deux variantes écartent les propositions HID‑08 et HID‑09, les analogies entre jeux, plusieurs autres modèles et le choix de secours. Elles peuvent donc rester sans proposition dès la première image. Le gain de ' +
+          (high.won - low.won) +
+          ' niveaux inclut deux niveaux de HDL2 déjà gagnés par le témoin principal. Le bilan principal reste de ' +
+          full.complete +
+          ' jeux terminés et ' +
+          full.won +
+          ' niveaux.',
+      );
+      $('restrictedGames').innerHTML = restricted.games
+        .filter((g) => restricted.gains.includes(g.code))
+        .sort((a, b) => a.code.localeCompare(b.code))
+        .map(({ code, base: a, full: b }) => {
+          const g = row(code);
+          return (
+            '<tr><td><button data-id="' +
+            code +
+            '">' +
+            code +
+            '</button></td><td>' +
+            a.won +
+            '</td><td><b>' +
+            b.won +
+            ' / ' +
+            g.levels +
+            '</b></td><td>' +
+            g.runs.full.won +
+            ' / ' +
+            g.levels +
+            '</td><td>' +
+            fmt(b.steps) +
+            '</td><td>' +
+            (b.exact ? 'Identique' : b.prefix ? 'Début identique' : 'Différent') +
+            '</td></tr>'
+          );
+        })
+        .join('');
       const modes = totals.map((t) => t.mode);
       const detail = (code, mode) => views.find((g) => g.code === code)?.[mode];
       $('selectPose').innerHTML = modes

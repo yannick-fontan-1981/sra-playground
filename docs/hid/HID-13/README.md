@@ -4,6 +4,8 @@
 
 **[Vague 8 et contrôle final](axes/README.md)** · Les 137 jeux reproduisent exactement les résultats ci-dessous. Sur les douze jeux en progrès, les neuf transformations conservent désormais les 78 niveaux franchis et les dix succès, y compris sous rotation et changement de palette combinés.
 
+Le [contrôle d’autonomie](axes/restricted/README.md) reproduit les dix nouvelles victoires jusque dans les 3 448 gestes et retours du jeu, même en supprimant le numéro du niveau, les budgets futurs, les propositions HID-08 et HID-09, plusieurs autres modèles et le pilote de secours.
+
 ## Référence de la vague 7
 
 [Campagne de référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51461772291) · [Pilote évalué](https://github.com/yannick-fontan-1981/sra-playground/commit/046ea999d5376887b0bdff196c4c32e830f04f6d) · [Résultats par jeu](results.json) · [Sept vagues](waves.json) · [Transferts](views.json)
