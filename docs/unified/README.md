@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U53.** Éprouver la récursion hors du jeu de développement, retirer les changements de méthode et rejouer le panel avec le pilote evolving.
+**Reprise U54.** Confronter les méthodes concurrentes sur les trajectoires d’UPST et mesurer l’incidence du classement sur le panel complet.
 
 ## Critères
 
@@ -652,3 +652,16 @@ Le [lecteur de compartiments](../../src/gsa/chambers.mjs) repère les insertions
 La [révision en ligne](../../src/gsa/meetings.mjs) modifie la racine de la recherche parmi les compartiments déjà reliés. Le premier calcul compte seulement les ouvertures restantes. Les procédures concurrentes classent les emplacements par des propriétés mesurées avant le choix. Un crédit consécutif à l’ouverture d’un passage vers la cible supposée étiquette le côté de départ de ce passage. Cette étiquette ne prouve ni l’identité du participant arrivé ni la cause de la victoire.
 
 Premier essai autonome sur UPST. Le classement révisé résout six niveaux en 56 gestes, contre quatre pour la recherche sans changement de racine. Aux deux premières arrivées, le classement par taille maximale d’une forme apparue depuis le début de la scène se trouve à égalité avec deux autres critères. L’ordre des champs départage les trois candidats. Les variantes fixes par taille et masse reproduisent les mêmes décisions. Il faut donc séparer deux questions. Le changement de racine aide-t-il le pilote dans ce jeu ? La capacité de révision apporte-t-elle une amélioration face à un critère fixe lorsque les régularités à découvrir diffèrent ?
+
+## U54 · Quand la modification récursive vaut-elle mieux qu’un critère fixe ?
+
+Le [banc de comparaisons](../../scripts/unified/revision.mjs) présente 64 situations de trois ou quatre alternatives par règle. La procédure reçoit les attributs et, après sa prévision, l’ensemble des réponses admises. Elle ne reçoit ni la règle ni sa famille. Après gel, elle classe 64 ensembles inédits de cinq à huit alternatives. Aucun ensemble ne se répète, même après permutation des lignes. Les mêmes observations servent aux contrôles. Le test vérifie que la restauration de la racine et la réinstallation du descendant reproduisent leurs décisions.
+
+| Famille, 48 règles chacune | Racine | Au plus un critère appris | Deux | Trois | Meilleur critère fixe sur l’apprentissage |
+|---|---:|---:|---:|---:|---:|
+| Priorités lexicographiques | 481 | 1 670 | 2 678 | 3 052 | 1 670 |
+| Compensations additives | 527 | 591 | 1 460 | 1 921 | 1 331 |
+
+Chaque colonne est un nombre de classements corrects sur 3 072. Les [résultats par règle](evidence/U54-revision.json) sont recalculables par `node scripts/unified/revision.mjs`. La récursion améliore les 48 cas de la première famille par rapport à la profondeur un, avec 45 cas parfaits. Sur les règles additives la profondeur trois bat le meilleur critère fixe dans 36 cas mais fait moins bien dans 11. Les annulations en cours d’apprentissage sont au nombre de 6 et 33 respectivement. Les conditions de départ et le nombre de situations ne suffisent pas toujours à reconnaître les critères pertinents.
+
+Ce banc supervisé mesure la révision d’un ordre de préférence, y compris sur des alternatives plus nombreuses. La première famille est représentable dans la grammaire choisie. Une compensation additive peut en sortir. Il ne s’agit ni de jeux ARC supplémentaires ni d’une mesure d’acquisition autonome du signal de supervision. Les effets sur la résolution réelle sont mesurés séparément.
