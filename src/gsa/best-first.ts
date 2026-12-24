@@ -3,7 +3,8 @@
 export function bestFirst<S, T>(
   start: S,
   key: (s: S) => string,
-  cost: (s: S) => number,
+  // Undefined declines this offer without closing the state to a later path.
+  cost: (s: S) => number | undefined,
   goal: (s: S) => boolean,
   neighbors: (s: S) => { pose: S; step: T; price: number }[],
   budget: number,
@@ -16,8 +17,10 @@ export function bestFirst<S, T>(
     if (g > budget) return;
     const id = key(pose);
     if ((seen.get(id) ?? Infinity) <= g) return;
+    const estimate = cost(pose);
+    if (estimate === undefined) return;
     seen.set(id, g);
-    const n = { pose, g, via, prev, rank: g + cost(pose) };
+    const n = { pose, g, via, prev, rank: g + estimate };
     let i = q.length;
     q.push(n);
     while (i) {

@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55a.** Étalonnage du simulateur séparé du pilote. Prochaine étape, identifier ses paramètres au fil de la partie et planifier avec les seules images publiques.
+**Reprise U55b.** Recherche pondérée et confrontation des lois actives dans le mode interacting. 295 tests et 35 témoins de continuité passés. Qualifier en jeu, avec et sans mémoire et expérimentation.
 
 ## Critères
 
@@ -693,3 +693,13 @@ Le [simulateur](../../src/gsa/coupling.mjs) compose des lois paramétrées par d
 Le [diagnostic](../../scripts/unified/calibration.mjs) utilise des [observations de développement](evidence/U55a-calibration.json.gz) de CWSE. Sur 2 250 gestes avec répétition, il reste 711 couples image–action distincts, 573 images de départ et 593 images en comptant les retours conservés. Le fichier contient les images, les couples triés par empreinte et une annotation fonctionnelle issue de ces essais. Il ne fournit aucune décision au pilote. Neuf couples dont la configuration se termine ont pour critère la satisfaction simultanée de toutes les destinations. Le contrôle sur les 702 autres porte sur la position, la direction, les types et les positions des objets ainsi que l’absence de fin prédite.
 
 `node scripts/unified/calibration.mjs` retrouve 711 résultats sur 711 avec l’annotation, puis autant après rotation et permutation des encres. Retirer isolément l’entraînement par contact donne 605, le mouvement solidaire 683, la répulsion 665, le changement par exposition 635, le retour dans l’ombre 668, le regroupement 703 et les occultations par les autres objets 698. Ce sont des écarts de prévision sur le matériau de construction du modèle. Ni l’attribution autonome des rôles, ni un gain de résolution, ni le transfert à un autre univers n’en découlent.
+
+## U55b · Apprendre les paramètres des lois et choisir une expérience compatible avec le but
+
+[FieldLab](../../src/gsa/field-lab.mjs) est facultatif dans le modèle du monde. Il joint ses propositions au même arbitrage que les autres compétences. Le nouveau mode est `interacting`. L’acquisition ne lit aucune des annotations ni aucun trajet de l’étalonnage.
+
+L’[étude des lois](../../src/gsa/field-study.mjs) part des indices de liaison, des répétitions, des différences de quantité entre objets et destinations et des preuves acquises dans l’univers. Elle propose des transformations dans les deux sens sous des conditions différentes. Avant l’action, elle compare l’image prédite et les effets attendus en retirant chaque terme. Une seule des deux prévisions doit convenir pour que le retour fournisse une preuve. Si le plateau change, seul l’accomplissement prédit de l’objectif commun peut les distinguer. Les termes restent consultables, contestables et restaurables dans le graphe de connaissances. Un contraste est conditionnel aux autres hypothèses de cette simulation. Il n’isole pas toutes les autres explications possibles.
+
+Le [planificateur](../../src/gsa/field-plan.mjs) affecte des cibles distinctes, calcule des distances à rebours avec ou sans position d’appui, puis utilise la file de recherche commune. Un rejet provisoire ne ferme plus un état à un parcours ultérieur. Le coût estime les changements de rôle et d’accès, sans prétention d’optimalité. L’étude exacte des affectations s’arrête au-delà de dix mobiles. Le nombre de configurations et les rotations silencieuses sont bornés. Avant un résultat qui masquerait une information utile, la curiosité peut ouvrir un détour d’un geste au plus, sous réserve d’un trajet de retour simulé. La suite n’est reprise que depuis l’état prédit. Un écart oblige à replanifier.
+
+Les [tests](../../tests/unified/field-study.test.mjs) couvrent notamment la preuve négative, l’égalité des conséquences, le transfert à un nouveau plateau, l’encre zéro, le plafond de gestes et le refus d’une transition réfutée. La grammaire des dynamiques, les priorités des hypothèses et le coût de recherche ont été conçus en connaissant les essais de développement. L’autonomie concerne l’attribution de ces rôles, l’épreuve des conséquences et la conduite de la partie. La découverte libre de toute la grammaire reste ouverte.

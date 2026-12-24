@@ -20,7 +20,19 @@ export function configuration(mode) {
   const revised={...repaired,reviewRoles:true,carry:true,relocate:true,byRole:true,invalidate:true};
   const distilled={...revised,distill:true,completeMark:true,retainMixtures:true,contrastMixtures:true};
   const evolving={...distilled,departure:'learn'};
+  const interacting={...evolving,coupledField:true};
   const presets = {
+    interacting,
+    nocoupling:{...interacting,omitMotion:['sync']},
+    noexposure:{...interacting,omitMotion:['effect']},
+    isolatedmotion:{...interacting,omitMotion:['sync','effect']},
+    nocontactpeer:{...interacting,omitMotion:['sync','anchor']},
+    nomemorymotion:{...interacting,shortEvidence:true},
+    noprobesmotion:{...interacting,directPlan:true},
+    nomemoryprobe:{...interacting,directPlan:true,shortEvidence:true},
+    noattraction:{...interacting,omitMotion:['anchor']},
+    nopairs:{...interacting,omitMotion:['pair']},
+    norepel:{...interacting,omitMotion:['repel']},
     evolving,
     staticorigin:{...distilled,departure:'unweighted'},
     rawextent:{...distilled,departure:'largest'},

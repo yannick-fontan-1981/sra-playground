@@ -109,6 +109,7 @@ export class Autonomous {
   private split = new SplitLab();
   private displacement = new DisplacementLab();
   private contact = new ContactLab();
+  private coupledField?: { propose: (b: Board) => Prediction | undefined };
   private meetings?: { propose: (b: Board) => Prediction | undefined };
   private conduits?: { propose: (b: Board) => Prediction | undefined };
   private competition = new Competition();
@@ -245,6 +246,7 @@ export class Autonomous {
     offer(this.semantic.propose(b));
     offer(this.conduits?.propose(b));
     offer(this.meetings?.propose(b));
+    offer(this.coupledField?.propose(b));
     offer(oriented(this.strategy));
     offer(this.competition.propose(b));
     offer(this.contact.propose(b, choices.length > 0));
@@ -344,6 +346,7 @@ export class Autonomous {
   share(world: unknown) {
     this.extension?.share?.(world);
     this.contact.share(world);
+    this.coupledField = (world as { coupledField?: Autonomous['coupledField'] } | undefined)?.coupledField;
     this.meetings = (world as { meetings?: Autonomous['meetings'] } | undefined)?.meetings;
     this.conduits = (world as { conduits?: Autonomous['conduits'] } | undefined)?.conduits;
     this.team.share(world);
