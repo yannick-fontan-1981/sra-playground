@@ -87,6 +87,7 @@ export function path<T>(
 }
 
 type Extension = {
+  share?(world: unknown): void;
   perceive?(b: Board): unknown;
   boundary(): void;
   propose(b: Board, available: boolean): Promise<Prediction | undefined>;
@@ -322,6 +323,9 @@ export class Autonomous {
       prediction: !!p.test,
       action: p.command,
     };
+  }
+  share(world: unknown) {
+    this.extension?.share?.(world);
   }
   perceive(b: Board) {
     return this.extension?.perceive?.(b);

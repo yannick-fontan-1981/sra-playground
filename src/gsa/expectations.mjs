@@ -19,12 +19,17 @@ const exploring = (p) => ['frontier', 'repeat', 'contrast'].includes(p.rule);
 
 // The joins bind actual witnesses. P01 separately tests whether each trigger
 // has a continuation among currently available commands. Empty is legal.
-export function activate(run, source, facts, bindings, jobs) {
+export function activate(run, source, facts, bindings, jobs, program) {
   const triggers = new Map();
   for (const q of expectedCoherences(source, facts)) {
-    if (jobs) jobs.push(compile(q, bindings));
+    const job=jobs && compile(q,bindings);
+    if(job)jobs.push(job);
     if (!triggers.has(q.id)) triggers.set(q.id, new Map());
     const map = triggers.get(q.id);
+    if(job && program) for(const command of program(job) ?? []) {
+      if (!job.commands.includes(command))job.commands.push(command);
+      if (!map.has(command))map.set(command,q);
+    }
     // A role naming the object of an operation cannot stand in for its
     // command. In particular a two-step proposal starts with the producer.
     const positions = ['C14', 'C23'].includes(q.id) ? q.probe.slice(1) : q.probe.slice(1, 2);
@@ -102,7 +107,7 @@ export class Expectations {
     this.waiting = new Map();
     this.rejected = new Set();
   }
-  choose(b, p, forecast, run) {
+  choose(b, p, forecast, run, research) {
     const source = b.o.observation_ref,
       image = b.o.frame_hash,
       command = key(p.command);
@@ -174,14 +179,15 @@ export class Expectations {
       for (const c of controls)
         if (!prev.controls.includes(c)) terms.push(['effet', prev.command, c], ['peutAgir', c]);
     }
-    if (exploring(p) && b.o.available_action_refs.includes('ACTION6')) this.reader.predict(b, run, add);
+    if (exploring(p) && b.o.available_action_refs.includes('ACTION6')) this.reader.predict(b, run, add, !!research);
     const visual = observeSpace(b, p, prev, run, terms, bind, add);
     this.meaning?.survey(b);
     const jobs = this.inquiry ? [] : undefined;
     const reach = this.search?.offer(b, run, terms, bind);
     this.meaning?.world?.route(b, this.search, reach);
     const facts = terms.map((terms) => ({ terms, source }));
-    const { triggers, fired, deficit, covered } = activate(run, source, facts, bindings, jobs);
+    const { triggers, fired, deficit, covered } = activate(run, source, facts, bindings, jobs,
+      research ? job=>research.contrast(job,b,command,this.log) : undefined);
     const open = new Map();
     for (const id of fired) open.set(id, 1 + (this.waiting.get(id) ?? 0));
     const retired = [...this.waiting.keys()].filter((id) => !open.has(id));
@@ -324,6 +330,11 @@ export class Expectations {
         p: { command: model.command, rule: 'test-world-model', operations: ['P01'], cost: 1, support: 1 },
       };
     }
+    if(research&&jobs){
+      const proposal=research.offer(b,jobs,choice,run,this.log,
+        free&&!reach&&!visit&&!contrast?.continuation&&choice.kind==='prior'&&!this.motorRoutine);
+      if(proposal)choice={...proposal,ids:questions(proposal.id)};
+    }
     const selected = choice.p;
     const id = choice.id;
     const issued = choice.ids;
@@ -386,7 +397,7 @@ export class Expectations {
     };
     this.pending = {
       id: 'e' + b.o.revision,
-      ...(this.inquiry ? { route: reach, board: b } : {}),
+      ...(this.inquiry ? { route: reach, board: b, research } : {}),
       source: image,
       command: id,
       controls,
@@ -413,7 +424,8 @@ export class Expectations {
     if (this.inquiry) {
       const check = sessionForReturn();
       const physical = this.search.observe(h.board, next, h.route, outcome, h.trace.kind === 'route', check);
-      result.experiments = this.inquiry.review(next, outcome, check, physical);
+      result.experiments = this.inquiry.review(next, outcome, check, physical, h.research);
+      delete h.research;
       result.physical = physical;
       const peer = h.trace.meaning?.role?.peer;
       if (

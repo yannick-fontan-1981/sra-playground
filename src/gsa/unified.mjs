@@ -24,6 +24,10 @@ export function configuration(mode) {
     agree: { ...frame, stream: 'shared', agreement: true },
     ranked: { ...frame, stream: 'shared', ranking: 'skills', agreement: true },
     world: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true },
+    context: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'active', context: true },
+    listen: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'observe', context: true },
+    inventory: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'observe' },
+    questions: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, inquiry: 'active' },
     fragments: { ...frame, stream: 'shared', ranking: 'skills', agreement: true, world: true, fragmentsOnly: true },
   };
   if (!Object.hasOwn(presets, mode)) throw Error('Unknown unified experiment');

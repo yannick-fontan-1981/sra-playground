@@ -252,7 +252,7 @@ export class Inquiry {
     this.context.command = command;
     return plan;
   }
-  review(next, effect, run, physical) {
+  review(next, effect, run, physical, observer) {
     const c = { ...this.context, next, effect };
     const summary = {},
       counter = [],
@@ -283,6 +283,7 @@ export class Inquiry {
         else if (physical === 'blocked') value = false;
       } else value = j.check(c, j.q);
       r[judge(value)]++;
+      observer?.record(j,value);
       if (value != null) this.history.set(j.signature, { effect, value, tick: this.tick });
       if (j.follow && j.follow !== c.command && c.b.left > 1 && !this.next && prior?.command !== c.command) {
         const guard =

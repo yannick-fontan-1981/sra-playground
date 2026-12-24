@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U23.** Les journaux sont rejouables et le retrait sur huit jeux est contrôlé. U24–U27 doit confronter les rôles proposés aux expériences sélectionnées par le pilote.
+**Reprise U25.** Les programmes d’enquête sont liés aux observations. Les déviations par curiosité restent expérimentales. Comparer `context`, `listen` et le témoin `world`, puis concentrer la recherche sur les buts inaccessibles.
 
 ## Critères
 
@@ -256,3 +256,29 @@ node scripts/unified/panel.mjs ../u22 counted-fragments native SS03,SS04,SS05,SS
 Reconstruire les mesures avec les mêmes listes et les identifiants U22-world et U22-fragments contre U19-native, puis lancer `node scripts/unified/world-study.mjs ../u22`. Les tests de persistance, de contact déplacé et recoloré, de contradiction, d'ambiguïté et de rupture au crédit sont dans `tests/unified/world-model.test.mjs`. Le contrôle TypeScript, les 123 tests GSA et unifiés et la continuité sur les témoins SIC archivés ont réussi.
 
 **Décision.** Lancer le contrôle global avec le modèle observateur. Relier les questions de rôle à des expériences abordables avec hypothèses rivales et critères de résultat. Mesurer combien de ces expériences changent réellement le choix, où elles aident et ce qu'elles coûtent.
+
+## U24–U25 · Une question doit pouvoir échouer
+
+**U24.** [L'enquête partagée](../../src/gsa/research.mjs) conserve pour chaque cohérence sollicitée une prévision et une alternative liées à la vue, avant l'action. Un seul témoin est retenu par cohérence et par retour. Les occurrences multiples restent des explications possibles. L'observateur n'approuve pas rétrospectivement la meilleure d'entre elles. Les relations réutilisent les chemins de l'arbre de connaissance, les familles explicatives et le graphe de preuves U20. La liaison porte sur un indicateur observable. Sa valeur seule ne démontre pas l'intention du jeu.
+
+Deux enquêtes ont reçu un contrôle supplémentaire. Pour C12, une même transition observée sous deux commandes différentes est mise à l'épreuve d'une troisième, depuis le même antécédent. On ne présume pas que le joueur puisse attendre. Pour C25, le changement de sélection visible teste le retrait de la précédente. L'utilisation d'un pigment, à elle seule, ne vaut pas intervention de désélection. Sur dix jeux, huit retours réfutent la répétition sous une troisième commande et 28 changements de sélection confirment la désactivation. Ces résultats ne prouvent ni l'absence d'horloges ni le mécanisme interne de la sélection.
+
+**U25.** Une déviation exploratoire exige une action disponible, une question sur une forme, une distinction expérimentale et un budget de vérification. Les contrats L08, T01, T02 et K04 évaluent le contraste et la valeur de distinguer les deux modèles. Leur valeur concerne le choix du modèle, sans équivalence avec un niveau. La note tient compte de l'incertitude, des observations antérieures, de la proximité d'un but supposé et du coût du détour.
+
+| Dix jeux, départ au premier geste | Niveaux | Gestes | Déviations | Réponses locales positives |
+|---|---:|---:|---:|---:|
+| Référence | 18/64 | 670 | 0 | — |
+| Rôle et forme seuls | 17/64 | 673 | 14 | 1 |
+| Avec voisinage | 18/64 | 670 | 14 | 0 |
+
+UPST révèle la faute au geste 8. Les essais sur les points de la bordure ont été généralisés à une case intérieure de même forme. Le détour remplace le geste qui ouvrait un passage. Le contexte rétablit la trajectoire initiale en distinguant la disposition des voisins, indépendamment des noms de couleurs et des orientations. Sur LIFE et EVAS les décisions changent mais aucun nouveau niveau n'est franchi. Ces 14 réponses négatives affaiblissent la promesse d'utilité de l'exploration non dirigée. Elles ne réfutent pas une éventuelle utilité **indirecte** des objets testés.
+
+[Mesures appariées et verdicts par cohérence](evidence/U25-experiments.json). Les deux séries ont été intégralement rejouées. Au total 23 cohérences se déclenchent sur cet échantillon, 22 disposent d'une liaison, 20 sont testées et 19 obtiennent au moins un résultat interprétable. C05 reste indécidable sur ces parties. Le témoin `questions` conserve le défaut initial. Les tests du contexte couvrent la permutation de couleurs, la transposition et la conservation de l'initiative du pilote. 129 tests, typage et continuité historique réussis.
+
+```sh
+node scripts/unified/questions.mjs U25-experiments
+node scripts/unified/panel.mjs ../u24 counted-questions native HOLE,AR25,DIM3,DIM4,EVAS,LIFE,VALV,UPST,R11L,CAVA 2
+node scripts/unified/panel.mjs ../u25 counted-context native HOLE,AR25,DIM3,DIM4,EVAS,LIFE,VALV,UPST,R11L,CAVA 2
+```
+
+**Décision.** Qualifier le retrait sur tout le panel. Conserver la lecture sans déviation si le bénéfice n'est pas établi. Pour les tâches de déplacement, éprouver les hypothèses sur le chemin d'une destination, en particulier quand le modèle courant déclare le but inaccessible.

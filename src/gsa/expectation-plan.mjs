@@ -80,7 +80,7 @@ export function continuation(run, steps, left) {
   return !!necessary.length;
 }
 export class Examples {
-  predict(b, run, propose) {
+  predict(b, run, propose, investigate = false) {
     if (this.closed || !b.o.available_action_refs.includes('ACTION6')) return;
     if (!this.scene) {
       this.scene = legendLayout(b.rows, b.o, true);
@@ -170,6 +170,11 @@ export class Examples {
         ['indiceLien', 'acquire', need],
       );
     if (ready && wells.length > 1) terms.push(['libérable', 'acquire']);
+    // Applying a pigment is not an explicit release. Switching from an
+    // observed selection to a different one tests exclusive selection.
+    const replaces = investigate && !ready && active != null && wells.some(w=>w.value===active);
+    if (replaces) terms.push(['actif','ink'+active],['actif','switch'],
+      ['indiceLien','switch','ink'+active],['libérable','switch']);
     for (const x of bodies.filter((t) => done(b.rows, t)).slice(0, 2)) {
       const goal = 'region' + bodies.indexOf(x);
       terms.push(
@@ -193,6 +198,11 @@ export class Examples {
           case 'C10':
             return ready ? held : undefined;
           case 'C25':
+            if (replaces && q.probe[1]==='switch') {
+              const nextSelection=activePigment(next.rows,wells);
+              if (nextSelection!=null) return nextSelection!==active;
+              return;
+            }
             return ready && output ? !held : undefined;
           case 'C27': {
             const i = Number(q.forecasts[0][1].replace('region', ''));
@@ -211,6 +221,6 @@ export class Examples {
         return ok;
       },
     };
-    propose(p, terms, [steps[0], target], ready ? 'match' : 'prepare');
+    propose(p, terms, [steps[0], target, ...(replaces?['switch']:[])], ready ? 'match' : 'prepare');
   }
 }

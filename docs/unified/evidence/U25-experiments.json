@@ -1,0 +1,602 @@
+[
+  {
+    "id": "U24-unconditioned",
+    "decisions": 673,
+    "assessed": 590,
+    "options": 14,
+    "changed": 14,
+    "coverage": {
+      "triggered": 23,
+      "bound": 22,
+      "attempted": 20,
+      "assessed": 19
+    },
+    "programs": {
+      "C01": {
+        "triggered": 590,
+        "bound": 590,
+        "attempted": 44,
+        "support": 2,
+        "against": 38,
+        "unknown": 4
+      },
+      "C03": {
+        "triggered": 192,
+        "bound": 170,
+        "attempted": 10,
+        "support": 0,
+        "against": 9,
+        "unknown": 1
+      },
+      "C04": {
+        "triggered": 61,
+        "bound": 41,
+        "attempted": 15,
+        "support": 1,
+        "against": 0,
+        "unknown": 14
+      },
+      "C05": {
+        "triggered": 382,
+        "bound": 335,
+        "attempted": 63,
+        "support": 0,
+        "against": 0,
+        "unknown": 63
+      },
+      "C07": {
+        "triggered": 76,
+        "bound": 76,
+        "attempted": 76,
+        "support": 42,
+        "against": 0,
+        "unknown": 34
+      },
+      "C08": {
+        "triggered": 7,
+        "bound": 0,
+        "attempted": 0,
+        "support": 0,
+        "against": 0,
+        "unknown": 0
+      },
+      "C09": {
+        "triggered": 21,
+        "bound": 21,
+        "attempted": 4,
+        "support": 4,
+        "against": 0,
+        "unknown": 0
+      },
+      "C10": {
+        "triggered": 48,
+        "bound": 48,
+        "attempted": 48,
+        "support": 42,
+        "against": 0,
+        "unknown": 6
+      },
+      "C11": {
+        "triggered": 290,
+        "bound": 200,
+        "attempted": 54,
+        "support": 50,
+        "against": 2,
+        "unknown": 2
+      },
+      "C12": {
+        "triggered": 36,
+        "bound": 8,
+        "attempted": 8,
+        "support": 0,
+        "against": 8,
+        "unknown": 0
+      },
+      "C14": {
+        "triggered": 68,
+        "bound": 68,
+        "attempted": 68,
+        "support": 6,
+        "against": 62,
+        "unknown": 0
+      },
+      "C15": {
+        "triggered": 75,
+        "bound": 75,
+        "attempted": 75,
+        "support": 69,
+        "against": 3,
+        "unknown": 3
+      },
+      "C16": {
+        "triggered": 21,
+        "bound": 21,
+        "attempted": 4,
+        "support": 4,
+        "against": 0,
+        "unknown": 0
+      },
+      "C17": {
+        "triggered": 48,
+        "bound": 48,
+        "attempted": 0,
+        "support": 0,
+        "against": 0,
+        "unknown": 0
+      },
+      "C19": {
+        "triggered": 22,
+        "bound": 22,
+        "attempted": 20,
+        "support": 1,
+        "against": 13,
+        "unknown": 6
+      },
+      "C20": {
+        "triggered": 553,
+        "bound": 553,
+        "attempted": 66,
+        "support": 7,
+        "against": 2,
+        "unknown": 57
+      },
+      "C21": {
+        "triggered": 76,
+        "bound": 28,
+        "attempted": 28,
+        "support": 28,
+        "against": 0,
+        "unknown": 0
+      },
+      "C23": {
+        "triggered": 76,
+        "bound": 76,
+        "attempted": 76,
+        "support": 42,
+        "against": 0,
+        "unknown": 34
+      },
+      "C24": {
+        "triggered": 148,
+        "bound": 120,
+        "attempted": 119,
+        "support": 4,
+        "against": 64,
+        "unknown": 51
+      },
+      "C25": {
+        "triggered": 76,
+        "bound": 28,
+        "attempted": 28,
+        "support": 28,
+        "against": 0,
+        "unknown": 0
+      },
+      "C26": {
+        "triggered": 16,
+        "bound": 3,
+        "attempted": 0,
+        "support": 0,
+        "against": 0,
+        "unknown": 0
+      },
+      "C27": {
+        "triggered": 68,
+        "bound": 68,
+        "attempted": 68,
+        "support": 37,
+        "against": 0,
+        "unknown": 31
+      },
+      "C28": {
+        "triggered": 28,
+        "bound": 28,
+        "attempted": 28,
+        "support": 28,
+        "against": 0,
+        "unknown": 0
+      }
+    },
+    "actors": {
+      "EVAS": {
+        "refuted": 9
+      },
+      "LIFE": {
+        "refuted": 2
+      },
+      "UPST": {
+        "refuted": 2,
+        "confirmed": 1
+      }
+    },
+    "investigations": {
+      "EVAS": [
+        [
+          "solo/87",
+          "ACTION6:55,22",
+          "ACTION6:51,26",
+          "refuted"
+        ],
+        [
+          "solo/89",
+          "ACTION6:55,22",
+          "ACTION6:33,14",
+          "refuted"
+        ],
+        [
+          "solo/90",
+          "ACTION6:55,22",
+          "ACTION6:33,10",
+          "refuted"
+        ],
+        [
+          "solo/103",
+          "ACTION6:55,22",
+          "ACTION6:15,38",
+          "refuted"
+        ],
+        [
+          "solo/104",
+          "ACTION6:55,22",
+          "ACTION6:52,48",
+          "refuted"
+        ],
+        [
+          "solo/105",
+          "ACTION6:55,22",
+          "ACTION6:47,27",
+          "refuted"
+        ],
+        [
+          "solo/106",
+          "ACTION6:55,22",
+          "ACTION6:31,54",
+          "refuted"
+        ],
+        [
+          "solo/107",
+          "ACTION6:55,22",
+          "ACTION6:33,22",
+          "refuted"
+        ],
+        [
+          "solo/108",
+          "ACTION6:55,22",
+          "ACTION6:32,19",
+          "refuted"
+        ]
+      ],
+      "LIFE": [
+        [
+          "solo/49",
+          "ACTION6:31,28",
+          "ACTION6:57,5",
+          "refuted"
+        ],
+        [
+          "solo/52",
+          "ACTION6:56,8",
+          "ACTION6:5,58",
+          "refuted"
+        ]
+      ],
+      "UPST": [
+        [
+          "solo/8",
+          "ACTION6:21,13",
+          "ACTION6:3,62",
+          "refuted"
+        ],
+        [
+          "solo/9",
+          "ACTION6:21,13",
+          "ACTION6:52,45",
+          "refuted"
+        ],
+        [
+          "solo/10",
+          "ACTION6:21,13",
+          "ACTION6:8,31",
+          "confirmed"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "U25-context",
+    "decisions": 670,
+    "assessed": 587,
+    "options": 14,
+    "changed": 14,
+    "coverage": {
+      "triggered": 23,
+      "bound": 22,
+      "attempted": 20,
+      "assessed": 19
+    },
+    "programs": {
+      "C01": {
+        "triggered": 587,
+        "bound": 587,
+        "attempted": 48,
+        "support": 2,
+        "against": 42,
+        "unknown": 4
+      },
+      "C03": {
+        "triggered": 192,
+        "bound": 169,
+        "attempted": 10,
+        "support": 0,
+        "against": 9,
+        "unknown": 1
+      },
+      "C04": {
+        "triggered": 61,
+        "bound": 41,
+        "attempted": 15,
+        "support": 1,
+        "against": 0,
+        "unknown": 14
+      },
+      "C05": {
+        "triggered": 374,
+        "bound": 330,
+        "attempted": 63,
+        "support": 0,
+        "against": 0,
+        "unknown": 63
+      },
+      "C07": {
+        "triggered": 76,
+        "bound": 76,
+        "attempted": 76,
+        "support": 42,
+        "against": 0,
+        "unknown": 34
+      },
+      "C08": {
+        "triggered": 7,
+        "bound": 0,
+        "attempted": 0,
+        "support": 0,
+        "against": 0,
+        "unknown": 0
+      },
+      "C09": {
+        "triggered": 21,
+        "bound": 21,
+        "attempted": 4,
+        "support": 4,
+        "against": 0,
+        "unknown": 0
+      },
+      "C10": {
+        "triggered": 48,
+        "bound": 48,
+        "attempted": 48,
+        "support": 42,
+        "against": 0,
+        "unknown": 6
+      },
+      "C11": {
+        "triggered": 287,
+        "bound": 201,
+        "attempted": 54,
+        "support": 50,
+        "against": 2,
+        "unknown": 2
+      },
+      "C12": {
+        "triggered": 35,
+        "bound": 8,
+        "attempted": 8,
+        "support": 0,
+        "against": 8,
+        "unknown": 0
+      },
+      "C14": {
+        "triggered": 68,
+        "bound": 68,
+        "attempted": 68,
+        "support": 6,
+        "against": 62,
+        "unknown": 0
+      },
+      "C15": {
+        "triggered": 75,
+        "bound": 75,
+        "attempted": 75,
+        "support": 69,
+        "against": 3,
+        "unknown": 3
+      },
+      "C16": {
+        "triggered": 21,
+        "bound": 21,
+        "attempted": 4,
+        "support": 4,
+        "against": 0,
+        "unknown": 0
+      },
+      "C17": {
+        "triggered": 48,
+        "bound": 48,
+        "attempted": 0,
+        "support": 0,
+        "against": 0,
+        "unknown": 0
+      },
+      "C19": {
+        "triggered": 19,
+        "bound": 19,
+        "attempted": 17,
+        "support": 1,
+        "against": 10,
+        "unknown": 6
+      },
+      "C20": {
+        "triggered": 553,
+        "bound": 553,
+        "attempted": 66,
+        "support": 8,
+        "against": 2,
+        "unknown": 56
+      },
+      "C21": {
+        "triggered": 76,
+        "bound": 28,
+        "attempted": 28,
+        "support": 28,
+        "against": 0,
+        "unknown": 0
+      },
+      "C23": {
+        "triggered": 76,
+        "bound": 76,
+        "attempted": 76,
+        "support": 42,
+        "against": 0,
+        "unknown": 34
+      },
+      "C24": {
+        "triggered": 148,
+        "bound": 120,
+        "attempted": 119,
+        "support": 4,
+        "against": 64,
+        "unknown": 51
+      },
+      "C25": {
+        "triggered": 76,
+        "bound": 28,
+        "attempted": 28,
+        "support": 28,
+        "against": 0,
+        "unknown": 0
+      },
+      "C26": {
+        "triggered": 16,
+        "bound": 3,
+        "attempted": 0,
+        "support": 0,
+        "against": 0,
+        "unknown": 0
+      },
+      "C27": {
+        "triggered": 68,
+        "bound": 68,
+        "attempted": 68,
+        "support": 37,
+        "against": 0,
+        "unknown": 31
+      },
+      "C28": {
+        "triggered": 28,
+        "bound": 28,
+        "attempted": 28,
+        "support": 28,
+        "against": 0,
+        "unknown": 0
+      }
+    },
+    "actors": {
+      "EVAS": {
+        "refuted": 9
+      },
+      "LIFE": {
+        "refuted": 5
+      }
+    },
+    "investigations": {
+      "EVAS": [
+        [
+          "solo/90",
+          "ACTION6:34,39",
+          "ACTION6:51,26",
+          "refuted"
+        ],
+        [
+          "solo/103",
+          "ACTION6:34,39",
+          "ACTION6:15,38",
+          "refuted"
+        ],
+        [
+          "solo/104",
+          "ACTION6:34,39",
+          "ACTION6:52,48",
+          "refuted"
+        ],
+        [
+          "solo/105",
+          "ACTION6:34,39",
+          "ACTION6:47,27",
+          "refuted"
+        ],
+        [
+          "solo/106",
+          "ACTION6:34,39",
+          "ACTION6:31,54",
+          "refuted"
+        ],
+        [
+          "solo/107",
+          "ACTION6:34,39",
+          "ACTION6:33,22",
+          "refuted"
+        ],
+        [
+          "solo/108",
+          "ACTION6:34,39",
+          "ACTION6:23,16",
+          "refuted"
+        ],
+        [
+          "solo/109",
+          "ACTION6:34,39",
+          "ACTION6:32,19",
+          "refuted"
+        ],
+        [
+          "solo/110",
+          "ACTION6:34,39",
+          "ACTION6:33,24",
+          "refuted"
+        ]
+      ],
+      "LIFE": [
+        [
+          "solo/49",
+          "ACTION6:31,28",
+          "ACTION6:24,7",
+          "refuted"
+        ],
+        [
+          "solo/50",
+          "ACTION6:31,28",
+          "ACTION6:57,5",
+          "refuted"
+        ],
+        [
+          "solo/53",
+          "ACTION6:56,8",
+          "ACTION6:57,7",
+          "refuted"
+        ],
+        [
+          "solo/55",
+          "ACTION6:56,8",
+          "ACTION6:57,5",
+          "refuted"
+        ],
+        [
+          "solo/56",
+          "ACTION6:56,8",
+          "ACTION6:15,58",
+          "refuted"
+        ]
+      ]
+    }
+  }
+]

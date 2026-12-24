@@ -24,7 +24,7 @@ export function replicatedControls(run, history, mixed = true) {
 }
 import { Expectations } from './expectations.mjs';
 export function controller(active, protect = true, rank = true, mixed = true, mode, fold) {
-  let focus;
+  let focus, shared;
   const semanticMemory = new Map(),
     roleMemory = new Map();
   let stream,
@@ -59,6 +59,7 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
       history = [];
       previous = undefined;
     },
+    share(world) { shared = world; },
     perceive(b) {
       return focus?.meaning?.world?.observe(b);
     },
@@ -134,7 +135,7 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
           forecast = undefined;
         }
       }
-      const evaluation = focus?.choose(b, selected, forecast, run);
+      const evaluation = focus?.choose(b, selected, forecast, run, shared?.research);
       if (evaluation) {
         if (key(evaluation.p.command) !== key(selected.command)) forecast = undefined;
         selected = evaluation.p;
