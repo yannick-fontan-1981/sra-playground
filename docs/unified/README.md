@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55b.** Recherche pondérée et confrontation des lois actives dans le mode interacting. 295 tests et 35 témoins de continuité passés. Qualifier en jeu, avec et sans mémoire et expérimentation.
+**Reprise U55c.** 47 jeux, 357 niveaux et 14 261 gestes vérifiés. Prochaine étape sur les relations entre mots et la modification des règles qui les relient.
 
 ## Critères
 
@@ -703,3 +703,19 @@ L’[étude des lois](../../src/gsa/field-study.mjs) part des indices de liaison
 Le [planificateur](../../src/gsa/field-plan.mjs) affecte des cibles distinctes, calcule des distances à rebours avec ou sans position d’appui, puis utilise la file de recherche commune. Un rejet provisoire ne ferme plus un état à un parcours ultérieur. Le coût estime les changements de rôle et d’accès, sans prétention d’optimalité. L’étude exacte des affectations s’arrête au-delà de dix mobiles. Le nombre de configurations et les rotations silencieuses sont bornés. Avant un résultat qui masquerait une information utile, la curiosité peut ouvrir un détour d’un geste au plus, sous réserve d’un trajet de retour simulé. La suite n’est reprise que depuis l’état prédit. Un écart oblige à replanifier.
 
 Les [tests](../../tests/unified/field-study.test.mjs) couvrent notamment la preuve négative, l’égalité des conséquences, le transfert à un nouveau plateau, l’encre zéro, le plafond de gestes et le refus d’une transition réfutée. La grammaire des dynamiques, les priorités des hypothèses et le coût de recherche ont été conçus en connaissant les essais de développement. L’autonomie concerne l’attribution de ces rôles, l’épreuve des conséquences et la conduite de la partie. La découverte libre de toute la grammaire reste ouverte.
+
+## U55c · Coopération, mémoire des preuves et coût de la curiosité
+
+Le [panel natif](evidence/U55c-native.json) sur `d416e54b9` donne **47/138 jeux et 357/931 niveaux**. Seul CWSE change par rapport à U55, de 0 à 6 niveaux. Les 351 niveaux communs gardent leurs 9 474 gestes. Les [14 261 gestes](evidence/U55c-native-runs.json.gz) ont tous été [rejoués](evidence/U55c-native-replay.json.gz). Durées cumulées 2 841,252 s, CPU 3 192,002 s. Les 10 033 prévisions donnent 9 251 confirmations, 402 réfutations, 338 crédits et 42 changements sans verdict. Même couverture instrumentée que U55.
+
+Le [contrôle chronologique](../../scripts/unified/fields.mjs) reconstruit les sept associations de rôle dans l’ordre des retours et vérifie chaque plan complet avant ses décisions successives. CWSE est terminé en 4, 5, 45, 21, 73 et 76 gestes, depuis l’ouverture, sans donneur. Le trajet physique est identique après rotation et recoloration. Huit plans sont lancés, pour 216 images suivantes comparables, 2 changements de disposition et 6 crédits. Les recherches rapportées explorent 99 478 états et examinent 1 293 214 transitions par vue. Plusieurs contrastes peuvent provenir du même geste. Les 139 preuves positives concernent l’entraînement par contact (35), le mouvement solidaire (11), le changement sous exposition (37), la répulsion (27), le retour dans l’ombre (25) et le changement par paire (4). Ce décompte ne rend pas ces règles universelles.
+
+| Contraste | Aucun | A seul | B seul | A et B | Interaction en jeux / niveaux |
+|---|---:|---:|---:|---:|---:|
+| A mouvement solidaire, B exposition | 0 | 0 | 0 | 6 | +1 / +6 |
+| A mouvement solidaire, B entraînement au contact | 0 | 1 | 0 | 6 | +1 / +5 |
+| A expérience volontaire, B mémoire entre plateaux | 1 | 2 | 6 | 6 | 0 / −1 |
+
+Les cellules sont les niveaux réussis sur six, identiques dans les deux vues. Les interactions en gestes sont +144, +140 et −6. Les parcours qui entrent dans davantage de niveaux ont aussi davantage de gestes disponibles. Les deux premiers contrastes démontrent la nécessité conjointe sous les retraits testés sur **un seul jeu**. Le troisième montre une redondance partielle. Avec la mémoire, la question du geste 8 départage deux explications et économise un geste sur les 225 de la conduite directe. Les témoins sans changement par paire ou sans répulsion franchissent respectivement 3 et 2 niveaux.
+
+Les [24 essais](evidence/U55c-controls.json) cumulent 616,032 s, dont 515,067 s de CPU mesuré, et [2 658 gestes dont 2 338 exécutés après déduplication](evidence/U55c-controls-replay.json.gz). Pour vérifier, utiliser `node scripts/unified/fields.mjs --replay`. Ces essais séparent le gain de contrôle du pilote et les résultats d’étalonnage. Ils ne démontrent pas encore la réutilisation de cette combinaison dans un autre jeu. Prochain obstacle choisi pour sa différence structurelle, l’induction d’une grammaire et sa révision à partir de contre-exemples visibles.
