@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U50.** Figer counted-distilled pour comparer les 138 univers à U47 et isoler la contribution de chaque mécanisme en vue native et transformée.
+**Reprise U51.** Garder U51 comme témoin du pilote sans réécriture. Concevoir et mesurer des modifications de méthode révocables, puis réévaluer le panel.
 
 ## Critères
 
@@ -615,3 +615,24 @@ Le [planificateur](../../src/gsa/network-plan.mjs) confronte trois indications. 
 Le [pilote](../../src/gsa/conduits.mjs) propose ensuite d’avancer dans la branche qui départage le plus d’explications par geste. La compétence vérifie les ouvertures et les participants sur le retour public. Son dernier contrôle vérifie également l’état des récepteurs reliés. Deux sources peuvent prendre la même valeur sans produire le résultat attendu. Le journal enregistre alors la confirmation de l’effet collectif, la réfutation de la valeur prédite et la nouvelle association. La commande de retour disponible est une hypothèse de réversibilité, payante. Seule la restitution de l’image de départ autorise le nouveau plan.
 
 Sur les cinq cas de développement U48, la première confrontation avec les autres compétences franchit les six niveaux de TRCP en 24, 30, 37, 52, 53 et 47 gestes. Les quatre autres résultats restent identiques. Le pilote isolé conserve cette trajectoire après renforcement de la vérification des réceptions. Les [tests de structure](../../tests/unified/conduits.test.mjs) varient les dimensions, la palette et le repère. Ils couvrent aussi le conflit introduit par une surface libre et la réfutation par changement distant. U51 doit encore mesurer chaque apport dans le pilote complet.
+
+## U51 · Cinquième résolution conjointe
+
+Le [panel complet](evidence/U51-native.json) de `c4c8d0856` atteint **45/138 et 346/931**. TRCP passe de 0 à 6 niveaux. Les 137 autres trajectoires sont conservées. Les 340 niveaux communs demandent les mêmes 9 199 gestes. Les [14 094 gestes](evidence/U51-native-runs.json.gz) ont été [rejoués](evidence/U51-native-replay.json.gz). La durée cumulée est de 2 892 s, avec 3 244 s de temps CPU du pilote et un maximum rapporté de 998 296 Kio. Ce résultat porte sur les budgets de gestes du panel.
+
+**Retraits.** Les [vingt exécutions vérifiées](evidence/U51-controls.json) donnent les mêmes coûts et scores en vue native et en vue tournée et recolorée. La commande `node scripts/unified/distillation.mjs --replay` reconstruit les contrastes, contrôle la chronologie des preuves et rejoue les trajectoires. Une exécution identique à un témoin déjà vérifié peut partager son rejeu. On compte 2 966 gestes et 2 490 réexécutés.
+
+| Principe évalué dans TRCP | Niveaux avant retrait | Après retrait | Gestes après retrait |
+|---|---:|---:|---:|
+| Résultat partagé possible entre sources | 6 | 1 | 104 |
+| Reconnaissance d’une marque confondue avec le fond | 6 | 2 | 134 |
+| Réemploi des relations observées | 6 | 3 | 171 |
+| Satisfaction de chaque récepteur | 6 | 3 | 171 |
+| Recherche de séparations entre résultats incompatibles | 6 | 0 | 80 |
+| Test de la branche discriminante en premier | 6 | 6 | 262 |
+
+Sans les deux premiers mécanismes, un niveau est gagné. L’interaction vaut 6 − 1 − 2 + 1, soit **+4 niveaux et +1 jeu**. Entre reconnaissance et réemploi, les quatre cases donnent 2, 3, 2 et 6, soit **+3 niveaux et +1 jeu**. Ces contrastes se recouvrent et les niveaux sont séquentiels. TRCP est donc la cinquième résolution nécessitant une coopération nouvelle, après SS05 à SS08. Le test précoce économise 19 gestes.
+
+**Provenance.** Le geste 96 établit l’effet collectif de deux sources mais réfute la valeur calculée. L’agent enregistre une autre valeur, vérifie la restauration de la scène au geste 97 puis ouvre un plan concurrent au geste 98. Les sept plans citent neuf réemplois accompagnés de preuves antérieures. Les confirmations de séparation, de résultat partagé et de complétude sont des observations corrélées. Les retraits portent sur leurs traductions opérationnelles et ne permettent pas d’attribuer la résolution à un enseignant.
+
+Le comptage retrouve 46 contrats avant le retour, 57 au total sur 443, 53 opérations dans 13 modules et des enquêtes émises pour les 28 cohérences. Les prévisions reçoivent 8 985 confirmations, 402 réfutations, 327 crédits et 42 changements sans verdict. Les expériences suivantes doivent modifier les méthodes de choix sur la base d’observations dont le rôle causal reste contrôlable. Les objectifs de 50 jeux et 350 niveaux restent ouverts.
