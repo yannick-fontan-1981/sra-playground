@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59o.** Les six contrôles du coût Q02 sont rejoués. Comparer la réutilisation sur tous les jeux. Le candidat de référence U59j reste à 51/380.
+**Reprise U59q.** Rejeu exploratoire à quatre passages sur ETAG. Mesurer la réutilisation d’une relation entre passages avant de changer la politique retenue.
 
 ## Relancer le pilote
 
@@ -1352,3 +1352,13 @@ Le [contrôle](../../scripts/unified/match-audit.mjs) de la révision [8d5051a85
 | HDDM | 322,297 s | 60,875 s | 39,406 s | 77 dont 54 |
 
 Le [décompte des exécutions](evidence/U59o-matching-effects.json) passe respectivement de 80 à 6 puis 2 et de 80 à 9 puis 3. Dans les six cas, **aucun passage** en 80 gestes. Les durées CPU incluent le reste de la décision. La sélection préalable de deux jeux coûteux interdit de généraliser la taille du bénéfice. Le [rapport](evidence/U59o-matching.json) se contrôle avec `node scripts/unified/match-audit.mjs --replay`.
+
+### U58 · Demi-tour avant correction
+
+L’[épreuve sur 138 jeux](evidence/U58-halfturn.json) atteint 47 fins et 367 niveaux pour 14 255 gestes [enregistrés](evidence/U58-halfturn-runs.json.gz) et [rejoués](evidence/U58-halfturn-replay.json.gz). Face au natif U57e, 68 chemins physiques identiques. Cinq baisses, SB26 de un niveau, SKBN de six, GRAV, SS06 et SS09 de deux chacun. Les 5 525,389 secondes CPU comprennent aussi les échecs.
+
+### U59q · Identifier des conditions de passage
+
+Le [modèle expérimental](../../src/gsa/passage-laws.mjs) conserve séparément trois sources de connaissance. D02 rapporte ce qui a déjà été tenté, C05 suggère une relation entre une apparence et un effet et K01 élimine des restrictions de direction incompatibles avec les réussites ou les échecs observés. La possibilité d’un retour sur place est révisable. L’identité des coordonnées à l’écran ne suffit plus à conclure à un échec. Ces inférences restent limitées aux environnements dont la grille et les marqueurs sont reconnaissables. L’hypothèse directrice la plus restrictive encore compatible est essayée la première.
+
+Dans une exécution de développement de `counted-reliable-passages` sur ETAG, le rejeu retrouve quatre passages en 6, 46, 44 et 56 gestes, puis un blocage après 80. À la 35e décision de la scène bloquée, la carte acquise permet de tracer un chemin de 49 gestes pour un solde de 45. Cette simulation n’atteste aucune victoire. Les [tests](../../tests/unified/connected-views.test.mjs) vérifient notamment le traitement des contradictions, le retour sur place, les effets concurrents et l’absence de nouvel appel algébrique en l’absence de nouvelles observations. Il reste à vérifier par retraits ce qui est nécessaire dans le jeu.

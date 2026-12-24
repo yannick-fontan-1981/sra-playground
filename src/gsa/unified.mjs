@@ -35,7 +35,11 @@ export function configuration(mode) {
   if(typeof mode==='string'&&mode.startsWith('drop'))return ablate(generated,mode.slice(4).split('plus'));
   const charts={episodes:true,similarity:true,reverse:true,local:true};
   const layers={...coupledtrace,matches:'relational',charts};
+  const directed={...charts,incremental:true,directional:true,stationary:true};
   const presets = {
+    passages:{...layers,charts:directed},
+    nodirection:{...layers,charts:{...directed,directional:false}},
+    noreturntrip:{...layers,charts:{...directed,stationary:false}},
     layers,
     generalpenalty:{...layers,charts:{...charts,local:false}},
     exactpassages:{...layers,charts:{episodes:true,local:true}},

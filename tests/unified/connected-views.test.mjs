@@ -79,3 +79,57 @@ test('an untried return via a counterpart is a hypothesis requiring the role and
   const multiple=chamber(2,undefined,true);
   assert.equal(inferLattice(await multiple(1,3,0),await multiple(1,2,1),1),undefined);
 });
+
+import { PassageLaws,compatibleApproaches } from '../../src/gsa/passage-laws.mjs';
+
+test('competing directional models widen from one direction to an axis, or reject contradictory cases',()=>{
+  const run=session();
+  assert.equal(compatibleApproaches(run,3)?.model,'converse');
+  const see=(...xs)=>compatibleApproaches(run,3,new Set(xs));
+  assert.deepEqual(see('3/cross').candidates,['oriented','axial','free']);
+  assert.equal(see('3/cross','4/cross','1/block').model,'axial');
+  assert.equal(see('3/cross','1/cross').model,'free');
+  assert.equal(see('3/cross','3/block'),undefined);
+  assert.deepEqual(run.receipt().calls,Array(4).fill('K01'));
+});
+
+test('induced approach on the first crossing, change of context without movement and revision',async()=>{
+  const draw=chamber(2);
+  const a=await draw(1,3,0),b=await draw(1,2,1),c=await draw(1,2,0);
+  const m=atlas({...options,incremental:true,directional:true,stationary:true});
+  feedback(m,a,b,1);
+  const run=session();
+  const path=m.propose(b,run).induction.intent.inference;
+  assert.deepEqual(run.receipt().calls,['D02','C05','C05','K01']);
+  assert.deepEqual(path.route.map(x=>x.d),[1,4,4,2,2]);
+  assert.equal(path.route.at(-2).rule,'converse');
+  assert.equal(path.constraints.find(t=>t.model==='oriented').examples[0],'1/cross');
+  assert.equal(m.laws.successor(1,path.position,0,2)?.reverse,true);
+  assert.equal(m.laws.successor(1,path.position,0,3),undefined);
+  const back=feedback(m,b,c,2);
+  assert.equal(back.reverse,true);
+  assert.equal(back.from,1);
+  assert.equal(back.to,0);
+  assert.equal(back.position,path.position);
+  m.laws.update(session());
+  const repeated=m.laws.successor(1,path.position,0,2);
+  assert.deepEqual(repeated,{zone:0,rule:'witness',at:path.position,reverse:true});
+  const again=session();
+  m.laws.update(again);
+  assert.deepEqual(again.receipt().calls,[]);
+  m.boundary();
+  assert.equal(m.laws.entries.size,0);
+});
+
+test('incremental projections preserve competing outcomes and do not supersede direct evidence',()=>{
+  const rooms=['a','b','c'].map(t=>({cells:new Map([[0,t],[1,t],[2,t]])}));
+  const m=new PassageLaws(rooms,{...options,stationary:true,directional:true});
+  m.record(0,0,3,1,false,'after/0');
+  m.update(session());
+  assert.deepEqual(m.crossing(0,2,3,false),{zone:1,rule:'role'});
+  m.record(0,1,3,2,false,'after/1');
+  m.update(session());
+  assert.deepEqual(m.crossing(0,2,3,false),{zone:0,rule:'unknown'});
+  assert.deepEqual(m.crossing(0,0,3,false),{zone:1,rule:'witness'});
+  assert.deepEqual(m.crossing(0,1,3,false),{zone:2,rule:'witness'});
+});

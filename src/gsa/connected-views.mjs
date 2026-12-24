@@ -1,6 +1,7 @@
 // Infer a navigable lattice from an observed displacement and a pair of
 // similarly embedded marks. Represent views as distinct locations even
 // when the mobile has exactly the same pixel coordinates in both.
+import { PassageLaws } from './passage-laws.mjs';
 import { dirs } from './causal-relations.mjs';
 const isCommand=d=>Number.isInteger(d)&&d>0&&d<dirs.length;
 const dir=t=>Number(t.action.action_ref?.slice(6));
@@ -115,7 +116,9 @@ function predictions(run,entries,rooms,options){
 function routes(atlas,b,run){
   const {rooms,current,model,options,records,stops}=atlas;
   const {pitch,width,target}=model;
-  const {specific,byType}=predictions(run,records,rooms,options);
+  const {laws}=atlas;
+  if(laws)laws.update(run);
+  const {specific,byType}=laws?{}:predictions(run,records,rooms,options);
   const {zone,position}=current;
   const queue=new Map([[site(zone,position),{zone,position,path:[]}]]);
   let probe;
@@ -125,17 +128,24 @@ function routes(atlas,b,run){
     if(node.path.length>=b.left)continue;
     for(const [d,[dx,dy]]of dirs.entries()){
       if(!isCommand(d)||!b.o.available_action_refs.includes('ACTION'+d))continue;
-      const p=node.position+pitch*(dx+dy*width);
-      if(!room.cells.has(p)||(p%width)-(node.position%width)!==pitch*dx)continue;
-      const mark=label(node.zone,room,p);
+      const adjacent=node.position+pitch*(dx+dy*width);
       const edge=site(node.zone,node.position)+'/'+d;
       if(stops.has(edge))continue;
-      const previous=sole(specific,site(node.zone,p)+'/ACTION'+d);
-      const analog=mark&&sole(byType,mark);
-      const z=previous??analog??node.zone;
-      if(!rooms[z].cells.has(p))continue;
-      const rule=previous!==undefined?'witness':analog!==undefined?'role':mark?'unknown':'walk';
-      const path=node.path.concat({d,at:p,zone:z,rule});
+      let transition;
+      if(laws)transition=laws.successor(node.zone,node.position,adjacent,d);
+      else if(room.cells.has(adjacent)){
+        const mark=label(node.zone,room,adjacent);
+        const previous=sole(specific,site(node.zone,adjacent)+'/ACTION'+d);
+        const analog=mark&&sole(byType,mark);
+        const z=previous??analog??node.zone;
+        if(!rooms[z].cells.has(adjacent))continue;
+        const rule=previous!==undefined?'witness':analog!==undefined?'role':mark?'unknown':'walk';
+        transition={at:adjacent,zone:z,rule};
+      }
+      if(!transition)continue;
+      const {at:p,zone:z,rule}=transition;
+      if(p!==node.position&&(p%width)-(node.position%width)!==pitch*dx)continue;
+      const path=node.path.concat({d,...transition});
       const id=site(z,p);
       if(!queue.has(id))queue.set(id,{zone:z,position:p,path});
       if(rule==='unknown'&&!atlas.entered.has(site(node.zone,p))){
@@ -157,6 +167,7 @@ export class ConnectedViews {
   boundary(){
     this.model=undefined;
     this.rooms=[];
+    this.laws=this.options.incremental?new PassageLaws(this.rooms,this.options):undefined;
     this.records=[];
     this.stops=new Set();
     this.entered=new Set();
@@ -182,7 +193,9 @@ export class ConnectedViews {
     const condition=this.options.local?site(zone,position)+'/'+first.d:undefined;
     const inference={method:'connected-views',zone,position,first,condition,rooms:this.rooms.length,
       from:this.origin,pitch:this.model.pitch,goal:this.model.target.at,
-      evidence:this.records.map(q=>q.ref),complete,route:path};
+      evidence:this.records.map(q=>q.ref),complete,route:path,
+      ...(this.laws?{constraints:this.laws.constraints()}:{}),
+    };
     this.proposed=inference;
     return {condition,rule:complete?'chart-route':'chart-test',support:1+Number(complete)+Math.min(3,this.records.length),
       induction:{intent:{inference}},operations:[],cost:path.length,command,
@@ -227,11 +240,14 @@ export class ConnectedViews {
     const to=this.zone(next);
     if(this.rooms.length>12){this.invalid=true;return {lost:true}}
     this.current={position:next.at,zone:to,ref};
-    if(next.at===position){
+    const still=next.at===position;
+    if(still&&(!this.laws||from===to)){
+      const adjacent=position+pitch*(dx+dy*width);
+      if(!label(from,this.rooms[from],position))this.laws?.evidence(from,adjacent,d,false);
       this.stops.add(site(from,position)+'/'+d);
       return {from,to,stationary:true};
     }
-    if(next.at-position!==pitch*(dx+dy*width)||!this.rooms[from].cells.has(next.at)){
+    if((!still&&next.at-position!==pitch*(dx+dy*width))||!this.rooms[from].cells.has(next.at)){
       this.invalid=true;
       return {lost:true};
     }
@@ -245,8 +261,9 @@ export class ConnectedViews {
         object:vote?.first.zone??to,when:{direction:d},alternative:'unchanged scenery or another context'});
       k.justify(claim,to===(vote?.first.zone??to),{kind:'change-of-view',ref,source});
       this.records.push({from,to,position:next.at,d,ref,claim});
+      this.laws?.record(from,next.at,d,to,still,ref);
     }
-    return {from,to,position:next.at,marked,...(typed?{claim}:{}),
+    return {from,to,position:next.at,marked,...(still?{reverse:true}:{}),...(typed?{claim}:{}),
       ...(vote?{predicted:vote.first.zone,correct:vote.first.zone===to&&vote.first.at===next.at}:{})};
   }
 }
