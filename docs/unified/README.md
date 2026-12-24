@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U34.** Figer le mode counted-learned, vérifier les retraits et rejouer le panel contre U31-internal. Analyser les prévisions contredites sur les scènes suivantes.
+**Reprise U35.** Référence native counted-learned, 42 jeux et 314 niveaux. Priorité aux actes incertains, aux chaînes de contact et aux effets de plusieurs contrôles simultanés.
 
 ## Critères
 
@@ -422,3 +422,28 @@ Pour reconstruire les 19 cas, sélectionner les parties d'U27 dont au moins un t
 **U34.** [Affectations successives](../../src/gsa/serial-planning.mjs), [transitions conjointes](../../src/gsa/crossing.mjs) et [dépendances](../../src/gsa/dependencies.mjs). Simuler une tâche, puis la suivante dans l’état résultant. Repérer les contrôles dont la fermeture coupe la composante menant aux objectifs, préparer leur maintien et simuler la libération éventuelle d’un porteur. Les marches sans interaction sont regroupées pendant la recherche. Les clics de sélection restent payants. Chaque commande doit revenir à une observation réelle. Un élément méconnu peut être représenté par un corps mobile à éviter et sa disparition peut invalider une prévision. Les transitions élémentaires de `relaySingleSteps` et la lecture publique de `readActorField` sont communes avec SIC. Les choix, l’ordre des objectifs et la recherche sont ici dans GSA. Cette famille de représentations et d’opérateurs est fournie par conception. L’induction porte sur ses relations, son domaine et ses conditions.
 
 L’évaluation met en concurrence une ablation de l’application des rôles et une ablation de la nouvelle recherche. Le détecteur d’occasion reste identique dans les quatre bras. Retirer l’interprétation des couches, l’analogie d’appui ou le maintien de surface contrôle leur nécessité. Le calcul d’empreinte inclut désormais l’intégralité de `src/sic`, y compris les transitions élémentaires. Tests [induction](../../tests/unified/interaction-concepts.test.mjs) et [perception et plans](../../tests/unified/occlusion-and-access.test.mjs).
+
+## U35 · Retraits, transferts et coût des plans
+
+[Version f4090756d](https://github.com/yannick-fontan-1981/sra-playground/commit/f4090756d11642bf8a1b02a77fab35862277e709), [campagne native](evidence/U35-native.json), [prévisions](evidence/U35-native-runs.json.gz), [contrôle des 12 703 gestes](evidence/U35-native-replay.json.gz). La campagne repart de chaque première observation avec zéro exemple externe. **42 jeux entiers, 314 niveaux**. Un jeu et sept niveaux de plus qu’U31 interne, aucun niveau perdu. Seuls SS07, SS10 et SS14 changent de trajectoire. Les deux derniers conservent leur coût et leur résultat. Les 529 gestes supplémentaires viennent tous de SS07. Coût cumulé des pilotes 3 594 s CPU, 3 308 s de temps cumulé sur des processus simultanés. Les différences de charge empêchent une conclusion de vitesse entre deux campagnes.
+
+[Comparaison des mécanismes](evidence/U35-controls.json), [journaux](evidence/U35-controls.json.gz), [rejeu](evidence/U35-controls-replay.json.gz). Les quatre premières lignes forment le plan factoriel sur SS07. La géométrie, le détecteur de situations et les autres options sont communs.
+
+| Rôle en simulation | Recherche nouvelle | Autre retrait ou transformation | Niveaux | Gestes | Préfixe commun avec le complet |
+|---|---|---|---:|---:|---:|
+| non | non | aucun | 1 | 54 | 43 |
+| oui | non | aucun | 3 | 138 | 118 |
+| non | oui | aucun | 1 | 54 | 43 |
+| oui | oui | aucun | 8 | 583 | 583 |
+| oui | oui | couches | 2 | 137 | 112 |
+| oui | oui | appuis reconnus | 7 | 607 | 444 |
+| oui | oui | surfaces conditionnelles et effet à distance | 7 | 607 | 444 |
+| oui | oui | rotation avec recoloration | 1 | 51 | 0 |
+
+Interaction sur cette partie, +1 jeu et +5 niveaux. Chaque retrait est une réexécution autonome. Les 2 231 gestes des huit essais correspondent à 2 177 gestes distincts rejoués après dédoublonnage de deux trajectoires complètes. Les coûts des branches avortées concernent des horizons différents. L’interaction positive en gestes n’est donc pas un gain d’efficacité. Le bras sans appuis consomme 539 s CPU et le bras complet 163 s. L’accélération reste à documenter à horizon identique. La dernière option de retrait natif contient deux hypothèses liées et ne permet pas de les départager.
+
+Les coûts de SS07 sont 43, 59, 30, 82, 72, 62, 95 et 140 gestes. Le pilote réemploie la géométrie du retrait du premier niveau avant de changer d’acteur ou de corps. Une charge devient appui au geste 10, un mobile l’occupe au 11 et la quitte au 12. L’image correspondante identifie deux appuis dans la dernière scène. Le plan des 140 gestes est émis au ticket 444, puis contrôlé jusqu’au crédit au 583. Au total 508 commandes s’inscrivent dans huit plans complets prévus. Deux sont réfutés aux gestes 198 et 218. Le coût du quatrième niveau illustre la différence entre une simulation prometteuse et une trajectoire effectivement exécutée. Sur la vue transformée, le premier niveau est plus court de trois actions. Une occasion d’observer le refus d’une poussée disparaît. Le pilote tente ensuite une poussée non établie et se bloque. Traiter cette incertitude en U36.
+
+Au-delà des votes, les appels mesurés passent de 10 à 13 modules algébriques sur les 57 historiques, de 46 à 53 opérations distinctes. Les familles supplémentaires sont les épisodes, l’induction de conditions et l’invention de relations. On observe 303 appels à `inventRelation`, 199 à `induce`, 840 à `predict`. La mesure des contrats distincts reste à 57 sur 443, dont 46 avant l’arbitrage. Le retrait de l’application des rôles démontre une utilité de leur sortie conjointe. Il n’isole pas chacune des opérations d’induction.
+
+Reproduction avec `node scripts/unified/panel.mjs <sortie> counted-learned native all 5`. Les bras de SS07 sont énumérés dans [concepts.mjs](../../scripts/unified/concepts.mjs). Les exécuter dans le même répertoire avant `node scripts/unified/concepts.mjs <sortie>`. La commande `node scripts/unified/concepts.mjs --replay` repart des journaux archivés. Elle vérifie, pour chaque relation réutilisée, la présence d’une preuve antérieure à la scène. Le témoin transformé reste une autre vue du même univers.
