@@ -1,0 +1,166 @@
+{
+  "code": "FT09",
+  "view": "Je distingue la case extérieure qui change de valeur, le petit dessin qui impose une contrainte au voisinage et le signe qui décrit où une intervention peut se propager. Des fenêtres homologues peuvent se recouper sur une même case et être ancrées sur des valeurs différentes.",
+  "hidden": "Je maintiens pour chaque support une valeur présente, un ensemble de valeurs encore admises, les justifications apportées par les fenêtres et les interventions susceptibles de le modifier. J’isole les absences de case, les centres protégés et les cases libres de toute exigence.",
+  "plan": "Avant de choisir des clics, je compose les contraintes qui partagent un support. J’observe ensuite ce que change une intervention. Si les effets sont indépendants, chercher un chemin de valeur par case. Quand plusieurs cases basculent ensemble, raisonner sur les effets combinés, y compris les changements intermédiaires qui s’annulent.",
+  "transfer": "Pour régler un éclairage, deux capteurs imposent des plages acceptables à la même lampe tandis qu’un seul interrupteur affecte une rangée. Croiser les plages avant d’étudier les combinaisons d’interrupteurs. Tester les bords et les lampes non surveillées.",
+  "limit": "Si un deuxième appui dépend du premier ou si la commande écrit une valeur absolue, l’annulation par double bascule cesse de valoir. Mesurer cette propriété avant tout calcul global.",
+  "reviews": [
+    {
+      "passages": "26-37,85-94,102-109,128-134",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C02",
+        "C04",
+        "C07"
+      ],
+      "evidence": "Trois exemples cohérents suggèrent la réparation d’un panneau exceptionnel. Ensuite des fenêtres se chevauchent. Leur même descripteur peut exiger des couleurs distinctes selon la valeur du centre local.",
+      "proposal": "Le motif intérieur est une relation à interpréter dans son propre repère. Un support partagé doit satisfaire toutes ses projections simultanément.",
+      "rival": "Chaque petite case dicte une couleur absolue et chaque occurrence de la consigne demande un clic séparé.",
+      "test": "Tester un même descripteur près de deux centres différents. Sur une ligne commune, mesurer si une seule correction satisfait les deux fenêtres et conserve les centres.",
+      "status": "retain",
+      "assessment": "Les centres variables et les supports communs rendent compte de la réduction des demandes à des lieux distincts. Une translation seule ne fixe pas le sens d’un descripteur.",
+      "principle": "Projeter des consignes locales sur des supports communs en conservant leurs paramètres. Fusionner les obligations avant de compter les interventions."
+    },
+    {
+      "passages": "148-156,362-367",
+      "levels": [
+        4
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C13",
+        "C20",
+        "C27"
+      ],
+      "evidence": "Avec trois valeurs disponibles, la contrainte de différer d’une valeur peut en accepter deux. Le témoin montre deux transitions successives mais pas la fermeture du cycle.",
+      "proposal": "Je cherche le premier état accessible appartenant à l’intersection des valeurs permises. Une valeur déjà admise ne demande aucune action.",
+      "rival": "Toute négation désigne une valeur unique et chaque clic permute obligatoirement toutes les valeurs en cycle.",
+      "test": "Comparer un lieu contraint par une seule exclusion et un autre par deux exclusions différentes. Tester les transitions encore inconnues sur un lieu récupérable.",
+      "status": "narrow",
+      "assessment": "L’intersection suffit pour certains choix. La fermeture d’un cycle reste hypothétique si la dernière transition n’a jamais été vue.",
+      "principle": "Conserver les ensembles de solutions possibles. Distinguer une valeur requise, une valeur permise et une valeur atteignable par les opérations déjà apprises."
+    },
+    {
+      "passages": "178-188,354-367",
+      "levels": [
+        5
+      ],
+      "law": "joint",
+      "coherences": [
+        "C04",
+        "C07",
+        "C11",
+        "C27"
+      ],
+      "evidence": "Certains boutons modifient le centre et plusieurs voisins. Une case mutable n’a pas de valeur finale imposée. Le guide compare deux affectations admissibles.",
+      "proposal": "Les interventions composent des vecteurs d’effet. Un support libre peut être une commande utile et un support correct peut être provisoirement altéré puis restauré.",
+      "rival": "Le plan optimal clique exactement une fois sur chaque case incorrecte et ignore toutes les autres.",
+      "test": "Relever le masque des bascules après une action isolée, puis tester un double appui et deux commandes qui partagent une case. Prévoir l’annulation des effets pairs.",
+      "status": "retain",
+      "assessment": "La modélisation binaire documentée distingue contraintes finales et commandes disponibles. Un minimum n’est justifié que dans l’ensemble d’opérateurs et de solutions effectivement comparés.",
+      "principle": "Lorsque les effets se superposent, raisonner sur la résultante des actions et laisser libres les composantes que le but ne contraint pas."
+    },
+    {
+      "passages": "225-235,354-367",
+      "levels": [
+        6
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C05",
+        "C13",
+        "C22",
+        "C24"
+      ],
+      "evidence": "Un repère situé en haut de chaque case annonce une seconde bascule vers la case du dessus. Un voisin absent ou protégé coupe l’effet.",
+      "proposal": "La direction est exprimée dans le repère du signe. Le motif propose une portée à vérifier, modifiée localement par l’éligibilité du voisin.",
+      "rival": "L’action affecte la prochaine case disponible de la colonne même à travers un trou, ou s’applique toujours au seul bouton touché.",
+      "test": "Comparer une colonne pleine et une colonne trouée. Prédire l’état du voisin immédiat et du premier support au-delà du trou. Tester ensuite une paire de clics annulant un effet partagé.",
+      "status": "narrow",
+      "assessment": "Les limites décrites motivent une substitution dirigée. Le sens s’infère de la géométrie et du retour observé, sans attribuer une direction universelle à une couleur.",
+      "principle": "Apprendre la portée locale d’un signal en confrontant des voisinages complets et interrompus. L’absence d’un récepteur n’autorise pas à sauter jusqu’au suivant."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            38,
+            44
+          ],
+          [
+            39,
+            40
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "L’ordre de deux corrections indépendantes du panneau exceptionnel ne devrait pas affecter le résultat."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            24,
+            15
+          ],
+          [
+            24,
+            15
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Si les effets sont des bascules stables, deux actions identiques de plus devraient s’annuler."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une seule action manquante devrait laisser une parité incorrecte sur au moins une case contrainte."
+    },
+    {
+      "review": 3,
+      "level": 5,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            24,
+            32
+          ],
+          [
+            24,
+            15
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Inverser deux bascules sans modifier leurs multiplicités devrait conserver le résultat global."
+    }
+  ],
+  "trialInference": "Le crédit est conservé en échangeant les deux premiers clics au début puis au niveau 5. Deux clics supplémentaires sur la même case au niveau 5 conservent aussi le crédit, tandis que supprimer un seul clic le perd. La parité est une explication compatible sur cette zone. Ces résultats ne l’étendent pas aux commandes multivaluées."
+}

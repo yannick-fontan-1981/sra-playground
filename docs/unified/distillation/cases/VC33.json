@@ -1,0 +1,150 @@
+{
+  "code": "VC33",
+  "view": "Un petit corps repose sur une limite de remplissage et porte un accent de même famille que celui d’une paroi. Si le front bouge avec le corps mais que le repère ne bouge pas, leur décalage désigne une différence à corriger. L’axe de la mesure dépend du récipient.",
+  "hidden": "Je donne un graphe aux échanges de matière et un autre au passage des corps. Je conserve quantités, capacités et appartenances, ainsi que les conditions d’ouverture sur les deux rives. Les repères fixes servent à exprimer le but dans le référentiel local.",
+  "plan": "Je cherche où chaque corps doit arriver et à quelle hauteur. Je remonte aux passages à franchir, calcule les niveaux temporaires des rives et cherche les donneurs sans double dépense. Je reporte les alignements que le franchissement déferait puis vérifie les demandes ensemble.",
+  "transfer": "Une écluse peut transmettre de l’eau sans laisser passer un bateau. Pour traverser plusieurs sas, il peut falloir pomper provisoirement dans un bassin éloigné. Tester ce qui traverse et quelles quantités sont conservées.",
+  "limit": "Une pompe alimentée de l’extérieur ou un porteur qui se désolidarise de la surface invalide le bilan fermé ou la conversion entre remplissage et position.",
+  "reviews": [
+    {
+      "passages": "50-62,85-96,123-137",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "independent",
+      "coherences": [
+        "C04",
+        "C17",
+        "C18"
+      ],
+      "evidence": "Au premier niveau un transfert éloigne le corps du repère. Le geste inverse rétablit le remplissage. Le suivant retourne le plan et change de couleur de référence.",
+      "proposal": "Une commande ajoute une quantité d’un côté en la prélevant sur l’autre. La position de l’accent mobile est l’effet d’un changement de support.",
+      "rival": "Le contrôle translate directement l’accent et les fronts voisins sont une animation indépendante.",
+      "test": "Mesurer le déplacement des deux fronts et du corps. Inverser la commande, tester un donneur vide puis retrouver le sens utile dans une autre orientation.",
+      "status": "retain",
+      "assessment": "Les variations compensées motivent le transfert. Il faut réestimer le pas et la direction à partir des frontières. Un essai puis son inverse peuvent être retirés une fois le sens connu.",
+      "principle": "Identifier une quantité conservée par des variations opposées et réétalonner séparément sa mesure et l’axe où elle produit un effet."
+    },
+    {
+      "passages": "141-164,262-265",
+      "levels": [
+        2,
+        3,
+        5
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C06",
+        "C18",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Le réservoir voisin ne contient que trois des cinq unités nécessaires. Plus tard deux capacités trop petites pour tout recevoir servent néanmoins de relais.",
+      "proposal": "Le relais est utile pour le débit qu’il rend possible. Un stock inférieur au besoin total peut alimenter la destination en plusieurs passages.",
+      "rival": "Tout le déficit doit être présent en une fois dans le voisin immédiat ou la destination est inaccessible.",
+      "test": "Comparer un prélèvement direct avec un apport en amont suivi des mêmes demandes. Simuler les alternances quand le relais ne peut pas contenir la quantité totale.",
+      "status": "retain",
+      "assessment": "Le réapprovisionnement et les petits tampons permettent des transferts que la seule capacité instantanée exclurait. La conservation doit être vérifiée par composante.",
+      "principle": "Propager une demande à rebours et distinguer capacité simultanée, réserve disponible et débit cumulé d’un relais."
+    },
+    {
+      "passages": "188-206,288-296,316-324",
+      "levels": [
+        4,
+        6,
+        7
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C05",
+        "C13",
+        "C23",
+        "C26"
+      ],
+      "evidence": "Des échanges conservent les appartenances des corps. Une intervention sur un séparateur préparé modifie l’appartenance sans changer le remplissage. Au dernier niveau, certains canaux n’ont pas de passage homologue.",
+      "proposal": "L’impossibilité d’atteindre une destination par l’algèbre des transferts motive l’invention d’une seconde relation de passage. Ses préconditions portent sur deux rives.",
+      "rival": "Les corps suivent toujours la matière, ou la simple égalité des fronts transporte automatiquement le corps.",
+      "test": "Garder les hauteurs utiles sans commander le passage, puis agir sur le séparateur. Vérifier le compartiment du mobile séparément du bilan de matière. Tester un canal sans séparateur.",
+      "status": "retain",
+      "assessment": "La dissociation des deux effets justifie deux graphes. Le détour par un compartiment transverse peut être le seul passage connu entre lieux visuellement proches.",
+      "principle": "Lorsqu’un invariant interdit le but, chercher une intervention qui change précisément cette propriété. Ne pas déduire la circulation d’une entité de celle de son support."
+    },
+    {
+      "passages": "247-265,458-475",
+      "levels": [
+        5,
+        7
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C07",
+        "C10",
+        "C17",
+        "C27"
+      ],
+      "evidence": "Au cinquième niveau, une redistribution de quatre unités est annulée après d’autres opérations. Le dernier réglage d’un compartiment doit préserver celui d’un autre.",
+      "proposal": "Un alignement devient une contrainte de maintien quand les passages qui utilisent sa réserve sont achevés. Une paire de transferts inverses peut être inutile si aucun intermédiaire ne dépend de son effet.",
+      "rival": "Toute annulation s’élimine, y compris quand elle ouvre un passage entre les deux gestes.",
+      "test": "Retirer les deux lots inverses en conservant les actions centrales. Comparer les seuils disponibles avant chaque passage puis le crédit commun.",
+      "status": "narrow",
+      "assessment": "La suppression proposée a un domaine précis. Elle n’autorise jamais l’effacement automatique des deux bords d’un prêt utilisé entre-temps.",
+      "principle": "Avant de simplifier une préparation suivie de sa restauration, chercher un consommateur de l’état transitoire."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Le premier essai et son inverse devraient être dispensables une fois le sens utile connu."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Sans alimentation amont, les cinq transferts devraient épuiser le relais avant l’alignement."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Atteindre les bons seuils sans commander le premier passage ne devrait pas transporter le corps."
+    },
+    {
+      "review": 4,
+      "level": 5,
+      "edits": [
+        [
+          32,
+          4
+        ],
+        [
+          40,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Retirer les deux transferts compensés autour des gestes conservés devrait maintenir les seuils utiles aux passages."
+    }
+  ],
+  "trialInference": "Le premier transfert et son inverse peuvent être retirés. Le relais privé de son approvisionnement échoue, tout comme le parcours sans la première commande de passage. En revanche les deux lots inverses du niveau 5 peuvent être omis ensemble, de 65 à 57 gestes. Les interventions distinguent une préparation nécessaire à son suffixe d’un prêt qui n’y est pas consommé."
+}

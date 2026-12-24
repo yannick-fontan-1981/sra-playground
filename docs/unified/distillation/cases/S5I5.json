@@ -1,0 +1,204 @@
+{
+  "code": "S5I5",
+  "view": "Les capuchons, les corps extensibles et les points qu’ils transportent doivent être segmentés ensemble sans confondre leur fonction. Je cherche une racine, une extrémité libre et une référence à atteindre. Un objet sans commande propre peut être une pièce transmise ou un obstacle utile.",
+  "hidden": "Je conserve un graphe d’attaches et un graphe des commandes partagées. Les contacts spatiaux dépendent de la pose et sont recalculés. Une commande peut déplacer un suffixe articulé et être refusée à cause d’un autre récepteur situé loin de celui que j’observe.",
+  "plan": "Je pars du résidu des marqueurs. Je remonte aux transformations qui les porteraient, à leurs volumes de passage et aux dégagements des autres récepteurs. J’autorise un écart temporaire sur une cible satisfaite si je peux expliquer sa restauration. Je vérifie la transition unitaire avant la série.",
+  "transfer": "Une commande hydraulique déploie deux bras en parallèle. Pour atteindre une pièce avec le premier, il faut dégager la course du second. Un levier qui ne déplace pas la pièce peut ainsi conditionner sa saisie.",
+  "limit": "Deux bras voisins sans liaison ou des commandes qui s’embrayent sélectivement interdisent de prédire une solidarité rigide à partir de la seule couleur.",
+  "reviews": [
+    {
+      "passages": "41-48,93-111,135-160",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "footprint",
+      "coherences": [
+        "C04",
+        "C07",
+        "C11"
+      ],
+      "evidence": "Le déplacement d’une extrémité peut emporter la racine du segment suivant. L’orientation des boutons change entre les deux premiers niveaux.",
+      "proposal": "Une commande règle une longueur locale. La direction observée résulte de la racine et de la pose de la chaîne.",
+      "rival": "Le bouton impose à tout objet de sa couleur un déplacement dans une direction fixe de l’écran.",
+      "test": "Comparer deux segments orientés différemment. Sur l’un, suivre séparément capuchon, extrémité et descendants pour mesurer leur mouvement relatif.",
+      "status": "retain",
+      "assessment": "La révision des commandes au deuxième niveau et les racines mobiles soutiennent une mesure dans le référentiel parent. Les deux premiers bras restent à tester séparément.",
+      "principle": "Exprimer un changement dans le repère de la liaison puis le propager aux éléments transportés. Réestimer l’échelle avant de prédire le nombre d’interventions."
+    },
+    {
+      "passages": "91-107,175-205,318-346",
+      "levels": [
+        3,
+        4,
+        8
+      ],
+      "law": "joint",
+      "coherences": [
+        "C06",
+        "C07",
+        "C22",
+        "C23"
+      ],
+      "evidence": "Un bloc gris sans commande se déplace indirectement. Une commande ultérieure touche cinq barres. Au dernier niveau, un réglage local prépare une extension à distance.",
+      "proposal": "Un récepteur distant a une valeur causale même s’il ne porte aucune cible. Sa liberté de mouvement peut conditionner celle du récepteur utile.",
+      "rival": "Seul le volume de la barre qui porte le marqueur détermine si l’extension est admise.",
+      "test": "Dégager le corridor du marqueur. Varier uniquement l’orientation du groupe distant puis demander la même extension. Vérifier les deux déplacements depuis le même instant initial.",
+      "status": "retain",
+      "assessment": "La commande partagée explique pourquoi préparer une étoile dont la rotation ne déplace pas la cible. Une absence d’effet ne localise pas à elle seule le bloqueur.",
+      "principle": "Rechercher tous les récepteurs d’une commande et calculer ensemble leurs effets. Un obstacle au récepteur secondaire peut bloquer le résultat principal."
+    },
+    {
+      "passages": "220-236,259-264,285-289,365-369",
+      "levels": [
+        5,
+        6,
+        7
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C10",
+        "C21",
+        "C27",
+        "C28"
+      ],
+      "evidence": "Un marqueur déjà aligné obstrue une préparation. Une première extension réussit avant qu’une seconde soit bloquée. D’autres parcours modifient l’ordre des rotations ou retardent un dégagement.",
+      "proposal": "Une précondition peut concerner seulement la portion restante d’une opération. Un acquis temporairement déplacé peut acheter un passage si on conserve le moyen de le restaurer.",
+      "rival": "Tout acquis doit rester fixe et un refus à la fin d’une série interdit la commande dès son premier pas.",
+      "test": "Tester le premier incrément, puis déterminer le premier pas empêché. Comparer le dégagement anticipé et le dégagement au moment du besoin, restauration comprise.",
+      "status": "narrow",
+      "assessment": "Les variantes interdisent de transformer l’ordre du témoin en loi. Le besoin dépend du segment balayé, de l’orientation et de l’état courant.",
+      "principle": "Localiser le premier pas qui requiert une nouvelle condition. Autoriser un emprunt temporaire avec une obligation explicite de restitution."
+    },
+    {
+      "passages": "284-289,360-372",
+      "levels": [
+        6,
+        7
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C04",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Une action au septième niveau déplace le suffixe comme un demi-tour alors que la prose évoque des quarts de tour. Le dernier membre ne dispose pas d’un pivot indépendant.",
+      "proposal": "La rotation observable dépend de l’ensemble entraîné et des degrés de liberté disponibles. Une commande peut produire un effet net différent de son interprétation initiale.",
+      "rival": "La même icône impose toujours un quart de tour indépendant à chaque membre de la chaîne.",
+      "test": "Prédire les emplacements de plusieurs points non colinéaires sous les deux angles. Comparer le masque complet et les attaches après un seul clic, puis répéter hors obstacle.",
+      "status": "narrow",
+      "assessment": "La pose finale discrimine les transformations nettes. Sans états intermédiaires elle ne prouve pas comment le mécanisme réalise le demi-tour.",
+      "principle": "Séparer effet observé et mécanisme interne. Une anomalie d’orientation doit réviser le modèle local sans effacer les attaches déjà confirmées."
+    },
+    {
+      "passages": "336-348,372",
+      "levels": [
+        8
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C04",
+        "C17",
+        "C21"
+      ],
+      "evidence": "Une diminution et une augmentation du même canal rendent la géométrie observée après quinze gestes. L’autre parcours ne comporte pas ces deux gestes.",
+      "proposal": "Cette boucle peut être retirée si l’état qui conditionne les actions suivantes est restauré et si aucune phase pertinente n’a avancé.",
+      "rival": "Toute boucle géométrique est dispensable, même si elle réarme un contact ou change une horloge.",
+      "test": "Retirer les gestes 16 et 17 et rejouer tout le suffixe. Effectuer un autre retrait sur la rotation qui prépare l’extension finale pour distinguer les deux types de détour.",
+      "status": "narrow",
+      "assessment": "Le guide prédit une économie de deux clics. Les positions seules ne permettent pas de certifier la conservation du résultat après suppression.",
+      "principle": "Vérifier une équivalence de trajectoires par leur continuation et leurs coûts. Ne pas assimiler retour géométrique et annulation complète."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          13,
+          [
+            24,
+            44
+          ],
+          [
+            24,
+            44
+          ],
+          [
+            24,
+            44
+          ],
+          [
+            24,
+            44
+          ],
+          [
+            24,
+            44
+          ],
+          [
+            24,
+            44
+          ],
+          [
+            45,
+            21
+          ],
+          [
+            45,
+            21
+          ],
+          [
+            45,
+            21
+          ],
+          [
+            45,
+            21
+          ],
+          [
+            45,
+            21
+          ],
+          [
+            45,
+            21
+          ],
+          [
+            45,
+            21
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Si les deux contributions initiales sont indépendantes, inverser les blocs doit conserver l’alignement."
+    },
+    {
+      "review": 5,
+      "level": 8,
+      "edits": [
+        [
+          16,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Le couple de clics opposés peut être omis si la configuration utile se retrouve sans lui."
+    },
+    {
+      "review": 2,
+      "level": 8,
+      "edits": [
+        [
+          24,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Sans les deux rotations préparatoires le bras éloigné devrait empêcher la dernière extension commune malgré le corridor libéré."
+    }
+  ],
+  "trialInference": "Inverser les deux groupes du premier niveau conserve le crédit. Deux retraits de même coût au dernier niveau ont des effets opposés. Enlever les gestes 16 et 17 réussit en 36 gestes, retirer les rotations 24 et 25 échoue en 36. L’effet utile de la préparation distante mérite donc d’être représenté indépendamment de la distance immédiate au marqueur."
+}

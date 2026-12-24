@@ -1,0 +1,138 @@
+{
+  "code": "HANO",
+  "view": "Deux ailes de même couleur peuvent appartenir à un seul objet que traverse une tige. Des bandes de tailles ordonnées autour de plusieurs supports et une silhouette creuse suggèrent une reconstruction.",
+  "hidden": "Chaque support porte une liste ordonnée. Je sépare membre visible et membre manipulable, sommet sélectionné et membre déplacé, compteur de transferts et gestes réalisés. Un objet provisoirement déposé peut bloquer le prochain transfert.",
+  "plan": "Je pars du plus grand élément à positionner. Je cherche à dégager à la fois son accès et sa destination puis à conserver un rangement permettant de remettre les petits. Je réévalue les arrangements si le nombre de supports change. Je compile un transfert en choix puis dépose.",
+  "transfer": "Charger des caisses par le haut d’une colonne demande une zone tampon. Une seconde zone peut séparer deux caisses que l’on aurait dû réempiler. Son intérêt se mesure au prochain dégagement évité.",
+  "limit": "Un grappin latéral qui extrait un objet sous une pile ou une zone provisoire qui détruit son contenu annule respectivement la contrainte d’accès ou la possibilité de réutiliser le stockage.",
+  "reviews": [
+    {
+      "passages": "58-69,98-109",
+      "levels": [
+        1
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C04",
+        "C07",
+        "C21"
+      ],
+      "evidence": "Le premier clic entoure le sommet et rend continue une bande au centre. Un clic sur un autre support déplace le membre et fait progresser le compteur.",
+      "proposal": "Le premier geste mémorise une source. Une variation de contour peut révéler le même membre à travers le support qui l’occultait.",
+      "rival": "Le premier clic déplace déjà un objet ou crée une nouvelle bande plus grande.",
+      "test": "Sélectionner puis désélectionner le même sommet. Comparer la répartition et le compteur avant et après, puis choisir une autre destination.",
+      "status": "retain",
+      "assessment": "La sélection réversible et l’unique transfert après deux gestes séparent les deux phases. La réponse à une destination interdite reste à contrôler.",
+      "principle": "Distinguer préparation, engagement et coût d’une opération composée, même si chaque phase modifie le rendu."
+    },
+    {
+      "passages": "25-30,133-139,207-223",
+      "levels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Le deuxième niveau offre un support supplémentaire. Remettre le petit élément sur le moyen est légal mais il faudra ensuite le dégager pour déplacer ce dernier.",
+      "proposal": "La valeur d’une pose intermédiaire dépend de l’ordre où l’on aura besoin des objets qu’elle recouvre.",
+      "rival": "Tant que chaque pose est acceptée, rapprocher un élément de sa destination préserve une suite satisfaisante.",
+      "test": "Comparer la suite après pose sur un objet bientôt utile et après pose sur un support libre. Vérifier les deux accès au transfert de base et compter les dégagements supplémentaires.",
+      "status": "retain",
+      "assessment": "L’échec décrit vient d’un choix légal. Avec quatre supports, le rangement séparé rend possible un chemin de cinq dépôts pour trois membres, contre sept avec trois supports.",
+      "principle": "Réserver à la fois le contenu à récupérer et la place où il va aller. Comparer les coûts de récupération avant de choisir un stockage temporaire."
+    },
+    {
+      "passages": "176-178,207-223,295-304",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "recursion",
+      "coherences": [
+        "C07",
+        "C19",
+        "C21"
+      ],
+      "evidence": "Le transfert de la base est encadré par deux déplacements du groupe supérieur. Le support de départ et le tampon changent de fonction.",
+      "proposal": "Le sous-problème peut être réutilisé en renommant les supports si le groupe supérieur est plus petit et si les supports nécessaires restent disponibles.",
+      "rival": "Le même ordre concret ou le même nombre de gestes convient dès que les piles se ressemblent.",
+      "test": "Comparer les sous-configurations avant et après la pose de la base. Vérifier l’équivalence des successeurs après permutation des supports. Ajouter un auxiliaire occupé pour mettre le transfert en défaut.",
+      "status": "narrow",
+      "assessment": "La réduction explique les cas à trois supports et les tailles croissantes. Le cas à quatre supports interdit une loi de coût indépendante des ressources.",
+      "principle": "Réutiliser récursivement une méthode après avoir établi une diminution du problème et une correspondance des rôles qui préserve ses préconditions."
+    },
+    {
+      "passages": "67-69,135-139,176,289-308",
+      "levels": [
+        2,
+        4
+      ],
+      "law": "credit",
+      "coherences": [
+        "C10",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Un signal de refus peut laisser le sommet sélectionné ou rendre toutes les piles initiales et le compteur vide.",
+      "proposal": "Les essais antérieurs peuvent apprendre quelque chose mais leurs effets physiques peuvent avoir disparu de la construction finale.",
+      "rival": "Tous les dépôts traversés dans un parcours gagnant contribuent matériellement à la réussite.",
+      "test": "Rejouer seulement la dernière tentative depuis l’ouverture identique. Contrôler le crédit puis distinguer les informations acquises des effets physiques conservés.",
+      "status": "reject",
+      "assessment": "Les suffixes gagnants décrits peuvent être exécutés seuls. Cela réfute la nécessité matérielle des essais antérieurs sans mesurer le coût de découverte.",
+      "principle": "Après restauration, distinguer les causes qui subsistent dans le monde des leçons encore utiles au décideur."
+    }
+  ],
+  "probes": [
+    {
+      "review": 4,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          9
+        ]
+      ],
+      "predict": true,
+      "why": "Retirer l’essai abandonné et la reprise devrait conserver une reconstruction en dix gestes."
+    },
+    {
+      "review": 4,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          55
+        ]
+      ],
+      "predict": true,
+      "why": "Le dernier essai en trente gestes devrait suffire si la reprise restaure bien l’arrangement."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            15,
+            51
+          ],
+          [
+            15,
+            51
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Sélectionner puis désélectionner le même sommet devrait conserver la capacité de livrer la pile avec le même nombre de dépôts."
+    }
+  ],
+  "trialInference": "Le crédit persiste après retrait des premières tentatives, respectivement en 10 et 30 gestes. Deux clics supplémentaires de sélection et désélection préservent aussi le premier succès. Le nombre de gestes, le coût en dépôts et les effets d’apprentissage sont donc à comptabiliser séparément."
+}
