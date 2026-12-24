@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U25.** Les programmes d’enquête sont liés aux observations. Les déviations par curiosité restent expérimentales. Comparer `context`, `listen` et le témoin `world`, puis concentrer la recherche sur les buts inaccessibles.
+**Reprise U26.** Les campagnes U23 et U26 sont rejouées, le retrait des 19 trajectoires modifiées est contrôlé. Les 28 programmes ont été tentés. Donner priorité aux interactions indirectes et aux contrôles composés.
 
 ## Critères
 
@@ -282,3 +282,20 @@ node scripts/unified/panel.mjs ../u25 counted-context native HOLE,AR25,DIM3,DIM4
 ```
 
 **Décision.** Qualifier le retrait sur tout le panel. Conserver la lecture sans déviation si le bénéfice n'est pas établi. Pour les tâches de déplacement, éprouver les hypothèses sur le chemin d'une destination, en particulier quand le modèle courant déclare le but inaccessible.
+
+## U26 · Comparer la valeur des questions
+
+Sur les 138 jeux, 931 niveaux disponibles. Une tentative autonome par jeu, avec le même horizon que U19. Le [modèle observateur](evidence/U23-native.json) à `c5315e961` reproduit les 138 trajectoires de U19, 40 jeux, 300 niveaux, 11 898 gestes, 3 393 s CPU cumulées. La [curiosité active](evidence/U26-native.json) à `2638ec9f0` conserve les 40 jeux et les 300 niveaux en 11 896 gestes et 3 247 s CPU. Aucun gain ou recul de niveau. Les deux trajectoires globales ont été intégralement rejouées.
+
+Le changement de choix touche 19 jeux. En [retirant les déviations](evidence/U26-silent.json) sur ces 19 jeux, on retrouve toutes les trajectoires U23, les mêmes 18 niveaux et 1 865 gestes au lieu de 1 863. Les 1 865 gestes ont été rejoués. Les deux gestes économisés sur SELE concernent bien un niveau gagné. Le nombre de propositions silencieuses et celui des essais actifs divergent dès que les trajectoires divergent. Les 108 interventions du bras actif ne donnent que cinq réactions locales attendues. L'effet favorable sur la longueur ne suffit pas à justifier une politique générale de détour.
+
+[Registre des enquêtes](evidence/U26-study.json). Les 28 cohérences ont chacune conduit à une commande exécutée. Parmi 22 610 contrôles d'indicateurs liés aux actions, 10 345 donnent un appui, 5 732 un contre-exemple et 6 533 restent sans verdict. Un même geste peut tester plusieurs indicateurs. C06 (occupation exclusive), C18 (compensation) et C22 (transmission d'une impulsion) restent indécidables sur leurs 11 essais. Les 25 autres ont au moins un résultat interprétable. Pour mesurer les effets d'une compétence, il faudra la retirer en gardant le reste de la politique fixe.
+
+```sh
+node scripts/unified/questions.mjs U26-study
+node scripts/unified/panel.mjs ../u23 counted-world native all 6
+node scripts/unified/panel.mjs ../u26 counted-context native all 6
+node scripts/unified/panel.mjs ../u26 counted-listen native LOGI,LIFE,CRAF,GLOB,SELE,WEAV,DICO,EVAS,GIGO,TRCP,CATR,RECR,SS19,HDDM,DIM6,DIM5,DIM2,DIMS,PRSM 4
+```
+
+**Décision.** Garder l'enquête silencieuse comme témoin des prochains essais. Chercher des interactions qui pourraient restaurer l'accès à un but. Mesurer la possibilité de prévoir plusieurs futurs et d'apprendre une nouvelle relation d'après le retour de l'essai.
