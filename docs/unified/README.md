@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58e.** Reprendre les 96 retraits de coopération dans un dossier neuf après réparation du témoin. Conserver les mesures de U59a et de géométrie sous leurs versions figées.
+**Reprise U58f.** Qualifier le transfert d’une transformation distante, conserver la seule préférence de trajet identifiée en U58e, puis consolider les vues et les acquisitions.
 
 ## Critères
 
@@ -1034,3 +1034,13 @@ Le [repère relatif](../../src/gsa/relative-order.mjs) déjà déduit des observ
 ### U58b · Correction du témoin de retrait
 
 L’essai sur `afec67eb1` s’est arrêté sur une enquête non clôturée en retirant la transmission. Le canal historique `closed` coupait en même temps le retour indispensable au modèle commun et l’apprentissage indirect des compétences. Les 37 reçus du lot interrompu ne sont pas mélangés aux mesures de remplacement. Pour tester la transmission sur une politique comportant le modèle commun, [l’intervention](../../src/gsa/ablation.mjs) coupe les prévisions et les retours des pairs. Elle conserve l’observation publique par le modèle du monde de l’action choisie, son retour et la clôture de l’enquête. Le [test](../../tests/unified/exchange.test.mjs) vérifie deux auteurs, l’absence d’écoute des pairs, l’appariement et la transition de niveau. Les anciennes conditions sans modèle restent disponibles. Cette mesure isole donc l’apprentissage direct des pairs au-delà de la mémoire commune.
+
+### U58e · Quel choix a changé le plan ?
+
+En [huit parties](evidence/U58e-controls.json.gz) de `db159b8cb`, les quatre bras natifs de SS06 terminent les huit niveaux avec exactement les 380 mêmes gestes. Les [retraits transformés](evidence/U58e-controls.json) donnent dans l’ordre du protocole **6, 8, 6 et 8 niveaux**. Les deux bras qui ordonnent le chemin reproduisent jusqu’au dernier geste le parcours physique natif. L’ordre de recherche de la pose n’a pas d’effet mesuré. L’interaction en niveaux vaut zéro.
+
+La [décision commune jusqu’au geste 240](evidence/U58e-controls-decision.json) situe l’effet. Au geste 241, sur la même image, le plan de 64 gestes obtenu après 4 284 expansions est réfuté au 17ᵉ geste. Avec le repère du trajet, la composition d’un accès et d’une suite réalisable trouve un plan de 69 gestes en 74 expansions de la recherche d’accès. Le niveau est franchi exactement au 69ᵉ geste. Les expansions des sous-recherches ne sont pas incluses dans ce dernier nombre. Conserver le seul ordre du trajet pour l’essai général. Les 2 900 gestes correspondent à 1 070 [rejoués sur trois parcours](evidence/U58e-controls-replay.json.gz). Durée cumulée 497,990 s et CPU 585,823 s. Vérifier avec `node scripts/unified/approach-audit.mjs --replay`.
+
+### U58 · Rotation seule sur les 138 jeux
+
+Le [contrôle de rotation](evidence/U58-clockwise.json) de `3d9ca062b` termine 47 jeux et 365 niveaux en [14 191 gestes](evidence/U58-clockwise-runs.json.gz) [rejoués](evidence/U58-clockwise-replay.json.gz). Il reproduit 67 parcours natifs. Il perd 18 niveaux natifs et en acquiert trois autres. La rotation avec recoloration atteint le même total par un autre ensemble de niveaux perdus et gagnés (19 et 4). Les 22 jeux témoins conservent 21 victoires et 146 niveaux. Coûts cumulés de la rotation seule 4 006,568 s et 4 343,831 s CPU.
