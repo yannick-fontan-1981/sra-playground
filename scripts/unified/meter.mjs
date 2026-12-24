@@ -34,6 +34,10 @@ export function meter() {
         if (!pending || pending.ticket !== v.ticket) throw Error('Return without its own prediction');
         pending.outcome = v.outcome;
         pending.after = v.after;
+        if (v.exchange) {
+          if (pending.exchange?.seq !== v.exchange.seq) throw Error('Unpaired exchange receipt');
+          pending.receipt = v.exchange;
+        }
         // A landing or composed action can bypass the controller. Do not
         // count a controller receipt still present from a previous step.
         if (pending.calls && v.validation && v.validation !== previous) {

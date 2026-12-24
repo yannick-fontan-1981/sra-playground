@@ -1,0 +1,115 @@
+// Observation is distinct from command authority. Every learner gets the
+// same immutable event and can make a prediction before the public return.
+// Only the author closes a pending plan. A listener never wins by proxy.
+import { observedCommandKey } from '../sic/observed-command-frontier.ts';
+
+const streams = {
+  shared: () => true,
+  sham: () => true,
+  closed: () => false,
+  transitions: (credit) => !credit,
+  credits: (credit) => credit,
+};
+
+function freeze(x) {
+  if (x && typeof x === 'object' && !Object.isFrozen(x)) {
+    Object.freeze(x);
+    for (const v of Object.values(x)) freeze(v);
+  }
+  return x;
+}
+const copy = (x) => freeze(structuredClone(x));
+const snapshot = ({ rows, o, left }) => ({
+  rows: Object.freeze(rows.map((row) => Object.freeze(row.slice()))),
+  o: copy(o), left, inputs: Object.freeze([]),
+});
+const command = (a) => observedCommandKey(a);
+const pointOK = (b, { action_ref, data }) =>
+  action_ref !== 'ACTION6' || (Number.isInteger(data?.x) && Number.isInteger(data?.y) &&
+    data.y >= 0 && data.y < b.rows.length && data.x >= 0 && data.x < b.rows[data.y].length);
+
+export class EvidenceExchange {
+  #listeners = new Map();
+  #pending;
+  #last;
+  #sequence = 0;
+  #listen;
+  #stream;
+  constructor(stream = 'shared') {
+    if (!Object.hasOwn(streams, stream)) throw Error('Unknown exchange control');
+    this.#stream = stream;
+    this.#listen = streams[stream];
+  }
+
+  subscribe(id, listener) {
+    if (this.#pending || !id || this.#listeners.has(id) || typeof listener.observe !== 'function')
+      throw Error('Invalid exchange subscription');
+    this.#listeners.set(id, listener);
+  }
+
+  boundary() {
+    if (this.#pending) throw Error('Missing exchange return');
+    this.#last = undefined;
+    this.receipt = undefined;
+  }
+
+  submit(b, author, vote, proposals = [], arbitration) {
+    if (this.#pending) throw Error('Overlapping exchange decisions');
+    if (!author || vote.source !== b.o.observation_ref ||
+        !b.o.available_action_refs.includes(vote.action.action_ref) ||
+        !pointOK(b, vote.action) || command(vote.action) !== vote.command)
+      throw Error('Stale or illegal decision');
+    const prior = this.#last;
+    const before = (prior && prior.o.observation_ref === b.o.observation_ref &&
+      prior.o.frame_hash === b.o.frame_hash && prior.left === b.left) ? prior : Object.freeze(snapshot(b));
+    const common = copy({
+      seq: ++this.#sequence, author, strategy: vote.strategy, action: vote.action,
+      command: vote.command, source: vote.source, prediction: !!vote.prediction,
+      hypothesis: vote.simulation?.hypothesis ?? vote.induction?.revision?.hypothesis,
+      proposals, arbitration,
+    });
+    const listeners = [];
+    const expectations = {};
+    if (this.#stream !== 'closed') {
+      for (const [id, learner] of this.#listeners) {
+        if (id === author || learner.accept?.(before, common) === false) continue;
+        const forecast = learner.predict?.(before, common);
+        if (forecast !== undefined) expectations[id] = copy(forecast);
+        listeners.push([id, learner]);
+      }
+    }
+    const trial = Object.freeze({ ...common, expectations: Object.freeze(expectations) });
+    this.#pending = { before, trial, listeners };
+    this.receipt = undefined;
+    return trial;
+  }
+
+  async settle(next, outcome, effects = []) {
+    const p = this.#pending;
+    if (!p) throw Error('Return without a decision');
+    const { before, trial, listeners } = p;
+    const gain = next.o.levels_completed - before.o.levels_completed;
+    if ((gain !== 0 && gain !== 1) || !!gain !== ['credit','unexpected-credit'].includes(outcome) ||
+        next.o.revision <= before.o.revision || next.o.observation_ref === before.o.observation_ref)
+      throw Error('Inconsistent exchange return');
+    this.#pending = undefined;
+    const after = this.#last = Object.freeze(snapshot(next));
+    const changed = before.o.frame_hash !== after.o.frame_hash;
+    const event = Object.freeze({
+      before, after, trial, credit: !!gain, changed, outcome,
+      matched: copy(effects.filter((x) => x.command === trial.command)),
+    });
+    const learned = {};
+    if (this.#listen(!!gain)) {
+      for (const [id, learner] of listeners) {
+        const record = await learner.observe(event);
+        // Distinguish receiving a return from changing a belief.
+        learned[id] = record === undefined ? null : copy(record);
+      }
+    }
+    return this.receipt = copy({
+      seq: trial.seq, after: after.o.observation_ref, credit: !!gain, changed, outcome,
+      subscribers: learned, matched: event.matched,
+    });
+  }
+}

@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U11.** La robustesse atteint 20/22 (140/149). Prochain contrôle, conserver le score sur les 138 parties natives puis comparer la transmission à l’observation historique. Le registre des vues est indépendant de celui des victoires natives.
+**Reprise U15.** Le repère tient sur les 138 parties natives et les 22 vues tournées. L’échange retrouve la coopération mesurée sur PORT. Prochaine épreuve, faire concourir les prévisions au lieu de donner systématiquement la main à la première compétence qui sait agir.
 
 ## Critères
 
@@ -131,3 +131,37 @@ node scripts/unified/panel.mjs ../u10 progressing transpose composition 3
 node scripts/unified/progress.mjs ../u10
 node scripts/unified/replay.mjs docs/unified/evidence/U10-runs.json.gz ../replay-u11.json.gz
 ```
+
+## U11 · Vérification native complète après convergence perceptive
+
+Au [commit dea1acf1b](https://github.com/yannick-fontan-1981/sra-playground/commit/dea1acf1b550dc28db61b9e91a35414b2a628891), le [panel natif](evidence/U11-native.json) confirme 40/138, 300/931, **aucune perte de niveau ni hausse de gestes par jeu**, 11 901 gestes, 3 074,4 s CPU pilote cumulées. Le contrôle des [décisions](evidence/U11-native-runs.json.gz) et le [rejeu](evidence/U11-native-replay.json.gz) distinguent huit parcours modifiés à score et longueur constants. Les parties ont été exécutées sur une copie Git détachée et figée. Des dépendances de simulation omises lors de l’hydratation initiale ont été récupérées à la même révision. Le lanceur a repris les parties manquantes, vérifié l’empreinte commune et exclu les essais interrompus.
+
+Sur 11 325 décisions qui atteignent le contrôleur, 42 identifiants empruntent le routage explicite, 45 ont une trace avant émission en incluant la révision préalable, 56 sont attestés en incluant le retour. On retrouve 28 cohérences déclenchées et 26 liées, dont 26 associées à au moins une émission. Un lien à une émission ne démontre ni le caractère principal de la cohérence ni son effet causal. Le signal de prévision est présent sur 7 290 gestes. 6 668 confirmations, 300 réfutations, 281 crédits et 41 changements sans verdict binaire. Le crédit reste à part. Il peut avoir interrompu une prévision en cours. La vérification des modules TypeScript requiert un compteur distinct.
+
+## U12–U15 · Échanger les retours sans partager l’autorité
+
+[L’échange](../../src/gsa/evidence-exchange.mjs) associe à un geste l’observation locale, son auteur, ses prévisions et celles des abonnés, le retour réel, le crédit et les révisions. Une réalité physique, une seule commande. Chaque auditeur reçoit le même événement immuable. Une attente sans commande correspondante n’est jamais confirmée. Un retour périmé, un crédit incohérent ou une action hors du menu ne valent aucune preuve. Le [raccordement](../../src/gsa/collaboration.mjs) permet à la carte de réexaminer le départ pendant qu’une autre compétence agit. Les lecteurs du contrôle et de la réponse aux entrées peuvent suivre une action de composition. L’abonné ne ferme pas un plan qu’il n’a pas exécuté, ne s’attribue aucun crédit et ne duplique pas sa propre observation.
+
+| PORT, niveau 1 jusqu’à l’arrêt | Sans les deux | Écoute | Repère | Les deux | Filtre ouvert | Effets seuls avec repère | Crédits seuls avec repère |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Natif | 3 | 6 | 3 | 6 | 6 | 3 | 3 |
+| Rotation et palette | 1 | 1 | 3 | 6 | 6 | 3 | 3 |
+
+Les [14 essais croisés](evidence/U12-15.json) distinguent la complémentarité de la synergie. L’interaction sur les niveaux vaut 0 en natif et +3 après transformation. Les [tickets](evidence/U13-runs.json.gz) montrent les deux observations aux gestes 5 et 8, la relation soutenue au 16 puis 94 décisions par la carte à partir du 17. Chacune des coupures partielles reproduit le même échec que la coupure générale. Le filtre ouvert reproduit la réussite. Le [rejeu](evidence/U14-replay.json.gz) vérifie 425 commandes, après déduplication de ces 14 bras en cinq parcours.
+
+Les [11 jeux de composition et CAVA](evidence/U15-active.json) conservent 12/12 et 76/76, les mêmes 1 005 gestes et retours qu’en U11, [rejoués indépendamment](evidence/U15-active-replay.json.gz). Sur ces [1 005 échanges](evidence/U15-active-runs.json.gz), le pilote reçoit 576 événements d’un autre auteur et la carte en reçoit 16. Une seule relation inter-compétences dispose ici d’une preuve de réutilisation et d’un retrait positif. Aucun gain supplémentaire n’est attribué à la seule généralisation de l’écoute. Les 115 tests GSA et U, le typage et la continuité sur reçus passent.
+
+```sh
+node scripts/unified/metrics.mjs U11-native
+node scripts/unified/cross.mjs
+node scripts/unified/metrics.mjs U15-active
+# Pour régénérer les bras de PORT, exécuter les sept modes dans chaque vue
+for vue in native combined; do
+  for mode in isolated unaligned closed exchange sham transitions credits; do
+    node scripts/unified/panel.mjs ../u12 "$mode" "$vue" observed 1
+  done
+done
+node scripts/unified/cross.mjs ../u12
+```
+
+Les bilans comptent les appels réussis dans les reçus du contrôleur et les contrôles de retour, séparément des opérations simplement revendiquées par la stratégie. Les abonnements sont facultatifs. La généralisation à d’autres lecteurs doit se prouver sur le retour consommé puis par ablation.

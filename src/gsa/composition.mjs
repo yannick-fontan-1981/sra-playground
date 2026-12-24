@@ -21,7 +21,7 @@ const registry = {
   capture: Capture,
   lines: Lines,
 };
-export function compose(pilot, control = 'all') {
+export function compose(pilot, control = 'all', channel) {
   const limits = ['all', 'off', 'immediate', 'no-detours', 'uncalibrated', 'no-reuse'];
   if (
     !limits.includes(control) &&
@@ -31,16 +31,19 @@ export function compose(pilot, control = 'all') {
   const skills = Object.entries(registry)
     .filter(([id]) => control !== 'off' && !control.split(',').includes('-' + id))
     .map(([id, Model]) => [id, new Model()]);
+  channel?.attach(pilot, skills);
   let pending,
     active,
     first = true;
   const observed = new Set();
   return {
+    receipt: () => channel?.receipt(),
     boundary() {
       if (pending) throw Error('Missing skill feedback');
       active = undefined;
       first = true;
       observed.clear();
+      channel?.boundary();
       for (const [, m] of skills) m.boundary();
       pilot.boundary();
     },
@@ -66,7 +69,7 @@ export function compose(pilot, control = 'all') {
         pending = { b, p, skill };
         active = skill;
         first = false;
-        return {
+        const vote = {
           source: b.o.observation_ref,
           command: observedCommandKey(action),
           action,
@@ -76,11 +79,13 @@ export function compose(pilot, control = 'all') {
           prediction: true,
           simulation: trace,
         };
+        return channel ? channel.issue(b, vote, vote.strategy) : vote;
       }
       first = false;
       const vote = await pilot.decide(b);
-      if (vote) pending = { b, vote };
-      return vote;
+      if (!vote) return;
+      pending = { b, vote };
+      return channel ? channel.issue(b, vote, vote.landing ? 'landing' : 'pilot') : vote;
     },
     async feedback(next) {
       if (!pending) throw Error('No prior skill decision');
@@ -88,14 +93,16 @@ export function compose(pilot, control = 'all') {
       pending = undefined;
       const won = next.o.levels_completed > b.o.levels_completed;
       if (vote) {
-        for (const s of observed) s.observe?.(b, vote.action, next, won);
-        return pilot.feedback(next);
+        if (!channel) for (const s of observed) s.observe?.(b, vote.action, next, won);
+        const outcome = await pilot.feedback(next);
+        return channel ? channel.settle(next, outcome) : outcome;
       }
       const matched = await p.verify(next, won);
-      if (won) return 'credit';
-      if (matched === false) return 'refuted';
-      if (matched === true) return 'confirmed';
-      return next.o.frame_hash === b.o.frame_hash ? 'still' : 'change';
+      const outcome = won ? 'credit'
+        : matched === false ? 'refuted'
+        : matched === true ? 'confirmed'
+        : next.o.frame_hash === b.o.frame_hash ? 'still' : 'change';
+      return channel ? channel.settle(next, outcome) : outcome;
     },
   };
 }

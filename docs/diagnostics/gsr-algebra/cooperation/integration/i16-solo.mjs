@@ -171,6 +171,7 @@ export async function solo(code, board, game, target, budgets, limit) {
           ticket,
           outcome,
           after: o.observation_ref,
+          ...(unification ? { exchange: autonomous.receipt?.() } : {}),
           ...(extension?.returned ? { validation: extension.returned } : {}),
         });
       }

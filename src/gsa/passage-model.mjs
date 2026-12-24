@@ -196,6 +196,21 @@ export class PassageMap {
       },
     };
   }
+  watches() {
+    return this.observing && !this.mirrored && !this.known?.outlet;
+  }
+  learnFromPeer({ before, after, trial, credit }) {
+    if (!this.watches()) return;
+    // The acting skill may have continued for many steps without asking
+    // this map for another plan. Rebind to the actual departure.
+    const s = readPairedField(before.rows, this.goal);
+    if (!s || s.flags.length < 2) return;
+    this.first = s;
+    const n = this.sightings.length;
+    this.observe(before, trial.action, after, credit);
+    if (this.known?.outlet) return { learned: 'linked-outlets', evidence: this.known.outlet.refs };
+    if (this.sightings.length > n) return { observed: 'crossing', count: this.sightings.length };
+  }
   observe(b, command, next, won) {
     const s = this.first;
     if (!s || !command) return;

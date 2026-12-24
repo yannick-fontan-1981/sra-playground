@@ -309,6 +309,19 @@ export class Autonomous {
       action: p.command,
     };
   }
+  peerForecast(b: Board, command: NativeCommand) {
+    return this.control.forecast(b, command);
+  }
+
+  // Learn control and input response from a colleague's issued command.
+  // No pending decision, strategy credit or episode winner is fabricated.
+  learnFromPeer(b: Board, command: NativeCommand, next: Board, credit: boolean) {
+    if (credit) return;
+    const p: Prediction = { command, rule: 'observed', cost: 1, support: 0, operations: [] };
+    this.control.observe(b, p, next);
+    this.taught.observe(b, p, next);
+  }
+
   async feedback(next: Board) {
     const pending = this.last;
     if (!pending) throw Error('No action');

@@ -77,6 +77,7 @@ export function aligned(agent, options) {
   const frame = new SharedFrame(options);
   let pending = false;
   return {
+    receipt: () => agent.receipt?.(),
     boundary() {
       if (pending) throw Error('Cannot rotate before feedback');
       frame.boundary();
