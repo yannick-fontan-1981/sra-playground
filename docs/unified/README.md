@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59n.** Les expériences U59m continuent au SHA `5b58eac0f`. Préparer le retrait de la mise à jour bayésienne sur les 15 jeux identifiés par U58g et comparer les références à U59j. Continuer les contrôles sur 138 jeux.
+**Reprise U59n.** Suivre le contraste de K06 sur les 15 jeux de U58g, puis comparer les décisions concernées à U59j. La variante U59f reste un témoin à cause de sa perte sur ELAS. Les contrôles visuels, de mémoire et le tirage U59m restent en cours.
 
 ## Relancer le pilote
 
@@ -1275,3 +1275,13 @@ Le [registre opérationnel](evidence/U58g-native-operations.json) rapproche chac
 Les 14 modules algébriques mobilisés sur 57 contiennent 58 fonctions nommées exécutées, dont 29 exportées, contre 34 et 21 respectivement en AN228c. L’opération historique `exact/ratio` n’a pas été observée cette fois. Le compteur exclut l’initialisation et ne distingue pas toutes les fonctions imbriquées. Un appel peut être redondant ou sans effet sur la décision. Les 28 identifiants de cohérence ont un registre indépendant des identifiants de capacité.
 
 Le retrait prospectif porte sur les 15 jeux natifs où K06 a été appelé au moins une fois sous U58g, soit 94 appels. La [mise à jour](../../src/gsa/recall.mjs) utilise le résultat précédent pour pondérer une prédiction par catégorie et une estimation adaptée au contexte local. L’ancien nom interne `foreign` désigne ici le deuxième poids, qui part d’une probabilité neutre sans exemple étranger dans ce canal. Les banques réapprises par d’autres organes restent présentes à l’identique. Les quatre politiques de l’[expérience](../../scripts/unified/treatments.mjs) emploient le même pilote. Elles conservent la mise à jour ou lui substituent un poids constant de 1/2, de 0 ou de 1 uniquement lorsqu’un retour permettrait la mise à jour. Les décisions sans retour discriminant conservent le comportement initial. Le contraste principal est le retrait au profit du poids 1/2.
+
+### U58 · Retournement vertical avant correction
+
+Les [138 jeux retournés verticalement](evidence/U58-vertical.json) terminent à 49 jeux et 377 niveaux. Les [14 411 gestes](evidence/U58-vertical-runs.json.gz) ont été [rejoués](evidence/U58-vertical-replay.json.gz). Soixante-dix trajectoires physiques sont identiques à U57e. Sur les autres, SKBN perd quatre niveaux et SB26 un, tandis que DICO en gagne deux. Le coût cumulé atteint 7 796,453 s et le CPU du pilote 5 670,242 s.
+
+### U59f · Coût et limite de la réacquisition brute
+
+Sur `f4f1ba33e`, la [première reconstruction des banques](evidence/U59f-native.json) termine 51 jeux et 379 niveaux sur les 138 jeux. Les [14 241 gestes](evidence/U59f-native-runs.json.gz) sont [rejoués](evidence/U59f-native-replay.json.gz). Par rapport à U58g, 28 trajectoires et 123 journaux de décision changent. Le seul écart en niveaux est la perte du premier passage sur ELAS, de 1/6 à 0/6. Les 379 passages communs coûtent 9 956 gestes au lieu de 10 006, avec neuf passages plus courts et aucun plus long. La différence de coût total inclut aussi les échecs. Le temps cumulé atteint 6 822,055 s et le temps CPU du pilote 5 469,444 s.
+
+La liste de contrats se réduit à 56 sur le cycle complet, dont 46 avant l’action. K02 n’apparaît plus au retour. Les banques réapprises restent donc sous contrôle. Le critère d’au moins deux familles pour les préférences de position a été fixé avant la qualification de U59j. L’essai U59f révèle aussi de nouveaux appels à K06 sur MOTO, hors de la sélection de 15 jeux fixée pour U59n. La comparaison principale de U59n gardera la sélection d’origine.
