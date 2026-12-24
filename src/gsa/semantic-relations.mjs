@@ -159,14 +159,19 @@ export function jointWord(words,state,revoke,budget){
 }
 // A perimeter can assign a different receiving surface to each population.
 // Infer the lattice from the repeated holes in compact movable bodies.
-export function readEdges(rows){
+// An object may touch a frame with the very same pigment. A corner
+// sample then identifies neither thickness nor the end of a band.
+// Recover a possible boundary from the whole run and keep the checks
+// of both side walls, the opposing edge and the complete interior.
+export function readEdges(rows,continuous=false){
   const width=rows[0].length,height=rows.length;
   const bands=[];
   for(let y=1;y<height-1;y++){
     for(let x=1,end;x<width-1;x=end){
       const c=rows[y][x];
       end=x+1;while(end<width&&rows[y][end]===c)end++;
-      if(end-x<width/2||end===width||rows[y+1][x]===c)continue;
+      if(end-x<width/2||end===width)continue;
+      if(rows[y+1][x]===c&&(!continuous||rows[y+1].slice(x,end).every(k=>k===c)))continue;
       bands.push({y,x,end,c});
     }
   }

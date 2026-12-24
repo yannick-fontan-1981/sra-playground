@@ -364,9 +364,10 @@ export class Autonomous {
     this.team.share(world);
     this.joint.share(world);
     this.roles.share(world);
-    const options = (world as { options?: { reserve?: boolean; shareReturns?: boolean } } | undefined)?.options;
+    const options = (world as { options?: { reserve?: boolean; shareReturns?: boolean; edgeContinuity?: boolean } } | undefined)?.options;
     this.budgetAware = !!options?.reserve;
     this.shareReturns = !!options?.shareReturns;
+    this.semantic.continuous = !!options?.edgeContinuity;
   }
   perceive(b: Board) {
     return this.extension?.perceive?.(b);

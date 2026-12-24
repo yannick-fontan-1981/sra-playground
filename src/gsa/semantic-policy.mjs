@@ -12,6 +12,7 @@ export const prefixObserved=(m,before,after,prefix)=>m.cells.every(([x,y],k)=>
 // level change supplies credit. Each step is tied to a fresh observation.
 export class SemanticPolicy {
   bindings=new Map();
+  continuous=false;
   memory;
   stopped=false;
   boundary(){this.memory=undefined;this.stopped=false}
@@ -30,7 +31,7 @@ export class SemanticPolicy {
     if(!axes)return;
     laws=proof('directed','retained','sharedMovement');
     if(laws){
-      const m=readEdges(b.rows);
+      const m=readEdges(b.rows,this.continuous);
       if(m){
         const pose={pieces:m.pieces,hold:true};
         const plan=edgePlan(m,pose,b.left,allowed(5));
@@ -73,8 +74,10 @@ export class SemanticPolicy {
       terminal=settled(model.m,expected);
       prediction={pieces:places(expected.pieces),hold:expected.hold};
       check=next=>{
-        const seen=readEdges(next.rows);
+        const seen=readEdges(next.rows,this.continuous);
         if(terminal||!seen||places(seen.pieces)!==prediction.pieces)return false;
+        if(this.continuous&&(model.m.w!==seen.w||model.m.h!==seen.h||model.m.pitch!==seen.pitch||
+          model.m.walls.size!==seen.walls.size||[...model.m.walls].some(p=>!seen.walls.has(p))))return false;
         model.pose=expected;model.plan.shift();
         return true;
       };

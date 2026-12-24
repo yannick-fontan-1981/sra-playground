@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58c.** Neuf autres transformations sur 138 jeux et retraits par banque en cours. Tester la continuité des cadres partiellement occultés et la convergence des simulations après réfutation. Le nouveau repère reste expérimental.
+**Reprise U58d.** Mesurer séparément la continuité d’un contour, les bandes d’interface et leur combinaison. Les pilotes historiques restent disponibles. Étudier le transfert d’épisodes autonomes présents dans les retours graphiques.
 
 ## Critères
 
@@ -987,3 +987,9 @@ Sur la [version e35d974f0](https://github.com/yannick-fontan-1981/sra-playground
 | HOLE | 6/6 | 76 | 6/6 en 75 | 6/6 en 76 |
 
 Les trois trajectoires natives sont inchangées. Le traitement transformé les reproduit exactement. Le geste supplémentaire de HOLE est un coût réel. Le résultat ciblé de +2 jeux et +12 niveaux demande un contrôle intégral. Les 1 215 gestes en représentent 899 après dédoublonnage. Durée cumulée 226,617 s, CPU 198,688 s. Vérifier avec `node scripts/unified/bands.mjs --replay`.
+
+## U58d · Une prévision juste peut sembler réfutée
+
+Au sixième niveau de GRAV transformé, le geste 35 provoque un rejet. Toutes les positions annoncées sont visibles. Une pièce et le premier pixel du bord ont la même couleur. Le [lecteur historique](../../src/gsa/semantic-relations.mjs) ne retrouve plus le rectangle. Le diagnostic de raisonnement attribué au symptôme de prévision doit donc être réexaminé. Le [lecteur alternatif](../../src/gsa/semantic-policy.mjs) teste le prolongement du bord complet et exige des côtés cohérents, un pas stable ainsi que les mêmes obstacles. Il lit la nouvelle image sans recevoir les positions prédites. Le contrôle vérifie la prévision pour la même image publique après le même geste.
+
+Trois témoins face à `generated` isolent l’effet. `compartments` active les bandes, `edged` la continuité du cadre, `stableframe` les deux. Les [tests géométriques](../../tests/unified/frames.test.mjs) emploient des dispositions rectangulaires, des changements de palette, huit orientations et trois échelles. Les 335 tests et les 35 essais de continuité passent. La déclaration de type a été complétée pour le nouveau paramètre.
