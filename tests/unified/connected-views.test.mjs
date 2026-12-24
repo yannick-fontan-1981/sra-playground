@@ -6,7 +6,7 @@ import { Review,refutationKey } from '../../src/gsa/review.ts';
 import { session } from '../../src/gsa/live.mjs';
 import { measureNativeObservation,publicFrameHash } from '../../src/logos-engine/v6-native-observer.ts';
 
-function chamber(size=1,palette=[2,7,4,10,8,12,9],extra=false){
+function chamber(size=1,palette=[2,7,4,10,8,12,9],extra=false,shift=0){
   const n=size+2,step=n+1;
   let revision=0;
   return async (x,y,side,flag=false)=>{
@@ -15,7 +15,7 @@ function chamber(size=1,palette=[2,7,4,10,8,12,9],extra=false){
     for(const [i,j]of (side?[[1,1],[2,1],[3,1],[2,2]]:[[0,3],[1,3],[3,3],[4,3]]))
       for(let r=0;r<n;r++)frame[step*j+r].fill(road,step*i,step*i+n);
     for(const i of [1,3]){
-      const a=step*i,b=step*2;
+      const a=step*i,b=step*(2+(side?shift:0));
       for(let r=0;r<n;r++)frame[b+r].fill(r===0?(side?inverse:first):road,a,a+n);
     }
     const paint=(i,j,c)=>{
@@ -204,4 +204,19 @@ test('a blocked approach remains ineligible even during a broader second search'
   assert.equal(m.successor(0,3,1,2,true),undefined);
   assert.equal(m.successor(0,2,1,3),undefined);
   assert.deepEqual(m.successor(0,2,1,3,true),{zone:1,rule:'role',at:1});
+});
+test('a move cancelled by the displacement of its endpoint is not a failed move or a reversal',async()=>{
+  const draw=chamber(2,undefined,false,1);
+  const m=atlas({...options,incremental:true,directional:true,stationary:true,translations:true});
+  const start=await draw(0,3,0),before=await draw(1,3,0),after=await draw(1,3,1);
+  feedback(m,start,before,4);
+  const beforeAt=m.current.position;
+  const q=feedback(m,before,after,1);
+  assert.equal(q.position,beforeAt);
+  assert.equal(q.departure,beforeAt-m.model.pitch*m.model.width);
+  assert.equal(q.offset,m.model.pitch*m.model.width);
+  assert(q.marked&&!q.stationary&&!q.reverse);
+  assert.equal(m.current.zone,1);
+  m.laws.update(session());
+  assert.equal(m.laws.successor(1,beforeAt,beforeAt+q.offset,2)?.at,q.departure);
 });

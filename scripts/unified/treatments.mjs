@@ -100,7 +100,7 @@ export function study(name){
       reference='reliable-discoveries';
       const policies=['passages','across','relativeexit','discoveries'];
       const teams=['localwalk','witnesswalk','inferredwalk','discoveries'];
-      const directions=['blindwalk','noreversal','noapproach','discoveries'];
+      const directions=['blindwalk','noreversal','nofacing','discoveries'];
       const extra=['matches','nolocality','noreciprocal'];
       const prefix=list=>list.map(p=>'reliable-'+p);
       const modes=prefix([...new Set([...extra,...policies,...teams,...directions])]);

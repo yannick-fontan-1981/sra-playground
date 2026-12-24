@@ -48,7 +48,7 @@ export function configuration(mode) {
     inferredwalk:{...layers,charts:{...exits,episodes:false}},
     blindwalk:{...layers,charts:{...exits,directional:false,stationary:false}},
     noreversal:{...layers,charts:{...exits,stationary:false}},
-    noapproach:{...layers,charts:{...exits,directional:false}},
+    nofacing:{...layers,charts:{...exits,directional:false}},
     nolocality:{...layers,charts:{...exits,local:false}},
     noreciprocal:{...layers,charts:{...exits,reverse:false}},
     across:{...layers,charts:{...directed,across:true}},

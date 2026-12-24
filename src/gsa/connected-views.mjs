@@ -259,15 +259,15 @@ export class ConnectedViews {
     }
     let departure=next.at;
     const adjacent=position+pitch*(dx+dy*width);
-    if((!still&&departure!==adjacent)||!this.rooms[from].cells.has(departure)){
-      // Consider transport only across different scenes and between
-      // two marked sites. Ambiguous origins are insufficient evidence.
+    if(this.options.translations&&from!==to&&next.cells.get(next.at)){
+      // An entry step and a transport can cancel exactly. Compare the
+      // marked origin under both hypotheses, even at zero net motion.
       const sites=[position,adjacent].filter(p=>label(from,this.rooms[from],p));
-      if(!this.options.translations||from===to||!next.cells.get(next.at)||sites.length!==1){
-        this.invalid=true;
-        return {lost:true};
-      }
-      departure=sites[0];
+      if(sites.length===1)departure=sites[0];
+    }
+    if((departure!==position&&departure!==adjacent)||!this.rooms[from].cells.has(departure)){
+      this.invalid=true;
+      return {lost:true};
     }
     const onSite=departure===position,offset=next.at-departure;
     const marked=!!label(from,this.rooms[from],departure);
@@ -280,10 +280,12 @@ export class ConnectedViews {
         object:vote?.first.zone??to,when:{direction:d},alternative:'unchanged scenery or another context'});
       k.justify(claim,to===(vote?.first.zone??to),{kind:'change-of-view',ref,source});
       if(this.options.translations&&from!==to){
-        const predicted=vote?.first.offset??offset;
+        const prior=vote&&vote.first.rule!=='unknown';
+        const predicted=prior?vote.first.offset??0:offset;
         const spatial=k.expect({scope:this.world.scope,subject:{from,site:departure},relation:'change-of-coordinates',
           object:predicted,when:{direction:d,to},alternative:'destination changes the landing point'});
-        k.justify(spatial,predicted===offset,{kind:'observed-displacement',ref,source});
+        const kind=prior?'tested-displacement':'observed-displacement';
+        k.justify(spatial,predicted===offset,{kind,ref,source});
       }
       this.records.push({from,to,position:departure,d,ref,claim});
       this.laws?.record(from,departure,d,to,onSite,ref,next.at);
