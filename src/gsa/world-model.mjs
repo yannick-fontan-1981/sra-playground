@@ -175,7 +175,8 @@ export class WorldModel {
       ...(this.memory?{analogy:this.memory.issue(b,trial)}:{}),
       tests:todo.slice(), ...(this.active?{actor:this.active}:{}) };
     if(this.invention)view.distinctions=this.invention.issue(view,this.observation,b.o.frame_hash,
-      this.options.refine==='graph'?this.graph:undefined);
+      this.options.refine==='relations'?undefined:this.graph,
+      this.options.refine==='intervention'?{frame:b.rows,left:this.left,command:trial.command,scope:this.scope}:undefined);
     return view;
   }
 

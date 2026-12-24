@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32g.** Priorité à la liaison entre invention, modèle et cohérences. Le tableau des 28 attentes et la comparaison historique aux fréquences sont disponibles. Les formulations numériques restent observatrices. Contrôles U59j, U59m3, U59t et U59w ajoutés.
+**Reprise U32h.** L'invention s'appuie sur les attentes contestées et la projection d'une action. Gain mesuré de six prévisions de changement sur 89 gestes couverts de U59j. La qualification dans le pilote doit encore confronter ses sorties aux observations du rejeu.
 
 ## Où s'arrête le programme initial
 
@@ -1682,3 +1682,32 @@ Sur la première disposition de construction, le pilote complet atteint 4/4, au 
 **U59t.** En [natif](evidence/U59t-native.json), les [138 séquences](evidence/U59t-native-runs.json.gz) sont exactement celles de U59r, soit 52 jeux, 386 niveaux et 14 458 [gestes rejoués](evidence/U59t-native-replay.json.gz) pour 4 494,243 s CPU. [Un journal de décision](evidence/U59t-learning.json) change sur ETAG. Les [reçus](evidence/U59t-learning-receipts.json.gz) conservent 382 réemplois de contacts et [49 contrats avant action](evidence/U59t-native-operations.json). La correction conduit à de nouveaux succès sur le banc externe et à aucun gain supplémentaire sur ce panel.
 
 **U59w.** Les [44 parties appariées](evidence/U59w-margins.json.gz) sur SWCH couvrent 3 877 gestes dont 2 986 [rejoués après dédoublonnage](evidence/U59w-margins-replay.json.gz) et 817,985 s CPU. Les [quatre bras](evidence/U59w-margins.json) sont dans l’ordre le témoin, le repère seul, l’accès seul et les deux. Les vues combinée, transposée, horaire, antihoraire et en symétrie antidiagonale donnent 0, 1, 0 et 6 niveaux. L'[interaction](evidence/U59w-margins-effects.json) est de +5 dans chacune. Les six autres vues donnent 1, 1, 6 et 6. La version complète retrouve le même chemin physique de 175 gestes dans les onze vues. Ces résultats dépendent tous d’un même univers.
+
+## U32h · Inventer une condition pour une attente du modèle
+
+**Point de départ.** La formulation comptable de U32g ne dépasse pas la majorité. Dans les six [parties de développement](../../scripts/unified/situated-study.mjs), sa variante enrichie par les schémas obtient 17 succès sur 30, contre 22 à la majorité. Ces six essais exploratoires ne servent pas de preuve de transfert. La nouvelle variante s’appuie sur la prévision de l’effet d’une intervention.
+
+**Chaîne de justification.** Pour un déplacement, le [modèle](../../src/gsa/world-model.mjs) doit déjà posséder une preuve de déplacement pour une commande dans la scène courante. Il [projette](../../src/gsa/intervention-relations.mjs) le contour du mobile suivi et compare les zones quittée et abordée, le terrain avoisinant et les bords. En présence de déplacements concurrents, il conserve leurs propriétés communes. Pour un contact, il utilise les propriétés de l’objet visé avant action. Aucune couleur précise, coordonnée, commande ou identité d’univers ne figure dans la règle apprise.
+
+La [procédure d’invention](../../src/gsa/coherence-invention.mjs) part d’une attente précise de l’arbre, d’une cohérence applicable, d’une explication concurrente et de deux retours opposés dans la même situation sémantique. Elle recherche une condition qui distingue les retours, l’inscrit comme question ouverte et la relie à la proposition qu’elle affine. Un exemple d’apprentissage ne la valide jamais. Un retour ultérieur incompatible la retire de l’usage. La suspension d’une prémisse empêche son utilisation. La projection, les mesures et la grammaire sont conçues par Codex. Le choix de la condition, son sens et son domaine d’application sont induits en partie. Cette distinction ne donne aucun droit de changer le geste.
+
+**Exemple et contre-exemple.** Sur SS10, aux gestes 79 et 101, la même attente C11 reçoit deux verdicts opposés. La proposition `claim/165` est affinée par l’hypothèse qu’un changement visible sera observé si le terrain abordé ne se distingue pas du voisinage. Les neuf essais suivants sont corrects, dont trois où la majorité se trompe. Sur DC22, les gestes 2 et 4 conduisent à la même condition. Elle échoue au geste 5. La condition de remplacement échoue au geste 6. Aucune de ces observations ne prouve la nature physique d’un obstacle.
+
+**Essai séquentiel.** Les [images publiques](../../scripts/unified/world-replay.mjs) sont reconstituées par le vérificateur sur les 14 252 gestes du pilote U59j, dans le repère signé de chaque observation. L’évaluateur ne communique à l’apprenant que l’état avant geste et les preuves déjà acquises. Les verdicts sont livrés après chaque prédiction. Le pilote reste celui du journal. On ne peut en déduire aucun gain de niveau. Les six jeux inspectés au développement sont séparés des 132 autres, déjà connus du projet. La fréquence de référence est celle des verdicts précédents de la proposition locale, avec le signe positif en cas d’égalité.
+
+| [Rejeu des hypothèses](evidence/U59j-interventions.json) | Conditions proposées | Réussites du modèle | Majorité sur les mêmes cas | Gestes concernés | Mieux / moins bien |
+|---|---:|---:|---:|---:|---:|
+| Développement, 6 jeux | 16 | 35/36 | 24/36 | 14 | 5 / 0 |
+| Reste du panel, 132 jeux | 61 | 215/237 | 205/237 | 79 | 10 / 6 |
+| Ensemble | 77 | 250/273 | 229/273 | 93 | 15 / 6 |
+
+Les 77 conditions proviennent de 62 attentes dans 17 jeux. La correction gagne sur SS01, SS10, SS15 et SS22 et perd sur DC22 et SS17. En revenant à la majorité lors des abstentions, le total passe de 18 633 à 18 654 prévisions exactes sur 20 240. Le gain de 21 demeure en excluant les retours sur le même couple image et commande. Les trois témoins qui pivotent le contexte sans déplacer le vecteur appris donnent des écarts de −1, +9 et +4. Ces témoins peuvent aussi apprendre des relations corrélées au terrain ou réagir à un contact. Aucune prédiction transférée à une autre scène n’a été mesurée.
+
+**Contrôle du double compte.** C11 et C15 vérifient toutes deux le changement visible sans crédit. C24 compare l’effet à un précédent, d’où une dépendance possible. En gardant uniquement le premier événement une fois par geste, avec accord des hypothèses disponibles et référence C11 puis C15, le modèle réussit 82 fois sur 89 contre 76 à la majorité. Il gagne sur 12 gestes, perd sur six et fait jeu égal sur 71. Les 132 autres jeux apportent 71/78 contre 68/78. Un des témoins tournés gagne aussi trois prévisions sur cette partie du panel. Le bénéfice propre du sens de projection reste donc à établir hors développement. Avec repli sur la majorité, on passe de 7 581 à 7 587 sur 7 768 événements. La couverture des cas évalués est très limitée. Une autre prédiction, sans verdict, ne participe à aucun de ces scores.
+
+Reproduction avec Node 24 et les ressources du banc. Le répertoire temporaire est un cache d’images publiques propre à ce témoin. Aucun nouvel accès au moteur du jeu n’est accordé au pilote.
+
+```sh
+node --max-old-space-size=3584 scripts/unified/world-replay.mjs ../u-lab/ground-tape U59j
+node --max-old-space-size=3584 scripts/unified/situated-study.mjs U59j ../u-lab/ground-tape historical
+```

@@ -4,6 +4,7 @@
 // values, coordinates, commands, game identities or scene numbers.
 import { grammar,testConcept } from './concept-invention.mjs';
 import { scenes } from './world-families.mjs';
+import { intervention,priorLaws } from './intervention-relations.mjs';
 import patterns from '../sic/coherence-patterns.json' with { type:'json' };
 
 const meanings=new Map(patterns.map(p=>[p.id,{
@@ -100,14 +101,17 @@ export class CoherenceInvention{
       const signed=knowledge.beliefs.byClaim;
       const proofs=(signed.get(id)??[]).filter(p=>p.source.novel&&active(knowledge,p.id));
       if(!proofs.length||(signed.get(opposed(id))??[]).some(p=>active(knowledge,p.id)))continue;
-      this.contexts.set(JSON.stringify(subject),{id,parent:when.from,...object,training:when.training,
+      this.contexts.set(JSON.stringify(subject),{id,parent:when.from,...object,training:when.training,links:when.links,
         seen:new Set(),certificates:proofs.map(p=>p.id),retired:false});
     }
   }
-  issue(view,source,publicShape,graph){
+  issue(view,source,publicShape,graph,stimulus){
     if(this.pending||!source||!publicShape||this.seen.has(source))throw Error('Unexpected concept trial');
     this.seen.add(source);
-    const facts=measureRelations(view,graph);
+    const prior=stimulus?priorLaws(this.k,stimulus.scope,stimulus.command):[];
+    const probe=stimulus?intervention(view,{...stimulus,laws:prior}):undefined;
+    const facts=probe?.features??measureRelations(view,graph);
+    const causes=probe?.links??[];
     const tests=[],items=new Map();
     for(const program of view.investigation?.programs??[]){
       const g=grounding(this.k,program),{coherence}=g.schema;
@@ -118,6 +122,7 @@ export class CoherenceInvention{
       const item={...g};
       items.set(coherence,item);
       if(!candidate||candidate.retired||candidate.training.some(p=>!active(this.k,p)))continue;
+      if(candidate.links?.some(p=>!active(this.k,p)))continue;
       if(candidate.parent!==g.claim&&!candidate.certificates.some(t=>active(this.k,t)))continue;
       const truth=testConcept(candidate.rule,facts);
       if(truth===null)continue;
@@ -129,14 +134,14 @@ export class CoherenceInvention{
       item.forecast=forecast;
       attach(this.k,graph,candidate.id,g.claim);
     }
-    this.pending={source,publicShape,facts,items};
-    return {facts,tests};
+    this.pending={source,publicShape,facts,items,causes};
+    return {facts,tests,...(probe?{causes}:{})};
   }
   settle(values,ref){
     const {k,pending:p}=this;
     if(!p||!ref||ref===p.source)throw Error('Unexpected concept feedback');
     this.pending=undefined;
-    const {source,publicShape,facts,items}=p;
+    const {source,publicShape,facts,items,causes}=p;
     if(items.size!==Object.keys(values??{}).length)throw Error('Missing or extra observation');
     const created=[],assessed=[],gaps=[];
     for(const [coherence,g]of items){
@@ -146,12 +151,13 @@ export class CoherenceInvention{
       if(value===null){gaps.push({coherence,claim});continue}
       if(typeof value!=='boolean')throw Error('Invalid verdict');
       const proof=proofFor(k,claim,coherence,value,source,ref);
-      const current={source,ref,proof,value,publicShape,facts};
+      const current={source,ref,proof,value,publicShape,facts,causes};
       if(candidate){
         const matched=forecast.expected===value;
         const checked=k.justify(candidate.id,matched,
           {kind:'prospective-distinction',coherence,ref,before:source,application:claim,novel:forecast.novel},
-          [candidate.parent,opposed(candidate.parent),value?claim:opposed(claim)]);
+          [candidate.parent,opposed(candidate.parent),value?claim:opposed(claim),
+            ...causes.map(t=>t.claim),...(candidate.links??[]).map(w=>k.beliefs.proofs.get(w).claim)]);
         assessed.push({concept:candidate.id,matched,proof:checked});
         if(!matched){
           candidate.retired=true;
@@ -164,27 +170,31 @@ export class CoherenceInvention{
       state.last=value;
       state.rows.push(current);
       if(state.candidate&&!state.candidate.retired){
-        if(state.candidate.training.every(p=>active(k,p)))continue;
+        if(state.candidate.training.every(p=>active(k,p))&&
+          (state.candidate.links??[]).every(p=>active(k,p)))continue;
         state.candidate=undefined;
       }
       // Distinct evidence is required within one exact claim. A prior
       // from a related scene cannot supply either side of the conflict.
-      const examples=state.rows.filter(t=>active(k,t.proof));
+      if(!Object.keys(facts).length)continue;
+      const examples=state.rows.filter(t=>Object.keys(t.facts).length&&active(k,t.proof)&&
+        t.causes.every(p=>active(k,p.proof)));
       const yes=examples.find(t=>t.value),no=examples.find(t=>!t.value);
       if(!yes||!no||state.veto.size>=4)continue;
       if(examples.some(t=>t.value!==value&&JSON.stringify(t.facts)===JSON.stringify(facts)))continue;
       const proposed=distinction(examples,state.veto);
       if(!proposed)continue;
       const training=examples.map(t=>t.proof);
+      const links=[...new Set(examples.flatMap(t=>t.causes.map(r=>r.proof)))];
       const id=k.expect({scope:'universe',subject:schema,relation:'refines-indicator',
-        object:proposed,when:{from:claim,training,contrast:[yes.proof,no.proof]},alternative:g.alternative});
+        object:proposed,when:{from:claim,training,...(links.length?{links}:{}),contrast:[yes.proof,no.proof]},alternative:g.alternative});
       state.veto.add(JSON.stringify(proposed));
-      const record={id,parent:claim,...proposed,training,
+      const record={id,parent:claim,...proposed,training,links,
         seen:new Set(examples.map(t=>t.publicShape)),retired:false,certificates:[]};
       state.candidate=record;
       this.contexts.set(key,record);
       created.push({id,claim,schema,...proposed,positiveWitness:evidence(yes),negativeWitness:evidence(no),
-        alternative:g.alternative,training:record.training.slice()});
+        alternative:g.alternative,training:record.training.slice(),...(links.length?{links}:{})});
     }
     return {created,assessed,gaps};
   }
