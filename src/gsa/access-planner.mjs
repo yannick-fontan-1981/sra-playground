@@ -160,6 +160,54 @@ function observeEffect(before,after){
   return [...differences].filter(([,count])=>count>1);
 }
 
+// The solid region may have one local exception that would suffice
+// to connect two components. Only that exception's distinctive features
+// suggest an indirect intervention on the obstructing material.
+function indirectProbe(m,walk,bans,options,causes){
+  const offers=[];
+  for(const [site,t]of m.cells){
+    if(!t.bands||site===m.current||site===m.end)continue;
+    const inks=[...t.counts.keys()].filter(k=>!walk.has(k));
+    const signal=inks.map(group).filter(k=>causes.includes(k));
+    if(!signal.length||signal.length===inks.length)continue;
+    const open=new Map(m.cells);
+    open.set(site,{plain:true,ink:walk.values().next().value});
+    const path=search({...m,cells:open},walk,bans);
+    if(!path||!crosses(m,path,[site]))continue;
+    for(const emblem of inks.filter(v=>!causes.includes(group(v)))){
+      const candidates=options.filter(q=>q.pos!==site&&m.cells.get(q.pos).counts.has(emblem));
+      if(candidates.length!==1)continue;
+      const [choice]=candidates;
+      offers.push({...choice,signal,indirect:{site,emblem,path,signal}});
+    }
+  }
+  if(!offers.length||new Set(offers.map(t=>t.pos)).size!==1)return;
+  return offers[0];
+}
+
+// A failed contact is evidence about a specific state. A different
+// intervention that removed the expected material while leaving a
+// visible obstruction makes revisiting that contact informative. Reject
+// withdrawn evidence and repeated trials under the same conditions.
+function revisit(m,walk,bans,options,quiet,altered,remaining,knowledge,left,cells){
+  if(!altered)return;
+  const offers=[];
+  for(const proposal of options){
+    const prior=quiet.get(proposal.pos);
+    if(!prior||!prior.enabled||prior.enabled!==altered.ref)continue;
+    if(cells.get(proposal.pos)?.counts.get(prior.ink)!==prior.count)continue;
+    if(!knowledge.explain(prior.claim).contradicting.proofs.some(p=>p.valid&&p.source.ref===prior.ref))continue;
+    const approach=proposal.approach;
+    const at=approach.slice(0,-1).reduce((p,d)=>move(p,d,m),m.current);
+    const rest=search({...m,current:at},walk,bans);
+    if(!rest||approach.length+rest.length>left)continue;
+    const context={negative:prior.ref,claim:prior.claim,intervention:altered.ref,control:altered.control,
+      removed:prior.signal,remaining,rest};
+    offers.push({...proposal,signal:remaining.map(group),context});
+  }
+  return offers.sort((a,b)=>a.approach.length+a.context.rest.length-b.approach.length-b.context.rest.length)[0];
+}
+
 export class AccessPlanner {
   constructor(world){
     this.world=world;
@@ -179,6 +227,8 @@ export class AccessPlanner {
     this.analogy=undefined;this.rejected=new Set();
     this.consequences=new Map();
     this.contacts=new Map();
+    this.quiet=new Map();
+    this.altered=undefined;
     if(this.options.reserve)this.gauge=new Gauge(this.world);
   }
   propose(b,run,reference){
@@ -270,7 +320,8 @@ export class AccessPlanner {
       }
       for(const [pos,t]of cells){
         if(pos===current||pos===end||t.plain||openings.includes(pos)||state.inset&&t.inset||t.bands)continue;
-        if(this.pressed.has(pos)&&(!remaining.length||this.contacts.get(pos)===t.mark))continue;
+        const retry=this.options.retest&&remaining.length&&this.quiet.get(pos)?.enabled;
+        if(!retry&&this.pressed.has(pos)&&(!remaining.length||this.contacts.get(pos)===t.mark))continue;
         const approach=search(geometry,walk,this.blocked,pos);
         if(!approach?.length||approach.length>=b.left)continue;
         if(gaps.length&&crosses(geometry,approach,gates))continue;
@@ -288,13 +339,24 @@ export class AccessPlanner {
         const reduction=this.options.abduction?Math.max(0,...explanation.map(xs=>
           xs.filter(x=>mentioned.includes(x)).length/xs.length)):0;
         const price=approach.length+Math.min(...routes.map(r=>r.path.length));
-        options.push({pos,signal,after,ready,reduction,price,approach});
+        if(retry&&this.contacts.get(pos)===t.mark){
+          // An unchanged control is considered only in the conditional
+          // experiment below, never as a fresh direct match.
+          options.push({pos,signal:[],after:[],ready:false,reduction:0,price,approach,held:true});
+        }else options.push({pos,signal,after,ready,reduction,price,approach});
       }
       options.sort((x,y)=>Number(y.ready)-Number(x.ready)||y.reduction-x.reduction||
         x.price-y.price||x.approach.length-y.approach.length);
-      choice=options[0];
+      choice=options.find(q=>!q.held);
       if(remaining.length&&choice&&!choice.signal.length)choice=undefined;
-      if(this.options.fields&&choice&&gaps.length){
+      if(this.options.indirect&&!remaining.length&&choice&&!choice.signal.length){
+        choice=indirectProbe(geometry,walk,this.blocked,options,causes)??choice;
+      }
+      if(this.options.retest&&remaining.length&&!choice){
+        choice=revisit(geometry,walk,this.blocked,options,this.quiet,this.altered,
+          remaining,this.world.knowledge,b.left,cells);
+      }
+      if(this.options.fields&&choice&&!choice.context&&gaps.length){
         const paths=new Map(options.map(t=>[t.pos,t.approach]));
         const survey=inferUnseen(state,walk,this.pressed,gaps,remaining,paths);
         if(survey){
@@ -362,6 +424,7 @@ export class AccessPlanner {
       ...(supply?{supply}:{}),...(this.analogy?{aligned:this.analogy.estimate}:{}),
       ...(this.contour?{openings:[...this.openings],remaining}:{}),
       ...(choice?.recall?{recall:choice.recall}:{}),
+      ...(choice?.context?{context:choice.context}:{}),...(choice?.indirect?{indirect:choice.indirect}:{}),
       ...(choice?.survey?{survey:choice.survey}:{}),...(walls?{walls}:{})};
     this.pending={state,inference,direction,adjacent,choice};
     const test=after=>{
@@ -426,7 +489,8 @@ export class AccessPlanner {
       }
       for(const signal of choice.signal){
         const id=k.expect({scope,subject:'at/'+choice.pos,relation:'affects-material',object:signal,
-          when:{origin:state.current,direction},alternative:'local appearance only or a different remote effect'});
+          when:{origin:state.current,direction,...(choice.context?{after:choice.context.intervention}:{}),
+            ...(choice.indirect?{feature:choice.indirect.emblem,site:choice.indirect.site}:{})},alternative:'local appearance only or a different remote effect'});
         const matched=choice.recall?widespread(state,next,choice.recall.field):
           choice.survey?!!discovery:effects.some(([v])=>group(v)===signal);
         k.justify(id,matched,{kind:'response-outside-contact',ref,source});
@@ -449,6 +513,26 @@ export class AccessPlanner {
           this.blocked.clear();
         }
         return {contact:choice.pos,effects,claims,...gauge,recalled,origin:choice.recall.id};
+      }
+      if(this.options.retest){
+        this.quiet.delete(choice.pos);
+        if(effects.length){
+          this.altered={control:choice.pos,ref};
+          for(const prior of this.quiet.values()){
+            if(effects.some(([v])=>group(v)===prior.signal))prior.enabled=ref;
+          }
+        }else if(!discovery&&!choice.context&&!choice.survey&&next.current===state.current){
+          const negative=claims.find(t=>!t.matched);
+          if(negative){
+            const signal=k.meaning(negative.id).object;
+            const emblem=state.cells.get(choice.pos).counts;
+            const ink=choice.indirect?.emblem??[...emblem.keys()].find(v=>group(v)===signal);
+            // Preserve an identifying attribute as well as the location.
+            // The surrounding ground may change during the intervention.
+            if(ink!==undefined)this.quiet.set(choice.pos,{ref,claim:negative.id,
+              signal,ink,count:emblem.get(ink)});
+          }
+        }
       }
       if(effects.length||discovery){
         this.proofs.push(ref);this.follow=true;this.blocked.clear();

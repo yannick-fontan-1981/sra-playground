@@ -107,3 +107,86 @@ test('No evidence is attributed to an unplayed intervention or an ambiguous acto
   for(let i=0;i<5;i++)a.rows[i].splice(0,5,...a.rows[20+i].slice(10,15));
   assert.equal(p.propose(a,session(),shape),undefined);
 });
+
+function reverseContacts({retest=true,indirect=true}={}){
+  const {board,shape,cell}=divider(5,[11,12,2,9,4,0,8]);
+  const p=create({...regime,retest,indirect});
+  let x=2,y=4,phase=0,b=board(x,y),steps=0;
+  const last=()=>p.propose(b,session(),shape);
+  const replace=()=>{
+    const site=cell(1,4),width=b.rows[0].length;
+    b.rows[Math.floor(site/width)][site%width+1]=6;
+  };
+  const step=({react=false}={})=>{
+    const vote=last();
+    const q=implication(vote);
+    const cmd=+vote.command.action_ref.slice(6);
+    if(q.contact){
+      if(react)phase++;
+    }else{
+      x+=[0,0,0,-1,1][cmd];y+=[0,-1,1,0,0][cmd];
+    }
+    assert(++steps<15);
+    const a=board(x,y,phase);
+    const ok=vote.test(a);
+    const result=p.observe({before:b,after:a,trial:{action:vote.command}});
+    b=a;
+    return {q,result,ok,ref:a.o.observation_ref};
+  };
+  const first=step();
+  assert(first.q.contact);
+  assert.equal(first.q.selected,cell(1,4));
+  assert.equal(first.result.claims[0].matched,false);
+  return {cell,first,p,last,step,replace};
+}
+
+test('a failed intervention has state-specific scope, with a testable new expectation',()=>{
+  const {cell,first,p,last,step}=reverseContacts();
+  const prior=first.result.claims[0].id;
+  const second=implication(last());
+  assert.equal(second.selected,cell(3,5));
+  assert.equal(second.indirect.site,cell(4,3));
+  assert.equal(second.indirect.emblem,9);
+  assert(!second.context);
+  const next=step();
+  assert(next.ok);
+  const change=step({react:true});
+  assert(change.q.contact&&change.ok);
+  assert.equal(change.result.claims[0].matched,true);
+  const candidate=implication(last());
+  assert.equal(candidate.selected,first.q.selected);
+  assert.equal(candidate.context.negative,first.ref);
+  assert.equal(candidate.context.claim,prior);
+  assert.equal(candidate.context.intervention,change.ref);
+  assert.equal(candidate.context.control,change.q.selected);
+  let touch;
+  do touch=step({react:true});while(!touch.q.contact);
+  assert(touch.ok);
+  const revised=touch.result.claims[0].id;
+  assert.notEqual(prior,revised);
+  assert.equal(p.world.knowledge.status(prior).state,'refuted');
+  assert.equal(p.world.knowledge.status(revised).state,'supported');
+  assert.equal(p.world.knowledge.meaning(revised).when.after,change.ref);
+  assert(implication(last()).complete);
+});
+
+test('a retry requires active contrary evidence and an intervention changing the relevant material',()=>{
+  for(const test of ['withdraw','disable','unchanged','still-closed','different-emblem']){
+    const {first,p,last,step,replace}=reverseContacts({retest:test!=='disable'});
+    step();
+    step({react:test!=='unchanged'});
+    if(test==='different-emblem')replace();
+    if(test==='withdraw'){
+      const x=p.world.knowledge.explain(first.result.claims[0].id);
+      p.world.knowledge.contest(x.contradicting.proofs[0].proof);
+    }
+    if(test==='still-closed'){
+      let touch;
+      do touch=step();while(!touch.q.contact);
+      assert.equal(touch.ok,false);
+      assert(touch.q.context);
+    }
+    const q=last();
+    assert(!q||!implication(q).context);
+  }
+});

@@ -2,7 +2,28 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59w.** Deux panels U59w et 44 contrôles d’accès lancés sur b81963aa3. Qualification U59i sur l’échelle terminée. Conserver le numéro de révision propre à chaque expérience.
+**Reprise U59x.** Bilan initial U59j séparé des extensions. Dernier panel natif qualifié U59r. U59u et U59w en cours de contrôle. Relier explicitement l’invention à la modélisation et aux cohérences attendues.
+
+## Où s'arrête le programme initial
+
+**U00 à U59** forment les soixante lots demandés. Les lettres sont des identifiants d’expériences et de corrections ajoutés par Codex. **U59j est le point de bilan de la première réalisation**. Des essais de robustesse sur cette version se sont poursuivis en parallèle des extensions. Les quinze séquences ont chacune une réalisation, un essai ou un audit. Certaines n’ont donné qu’une démonstration circonscrite. Ce bilan ne vaut donc ni certification d'intelligence générale, ni preuve d'autonomie de conception.
+
+| Question du programme initial | Réalisation vérifiée | Limite à conserver |
+|---|---|---|
+| [U00–03](evidence/U00-03.json) et [U04–07](evidence/U04-07.json) | Audit des contrats et modules, comparaison des architectures, répétition des essais historiques | Un contrat recensé peut partager le code d’un autre |
+| [U08–11](evidence/U11-native.json), [U12–15](evidence/U12-15.json) et [U16–19](evidence/U19-comparison.json) | Repère partagé, apprentissage par observation, arbitre. PORT transformé donne 1, 1, 3 puis 6 niveaux | Le premier contrôle natif reste à 40 jeux et 300 niveaux |
+| [U20–23](evidence/U23-world.json) et [U24–27](evidence/U26-study.json) | Preuves révisables et enquêtes sur les 28 attentes. 41 jeux et 306 niveaux à U27 | Les détours de curiosité seuls ne gagnent aucun niveau en U26 |
+| [U28–31](evidence/U31-choices.json) et [U32–35](evidence/U35-controls.json) | Séparation des familles, comparaison des analogies, découverte et combinaison de relations. 42 jeux et 314 niveaux | Un transfert de description ne garantit pas un transfert utile |
+| [U36–39](evidence/U39-controls.json) et [U40–43](evidence/U43-controls.json) | Prérequis, prévisions et plans composés. 44 jeux et 335 niveaux | Les simulations sont bornées et peuvent omettre un mécanisme |
+| [U44–47](evidence/U47-review.json) et [U48–51](evidence/U48-teachers.json) | Diagnostic en ligne, réparation, indications de SIC, de l’humain et de Codex converties en conjectures. 45 jeux et 346 niveaux | Certaines indications restent sans consommateur. La programmation des principes est assistée |
+| [U52–55](evidence/U55-controls.json) | Révision de méthodes de classement. 46 jeux et 351 niveaux à U55, puis 50 et 375 à U55k | La grammaire des révisions est fournie. Les tâches supervisées restent distinctes du panel |
+| [U56–59](evidence/U59j-history.csv) | Qualification, réapprentissage et contrôles des fuites, retraits et régressions | Le panel ARC est connu pendant le développement. Les nouvelles tâches synthétiques sont comptées à part |
+
+**Point de bilan U59j.** Les [138 parties natives](evidence/U59j-native.json) donnent 51 fins, 380 niveaux sur 931 et [14 252 gestes vérifiés](evidence/U59j-native-replay.json.gz). Les cibles étaient de 50 et 350. Aucun recul de niveau face à AN753. En [rotation et recoloration](evidence/U59j-combined.json), 21 fins sur les 22 suivies, au-dessus de la cible de 20. Les [retraits croisés](evidence/U59j-controls-effects.json) rendent deux fonctions conjointement nécessaires pour dix des onze fins supplémentaires en natif, au-dessus de la cible de cinq. Ces effets dépendent du budget et du reste du pilote. Sur 443 contrats, [56 sont observés](evidence/U59j-native-operations.json), dont 46 avant la décision et dix seulement après. Les 28 cohérences sont un registre distinct.
+
+**Extensions proposées par Codex.** Les essais U59k à U59x explorent les limites observées, notamment la réaction en chaîne, la liaison entre vues, les états masqués, les charges limitées, les repères et la portée d'un contre-exemple. À [U59r](evidence/U59r-native.json), le gain vérifié atteint 52 fins et 386 niveaux. Une réussite isolée de développement n'est intégrée au total qu'après contrôle de la campagne complète. Les résultats expérimentaux ci-dessous sont datés par version. Les décisions de reprise historiques décrivent l’état au moment de leur rédaction.
+
+**Consigne supplémentaire de Yannick sur l'invention.** Toute invention revendiquée au titre de cette exigence doit pouvoir remonter à une relation du modèle et à une cohérence attendue. Elle doit décrire le manque ou la contradiction, la distinction proposée et un moyen de la réfuter. Les mécanismes antérieurs restent évalués selon ce qu'ils font réellement. Une proposition de Codex intégrée au programme reste une intervention de conception, même quand l’exécution est autonome.
 
 ## Relancer le pilote
 
@@ -1565,3 +1586,26 @@ Le diagnostic des 138 premières images de U28 trouve un seul déclenchement sup
 La [campagne complète](evidence/U59i-scale.json) applique à chaque nouvelle image de la vue combinée l’une de trois dilatations alternées, différentes selon l'axe, dont deux d'un facteur non entier. Le [banc de mesure](../../scripts/unified/resample.mjs) compare au rejeu l'image agrandie, le point choisi et l'image revenue. Les dimensions usuelles sont estimées sur les autres familles. Sur la version 89d9d464e de la politique U59j, les [138 parties](evidence/U59i-scale.json.gz) conservent les 138 suites de décisions, les 138 histoires publiques après conversion et les 138 trajets physiques. Les 14 378 images incluent les ouvertures. Bilan de 14 240 gestes dont 4 951 pointages, 5 524,942 s CPU, 51 fins et 381 niveaux. Aucun gain ni aucune perte face à U59j en vue combinée.
 
 Cette invariance s'applique aux agrandissements sans perte par voisin le plus proche. La répétition des lignes laisse récupérer une grille connue. Ni sous-échantillonnage destructif, ni interpolation, ni invention d’une grille inconnue n’ont été démontrés. Les recueils U59j et U59i ne doivent pas être additionnés.
+
+### U59t · Effet des deux corrections en dehors du panel
+
+Les [384 parties](evidence/U59t-outside.json.gz) correspondent à 24 dispositions inédites, quatre lois par disposition et quatre politiques. Les [contrôles](evidence/U59t-outside.json) vérifient 5 438 comparaisons de décisions avant divergence observable. L’agent part sans banque de parties. Le déplacement du point d'entrée et la recherche d'une autre direction sont retirés séparément et ensemble.
+
+| Loi | Témoin | Translation | Autre direction | Les deux |
+|---|---:|---:|---:|---:|
+| Alignée | 24 | 24 | 24 | 24 |
+| Latérale | 18 | 18 | 24 | 24 |
+| Avec décalage | 0 | 24 | 0 | 24 |
+| Deux changements | 0 | 19 | 0 | 24 |
+| Ensemble | 42 | 85 | 48 | 96 |
+| Gestes | 4 455 | 2 989 | 4 225 | 2 556 |
+
+Les [effets](evidence/U59t-outside-effects.json) donnent une interaction de +5 tâches, cinq réussites qui nécessitent les deux corrections et aucune perte. Parmi les 42 réussites communes, 1 107 gestes deviennent 1 073. Sur les 96 cas, dix trajets seulement atteignent le minimum exact avec les deux corrections. Le coût pilote passe de 1 279,229 à 1 022,748 s CPU. Ce résultat porte sur une famille de navigation définie à l’avance. Il n'ajoute aucune victoire au total ARC.
+
+### U59x · La portée d’un échec sous des conditions nouvelles
+
+**Proposition de conception.** Une commande sans effet peut devenir utile si une autre intervention a modifié la condition qu’elle devait satisfaire. Le [planificateur](../../src/gsa/access-planner.mjs) conserve la réfutation d'origine. Il ne l'efface pas à la première réussite. La nouvelle conjecture mentionne l'intervention intermédiaire et la partie résiduelle à modifier. Il faut retrouver l'emblème, une preuve négative toujours active et une possibilité de poursuivre dans le budget. Un second raisonnement propose de sonder un signe indirect lorsqu'un détail d'un obstacle suffirait à ouvrir un passage et qu'un seul candidat atteignable partage ce détail.
+
+Sur la première disposition de construction, le pilote complet atteint 4/4, au lieu de 3/4. Un essai négatif au geste 12, le changement d’obstacle au geste 18 et le nouvel essai réussi au geste 24 conduisent au but au geste 36. Les [contre-exemples](../../tests/unified/access-planner.test.mjs) éprouvent le retrait de la preuve, le maintien des conditions, le remplacement de l'emblème et un second échec. Le dernier contrôle d'identité est postérieur à ce premier essai.
+
+**Nouvelle mesure fixée.** Le [protocole](../../scripts/unified/condition-assay.mjs) tire au premier commit qui le contient 24 nouvelles dispositions en excluant les six du développement et les 24 de U59v. Les quatre lois et quatre retraits croisés donnent 384 parties. Le contrôle reconstruit l’antériorité des réfutations, le changement intervenu, l’attribution du nouvel essai et le budget. La nouvelle règle a été proposée par Codex. Elle ne constitue pas une invention autonome de l’agent.
