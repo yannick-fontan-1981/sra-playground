@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U47.** Étudier les précédents SIC séparément des résultats GSA. Intégrer des suggestions falsifiables et les retirer une par une.
+**Reprise U49.** Mettre à l’épreuve les conjectures de complétude, de séparation et de résultat commun sur des topologies variables.
 
 ## Critères
 
@@ -589,3 +589,19 @@ Le [panel natif](evidence/U47-native.json) de `d7c26cc89` donne **44/138 et 340/
 Les [douze contrôles](evidence/U47-controls.json) partent du premier écran. Le même résultat apparaît en vue native et après transformation combinée. Sans les deux mécanismes, le pilote gagne un niveau. Avec la correction du sol seule il en gagne trois. Le transport seul en gagne un. Ensemble ils en gagnent six. L’interaction vaut +3 niveaux et 0 jeu. Elle est conditionnelle à l’accès aux situations suivantes. L’invalidation seule plafonne à un niveau. Supprimer le déplacement des supports pendant l’acheminement ramène le score à cinq. Les dix contacts annoncés dans chaque vue correspondent à dix preuves avec le même support, la même case, le même matériau et les deux références attendues. Vérifier avec `node scripts/unified/carriage.mjs --replay`.
 
 La [reconstruction des diagnostics](evidence/U47-review.json) concorde avec les symptômes enregistrés en ligne sur les 138 jeux. 89 des 94 blocages et 15 des 340 niveaux franchis présentent une alerte d’épuisement. Un tel signal justifie l’examen d’une limite du modèle et ne suffit pas à désigner la correction. Les 94 jeux restants motivent le passage à des principes provenant d’autres expériences.
+
+## U48–U49 · Apprendre d’une indication sans lui donner autorité
+
+**U48.** [Comparaison historique](evidence/U48-teachers.json) reconstruite par `node scripts/unified/teachers.mjs` depuis les archives Git de la base commune. L’analyse vérifie les plafonds de gestes, la chronologie des niveaux et le rapprochement entre nombres d’actions, d’autorisations et d’acquisitions. Elle ne réexécute pas les anciennes versions de SIC. Aucune commande des archives ne quitte le script. Les contextes temporels, les programmes et les dates diffèrent. Les écarts SIC–GSA ne constituent donc pas des ablations.
+
+| Univers | SIC avant | SIC après | GSA U43 | Indication à éprouver |
+|---|---:|---:|---:|---|
+| CWSE | 2 | 6 | 0 | Vérifier le changement de rôle sur la scène où il s’est produit. |
+| UPST | 0 | 6 | 1 | Distinguer une rencontre permise d’une condition suffisante. |
+| SPOR | 1 | 3 | 0 | Une commande éloignée d’un réservoir peut le vider. Distinguer déplacement et diminution. |
+| TRCP | 3 | 6 | 0 | Une connexion peut changer plusieurs sources à la fois. Une autre compétence peut en fournir la preuve. |
+| ETAG | 3 | 3 | 0 | Tester la réciprocité d’un passage. La réutilisation du fait change une décision sans améliorer ici le score. |
+
+**U49.** Le [protocole de distillation](../../src/gsa/lessons.mjs) accepte des constellations de prédicats, une conséquence attendue et ses réfutations possibles. Le vocabulaire et les champs sont bornés. Les observations humaines sur l’ambiguïté du contrôle et la complétude inspirent deux conjectures. Les autres proviennent de la lecture des expériences SIC et de propositions de composition du LLM. La traduction dans ce langage est explicite et reste un travail de conception. Aucun dialogue, service ni professeur ne tourne pendant l’évaluation.
+
+La déclaration ouvre une question dans le même graphe que les autres compétences. Une indication n’y ajoute aucune preuve. La prédiction doit précéder son retour. Une réponse absente ou ambiguë conserve le doute, une contradiction suspend l’emploi et le changement de scène n’apporte qu’un éventuel crédit officiel. Les [tests](../../tests/unified/lessons.test.mjs) couvrent le refus de consignes opérationnelles, le retrait sélectif d’un apport, les contradictions, la restauration et la séparation des contextes. Les huit indications enregistrées n’ont pas toutes un consommateur dans le pilote. La première application cherchera à relier des objets sans modifier les groupes voisins.
