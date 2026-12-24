@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59r.** Les contrôles de navigation ETAG sont rejoués en deux vues. Mesurer les autres jeux sur les campagnes U59r et U59t et vérifier le transfert aux cartes inédites.
+**Reprise U59j.** La vue combinée et le miroir de U59j sont terminés. Continuer les autres transformations, la vérification des 96 contrôles et les comparaisons avec les candidats de navigation.
 
 ## Relancer le pilote
 
@@ -1430,3 +1430,15 @@ Le [contrôle complet](evidence/U59r-discoveries.json) emploie la [révision 6f1
 Les [deux vues](evidence/U59r-discoveries-effects.json) donnent les mêmes niveaux. Le premier croisement établit une fin qui requiert cette coopération, comptée une seule fois. Au deuxième, la mémoire exacte aide en l’absence de l’inférence. Le plafond à six limite l’addition des gains. Le résultat ne démontre aucun préjudice de cette mémoire. Le troisième isole le besoin des conditions directionnelles. Retirer la réciprocité fait passer le résultat de six à quatre, retirer la portée locale des réfutations ne coûte plus de niveau avec cette version.
 
 Pour la partie native complète, 47 appels D02, 94 C05, 73 K01, 24 mentions d’analogie dans les décisions dont quatre à l’occasion d’un passage. Les suites prévues avant action et vérifiées position par position ont les longueurs 5, 33, 27, 38, 41 et 66. Le retour de crédit tient lieu d’observation de la dernière arrivée. Ces nombres sont contrôlés par [passage-audit](../../scripts/unified/passage-audit.mjs) qui vérifie aussi que les exemples d’analogie précèdent les propositions. Les deux bras avec ou sans mémoire exacte atteignent le même score final. La fréquence d’appel de D02 ne suffit donc pas à lui attribuer ce succès.
+
+### U59j · Rotation avec changement de palette, puis miroir
+
+| Vue sur les 138 jeux | Fins | Niveaux | Gestes rejoués | Secondes CPU | Trajets identiques au natif |
+|---|---:|---:|---:|---:|---:|
+| [Native](evidence/U59j-native.json) | 51 | 380 | [14 252](evidence/U59j-native-replay.json.gz) | 5 456,338 | 138 |
+| [Combinée](evidence/U59j-combined.json) | 51 | 381 | [14 240](evidence/U59j-combined-replay.json.gz) | 5 556,444 | 59 |
+| [Miroir](evidence/U59j-mirror.json) | 50 | 378 | [14 345](evidence/U59j-mirror-replay.json.gz) | 5 774,729 | 74 |
+
+Les [décisions en vue combinée](evidence/U59j-combined-runs.json.gz) coûtent 50 gestes de moins que U58g dans cette même vue, à score inchangé sur chaque jeu. Les commandes physiques de 27 parties changent. Face à U59j natif, les gains d’un niveau sur TU93, TRIA, DICO et SPOR compensent trois pertes d’un niveau sur AR25, SWCH et EVAS. En [miroir](evidence/U59j-mirror-runs.json.gz), SB26 perd un niveau, SS09 deux, PRSM en gagne un.
+
+Dans chacune des deux transformations les 22 jeux historiques donnent **21 fins et 146 niveaux sur 149**. HDL3 reste à 5 sur 8. Les dix jeux de composition font **10 sur 10 et 62 sur 62**. La généralisation aux transformations d’un même jeu et la généralisation à d’autres mécanismes sont mesurées séparément.
