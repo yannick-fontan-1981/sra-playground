@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48j.** 50 études et 205 variantes contrôlées. Poursuivre les descriptions restantes et conserver les réfutations de lois trop fortes, y compris celles qui proviennent d’une erreur d’interprétation de l’expérience.
+**Reprise U48k.** 56 descriptions examinées. Priorité à l’exécution de la modélisation issue des cinquante premières études, puis compléter les autres sources.
 
 ## Où s'arrête le programme initial
 
@@ -2076,3 +2076,13 @@ Le cumul comprend 194 décisions couvrant 330 niveaux dans les périmètres étu
 **Révision des propositions.** Sur [SC25](distillation/cases/SC25.json) un premier geste sans effet visible stabilisé reste nécessaire dans le plan essayé. Le remplacer par une autre direction ou répéter le premier point fonctionne. Une phase d’amorçage jusque-là omise explique ces résultats. Le parcours court adapté au sens de la scène gagne en treize gestes. Sur [SP80](distillation/cases/SP80.json), la troisième prédiction visait par erreur un geste de barre au lieu du coude. Le retrait de ce geste fonctionne, le retrait de deux ne fonctionne plus. L’essai corrigé sur le coude échoue bien. Après une libération décalée, réparer sur place est moins coûteux que l’annuler puis régler. Sur [SU15](distillation/cases/SU15.json), la nécessité supposée de l’avant-dernier geste est réfutée deux fois. Répéter le point précédent ou ne rien faire réussit. L’ajout d’un délai distant échoue.
 
 **Programme appris et programme exécuté.** Le raccourci de [SB26](distillation/cases/SB26.json) proposé dans le texte gagne en dix-neuf gestes au lieu de vingt-trois à condition de recalculer la place de la ressource après suppression d’un échange fautif. Deux Undo réparent aussi cette erreur. [TN36](distillation/cases/TN36.json) sépare un lancement qui produit une reprise et un essai de danger dispensable une fois connu. Au dernier [TR87](distillation/cases/TR87.json), la première reconstruction a échoué à cause de la confusion entre ordre des numéros et cycle d’édition. Une fois le cycle corrigé, le dictionnaire du témoin gagne en 24 commandes au lieu de 89 et une autre factorisation gagne en 23. Ce sont deux réalisations vérifiées du même exemple. La généralité de leurs traductions reste une autre question.
+
+## U48k · Préparation, mémoire et état restauré
+
+Six descriptions supplémentaires couvrent 42 niveaux. Les essais modifient les commandes publiques en repartant de la première scène. Une démonstration qui perd sur un niveau antérieur ne peut plus servir silencieusement de préfixe. Le vérificateur exige à la place une variante explicite qui franchit ce niveau.
+
+Sur [TU93](distillation/cases/TU93.json), la route latérale du deuxième niveau gagne en dix commandes. Après la charge fatale de la quatrième commande, Undo puis la bifurcation gagnent en douze gestes au total. Reset et le parcours corrigé en coûtent quinze. [MEMO](distillation/cases/MEMO.json) distingue le contexte de rappel restauré du futur qui suivra ce retour. Une erreur, un recul interne puis le rejeu de l’ancienne suite échouent. Undo ou Reset avec reprise de l’amorce permettent de gagner.
+
+Sur [LOGI](distillation/cases/LOGI.json), protéger la valeur présente d’une égalité bloque la solution. Les deux ordres de bascule gagnent en traversant un désaccord. Une chute de l’indicateur ne suffit donc pas à justifier une annulation. [CONN](distillation/cases/CONN.json) dissocie la création d’une menace évitable et une parade indispensable au plan. Sur [WA30](distillation/cases/WA30.json), substituer un déplacement à une attente au moment de l’interception a réfuté ma prévision. Le tour consommé ne garantit pas la conservation de la pose.
+
+Sur [MIND](distillation/cases/MIND.json), le dernier niveau accepte directement une réponse déjà fournie en six clics. La variante qui justifie cette réponse en introduisant deux essais discriminants gagne en vingt-quatre clics. Seule cette dernière étudie comment réduire les hypothèses. La découverte autonome des règles reste une évaluation distincte.

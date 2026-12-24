@@ -1,0 +1,195 @@
+{
+  "code": "TU93",
+  "view": "Un mobile et une sortie occupent un réseau de points reliés. Des adversaires ont une orientation. Des immobilités, des superpositions et des déplacements retardés demandent de distinguer un garde, un patrouilleur et un poursuivant.",
+  "hidden": "Je garde le graphe des points et des passages sous les occupants, l’approche relative, la phase de chaque patrouille, les corps encore présents et un historique court de la route susceptible d’être suivi.",
+  "plan": "Simuler le mouvement, le contact puis les réactions. Lors d’une charge conserver le dernier embranchement sûr et le côté d’approche réfuté, comparer Undo et Reset pour reprendre par une autre arête. Retirer seulement les menaces qui condamnent une continuation et préparer les croisements.",
+  "transfer": "Dans une circulation à voies partagées, un véhicule peut réagir à une approche de face, suivre une ronde ou emprunter la trace du précédent. Une boucle peut avoir la même sortie géométrique tout en déplaçant trois types d’obstacle différemment.",
+  "limit": "Un résultat après une charge ne généralise pas l’effet de toutes les récupérations. Le fragment manuel du deuxième niveau s’arrête à l’échec. Le trajet de contrôle qui le prolonge doit être reconstruit depuis le récit et vérifié.",
+  "reviews": [
+    {
+      "passages": "31-40,52-58,103-108,124-140,146-152,T2",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C05",
+        "C13",
+        "C17",
+        "C21"
+      ],
+      "evidence": "L’approche frontale atteint un voisin du garde, puis entraîne une défaite. La description repart du dernier embranchement, passe dessous et remonte vers le garde.",
+      "proposal": "La dangerosité porte sur une arête d’approche et sur la réaction qu’elle déclenche. Conserver le contre-exemple après la reprise permet de réutiliser tout le préfixe sûr.",
+      "rival": "L’occupant est un mur infranchissable depuis toute direction ou la même route deviendra sûre si on la répète après effacement.",
+      "test": "Rejouer l’entrée frontale, reprendre soit par Undo soit par Reset, puis utiliser l’approche latérale. Contrôler le niveau conservé et le coût de retour à la bifurcation.",
+      "status": "retain",
+      "assessment": "Le récit fournit le contournement après défaite. Il ne donne pas licence pour appeler une action absente de la liste publique pendant la marche.",
+      "principle": "Après un échec localisé, mémoriser l’approche et la réaction, revenir à la dernière décision pertinente puis modifier la cause de l’échec au lieu de répéter le même préfixe fautif."
+    },
+    {
+      "passages": "168-182,190-196,217-222",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "phase",
+      "coherences": [
+        "C04",
+        "C12",
+        "C23"
+      ],
+      "evidence": "Un premier aller-retour règle la phase avant un croisement et un autre en prépare un second. Plusieurs patrouilles peuvent se superposer ou rencontrer un poste d’approche requis.",
+      "proposal": "Mesurer la sécurité avant et après les réactions à une entrée. Préserver plusieurs pistes sous la même occupation et rechercher une fenêtre commune.",
+      "rival": "Toute case actuellement libre est sûre et deux adversaires confondus par le rendu constituent une seule piste nouvelle.",
+      "test": "Enlever un délai sans modifier la position du contrôlé, puis relever le prochain conflit. Comparer les réapparitions aux trajectoires individuelles attendues.",
+      "status": "retain",
+      "assessment": "Les délais ont des consommateurs distincts. Les périodes calculées sur les parcours décrits demeurent relatives aux obstacles et rebonds observés.",
+      "principle": "Lors d’une traversée partagée, évaluer la sécurité de chaque transition et de ses réactions. Préserver les phases concurrentes sous occultation."
+    },
+    {
+      "passages": "240-246,260-277,282-300",
+      "levels": [
+        7,
+        8,
+        9
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C09",
+        "C11",
+        "C12",
+        "C21"
+      ],
+      "evidence": "Un poursuivant s’éveille et quitte un couloir. Le dernier trajet tourne pour décaler des patrouilles puis emprunte une boucle qui distingue poursuite de trace et chemin direct.",
+      "proposal": "Conserver la trace récente comme état causal du poursuivant et s’en servir pour attirer l’obstacle hors du passage. Le délai doit aussi convenir aux rondes indépendantes.",
+      "rival": "Un poursuivant ne dépend que de la position courante du mobile et prend immédiatement le plus court chemin disponible.",
+      "test": "Remplacer la petite boucle par le pas direct qui atteint le même point et supprimer séparément la première boucle temporelle. Observer les conflits et la route du suiveur.",
+      "status": "narrow",
+      "assessment": "Les détours prévus ont deux fonctions. Leur omission teste le plan commun sans isoler à elle seule une politique unique du poursuivant.",
+      "principle": "Pour distinguer suivi de trace et poursuite directe, comparer deux chemins qui rejoignent le même point et séparer l’effet de leur histoire de celui du temps écoulé."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          4,
+          7,
+          4
+        ]
+      ],
+      "predict": false,
+      "why": "L’entrée frontale isolée devrait provoquer la charge du témoin interrompu.",
+      "control": [
+        1,
+        4,
+        4,
+        2,
+        4,
+        4,
+        1,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          4,
+          0,
+          4,
+          "undo"
+        ]
+      ],
+      "predict": true,
+      "why": "Après la charge, annuler le dernier geste public devrait restaurer le point où l’on choisit le détour.",
+      "control": [
+        1,
+        4,
+        4,
+        2,
+        4,
+        4,
+        1,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          1,
+          0,
+          1,
+          4,
+          4,
+          4,
+          "reset"
+        ]
+      ],
+      "predict": true,
+      "why": "Après la charge le redémarrage public du niveau devrait permettre le détour sans refaire le niveau gagné.",
+      "control": [
+        1,
+        4,
+        4,
+        2,
+        4,
+        4,
+        1,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          3,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "La première attente en mouvement devrait éviter le premier croisement hostile."
+    },
+    {
+      "review": 3,
+      "level": 9,
+      "edits": [
+        [
+          6,
+          6
+        ]
+      ],
+      "predict": false,
+      "why": "La boucle de six tours devrait décaler le croisement, malgré le retour au même nœud."
+    },
+    {
+      "review": 3,
+      "level": 9,
+      "edits": [
+        [
+          19,
+          3,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Le déplacement direct remplace le détour de droite mais devrait changer le suivi et la sécurité."
+    }
+  ],
+  "trialInference": "Le témoin historique meurt au quatrième geste du deuxième niveau. Le détour latéral gagne en dix gestes. L’essai fatal suivi de son annulation reprend au bon embranchement et gagne en douze, un redémarrage suivi de la voie corrigée en quinze. Les raccourcis de phase et la modification du passé suivi finissent tous trois en défaite. L’ordre de réaction exact ne se déduit pas du seul résultat."
+}

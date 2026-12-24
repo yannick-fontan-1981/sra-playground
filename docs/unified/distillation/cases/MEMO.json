@@ -1,0 +1,167 @@
+{
+  "code": "MEMO",
+  "view": "Des figures parfois fragmentées occupent un anneau. Je sépare la marque de démonstration, la morphologie, le compteur acquis et le solde de tentatives.",
+  "hidden": "La question courante dépend de la scène précédente avec son choix exclu après l’amorçage. Un recul réactive un autre antécédent tandis que le coût et la connaissance de l’échec subsistent.",
+  "plan": "Mémoriser toutes les formes avant de cliquer, chercher l’unique correspondance admise, archiver le contexte en cas de recul puis recalculer après chaque nouvelle scène.",
+  "transfer": "Dans une maintenance en plusieurs écrans on peut demander de retrouver la pièce observée mais non traitée lors de la visite précédente, même si le dessin change d’échelle.",
+  "limit": "Une silhouette identique peut cacher deux fonctions. Si deux occurrences sont équivalentes sous les invariances apprises, la preuve perceptive ne les départage plus.",
+  "reviews": [
+    {
+      "passages": "26-38,166-172,193-199",
+      "levels": [
+        1,
+        2
+      ],
+      "law": "residual",
+      "coherences": [
+        "C13",
+        "C24",
+        "C27"
+      ],
+      "evidence": "Après le singleton et sa réapparition, les exemples pointent un non-choisi. La désignation disparaît alors que le choix reste déterminable.",
+      "proposal": "Construire la référence en retirant l’élément traité de la dernière collection seulement, avec une phase d’amorçage explicite.",
+      "rival": "Répéter le dernier choix ou préférer toute forme déjà rencontrée dans l’historique.",
+      "test": "Sur la même succession guidée comparer le résidu immédiat, le dernier choix et le cumul, puis essayer sans marquage.",
+      "status": "retain",
+      "assessment": "Les exemples au-delà du premier rappel séparent la règle de l’amorce. Le transfert à quatre figures impose de retenir plusieurs alternatives.",
+      "principle": "Apprendre sur les démonstrations quelle partie d’un ensemble reste pertinente après sa consommation et quand la référence change."
+    },
+    {
+      "passages": "77-86,220-226,247-253,274-280,301-309,370-385",
+      "levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C15",
+        "C20"
+      ],
+      "evidence": "Une palette uniforme, des rotations et des changements d’échelle laissent des rappels réussis. La description relève aussi des silhouettes indiscernables.",
+      "proposal": "Comparer des masques avec leurs trous et fragments, admettre les symétries successivement rendues nécessaires puis compter les correspondances restantes.",
+      "rival": "Une simple boîte colorée suffit et toute différence de taille indique une nouvelle figure.",
+      "test": "Isoler une paire dont les dimensions coïncident mais dont un trou diffère puis comparer après réduction en blocs uniformes et après rotation.",
+      "status": "narrow",
+      "assessment": "Les témoins gardent un candidat unique. Les collisions possibles interdisent d’inverser systématiquement une signature en identité.",
+      "principle": "La normalisation facilite la comparaison tant qu’elle préserve les différences utiles et signale les classes qui contiennent plusieurs candidats."
+    },
+    {
+      "passages": "329-352,354-357",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "budget",
+      "coherences": [
+        "C10",
+        "C17",
+        "C18",
+        "C24"
+      ],
+      "evidence": "Un mauvais choix recule la progression et rétablit l’ancienne question sans rendre le clic. La scène suivante peut différer quand on rejoue.",
+      "proposal": "Scinder le retour en restauration de scène, de référence, de ressource et de futur probable. Prévoir le prix de regagner le terrain perdu.",
+      "rival": "Une scène restaurée autorise à répéter sans vérification l’ancien suffixe.",
+      "test": "Provoquer un faux rappel, rejouer depuis le cran restauré, comparer à une annulation explicite puis à une réinitialisation du niveau.",
+      "status": "retain",
+      "assessment": "Le budget perd à la fois l’erreur et l’avance à refaire. Reprendre la mémoire locale, conserver l’apprentissage global et reconnaître de nouveau la suite.",
+      "principle": "Après un recul, restaurer la question liée à la scène et recalculer le futur tant que la reproductibilité de la transition n’est pas établie."
+    }
+  ],
+  "probes": [
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            32,
+            13
+          ],
+          [
+            33,
+            29
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Après le recul et une nouvelle amorce, les coordonnées du futur ne sont plus garanties."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            32,
+            13
+          ],
+          "undo"
+        ]
+      ],
+      "predict": true,
+      "why": "Annuler l’erreur explicitement devrait restituer la décision initiale sans devoir régénérer ses successeurs."
+    },
+    {
+      "review": 3,
+      "level": 4,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            32,
+            13
+          ],
+          "reset",
+          [
+            33,
+            29
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Un redémarrage complet suivi de l’amorce peut restituer la série."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            19,
+            19
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une légère variation de contact dans la même figure devrait conserver sa reconnaissance."
+    },
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            33,
+            30
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Reprendre la coordonnée du singleton au lieu de relocaliser la réapparition ne devrait pas suffire."
+    }
+  ],
+  "trialInference": "Cliquer à l’ancienne place du singleton échoue alors que la petite variation dans le glyphe agrandi gagne. Après une erreur au deuxième choix du quatrième niveau, rejouer depuis le cran précédent ne suffit pas. L’annulation explicite gagne en douze gestes et le redémarrage avec reprise de l’amorce en treize. Le retour local et la reproduction de la suite sont des questions distinctes."
+}

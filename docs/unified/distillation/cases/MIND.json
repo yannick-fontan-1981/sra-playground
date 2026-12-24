@@ -1,0 +1,196 @@
+{
+  "code": "MIND",
+  "view": "Je distingue les valeurs encore sélectionnables, les places de la proposition active, la commande de soumission et l’historique partiellement visible des évaluations.",
+  "hidden": "La suite cherchée est latente. Une sélection peut déplacer les autres commandes. Une évaluation alloue des occurrences à des rangs en donnant priorité aux positions exactes.",
+  "plan": "Inférer le protocole de saisie, simuler chaque retour sur les suites admissibles, choisir un essai qui partage le doute puis vérifier chaque nouveau retour avant de conclure.",
+  "transfer": "Un diagnostic compare la configuration inconnue d’une machine à des paquets de réglages. Un indicateur partiel peut consommer l’unique correspondance disponible pour deux pièces semblables.",
+  "limit": "Si le retour est agrégé ou bruité, l’ordre d’allocation et l’élimination exacte des hypothèses ne sont plus justifiés.",
+  "reviews": [
+    {
+      "passages": "61-70,189-193,206-210,244-248",
+      "levels": [
+        1,
+        2,
+        4
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C06",
+        "C21",
+        "C28"
+      ],
+      "evidence": "La validation prématurée échoue. Une option peut rester malgré le remplissage et, plus tard, toutes restent sur place.",
+      "proposal": "Séparer taille du message, stock réutilisable ou non et effet de compaction de la palette. Relire la valeur derrière une coordonnée après chaque ajout.",
+      "rival": "Le dernier choix disponible déclenche automatiquement la vérification et une coordonnée désigne toujours la même valeur.",
+      "test": "Soumettre à vide ou en cours de saisie, puis constater si une proposition complète passe alors qu’il reste une option.",
+      "status": "retain",
+      "assessment": "La distinction est utile dès que choix offerts et rangs diffèrent. Une absence de mouvement de palette invite à vérifier la réutilisation.",
+      "principle": "Identifier la condition de clôture sur le produit en cours et suivre les ressources après chaque consommation."
+    },
+    {
+      "passages": "140-171,225-229,244-250,263-267",
+      "levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C04",
+        "C06",
+        "C13",
+        "C23"
+      ],
+      "evidence": "Une occurrence en excès peut être refusée quand une autre du même type est exacte. Plusieurs lignes de contraintes restent utiles après disparition.",
+      "proposal": "Réserver les appariements exacts puis allouer les exemplaires restants. Conserver les hypothèses dont chaque réponse simulée reproduit le vecteur entier.",
+      "rival": "Une occurrence refusée bannit sa valeur à tous les rangs et la dernière ligne remplace les précédentes.",
+      "test": "Insérer un doublon sur un rang incertain en conservant un exemplaire exact, comparer les deux appréciations et les compatibilités antérieures.",
+      "status": "retain",
+      "assessment": "La trace complémentaire sépare absence de valeur et épuisement de quantité. La priorité d’allocation doit être acquise pour chaque protocole.",
+      "principle": "Interpréter un rejet relativement aux unités déjà attribuées et propager conjointement les contraintes de quantité et de position."
+    },
+    {
+      "passages": "286-296",
+      "levels": [
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C11",
+        "C13",
+        "C14"
+      ],
+      "evidence": "Après une première réponse cinquante-deux explications restent possibles. La trace termine immédiatement mais deux interrogations supplémentaires motivent une identification unique.",
+      "proposal": "Prédire les familles de réponses pour chaque sonde et minimiser le nombre de candidats restant dans la plus grande branche non résolue.",
+      "rival": "Gagner en deux essais montre que le premier retour force la réponse.",
+      "test": "Conserver le premier essai et introduire la sonde discriminante puis celle sur l’exemplaire excédentaire avant la conclusion. Supprimer aussi l’enquête avec la conclusion déjà connue.",
+      "status": "retain",
+      "assessment": "Le succès d’un raccourci préinformé ne mesure pas une découverte. La borne de recherche dépend du domaine résiduel et de la loi de réponse.",
+      "principle": "Séparer la qualité d’une déduction du hasard d’un essai compatible en mesurant le doute qui survivrait aux autres réponses possibles."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 2,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            54,
+            54
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une validation partielle laisse le préfixe disponible pour la saisie."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          13,
+          1,
+          [
+            16,
+            54
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Substituer un doublon à l’exemplaire attendu conserve la longueur mais viole les quantités."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          7,
+          0,
+          [
+            16,
+            54
+          ],
+          [
+            4,
+            54
+          ],
+          [
+            28,
+            54
+          ],
+          [
+            34,
+            54
+          ],
+          [
+            28,
+            54
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            34,
+            54
+          ],
+          [
+            4,
+            54
+          ],
+          [
+            4,
+            54
+          ],
+          [
+            16,
+            54
+          ],
+          [
+            28,
+            54
+          ],
+          [
+            54,
+            54
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Les deux interrogations informatives doivent laisser assez de budget pour conclure."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          6
+        ]
+      ],
+      "predict": true,
+      "why": "Si la réponse est fournie à l’avance, le jeu peut l’accepter dès le premier essai."
+    },
+    {
+      "review": 2,
+      "level": 6,
+      "edits": [
+        [
+          9,
+          1,
+          [
+            4,
+            54
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Un exemplaire de plus de la valeur déjà exacte doit laisser la proposition incomplètement confirmée."
+    }
+  ],
+  "trialInference": "La soumission prématurée n’interrompt pas la saisie. Les deux doublons incorrects échouent. La piste informative proposée dans la source gagne en vingt-quatre gestes, la réponse directement fournie gagne en six. Ce dernier essai mesure seulement sa recevabilité. Il ne justifie aucune déduction de cette réponse sur la première observation."
+}

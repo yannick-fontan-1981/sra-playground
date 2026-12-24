@@ -1,0 +1,163 @@
+{
+  "code": "LOGI",
+  "view": "Les cadres sélectionnables, les fils et les composants conservent une géométrie alors que certaines valeurs changent. Je distingue un motif de composant de son témoin central.",
+  "hidden": "Je propose un réseau de fonctions locales partiellement connues. Deux entrées dessinées peuvent lire la même source et une source peut alimenter plusieurs obligations.",
+  "plan": "Partir de la conjonction des sorties, remonter les alternatives locales, unifier les valeurs partagées puis simuler les bascules avant de choisir une expérience.",
+  "transfer": "Dans une procédure d’admission, deux autorisations peuvent dépendre du même document et une préparation encore invisible sur le bilan devenir indispensable au dernier contrôle.",
+  "limit": "Un câble apparent peut n’être qu’un croisement. Des entrées toujours égales ne renseignent pas sur la table de vérité en cas de désaccord.",
+  "reviews": [
+    {
+      "passages": "57-66,88-98,132-138,160-166,274-280,299-299",
+      "levels": [
+        1,
+        2,
+        6
+      ],
+      "law": "joint",
+      "coherences": [
+        "C07",
+        "C13",
+        "C23",
+        "C24"
+      ],
+      "evidence": "Deux voyants allumés ne donnent aucun crédit. Un composant reçoit deux copies de la même source, d’autres partagent des entrées.",
+      "proposal": "Représenter les ports par des occurrences reliées à des variables communes. Limiter la table d’effets aux combinaisons que les commandes permettent de produire.",
+      "rival": "Le nombre de ports mesure le nombre de choix indépendants à essayer.",
+      "test": "Modifier une entrée partagée deux fois, vérifier les consommateurs puis essayer de produire un désaccord sur deux ports présumés indépendants.",
+      "status": "narrow",
+      "assessment": "La duplication borne les tests accessibles. Deux relations dont les effets sont égaux sur cette restriction restent concurrentes hors de ce domaine.",
+      "principle": "Unifier les variables qui ont la même cause avant de compter les combinaisons et expliciter les expériences irréalisables."
+    },
+    {
+      "passages": "186-192,213-220,233-239",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C07",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Deux réglages successifs laissent la dernière sortie et même les composants intermédiaires éteints. Le troisième ferme la cascade.",
+      "proposal": "Conserver les réglages visibles dans un état latent de préparation par consommateur. Les évaluer au terme de leur composition.",
+      "rival": "Tout geste qui ne fait progresser aucune sortie peut être supprimé.",
+      "test": "Supprimer le premier réglage, puis permuter les deux préparations à ensemble constant.",
+      "status": "retain",
+      "assessment": "La conjonction explique la valeur différée. Une intervention isolée ne mesure pas toute la contribution conditionnelle.",
+      "principle": "Éprouver une préparation silencieuse en la soustrayant d’une combinaison productive puis en testant séparément sa contrainte d’ordre."
+    },
+    {
+      "passages": "243-260,274-297",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C13",
+        "C15",
+        "C27"
+      ],
+      "evidence": "La parité et l’unicité ne se distinguent pas sur une seule entrée active. Une égalité vraie au départ doit être interrompue puis restaurée avec deux valeurs différentes de l’initial.",
+      "proposal": "Remonter plusieurs réalisations d’un prédicat et les confronter à ses autres consommateurs. Distinguer maintenir une propriété finale et conserver sa réalisation présente.",
+      "rival": "Figer toute condition satisfaite au départ et minimiser le nombre de voyants éteints à chaque pas.",
+      "test": "Rétablir l’égalité en revenant à son ancienne valeur puis comparer à sa restauration en changeant la seconde entrée. Inverser l’ordre des deux changements.",
+      "status": "retain",
+      "assessment": "Le retour à la réalisation antérieure néglige une autre obligation. Le critère de progression instantanée peut interdire le passage nécessaire.",
+      "principle": "Quand une relation doit être satisfaite au terme du plan, chercher une nouvelle réalisation compatible avec les autres buts même si la relation devient provisoirement fausse."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          0,
+          [
+            49,
+            50
+          ],
+          [
+            49,
+            50
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Deux bascules supplémentaires devraient restituer tous les consommateurs de la source."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer la préparation silencieuse empêche la conjonction finale."
+    },
+    {
+      "review": 2,
+      "level": 4,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            23,
+            51
+          ],
+          [
+            40,
+            51
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Permuter les deux préparations conserve les valeurs communes."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          2,
+          1,
+          [
+            40,
+            50
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Revenir à l’égalité initiale laisse deux prérequis manquants."
+    },
+    {
+      "review": 3,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            31,
+            50
+          ],
+          [
+            40,
+            50
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Inverser la transition entre les deux égalités préserve la seconde réalisation."
+    }
+  ],
+  "trialInference": "Les bascules par paire sont réversibles sur le parcours testé. Une préparation silencieuse supprimée fait perdre, l’inversion des deux préparations gagne. Les deux ordres de rupture puis de restauration de l’égalité gagnent si l’on réalise la nouvelle paire, revenir à l’ancienne ne suffit pas. Il serait erroné d’annuler automatiquement le premier geste qui éteint un voyant."
+}

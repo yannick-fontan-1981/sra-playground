@@ -41,7 +41,7 @@ function loadTape(code) {
   assert.equal(hash(raw),games[code].traceSHA256,code);
   return JSON.parse(raw);
 }
-async function trial(code,tape,level,edits,control){
+async function trial(code,tape,level,edits,control,repairs){
   const e=dispatcher(seeds.get(code));
   try{
     let b=await e.send({type:'load',code,level:1});
@@ -53,8 +53,12 @@ async function trial(code,tape,level,edits,control){
       const t=tape[l-1];
       const target=l===level;
       reason=undefined;
-      const custom=target&&control!==undefined;
-      const seq=custom?control:t.steps.map(command);
+      // An archive can end at a failed attempt. Reach its next level only
+      // through a declared, independently credited replacement from this dossier.
+      const override=target?control:!t.won?repairs.get(l):undefined;
+      const custom=override!==undefined;
+      const seq=custom?override:t.steps.map(command);
+      const initial=path.length;
       const moves=target&&edits?variant(seq,edits):seq;
       const start=target&&edits?edits[0][0]:Infinity;
       if(target){before=path.length;observed=moves.length}
@@ -83,7 +87,7 @@ async function trial(code,tape,level,edits,control){
       }
       if(!target||!edits){
         assert.equal(b.levelsCompleted,l,code+' teacher has no credit at level '+l);
-        if(!custom)assert.equal(frames.length-1, tape.slice(0,l).reduce((n,s)=>n+s.steps.length,0));
+        if(!custom)assert.equal(path.length-initial,t.steps.length);
       }
     }
     return {count:path.length-before,planned:observed,changed,prior:before,
@@ -102,15 +106,16 @@ for(const c of codes){
   if(!probes?.length&&!selection)continue;
   assert(probes?.length,c);
   const tape=loadTape(c),refs=new Map();
-  const rows=[];
+  const rows=[],repairs=new Map();
+  for(const p of probes)if(p.control&&!tape[p.level-1].won&&!repairs.has(p.level))repairs.set(p.level,p.control);
   for(const [i,p] of probes.entries()){
     const {review,level,edits,predict,why,control}=p;
     assert(reviews[review-1]?.levels.includes(level),c+' review '+review);
     assert(typeof predict==='boolean'&&why.length>20);
     assert(edits.length);
     const key=digest([level,control]);
-    if(!refs.has(key))refs.set(key,await trial(c,tape,level,undefined,control));
-    const base=refs.get(key),other=await trial(c,tape,level,edits,control);
+    if(!refs.has(key))refs.set(key,await trial(c,tape,level,undefined,control,repairs));
+    const base=refs.get(key),other=await trial(c,tape,level,edits,control,repairs);
     const prefix=base.prior+edits[0][0]-1;
     assert.deepEqual(base.frames.slice(0,prefix+1),other.frames.slice(0,prefix+1));
     assert.deepEqual(base.path.slice(0,prefix),other.path.slice(0,prefix));

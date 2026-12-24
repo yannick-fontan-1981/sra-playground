@@ -1,0 +1,162 @@
+{
+  "code": "WA30",
+  "view": "Je distingue la face du porteur, le bord qui suggère une prise, le noyau de la charge, les emplacements et les déplacements sans commande directe.",
+  "hidden": "Chaque charge a un détenteur éventuel, un décalage et un secteur accessible. Un autre mobile a sa propre politique qui peut renforcer ou défaire une livraison.",
+  "plan": "Simuler la pose du couple, une dépose intermédiaire, la prochaine prise possible et les tours des autres mobiles jusqu’à une livraison encore vraie au décompte.",
+  "transfer": "Un atelier peut passer une pièce à travers un guichet que les deux opérateurs ne peuvent franchir. Une machine de retour peut la renvoyer avant clôture.",
+  "limit": "Un éclat sans co-déplacement ne suffit pas pour conclure à une prise. Un emplacement libre ne prouve pas un manque de charge.",
+  "reviews": [
+    {
+      "passages": "36-45,116-133,223-229",
+      "levels": [
+        1,
+        5
+      ],
+      "law": "attachment",
+      "coherences": [
+        "C06",
+        "C13",
+        "C21",
+        "C23"
+      ],
+      "evidence": "La face change à vide même devant la caisse. La prise fixe ensuite la distance et le goulet oblige à changer le côté de transport.",
+      "proposal": "Introduire une pose composée qui se forme à l’engagement et se défait au dépôt. Une commande bloquée peut en préparer l’orientation.",
+      "rival": "Le contact suffit à pousser une caisse et seule la position du mobile importe.",
+      "test": "Garder le contact, supprimer le tour de face puis essayer la même prise et un déplacement latéral. Répéter le tour dans un second essai.",
+      "status": "retain",
+      "assessment": "La translation latérale et la reprise sur un autre flanc justifient de mémoriser séparément orientation, engagement et encombrement.",
+      "principle": "Planifier les transformations d’un assemblage en conservant les décalages obligatoires et les opérations qui les libèrent."
+    },
+    {
+      "passages": "141-147,169-175,195-199,341-348",
+      "levels": [
+        2,
+        3,
+        4,
+        9
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C05",
+        "C07",
+        "C19",
+        "C21"
+      ],
+      "evidence": "Un porteur livre à notre place. La bande striée accepte le colis mais sépare les porteurs et une couronne dessert des secteurs distincts.",
+      "proposal": "Construire deux graphes d’accès par rôle, puis chercher une position de dépôt qui appartient aussi aux prises du receveur.",
+      "rival": "Un seul graphe suffit et la bande sépare définitivement les deux côtés.",
+      "test": "Décaler une libération d’un tour pour soustraire le colis au relais et suivre séparément la charge et le réceptionnaire.",
+      "status": "retain",
+      "assessment": "L’objet traverse une limite du porteur. La délégation dépend aussi de l’accès futur du receveur, pas du seul dépôt.",
+      "principle": "Quand les acteurs ont des domaines disjoints, rechercher une interface où le produit de l’un devient une ressource manipulable par l’autre."
+    },
+    {
+      "passages": "141-147,341-348",
+      "levels": [
+        2,
+        9
+      ],
+      "law": "credit",
+      "coherences": [
+        "C02",
+        "C06",
+        "C14"
+      ],
+      "evidence": "Le témoin termine malgré des places vacantes, notamment avec cinq charges pour six places.",
+      "proposal": "Faire varier le quantificateur du but entre couvrir toutes les charges, couvrir les cibles et atteindre un seuil.",
+      "rival": "Chaque cellule de réception doit contenir une charge.",
+      "test": "Comparer le premier instant de crédit au nombre de colis restants et aux places encore libres sur deux dispositions inégales.",
+      "status": "narrow",
+      "assessment": "Le remplissage intégral est exclu dans ces exemples. Un seuil qui coïncide avec le dernier colis n’est pas séparé de l’épuisement de la source.",
+      "principle": "Tester de quel ensemble la complétude est exigée sur une situation où les cardinalités diffèrent."
+    },
+    {
+      "passages": "256-262,282-298,311-317,341-348",
+      "levels": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "law": "phase",
+      "coherences": [
+        "C10",
+        "C12",
+        "C21",
+        "C25"
+      ],
+      "evidence": "Un porteur reprend un colis déjà livré. Un premier geste dans le corridor le laisse s’avancer, le suivant trouve sa position frontale.",
+      "proposal": "Distinguer la cause de l’avancement du temps et celle de l’interception. Réévaluer les acquis après le tour des autres acteurs.",
+      "rival": "Le premier geste accumule une force et le deuxième achève une neutralisation en deux coups.",
+      "test": "Supprimer un des deux gestes, puis remplacer le premier par une autre commande qui laisse la pose intacte le temps de l’approche.",
+      "status": "retain",
+      "assessment": "La relation frontale réapparaît aussi dans les secteurs indépendants. La portée de l’attente dépend de la vitesse et de la pose conservée.",
+      "principle": "Prédire le rendez-vous avec un processus autonome et protéger les acquis qu’il peut encore annuler avant le contrôle final."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          11,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans le pivot devant la caisse la prise se fait dans une direction libre."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          11,
+          0,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Le pivot face à l’obstacle est idempotent avant la prise."
+    },
+    {
+      "review": 2,
+      "level": 3,
+      "edits": [
+        [
+          9,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le dépôt une colonne avant le relais devrait casser le passage de main."
+    },
+    {
+      "review": 4,
+      "level": 7,
+      "edits": [
+        [
+          10,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Un seul geste a lieu trop tôt pour intercepter le porteur."
+    },
+    {
+      "review": 4,
+      "level": 7,
+      "edits": [
+        [
+          10,
+          1,
+          4
+        ]
+      ],
+      "predict": true,
+      "why": "Si le dernier déplacement est bloqué et garde la face, il doit aussi laisser le porteur avancer."
+    }
+  ],
+  "trialInference": "Au premier niveau, retirer le pivot échoue et le répéter réussit. Le relais échoue après un décalage de la dépose. Au septième niveau, la suppression de l’attente échoue comme prévu. La remplacer par une avance échoue aussi, contrairement à ma prévision. Rien ne garantissait que cette avance laisserait la pose intacte au moment précis de l’arrivée. Une commande qui consomme un tour ne constitue pas toujours une attente neutre."
+}
