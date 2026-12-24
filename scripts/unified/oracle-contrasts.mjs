@@ -8,7 +8,8 @@ import { gunzipSync } from 'node:zlib';
 import { dispatcher } from '../hid/native.mjs';
 import { read, save, digest } from './harness.mjs';
 
-const [cache, output, selection] = process.argv.slice(2);
+const [cache, output, selection, design] = process.argv.slice(2);
+const followup=design?read(design).plans:undefined;
 const folder='docs/unified/distillation/';
 const {games}=read(folder+'sources.json');
 const seeds=new Map(read('docs/unified/evidence/U59j-native-runs.json.gz').rows.map(r=>[r.code,r.seed]));
@@ -98,16 +99,17 @@ async function trial(code,tape,level,edits,control,repairs){
 function compact({frames,path,...summary}) {
   return {...summary,final:frames.at(-1)[0]};
 }
-const codes=selection?selection.split(','):Object.keys(games);
+const codes=selection?selection.split(','):Object.keys(followup??games);
 for(const c of codes){
   const file=folder+'cases/'+c+'.json';
   if(!existsSync(file)&&!selection)continue;
-  const {probes,reviews}=read(file);
+  const lesson=read(file),{reviews}=lesson;
+  const probes=followup?followup[c].probes:lesson.probes;
   if(!probes?.length&&!selection)continue;
   assert(probes?.length,c);
   const tape=loadTape(c),refs=new Map();
   const rows=[],repairs=new Map();
-  for(const p of probes)if(p.control&&!tape[p.level-1].won&&!repairs.has(p.level))repairs.set(p.level,p.control);
+  for(const p of lesson.probes)if(p.control&&!tape[p.level-1].won&&!repairs.has(p.level))repairs.set(p.level,p.control);
   for(const [i,p] of probes.entries()){
     const {review,level,edits,predict,why,control}=p;
     assert(reviews[review-1]?.levels.includes(level),c+' review '+review);

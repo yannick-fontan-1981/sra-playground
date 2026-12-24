@@ -1,0 +1,1618 @@
+{
+  "models": "afe2f78c4913289f9399f4253fa933db4b3ecfcf",
+  "plans": {
+    "LS20": {
+      "spec": {
+        "entities": {
+          "mobile": "actor",
+          "borne": "instrument",
+          "atelier": "instrument",
+          "bain": "instrument",
+          "reserve": "resource",
+          "capsule": "resource",
+          "signe": "marker",
+          "seuil": "destination"
+        },
+        "initial": "ready.borne charged.reserve matches.signe.atelier matches.signe.bain last.signe",
+        "hidden": "ready.borne",
+        "objective": "accepted.seuil",
+        "laws": [
+          [
+            "visit.mobile.borne",
+            "ready.borne charged.reserve",
+            "!ready.borne at.mobile.borne"
+          ],
+          [
+            "visit.mobile.borne",
+            "ready.borne charged.reserve first.signe",
+            "!first.signe second.signe"
+          ],
+          [
+            "visit.mobile.borne",
+            "ready.borne charged.reserve second.signe",
+            "!second.signe last.signe"
+          ],
+          [
+            "visit.mobile.borne",
+            "ready.borne charged.reserve last.signe",
+            "!last.signe turned.signe"
+          ],
+          [
+            "visit.mobile.borne",
+            "ready.borne charged.reserve turned.signe",
+            "!turned.signe first.signe"
+          ],
+          [
+            "leave.mobile.borne",
+            "at.mobile.borne",
+            "ready.borne !at.mobile.borne"
+          ],
+          [
+            "reshape.atelier.signe",
+            "charged.reserve",
+            "matches.signe.atelier"
+          ],
+          [
+            "tint.bain.signe",
+            "charged.reserve",
+            "matches.signe.bain"
+          ],
+          [
+            "spend.mobile.reserve",
+            "charged.reserve",
+            "!charged.reserve"
+          ],
+          [
+            "take.mobile.capsule",
+            "!spent.capsule",
+            "charged.reserve spent.capsule"
+          ],
+          [
+            "arrive.mobile.seuil",
+            "charged.reserve turned.signe matches.signe.atelier matches.signe.bain",
+            "accepted.seuil"
+          ]
+        ],
+        "coherences": [
+          "C01",
+          "C04",
+          "C06",
+          "C07",
+          "C10",
+          "C11",
+          "C13",
+          "C14",
+          "C17",
+          "C21",
+          "C24",
+          "C27",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 10,
+        "side": "condition",
+        "remove": "turned.signe"
+      },
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              7,
+              0,
+              2,
+              1
+            ]
+          ],
+          "path": "visit.mobile.borne leave.mobile.borne visit.mobile.borne arrive.mobile.seuil",
+          "why": "Revenir sur la borne une fois après le sixième geste puis viser la même entrée.",
+          "predict": false,
+          "rival": true
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              7,
+              0,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1
+            ]
+          ],
+          "path": "visit.mobile.borne leave.mobile.borne visit.mobile.borne leave.mobile.borne visit.mobile.borne leave.mobile.borne visit.mobile.borne leave.mobile.borne visit.mobile.borne arrive.mobile.seuil",
+          "why": "Vérifier la fermeture du cycle après quatre réentrées supplémentaires sous réserve de budget.",
+          "predict": true,
+          "rival": true
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              5,
+              0,
+              2,
+              1
+            ]
+          ],
+          "path": "visit.mobile.borne leave.mobile.borne arrive.mobile.seuil",
+          "why": "Ajouter le même délai du côté précédent sans réactiver la borne pour isoler un éventuel effet de durée.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "GABA": {
+      "spec": {
+        "entities": {
+          "porteur": "actor",
+          "barre": "resource",
+          "rang": "destination",
+          "espace": "passage"
+        },
+        "initial": "free.espace upright.barre",
+        "hidden": "linked.porteur.barre",
+        "objective": "covers.barre.rang !linked.porteur.barre",
+        "laws": [
+          [
+            "hold.porteur.barre",
+            "!linked.porteur.barre",
+            "linked.porteur.barre"
+          ],
+          [
+            "turn.porteur.barre",
+            "linked.porteur.barre free.espace upright.barre",
+            "!upright.barre aligned.barre.rang"
+          ],
+          [
+            "turn.porteur.barre",
+            "linked.porteur.barre free.espace aligned.barre.rang",
+            "!aligned.barre.rang reversed.barre"
+          ],
+          [
+            "turn.porteur.barre",
+            "linked.porteur.barre free.espace reversed.barre",
+            "!reversed.barre sideways.barre"
+          ],
+          [
+            "turn.porteur.barre",
+            "linked.porteur.barre free.espace sideways.barre",
+            "!sideways.barre upright.barre"
+          ],
+          [
+            "place.barre.rang",
+            "linked.porteur.barre aligned.barre.rang",
+            "covers.barre.rang !linked.porteur.barre !free.espace"
+          ]
+        ],
+        "coherences": [
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C10",
+          "C11",
+          "C13",
+          "C17",
+          "C20",
+          "C21",
+          "C23",
+          "C27"
+        ]
+      },
+      "contrast": {
+        "rule": 5,
+        "side": "condition",
+        "remove": "aligned.barre.rang"
+      },
+      "probes": [
+        {
+          "review": 2,
+          "level": 1,
+          "edits": [
+            [
+              9,
+              0,
+              5
+            ]
+          ],
+          "path": "hold.porteur.barre turn.porteur.barre turn.porteur.barre place.barre.rang",
+          "why": "Doubler le premier pivot dans le couloir de transport.",
+          "predict": false,
+          "rival": true
+        },
+        {
+          "review": 2,
+          "level": 1,
+          "edits": [
+            [
+              9,
+              0,
+              5,
+              5
+            ]
+          ],
+          "path": "hold.porteur.barre turn.porteur.barre turn.porteur.barre turn.porteur.barre place.barre.rang",
+          "why": "Comparer une barre parallèle de pose inversée à la même pose dirigée.",
+          "predict": false,
+          "rival": true
+        }
+      ]
+    },
+    "PRTL": {
+      "spec": {
+        "entities": {
+          "canal": "instrument",
+          "autre": "instrument",
+          "entree": "site",
+          "sortie": "site",
+          "corps": "participant"
+        },
+        "initial": "selected.canal",
+        "hidden": "linked.entree.sortie",
+        "objective": "reached.corps.sortie",
+        "laws": [
+          [
+            "choose.canal",
+            "",
+            "selected.canal !selected.autre"
+          ],
+          [
+            "choose.autre",
+            "",
+            "!selected.canal selected.autre"
+          ],
+          [
+            "place.entree",
+            "selected.canal",
+            "at.canal.entree"
+          ],
+          [
+            "place.sortie",
+            "at.canal.entree selected.autre",
+            "linked.entree.sortie"
+          ],
+          [
+            "place.sortie",
+            "selected.canal",
+            "!at.canal.entree"
+          ],
+          [
+            "cross.corps",
+            "linked.entree.sortie",
+            "reached.corps.sortie"
+          ]
+        ],
+        "coherences": [
+          "C05",
+          "C07",
+          "C08",
+          "C09",
+          "C13",
+          "C14",
+          "C19",
+          "C20",
+          "C21",
+          "C23",
+          "C25",
+          "C26"
+        ]
+      },
+      "contrast": {
+        "rule": 3,
+        "side": "condition",
+        "remove": "selected.autre"
+      },
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              3,
+              2,
+              [
+                60,
+                51
+              ],
+              [
+                20,
+                3
+              ]
+            ]
+          ],
+          "path": "place.entree place.sortie choose.autre cross.corps",
+          "why": "Retarder la sélection du canal après la deuxième pose pour conserver le nombre de commandes.",
+          "predict": false,
+          "rival": true
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              3,
+              0,
+              [
+                20,
+                3
+              ]
+            ]
+          ],
+          "path": "place.entree choose.autre choose.autre place.sortie cross.corps",
+          "why": "Répéter la sélection du deuxième canal avant la pose.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "FT09": {
+      "spec": {
+        "entities": {
+          "gauche": "instrument",
+          "droite": "instrument",
+          "milieu": "member"
+        },
+        "initial": "",
+        "hidden": "",
+        "objective": "active.gauche active.droite !active.milieu",
+        "laws": [
+          [
+            "press.gauche",
+            "!active.gauche",
+            "active.gauche"
+          ],
+          [
+            "press.gauche",
+            "active.gauche",
+            "!active.gauche"
+          ],
+          [
+            "press.gauche",
+            "!active.milieu",
+            "active.milieu"
+          ],
+          [
+            "press.gauche",
+            "active.milieu",
+            "!active.milieu"
+          ],
+          [
+            "press.droite",
+            "!active.droite",
+            "active.droite"
+          ],
+          [
+            "press.droite",
+            "active.droite",
+            "!active.droite"
+          ],
+          [
+            "press.droite",
+            "!active.milieu",
+            "active.milieu"
+          ],
+          [
+            "press.droite",
+            "active.milieu",
+            "!active.milieu"
+          ]
+        ],
+        "coherences": [
+          "C01",
+          "C02",
+          "C04",
+          "C05",
+          "C07",
+          "C11",
+          "C13",
+          "C20",
+          "C22",
+          "C24",
+          "C27"
+        ]
+      },
+      "contrast": {
+        "rule": 2,
+        "side": "effect",
+        "remove": "active.milieu"
+      },
+      "probes": [
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              2,
+              0,
+              [
+                24,
+                32
+              ]
+            ]
+          ],
+          "path": "press.gauche press.droite press.droite",
+          "why": "Doubler la deuxième bascule là où les commandes sont permutables.",
+          "predict": false,
+          "rival": false
+        },
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              2,
+              0,
+              [
+                24,
+                32
+              ],
+              [
+                24,
+                32
+              ]
+            ]
+          ],
+          "path": "press.gauche press.droite press.droite press.droite",
+          "why": "Tripler ce geste au lieu de doubler le premier pour contrôler la compensation.",
+          "predict": true,
+          "rival": false
+        }
+      ]
+    },
+    "KLOT": {
+      "spec": {
+        "entities": {
+          "bloc": "member",
+          "corps": "member",
+          "loge": "support",
+          "marge": "resource",
+          "sortie": "destination"
+        },
+        "initial": "at.bloc.loge free.marge",
+        "hidden": "over.marge",
+        "objective": "reached.sortie",
+        "laws": [
+          [
+            "clear.bloc",
+            "at.bloc.loge",
+            "!at.bloc.loge free.loge"
+          ],
+          [
+            "choose.corps",
+            "free.marge",
+            "!free.marge"
+          ],
+          [
+            "choose.corps",
+            "!free.marge",
+            "over.marge"
+          ],
+          [
+            "cross.corps",
+            "free.loge !over.marge",
+            "!free.loge at.corps.loge"
+          ],
+          [
+            "exit.corps",
+            "at.corps.loge !over.marge",
+            "reached.sortie"
+          ]
+        ],
+        "coherences": [
+          "C04",
+          "C05",
+          "C06",
+          "C09",
+          "C14",
+          "C17",
+          "C21",
+          "C23",
+          "C25",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 2,
+        "side": "effect",
+        "remove": "over.marge"
+      },
+      "probes": [
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              4,
+              0,
+              [
+                36,
+                23
+              ]
+            ]
+          ],
+          "path": "choose.corps clear.bloc cross.corps exit.corps",
+          "why": "Perdre une unité de marge à la deuxième sélection.",
+          "predict": true,
+          "rival": true
+        },
+        {
+          "review": 4,
+          "level": 6,
+          "edits": [
+            [
+              2,
+              0,
+              [
+                28,
+                39
+              ]
+            ],
+            [
+              4,
+              0,
+              [
+                36,
+                23
+              ]
+            ]
+          ],
+          "path": "choose.corps choose.corps clear.bloc cross.corps exit.corps",
+          "why": "Répartir deux débits pour distinguer coût global et coût par objet.",
+          "predict": false,
+          "rival": true
+        }
+      ]
+    },
+    "LF52": {
+      "spec": {
+        "entities": {
+          "sauteur": "actor",
+          "appui": "resource",
+          "survivant": "participant",
+          "depart": "site",
+          "reception": "destination"
+        },
+        "initial": "free.appui at.sauteur.depart",
+        "hidden": "isolated.survivant",
+        "objective": "reached.reception",
+        "laws": [
+          [
+            "choose.sauteur",
+            "at.sauteur.depart",
+            "selected.sauteur"
+          ],
+          [
+            "jump.sauteur",
+            "selected.sauteur free.appui",
+            "!selected.sauteur !free.appui isolated.survivant"
+          ],
+          [
+            "reduce.survivant",
+            "free.appui !selected.sauteur",
+            "reached.reception"
+          ],
+          [
+            "undo.sauteur",
+            "isolated.survivant",
+            "!isolated.survivant free.appui selected.sauteur"
+          ],
+          [
+            "undo.appui",
+            "selected.sauteur",
+            "!selected.sauteur"
+          ],
+          [
+            "reset.depart",
+            "",
+            "free.appui !isolated.survivant !selected.sauteur"
+          ]
+        ],
+        "coherences": [
+          "C04",
+          "C05",
+          "C06",
+          "C09",
+          "C11",
+          "C13",
+          "C14",
+          "C17",
+          "C19",
+          "C21",
+          "C25",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 2,
+        "side": "condition",
+        "remove": "free.appui"
+      },
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              1,
+              0,
+              [
+                24,
+                19
+              ],
+              [
+                12,
+                19
+              ],
+              "undo"
+            ]
+          ],
+          "path": "choose.sauteur jump.sauteur undo.sauteur reduce.survivant",
+          "why": "Annuler le seul saut sans effacer la sélection fautive.",
+          "predict": false,
+          "rival": false
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              1,
+              0,
+              [
+                24,
+                19
+              ],
+              "undo"
+            ]
+          ],
+          "path": "choose.sauteur undo.appui reduce.survivant",
+          "why": "Annuler la seule sélection avant engagement du saut.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "SP80": {
+      "spec": {
+        "entities": {
+          "relais": "instrument",
+          "coude": "instrument",
+          "signal": "participant",
+          "gauche": "destination",
+          "droite": "destination"
+        },
+        "initial": "ready.relais",
+        "hidden": "locked.relais",
+        "objective": "reached.gauche reached.droite",
+        "laws": [
+          [
+            "shift.coude",
+            "!locked.relais",
+            "aligned.coude"
+          ],
+          [
+            "emit.signal",
+            "!aligned.coude",
+            "missed.signal"
+          ],
+          [
+            "emit.signal",
+            "aligned.coude ready.relais",
+            "reached.gauche reached.droite"
+          ],
+          [
+            "undo.signal",
+            "missed.signal",
+            "!missed.signal !locked.relais"
+          ]
+        ],
+        "coherences": [
+          "C05",
+          "C07",
+          "C11",
+          "C13",
+          "C17",
+          "C21",
+          "C22",
+          "C23",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 1,
+        "side": "effect",
+        "add": "locked.relais"
+      },
+      "probes": [
+        {
+          "review": 3,
+          "level": 1,
+          "edits": [
+            [
+              3,
+              0,
+              5,
+              5
+            ]
+          ],
+          "path": "emit.signal emit.signal shift.coude emit.signal",
+          "why": "Laisser se dissiper deux émissions précoces avant de corriger sur place.",
+          "predict": true,
+          "rival": false
+        }
+      ]
+    },
+    "SC25": {
+      "spec": {
+        "entities": {
+          "editeur": "instrument",
+          "premier": "marker",
+          "second": "marker",
+          "issue": "passage"
+        },
+        "initial": "",
+        "hidden": "ready.editeur",
+        "objective": "open.issue",
+        "laws": [
+          [
+            "start.editeur",
+            "",
+            "ready.editeur"
+          ],
+          [
+            "draw.premier",
+            "",
+            "ready.editeur"
+          ],
+          [
+            "draw.premier",
+            "ready.editeur",
+            "active.premier"
+          ],
+          [
+            "draw.second",
+            "ready.editeur",
+            "active.second"
+          ],
+          [
+            "fire.editeur",
+            "active.premier active.second",
+            "open.issue"
+          ]
+        ],
+        "coherences": [
+          "C01",
+          "C02",
+          "C05",
+          "C07",
+          "C09",
+          "C11",
+          "C13",
+          "C21",
+          "C26",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 2,
+        "side": "condition",
+        "remove": "ready.editeur"
+      },
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              1,
+              1,
+              [
+                25,
+                56
+              ]
+            ]
+          ],
+          "path": "start.editeur draw.premier draw.second fire.editeur",
+          "why": "Remplacer l’amorce par un clic distinct du premier trait.",
+          "predict": true,
+          "rival": true
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              1,
+              3,
+              [
+                25,
+                56
+              ],
+              [
+                31,
+                50
+              ]
+            ]
+          ],
+          "path": "draw.second draw.premier fire.editeur",
+          "why": "Retirer l’amorce et attaquer par le second trait.",
+          "predict": false,
+          "rival": false
+        }
+      ]
+    },
+    "TRIA": {
+      "spec": {
+        "entities": {
+          "cube": "member",
+          "horizontal": "instrument",
+          "vertical": "instrument"
+        },
+        "initial": "",
+        "hidden": "selected.cube",
+        "objective": "aligned.cube.horizontal aligned.cube.vertical",
+        "laws": [
+          [
+            "select.cube",
+            "",
+            "selected.cube"
+          ],
+          [
+            "set.horizontal",
+            "selected.cube !active.horizontal",
+            "active.horizontal aligned.cube.horizontal"
+          ],
+          [
+            "set.vertical",
+            "selected.cube !active.vertical",
+            "active.vertical aligned.cube.vertical"
+          ]
+        ],
+        "coherences": [
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C11",
+          "C13",
+          "C20",
+          "C24",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 1,
+        "side": "condition",
+        "remove": "selected.cube"
+      },
+      "probes": [
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              4,
+              0,
+              [
+                39,
+                53
+              ]
+            ]
+          ],
+          "path": "select.cube set.horizontal set.vertical set.vertical",
+          "why": "Répéter le deuxième réglage du premier cube après les deux translations.",
+          "predict": true,
+          "rival": true
+        },
+        {
+          "review": 1,
+          "level": 2,
+          "edits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "path": "set.horizontal set.vertical",
+          "why": "Tester la nécessité de la sélection dans un problème à deux réglages.",
+          "predict": false,
+          "rival": false
+        }
+      ]
+    },
+    "WEAV": {
+      "spec": {
+        "entities": {
+          "ligne": "member",
+          "colonne": "member",
+          "dessus": "support",
+          "dessous": "support"
+        },
+        "initial": "free.dessus free.dessous",
+        "hidden": "advanced.colonne",
+        "objective": "placed.ligne placed.colonne",
+        "laws": [
+          [
+            "over.ligne",
+            "free.dessus !placed.ligne",
+            "!free.dessus placed.ligne"
+          ],
+          [
+            "under.colonne",
+            "free.dessous !advanced.colonne",
+            "!free.dessous placed.colonne advanced.colonne"
+          ],
+          [
+            "over.colonne",
+            "free.dessus !advanced.colonne",
+            "!free.dessus placed.colonne advanced.colonne"
+          ]
+        ],
+        "coherences": [
+          "C04",
+          "C06",
+          "C07",
+          "C11",
+          "C13",
+          "C14",
+          "C15",
+          "C21",
+          "C23",
+          "C24",
+          "C27"
+        ]
+      },
+      "contrast": {
+        "rule": 2,
+        "side": "condition",
+        "remove": "free.dessus"
+      },
+      "probes": [
+        {
+          "review": 2,
+          "level": 1,
+          "edits": [
+            [
+              13,
+              0,
+              4,
+              4
+            ]
+          ],
+          "path": "over.ligne over.colonne over.colonne under.colonne",
+          "why": "Essayer deux refus successifs sur le même croisement.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "GRAV": {
+      "spec": {
+        "entities": {
+          "masse": "member",
+          "verrou": "instrument",
+          "champ": "instrument",
+          "appui": "support",
+          "bord": "destination"
+        },
+        "initial": "active.verrou at.masse.appui",
+        "hidden": "active.champ",
+        "objective": "at.masse.bord active.verrou",
+        "laws": [
+          [
+            "direct.champ",
+            "",
+            "active.champ"
+          ],
+          [
+            "toggle.verrou",
+            "active.verrou",
+            "!active.verrou"
+          ],
+          [
+            "toggle.verrou",
+            "!active.verrou",
+            "active.verrou"
+          ],
+          [
+            "toggle.verrou",
+            "active.verrou active.champ at.masse.appui",
+            "!at.masse.appui at.masse.bord"
+          ]
+        ],
+        "coherences": [
+          "C04",
+          "C05",
+          "C06",
+          "C07",
+          "C08",
+          "C10",
+          "C11",
+          "C13",
+          "C17",
+          "C21",
+          "C23",
+          "C25",
+          "C27",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 3,
+        "side": "condition",
+        "remove": "active.champ"
+      },
+      "probes": [
+        {
+          "review": 3,
+          "level": 5,
+          "edits": [
+            [
+              4,
+              0,
+              5,
+              5
+            ]
+          ],
+          "path": "direct.champ toggle.verrou toggle.verrou toggle.verrou toggle.verrou",
+          "why": "Répéter la libération sous le même champ déjà stabilisé.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "R11L": {
+      "spec": {
+        "entities": {
+          "gauche": "participant",
+          "droite": "participant",
+          "centre": "marker",
+          "zone": "destination"
+        },
+        "initial": "",
+        "hidden": "balanced.centre",
+        "objective": "accepted.zone",
+        "laws": [
+          [
+            "spread.gauche",
+            "",
+            "shifted.gauche !balanced.centre"
+          ],
+          [
+            "spread.droite",
+            "",
+            "shifted.droite !balanced.centre"
+          ],
+          [
+            "measure.centre",
+            "!shifted.gauche !shifted.droite",
+            "balanced.centre"
+          ],
+          [
+            "measure.centre",
+            "shifted.gauche shifted.droite",
+            "balanced.centre"
+          ],
+          [
+            "measure.centre",
+            "!shifted.gauche shifted.droite",
+            "!balanced.centre"
+          ],
+          [
+            "check.zone",
+            "balanced.centre",
+            "accepted.zone"
+          ]
+        ],
+        "coherences": [
+          "C01",
+          "C02",
+          "C03",
+          "C05",
+          "C06",
+          "C07",
+          "C13",
+          "C18",
+          "C21",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 3,
+        "side": "condition",
+        "remove": "shifted.droite"
+      },
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              2,
+              2,
+              [
+                51,
+                21
+              ]
+            ],
+            [
+              5,
+              1,
+              [
+                27,
+                21
+              ]
+            ]
+          ],
+          "path": "spread.gauche spread.droite measure.centre check.zone",
+          "why": "Augmenter encore l’écart en conservant le centre géométrique.",
+          "predict": true,
+          "rival": true
+        },
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              2,
+              2,
+              [
+                47,
+                21
+              ]
+            ],
+            [
+              5,
+              1,
+              [
+                35,
+                21
+              ]
+            ]
+          ],
+          "path": "spread.gauche measure.centre check.zone",
+          "why": "Mesurer la tolérance à un petit décalage non compensé.",
+          "predict": false,
+          "rival": true
+        }
+      ]
+    },
+    "SU15": {
+      "spec": {
+        "entities": {
+          "mobile": "participant",
+          "voisin": "participant",
+          "champ": "instrument",
+          "zone": "destination"
+        },
+        "initial": "aligned.mobile.zone aligned.voisin.zone",
+        "hidden": "drift.mobile",
+        "objective": "captured.mobile captured.voisin",
+        "laws": [
+          [
+            "wait.champ",
+            "",
+            "drift.mobile"
+          ],
+          [
+            "hold.champ",
+            "",
+            "!drift.mobile"
+          ],
+          [
+            "share.champ",
+            "",
+            "!drift.mobile"
+          ],
+          [
+            "finish.zone",
+            "aligned.mobile.zone !drift.mobile",
+            "captured.mobile"
+          ],
+          [
+            "finish.zone",
+            "aligned.voisin.zone",
+            "captured.voisin"
+          ]
+        ],
+        "coherences": [
+          "C01",
+          "C04",
+          "C06",
+          "C07",
+          "C09",
+          "C11",
+          "C12",
+          "C19",
+          "C21",
+          "C23",
+          "C27"
+        ]
+      },
+      "contrast": {
+        "rule": 0,
+        "side": "effect",
+        "remove": "drift.mobile"
+      },
+      "probes": [
+        {
+          "review": 4,
+          "level": 9,
+          "edits": [
+            [
+              17,
+              1,
+              [
+                4,
+                4
+              ]
+            ]
+          ],
+          "path": "wait.champ finish.zone",
+          "why": "Substituer au dix-septième clic une autre extrémité supposée hors de portée.",
+          "predict": false,
+          "rival": true
+        },
+        {
+          "review": 4,
+          "level": 9,
+          "edits": [
+            [
+              17,
+              1,
+              [
+                12,
+                52
+              ]
+            ]
+          ],
+          "path": "share.champ finish.zone",
+          "why": "Décaler de peu le point partagé pour vérifier la stabilité de la classe de gestes.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "G50T": {
+      "spec": {
+        "entities": {
+          "mobile": "actor",
+          "copie": "participant",
+          "trajet": "program",
+          "plaque": "support",
+          "porte": "passage"
+        },
+        "initial": "recording.trajet",
+        "hidden": "late.copie ready.plaque",
+        "objective": "crossed.porte",
+        "laws": [
+          [
+            "loop.mobile",
+            "recording.trajet",
+            "late.copie"
+          ],
+          [
+            "record.mobile.plaque",
+            "recording.trajet",
+            "contains.trajet.plaque"
+          ],
+          [
+            "restart.trajet",
+            "recording.trajet",
+            "!recording.trajet active.copie"
+          ],
+          [
+            "play.copie",
+            "active.copie contains.trajet.plaque !late.copie",
+            "ready.plaque"
+          ],
+          [
+            "cross.mobile.porte",
+            "ready.plaque",
+            "crossed.porte"
+          ]
+        ],
+        "coherences": [
+          "C04",
+          "C08",
+          "C09",
+          "C10",
+          "C12",
+          "C13",
+          "C21",
+          "C23",
+          "C24",
+          "C26",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 3,
+        "side": "condition",
+        "remove": "!late.copie"
+      },
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              6,
+              0,
+              4,
+              3
+            ]
+          ],
+          "path": "record.mobile.plaque restart.trajet play.copie cross.mobile.porte",
+          "why": "Faire l’aller-retour après l’enregistrement au lieu de retarder le collaborateur.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "HANO": {
+      "spec": {
+        "entities": {
+          "petit": "member",
+          "grand": "member",
+          "source": "support",
+          "tampon": "support",
+          "cible": "support"
+        },
+        "initial": "at.petit.source at.grand.source free.tampon free.cible",
+        "hidden": "selected.petit",
+        "objective": "at.petit.cible at.grand.cible",
+        "laws": [
+          [
+            "touch.petit",
+            "!selected.petit",
+            "selected.petit"
+          ],
+          [
+            "touch.petit",
+            "selected.petit",
+            "!selected.petit"
+          ],
+          [
+            "place.petit.tampon",
+            "selected.petit at.petit.source free.tampon",
+            "!selected.petit !at.petit.source !free.tampon at.petit.tampon"
+          ],
+          [
+            "carry.grand.cible",
+            "at.grand.source !at.petit.source free.cible !selected.petit",
+            "!at.grand.source at.grand.cible !free.cible"
+          ],
+          [
+            "place.petit.cible",
+            "selected.petit at.petit.tampon at.grand.cible",
+            "!selected.petit !at.petit.tampon at.petit.cible free.tampon"
+          ],
+          [
+            "place.petit.cible",
+            "selected.petit at.petit.source at.grand.cible",
+            "!selected.petit !at.petit.source at.petit.cible"
+          ]
+        ],
+        "coherences": [
+          "C04",
+          "C06",
+          "C07",
+          "C19",
+          "C21",
+          "C28"
+        ]
+      },
+      "contrast": {
+        "rule": 3,
+        "side": "condition",
+        "remove": "!at.petit.source"
+      },
+      "probes": [
+        {
+          "review": 1,
+          "level": 1,
+          "edits": [
+            [
+              3,
+              0,
+              [
+                15,
+                51
+              ],
+              [
+                15,
+                51
+              ]
+            ]
+          ],
+          "path": "touch.petit place.petit.tampon carry.grand.cible touch.petit place.petit.cible",
+          "why": "Sélectionner puis relâcher le grand sommet juste après son dégagement.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "CATR": {
+      "spec": {
+        "entities": {
+          "premier": "instrument",
+          "second": "instrument",
+          "cadre": "destination",
+          "voisin": "destination"
+        },
+        "initial": "",
+        "hidden": "active.premier active.second",
+        "objective": "centered.cadre centered.voisin",
+        "laws": [
+          [
+            "turn.premier",
+            "!active.premier",
+            "active.premier"
+          ],
+          [
+            "turn.premier",
+            "active.premier",
+            "!active.premier"
+          ],
+          [
+            "turn.second",
+            "!active.second",
+            "active.second"
+          ],
+          [
+            "turn.second",
+            "active.second",
+            "!active.second"
+          ],
+          [
+            "settle.cadre",
+            "active.premier",
+            "centered.cadre"
+          ],
+          [
+            "settle.cadre",
+            "active.premier active.second",
+            "centered.voisin"
+          ],
+          [
+            "turn.premier",
+            "",
+            "!centered.cadre !centered.voisin"
+          ],
+          [
+            "turn.second",
+            "",
+            "!centered.voisin"
+          ]
+        ],
+        "coherences": [
+          "C01",
+          "C07",
+          "C11",
+          "C13",
+          "C16",
+          "C17",
+          "C18",
+          "C22",
+          "C23",
+          "C27"
+        ]
+      },
+      "contrast": {
+        "rule": 5,
+        "side": "condition",
+        "remove": "active.second"
+      },
+      "probes": [
+        {
+          "review": 2,
+          "level": 4,
+          "edits": [
+            [
+              2,
+              0,
+              [
+                10,
+                47
+              ],
+              [
+                10,
+                47
+              ]
+            ]
+          ],
+          "path": "turn.premier turn.second turn.second turn.second settle.cadre",
+          "why": "Tripler au lieu de supprimer la deuxième inversion de polarité.",
+          "predict": true,
+          "rival": true
+        }
+      ]
+    },
+    "EVAS": {
+      "spec": {
+        "entities": {
+          "mobile": "actor",
+          "garde": "competitor",
+          "abri": "support",
+          "couloir": "passage",
+          "sortie": "destination"
+        },
+        "initial": "at.mobile.abri",
+        "hidden": "clear.couloir",
+        "objective": "reached.sortie",
+        "laws": [
+          [
+            "wait.mobile",
+            "at.mobile.abri",
+            "clear.couloir"
+          ],
+          [
+            "point.mobile",
+            "at.mobile.abri",
+            ""
+          ],
+          [
+            "detour.mobile",
+            "at.mobile.abri",
+            "clear.couloir"
+          ],
+          [
+            "cross.mobile",
+            "clear.couloir",
+            "reached.sortie !at.mobile.abri"
+          ],
+          [
+            "cross.mobile",
+            "!clear.couloir",
+            "caught.garde.mobile !at.mobile.abri"
+          ]
+        ],
+        "coherences": [
+          "C05",
+          "C11",
+          "C12",
+          "C13",
+          "C21",
+          "C23",
+          "C27"
+        ]
+      },
+      "contrast": {
+        "rule": 1,
+        "side": "effect",
+        "add": "clear.couloir"
+      },
+      "probes": [
+        {
+          "review": 2,
+          "level": 3,
+          "edits": [
+            [
+              6,
+              1,
+              [
+                15,
+                43
+              ]
+            ]
+          ],
+          "path": "point.mobile cross.mobile",
+          "why": "Remplacer la seconde des deux attentes par un pointage sur place.",
+          "predict": false,
+          "rival": true
+        }
+      ]
+    }
+  }
+}
