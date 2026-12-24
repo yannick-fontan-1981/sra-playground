@@ -8,7 +8,8 @@ export const inventory = routing.queries.map(({ id, required, method }) => ({ id
 const unique = (xs) => [...new Set(xs)];
 const unary = (xs) => xs.map((x) => [x]);
 
-export function session(rank = true) {
+export function session(rank = true, matches, source) {
+  const matchLog=[];
   const calls = [],
     fired = [],
     opportunities = new Set();
@@ -48,12 +49,12 @@ export function session(rank = true) {
     return options;
   }
   return {
-    ask,
+    ask, matches, matchLog, source,
     rows,
     project,
     probes,
     rank,
-    receipt: () => ({ calls, eligible: [...opportunities], fired: unique(fired) }),
+    receipt: () => ({ calls, ...(matchLog.length?{matches:matchLog}:{}), eligible: [...opportunities], fired: unique(fired) }),
   };
 }
 

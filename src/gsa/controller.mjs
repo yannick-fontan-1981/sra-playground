@@ -64,7 +64,7 @@ export function controller(active, protect = true, rank = true, mixed = true, mo
       return focus?.meaning?.world?.observe(b);
     },
     async propose(b, available) {
-      run = active ? session(rank) : undefined;
+      run = active ? session(rank,shared?.assignments,b.o.observation_ref) : undefined;
       if (!available || !b.o.available_action_refs.includes('ACTION6')) return;
       return memory.predict(b, run) ?? (await reduction.predict(b, run));
     },

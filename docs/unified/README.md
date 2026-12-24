@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59n.** Les contrastes de réacquisition U59g1 à U59g5, les variantes visuelles, les essais K06 et le tirage U59m continuent. Après les 60 contrôles K06, produire leurs archives et comparer les trajectoires dynamiques au panel U59j.
+**Reprise U59o.** Comparer les règles de réutilisation de Q02 sur les deux jeux coûteux du panel. Vérifier que les témoins et les calculs nouveaux restent séparés. Le candidat U59j et le tirage U59m restent gelés.
 
 ## Relancer le pilote
 
@@ -1295,3 +1295,11 @@ La [mesure à banques vides](evidence/U59g0-native.json) sur `f4f1ba33e` retrouv
 ### U59n · Qualité des prévisions sur les mêmes décisions
 
 Le [contrôle des 94 mises à jour](evidence/U58g-native-posteriors.json) relie chaque distribution au retour antérieur dont découle son poids. Dans 91 cas, le poids s’écarte de 1/2. Les 94 commandes ont toutes un retour observable. Sur ces mêmes commandes, le score de Brier pour la présence d’un effet à distance est de 0,171610 avec K06 et de 0,178840 à poids égaux. Plus le score est faible, meilleure est la prévision. Les actions ont été choisies avec le premier poids. Cette mesure conditionnelle ne permet pas de prédire le résultat d’une partie où la seconde pondération choisirait également les gestes. Vérifier par `node scripts/unified/belief-audit.mjs --verify-reference`.
+
+### U59o · Réutiliser une preuve d’affectation
+
+Sur les 80 gestes d’ETAG au niveau 1, un profil d’échantillonnage du processus de décision relève 46 087 échantillons. Environ 85 % traversent la résolution d’affectation de Q02. Le temps inclut l’instrumentation. Le profil est un diagnostic local. Le contraste chronométré sera distinct.
+
+La [mémoire d’affectation](../../src/gsa/assignment-memory.mjs) conserve au plus 256 réponses dans l’univers courant. Elle porte uniquement sur les correspondances à coût nul interrogées par le modèle des rôles, sans préférence supplémentaire. Elle garde l’ordre des objets et des arêtes, les éventuelles identités entre côtés et l’ensemble complet des incidences. Une occurrence isomorphe reçoit les positions de la preuve reliées à ses noms actuels. Les appels mal formés sont laissés au validateur d’origine. Une réutilisation est tracée avec la première observation et ne compte jamais comme un nouvel appel au catalogue.
+
+Les [tests](../../tests/unified/assignment-memory.test.mjs) comparent les 16 relations possibles entre deux paires à une exécution directe de Q02 après changement de noms. Ils couvrent aussi le partage de noms, les doublons, les budgets et l’éviction. Comparer ETAG et HDDM dans trois conditions sur une même révision, sans mémoire de calcul, avec réutilisation littérale et avec réutilisation par incidence. Contrôler les résultats, les prévisions, les journaux après retrait des compteurs propres à cette expérience et les gestes natifs. Les coûts sous charge variable ne donnent qu’un ordre de grandeur.

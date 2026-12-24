@@ -46,6 +46,10 @@ export function assignment(run, left, right, allowed) {
   if (!left.length || left.length !== right.length) return { status: 'unbalanced' };
   // Q02 enumerates the Cartesian power before filtering by Allowed.
   if (right.length ** left.length > 4096 || allowed.length > 18) return { status: 'budget' };
+  const evaluate=()=>evaluateAssignment(run,left,right,allowed);
+  return run.matches?run.matches.resolve(left,right,allowed,evaluate,run.matchLog,run.source):evaluate();
+}
+function evaluateAssignment(run,left,right,allowed) {
   const result = run.ask('Q02', {
     'correspondances-gi01.match.record1': { left, right, allowed: allowed.map(([a, b]) => [a, b, 0]) },
   });

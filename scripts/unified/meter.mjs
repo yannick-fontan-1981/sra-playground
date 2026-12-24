@@ -25,6 +25,7 @@ export function meter() {
           ...(v.analogy ? { analogy: structuredClone(v.analogy) } : {}),
           ...(v.exchange ? { exchange: structuredClone(v.exchange) } : {}),
           ...(lib ? {
+            ...(lib.matches?{matches:structuredClone(lib.matches)}:{}),
             calls: counts(lib.calls), beforeArbitration: counts(lib.calls?.slice(0,lib.decisionStart)),
             priorReview: counts(lib.review), revised: !!lib.changed,
             ...(q ? {

@@ -1,6 +1,7 @@
 // One semantic view and a reversible store for the entire episode.
 // A new public scene resets track identities, never the learned meanings.
 // No game catalogue, native dispatcher or external action script is visible.
+import { Assignments } from './assignment-memory.mjs';
 import { Conveyor } from './conveyor.mjs';
 import { Workshop } from './workshop.mjs';
 import { Translation } from './translation.mjs';
@@ -53,6 +54,7 @@ export class WorldModel {
     this.stats = {views:0,types:0,questions:0,moves:0,links:0,issued:0,confirmed:0,
       refuted:0,unresolved:0,terminal:0,reuse:0,conflicts:0};
     this.options = options;
+    if(options.matches)this.assignments=new Assignments(options.matches);
     if(options.episodes)this.episodes=new EpisodeMemory();
     if(options.instrument)this.instrument=new Instrument(this);
     if(options.transport)this.transport=new Conveyor(this);

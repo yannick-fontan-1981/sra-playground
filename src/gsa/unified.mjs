@@ -42,6 +42,8 @@ export function configuration(mode) {
     relativepose:{...recording,relativePose:true},
     trace:{...recording,remoteTrace:true},
     coupledtrace,
+    literalmatches:{...coupledtrace,matches:'literal'},
+    matches:{...coupledtrace,matches:'relational'},
     equalbeliefs:{...coupledtrace,fixedBeliefWeight:.5},
     broadbelief:{...coupledtrace,fixedBeliefWeight:0},
     specificbelief:{...coupledtrace,fixedBeliefWeight:1},

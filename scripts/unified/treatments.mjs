@@ -94,6 +94,11 @@ export function study(name){
       reference=run('selftaught');
       for(const code of ['ELAS','RECR'])add(code,view,modes.map(run),[core.map(run)],
         [['site-support','contrast-after-silence']]);
+    }else if(name==='matching'){
+      if(view!=='native')continue;
+      reference='reliable-coupledtrace';
+      const modes=[reference,'reliable-literalmatches','reliable-matches'];
+      for(const code of ['ETAG','HDDM'])add(code,view,modes,[],[]);
     }else if(name==='beliefs'){
       if(view!=='native')continue;
       const contracts=read(evidence+'U58g-native-operations.json').contracts;
