@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U31.** Le bras actif est rejoué. Finir le retrait complet de la mémoire et les six bras appariés. U32–U35 étudient la formation de rôles fonctionnels, les surfaces et les apparences superposées.
+**Reprise U31.** Comparaison close. Conserver counted-internal comme référence, 41 jeux et 307 niveaux, puis éprouver les rôles de contact, la désoccultation et la planification conditionnelle sur les états non résolus.
 
 ## Critères
 
@@ -393,3 +393,22 @@ K06 entre dans le routage avec 107 calculs sur les 111 expériences choisies. 57
 **Portée de la conclusion.** Les gestes du pilote sélectionnent des zones différentes de celles de l'échantillonneur U28. Sur les 4 573 clics évaluables, la perte de Brier agrégée par geste pour l'effet distant vaut 0,14170 pour la fréquence locale accumulée, 0,29361 pour la fréquence externe, 0,28489 pour l'analogie avant correction et 0,19567 après prise en compte du contexte local. Les poids de mélange n'entrent pas dans ces quatre chiffres. Ce test signale une différence de distribution et un besoin de calibration. Conclure à un transfert positif à partir du seul niveau obtenu sur CATR serait prématuré.
 
 Pour répéter la campagne, `node scripts/unified/panel.mjs <sortie> counted-adaptive native all 5`. Lecture des [prévisions et retours](evidence/U31-native-runs.json.gz) à chaque ticket. Un test évaluable est marqué par un booléen dans `receipt.subscribers.world.analogy`. Les estimations antérieures se trouvent dans `exchange.expectations.world.analogy.tests`.
+
+### U31 · Retraits et décision d'architecture
+
+[Essais appariés et premiers écarts](evidence/U31-choices.json), [trajectoires et prévisions](evidence/U31-choices.json.gz), [vérification native](evidence/U31-choices-replay.json.gz). Chaque ligne porte sur les mêmes 19 jeux, 125 niveaux répertoriés, un seul jeu entièrement résolu. Les 114 parties comportent 11 380 gestes. Les 73 trajectoires distinctes après dédoublonnage exigent 7 585 gestes rejoués. Chaque résultat est apparié à la question émise avant le retour. Le script vérifie que les paquets reçus correspondent à la bonne partition et recalcule les poids de K06 à partir du témoin antérieur.
+
+| Bras | Niveaux | Gestes | Enquêtes exécutées | Effets distants sur ces enquêtes | K06 | Chemins différents du bras actif |
+|---|---:|---:|---:|---:|---:|---:|
+| silencieux | 18 | 1 865 | 0 | 0 | 159 | 19 |
+| local | 19 | 1 912 | 116 | 19 | 112 | 15 |
+| fréquence | 19 | 1 912 | 117 | 19 | 113 | 14 |
+| mélangé | 18 | 1 863 | 106 | 17 | 102 | 16 |
+| poids fixes | 19 | 1 914 | 111 | 20 | 0 | 3 |
+| actif | 19 | 1 914 | 111 | 20 | 107 | 0 |
+
+Le bras silencieux reproduit chaque chemin d'U27. Retirer K06 change le premier choix au geste 13 de LOGI, 103 de DIM2 et 82 de DIMS, sans modifier le crédit ni le coût. Retirer totalement les exemples étrangers du nouveau canal change 15 chemins. CATR progresse aussi sans ce canal, en 49 gestes au premier niveau contre 51 dans le bras actif. Le mélange empêche cette progression. Un souvenir erroné peut donc perturber le choix. Le transfert structuré n'établit ici aucun gain au-delà du modèle local. Le bénéfice sur CATR revient au changement d'enquête avec réévaluation locale. Le contrat K06 est utilisable et peut modifier une décision. Il n'est nécessaire à aucune des victoires comparées.
+
+Le [retrait sur les 138 jeux](evidence/U31-internal.json) maintient 41 jeux et 307 niveaux en [12 174 gestes vérifiés](evidence/U31-internal-replay.json.gz), 3 620 s CPU cumulées. L'écart de temps inclut les conditions de charge différentes et ne mesure pas à lui seul le coût d'un opérateur. La référence pour la suite est `counted-internal`. L'activation de la mémoire distante reste expérimentale. La valeur prédictive avant expérience et le gain de résolution doivent rester des objectifs séparés.
+
+Pour reconstruire les 19 cas, sélectionner les parties d'U27 dont au moins un ticket contient `exchange.expectations.world.investigation.opportunity`, utiliser ce même ensemble dans chaque bras et le même répertoire parent. Exécuter `node scripts/unified/choices.mjs <sortie>`. Pour rejouer les archives, `node scripts/unified/choices.mjs --replay`.
