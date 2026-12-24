@@ -5,6 +5,15 @@ import { registerHooks } from 'node:module';
 import { createHash } from 'node:crypto';
 
 export const boundaries=['isolated','filtered','filteredhid','filteredan'];
+export const slices=['treeminus','treeonly','compositionminus','compositiononly','reversecomposition'];
+// Keep the old U12 isolated (= no shared stream) distinct from an empty
+// set of learned tables. Only already signed U56a receipts use the old label.
+export function treatment(policy,receipt=false){
+  const name=policy.replace(/^counted-/,'');
+  if(name==='isolated')return receipt?'isolated':undefined;
+  if(name==='nobanks')return 'isolated';
+  if(boundaries.includes(name)||slices.includes(name))return name;
+}
 export const paths=[
   'gsa/covariance.json','gsa/methods.json','gsa/witnesses.json',
   'gsa/inquiry-sources.json','gsa/relational-sources.json','sic/gsa-goal-memory.json',

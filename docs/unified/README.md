@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U56a.** Comparer sur 138 jeux les quatre bras d’exclusion des connaissances compilées, puis croiser rotation et palette.
+**Reprise U56a.** Quatre campagnes en cours sur 4255fc273. Conserver leurs empreintes et répéter les retraits de la relation de composition avec le journal des votes.
 
 ## Critères
 
@@ -828,3 +828,9 @@ Le [contrôle de chargement](../../scripts/unified/restrict.mjs) précède les i
 Reconstruction sur un checkout complet avec `node scripts/unified/heritage.mjs` puis `node --test tests/unified/separation.test.mjs`. La réextraction facultative des statistiques originales utilise `--from ../hid08-native` avec les parties historiques disponibles. Les contrôles injectent une mauvaise empreinte, des sources manquantes, un pli étranger et un donneur supplémentaire. La nouvelle projection `shift` reproduit exactement le décalage de palette de `combined`, afin d'isoler son interaction avec la rotation. La projection historique `palette` utilise une autre permutation.
 
 316 tests, 35 témoins de continuité et typage vérifiés. Les sondes CAVA et PORT valident le raccordement des quatre bras. Les mesures de panel suivent.
+
+### U56a · Contrôles d'attribution
+
+Correction de nomenclature. Sur `4255fc273` uniquement, le bras `counted-isolated` de cette campagne vide les banques. Relancer aujourd'hui avec `counted-nobanks`. Les anciens modes `isolated` d’U12 décrivent un circuit d'observation fermé et gardent leur fonction. Les archives U56 sont distinguées par les attestations de chargement. Les [tests](../../tests/unified/separation.test.mjs) imposent la distinction.
+
+Le [contrôleur de campagne](../../scripts/unified/campaign.mjs) relie chaque crédit au préfixe vérifié en rejeu, compare les empreintes du journal et exige une observation commune avant la première divergence de mouvements. La [comparaison des quatre bras](../../scripts/unified/inheritance.mjs) porte sur les mêmes plis et les mêmes plafonds. Des [retraits complémentaires](../../scripts/unified/withdrawals.mjs) gardent ou retirent les relations de composition déjà admissibles. Un contrôle négatif inverse les soutiens et les objections sans modifier les observations indéterminées. Les essais exploratoires sur LS19 motivent une réplication ciblée en vue native et transformée avec une [trace du classement des trajets](../../scripts/unified/bridges.mjs). Cette sélection est postérieure à l'observation d'un écart. 319 tests et 35 témoins de continuité vérifiés.

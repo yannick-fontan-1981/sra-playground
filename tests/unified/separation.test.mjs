@@ -2,11 +2,19 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { digest, evidence, read, panel } from '../../scripts/unified/harness.mjs';
 import { ledger, packet } from '../../scripts/unified/heritage.mjs';
-import { boundaries, paths, restrict } from '../../scripts/unified/restrict.mjs';
+import { boundaries, paths, restrict, treatment } from '../../scripts/unified/restrict.mjs';
 import { checkPacket } from '../../scripts/unified/panel.mjs';
 import { project } from '../../scripts/hid/strategy-views.mjs';
 
 const archive=read(evidence+'U56-separation.json');
+test('the original isolated observation switch does not mean disabling the data banks',()=>{
+  assert.equal(treatment('isolated'),undefined);
+  assert.equal(treatment('counted-isolated'),undefined);
+  assert.equal(treatment('counted-nobanks'),'isolated');
+  assert.equal(treatment('counted-isolated',true),'isolated');
+  assert.equal(treatment('counted-filtered'),'filtered');
+});
+
 test('unfiltered sufficient statistics regenerate the original tables before partitioning',()=>{
   assert.deepEqual(ledger(),archive);
   assert.equal(archive.legacy.goals,80);

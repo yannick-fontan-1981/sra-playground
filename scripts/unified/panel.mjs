@@ -5,19 +5,20 @@ import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { boundaries, verifyIsolation } from './restrict.mjs';
+import { slices, treatment, verifyIsolation } from './restrict.mjs';
 import { lab, evidence, selected, game, digest, read, save, capture, matchSet, totals, sum } from './harness.mjs';
 
 const file = fileURLToPath(import.meta.url);
 export function environment() {
   for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
 }
-let exclusion;
+let exclusion,cuts;
 export function checkPacket(r){
-  const arm=r.policy.replace(/^counted-/,'');
-  if(!boundaries.includes(arm))return;
+  const arm=treatment(r.policy,!!r.separation);
+  if(!arm){assert(!r.separation);return;}
   exclusion??=read(evidence+'U56-separation.json').summaries;
-  const rows=exclusion.filter(g=>g.test.includes(r.code));
+  if(slices.includes(arm))cuts??=read(evidence+'U56-withdrawals.json');
+  const rows=(slices.includes(arm)?cuts:exclusion).filter(g=>g.test.includes(r.code));
   assert.equal(rows.length,1);
   verifyIsolation(r.separation,rows[0].arms[arm].digest);
   assert.equal(r.donors,0);
@@ -31,10 +32,10 @@ export function inputs() {
     'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs','scripts/unified/operations.mjs',
     lab+'i16-solo.mjs','scripts/unified/partition.mjs','scripts/unified/transfer.mjs',
     'scripts/unified/sources.mjs','scripts/unified/panel.mjs','scripts/unified/restrict.mjs',
-    'scripts/unified/heritage.mjs','scripts/hid/distill.mjs')
+    'scripts/unified/heritage.mjs','scripts/unified/withdrawals.mjs','scripts/hid/distill.mjs')
     .split('\n').sort();
   const hashes=code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]);
-  for(const p of [evidence+'U56-profiles.json.gz',evidence+'U56-separation.json'])
+  for(const p of [evidence+'U56-profiles.json.gz',evidence+'U56-separation.json',evidence+'U56-withdrawals.json'])
     hashes.push([p,digest(read(p))]);
   const fingerprint=digest(hashes);
   return {source:git('rev-parse','HEAD'),fingerprint,node:process.version};
@@ -79,7 +80,7 @@ export function inspect(raw,manifest) {
 // No game, group label or choice of other partitions enters the child.
 export async function trainingPacket(policy,code) {
   const name=policy.replace(/^counted-/,'');
-  if(boundaries.includes(name))return [];
+  if(treatment(policy))return [];
   if(['circulation','forwardflow','onehop','onewayhop','visibleload','literalflow','elementaryflow','elementaryhop'].includes(name))return [];
   if(['conserving','nojoin','nosplit','unchangedsize','oneproduct','unsharedsplit','immediate','immediatesingle','fixedcatalogue'].includes(name))return [];
   if(['functional','freshfunctional','lexical','exactsigns','directwords','frozenwords','literalwords','freshcycle','freshfrozen','freshdirect'].includes(name))return [];
@@ -106,8 +107,9 @@ async function worker(folder,manifest,codes,replace) {
     if(!replace&&existsSync(path)){inspect(read(path),manifest);console.log('checked',code);continue}
     const {levels,group,fold,budgets}=game.get(code);
     const examples=await trainingPacket(manifest.policy,code);
-    const arm=manifest.policy.replace(/^counted-/,'');
-    const priors=boundaries.includes(arm)?(await import('./heritage.mjs')).packet(arm,code):undefined;
+    const arm=treatment(manifest.policy);
+    const priors=slices.includes(arm)?(await import('./withdrawals.mjs')).subset(arm,code):
+      arm?(await import('./heritage.mjs')).packet(arm,code):undefined;
     const result=await run({code,levels,group},fold,budgets,'native',examples,priors);
     if(priors)assert.equal(result.separation.digest,digest(priors));
     const packet=examples?{memoryDigest:digest(examples),donors:examples.length}:{};

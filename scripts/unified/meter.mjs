@@ -26,6 +26,10 @@ export function meter() {
             priorReview: counts(lib.review), revised: !!lib.changed,
             ...(q ? {
               checks: q.checked, triggered: q.fired, issued: q.issued, bound: q.covered,
+              ...(q.trajectory?.vote ? {routePrior:structuredClone({
+                choice:q.kind,locked:q.trajectory.locked,trail:q.trajectory.trail,
+                ...q.trajectory.vote,
+              })} : {}),
               informative: q.informative, deferred: q.deferred,
             } : {}),
           } : {}),
