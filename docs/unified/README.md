@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U55d.** Mode lexical prêt, 301 tests et 35 témoins de continuité passés. Mesurer séparément la généralisation, le transfert des ordres et les révisions de règles.
+**Reprise U55e.** 48 jeux, 363 niveaux et aucun recul natif. Vérifier la cause de l’échec sans mémoire, puis reprendre le raisonnement sur les ressources.
 
 ## Critères
 
@@ -727,3 +727,17 @@ Le [lecteur](../../src/gsa/signs.mjs) cherche des suites de signes, des liaisons
 Le [calcul de relations](../../src/gsa/word-relations.mjs) aligne les segments de la question et les membres gauches par jointure de l’algèbre. Il conserve plusieurs découpages et compose les résultats intermédiaires par alphabet. Si la sélection porte sur les règles elles-mêmes, les deux expressions deviennent des contraintes. La recherche inverse lie les variables des règles, y compris celles qui réapparaissent, et conserve les écarts internes d’un groupe modifié par une même commande. Le coût inclut chaque édition et chaque déplacement du sélecteur. Les chemins d’alphabets sont simples. L’élagage par coût et les plafonds de recherche empêchent de prétendre à l’énumération générale de toutes les grammaires.
 
 Les [tests indépendants](../../tests/unified/translation.test.mjs) contrôlent les ambiguïtés, le partage des variables, la suspension des preuves, la composition, le refus d’un calcul incomplet et les impossibilités. Une recherche en largeur confirme le coût minimal de parcours sur les 1 538 combinaisons de sous-ensemble et position de départ d’anneaux de une à sept places. Ce résultat est limité à la navigation sur anneau avec éditions imposées. Le mode `lexical` permet la confrontation au panel, avec témoins sans invariance, sans composition, sans révision des règles et avec apprentissage des ordres limité à une scène.
+
+## U55e · Règles modifiables et complémentarités
+
+Le [panel natif](evidence/U55e-native.json) sur `8cc520f9a` atteint **48/138 jeux et 363/931 niveaux**, 14 368 gestes [archivés](evidence/U55e-native-runs.json.gz) et [rejoués](evidence/U55e-native-replay.json.gz). TR87 seul change, de 0 à 6 niveaux. Les 357 niveaux communs gardent leurs 9 698 gestes. Durées cumulées 2 703,411 s, CPU 3 051,422 s. Les 10 172 prévisions donnent 9 384 confirmations, 402 réfutations, 344 crédits et 42 changements sans verdict. Couverture instrumentée de 57 contrats sur 443, 13 modules et 53 opérations. Ces compteurs n’attribuent pas à eux seuls une victoire.
+
+Le [contrôle](../../scripts/unified/translation.mjs) reconstruit la connaissance accessible à chaque étape, vérifie les plans, les modifications et les relations finales. TR87 demande 21, 32, 28, 21, 14 et 23 gestes. Les 21 gestes d’investigation se répartissent sur les trois premiers plateaux. Les 99 observations de succession produisent 97 preuves distinctes pour 21 relations. Les trois derniers plans consultent respectivement 7, 14 et 21 relations déjà attestées sur un autre plateau. Même parcours physique après rotation et recoloration. L’identification par le seul dessin orienté échoue dès le premier plateau.
+
+| Retrait sur TR87, résultats identiques sur les deux vues | Aucun | A seul | B seul | A et B | Interaction en jeux / niveaux |
+|---|---:|---:|---:|---:|---:|
+| A composition des relations, B révision des règles | 3 | 4 | 3 | 6 | +1 / +2 |
+| A mémoire entre plateaux, B révision des règles | 4 | 4 | 5 | 6 | +1 / +1 |
+| A mémoire entre plateaux, B composition des relations | 3 | 3 | 5 | 6 | +1 / +1 |
+
+Les [18 essais](evidence/U55e-controls.json) représentent [2 062 gestes](evidence/U55e-controls.json.gz), dont [1 828 exécutés après dédoublonnage](evidence/U55e-controls-replay.json.gz), 353,805 s cumulées et 274,582 s CPU. Les trois interactions concernent une seule victoire. Le mécanisme précis du dernier échec sans mémoire mérite un retrait supplémentaire. La table révisée autorise deux sorties pour le même mot dans le même canal. Un témoin d’existence de la traduction souhaitée ne garantit donc pas qu’elle sera retenue.
