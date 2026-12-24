@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59o.** Poursuivre les contrôles U59m1 à U59m5, vérifier les deux grandes qualifications après rejeu, puis mesurer les effets du retrait des données et de la mise en mémoire des affectations. U59p explore les changements de décor.
+**Reprise U59p.** Référence native U59j vérifiée sur `89d9d464e`, avec les banques réapprises. Suivre les dix vues transformées, les changements d’échantillonnage et les retraits de coopération sur cette même version. Les développements U59k à U59p restent des expériences séparées tant que leurs effets sur le panel ne sont pas contrôlés.
 
 ## Relancer le pilote
 
@@ -1313,3 +1313,23 @@ Les [138 parties](evidence/U59g3-native.json) avec autorisations neutres et mém
 Le [témoin du second tirage](evidence/U59m0.json) réplique le sens du transfert de U59d sur les 24 nouvelles cartes. Avec la mémoire de contacts ARC, le résultat passe de 45 à 57 sur 96 et de 2 809 à 2 492 gestes, soit 15 gains, trois pertes et 317 gestes économisés. Les trois pertes concernent les charges liées des cartes 2 et 15 puis les deux modifications simultanées sur la carte 21. Sur les quatre lois regroupées, six géométries ont un solde positif, 18 un solde nul. Le décompte des chemins minimaux monte de 20 à 27. Le CPU cumulé passe de 1 506,973 à 1 431,214 s.
 
 Les [192 parties](evidence/U59m0.json.gz) comportent 2 289 comparaisons de gestes avant divergence des observations. Le [contrôle](evidence/U59m0-study.json) confirme que la révision et l’anticipation sont inactives dans cette condition. Ces tâches n’entrent pas dans les 138 jeux ARC.
+
+### U58g · Correction combinée du repère et des retours
+
+L’[essai intégral tourné et recoloré](evidence/U58g-combined.json) de `fa91a0b4d` atteint **51 jeux et 381 niveaux**. Les [14 290 commandes](evidence/U58g-combined-runs.json.gz) ont toutes été [rejouées](evidence/U58g-combined-replay.json.gz). Le sous-ensemble historique donne 21/22 et 146/149 en 4 742 gestes. Le temps cumulé atteint 7 777,442 s, dont 5 586,099 s CPU pour le pilote.
+
+Par rapport à U58 sur la même vue, SB26 passe de 0 à 8, SKBN de 2 à 6, GRAV de 5 à 6, SS06 de 6 à 8 et SS09 de 1 à 2. Quatre fins de jeu et 16 niveaux de plus, sans perte. HOLE garde 6/6 avec une commande supplémentaire. Les six trajectoires modifiées changent le score de cinq jeux. Les 18 journaux distincts recouvrent aussi des différences de raisonnement à commandes constantes.
+
+Par rapport au **natif de U58g**, seulement 59 trajectoires physiques sont identiques. AR25, SWCH et EVAS perdent chacun un niveau. TU93, TRIA, DICO et SPOR en gagnent chacun un. Le gain net d’un niveau n’implique donc aucune invariance générale. La qualification de U59j reprend ce contrôle après réapprentissage.
+
+## U59j · Qualification native du candidat autonome
+
+Le [panel de référence](evidence/U59j-native.json) à la révision [89d9d464e](https://github.com/yannick-fontan-1981/sra-playground/commit/89d9d464eb725a36d234aad51d97923b6db99c94) emploie `counted-reliable-coupledtrace`. Il donne **51 jeux sur 138, 380 niveaux sur 931**, [14 252 gestes](evidence/U59j-native-runs.json.gz) [rejoués intégralement](evidence/U59j-native-replay.json.gz). Les groupes équivalents du destinataire sont retirés des banques réapprises, les indications de professeur sont désactivées et le répertoire des principes écrits reste disponible. Le pilote s’appuie toujours sur des compétences programmées. Aucun geste extérieur n’est entré dans ces parties. Le corpus de développement ARC est connu des concepteurs.
+
+- Contre AN753, 11 fins et 80 niveaux supplémentaires, avec 15 jeux améliorés et aucune baisse de niveau. Les nouvelles fins sont TR87, CRAF, GARE, SELE, UPST, TRCP, CWSE, SS05, SS06, SS07 et SS08. CATR et SS11 gagnent un niveau, SS13 six, DIM3 cinq. Les 300 passages communs demandent 6 862 gestes contre 6 992. Treize sont plus courts, aucun plus long.
+- Contre U58g natif avec les données historiques filtrées, les 138 scores par jeu sont identiques et 111 trajectoires physiques aussi. Les 380 passages communs passent de 10 010 à 9 960 gestes. Neuf sont plus courts et aucun plus long. Les 123 journaux modifiés ne valent pas 123 progrès. ELAS récupère le premier passage perdu sous U59f.
+- Durée cumulée des parties 7 476,860 s et CPU pilote 5 456,338 s. Les essais concurrents affectent les durées. Sur 969 décisions avec plusieurs propositions, 834 comportent un désaccord et 167 un accord sur l’action retenue. Ces cas se recoupent.
+
+La [reconstruction](evidence/U59j-learning.json) à partir des [reçus intégraux](evidence/U59j-learning-receipts.json.gz) vérifie 30 677 propositions et 58 079 justifications, dont 17 659 négatives. En fin de jeu, 15 604 propositions restent ouvertes, 8 283 soutenues, 6 114 réfutées et 676 contestées. Le modèle partagé émet 6 928 tests, dont 6 374 confirmés, 210 réfutés et 344 indécidables. Il réutilise 206 relations de contact distinctes à 382 reprises dans une scène ultérieure de 43 jeux. Cette réutilisation à l’intérieur des jeux est distincte de la circulation de connaissances entre familles.
+
+Le pilote émet 10 348 prévisions de décision. On observe 9 611 confirmations, 333 réfutations, 362 crédits et 42 changements non tranchés. Les deux comptages de prévisions concernent des couches différentes. Les 14 253 examens de scène incluent une observation d’EVAS sans geste. Le [registre des capacités](evidence/U59j-native-operations.json) constate 46 identifiants avant l’action et 10 supplémentaires au retour. Sur les 443 fiches, 387 n’ont pas d’appel enregistré. Ces 56 identifiants correspondent à 51 méthodes. L’ensemble diffère de celui de même taille d’AN228c par l’ajout de K06 et l’absence de K02. Les 28 cohérences ont été déclenchées, reliées à une action et émises au moins une fois. L’activation seule laisse ouverte la valeur causale de chaque cohérence.
