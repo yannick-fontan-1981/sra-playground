@@ -57,3 +57,13 @@ test('Shared successes isolate costs, while the same visual skill can help and i
   assert.equal(gain.code, 'REWI');
   assert.equal(gain.wonWith - gain.wonWithout, 4);
 });
+
+test('A skill learns from the base pilot even with HID-13 role revision disabled', () => {
+  execFileSync(process.execPath, [path('an753-handoff.mjs')]);
+  const { cohort, changes, records } = JSON.parse(readFileSync(path(name + '-feedback.json')));
+  assert.deepEqual(cohort, report.interactions.usedComposition);
+  assert.equal(records.length, 15);
+  assert.deepEqual(changes, [
+    { code: 'PORT', prefix: 16, contacts: [5, 8], withFeedback: 6, without: 3, proposals: 94 },
+  ]);
+});

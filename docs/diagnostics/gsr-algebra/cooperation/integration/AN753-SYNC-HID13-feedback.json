@@ -1,0 +1,182 @@
+{
+  "source": "9556613e3c70d3a71a3e215df2c84a2624c14d6e",
+  "hookHash": "437309b675ae7149119f7e6ae196244c81157d1ce0eaae974fa1e760ccd5f819",
+  "cohort": [
+    "LP85",
+    "CONN",
+    "PORT",
+    "FITE",
+    "TICT",
+    "SERI",
+    "ISOS",
+    "REWI",
+    "ONDE",
+    "DAME",
+    "HDL2"
+  ],
+  "changes": [
+    {
+      "code": "PORT",
+      "prefix": 16,
+      "contacts": [
+        5,
+        8
+      ],
+      "withFeedback": 6,
+      "without": 3,
+      "proposals": 94
+    }
+  ],
+  "records": [
+    {
+      "tag": "cut",
+      "code": "LP85",
+      "won": 8,
+      "state": "WIN",
+      "actions": 110,
+      "trajectory": "aaba62f274c97ea6e7cf34cb8be585af9528a34d703c9f3877bfc01f91fc215e",
+      "simulations": "a1adb2282ffae5693b40bd47e237479b5acb2977b08c32a9b0284ba83a14fb6e",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "CONN",
+      "won": 6,
+      "state": "WIN",
+      "actions": 50,
+      "trajectory": "7c5048a1380f63d769e94c119c6db6448847e19d0391dcb2884f5dda166c3292",
+      "simulations": "0d4425a7b44203c9637a2628723a0415d9fffb857e7568ecd1b66bf70b932260",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "PORT",
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "actions": 83,
+      "trajectory": "fe5434825ae967b73e76da816765a03cec638b91ae3138cf37786efbbe694cfd",
+      "simulations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "FITE",
+      "won": 6,
+      "state": "WIN",
+      "actions": 69,
+      "trajectory": "eac84b3f4d8f96f2e28cd686933ead8ecc5860b9da76c422b06d440758b9076f",
+      "simulations": "dca90f2c380230849992ce55fa0b98e176f32959ede0274945cd5f22c2f4de52",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "TICT",
+      "won": 6,
+      "state": "WIN",
+      "actions": 54,
+      "trajectory": "66e0f119979f777a5c06d3a7751222afe61a5f711203cff87b8b8865c6a6c2ff",
+      "simulations": "29483e8f0bd75722165e6f44374301a9c8876c3afb9a4fe91609ad09393ff997",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "SERI",
+      "won": 6,
+      "state": "WIN",
+      "actions": 24,
+      "trajectory": "e3fae8352f2f9166997ae96f702bcdfd26c3d5f7064fc205dbfa4e9365438bad",
+      "simulations": "caeaaddc67ee41045d5d29222b4bcf542c54f93f4b2acaac645632f8750aebc9",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "ISOS",
+      "won": 6,
+      "state": "WIN",
+      "actions": 33,
+      "trajectory": "06f6ff5f1e230f4f055ee1a3bc23f4cd7d0c202d3576352051921192317f1720",
+      "simulations": "80b57e1c40f4d20f55e8b07a90b494d2d935a2c56eb2a593cf64047728a14be0",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "REWI",
+      "won": 6,
+      "state": "WIN",
+      "actions": 31,
+      "trajectory": "d6a13c9acdf64cb4509cae2e2e3a66ed9a44d0e6563b1b3ffceb62e3cd7c8975",
+      "simulations": "78beed14be52860f6455639fbc4f52e86952d1d6b4327306663b222c6f7bbd27",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "ONDE",
+      "won": 6,
+      "state": "WIN",
+      "actions": 23,
+      "trajectory": "3b38d6515d3bc3481ef2b606bd547e1332f2740ad51c2a79e5dfc955e6922081",
+      "simulations": "74ed7499bf778f7126380145742cc19f1c7c84391b2f277ac0dd01b1e9180298",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "DAME",
+      "won": 6,
+      "state": "WIN",
+      "actions": 59,
+      "trajectory": "98145ace6f5224614616d62b3c54a07bc8fe1efdebac2a56b92e60ba4e9b0571",
+      "simulations": "33ece929835dc0c912b22e7a68732541d951a767f8b7df6ed81c3a7b0a6ec2d3",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "cut",
+      "code": "HDL2",
+      "won": 8,
+      "state": "WIN",
+      "actions": 359,
+      "trajectory": "89f1a16bf0f8dffa2c8ee9c024024ff5464336a71893ebff82f455f2df4e27c9",
+      "simulations": "0c92b2275b8ded9816527ff24b7d2a932b40ffee6ba7e18d69c60955594e9413",
+      "revisions": "d9c5577b86270617b56c866627285d534427301a36f572d2af7bfd4b4492a182"
+    },
+    {
+      "tag": "sham",
+      "code": "PORT",
+      "won": 6,
+      "state": "WIN",
+      "actions": 110,
+      "trajectory": "6f459cea6b3a33dee1c0ce74b3d79c835b7e7f8f43f9d4b6c68991137520bb68",
+      "simulations": "f82171a427b16c6c36a250798423c82937e951c5917d11e18c4f2b27d7923035",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "win",
+      "code": "PORT",
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "actions": 83,
+      "trajectory": "fe5434825ae967b73e76da816765a03cec638b91ae3138cf37786efbbe694cfd",
+      "simulations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "transitions",
+      "code": "PORT",
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "actions": 83,
+      "trajectory": "fe5434825ae967b73e76da816765a03cec638b91ae3138cf37786efbbe694cfd",
+      "simulations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "tag": "no-revision",
+      "code": "PORT",
+      "won": 3,
+      "state": "NOT_FINISHED",
+      "actions": 83,
+      "trajectory": "fe5434825ae967b73e76da816765a03cec638b91ae3138cf37786efbbe694cfd",
+      "simulations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ]
+}

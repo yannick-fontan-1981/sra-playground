@@ -31,7 +31,24 @@ Sur les 11 901 actions du duo, 493 sont associées à des prévisions de compo
 
 Le [pilote autonome](i16-solo.mjs) active la composition avec `GSA_COMPOSE=all`. Le [code de composition](../../../../../src/gsa/composition.mjs) examine ses compétences avant de solliciter le pilote qui contient les [modèles HID](../../../../../src/gsa/autonomous.ts). Le programme peut céder la décision, observer les effets d’une action du pilote ou reprendre la main. Les deux options ne comparent pas systématiquement leurs prévisions avant d’agir. Le partage d’un pilote peut ainsi préserver deux séries de solutions sans produire une troisième série.
 
-Une coopération est déjà visible avec le socle antérieur. Sur PORT, les gestes 5 et 8 permettent au modèle de réutiliser deux sorties mesurées lors d’une traversée. Le planificateur de passages propose ensuite 94 des 110 gestes de la partie. Les [deux contacts qui changent la carte](AN753-crossings.json) sont vérifiés dans les observations. Cette coopération existait déjà sans la révision HID-13.
+## Ce que le modèle apprend en regardant jouer le pilote
+
+Sur les onze jeux où la composition a joué au moins une fois, on a coupé une seule transmission. Une compétence en observation ne reçoit plus le geste choisi par le pilote et son résultat. Le pilote reçoit toujours son propre retour. Les compétences gardent leurs propositions et l’observation de leurs propres gestes. Le [contrôle expérimental](an753-feedback-hook.mjs) s’applique en mémoire dans le processus de test. Les onze jeux sont rejoués depuis le début, sans imposer les gestes du témoin.
+
+**PORT est le seul de ces onze jeux dont la trajectoire change.** Les seize premiers gestes sont identiques. Au premier niveau, les traversées 5 et 8 donnent deux sorties différentes portant une même marque. À la réussite du niveau, le [modèle des passages](../../../../../src/gsa/passage-model.mjs) conserve cette correspondance. Il propose ensuite 94 des 110 gestes de la partie. Le [contrôle des deux traversées](AN753-crossings.json) est vérifié contre les retours du pilote combiné.
+
+| Informations transmises au modèle par le pilote sur PORT | Niveaux gagnés | Gestes | Décisions de la carte |
+|---|---:|---:|---:|
+| Tous les retours, y compris avec un filtre toujours ouvert | 6/6 | 110 | 94 |
+| Aucune transmission | 3/6 | 83 | 0 |
+| Uniquement les transitions qui terminent un niveau | 3/6 | 83 | 0 |
+| Uniquement les transitions qui ne terminent pas un niveau | 3/6 | 83 | 0 |
+
+Les trois retraits reproduisent exactement les 83 gestes et retours du socle. La réussite exige donc à la fois les traversées et le retour final **dans cette implémentation**. La règle qui valide la correspondance est programmée. Les sorties et leur marque sont apprises pendant le jeu. La compétence conserve ce savoir d’un niveau au suivant.
+
+Désactiver la révision HID-13 en conservant la transmission donne aussi 6/6. Si on coupe également la transmission, le résultat retombe à 3/6. La coopération existe avec le pilote antérieur. Elle ne constitue donc pas une victoire exclusive au couplage de la révision HID-13 et de la composition.
+
+[Les 15 essais et leurs empreintes](AN753-SYNC-HID13-feedback.json) · [Vérificateur](an753-handoff.mjs)
 
 ## Coût de la priorité donnée à la composition
 
@@ -45,20 +62,22 @@ Il faut donc distinguer la force des indices qui justifient l’intervention d�
 
 ## Protocole et limites
 
-Les essais utilisent [5cf0ac224](https://github.com/yannick-fontan-1981/sra-playground/commit/5cf0ac224b33d68fad580a99c7d9d18a042bbced), Node 24.22.3 et le [panel AN741](AN741-panel.json). Chaque jeu a un processus de décision neuf, avec les mêmes ouvertures, graines et plafonds par niveau. Aucune séquence témoin n’entre dans le pilote. Le temps de calcul n’est pas comparé. Un gain de gestes sur des jeux incomplets peut simplement correspondre à un arrêt plus précoce.
+Les quatre configurations utilisent [5cf0ac224](https://github.com/yannick-fontan-1981/sra-playground/commit/5cf0ac224b33d68fad580a99c7d9d18a042bbced), Node 24.22.3 et le [panel AN741](AN741-panel.json). Chaque jeu a un processus de décision neuf, avec les mêmes ouvertures, graines et plafonds par niveau. Aucune séquence témoin n’entre dans le pilote. Le temps de calcul n’est pas comparé. Un gain de gestes sur des jeux incomplets peut simplement correspondre à un arrêt plus précoce.
 
 - Les deux configurations avec composition ont été exécutées sur les 138 jeux. Les trajectoires de la composition seule sont comparées aux [reçus AN753](AN753-repeat.json.gz).
 - Les deux témoins sans composition reprennent 137 paires de la [campagne HID-13](../../../../hid/HID-13/axes/results.json) au [commit 4a10b2cde](https://github.com/yannick-fontan-1981/sra-playground/commit/4a10b2cde147998c718e4b6de706be74647e6d90). Entre ces deux versions, aucun changement du pilote, du moteur natif ou de la procédure de jeu n’affecte ces témoins. Le rapport a été recalculé à partir des reçus archivés. Les 137 témoins de base correspondent aux empreintes AN753. Les deux configurations manquantes sur HDDM ont été exécutées localement. Elles échouent toutes deux après 80 gestes.
 - Un contrôle complémentaire garde HID actif et retire la compétence `compose-view` dans les deux jeux où elle intervient. Un rejeu sans pilote vérifie séparément les 11 901 retours natifs du duo. Les [reçus compacts](AN753-SYNC-HID13.json.gz) contiennent les commandes, les empreintes du retour après chaque geste et les témoins utilisés pour le rapprochement.
 - Les jeux sont connus des développeurs. La mesure porte sur ce panel et sur les options expérimentales explicitement activées. Elle ne prouve pas une généralisation à des univers inconnus. Le site et le comportement par défaut restent inchangés.
+- Le contrôle de transmission utilise [9556613e](https://github.com/yannick-fontan-1981/sra-playground/commit/9556613e3c70d3a71a3e215df2c84a2624c14d6e). Seuls le rapport et ses diagnostics ont changé depuis la version des quatre configurations. Les deux parcours de PORT ont été rejoués dans le moteur natif. Les niveaux réussis se terminent aux gestes 16, 34 et 61 sans transmission, puis aux gestes 16, 34, 60, 77, 94 et 110 avec transmission.
 
 ### Vérifier les archives
 
-Depuis la racine du dépôt, la première commande vérifie le rapport et le CSV. La deuxième rejoue les commandes dans le moteur natif et régénère l’attestation.
+Depuis la racine du dépôt, les deux premières commandes vérifient le rapport, le CSV et les témoins de transmission. La troisième rejoue les commandes dans le moteur natif et régénère l’attestation.
 
 ```powershell
 $lab = 'docs/diagnostics/gsr-algebra/cooperation/integration'
 node "$lab/an753-sync-hid.mjs"
+node "$lab/an753-handoff.mjs"
 node "$lab/an752-replay.mjs" AN753-SYNC-HID13 AN753-control all
 ```
 
@@ -87,3 +106,5 @@ node "$lab/an753-sync-hid.mjs" --capture $root
 node "$lab/an752-replay.mjs" AN753-SYNC-HID13 AN753-control all
 node "$lab/an753-sync-hid.mjs" --write
 ```
+
+Pour répéter uniquement les quinze contrôles de transmission avec les archives publiées, exécuter `node "$lab/an753-handoff.mjs" --run "$env:TEMP/reprise-transmission-AN753"` dans une copie du dépôt contenant ces diagnostics. Choisir un répertoire de résultats neuf. Chaque essai vérifie que le filtre a été chargé dans le pilote anonyme. Le vérificateur s’arrête si la trajectoire obtenue ne correspond à aucun des deux parcours déjà contrôlés.
