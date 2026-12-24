@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59e.** Mesurer les retraits sur les deux destinataires des relations et les deux bénéficiaires des préférences. Reprendre le panel à partir des seules expériences du pilote. Maintenir séparé le test externe figé sur c940ccd10.
+**Reprise U59f.** Qualifier les banques réapprises sur tout le panel avec le lanceur corrigé et les six retraits U59g. Poursuivre U58 et les séries externes figées. Ne substituer aucun bras avant comparaison par jeu.
 
 ## Critères
 
@@ -1096,3 +1096,17 @@ L’autre entrée est le journal des enquêtes de chaque partie. Un chemin relat
 **Contrôles prévus.** L’[assemblage](../../scripts/unified/refit.mjs) utilise les règles écrites avec une autorisation neutre et les seuls épisodes U59a (`opencontacts`). `selfrelations` ajoute les enquêtes, `selfeffects` ajoute les préférences et effets, `selftaught` les deux. Les 60 parties enregistrées croisent cet ajout avec le retrait des relations de composition, l’inversion de leur signe et la séparation des sites, commandes et effets. Le seul soutien décisif extérieur au groupe de LS19 et LS20 pour le préfixe C28 combinant C07 et C21 provient de 28 observations de HOLE sur des commandes ponctuelles. Le [vérificateur](../../scripts/unified/self-audit.mjs) doit retrouver le vote, le plan proposé et son usage effectif. La qualification des 138 jeux comparera aussi l’effet de l’autorisation seule et celui des expériences seules.
 
 Reconstruction avec `node scripts/unified/self-training.mjs` puis `node scripts/unified/refit.mjs`. Pour les retraits, exécuter `node scripts/unified/treatments.mjs induction ../mesures 2`, puis `node scripts/unified/self-audit.mjs ../mesures`.
+
+### U59b · Transfert de contacts sans exemple du destinataire
+
+Les [32 parties](evidence/U59b-controls.json.gz) au SHA `c940ccd10` donnent cinq parcours distincts au sens du [rejeu](evidence/U59b-controls-replay.json.gz) avec 568 gestes exécutés pour 3 644 enregistrés. Durée cumulée 1 174,768 s, CPU 1 171,425 s. La [mesure appariée](evidence/U59b-controls.json) porte sur le destinataire identifié au retrait antérieur, donc elle ne constitue pas un échantillon aléatoire.
+
+- **Axes complémentaires.** En vue native et en vue combinée de SKBN, aucun exemple, les seuls horizontaux et les seuls verticaux donnent 2/6 en 112 gestes. Les deux axes donnent 6/6 en 116 gestes. Interaction +1 jeu, +4 niveaux et +4 gestes. Le couple minimal reproduit le succès. Chaque membre seul, un horizontal dupliqué et des contacts de sens inversé reproduisent l’échec. Les neuf contacts de parties inachevées suffisent aussi. Le succès suit le même parcours physique que le témoin historique.
+- **Mémoire × repère.** Sans puis avec la mémoire dans chaque état du repère, les niveaux valent 2, 6, 2, 6 en natif et 2, 2, 2, 6 en combiné. L’interaction de +4 niveaux ne concerne que cette dernière vue. Le transfert avant intervention est tracé dès les gestes 1, 23, 59 et 98 avec les deux mécanismes. Six prévisions de contact immédiat sur six se vérifient. En vue combinée sans le repère, deux sur deux se vérifient également, puis la progression s’arrête. La justesse des premières prévisions ne suffit donc pas.
+- **Portée.** Le système connaît déjà la représentation des contacts et la procédure d’analogie. Il apprend les attestations l’autorisant à proposer une action. Les deux axes ne représentent pas deux familles indépendantes. SKBN était déjà résolu par AN753, ce résultat n’ajoute aucune victoire au décompte des gains natifs.
+
+Reproduire avec `node scripts/unified/treatments.mjs reacquisition ../contacts 2` et `node scripts/unified/analogy-audit.mjs ../contacts`. Le [contrôle](../../scripts/unified/analogy-audit.mjs) reconstitue les rôles et la provenance de chaque projection et compare les actions à une distance d’un pas.
+
+### U59f–g · Qualification du réapprentissage
+
+La première tentative en panel avec `selftaught` a révélé une attente circulaire entre la capture et le lanceur, avant toute mesure. La capture charge maintenant le vérificateur à la demande. Tous les bras du nouveau panel repartent de la même révision. Les retraits croisent autorisation neutre et contacts, puis relations et effets sur la base ainsi obtenue. La différence entre une bibliothèque écrite autorisée par défaut et des attestations réellement apprises restera explicite.

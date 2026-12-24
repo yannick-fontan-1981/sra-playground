@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import { observedProfile } from '../hid/distill.mjs';
 import { flatten } from '../../src/gsa/interaction-evidence.mjs';
 import { digest,evidence,game,read,save,sum } from './harness.mjs';
-import { checked,armSummary } from './campaign.mjs';
 import { replay } from './replay.mjs';
 
 export const sourceFile=evidence+'U59e-public.json.gz';
@@ -81,6 +80,9 @@ export async function derive(row){
 }
 
 export async function refit(){
+  // campaign → metrics → panel. Import only on the capture side, since
+  // the panel worker also loads this module to consume the frozen table.
+  const {checked,armSummary}=await import('./campaign.mjs');
   const arm=checked('U59a-native');
   assert.equal(arm.policy,'counted-nobanks-recording');
   const packets=read(evidence+'U59a-learning-receipts.json.gz');
