@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U30.** Pilote instrumenté, tests et contrôle TypeScript validés. Comparer les paquets et les arbitrages à politique fixe sur les 19 occasions et le panel. Traiter ensuite les concepts en échec sur les interactions de plusieurs mobiles.
+**Reprise U31.** Le bras actif est rejoué. Finir le retrait complet de la mémoire et les six bras appariés. U32–U35 étudient la formation de rôles fonctionnels, les surfaces et les apparences superposées.
 
 ## Critères
 
@@ -383,3 +383,13 @@ Pour arbitrer une enquête où plusieurs expériences sont possibles, le contrat
 **Témoins prévus.** Le parent valide la [partition](../../scripts/unified/partition.mjs) puis envoie au processus anonyme un unique paquet filtré. Dans le mode `recall` les propositions restent silencieuses. Le mode `adaptive` les active. Le mode `internal` ne reçoit aucun exemple étranger. `frequency` remplace l'analogie par la moyenne des fréquences des sources. `shuffled` mélange les tuples de résultats par famille d'intervention. `fixed` laisse les deux poids à égalité. Ces retraits portent sur la nouvelle voie. Les modes historiques demeurent disponibles et gardent leurs mémoires propres. Le passage d'une famille à l'autre reste à mesurer par rejeu.
 
 Les 19 jeux d'intervention sont sélectionnés avant le test à partir des propositions silencieuses d'U27. Vérifier le périmètre aussi sur l'intégralité des 138 jeux. Conserver une version silencieuse en cas de perte ou d'absence d'utilité prouvée.
+
+## U31 · Une décision modifiée suffit-elle à mieux résoudre ?
+
+**Bras actif.** [Version a85661b6e](https://github.com/yannick-fontan-1981/sra-playground/commit/a85661b6ef0be64324a86a393746e8ccda85d396), [mesures](evidence/U31-native.json), [12 176 gestes rejoués](evidence/U31-native-replay.json.gz). 41 jeux entiers sur 138 et 307 niveaux sur 931. Aucune perte par rapport à U27. Les 306 niveaux déjà obtenus coûtent 7 278 gestes au lieu de 7 280. Les deux gestes économisés sont sur SELE. CATR franchit son premier niveau en 51 gestes et dépense 80 gestes sans franchir le suivant. Le coût cumulé des pilotes est de 4 339 secondes CPU. Les 19 trajectoires modifiées correspondent exactement aux jeux repérés avant l'intervention.
+
+K06 entre dans le routage avec 107 calculs sur les 111 expériences choisies. 57 contrats observés dont 46 avant la décision, 10 modules instrumentés sur 57. Parmi ces expériences, huit s'accompagnent d'un changement de la composante touchée et vingt d'un changement hors de son rectangle. Les catégories se recouvrent. Le premier choix selon U26 est modifié 66 fois en prenant en compte les estimations. Le retrait de K06 doit encore distinguer le rôle de la pondération de celui des hypothèses pondérées.
+
+**Portée de la conclusion.** Les gestes du pilote sélectionnent des zones différentes de celles de l'échantillonneur U28. Sur les 4 573 clics évaluables, la perte de Brier agrégée par geste pour l'effet distant vaut 0,14170 pour la fréquence locale accumulée, 0,29361 pour la fréquence externe, 0,28489 pour l'analogie avant correction et 0,19567 après prise en compte du contexte local. Les poids de mélange n'entrent pas dans ces quatre chiffres. Ce test signale une différence de distribution et un besoin de calibration. Conclure à un transfert positif à partir du seul niveau obtenu sur CATR serait prématuré.
+
+Pour répéter la campagne, `node scripts/unified/panel.mjs <sortie> counted-adaptive native all 5`. Lecture des [prévisions et retours](evidence/U31-native-runs.json.gz) à chaque ticket. Un test évaluable est marqué par un booléen dans `receipt.subscribers.world.analogy`. Les estimations antérieures se trouvent dans `exchange.expectations.world.analogy.tests`.
