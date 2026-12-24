@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U48d.** La priorité revient aux descriptions de raisonnement des 100 jeux. Le [registre](distillation/sources.json) sépare les sources des [analyses de Codex](distillation/cases). Chaque verdict doit avoir une portée explicite.
+**Reprise U48e.** Les 100 descriptions sont retrouvées sur la tête distante du dépôt des oracles. Les [premières analyses](distillation/cases) et les [contrastes natifs](distillation/trials.json) sont séparés des scores autonomes.
 
 ## Où s'arrête le programme initial
 
@@ -1959,9 +1959,9 @@ node --max-old-space-size=2688 scripts/unified/signal-study.mjs U59j
 
 Le [traitement HID-08](../../scripts/hid/distill.mjs) relevait la première mention de six familles de mots et une empreinte du texte. HID-09 opposait ensuite des explications d’effets de commandes. Les verdicts sur ces traces ne suffisent pas pour attribuer à l’agent la compréhension des arguments des auteurs. La présente reprise traite cette lacune de U48–51.
 
-Le [registre](distillation/sources.json) trouve 100 dossiers. Les 89 textes nommés `<JEU>_description_raisonnement.md` sont identiques à ceux de HID-08. ETAG, GARE et TICT ont un dialogue du premier niveau sans ce texte. ELAS, GLOB, GMAP, GRAV, HOLE, TRIA, VOIS et WEAV ont des enregistrements de gestes seuls. Pour ces onze cas, identifier les reconstructions de Codex et limiter les hypothèses aux observations publiques. Les sources restent hors du pilote.
+Le [registre](distillation/sources.json) contient **100 descriptions de raisonnement** du dépôt ARC-AGI-3-Yannick-Fontan, figé à la tête distante [786dcf51c](https://github.com/yannick-fontan-1981/ARC-AGI-3-Yannick-Fontan/tree/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/docs/oracles). La branche de travail locale des oracles, plus ancienne, ne contenait que 89 textes. Les restaurations `eba82d0ec` et `706c83eaa` ont rétabli TICT, TRIA, VOIS, WEAV, ELAS, ETAG, GARE, GLOB, GMAP, GRAV et HOLE. Parmi les 89 autres fichiers, 87 ont la même empreinte que les sources historiques. **GABA et RSWP comportent des révisions**. La première précise quelle relation de recouvrement tester et la seconde réfute un ancien témoin. Les sources restent hors du pilote.
 
-668 enregistrements manuels portent sur 627 couples jeu et niveau. Plusieurs chemins décrivent parfois le même niveau. Sur les 636 niveaux du panel des cent jeux, les captures historiques HID-08 complétées comptent 15 046 gestes, 624 parcours avec crédit et 12 sans crédit. 626 suivent un enregistrement manuel, parfois jusqu’à une frontière anticipée. La pratique et une tentative autonome complètent le corpus. Ce sont des témoins d’enseignement. Les résultats autonomes sont comptabilisés séparément.
+Les 651 enregistrements manuels de cette version portent sur 627 couples jeu et niveau. Plusieurs chemins décrivent parfois le même niveau. Sur les 636 niveaux du panel des cent jeux, les captures historiques HID-08 complétées comptent 15 046 gestes, 624 parcours avec crédit et 12 sans crédit. 623 suivent un enregistrement de la version actuelle jusqu’au dernier geste de la trace, parfois jusqu’à une frontière anticipée. Les autres sont identifiés individuellement dans le registre. Ce sont des témoins d’enseignement. Les résultats autonomes sont comptabilisés séparément.
 
 ### Lecture des décisions
 
@@ -1982,3 +1982,29 @@ node scripts/unified/oracle-reviews.mjs "$ORACLES" "$HID08_COMPLETE"
 ```
 
 Les deux variables désignent le répertoire des oracles et les captures publiques HID-08 complétées. Le second contrôle fonctionne aussi sans répertoires locaux avec les seules références versionnées.
+
+## U48e · Confronter les hypothèses à une modification du témoin
+
+La relecture commence par LS20, LS19, GABA, FUIT, RSWP et HOLE. Le sous-ensemble initial donne 32 examens motivés et 20 comparaisons natives. Dix-neuf prévisions de crédit ou de perte de crédit concordent, une échoue. Les prévisions sont informées par les textes, qui contiennent parfois déjà le contre-exemple. Les conclusions s’appliquent aux séquences testées. Une perte de crédit du suffixe ne prouve ni l’impossibilité de gagner autrement, ni la nécessité globale de chaque événement.
+
+| Jeu | Test et conséquence |
+|---|---|
+| [LS20](distillation/cases/LS20.json) | L’entrée directe en 7 gestes ne suffit pas. Les chemins en 13 et 15 gestes fonctionnent. L’omission d’une réentrée au deuxième niveau ou d’un changement de forme au quatrième retire le crédit. |
+| [LS19](distillation/cases/LS19.json) | Deux pas retirés au niveau 2 font échouer le chemin. Les détours retirés aux niveaux 3 et 7 sont dispensables sur les suites retenues. |
+| [GABA](distillation/cases/GABA.json) | Un pivot omis empêche la livraison. Quatre pressions de plus sur la station et une pression hors station dans un autre essai la préservent. |
+| [FUIT](distillation/cases/FUIT.json) | Codex prévoyait une capture possible sans le second contact. Le résultat contredit cette prévision. La position de l’obstacle ne suffit pas à déclarer inutile sa libération. |
+| [RSWP](distillation/cases/RSWP.json) | La correction du 16 octobre est reproduite. Au premier niveau trois gestes réussissent et l’ancien témoin à quatre échoue. Inverser les deux commandes utiles conserve le crédit. |
+| [HOLE](distillation/cases/HOLE.json) | Reconstitution d’un plan de 21 gestes au lieu de 24 au dernier niveau. Le retrait de la seule préparation de la coque centrale fait échouer le reste. Les poches à atteindre et le moyen de propagation doivent être distingués. |
+
+### Reproduction des contrastes
+
+Chaque sonde `probes` désigne la proposition, le niveau et les écarts à la démonstration. Chaque modification indique le premier geste numéroté à partir de 1, la longueur supprimée puis les commandes insérées. Une paire de coordonnées représente un clic. Un témoin `control` explicite est possible si la référence est réfutée ou si le contraste porte sur une autre variante. Les gestes restent dans le dossier d’évaluation.
+
+Le [banc](../../scripts/unified/oracle-contrasts.mjs) reprend le jeu au premier niveau pour chaque branche, contrôle les vues communes et arrête l’essai sur la frontière. Aucune sauvegarde interne, instruction du pilote ou entrée du professeur au moment d’une décision autonome. Le [registre cumulatif](distillation/trials.json) fournit les empreintes des plans, des préfixes et des observations publiques. La conclusion révisée se trouve dans `trialInference` de chaque dossier.
+
+```sh
+node scripts/unified/oracle-contrasts.mjs "$HID08_COMPLETE" "$SORTIE"
+node scripts/unified/oracle-ledger.mjs --check "$SORTIE"
+```
+
+Pour vérifier les seuls fichiers du dépôt, exécuter `node scripts/unified/oracle-reviews.mjs` puis `node scripts/unified/oracle-ledger.mjs`. Les textes peuvent être extraits par `git archive` du dossier `docs/oracles` de la révision indiquée en U48d.

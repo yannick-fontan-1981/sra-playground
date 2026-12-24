@@ -1,0 +1,172 @@
+{
+  "code": "RSWP",
+  "view": "Des champs homologues décrivent des intentions de travail. Leurs réglages sont hétérogènes dès le départ. Je repère les ouvriers, les stocks, les places et les foyers. Je sépare la modification d’une consigne de l’opération collective qui rend ses effets observables.",
+  "hidden": "À chaque tour je conserve l’affectation des opérateurs, la matière et le lieu des unités, les commandes déjà actives, les demandes en concurrence et les périodes d’indisponibilité. Une ressource peut débloquer le déplacement d’un ouvrier en plus de fournir un produit.",
+  "plan": "Pour chaque unité à traiter, remonter à un poste capable de la consommer, puis aux transformations, aux transferts et à la disponibilité de l’opérateur. Simuler les réservations concurrentes à partir du même état initial. Comparer les calendriers en tours, puis en gestes pour les régler. Mettre en pause seulement ce qui interfère réellement.",
+  "transfer": "Dans un laboratoire partagé, un technicien livre un échantillon pour se trouver au bon poste au cycle suivant. Une préparation indépendante peut occuper le temps de refroidissement d’un instrument. Vérifier que le transport déplace aussi le technicien et que les productions ne sont disponibles qu’au cycle suivant.",
+  "limit": "Un convoyeur indépendant du personnel supprime ce second bénéfice. Une réaction en cascade qui réutilise les produits du tour invalide la séparation temporelle des étapes.",
+  "reviews": [
+    {
+      "passages": "172-180,201-240",
+      "levels": [
+        1
+      ],
+      "law": "residual",
+      "coherences": [
+        "C11",
+        "C13",
+        "C27"
+      ],
+      "evidence": "Le correctif du 16 octobre signale que le réglage central est déjà dans l’état recherché. L’ancien témoin actionnait les trois champs avant de lancer le tour.",
+      "proposal": "Une consigne visible peut déjà remplir son rôle. Il faut comparer l’état désiré à chaque état courant et préserver les correspondances acquises.",
+      "rival": "Un clic écrit une valeur toujours identique, donc répéter l’écriture sur les trois postes est sans danger.",
+      "test": "Comparer deux départs identiques, avec et sans intervention sur le champ compatible. Observer l’état après configuration puis le crédit après le même déclenchement.",
+      "status": "reject",
+      "assessment": "L’erratum du texte invalide l’ancien parcours uniforme sur cette instance. Un clic supplémentaire peut inverser le champ ou le mettre en pause. La sûreté de la répétition est à établir séparément.",
+      "principle": "Réduire le plan au résidu réellement observé. Vérifier l’idempotence de l’opérateur avant de l’appliquer à une propriété déjà correcte."
+    },
+    {
+      "passages": "42-56,125-131,254-264,312-320,883-885",
+      "levels": [
+        2,
+        3
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C09",
+        "C13",
+        "C20",
+        "C28"
+      ],
+      "evidence": "Une recette locale peut préparer le produit accepté. Le guide propose aussi un cycle de transports entre postes dont les exigences diffèrent. Au niveau suivant ce sont les destinations qui deviennent décisives.",
+      "proposal": "Une compatibilité peut être construite en changeant une chose ou en la présentant à un autre destinataire. Il faut comparer le coût de ces deux corrections.",
+      "rival": "Le titre ou la présence d’une commande de transformation impose une recette unique.",
+      "test": "Tester l’affectation des unités aux postes compatibles avant transformation. Si elle couvre toutes les unités et se transporte, observer si une consommation ultérieure suffit.",
+      "status": "retain",
+      "assessment": "Le guide fournit une solution par transport au deuxième niveau. Au troisième, il faut requalifier le poste local après le transfert au lieu de garder le destinataire initial.",
+      "principle": "Comparer la transformation d’un objet et la réaffectation de son destinataire. Faire dépendre le choix des relations d’acceptation et des coûts d’accès."
+    },
+    {
+      "passages": "133-151,370-380,837-875",
+      "levels": [
+        3,
+        4
+      ],
+      "law": "reservation",
+      "coherences": [
+        "C06",
+        "C07",
+        "C21",
+        "C23"
+      ],
+      "evidence": "Des tâches peuvent se disputer une unité ou un poste. Le quatrième niveau demande, pour une même matière, une transformation, un déplacement, une seconde transformation puis la consommation.",
+      "proposal": "Le travail simultané doit se financer avec les ressources du début de tour. Les départs peuvent rendre des places disponibles sans rendre immédiatement utilisables les nouvelles matières.",
+      "rival": "Un ordre arbitraire des trois commandes dans la simulation permet à chacun de reprendre le produit du précédent dans le même tour.",
+      "test": "Comparer une demande sur un produit encore à créer et une demande sur un stock déjà présent. Vérifier séparément un échange entre lieux pleins et la concurrence pour une seule unité.",
+      "status": "narrow",
+      "assessment": "La description sépare ces deux disponibilités et présente une chaîne de quatre tours. Les priorités exactes exposées par l’auteur demandent des contrastes observables avant transfert.",
+      "principle": "Modéliser séparément la réservation des ressources, la libération des places et la date à laquelle un résultat devient réutilisable."
+    },
+    {
+      "passages": "58-62,164-170,470-480,614-628",
+      "levels": [
+        5,
+        6
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C07",
+        "C12",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Un ouvrier change de salle avec une matière qui pouvait déjà être traitée sur place. Son arrivée permet ensuite de reprendre une production laissée sans personnel. Les postes peuvent être en refroidissement.",
+      "proposal": "Le transport sert deux buts à deux dates. Consommer immédiatement le chargement peut supprimer le seul moyen d’acheminer le producteur d’un futur prérequis.",
+      "rival": "Un produit déjà consommable doit toujours être traité au premier poste disponible.",
+      "test": "Simuler le traitement immédiat et le départ chargé. Comparer, après refroidissement, les unités restant sans opérateur, les accès encore possibles et le nombre de tours.",
+      "status": "retain",
+      "assessment": "La succession décrite montre l’utilité différée du déplacement d’un opérateur. La valeur de ce transport dépend de l’impossibilité de voyager à vide, hypothèse à tester.",
+      "principle": "Évaluer les effets secondaires d’une opération sur la disponibilité future des moyens. Comparer les calendriers au-delà du gain immédiat."
+    },
+    {
+      "passages": "135-143,616-628,877-881",
+      "levels": [
+        6
+      ],
+      "law": "substitution",
+      "coherences": [
+        "C06",
+        "C19",
+        "C20"
+      ],
+      "evidence": "Une pause modifie l’ouvrier qui prend le dernier travail. Le texte décrit une variante où trois réglages sont superflus malgré un exécutant différent.",
+      "proposal": "La contribution requise peut être définie par une capacité disponible au bon endroit. L’identité du travailleur n’est indispensable que si elle modifie la suite.",
+      "rival": "Chaque opération doit être exécutée par l’individu choisi par le témoin.",
+      "test": "Retirer la pause puis les réglages liés. Mesurer les ressources en sortie, la disponibilité pour le tour suivant et le crédit. Comparer les coûts à nombre de tours égal.",
+      "status": "retain",
+      "assessment": "La variante documentée de quarante commandes suffit à remettre en cause la nécessité d’une identité fixe. Une substitution antérieure peut encore dégrader un futur accès.",
+      "principle": "Tester l’équivalence fonctionnelle des exécutants sur l’horizon de réutilisation du résultat, y compris leur position résiduelle."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          [
+            45,
+            30
+          ]
+        ]
+      ],
+      "predict": false,
+      "why": "Le clic supplémentaire de l’ancien témoin désactive un réglage déjà compatible et devrait empêcher le crédit en un tour.",
+      "control": [
+        [
+          45,
+          12
+        ],
+        [
+          45,
+          48
+        ],
+        5
+      ]
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          2,
+          [
+            45,
+            48
+          ],
+          [
+            45,
+            12
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Modifier séparément deux champs d’ouvriers distincts devrait être commutatif avant le déclenchement commun.",
+      "control": [
+        [
+          45,
+          12
+        ],
+        [
+          45,
+          48
+        ],
+        5
+      ]
+    }
+  ],
+  "trialInference": "Je reproduis la correction du guide sur la version native. Le témoin à trois gestes obtient le crédit et l’ancien à quatre gestes le perd. Intervertir les deux réglages nécessaires conserve le crédit. J’en déduis que l’état initial doit déterminer les champs à modifier. Ce test ne prouve pas la commutation de deux réglages d’un même ouvrier."
+}

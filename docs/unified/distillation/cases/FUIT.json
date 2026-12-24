@@ -1,0 +1,121 @@
+{
+  "code": "FUIT",
+  "view": "Le déplacement d’un objet répond à ma direction. L’autre mobile peut s’éloigner, s’arrêter ou changer de direction. Je sépare les issues que chacun peut encore emprunter des blocs qui leur imposent déjà des contraintes.",
+  "hidden": "Maintenir plusieurs politiques possibles de fuite et, pour chaque bloc, des états libre, lié, poussé ou immobile. L’unité de comparaison est la région encore accessible à chaque acteur après les deux mouvements. Une manipulation n’est utile que si elle modifie cette région à mon avantage.",
+  "plan": "Comparer une poursuite guidée vers un piège existant et la création d’un goulot. Si la seconde exige une propriété inconnue, rechercher un contact avec dégagement et prévoir les réactions possibles. Réinjecter le résultat dans les deux plans, vérifier la fuite encore possible puis la capture réelle.",
+  "transfer": "Pour guider un véhicule autonome vers un quai, déplacer une barrière peut orienter sa politique d’évitement. La prédiction utile porte sur les voies qu’il empruntera encore après la modification et sur la voie que l’opérateur conserve.",
+  "limit": "Une cible qui traverse les obstacles, se téléporte ou riposte à l’approche invalide le calcul fondé sur les seules issues géométriques. Retester ce qui lui est franchissable.",
+  "reviews": [
+    {
+      "passages": "3-33,66-78,T1",
+      "levels": [
+        1
+      ],
+      "law": "containment",
+      "coherences": [
+        "C05",
+        "C09",
+        "C13"
+      ],
+      "evidence": "La distance au second mobile varie sans se fermer régulièrement. Le texte demande de comparer un cul-de-sac disponible à un piège créé. Le témoin modifie aussi une pierre.",
+      "proposal": "Le sous-but pertinent peut être de réduire le choix du fuyard à l’étape suivante, même au prix d’un éloignement immédiat du poursuivant.",
+      "rival": "La cible suit une patrouille autonome et sa future position se prédit sans étudier nos approches.",
+      "test": "Depuis deux approches différentes du même embranchement, prédire les sorties restantes pour chaque modèle. Comparer la réponse liée à la position relative à celle liée au temps écoulé.",
+      "status": "open",
+      "assessment": "Le texte demande cette comparaison. La trace seule ne sélectionne ni une politique universelle de fuite ni la nécessité de construire un piège.",
+      "principle": "Pour agir sur un autre acteur, comparer les futurs qu’on lui laisse et tester sa réponse à une variation de nos propres possibilités."
+    },
+    {
+      "passages": "35-50,T1,T5,T6",
+      "levels": [
+        1,
+        5,
+        6
+      ],
+      "law": "attachment",
+      "coherences": [
+        "C08",
+        "C11",
+        "C17",
+        "C25"
+      ],
+      "evidence": "Dans le témoin initial, l’interaction 15 modifie le marquage d’un bloc. Les mouvements suivants déplacent aussi la marque. L’interaction 20 la fait disparaître. Une séquence comparable existe aux gestes 19 et 21 du cinquième parcours.",
+      "proposal": "Une action peut modifier la relation de transport sans provoquer à elle seule une translation. Le déplacement transverse et le recul sont révélateurs.",
+      "rival": "La marque indique une simple sélection. Seule une poussée axiale entraîne la pierre.",
+      "test": "Comparer un retrait ou un mouvement latéral avant la prise, après la prise et après la libération. Prédire la conservation ou la rupture du décalage relatif. Suivre le fuyard dans une autre piste.",
+      "status": "narrow",
+      "assessment": "L’évolution de la marque puis des positions justifie l’essai de liaison. Le dernier parcours contient un seul usage de la commande distincte. Le détachement n’est pas une obligation générale.",
+      "principle": "Tester les relations latentes par une action qui leur ferait produire un effet différenciable. Réexaminer ensuite l’existence d’une action inverse."
+    },
+    {
+      "passages": "53-73,T2,T3,T4,T5,T6",
+      "levels": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "law": "alternative",
+      "coherences": [
+        "C13",
+        "C15",
+        "C28"
+      ],
+      "evidence": "Le guide s’arrête au premier niveau. Les parcours gagnants des niveaux 2, 3 et 4 emploient uniquement les directions. Les deux derniers réintroduisent la commande distincte.",
+      "proposal": "Le but parent peut être atteint par plusieurs moyens. La manipulation est un sous-problème conditionnel dont la résolution ne doit bloquer que les branches qui en dépendent.",
+      "rival": "Tous les niveaux exigent une prise explicite et un détachement avant la capture.",
+      "test": "Examiner si une séquence de déplacements sans la commande spéciale atteint le crédit, puis vérifier si la même stratégie reste viable quand une issue supplémentaire existe.",
+      "status": "reject",
+      "assessment": "Trois parcours gagnants contredisent l’obligation d’une prise explicite. Ils ne démontrent pas que les déplacements n’affectent jamais les obstacles.",
+      "principle": "Retirer une précondition globale dès qu’une réussite la contourne. La conserver comme moyen local dans les autres stratégies."
+    }
+  ],
+  "probes": [
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          15,
+          1
+        ],
+        [
+          20,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans activer ni relâcher la liaison, les mêmes directions devraient laisser au fuyard une échappatoire ou perdre l’accès de capture."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          20,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "Si la barrière est déjà en place et le dernier départ n’enlève aucune contrainte utile, la seconde commande pourrait être omise. Cette prédiction oppose le simple guidage au besoin de poser."
+    },
+    {
+      "review": 2,
+      "level": 5,
+      "edits": [
+        [
+          19,
+          1
+        ],
+        [
+          21,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Le dernier contact ne devrait pas suffire si la première relocalisation de l’obstacle libère l’accès nécessaire."
+    }
+  ],
+  "trialInference": "J’avais prédit que le déplacement de la barrière pourrait suffire, même sans la seconde interaction. L’essai 2 me contredit. Retirer le relâchement seul ou les deux interactions prive le suffixe de sa réussite. Je conserve donc la distinction entre emplacement et état de liaison jusqu’à la capture. Ce résultat ne suffit pas à isoler l’effet d’un pas de temps en moins."
+}

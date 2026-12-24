@@ -194,5 +194,78 @@
       "assessment": "Je rejette l’attribution de tous les changements au geste terminal. Le changement de décor et les routes alternatives invalident cette explication globale. La nécessité de chaque sous-but exige un retrait ciblé.",
       "principle": "Isoler la frontière de réussite avant d’apprendre une cause. Une trace réussie justifie une possibilité, les nécessités demandent des essais d’omission."
     }
-  ]
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          13,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Une approche directe de l’entrée évite toute transformation. Le dessin reste mal orienté et je prévois que le passage ne donnera pas de crédit."
+    },
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          13,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          2,
+          3,
+          1,
+          4,
+          4,
+          4,
+          1,
+          1,
+          1
+        ]
+      ],
+      "predict": true,
+      "why": "La route de quinze gestes du texte doit préserver le contact utile malgré une approche différente. Le crédit doit subsister."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          24,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Enlever le dernier réarmement conserve le lieu, économise de la réserve et laisse le symbole à une orientation d’écart."
+    },
+    {
+      "review": 5,
+      "level": 4,
+      "edits": [
+        [
+          32,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "Enlever l’aller-retour sur le modificateur de silhouette devrait laisser le réglage chromatique seul et empêcher le crédit."
+    }
+  ],
+  "trialInference": "La voie directe vers l’entrée ne donne pas le crédit. Les deux voies comportant la transformation, en treize et quinze gestes, le donnent. Aux niveaux 2 et 4, omettre respectivement une réentrée et le passage de forme met le même suffixe en défaut. Cela écarte la simple navigation dans ces parcours précis. Les changements de durée ou de rencontres sur le trajet restent des facteurs à surveiller."
 }

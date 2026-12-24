@@ -1,0 +1,166 @@
+{
+  "code": "LS19",
+  "view": "Je teste une direction ouverte à plusieurs candidats pour identifier ce qui bouge sans confondre immobilité et blocage. Les parties qui se déplacent ensemble forment un porteur. Je compare les dessins à plusieurs échelles en gardant le repère interne de couleur qui donne leur orientation.",
+  "hidden": "Deux couches peuvent occuper la même case. Une station masquée reste attachée au lieu et le porteur peut modifier un symbole distant. Je mémorise séparément les composantes de ce symbole, les cibles déjà acceptées, la réserve estimée, les capsules disparues et la visibilité.",
+  "plan": "Je remonte de chaque acceptation aux corrections requises et à leurs réarmements. Je compare les ordres complets en incluant le voisin de dégagement, le transport, la marge et l’état livré à la seconde cible. Je ne raccourcis une marche que si les événements qu’elle traverse et les conditions à son terme restent équivalents.",
+  "transfer": "Dans un entrepôt, un chariot masque une plaque de réglage et transporte un bon de commande modifiable à distance. Un second poste peut utiliser le même chariot dès que le premier a conservé sa livraison. Tester le sol après le départ et le reçu après réaffectation.",
+  "limit": "Dans un atelier où le convoyeur avance pendant chaque déplacement, deux marches entre les mêmes machines peuvent déphaser l’arrivée. L’équivalence des chemins exige de comparer aussi l’horloge.",
+  "reviews": [
+    {
+      "passages": "13-19,58-66,131-139,296-300",
+      "levels": [
+        1
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C04",
+        "C13",
+        "C20"
+      ],
+      "evidence": "Le dialogue corrige une confusion. L’enveloppe mobile demeure reconnaissable quand une station disparaît dessous. C’est le signe distant, visible aussi à une autre échelle dans un cadre, qui change.",
+      "proposal": "Le déplacement transporte le pouvoir d’agir. L’attribut que lit le destinataire est porté par une représentation distincte du corps.",
+      "rival": "Le mobile absorbe la station, prend son apparence puis doit lui-même ressembler au dessin du cadre.",
+      "test": "Suivre conjointement la silhouette après dégagement, le retour du motif sous-jacent et la valeur de la légende. Tester l’entrée avec une représentation incompatible.",
+      "status": "retain",
+      "assessment": "Le premier contact change la représentation tandis que le corps conserve ses parties. La lecture doit conserver aussi le repère interne, même si deux masques binaires coïncident.",
+      "principle": "Identifier séparément le support d’une action, le lieu de son déclenchement et la propriété que son destinataire peut lire."
+    },
+    {
+      "passages": "96,143-157,192-205",
+      "levels": [
+        2,
+        5
+      ],
+      "law": "retrigger",
+      "coherences": [
+        "C11",
+        "C17",
+        "C27"
+      ],
+      "evidence": "Au deuxième niveau un aller-retour fait progresser la forme. Au cinquième, l’un des voisins utilisés pour sortir peut en plus modifier l’orientation.",
+      "proposal": "Un trajet qui réarme une cause est lui-même une intervention. Son effet annexe peut défaire une correction coûteuse.",
+      "rival": "Deux pas opposés ramènent toujours le système au même état, donc tous les voisins se valent.",
+      "test": "Comparer deux boucles de longueur égale depuis le même mécanisme. Avant de fusionner les arrivées, confronter la pose, les attributs de légende et la réserve.",
+      "status": "retain",
+      "assessment": "Le contre-exemple rapporté au cinquième niveau sépare effectivement les voisins. Une boucle utile est possible même si aucun gain de distance n’est observable.",
+      "principle": "Comparer les effets de l’intégralité de la boucle de réarmement, y compris les contacts de sortie."
+    },
+    {
+      "passages": "98-117,157-190,288-310",
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "law": "budget",
+      "coherences": [
+        "C06",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Le guide rapporte des raccourcis qui évitent des prises et des essais créateur où l’arrivée à réserve nulle ne sauve pas la tentative.",
+      "proposal": "Une capacité se raisonne par échéances. L’ordre entre débit, remise à zéro, collecte et validation peut rendre impossible une arrivée apparemment exacte.",
+      "rival": "La présence d’une recharge à destination garantit sa disponibilité avant épuisement.",
+      "test": "Comparer à parcours égal deux arrivées avec des marges différentes quand on peut les produire. Consigner ensuite séparément les objets conservés et les compteurs rétablis.",
+      "status": "narrow",
+      "assessment": "Les essais à réserve modifiée sont des cas de l’auteur. Je retiens une question sur l’ordre et une marge prudente. L’inégalité exacte ne se transmet pas à un autre univers.",
+      "principle": "Tester les événements concurrents au bord d’une ressource. Distinguer un détour qui rend la suite possible d’une consommation dispensable."
+    },
+    {
+      "passages": "207-221,299,304",
+      "levels": [
+        6
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C11",
+        "C13",
+        "C23"
+      ],
+      "evidence": "Le premier déplacement découvre un changeur sur la case de départ. Il n’y avait pas encore d’entrée déclenchante au chargement.",
+      "proposal": "Être placé sur un dispositif et entrer dessus sont deux causes candidates différentes, même avec une image finale semblable.",
+      "rival": "Le dispositif vient de naître au départ du curseur ou fonctionne tant qu’il est recouvert.",
+      "test": "Observer la sortie, la réentrée depuis une autre direction puis un nouveau départ. Rechercher le support au même endroit et dater le changement de légende.",
+      "status": "narrow",
+      "assessment": "La réentrée établit l’utilité du support. La première image seule ne dit ni sa fonction ni la date de sa création.",
+      "principle": "Rechercher les couches occultées par l’acteur et tester les transitions qui engagent une relation, en plus des états où elle est déjà vraie."
+    },
+    {
+      "passages": "223-245,284-290,305-306",
+      "levels": [
+        7
+      ],
+      "law": "latch",
+      "coherences": [
+        "C10",
+        "C14",
+        "C21"
+      ],
+      "evidence": "La première acceptation subsiste quand le symbole change. Le témoin emploie un seul changement de forme en 76 gestes. Le guide décrit aussi une variante de 56 gestes avec six changements.",
+      "proposal": "Le mode d’emploi optimal d’un instrument partagé dépend de l’ordre des destinataires et du coût d’accès à leurs réglages.",
+      "rival": "Préserver le symbole économise toujours du travail puisqu’on réduit le nombre de transformations.",
+      "test": "Simuler les deux ordres depuis les mêmes conditions. Après la première acceptation, changer un attribut et vérifier le maintien du crédit local. Comparer les coûts complets.",
+      "status": "retain",
+      "assessment": "Le guide fournit un cas où l’ordre le plus riche en contacts est plus économique. L’acquisition constitue l’invariant à surveiller une fois la première livraison effectuée.",
+      "principle": "Libérer les moyens d’un objectif déjà acquis. Optimiser le coût global des accès et opérations sous contrainte de maintien du résultat."
+    },
+    {
+      "passages": "247-266,290,307-310",
+      "levels": [
+        8
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C05",
+        "C24",
+        "C28"
+      ],
+      "evidence": "Le terminal est visible avant ses moyens d’accès. Les correcteurs apparaissent à des moments distincts et le retour retrouve la demande.",
+      "proposal": "Une exigence mémorisée peut donner une valeur à l’exploration d’un moyen encore invisible.",
+      "rival": "Tout ce qui disparaît cesse d’exister et la prochaine zone visible remplace entièrement le monde.",
+      "test": "Revenir vers un repère après occultation. Comparer les positions relatives et le contenu du cadre. Si la géométrie varie, conserver des cartes alternatives.",
+      "status": "retain",
+      "assessment": "La réapparition de la demande soutient une carte persistante, sans autoriser à connaître à l’avance l’emplacement des correcteurs.",
+      "principle": "Conserver l’obligation invisible avec sa provenance et choisir les détours d’information qui pourraient rendre une précondition réalisable."
+    }
+  ],
+  "probes": [
+    {
+      "review": 3,
+      "level": 3,
+      "edits": [
+        [
+          46,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "La réserve disponible devrait financer la fin même en retirant le détour vers la capsule, comme le propose le contre-exemple du texte."
+    },
+    {
+      "review": 2,
+      "level": 2,
+      "edits": [
+        [
+          14,
+          2
+        ]
+      ],
+      "predict": false,
+      "why": "La suppression d’une boucle de réentrée préserve la position spatiale mais laisse le symbole à une transformation d’écart."
+    },
+    {
+      "review": 5,
+      "level": 7,
+      "edits": [
+        [
+          36,
+          2
+        ]
+      ],
+      "predict": true,
+      "why": "Le détour de recharge peut être retiré à cette position si le service suivant reste accessible et les premières acquisitions persistent."
+    }
+  ],
+  "trialInference": "Le même retrait géométrique de deux pas peut économiser un détour aux niveaux 3 et 7 et détruire un réarmement au niveau 2. L’effet à conserver porte sur les propriétés que la boucle laisse disponibles, avec la réserve comme condition de faisabilité. Les deux raccourcis sont ceux proposés dans le texte."
+}

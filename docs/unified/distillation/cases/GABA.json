@@ -1,0 +1,152 @@
+{
+  "code": "GABA",
+  "view": "Je distingue porteur, objets à plusieurs cellules, empreintes réceptrices et stations. Les couleurs suggèrent des correspondances à tester. Les trous, les décalages et l’accès par un côté déterminent ce qu’un objet pris peut réellement atteindre.",
+  "hidden": "Un objet lié conserve une pose relative au porteur. La collision concerne l’union de leurs empreintes. Une fois livré, le même objet peut masquer son récepteur et continuer à occuper le terrain. Je garde l’ensemble des demandes encore ouvertes et les contacts possibles pour la prise suivante.",
+  "plan": "Avant de saisir, chercher de quel côté la charge pourrait couvrir un support atteignable. À coût comparable, tester d’abord le survol par la charge, puis celui par le porteur. La proximité chromatique peut départager les essais et ne démontre aucune compatibilité. Raisonner depuis une couverture complète vers les poses du porteur, puis vers une prise et les rotations accessibles. Au refus, rechercher quelle partie déborde. Pour deux livraisons possibles, prédire le libre passage résiduel. Après dépôt, réévaluer les chemins et le but parent avant de réutiliser la méthode.",
+  "transfer": "Une pince peut saisir un panneau par différents bords. Le panneau pivote autour de la prise. Un passage empruntable à vide peut nécessiter une autre prise une fois chargé. Tester la rotation sur une pièce plus courte sans réutiliser son chemin.",
+  "limit": "Si la charge pend librement ou si le dépôt demande seulement que son centre soit dans une zone, la rigidité et la couverture exacte sont deux hypothèses distinctes à réviser.",
+  "reviews": [
+    {
+      "passages": "3-29,59-104,T1",
+      "levels": [
+        1
+      ],
+      "law": "footprint",
+      "coherences": [
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "evidence": "Après la prise initiale, la barre change d’aspect et accompagne les déplacements. Au neuvième geste son encombrement se réoriente autour du porteur.",
+      "proposal": "Un ensemble rigide peut changer d’apparence tout en conservant une règle de déplacement commune. L’échec d’une direction peut provenir d’une extrémité de la charge.",
+      "rival": "Le personnage conserve seul sa collision et le rectangle coloré ne représente qu’un état d’inventaire.",
+      "test": "Prédire un mouvement où la tête passe et où seule la dernière cellule heurte un bord. Comparer avec la même approche à vide ou après pivot.",
+      "status": "narrow",
+      "assessment": "La co-translation et le pivot motivent l’enveloppe commune. Le parcours réussi ne mesure pas toutes les collisions refusées et le guide concerne la révision du premier niveau.",
+      "principle": "Estimer les libertés d’un assemblage à partir de l’union des parties solidaires. Localiser l’obstacle responsable avant de désapprendre le contrôle."
+    },
+    {
+      "passages": "31-57,105-125,T1,T2,T3",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "conditional",
+      "coherences": [
+        "C11",
+        "C13",
+        "C17",
+        "C23"
+      ],
+      "evidence": "La même commande produit une prise, un pivot ou une libération au premier niveau. Sur les deux parcours suivants, des changements d’apparence et des réorientations sont également observables.",
+      "proposal": "Les réponses dépendent de qui recouvre la surface. Le porteur peut commander un pivot tandis que la charge elle-même doit couvrir son récepteur pour se libérer.",
+      "rival": "Une commande alterne simplement entre prendre et lâcher à chaque nouvelle pression.",
+      "test": "Après la prise, comparer d’abord la charge au-dessus du support puis le porteur seul au même endroit. Contrôler aussi le sol neutre et la couverture partielle. Vérifier le lien au déplacement suivant.",
+      "status": "retain",
+      "assessment": "Un pivot intermédiaire suivi du maintien de la charge exclut une alternance binaire. Un refus hors contexte conserve l’hypothèse inverse pour une autre relation. La priorité donnée par Yannick à l’essai de la charge concerne la recherche d’un dépôt. Elle ne suffit pas pour identifier le support qui commande un pivot.",
+      "principle": "Apprendre une famille d’effets conditionnés par le patient, le support et le recouvrement. Une réponse inattendue peut fournir le moyen de satisfaire la condition initiale."
+    },
+    {
+      "passages": "98-125,T3,T4,T5,T6",
+      "levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "law": "match-pose",
+      "coherences": [
+        "C04",
+        "C17",
+        "C20"
+      ],
+      "evidence": "Les parcours ultérieurs ne sont pas détaillés par le texte. La même commande réoriente des empreintes de surfaces différentes. Des rotations se succèdent aux gestes 23 et 24 du quatrième parcours et de 10 à 12 du cinquième.",
+      "proposal": "La transformation agit sur chaque décalage autour d’un pivot commun. Une rotation d’une petite charge informe sur l’opérateur applicable à une charge étendue.",
+      "rival": "Chaque type de charge possède des positions prédéfinies sans centre ni transformation communs.",
+      "test": "Apprendre la transformation sur deux poses, l’appliquer à chaque cellule d’une autre empreinte et comparer les positions prédites au retour. Tester les collisions séparément.",
+      "status": "narrow",
+      "assessment": "Le changement de pose est répété. Une même aire déplacée ne suffit pas à valider le sens du pivot ou le libre passage de la nouvelle silhouette.",
+      "principle": "Transférer une transformation dans le repère du support. Recalculer l’accessibilité et les effets de bord pour chaque nouvelle géométrie."
+    },
+    {
+      "passages": "107-116,127-157,T1,T4,T5,T6",
+      "levels": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "law": "latch",
+      "coherences": [
+        "C06",
+        "C10",
+        "C21",
+        "C27"
+      ],
+      "evidence": "La première livraison au geste 14 rend le porteur disponible. Le témoin ne se termine qu’à 47. Les séries ultérieures présentent d’autres séquences de prises et de dépôts.",
+      "proposal": "Finir une livraison libère un moyen et peut condamner une voie. Il faut distinguer cet acquis de la ressource spatiale qu’il occupe durablement.",
+      "rival": "Un dépôt correct efface automatiquement l’objet et rend toutes ses anciennes cases franchissables.",
+      "test": "Après dégagement, comparer la zone au récepteur initial et tester une nouvelle traversée sûre. Vérifier l’accès aux prises restantes avant de choisir l’ordre.",
+      "status": "narrow",
+      "assessment": "Le guide signale que les charges livrées restent obstacles. La portée de cette propriété doit être retestée si le mode de livraison change. Un redémarrage antérieur ne prouve pas que l’impasse était comprise.",
+      "principle": "Lorsqu’un sous-but est atteint, rendre au parent les obligations restantes, les moyens libérés et les contraintes nouvellement créées."
+    }
+  ],
+  "probes": [
+    {
+      "review": 1,
+      "level": 1,
+      "edits": [
+        [
+          9,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Supprimer le pivot garde la charge verticale. La même translation ne devrait plus livrer la barre dans la rangée."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          9,
+          0,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Quatre pivots supplémentaires sur le même support devraient revenir à la pose de départ si chaque orientation est admissible."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          0,
+          5
+        ]
+      ],
+      "predict": true,
+      "why": "Une seconde pression juste après la prise, hors site compatible, devrait laisser le lien actif et préserver la suite."
+    },
+    {
+      "review": 3,
+      "level": 3,
+      "edits": [
+        [
+          5,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "La première rotation de la grande charge semble nécessaire à ce chemin. L’omettre devrait bloquer au moins une des suites prévues."
+    }
+  ],
+  "trialInference": "L’omission du pivot initial empêche le crédit. Quatre pressions supplémentaires au même support le préservent. Une pression supplémentaire après la prise le préserve aussi. Cela met en défaut une alternance inconditionnelle et soutient un effet contextualisé. L’autre omission au niveau 3 échoue également. Le seul score final ne localise pas le point exact de collision."
+}

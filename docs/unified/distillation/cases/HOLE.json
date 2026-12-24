@@ -1,0 +1,345 @@
+{
+  "code": "HOLE",
+  "view": "La légende montre des contours avec des intérieurs. Les grandes silhouettes du champ ne lui ressemblent pas toutes par leur taille ou leur aire. Je compare les nombres de régions intérieures fermées et je distingue trois supports, le corps, ses poches et le champ extérieur. La palette sert à intervenir.",
+  "hidden": "Conserver la décomposition d’origine même si une coque prend la couleur de ses voisines. Séparer la classe supposée, la valeur présente, la valeur requise par l’exemple et la région actuellement accessible à une intervention. Une couleur active est un état de l’outil, avec des applications futures possibles.",
+  "plan": "Je déduis les obligations des exemples de la scène et je prédis les bénéficiaires de chaque application. Je confronte trois hypothèses de portée à une zone de contact entre classes. Si le contact transporte l’effet sans modifier tout le chemin, j’évalue aussi les connexions provisoires. Je compte leur création, les applications économisées et la restauration de chaque support emprunté.",
+  "transfer": "Pour administrer un réseau, deux sous-réseaux peuvent partager un relais sans accepter les mêmes messages. Relier provisoirement des segments permet de joindre plusieurs destinataires en une diffusion. Tester quels appareils retransmettent et lesquels écrivent la valeur avant d’installer une liaison.",
+  "limit": "Si chaque relais applique lui-même la modification ou si le retour à son état initial est impossible, la passerelle temporaire peut détruire un acquis. Exiger un moyen de restauration démontré.",
+  "reviews": [
+    {
+      "passages": "10-16,45-60,72-76,204-250",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "law": "correspondence",
+      "coherences": [
+        "C01",
+        "C02",
+        "C13",
+        "C20"
+      ],
+      "evidence": "Les contours d’aires différentes peuvent partager un même nombre de poches. Au deuxième niveau la valeur de la classe à une poche change. Au troisième, le champ reçoit sa propre consigne.",
+      "proposal": "Le nombre de régions enfermées est une clé de correspondance entre exemples et corps. Chaque poche hérite de la demande d’intérieur du contenant.",
+      "rival": "La couleur précédente, la position dans la colonne ou la surface suffit à classer les formes. Chaque îlot serait un corps indépendant.",
+      "test": "Comparer deux corps d’aires différentes avec le même nombre de poches, puis réexaminer une classe dont l’exemple a changé. Vérifier aussi un intérieur et le fond.",
+      "status": "retain",
+      "assessment": "Le changement de table et les formes hétérogènes justifient de transférer la méthode de comparaison. Les raisons du texte sont reconstruites à partir des témoins.",
+      "principle": "Comparer les relations d’inclusion quand les contours varient. Réapprendre localement la correspondance entre une propriété stable et la valeur qu’elle désigne."
+    },
+    {
+      "passages": "64-70,204-223,266-294",
+      "levels": [
+        1,
+        4,
+        5
+      ],
+      "law": "preparation",
+      "coherences": [
+        "C07",
+        "C10",
+        "C21",
+        "C28"
+      ],
+      "evidence": "Au départ une sélection précède deux applications sur des objets séparés. Plus tard le pigment actif convient déjà à une demande.",
+      "proposal": "Une sélection sans correction du champ peut mettre en place une précondition réutilisable. Sa contribution se mesure sur les interventions qui la consomment.",
+      "rival": "Chaque application exige de sélectionner à nouveau ou bien le premier réglage corrige à lui seul tous les éléments correspondants.",
+      "test": "Omettre la sélection utile, inverser deux applications indépendantes et essayer de réutiliser le réglage sur un deuxième bénéficiaire. Mesurer les zones modifiées et le crédit final.",
+      "status": "retain",
+      "assessment": "La sélection peut servir plusieurs fois, tandis que plusieurs supports séparés continuent à exiger des points d’application. Une sélection redondante peut même perturber une autre interface.",
+      "principle": "Évaluer un réglage par les opérations qu’il rend possibles. Ne le répéter que si son état a cessé d’être compatible."
+    },
+    {
+      "passages": "104,124-158,266-310,333-339",
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "law": "transmission",
+      "coherences": [
+        "C04",
+        "C13",
+        "C22",
+        "C27"
+      ],
+      "evidence": "Au quatrième niveau, 275 des 505 pixels d’une composante changent. Au sixième, une seule graine modifie cinq poches disjointes et épargne le corps intermédiaire.",
+      "proposal": "Une intervention peut se propager dans un domaine plus large que le domaine des objets modifiés. Je propose une partition latente des bénéficiaires à partir des masques qui changent ensemble.",
+      "rival": "Le remplissage porte sur toute la composante de couleur ou s’arrête à la première frontière de classe.",
+      "test": "Placer le même réglage dans une poche reliée à une autre par une coque de même valeur. Prédire trois masques distincts, la seule poche, la composante entière ou les poches reliées sans la coque.",
+      "status": "retain",
+      "assessment": "Le passage de 193 pixels accessibles à 77 modifiés en cinq fragments réfute les deux lectures simples dans le cas décrit. L’équivalence générale entre partition d’écriture et but reste à éprouver.",
+      "principle": "Séparer le chemin de propagation et le filtre d’écriture. Un médiateur utile peut rester inchangé au cours de la transmission."
+    },
+    {
+      "passages": "74-76,108-116,315-323,332",
+      "levels": [
+        6
+      ],
+      "law": "occlusion",
+      "coherences": [
+        "C02",
+        "C13",
+        "C24"
+      ],
+      "evidence": "Une coque coïncide visuellement avec son fond. Il reste plusieurs îlots disposés comme les intérieurs d’autres exemples. Une autre classe manque entièrement dans cette légende.",
+      "proposal": "Les repères internes et l’analogie de disposition autorisent à proposer un contenant invisible. Sa frontière doit garder le statut de reconstruction.",
+      "rival": "Les îlots ne forment aucun groupe ou l’indice ordinal de l’échantillon donne directement le nombre de cavités.",
+      "test": "Comparer la demande déduite par complétion du motif à celle déduite du rang. Rechercher des bénéficiaires puis vérifier le retour après recoloration d’un support visible analogue.",
+      "status": "narrow",
+      "assessment": "Une complétion compatible explique la légende et l’acceptation. Les pixels confondus avec le fond ne rendent pas sa frontière perceptible. Une autre segmentation peut expliquer les mêmes retours.",
+      "principle": "Faire exister une structure invisible comme hypothèse reliée à ses indices. Ne pas l’utiliser comme mesure certaine d’une frontière."
+    },
+    {
+      "passages": "343-369,574-583",
+      "levels": [
+        6
+      ],
+      "law": "bridge",
+      "coherences": [
+        "C07",
+        "C17",
+        "C21",
+        "C27",
+        "C28"
+      ],
+      "evidence": "Le texte décrit des recolorations intermédiaires qui ne réduisent pas l’erreur immédiate et une variante plus courte grâce aux connexions ainsi formées.",
+      "proposal": "Une transformation peut avoir de la valeur si elle étend la portée du prochain geste. Le relais doit permettre une économie supérieure à sa préparation et à la réparation due.",
+      "rival": "Tout détour sans réduction d’erreur est inutile. Les applications doivent seulement être groupées par couleur finale.",
+      "test": "Depuis le même état, comparer une correction directe et une variante qui connecte temporairement les poches. Retirer ensuite une seule connexion, conserver le reste et mesurer les destinataires oubliés.",
+      "status": "narrow",
+      "assessment": "Le texte distingue le témoin de 24 gestes et une construction en 21. Cela justifie de simuler des états transitoires avec dette de restauration. Cela ne prouve ni l’optimum ni la découverte autonome.",
+      "principle": "Simuler une modification réversible de la relation d’accès, son usage par une autre compétence puis la restauration. Évaluer le gain sur cette composition entière."
+    }
+  ],
+  "probes": [
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          1,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans le premier réglage les deux premières applications devraient laisser une mauvaise valeur malgré le dernier réglage correct."
+    },
+    {
+      "review": 2,
+      "level": 1,
+      "edits": [
+        [
+          2,
+          2,
+          [
+            20,
+            32
+          ],
+          [
+            16,
+            8
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Deux bénéficiaires séparés d’un réglage persistant devraient pouvoir être traités dans l’ordre inverse."
+    },
+    {
+      "review": 5,
+      "level": 6,
+      "edits": [
+        [
+          1,
+          24,
+          [
+            22,
+            59
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            54,
+            20
+          ],
+          [
+            19,
+            32
+          ],
+          [
+            4,
+            59
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            51,
+            40
+          ],
+          [
+            40,
+            59
+          ],
+          [
+            55,
+            21
+          ],
+          [
+            31,
+            59
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            44,
+            29
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            9,
+            36
+          ],
+          [
+            54,
+            50
+          ],
+          [
+            49,
+            59
+          ],
+          [
+            54,
+            20
+          ],
+          [
+            13,
+            59
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            52,
+            41
+          ]
+        ]
+      ],
+      "predict": true,
+      "why": "Une commande sur chacune des deux coques qui doivent être restaurées donne un accès groupé à leurs poches et devrait suffire pour gagner en vingt et un gestes."
+    },
+    {
+      "review": 5,
+      "level": 6,
+      "edits": [
+        [
+          3,
+          1
+        ]
+      ],
+      "predict": false,
+      "why": "Sans préparer la coque centrale, une seule application au centre devrait laisser des poches sans correction.",
+      "control": [
+        [
+          22,
+          59
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          54,
+          20
+        ],
+        [
+          19,
+          32
+        ],
+        [
+          4,
+          59
+        ],
+        [
+          19,
+          6
+        ],
+        [
+          51,
+          40
+        ],
+        [
+          40,
+          59
+        ],
+        [
+          55,
+          21
+        ],
+        [
+          31,
+          59
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          44,
+          29
+        ],
+        [
+          20,
+          33
+        ],
+        [
+          9,
+          36
+        ],
+        [
+          54,
+          50
+        ],
+        [
+          49,
+          59
+        ],
+        [
+          54,
+          20
+        ],
+        [
+          13,
+          59
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          52,
+          41
+        ]
+      ]
+    }
+  ],
+  "trialInference": "Les deux applications initiales peuvent être inversées. Supprimer la sélection perd le crédit. Au sixième niveau, une séquence reconstruite de 21 gestes au lieu de 24 gagne en préparant deux coques. Enlever uniquement la préparation de la coque centrale de cette variante laisse le même suffixe sans crédit. Le nouvel essai établit le rôle de ce détour dans ce plan. Il ne démontre pas une longueur minimale."
+}

@@ -65,6 +65,8 @@ const summary = {
   winningTraces:levels.filter(t=>t.won).length, matchingActions:levels.filter(t=>t.compatible.length).length,
   matchingPriorCounts:levels.filter(t=>t.sameAsHID08).length,
 };
+assert.equal(summary.games,100);
+assert.equal(summary.descriptions,100);
 const target='docs/unified/distillation/sources.json';
 const output = '{\n  "summary": '+JSON.stringify(summary)+',\n  "games": {\n'+
   names.map(c=>'    "'+c+'": '+JSON.stringify(games[c])).join(',\n')+'\n  }\n}\n';
