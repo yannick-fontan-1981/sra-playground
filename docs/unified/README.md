@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59x.** Le contrôle natif après révision du contexte est terminé. Les résultats de transfert d’U32l restent à isoler du choix de commande.
+**Reprise U32l.** CAVA donne 33 ensembles de marques exacts sur 37 et 21 enchaînements exacts sur 22 suivis. Le parcours reste celui du planificateur. La mesure sur les autres univers reste séparée.
 
 ## Où s'arrête le programme initial
 
@@ -1930,3 +1930,17 @@ Le développement a utilisé CAVA. La relecture sur les 138 trajectoires de réf
 ### U59x · Panel natif après la révision du contexte
 
 Le [résultat natif](evidence/U59x-native.json) reste de 53 jeux terminés et 391 niveaux. Les [138 trajectoires](evidence/U59x-native-runs.json.gz) et les 138 journaux de raisonnement coïncident avec U59w. Les [14 597 gestes](evidence/U59x-native-replay.json.gz) ont été rejoués. Coût CPU du pilote de 4 585,817 s. La [révision du monde](evidence/U59x-learning.json) et les [58 contrats observés](evidence/U59x-native-operations.json) restent mesurés indépendamment. Les 24 situations synthétiques supplémentaires réussies ne se traduisent donc ici par aucun gain natif.
+
+### U32l · Prévisions distinctes des décisions
+
+Le [reçu direct de CAVA](evidence/U32l-signals-receipt.json.gz) a été produit pendant la mise au point, sur le parent 9c317fa7d avec le code U32l présent dans l'arbre de travail. L'empreinte des entrées du pilote `584bd0d9f290b55c0cec62b93dcb76e2e97444e58ba695ea84088a8f24746a9d` est celle du [code figé](https://github.com/yannick-fontan-1981/sra-playground/commit/5e685b5e71f1181b9d0cd6533c6661614223e00e). Le rejeu depuis la première image retrouve les six niveaux et les 83 clics du témoin U59w. Coût pilote de 14,766 s CPU. Cette réussite était déjà acquise.
+
+**Exemple.** La première réponse déplace le signal vers deux des 23 sites de la grille. Avant le deuxième clic, le modèle trouve que la somme des carrés des deux écarts mesurés en pas de grille vaut cinq. Cette valeur provient de l'observation des deux cas positifs et de l'exclusion des 21 autres. La grammaire des mesures est fournie. La relation et sa constante sont induites. Avant le retour du troisième clic, C11 et C05 sont actives. Les cinq couples prévus dans le repère observé sont (42,22), (21,29), (49,29), (28,50) et (42,50). Les cinq marques apparaissent.
+
+Le [contrôle](../../scripts/unified/signal-study.mjs) refait les calculs dans une mémoire indépendante sur les images successives, sans lire le plan de résolution. Ses émissions et ses verdicts correspondent à ceux du pilote. Les [prévisions](evidence/U32l-signals.json.gz) donnent 28 ensembles exacts sur 32 réponses disponibles sans transfert. Avec transfert, 33 sur 37. Les cinq gains correspondent aux premiers clics des niveaux 2 à 6. Trois émissions sont interrompues par un crédit dans les deux conditions. La conservation de l'ancien marquage ne donne aucun ensemble exact sur ces prévisions. Un total de 85 continuations a été envisagé, 22 ont pu être mesurées sur la suite effectivement choisie et 21 ont satisfait les deux prévisions. On ne connaît pas la justesse des autres branches.
+
+Quatre écarts surviennent aux gestes 23, 39, 62 et 65. Au geste 23, trois des six marques attendues apparaissent. Au geste 39, deux marques apparaissent à partir d'un autre centre compatible, au lieu de l'unique marque attendue. Au geste 62, la disposition des supports change. Au geste 65, deux des trois marques prévues apparaissent. La révision retire quatre hypothèses, ce qui explique la couverture limitée. Ces observations motivent la distinction entre la géométrie de base, un support indisponible et une arrivée ailleurs que prévu. Ce diagnostic a posteriori ne compte pas comme une prévision.
+
+```sh
+node scripts/unified/signal-study.mjs U32l
+```
