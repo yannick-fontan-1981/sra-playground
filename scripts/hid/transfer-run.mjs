@@ -78,6 +78,7 @@ async function impactProbe(mode) {
 
 async function decide() {
   const modules=new Set();
+  const telemetry=process.env.GSA_UNIFIED && (await import('../unified/meter.mjs')).meter();
   registerHooks({load(url,context,next) {
     if (/v6-native-runtime|[sg][is][ca]-action-loop|\/scripts\/hid|\/games\/|oracle|\/runtime\/|\/replay|an228c-native/i.test(url))
       throw Error('Unexpected dependency '+url);
@@ -168,6 +169,7 @@ async function decide() {
     watch=undefined;
   };
   globalThis.i2Record=(kind,v)=>{
+    telemetry?.event(kind,v);
     if (kind==='pilot') {
       if(v.simulation) simulations.push({ticket:v.ticket,rule:v.strategy,...v.simulation});
       inc(methods,v.strategy);
@@ -210,6 +212,7 @@ async function decide() {
   assert.equal(summary.authority,0);
   assert.equal(summary.actions,Object.values(methods).reduce((x,y)=>x+y,0));
   process.send({kind:'result',summary,methods,feedback,events,shadows,principles,controls,intents,lessons,semantics,experiments,explanations,strategies,competitions,revisions,impact:audit?.(),...(simulations.length?{simulations}:{}),
+    ...(telemetry?{unified:telemetry.close()}:{}),
     modules:hash([...modules].sort()),landingLoaded:modules.has('gsa/landing-policy.mjs')});
   // A long level may exceed the IPC socket buffer. Wait until the parent
   // has received the whole record before closing the channel.
@@ -248,7 +251,7 @@ export async function run(game,fold,budgets,presentation='native') {
   assert.equal(current.levelsCompleted,0);
   assert.equal(current.levelCount,game.levels);
   const opening=hash(view(current)),steps=[];
-  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,REVISION_CONTROL:process.env.REVISION_CONTROL,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
+  const child=fork(file,[],{env:{SystemRoot:process.env.SystemRoot,GSA_COMPOSE:process.env.GSA_COMPOSE,GSA_UNIFIED:process.env.GSA_UNIFIED,REVISION_CONTROL:process.env.REVISION_CONTROL,COMPETITION_CONTROL:process.env.COMPETITION_CONTROL,STRATEGY_CONTROL:process.env.STRATEGY_CONTROL,CAUSAL_CONTROL:process.env.CAUSAL_CONTROL,HID_IMPACT:process.env.HID_IMPACT,HID_SHADOW:process.env.HID_SHADOW,I1_ARM:'active',GSA_FOLD:String(fold),
     GSA_A11:'1',GSA_A12:'1',GSA_AN:'1',GSA_NIGHT:'228c',GSA_I16:'1',GSA_I11:'1',GSA_GOAL:'1',
     GSA_ADMISSION:'1',GSA_ROUTING:'1',GSA_I3:'1'}});
   try {

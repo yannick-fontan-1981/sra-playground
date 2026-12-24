@@ -1,0 +1,107 @@
+// Experiment parent. Neither selection, weights, names, other games' results,
+// transformations, nor game seeds are in the environment of transfer-run's child.
+import assert from 'node:assert/strict';
+import { spawn, execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { lab, evidence, selected, game, digest, read, save, capture, matchSet, totals, sum } from './harness.mjs';
+
+const file = fileURLToPath(import.meta.url);
+export function environment() {
+  for (const k of Object.keys(process.env)) if (/^(HID_|GSA_|.*_CONTROL$)/.test(k)) delete process.env[k];
+}
+export function inputs() {
+  const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
+  const code=git('ls-files','--cached','--others','--exclude-standard','--',
+    'src/gsa','src/logos-engine','src/sic/gsa*','src/sic/observed-command-frontier.ts',
+    'scripts/hid/transfer-run.mjs','scripts/hid/native.mjs','scripts/hid/strategy-views.mjs',
+    'scripts/hid/public-variant.mjs','scripts/unified/meter.mjs',lab+'i16-solo.mjs')
+    .split('\n').sort();
+  const fingerprint=digest(code.map(p=>[p,digest(readFileSync(p,'utf8').replaceAll('\r\n','\n'))]));
+  return {source:git('rev-parse','HEAD'),fingerprint,node:process.version};
+}
+export function select(name) {
+  const list=Object.hasOwn(selected,name)?selected[name]:name.split(',');
+  assert(list.length&&new Set(list).size===list.length&&list.every(c=>game.has(c)),'unknown cohort');
+  return list.slice();
+}
+export function balanced(list,count) {
+  assert(Number.isInteger(count)&&count>=1&&count<=16);
+  const bins=Array.from({length:Math.min(count,list.length)},()=>({codes:[],weight:0}));
+  const weights=new Map(read(evidence+'U05-runs.json.gz').rows.filter(r=>r.view==='native'&&r.policy==='dense')
+    .map(r=>[r.code,Math.max(r.ms,r.firstMs)]));
+  for (const code of list.slice().sort((a,b)=>weights.get(b)-weights.get(a))) {
+    const bin=bins.reduce((a,b)=>a.weight<=b.weight?a:b);
+    bin.codes.push(code);
+    bin.weight+=weights.get(code);
+  }
+  return bins.map(b=>b.codes);
+}
+export function pathFor(root,policy,view,code) {
+  return join(root,view,policy,code+'.json.gz');
+}
+export function inspect(raw,manifest) {
+  const {receipt:r,sha256}=raw;
+  assert.equal(digest(r),sha256);
+  if(manifest) for(const k of ['fingerprint','node','policy','view']) assert.equal(r[k],manifest[k],k);
+  const row=capture(r,r.view,r.policy);
+  const {decisions,cpu,peakKiB}=r.unified;
+  assert.equal(decisions.length,row.steps.length);
+  for (const [i,d] of decisions.entries()) {
+    assert.equal(d.ticket,'solo/'+(i+1));
+    assert(d.after&&d.source&&d.outcome);
+    assert.equal(['credit','unexpected-credit'].includes(d.outcome),i<decisions.length-1?row.steps[i].level<row.steps[i+1].level:row.finished ||
+      row.steps[i].level<=row.won);
+  }
+  const audit=digest(decisions);
+  return {...row,source:r.source,fingerprint:r.fingerprint,cpuUs:cpu.user+cpu.system,peakKiB,audit,receipt:sha256};
+}
+async function worker(folder,manifest,codes,replace) {
+  environment();
+  process.env.GSA_COMPOSE='all';
+  process.env.GSA_UNIFIED=manifest.policy;
+  if(manifest.view!=='native')process.env.HID_VIEW=manifest.view;
+  const {projections}=await import('../hid/strategy-views.mjs');
+  assert(manifest.view==='native'||projections.includes(manifest.view));
+  const {run}=await import('../hid/transfer-run.mjs');
+  for(const code of codes){
+    const path=pathFor(folder,manifest.policy,manifest.view,code);
+    if(!replace&&existsSync(path)){inspect(read(path),manifest);console.log('checked',code);continue}
+    const {levels,group,fold,budgets}=game.get(code);
+    const result=await run({code,levels,group},fold,budgets);
+    const receipt=JSON.parse(JSON.stringify({...manifest,...result}));
+    const raw={receipt,sha256:digest(receipt)};
+    const row=inspect(raw,manifest);
+    save(path,raw);
+    console.log(manifest.view,manifest.policy,code,row.won+'/'+levels,row.steps.length,
+      Math.round(row.ms/100)/10+'s',Math.round(row.cpuUs/1000)+'ms cpu');
+  }
+}
+export async function execute(folder,policy,view,list,count=4,replace=false) {
+  assert(/^[a-z][A-Za-z0-9_-]*$/.test(policy)&&/^[a-z]+$/.test(view));
+  const manifest={...inputs(),policy,view};
+  const bins=balanced(list,count);
+  const start=Date.now();
+  const results=await Promise.all(bins.map(codes=>new Promise((resolve,reject)=>{
+    const p=spawn(process.execPath,[file,'--worker',folder,JSON.stringify(manifest),codes.join(','),String(+replace)],
+      {stdio:['ignore','inherit','inherit'],windowsHide:true});
+    p.once('exit',code=>resolve({code,codes}));p.once('error',reject);
+  })));
+  assert.deepEqual(results.filter(r=>r.code!==0),[]);
+  assert.equal(inputs().fingerprint,manifest.fingerprint,'Code changed during experiment');
+  const rows=matchSet(list.map(c=>inspect(read(pathFor(folder,policy,view,c)),manifest)),list);
+  const summary={...totals(rows),pilotCpuMs:Math.round(sum(rows,x=>x.cpuUs)/1000),peakKiB:Math.max(...rows.map(r=>r.peakKiB))};
+  const archive={manifest,summary,rows,workers:bins.length,elapsedMs:Date.now()-start};
+  save(join(folder,view,policy,'panel.json.gz'),archive);
+  console.log(summary);
+  return archive;
+}
+if(process.argv[1]===file){
+  const [a,b,c,d='all',e='4',flag]=process.argv.slice(2);
+  if(a==='--worker')await worker(b,JSON.parse(c),select(d),e==='1');
+  else {
+    assert(a&&b&&c,'panel.mjs output_directory policy view [cohort|codes] [workers] [--replace]');
+    await execute(a,b,c,select(d),Number(e),flag==='--replace');
+  }
+}

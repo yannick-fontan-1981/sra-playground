@@ -140,7 +140,9 @@ export class Autonomous {
     donor = false,
     secondary = false,
     extension?: Extension,
+    axisOptions?: { populated?: boolean },
   ) {
+    if (axisOptions) this.axes = new VisualAxes(axisOptions);
     this.extension = extension;
     this.night = night;
     this.donor = donor ? fold : undefined;

@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U07.** Les 212 répétitions et le rejeu indépendant sont terminés. U08 reprend les repères en amont du pilote et des compétences. U12 doit acheminer à la fois les effets et les crédits. U16 doit distinguer une prévision soutenue d’une sonde. Voir le [registre d’audit](evidence/U00-03.json) et le [graphe des dépendances au départ](evidence/U00-imports.json).
+**Reprise U09.** La variante intégrée a reproduit les 22 témoins transformés. Essai suivant, apprendre l’orientation par la succession de changements après crédit en complément de l’indice spatial. La campagne native complète sera reconduite avec les mécanismes groupés.
 
 ## Critères
 
@@ -95,3 +95,17 @@ node scripts/unified/history.mjs basisCut combined
 ```
 
 L’argument optionnel de répartition `i/n` vient après la vue. Les bras sont calculés avec un processus vierge par partie. Une altération du code historique ou de l’extension arrête cette reprise.
+
+## U08–U09 · Repère partagé dans le pilote autonome
+
+L’entrée [unified](../../src/gsa/unified.mjs) est activée explicitement. Le pilote historique et la composition antérieure restent disponibles. Le [repère](../../src/gsa/shared-frame.mjs) est estimé à partir des pixels, avant la première candidature. La projection reconstruit les caractéristiques visuelles, les commandes légales et les entrées locales. L’action, son origine, sa prévision de trajectoire et la vérification du retour restent appariées. Une simple séparation en deux demi-écrans ne suffit pas à imposer une orientation à toute la scène. Le choix entre deux graduations tient compte de leur étendue, de leur densité, de leur épaisseur et de leur distance au bord. Le suivi d’une série déjà observée reste prioritaire.
+
+Les [22 parties de qualification](evidence/U08-parity.json) de la version intégrée `dense` retrouvent les **4 566 gestes**, toutes les observations, les méthodes, les verdicts et les empreintes des prévisions de révision et de composition du prototype. 19/22 et 137/149. Le temps cumulé des processus pilotes est de 656,08 s CPU. Les 678,91 s cumulées de partie comprennent les retours du moteur et se chevauchent en exécution parallèle. La mesure CPU additionne le temps système et utilisateur du décideur isolé, hors moteur natif. Les anciens reçus ne donnent pas cette mesure. Les 110 tests GSA et U, le typage et la continuité sur reçus passent.
+
+```sh
+node scripts/unified/panel.mjs ../u08 dense combined transformed 6
+node scripts/unified/parity.mjs ../u08/combined/dense/panel.json.gz
+node scripts/unified/parity.mjs
+```
+
+Le lanceur accepte une cohorte ou une liste de codes dans le processus d’évaluation. Il sépare chaque pilote dans un processus, contrôle l’empreinte des sources et lie chaque geste à un retour. Le champ `source` désigne le parent Git au démarrage d’un essai, `fingerprint` identifie le contenu des sources effectivement observées. Une extension en cours d’essai invalide la comparaison.

@@ -62,6 +62,10 @@ export async function solo(code, board, game, target, budgets, limit) {
           Number(process.env.GSA_FOLD),
         )
       : undefined;
+  const unification = process.env.GSA_UNIFIED
+    ? await import('../../../../../src/gsa/unified.mjs')
+    : undefined;
+  const options = unification?.configuration(process.env.GSA_UNIFIED);
   let autonomous =
     process.env.GSA_A11 === '1' && (process.env.I1_ARM === 'active' || process.env.GSA_A12 === '1')
       ? new (await import('../../../../../src/gsa/autonomous.ts')).Autonomous(
@@ -80,9 +84,13 @@ export async function solo(code, board, game, target, budgets, limit) {
           campaign || (!!process.env.GSA_NIGHT && ['active', 'off'].includes(process.env.I1_ARM)),
           process.env.GSA_NIGHT === '56' && process.env.I1_ARM === 'off',
           extension,
+          options,
         )
       : undefined;
-  if (autonomous && process.env.GSA_COMPOSE && process.env.GSA_COMPOSE !== 'off') {
+  if (unification) {
+    if (!autonomous) throw Error('Unified experiments require the autonomous pilot');
+    autonomous = unification.unified(autonomous, process.env.GSA_COMPOSE ?? 'all', { ...options, limit });
+  } else if (autonomous && process.env.GSA_COMPOSE && process.env.GSA_COMPOSE !== 'off') {
     const { compose } = await import('../../../../../src/gsa/composition.mjs');
     autonomous = compose(autonomous, process.env.GSA_COMPOSE);
   }

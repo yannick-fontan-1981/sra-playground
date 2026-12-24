@@ -97,7 +97,19 @@ function* margins(rows) {
     }
   }
 }
-function ruler(rows, prior) {
+// Compare whole strips, rather than the most conspicuous single patch.
+// A new candidate has to be strictly longer in ticks and no worse on
+// density, thickness or edge distance. Never drop a tracked candidate.
+function dominates(b, a) {
+  return (
+    b.ticks.length > a.ticks.length &&
+    b.len * a.pitch >= a.len * b.pitch &&
+    b.height >= a.height &&
+    b.offset <= a.offset
+  );
+}
+function ruler(rows, prior, populated) {
+  const markers = new Map();
   const options = [];
   for (const { swap, reverseY, local } of margins(rows)) {
     for (const t of tickSets(local)) {
@@ -114,12 +126,19 @@ function ruler(rows, prior) {
         t.back,
       ].join();
       const previous = prior?.shape === shape ? prior : undefined;
+      if (populated) markers.set(shape, t);
       const reverseX = locate(t, previous);
       // Prefer a continuing strip, then a multicolour sequence, then
       // the outermost one. Reject unresolved, equally salient axes.
       const strength = Number(!!previous) * 4 + Number(new Set(t.ticks).size > 1) * 2 + 1 / (1 + t.offset);
       options.push({ swap, reverseX, reverseY, shape, ticks: t.ticks, evidence: 'progress strip', strength });
     }
+  }
+  if (populated && !options.some((o) => o.shape === prior?.shape)) {
+    const front = options.filter(
+      (a) => !options.some((b) => dominates(markers.get(b.shape), markers.get(a.shape))),
+    );
+    options.splice(0, options.length, ...front);
   }
   options.sort((a, b) => b.strength - a.strength);
   if (options.length === 1 || options[0]?.strength > options[1]?.strength) return options[0];
@@ -174,8 +193,8 @@ function flanks(rows) {
     top.some((row) => row.every((v, i) => v === (i < w / 2 ? a : b)))
   );
 }
-export function readBasis(rows, prior) {
-  const ref = ruler(rows, prior) ?? gauge(rows);
+export function readBasis(rows, prior, populated = false) {
+  const ref = ruler(rows, prior, populated) ?? gauge(rows);
   if (ref) return ref;
   if (!flanks(rows) && flanks(transpose(rows)))
     return { swap: true, evidence: 'transverse seam', splitOnly: true };
@@ -242,6 +261,9 @@ export function coordinates({ swap, reverseX, reverseY, evidence }, width, heigh
   return { board, project, point, external };
 }
 export class VisualAxes {
+  constructor({ populated = false } = {}) {
+    this.populated = populated;
+  }
   boundary() {
     this.last = this.fresh ? undefined : this.ref;
     this.ref = undefined;
@@ -253,7 +275,7 @@ export class VisualAxes {
   prepare(b) {
     if (!this.ready) {
       this.ready = true;
-      this.ref = readBasis(b.rows, this.last);
+      this.ref = readBasis(b.rows, this.last, this.populated);
       if (this.ref && (this.ref.swap || this.ref.reverseX || this.ref.reverseY))
         this.map = coordinates(this.ref, b.rows[0].length, b.rows.length);
     }
