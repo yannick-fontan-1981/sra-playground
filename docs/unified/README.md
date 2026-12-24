@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U57d.** Figer le pilote generated pour les 138 parties filtrées, les témoins de formation des hypothèses et les variations perceptives. Consolider aussi U57b–c sur l’étalonnage seul.
+**Reprise U57c.** Consolider les essais sans professeur U57e–f et deux contrôles de la valeur propre des acquis HID et AN. Les transformations complètes de U58 utilisent également la version figée 3d9ca062b.
 
 ## Critères
 
@@ -899,3 +899,22 @@ La [même opération d’affectation](../../src/gsa/assignments.mjs) sert à deu
 Pour expliquer des demandes simultanées, le pilote regroupe les marques de même type, tente de conserver les correspondances directes et déduit le nombre de causes en excès. Il construit des explications exclusives à un ou deux apports, essaie d’abord les transformations déjà établies et vérifie leur compatibilité globale. Les [conjectures](../../src/gsa/conduits.mjs) ont un identifiant propre, une alternative et un test annoncé avant le geste. Leur preuve provient du retour public. Une coalescence observée exige le verdict d’un test de combinaison, quelle que soit son origine. La conversion unaire inédite reste hors de portée de ce planificateur.
 
 Le mode `counted-filtered-generated` désactive les trois sources de suggestions de U49. Il conserve les connaissances écrites du moteur, ses primitives et les données admissibles hors du groupe évalué. `counted-nobanks-generated` vide en plus les huit banques. Les univers ayant motivé la conception ne sont pas des tests aveugles. Les [tests d’affectation](../../tests/unified/assignments.test.mjs) incluent les 512 matrices d’incidence 3 × 3. Suite de 328 tests, 35 témoins de continuité et typage validés.
+
+## U57b–c · Étalonnage et prévision de la victoire
+
+La [qualification native](evidence/U57b-native.json) sur `1c49b0977`, dans les cinq plis filtrés, aboutit à **51 jeux et 380 niveaux** sur 138 et 931. Une seule partie change par rapport à U56b. SELE passe de zéro niveau en 80 gestes à six en 81. Les 374 niveaux déjà acquis restent à 9 929 gestes. Les [14 301 décisions](evidence/U57b-native-runs.json.gz) ont un [rejeu natif](evidence/U57b-native-replay.json.gz). Les durées cumulées atteignent 2 687,485 s et 2 995,782 s CPU. Les 10 353 prévisions se répartissent en 9 583 confirmations, 366 réfutations, 362 crédits et 42 changements sans verdict.
+
+Face au socle 40/300, 11 nouveaux jeux et 80 niveaux, aucune perte de niveau. Les 300 niveaux communs coûtent 6 912 gestes contre 6 992, quatre plus courts et aucun plus long. Le filtre des souvenirs demeure actif. Le pilote peut encore consulter les propositions abstraites de U49. U57e reprend le test en les retirant.
+
+| SELE, par vue | Niveaux | Gestes |
+|---|---:|---:|
+| Sans apprentissage du cycle | 0 | 80 |
+| Cycle appris sur place, un seul lien | 1 | 99 |
+| Mémoire du réglage entre scènes, un seul lien | 1 | 99 |
+| Reprise à zéro et composition de plusieurs liens | 1 | 99 |
+| Mémoire du réglage et composition | 6 | 81 |
+| Les deux, huit banques historiques vidées | 6 | 81 |
+
+Le [croisement](evidence/U57c-controls.json) donne **+1 jeu, +5 niveaux et −18 gestes** en natif comme en rotation avec changement de palette. La mémoire acquise pendant la partie et les banques héritées sont distinctes. L’interaction avec ces banques est nulle. Le pilote sélectionne 18 commandes, effectue 57 rotations et tente six activations. Sur les 16 premières rotations il anticipe seulement le changement de symbole. Il prédit le symbole pour les 41 suivantes. Le premier crédit au geste 19 étaye un cycle de période 16 et une hypothèse de direction. Les cinq plans suivants citent ce retour antérieur. Les six crédits surviennent à l’échéance prévue, avec 19, 7, 9, 12, 13 et 21 gestes. Sans réemploi, le second niveau épuise le budget. Cela ne prouve pas l’impossibilité d’un autre raisonnement.
+
+Les [16 trajectoires](evidence/U57c-controls.json.gz) cumulent 376,457 s et 317,938 s CPU. Le [rejeu](evidence/U57c-controls-replay.json.gz) couvre 1 398 gestes, 916 après dédoublonnage exact. Vérifier avec `node scripts/unified/instruments.mjs --replay`.
