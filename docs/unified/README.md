@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59w.** Effectuer les 44 retraits appariés sur le repère élargi et l'accès, puis contrôler les deux panels de 138. Résultats natifs vérifiés jusqu’à U59r. L’essai externe U59v est lancé sur f9e37663c.
+**Reprise U59w.** Deux panels U59w et 44 contrôles d’accès lancés sur b81963aa3. Qualification U59i sur l’échelle terminée. Conserver le numéro de révision propre à chaque expérience.
 
 ## Relancer le pilote
 
@@ -1559,3 +1559,9 @@ En rotation et recoloration, les vingt politiques échouent toutes au premier ni
 Les [repères visuels](../../src/gsa/visual-axes.mjs) ignoraient les marques étroites et très hautes. Une répétition de formes allongées isolée peut aussi bien représenter des objets de la scène. Le candidat admet comme nouvel indice une répétition accompagnée d’une barre distincte dans une bande en marge, avec des limites communes vérifiables. Il s'abstient devant des indices concurrents de même force. Le [repère commun](../../src/gsa/shared-frame.mjs) transmet la même géométrie aux compétences. Les [tests](../../tests/unified/paired-margin.test.mjs) varient épaisseur, nombre, couleurs, orientation et segmentation de la barre et contrôlent plusieurs contre-exemples.
 
 Le diagnostic des 138 premières images de U28 trouve un seul déclenchement supplémentaire, sur SWCH. Sur les ouvertures de ses six niveaux vues durant le développement, les huit orientations se ramènent au même dessin. Ce constat limite la portée du résultat. Le plan [margins](../../scripts/unified/treatments.mjs) croise le repère ajouté et la stratégie d’accès dans onze vues. Les 44 essais sur cet univers documenteront la dépendance à la perception. Les autres jeux seront évalués séparément.
+
+### U59i · Portée réelle du changement d’échelle
+
+La [campagne complète](evidence/U59i-scale.json) applique à chaque nouvelle image de la vue combinée l’une de trois dilatations alternées, différentes selon l'axe, dont deux d'un facteur non entier. Le [banc de mesure](../../scripts/unified/resample.mjs) compare au rejeu l'image agrandie, le point choisi et l'image revenue. Les dimensions usuelles sont estimées sur les autres familles. Sur la version 89d9d464e de la politique U59j, les [138 parties](evidence/U59i-scale.json.gz) conservent les 138 suites de décisions, les 138 histoires publiques après conversion et les 138 trajets physiques. Les 14 378 images incluent les ouvertures. Bilan de 14 240 gestes dont 4 951 pointages, 5 524,942 s CPU, 51 fins et 381 niveaux. Aucun gain ni aucune perte face à U59j en vue combinée.
+
+Cette invariance s'applique aux agrandissements sans perte par voisin le plus proche. La répétition des lignes laisse récupérer une grille connue. Ni sous-échantillonnage destructif, ni interpolation, ni invention d’une grille inconnue n’ont été démontrés. Les recueils U59j et U59i ne doivent pas être additionnés.
