@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59o.** Comparer les règles de réutilisation de Q02 sur les deux jeux coûteux du panel. Vérifier que les témoins et les calculs nouveaux restent séparés. Le candidat U59j et le tirage U59m restent gelés.
+**Reprise U59o.** Poursuivre les contrôles U59m1 à U59m5, vérifier les deux grandes qualifications après rejeu, puis mesurer les effets du retrait des données et de la mise en mémoire des affectations. U59p explore les changements de décor.
 
 ## Relancer le pilote
 
@@ -1303,3 +1303,13 @@ Sur les 80 gestes d’ETAG au niveau 1, un profil d’échantillonnage du proces
 La [mémoire d’affectation](../../src/gsa/assignment-memory.mjs) conserve au plus 256 réponses dans l’univers courant. Elle porte uniquement sur les correspondances à coût nul interrogées par le modèle des rôles, sans préférence supplémentaire. Elle garde l’ordre des objets et des arêtes, les éventuelles identités entre côtés et l’ensemble complet des incidences. Une occurrence isomorphe reçoit les positions de la preuve reliées à ses noms actuels. Les appels mal formés sont laissés au validateur d’origine. Une réutilisation est tracée avec la première observation et ne compte jamais comme un nouvel appel au catalogue.
 
 Les [tests](../../tests/unified/assignment-memory.test.mjs) comparent les 16 relations possibles entre deux paires à une exécution directe de Q02 après changement de noms. Ils couvrent aussi le partage de noms, les doublons, les budgets et l’éviction. Comparer ETAG et HDDM dans trois conditions sur une même révision, sans mémoire de calcul, avec réutilisation littérale et avec réutilisation par incidence. Contrôler les résultats, les prévisions, les journaux après retrait des compteurs propres à cette expérience et les gestes natifs. Les coûts sous charge variable ne donnent qu’un ordre de grandeur.
+
+### U59g3 · Contacts avec autorisation des principes écrits
+
+Les [138 parties](evidence/U59g3-native.json) avec autorisations neutres et mémoire des contacts passent à 51 jeux et 376 niveaux. Les [14 114 gestes](evidence/U59g3-native-runs.json.gz) ont été [rejoués](evidence/U59g3-native-replay.json.gz). Durée cumulée 7 241,391 s, CPU 5 388,503 s. Seuls les journaux et les trajectoires de SKBN, SEQN, GRAV et THER changent par rapport à U59g0. Ce sont les quatre gains complets de U59f. Les trois niveaux de LS19, LS20 et RECR demandent une information supplémentaire. Les 355 niveaux communs passent de 9 703 à 9 668 gestes.
+
+### U59m0 · Réplication extérieure sans révision
+
+Le [témoin du second tirage](evidence/U59m0.json) réplique le sens du transfert de U59d sur les 24 nouvelles cartes. Avec la mémoire de contacts ARC, le résultat passe de 45 à 57 sur 96 et de 2 809 à 2 492 gestes, soit 15 gains, trois pertes et 317 gestes économisés. Les trois pertes concernent les charges liées des cartes 2 et 15 puis les deux modifications simultanées sur la carte 21. Sur les quatre lois regroupées, six géométries ont un solde positif, 18 un solde nul. Le décompte des chemins minimaux monte de 20 à 27. Le CPU cumulé passe de 1 506,973 à 1 431,214 s.
+
+Les [192 parties](evidence/U59m0.json.gz) comportent 2 289 comparaisons de gestes avant divergence des observations. Le [contrôle](evidence/U59m0-study.json) confirme que la révision et l’anticipation sont inactives dans cette condition. Ces tâches n’entrent pas dans les 138 jeux ARC.
