@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U59j.** Deux rotations de U59j sont vérifiées. La qualification des versions suivantes continue sur leurs propres témoins. U32k mesure quatre politiques de choix exploratoire.
+**Reprise U32l.** L’apprentissage des clics d’une autre compétence pose C11 et C05 dans le modèle partagé. Le premier passage a retrouvé les cinq cases attendues. La mesure concerne le signal visible, indépendamment du score.
 
 ## Où s'arrête le programme initial
 
@@ -1916,3 +1916,13 @@ Ces deux mesures sont figées sur U59j, soit 51 fins et 380 niveaux en natif. Ch
 | [Demi-tour](evidence/U59j-halfturn.json) | 50 | 377 | [14 304](evidence/U59j-halfturn-replay.json.gz) | 5 542,748 | 69 |
 
 Un quart de tour [modifie le score](evidence/U59j-clockwise-runs.json.gz) sur AR25 et SWCH (−1 chacun), TU93, TRIA et DICO (+1 chacun). Le demi-tour [fait reculer](evidence/U59j-halfturn-runs.json.gz) SB26 de 8 à 7 et SS09 de 2 à 0 sur huit niveaux chacun. La répétition des crédits après transformation ne suffit pas à attester l'invariance d'un raisonnement.
+
+### U32l · Apprendre en regardant une autre compétence cliquer
+
+Le contrôle d'objectifs sur CAVA révèle un angle mort de la boucle d'enquête. Les 83 gestes relèvent de la composition des déplacements, sans passage par le choix de commande du pilote central. Le monde reçoit les retours de ces gestes. Ses premières questions C11 et C05 ne se déclenchent pourtant pas sur ces décisions. L'[observateur](../../src/gsa/site-inquiry.mjs) reçoit chaque image publique, la commande et son retour, quelle que soit la compétence qui a agi. Il n'obtient ni son programme de résolution, ni ses prévisions, ni le nom de l'univers.
+
+Une famille de surfaces répétées peut porter un même signal. La [grammaire](../../src/gsa/site-patterns.mjs) décrit les écarts au clic en pas de la grille observée. Elle met en concurrence des égalités sur les écarts signés, les distances par axe, leur minimum, leur maximum, leur somme et la somme des carrés. Deux égalités ne peuvent être composées que lorsqu'aucune ne suffit. Des positions portant le signal et des positions sans ce signal sont requises. Toute divergence entre explications sur la prochaine image impose l'abstention.
+
+C11 demande si une redistribution du signal se répète. C05 exige deux transitions consécutives observées, chacune ayant fait apparaître la marque ensuite choisie. La projection à deux pas est déposée **avant** le premier des deux gestes, pour chaque continuation prévue. Elle n'est évaluable que si la suite empruntée faisait partie de ces projections et si la seconde observation est disponible. Un crédit de niveau interrompt la mesure. Les preuves restent localisées dans le modèle et révocables. Deux confirmations sur des images encore inédites peuvent autoriser une analogie au premier clic d'une nouvelle scène, à proportions compatibles. L'échec du transfert ne réfute pas la loi d'origine.
+
+Le développement a utilisé CAVA. La relecture sur les 138 trajectoires de référence comparera l'observateur local à celui qui autorise le transfert ainsi qu'au maintien du signal précédent. Les critères sont les ensembles exacts de marques observées, les abstentions, les confirmations à deux pas et les changements d'étendue du support. Il s'agit de prévoir des signes visibles. La possibilité effective d'agir sur chaque site et son utilité pour gagner restent deux questions distinctes. L'autorité sur le clic appartient toujours au pilote initial.

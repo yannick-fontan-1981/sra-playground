@@ -61,6 +61,8 @@ export function configuration(mode) {
     askmotion:{...situated,motionInquiry:'act'},
     reversemotion:{...situated,motionInquiry:'reverse'},
     frequentmotion:{...situated,motionInquiry:'frequency'},
+    localsignals:{...situated,motionInquiry:'observe',siteInquiry:'local'},
+    readsignals:{...situated,motionInquiry:'observe',siteInquiry:'transfer'},
     noaccesslogic:experiment({abduction:false,propagation:false}),
     noconsequence:experiment({propagation:false}),
     noabduction:experiment({abduction:false}),
