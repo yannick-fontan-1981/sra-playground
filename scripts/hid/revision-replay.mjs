@@ -47,11 +47,28 @@ if (arm === 'pack') {
   );
 } else {
   assert(
-    ['full', 'views', 'first', 'blocked', 'base', 'fixed', 'fresh', 'reference', 'outside'].includes(arm),
+    [
+      'full',
+      'views',
+      'projections',
+      'first',
+      'blocked',
+      'base',
+      'fixed',
+      'fresh',
+      'reference',
+      'outside',
+    ].includes(arm),
   );
   const files = readdirSync(directory, { recursive: true })
     .filter((f) => {
       const name = f.split(/[\\/]/)[0];
+      if (arm === 'projections')
+        return (
+          name.startsWith('orientation-treatment-') &&
+          modes.includes(f.split(/[\\/]/)[1]) &&
+          f.endsWith('.json')
+        );
       return (
         (arm === 'views' ? modes.includes(name) : name.startsWith('revision-' + arm + '-')) &&
         f.endsWith('.json')
@@ -70,7 +87,7 @@ if (arm === 'pack') {
     assert.equal(r.summary.mode, 'gsa-only');
     assert.equal(r.summary.authority, 0);
     assert.equal(r.summary.parallelWorkers, 1);
-    const mode = arm === 'views' ? file.split(/[\\/]/)[0] : null;
+    const mode = arm === 'projections' ? r.projection : arm === 'views' ? file.split(/[\\/]/)[0] : null;
     const raw = dispatcher(r.seed),
       engine = mode ? project(raw, mode) : raw;
     try {
@@ -117,7 +134,12 @@ if (arm === 'pack') {
       assert.equal(b.levelsCompleted, r.summary.levels);
       assert.equal(b.state, r.state);
       const result = { code: r.code, source: r.source, arm: mode ?? arm, hash: hash(r.steps), levels };
-      if (!mode) writeFileSync(join(out, r.code + '.json.gz'), gzipSync(JSON.stringify(result)));
+      if (arm === 'projections') {
+        assert(modes.includes(mode));
+        assert.equal(r.variant, 'full');
+        const filename = mode + '-' + r.code + '.json.gz';
+        writeFileSync(join(out, filename), gzipSync(JSON.stringify(result), { level: 9 }));
+      } else if (!mode) writeFileSync(join(out, r.code + '.json.gz'), gzipSync(JSON.stringify(result)));
       else
         writeFileSync(
           join(out, mode + '-' + r.code + '.json'),

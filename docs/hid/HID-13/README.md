@@ -2,6 +2,10 @@
 
 **Dix jeux supplémentaires terminés par GSA seul, de 20 à 30 sur 137.** Le pilote franchit 259 niveaux sur les 923 du panel historique, contre 195 en HID-12. Douze jeux progressent. Aucun jeu ne recule. Les 125 autres parcours conservent les mêmes commandes et les mêmes empreintes des retours publics, dont CAVA en 83 gestes.
 
+**[Vague 8 et contrôle final](axes/README.md)** · Les 137 jeux reproduisent exactement les résultats ci-dessous. Sur les douze jeux en progrès, les neuf transformations conservent désormais les 78 niveaux franchis et les dix succès, y compris sous rotation et changement de palette combinés.
+
+## Référence de la vague 7
+
 [Campagne de référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51461772291) · [Pilote évalué](https://github.com/yannick-fontan-1981/sra-playground/commit/046ea999d5376887b0bdff196c4c32e830f04f6d) · [Résultats par jeu](results.json) · [Sept vagues](waves.json) · [Transferts](views.json)
 
 ## Du premier geste au résultat
@@ -42,8 +46,9 @@ Le pilote atteint 366 niveaux et s’arrête à la première défaite de chaque 
 | [5 · Conditions simultanées de passage](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51456108910) | 28 | 244 | HDL2 +6 |
 | [6 · Connecteurs et contrôles indépendants](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51460786369) | 29 | 253 | HDL3 +5, M0R0 +4 |
 | [7 · Déplacement et sélection de pièces](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51461772291) | 30 | 259 | KLOT +6 |
+| [8 · Reconnaissance du repère visuel](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51468399907) | 30 | 259 | 137 parcours natifs identiques à la vague 7 |
 
-Les sept comparaisons portent sur les 137 jeux et aucune ne perd de niveau. Un essai initial interrompu par la transmission incomplète de journaux volumineux a été écarté. Le pilote attend désormais un accusé de réception du journal avant de fermer le processus.
+Les huit comparaisons portent sur les 137 jeux et aucune ne perd de niveau. Un essai initial interrompu par la transmission incomplète de journaux volumineux a été écarté. Le pilote attend désormais un accusé de réception du journal avant de fermer le processus.
 
 ## Ce qui se transfère
 
@@ -51,7 +56,7 @@ Les sept comparaisons portent sur les 137 jeux et aucune ne perd de niveau. Un e
 
 **Entre jeux.** Le même raisonnement sur les contacts intervient dans quatre jeux. Le partage des formes de préhension et des représentations de mobiles intervient aussi dans plusieurs modèles. Pour huit des neuf nouveaux modèles de décision, le gain direct reste établi sur un seul jeu chacun. La comparaison appariée qui exclut la collection évaluée des connaissances HID-08 et HID-09 conserve les dix nouveaux succès et les 64 niveaux gagnés, de 194 à 258. SELE perd un niveau dans les deux variantes avec exclusion et POLA change de parcours sans perte de niveau.
 
-**Sous transformation de l’image.** Le pilote et son témoin repartent du niveau 1 sur les douze jeux en progrès. Le protocole transforme l’image, les directions et les coordonnées de clic en sens inverse. Les 72 essais complémentaires ont été rejoués contre le moteur. Les scores comparent chaque version à son propre témoin.
+**Sous transformation de l’image en vague 7.** Le pilote et son témoin repartent du niveau 1 sur les douze jeux en progrès. Le protocole transforme l’image, les directions et les coordonnées de clic en sens inverse. Les 72 essais complémentaires ont été rejoués contre le moteur. Les scores comparent chaque version à son propre témoin.
 
 | Vue | Témoin | HID-13 | Gain | Jeux terminés | Jeux en recul |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -60,7 +65,7 @@ Les sept comparaisons portent sur les 137 jeux et aucune ne perd de niveau. Un e
 | Miroir horizontal | 13 | 53 | +40 | 5 | 0 |
 | Axes échangés | 12 | 45 | +33 | 4 | 0 |
 
-Les scores des douze jeux résistent à cette permutation de couleurs. Onze parcours reproduisent les mêmes gestes. La baisse dans les deux transformations géométriques met en évidence une dépendance à l’orientation.
+Les scores des douze jeux résistent à cette permutation de couleurs. Onze parcours reproduisent les mêmes gestes. La baisse dans les deux transformations géométriques met en évidence une dépendance à l’orientation. La [vague 8](axes/README.md) récupère ces 58 niveaux manquants sur les deux vues.
 
 ## Prévisions et limites de la mesure
 
@@ -72,9 +77,9 @@ Le code a été conçu à partir d’images et d’essais exploratoires sur les 
 
 La dernière campagne a produit 900 reçus sur un SHA unique en 11 min 30 s, avec 171 tâches et un pic de 20 en parallèle. Le cumul mesuré dans les niveaux est de 86 min 23 s pour les 900 essais. Un seul processus de décision par jeu, avec identité anonyme, autorité externe nulle, mêmes graines, observations initiales et plafonds d’actions. Les 137 témoins reproduisent les empreintes de HID-12. Le rejeu indépendant confirme les 12 058 actions et les 30 états terminaux gagnants.
 
-[Campagne finale](runs.tar.gz) · [Vagues précédentes](waves.tar.gz) · [Transformations](views.tar.gz) · [Images et prévisions](frames.json.gz) · [Périmètre des 78 jeux](focus.json)
+[Campagne de la vague 7](runs.tar.gz) · [Vagues précédentes](waves.tar.gz) · [Transformations](views.tar.gz) · [Images et prévisions](frames.json.gz) · [Périmètre des 78 jeux](focus.json)
 
-Depuis la racine du dépôt avec Node 24 et tar, la première commande vérifie les archives et les transitions sans démarrer GSA. La seconde crée un fichier HTML autonome et le CSV des 137 jeux.
+Depuis la racine du dépôt avec Node 24 et tar, la première commande vérifie les vagues 7 et 8 sans démarrer GSA. La seconde crée un fichier HTML autonome et le CSV des 137 jeux de la vague 8, avec le détail des neuf transformations.
 
 ```sh
 node scripts/hid/revision-verify.mjs
@@ -83,7 +88,7 @@ node scripts/hid/revision-view.mjs outputs
 
 Dans le navigateur, ouvrir `outputs/HID-13.html`. Le suffixe `#SS03/7/1` sélectionne le premier geste du niveau 7. Le bouton « Désaccord suivant » parcourt les dix contrôles contredits. Les libellés français sont des aides de lecture du journal. Les commandes, prévisions et verdicts proviennent des reçus. Les images viennent du rejeu.
 
-Pour rejouer les gestes indépendamment sur une copie complète du projet disposant des dépendances et des ressources Python de la version évaluée, utiliser les commandes suivantes. Comparer les contenus décompressés des deux fichiers `frames.json.gz`.
+Pour rejouer les gestes de la vague 7 indépendamment sur une copie complète du projet disposant des dépendances et des ressources Python de la version évaluée, utiliser les commandes suivantes. Comparer les contenus décompressés des deux fichiers `frames.json.gz`.
 
 ```sh
 mkdir audit-runs audit-frames

@@ -466,6 +466,14 @@
         background: #128a79;
         height: 100%;
       }
+      #poses button[aria-pressed='true'] {
+        border-color: var(--sea);
+        background: #def8ee;
+        color: #055e54;
+      }
+      #surfaceNote {
+        margin: 12px 0 0;
+      }
       #timeline {
         height: 9px;
         cursor: pointer;
@@ -602,10 +610,19 @@
                 Niveau
                 <select id="level"></select>
               </label>
-              <span class="badge" id="score"></span>
+              <label id="surfaceLabel">
+                Vue
+                <select id="surface"></select>
+              </label>
+              <span
+                class="badge"
+                id="score"
+                title="Témoin sans HID-13 puis pilote complet dans cette vue"
+              ></span>
             </div>
             <div class="hint" id="levelNote"></div>
           </div>
+          <p class="hint" id="surfaceNote" hidden></p>
           <div class="panel">
             <article>
               <div class="pair">
@@ -758,28 +775,67 @@
         </section>
         <section>
           <span class="caps">Géométrie et couleur</span>
-          <h2>Les acquis résistent-ils à un changement de vue&nbsp;?</h2>
+          <h2>Quels gains résistent à un changement de vue&nbsp;?</h2>
           <p class="note">
-            Sur les douze jeux en progrès, chaque case compare le témoin sans HID‑13 au pilote complet dans la
-            même vue. Les commandes sont transformées avec l’image. La dernière colonne compte les niveaux du
-            jeu.
+            Douze jeux ont progressé pendant les sept premières vagues. Pour chaque vue, le témoin et HID-13
+            repartent du premier niveau. La dernière colonne donne le nombre de jeux où toutes les commandes
+            de HID-13 coïncident avec celles de sa partie native, une fois ramenées dans le même repère.
           </p>
+          <div class="scroll tight">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vue</th>
+                  <th>Témoin</th>
+                  <th>Vague 7</th>
+                  <th>Vague 8</th>
+                  <th>Gain sur témoin</th>
+                  <th>Jeux terminés</th>
+                  <th>Gestes identiques</th>
+                </tr>
+              </thead>
+              <tbody id="poses"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Les trois premières transformations ont servi au diagnostic. Les six autres ont été testées après
+            avoir figé la vague 8. Le tiret indique une mesure absente de la vague 7.
+          </p>
+        </section>
+        <section>
+          <span class="caps">Comparaison par jeu</span>
+          <div class="line">
+            <h2>Rejouer une partie transformée</h2>
+            <div class="fields">
+              <label>
+                Vue
+                <select id="selectPose" aria-label="Vue à comparer"></select>
+              </label>
+            </div>
+          </div>
+          <p class="note" id="transferNote"></p>
           <div class="scroll tight">
             <table>
               <thead>
                 <tr>
                   <th>Jeu</th>
                   <th>Image native</th>
-                  <th>Palette</th>
-                  <th>Miroir</th>
-                  <th>Axes échangés</th>
-                  <th>Niveaux</th>
+                  <th>Témoin</th>
+                  <th>Vague 7</th>
+                  <th>Vague 8</th>
+                  <th>Gain sur témoin</th>
+                  <th>Gestes</th>
+                  <th>Premier écart</th>
                 </tr>
               </thead>
               <tbody id="views"></tbody>
             </table>
           </div>
-          <p class="note" id="transferNote"></p>
+          <p class="note">
+            Cliquer sur le code d’un jeu ouvre le parcours de la vague 8 dans la vue choisie. Le premier écart
+            indique le numéro du geste où les commandes divergent du parcours natif, après conversion des
+            coordonnées. Le score peut rester identique.
+          </p>
         </section>
       </div>
       <div id="waves" data-chapter hidden>
@@ -826,7 +882,7 @@
     </main>
     <script>
       'use strict';
-      const { games, summary, views, totals, frames, waves } = __DATA__;
+      const { games, summary, views, totals, frames, waves, labels } = __DATA__;
       const $ = (id) => document.getElementById(id),
         txt = (id, x) => ($(id).textContent = x);
       const fmt = (n) => n.toLocaleString('fr-FR'),
@@ -841,7 +897,11 @@
       txt('commit', 'Version ' + summary.source.slice(0, 9));
       txt(
         'footer',
-        'HID-13 · ' + fmt(summary.receipts) + ' essais · ' + fmt(full.actions) + ' gestes rejoués',
+        'HID-13 · ' +
+          fmt(summary.receipts) +
+          ' essais sur image native · ' +
+          fmt(views.length * totals.length * 2) +
+          ' essais sous transformation',
       );
       const stat = (n, t, d = '') => '<div><span>' + n + ' <em>' + d + '</em></span>' + t + '</div>';
       $('stats').innerHTML =
@@ -1076,40 +1136,110 @@
           outside.won +
           '. L’exclusion mesure une dépendance à ces deux modèles. Les jeux ont été vus pendant le développement.',
       );
-      const compare = (a, b) =>
-        '<td class="' + (b > a ? 'gain' : b < a ? 'loss' : '') + '">' + a + ' → ' + b + '</td>';
-      const modes = ['palette', 'mirror', 'transpose'];
-      $('views').innerHTML =
-        views
-          .map(
-            (g) =>
-              '<tr><td>' +
-              click(g.code) +
-              '</td>' +
-              compare(g.base, g.native) +
-              modes.map((k) => compare(g[k].base, g[k].full)).join('') +
+      const modes = totals.map((t) => t.mode);
+      const detail = (code, mode) => views.find((g) => g.code === code)?.[mode];
+      $('selectPose').innerHTML = modes
+        .map((m) => '<option value="' + m + '">' + labels[m] + '</option>')
+        .join('');
+      const delta = (n) => '<td class="' + (n > 0 ? 'gain' : n < 0 ? 'loss' : '') + '">' + gain(n) + '</td>';
+      const nativeCount = views.reduce((n, v) => n + v.native, 0),
+        maxCount = views.reduce((n, v) => n + row(v.code).levels, 0);
+      $('poses').innerHTML = totals
+        .map(
+          (t) =>
+            '<tr><td><button data-pose="' +
+            t.mode +
+            '">' +
+            labels[t.mode] +
+            '</button></td><td>' +
+            t.base +
+            '</td><td>' +
+            (t.before ?? '—') +
+            '</td><td><b>' +
+            t.full +
+            ' / ' +
+            maxCount +
+            '</b></td>' +
+            delta(t.full - t.base) +
+            '<td>' +
+            t.finished +
+            ' / ' +
+            views.length +
+            '</td><td>' +
+            t.exact.length +
+            ' / ' +
+            views.length +
+            '</td></tr>',
+        )
+        .join('');
+      function compareView(m) {
+        const t = totals.find((t) => t.mode === m);
+        $('selectPose').value = m;
+        document
+          .querySelectorAll('[data-pose]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(m === b.dataset.pose)));
+        const word = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+        txt(
+          'transferNote',
+          labels[m] +
+            ' · ' +
+            t.full +
+            ' niveaux franchis contre ' +
+            t.base +
+            ' pour le témoin et ' +
+            nativeCount +
+            ' sur image native. ' +
+            word(t.gain.length, 'jeu progresse', 'jeux progressent') +
+            ' et ' +
+            (t.loss.length ? word(t.loss.length, 'jeu recule', 'jeux reculent') : 'aucun jeu ne recule') +
+            ' par rapport au témoin.',
+        );
+        $('views').innerHTML = views
+          .map((g) => {
+            const v = g[m],
+              n = row(g.code).levels;
+            const diff = v.sameActions
+              ? 'Aucun'
+              : v.firstDifferent == null
+                ? 'Fin anticipée'
+                : fmt(v.firstDifferent);
+            return (
+              '<tr><td><button data-id="' +
+              g.code +
+              '" data-orientation="' +
+              m +
+              '">' +
+              g.code +
+              '</button></td><td>' +
+              g.native +
+              '</td><td>' +
+              v.base +
+              '</td><td>' +
+              (v.initial ?? '—') +
+              '</td><td><b>' +
+              v.full +
+              ' / ' +
+              n +
+              '</b></td>' +
+              delta(v.full - v.base) +
               '<td>' +
-              row(g.code).levels +
-              '</td></tr>',
-          )
-          .join('') +
-        '<tr><td>Total</td>' +
-        compare(
-          views.reduce((s, g) => s + g.base, 0),
-          views.reduce((s, g) => s + g.native, 0),
-        ) +
-        totals.map((g) => compare(g.base, g.full)).join('') +
-        '<td>' +
-        views.reduce((s, g) => s + row(g.code).levels, 0) +
-        '</td></tr>';
-      txt(
-        'transferNote',
-        'Nombre de jeux terminés avec HID-13 dans chaque vue · ' +
-          totals
-            .map((t, i) => ['Palette', 'Miroir', 'Axes échangés'][i] + ' ' + t.finished + '/' + views.length)
-            .join(' · ') +
-          '.',
-      );
+              fmt(v.fullSteps) +
+              '</td><td>' +
+              diff +
+              '</td></tr>'
+            );
+          })
+          .join('');
+      }
+      $('selectPose').onchange = () => compareView($('selectPose').value);
+      $('poses').onclick = (e) => {
+        const b = e.target.closest('[data-pose]');
+        if (b) {
+          compareView(b.dataset.pose);
+          $('selectPose').scrollIntoView({ block: 'center' });
+        }
+      };
+      compareView('mirror');
       const meter = (n) =>
         '<span class="mini-meter"><i style="width:' + (n / full.complete) * 100 + '%"></i></span>';
       $('waveTable').innerHTML = [
@@ -1158,6 +1288,9 @@
 
       const cache = new Map();
       let current,
+        surface = 'native',
+        sessionSteps,
+        contrasts,
         level,
         step = 0,
         historyRows,
@@ -1174,15 +1307,18 @@
           const data = await new Response(
             new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')),
           ).json();
+          if (cache.size >= 5) cache.delete(cache.keys().next().value);
           cache.set(code, data);
         }
         return cache.get(code);
       }
       const option = (v, label) => '<option value="' + v + '">' + label + '</option>';
       $('game').innerHTML = catalog.map((g) => option(g.code, g.code)).join('');
-      async function game(code, n = 1, i = 0) {
+      async function game(code, n = 1, i = 0, mode = 'native') {
+        const available = views.some((g) => g.code === code);
+        if (!available || !modes.includes(mode)) mode = 'native';
         const request = ++version,
-          data = await load(code);
+          data = await load(mode === 'native' ? code : mode + '-' + code);
         if (request !== version) return;
         historyRows = data;
         current = row(code);
@@ -1190,24 +1326,46 @@
         $('level').innerHTML = data
           .map((l) => option(l.level, 'N' + l.level + ' · ' + (l.won ? 'franchi' : 'bloqué')))
           .join('');
-        txt('score', current.runs.base.won + ' → ' + current.runs.full.won + ' / ' + current.levels);
+        surface = mode;
+        const stats = detail(code, mode);
+        const human = mode === 'native';
+        $('surfaceLabel').hidden = !available;
+        $('surface').innerHTML = ['native', ...modes].map((m) => option(m, labels[m])).join('');
+        $('surface').value = mode;
+        $('surfaceNote').hidden = human;
+        if (!human)
+          txt(
+            'surfaceNote',
+            'Essai distinct depuis le niveau 1. Les commandes et les clics sont exprimés dans l’image affichée. Si le pilote a choisi un autre repère, le journal indique son origine et ses axes.',
+          );
+        sessionSteps = data.reduce((s, l) => s + l.actions.length, 0);
+        contrasts = data.flatMap((l) =>
+          l.actions.flatMap((a, i) => (a.plan?.outcome === 'refuted' ? [[l.level, i]] : [])),
+        );
+        $('miss').disabled = !human && !contrasts.length;
+        $('miss').title = human
+          ? 'Parcourir tous les désaccords du panel natif'
+          : 'Parcourir les désaccords dans cette partie';
+        txt(
+          'score',
+          (stats?.base ?? current.runs.base.won) +
+            ' → ' +
+            (stats?.full ?? current.runs.full.won) +
+            ' / ' +
+            current.levels,
+        );
         document
           .querySelectorAll('#hot button')
           .forEach((b) => b.classList.toggle('current', b.dataset.id === current.code));
         choose(n, i);
       }
       function choose(n, i = 0) {
-        level = historyRows[n - 1] || historyRows[0];
+        level = historyRows[Math.min(n, historyRows.length) - 1] || historyRows[0];
         $('level').value = String(level.level);
         $('range').max = String(level.actions.length);
         txt(
           'levelNote',
-          level.actions.length +
-            ' gestes sur ' +
-            level.budget +
-            ' · ' +
-            current.runs.full.steps +
-            ' sur le jeu',
+          level.actions.length + ' gestes sur ' + level.budget + ' · ' + sessionSteps + ' sur le jeu',
         );
         $('timeline').innerHTML = level.actions
           .map(
@@ -1226,6 +1384,11 @@
           show(k);
           return;
         }
+        if (surface !== 'native') {
+          const hit = contrasts.find(([n]) => n > level.level) || contrasts[0];
+          if (hit) choose(...hit);
+          return;
+        }
         const here = important.indexOf(current);
         const [c, n] =
             misses.find(
@@ -1239,15 +1402,17 @@
           data[n - 1].actions.findIndex((a) => a.plan?.outcome === 'refuted'),
         );
       }
+      const locationForStep = () =>
+        '#' + [current.code, level.level, step + 1, ...(surface === 'native' ? [] : [surface])].join('/');
       function show(index) {
         step = Math.max(0, Math.min(index, level.actions.length - 1));
-        const hash = '#' + [current.code, level.level, step + 1].join('/');
+        const hash = locationForStep();
         if (location.hash !== hash) {
           if (!hashPending)
             hashPending = requestAnimationFrame(() => {
               hashPending = 0;
               try {
-                window.history.replaceState(null, '', '#' + [current.code, level.level, step + 1].join('/'));
+                window.history.replaceState(null, '', locationForStep());
               } catch {}
             });
         }
@@ -1310,7 +1475,19 @@
           'verdict ' +
           (a.credit || status === 'confirmed' ? 'ok' : last || status === 'refuted' ? 'flag' : '');
         const mismatches = level.actions.filter((v) => v.plan?.outcome === 'refuted').length;
-        const revision = current.runs.full.plans.find((v) => v.level === slot);
+        const first = level.actions[0].plan;
+        const revision = first
+          ? {
+              firstStep: 1,
+              matched:
+                level.won &&
+                first.forecast.length === level.actions.length &&
+                first.forecast.every((v, i) => {
+                  const { id, point } = level.actions[i];
+                  return Array.isArray(v) ? id === 6 && point?.x === v[0] && point?.y === v[1] : id === v;
+                }),
+            }
+          : null;
         const agreement =
           revision?.firstStep === 1
             ? revision.matched
@@ -1324,8 +1501,25 @@
         const guard = { any: 'Au moins une plaque', all: 'Toutes les plaques' };
         const pressure = p?.sites?.some((t) => t[1].length > 1);
         const body = p?.before?.a || p?.before?.p;
-        const position = p?.before?.actor;
-        const target = Array.isArray(p?.target) ? p.target.join(', ') : p?.target;
+        const xy = (value) => {
+          if (value == null) return;
+          const z = Array.isArray(value) ? value : String(value).split(',').map(Number);
+          if (z.length !== 2 || !z.every(Number.isFinite)) return value;
+          if (!p.basis) return z.join(', ');
+          const k = p.basis,
+            d = [
+              [0, 0],
+              [0, -1],
+              [0, 1],
+              [-1, 0],
+              [1, 0],
+            ],
+            right = d[k.directions[3]],
+            down = d[k.directions[1]];
+          return k.origin.map((v, i) => v + z[0] * right[i] + z[1] * down[i]).join(', ');
+        };
+        const position = xy(p?.before?.actor),
+          target = xy(p?.target);
         const info = [
           ['Plan initial', agreement],
           ['Désaccords sur le niveau', mismatches],
@@ -1333,7 +1527,21 @@
         if (p) {
           info.push(
             ['Hypothèses', lawNames(p)],
-            ['Position du mobile', position?.join(', ')],
+            ['Position du mobile', position],
+            [
+              'Repère du modèle',
+              p.basis
+                ? {
+                    'edge gauge and matching frame': 'Jauge et cadre',
+                    'progress strip': 'Indicateurs réguliers',
+                    'transverse seam': 'Séparation des zones',
+                  }[p.basis.evidence]
+                : undefined,
+            ],
+            [
+              'Droite et bas du modèle',
+              p.basis ? [p.basis.directions[3], p.basis.directions[1]].map(symbol).join(' ') : undefined,
+            ],
             ['Destination', slotName || target],
             ['Combinaisons', p.candidates],
             ['Capacité', p.capacity],
@@ -1344,11 +1552,14 @@
             ['Axe horizontal', p.reversed ? 'Inversé' : undefined],
             ['Objets suivis', body?.length],
             ['Moment prévu', p.clock],
-            ['Position prévue', p.actor],
-            ['Autre mobile', p.other],
+            ['Position prévue', xy(p.actor)],
+            ['Autre mobile', xy(p.other)],
             ['Teintes proposées', p.guess?.join(', ')],
             ['Recharge prévue', p.expectedRefill],
-            ['Coordonnées en stock', p.inventory?.join(' · ')],
+            [
+              'Objets après le geste',
+              p.inventory?.map((s) => (s === '*' ? 'en main' : s === '-' ? 'utilisé' : xy(s))).join(' · '),
+            ],
             ['Demandes à satisfaire', p.options && sub === 'resource' ? p.options.length : undefined],
             ['Acquis antérieur signalé', p.prior ? 'Oui' : undefined],
           );
@@ -1410,6 +1621,7 @@
         const box = $('timeline').getBoundingClientRect();
         show(Math.floor(((e.clientX - box.left) * level.actions.length) / box.width));
       };
+      $('surface').onchange = () => game(current.code, level.level, 0, $('surface').value);
       $('game').onchange = () => game($('game').value);
       $('level').onchange = () => choose(+$('level').value);
       $('range').oninput = () => show(+$('range').value - 1);
@@ -1424,7 +1636,7 @@
           g = row(c),
           level = b.dataset.gain ? g.runs.base.won + 1 : b.dataset.memory ? g.runs.fresh.won + 1 : 1;
         tab('play');
-        game(c, level);
+        game(c, level, 0, b.dataset.orientation);
         window.scrollTo(0, 0);
       });
       document.addEventListener('keydown', (e) => {
@@ -1441,10 +1653,10 @@
         if (e.key === 'ArrowRight') show(step + 1);
       });
       function openLink() {
-        const [id, n, i] = location.hash.slice(1).split('/');
+        const [id, n, i, mode] = location.hash.slice(1).split('/');
         if (row(id) && Number.isSafeInteger(+n) && Number.isSafeInteger(+i)) {
           tab('play');
-          game(id, +n, +i - 1);
+          game(id, +n, +i - 1, mode);
         } else game(important[0].code);
       }
       window.addEventListener('hashchange', openLink);

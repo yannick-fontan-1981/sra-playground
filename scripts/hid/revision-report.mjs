@@ -5,14 +5,18 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const [root, out] = process.argv.slice(2);
+const [root, out, edition = 'original'] = process.argv.slice(2);
+assert(['original', 'axes'].includes(edition));
+const extended = edition === 'axes';
 const read = (f) => JSON.parse(readFileSync(f, 'utf8').replace(/^\uFEFF/, ''));
 const digest = (v) =>
   createHash('sha256')
     .update(typeof v === 'string' ? v : JSON.stringify(v))
     .digest('hex');
 const sum = (rows, fn) => rows.reduce((n, v) => n + fn(v), 0);
-const source = '046ea999d5376887b0bdff196c4c32e830f04f6d';
+const source = extended
+  ? '4a10b2cde147998c718e4b6de706be74647e6d90'
+  : '046ea999d5376887b0bdff196c4c32e830f04f6d';
 const ref = read('docs/hid/HID-12/results.json').games;
 const focus = read('docs/hid/HID-13/focus.json');
 const priority = ['SS03', 'SS04', 'SS05'];
@@ -36,7 +40,7 @@ const run = read(join(root, 'run.json')),
   jobs = read(join(root, 'jobs.json'));
 assert.equal(run.headSha, source);
 assert.equal(run.conclusion, 'success');
-assert.equal(jobs.length, 3 + (names.length - 1) * 24);
+assert.equal(jobs.length, 3 + (names.length - 1) * 24 + (extended ? 24 : 0));
 const times = jobs
   .flatMap((j) => {
     assert.equal(j.conclusion, 'success');
@@ -50,7 +54,7 @@ let peak = 0,
   n = 0;
 for (const [, d] of times) peak = Math.max(peak, (n += d));
 const phase = (prefix) => jobs.filter((j) => j.name.startsWith(prefix + ' ('));
-const phases = ['transport', 'blocked', 'catalogue'].map((name) => {
+const phases = ['transport', 'blocked', 'catalogue', ...(extended ? ['orientations'] : [])].map((name) => {
   const jobs = phase(name);
   return {
     name,
@@ -282,8 +286,35 @@ reports.blockedBefore = compare(
   'full',
   'base',
 );
+const changes = {};
+if (extended) {
+  const original = read('docs/hid/HID-13/results.json');
+  // The roster of the additional experiment was fixed before this run.
+  const targets = original.summary.reports.full.better;
+  assert.equal(targets.length, 12);
+  for (const arm of ['control', 'treatment'])
+    for (const key of targets) {
+      assert(jobs.some((j) => j.name === 'orientations (' + arm + ', ' + key + ')'));
+    }
+  for (const name of names) {
+    const result = (changes[name] = { trajectories: [], forecasts: [], levels: [] });
+    for (const g of games) {
+      const prior = original.games.find((v) => v.code === g.code);
+      const current = g.runs[name],
+        before = prior.runs[name];
+      if (!current) {
+        assert(!before);
+        continue;
+      }
+      if (before.hash !== current.hash) result.trajectories.push(g.code);
+      if (before.evidence !== current.evidence) result.forecasts.push(g.code);
+      if (before.won !== current.won) result.levels.push([g.code, before.won, current.won]);
+    }
+  }
+}
 const summary = {
   source,
+  ...(extended ? { changes } : {}),
   receipts,
   phases,
   url: run.url,

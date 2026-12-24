@@ -1,6 +1,6 @@
 # HID-01 · Rejouer une décision avant de demander un avis
 
-[HID-13 · Dix nouveaux jeux terminés, sept vagues et contrôles de transfert](HID-13/README.md)
+[HID-13 · Dix nouveaux jeux terminés, huit vagues et contrôles de transfert](HID-13/README.md)
 
 [HID-12 · Construction des rôles, intentions concurrentes et bilan des 81 ouvertures](HID-12/README.md)
 

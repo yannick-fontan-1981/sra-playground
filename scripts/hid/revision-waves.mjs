@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-const [folder, out, latest = 'docs/hid/HID-13/results.json'] = process.argv.slice(2);
+const [folder, out, latest = 'docs/hid/HID-13/results.json', extension] = process.argv.slice(2);
 const read = (p) => JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
 const digest = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const { games, summary } = read(latest),
@@ -97,6 +97,12 @@ for (const id of ids) {
 wave(summary.url, summary.source, new Map(games.map((g) => [g.code, g.runs.full])), {
   rechecks: priority.length + blocked.length,
 });
+if (extension) {
+  const { summary: paired, games: panel } = read(extension);
+  wave(paired.url, paired.source, new Map(panel.map((g) => [g.code, g.runs.full])), {
+    rechecks: priority.length + blocked.length,
+  });
+}
 for (const w of waves)
   console.log(
     w.source.slice(0, 9),

@@ -1,0 +1,200 @@
+[
+  {
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51440087845",
+    "source": "5a90c2bc991e576cd5d14c321bc4057b2efc798a",
+    "levels": 212,
+    "complete": 21,
+    "zero": 75,
+    "steps": 10306,
+    "untouched": 134,
+    "changes": [
+      {
+        "code": "SS05",
+        "previous": 0,
+        "won": 2,
+        "max": 8,
+        "steps": 145,
+        "delta": 2
+      },
+      {
+        "code": "SS04",
+        "previous": 0,
+        "won": 8,
+        "max": 8,
+        "steps": 395,
+        "delta": 8
+      },
+      {
+        "code": "SS03",
+        "previous": 0,
+        "won": 7,
+        "max": 8,
+        "steps": 506,
+        "delta": 7
+      }
+    ],
+    "rechecks": 78
+  },
+  {
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51442715832",
+    "source": "5099a6a184e36f2019fdcacbe66bf501a94bb917",
+    "levels": 218,
+    "complete": 23,
+    "zero": 75,
+    "steps": 10620,
+    "untouched": 135,
+    "changes": [
+      {
+        "code": "SS02",
+        "previous": 3,
+        "won": 8,
+        "max": 8,
+        "steps": 506,
+        "delta": 5
+      },
+      {
+        "code": "SS03",
+        "previous": 7,
+        "won": 8,
+        "max": 8,
+        "steps": 500,
+        "delta": 1
+      }
+    ],
+    "fresh": {
+      "levels": 204,
+      "complete": 21
+    }
+  },
+  {
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51445345627",
+    "source": "b5a5f9c1231b24a976d38b526580caca07eca6db",
+    "levels": 224,
+    "complete": 25,
+    "zero": 75,
+    "steps": 10730,
+    "untouched": 135,
+    "changes": [
+      {
+        "code": "KEYD",
+        "previous": 2,
+        "won": 6,
+        "max": 6,
+        "steps": 154,
+        "delta": 4
+      },
+      {
+        "code": "G50T",
+        "previous": 5,
+        "won": 7,
+        "max": 7,
+        "steps": 287,
+        "delta": 2
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51453386625",
+    "source": "8f3d164f056b914ba962a0f92adce9c454dc3ba2",
+    "levels": 238,
+    "complete": 27,
+    "zero": 73,
+    "steps": 11449,
+    "untouched": 135,
+    "changes": [
+      {
+        "code": "MIND",
+        "previous": 0,
+        "won": 6,
+        "max": 6,
+        "steps": 92,
+        "delta": 6
+      },
+      {
+        "code": "HDLE",
+        "previous": 0,
+        "won": 8,
+        "max": 8,
+        "steps": 880,
+        "delta": 8
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51456108910",
+    "source": "517a52d606a3d120a0c62c578e6ed4e60109ea28",
+    "levels": 244,
+    "complete": 28,
+    "zero": 73,
+    "steps": 11650,
+    "untouched": 136,
+    "changes": [
+      {
+        "code": "HDL2",
+        "previous": 2,
+        "won": 8,
+        "max": 8,
+        "steps": 356,
+        "delta": 6
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51460786369",
+    "source": "d47fbf0f788019030d424b33543372905f322921",
+    "levels": 253,
+    "complete": 29,
+    "zero": 72,
+    "steps": 11988,
+    "untouched": 135,
+    "changes": [
+      {
+        "code": "M0R0",
+        "previous": 2,
+        "won": 6,
+        "max": 6,
+        "steps": 189,
+        "delta": 4
+      },
+      {
+        "code": "HDL3",
+        "previous": 0,
+        "won": 5,
+        "max": 8,
+        "steps": 344,
+        "delta": 5
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51461772291",
+    "source": "046ea999d5376887b0bdff196c4c32e830f04f6d",
+    "levels": 259,
+    "complete": 30,
+    "zero": 71,
+    "steps": 12058,
+    "untouched": 136,
+    "changes": [
+      {
+        "code": "KLOT",
+        "previous": 0,
+        "won": 6,
+        "max": 6,
+        "steps": 89,
+        "delta": 6
+      }
+    ],
+    "rechecks": 78
+  },
+  {
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/51468399907",
+    "source": "4a10b2cde147998c718e4b6de706be74647e6d90",
+    "levels": 259,
+    "complete": 30,
+    "zero": 71,
+    "steps": 12058,
+    "untouched": 137,
+    "changes": [],
+    "rechecks": 78
+  }
+]

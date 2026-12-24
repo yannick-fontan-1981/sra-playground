@@ -1,8 +1,8 @@
-// Verify the published evidence offline. Extraction uses the three archives
+// Verify the published evidence offline. Extraction uses the archives
 // from this checkout in a new private directory. No pilot or engine is run.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, mkdirSync, copyFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { gunzipSync } from 'node:zlib';
@@ -18,10 +18,31 @@ function evidence(g, r) {
     assert.match(s, /^[0-9a-f]{4096}$/);
     return s.match(/.{64}/g).map((row) => Array.from(row, (k) => parseInt(k, 16)));
   };
+  assert.equal(g.source, r.source);
+  assert.equal(g.code, r.code);
+  assert.equal(g.hash, hash(r.steps));
+  assert.equal(g.levels.length, r.summary.levelStats.length);
+  assert.equal(
+    hash({
+      frame: extract(g.levels[0].grids[0]),
+      level: 1,
+      levelsCompleted: 0,
+      state: 'NOT_FINISHED',
+      availableActionIds: g.levels[0].allowed,
+    }),
+    r.opening,
+    g.code,
+  );
   let prev,
     i = 0;
   const plans = new Map(r.revisions.map((v) => [v.ticket, v]));
   for (const l of g.levels) {
+    const stat = r.summary.levelStats[l.level - 1];
+    assert.equal(l.budget, r.budgets[l.level - 1]);
+    assert.equal(l.won, stat.won);
+    assert.equal(l.actions.length, stat.actions);
+    assert.equal(l.grids.length, l.actions.length + 1);
+    assert.equal(l.won, !!l.actions.at(-1)?.credit);
     if (prev) assert.equal(l.grids[0], prev);
     let menu = l.allowed;
     for (const [j, a] of l.actions.entries()) {
@@ -55,15 +76,40 @@ function evidence(g, r) {
   actions += i;
 }
 const temp = mkdtempSync(join(tmpdir(), 'hid13-check-'));
+
 const extract = (name) => {
   const dir = join(temp, name);
-  mkdirSync(dir);
+  mkdirSync(dir, { recursive: true });
   execFileSync('tar', ['-xzf', join(root, name + '.tar.gz'), '-C', dir]);
   return dir;
 };
 const run = (script, ...args) =>
   execFileSync(process.execPath, ['scripts/hid/revision-' + script + '.mjs', ...args], { stdio: 'inherit' });
 const verify = (name) => assert.equal(hash(text(join(root, name))), hash(text(join(temp, name))), name);
+function catalogue(directory, runs) {
+  const { summary, games } = read(join(directory, 'results.json'));
+  const frames = JSON.parse(gunzipSync(readFileSync(join(directory, 'frames.json.gz'))));
+  actions = decisions = 0;
+  for (const g of games) {
+    const r = read(join(runs, 'revision-full-' + g.batch, g.code + '.json')).receipt;
+    evidence(
+      frames.find((v) => v.code === g.code),
+      r,
+    );
+  }
+  assert.equal(actions, summary.reports.full.actions);
+  assert.equal(decisions, summary.reports.full.decisions);
+  console.log(
+    'Verified',
+    summary.source,
+    frames.length,
+    'games,',
+    actions,
+    'public transitions and',
+    decisions,
+    'recorded predictions',
+  );
+}
 try {
   const runs = extract('runs'),
     views = extract('views'),
@@ -76,21 +122,39 @@ try {
   copyFileSync(join(root, 'frames.json.gz'), join(temp, 'frames.json.gz'));
   run('robustness', views, join(temp, 'views.json'), temp);
   verify('views.json');
-  const { summary, games } = read(results);
-  const frames = JSON.parse(gunzipSync(readFileSync(join(temp, 'frames.json.gz'))));
-  for (const g of games) {
-    const r = read(join(runs, 'revision-full-' + g.batch, g.code + '.json')).receipt;
-    evidence(
-      frames.find((v) => v.code === g.code),
-      r,
-    );
-  }
-  assert.equal(actions, summary.reports.full.actions);
-  assert.equal(decisions, summary.reports.full.decisions);
+  catalogue(temp, runs);
+  const axes = join(temp, 'axes'),
+    series = extract('axes/runs'),
+    path = join(axes, 'results.json');
+  run('report', series, path, 'axes');
+  verify('axes/results.json');
+  run('waves', waves, join(axes, 'waves.json'), results, path);
+  verify('axes/waves.json');
+  copyFileSync(join(root, 'axes', 'frames.json.gz'), join(axes, 'frames.json.gz'));
+  run('robustness', series, join(axes, 'views.json'), axes, views);
+  verify('axes/views.json');
+  catalogue(axes, series);
+  const captures = extract('axes/projections');
+  const { games, totals } = read(join(axes, 'views.json'));
+  assert.equal(readdirSync(captures).length, games.length * totals.length);
+  actions = decisions = 0;
+  let expected = 0,
+    issued = 0;
+  for (const g of games)
+    for (const { mode } of totals) {
+      const r = read(join(series, 'orientation-treatment-' + g.code, mode, g.code + '.json')).receipt;
+      const packet = JSON.parse(gunzipSync(readFileSync(join(captures, mode + '-' + g.code + '.json.gz'))));
+      assert.equal(packet.arm, mode);
+      evidence(packet, r);
+      expected += g[mode].fullSteps;
+      issued += g[mode].fullDecisions;
+    }
+  assert.equal(actions, expected);
+  assert.equal(decisions, issued);
   console.log(
     'Verified',
-    frames.length,
-    'games,',
+    games.length * totals.length,
+    'additional projected games,',
     actions,
     'public transitions and',
     decisions,

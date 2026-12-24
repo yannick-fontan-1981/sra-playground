@@ -5,19 +5,25 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { project } from './strategy-views.mjs';
-const [dir, out, root = 'docs/hid/HID-13'] = process.argv.slice(2);
+import { project, projections } from './strategy-views.mjs';
+const [dir, out, root = 'docs/hid/HID-13', priorDir] = process.argv.slice(2);
+const extended = !!priorDir;
 const read = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const hash = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const { summary, games } = read(join(root, 'results.json'));
 const frames = JSON.parse(gunzipSync(readFileSync(join(root, 'frames.json.gz'))));
 assert.equal(frames.length, games.length);
-const modes = ['palette', 'mirror', 'transpose'];
-const active = games
+const historical = ['palette', 'mirror', 'transpose'];
+const modes = extended ? projections : historical;
+const prior = extended ? read('docs/hid/HID-13/results.json') : undefined;
+const active = (prior?.games ?? games)
   .filter((g) => g.runs.full.actions.length)
   .map((g) => g.code)
   .sort();
-const readView = (arm, mode, code) => join(dir, arm, mode, code + '.json');
+const folder = (arm, code) =>
+  join(dir, 'orientation-' + (arm === 'base' ? 'control' : 'treatment') + '-' + code);
+const readView = (arm, mode, code) =>
+  join(extended ? folder(arm, code) : join(dir, arm), mode, code + '.json');
 const verifyFiles = (arm, mode) =>
   assert.deepEqual(
     readdirSync(join(dir, arm, mode))
@@ -25,7 +31,15 @@ const verifyFiles = (arm, mode) =>
       .sort(),
     active.map((c) => c + '.json'),
   );
-for (const arm of ['base', 'full']) for (const mode of modes) verifyFiles(arm, mode);
+if (extended) {
+  const received = readdirSync(dir).filter((f) => f.startsWith('orientation-'));
+  assert.equal(received.length, 2 * active.length);
+  for (const code of active)
+    for (const arm of ['base', 'full']) {
+      const files = readdirSync(folder(arm, code), { recursive: true }).filter((f) => f.endsWith('.json'));
+      assert.equal(files.length, 2 * modes.length);
+    }
+} else for (const arm of ['base', 'full']) for (const mode of modes) verifyFiles(arm, mode);
 const result = [];
 for (const g of games) {
   const data = frames.find((v) => v.code === g.code);
@@ -76,7 +90,56 @@ for (const g of games) {
         assert(l.actions <= g.budgets[i]);
         assert.equal(l.actions, r.steps.filter((t) => t.level === i + 1).length);
       }
-      const checked = read(join(dir, arm + '-audit', mode + '-' + g.code + '.json'));
+
+      if (extended) {
+        assert.equal(r.runner, r.source);
+        assert.equal(r.variant, arm);
+        assert.equal(r.batch, g.code);
+        assert.equal(r.projection, mode);
+        assert.equal(r.summary.target, g.levels);
+        assert.equal(r.summary.levelStats.length, Math.min(g.levels, r.summary.levels + 1));
+        const issued = new Set();
+        for (const p of r.revisions) {
+          const k = Number(p.ticket.slice(5)) - 1;
+          assert(!issued.has(k));
+          issued.add(k);
+          const step = r.steps[k];
+          assert(step && p.forecast.length);
+          assert.deepEqual(p.forecast[0], step.action === 6 ? [step.point.x, step.point.y] : step.action);
+          const start = r.steps.findIndex((x) => x.level === step.level);
+          assert(k - start + p.forecast.length <= r.budgets[step.level - 1]);
+          assert.equal(
+            p.outcome === 'credit',
+            step.level <= r.summary.levels && r.steps[k + 1]?.level !== step.level,
+          );
+        }
+        for (const [i, l] of r.summary.levelStats.entries()) {
+          assert.equal(l.budget.actions, g.budgets[i]);
+          assert.equal(l.won, i < r.summary.levels);
+        }
+        v[arm + 'Ms'] = r.summary.levelStats.reduce((s, l) => s + l.ms, 0);
+        v[arm + 'Hash'] = hash(r.steps);
+        if (historical.includes(mode)) {
+          const item = read(join(priorDir, arm, mode, g.code + '.json'));
+          assert.equal(hash(item.receipt), item.sha256);
+          assert.equal(item.receipt.source, prior.summary.source);
+          assert.equal(item.receipt.opening, r.opening);
+          assert.deepEqual(item.receipt.budgets, r.budgets);
+          if (arm === 'base')
+            assert.equal(hash(item.receipt.steps), hash(r.steps), g.code + ' ' + mode + ' baseline');
+          else {
+            v.initial = item.receipt.summary.levels;
+            v.initialSteps = item.receipt.steps.length;
+            v.sameAsInitial = hash(item.receipt.steps) === hash(r.steps);
+          }
+        }
+      }
+      const checked = read(
+        join(
+          extended ? join(folder(arm, g.code), 'audit') : join(dir, arm + '-audit'),
+          mode + '-' + g.code + '.json',
+        ),
+      );
       assert.equal(checked.source, r.source);
       assert.equal(checked.mode, mode);
       assert.equal(checked.code, g.code);
@@ -118,6 +181,21 @@ const totals = modes.map((mode) => ({
   full: result.reduce((n, x) => n + x[mode].full, 0),
   gain: result.filter((x) => x[mode].full > x[mode].base).map((x) => x.code),
   loss: result.filter((x) => x[mode].full < x[mode].base).map((x) => x.code),
+  ...(extended
+    ? {
+        actions: result.reduce((n, x) => n + x[mode].baseSteps + x[mode].fullSteps, 0),
+        playMs: result.reduce((n, x) => n + x[mode].baseMs + x[mode].fullMs, 0),
+        fullLossToNative: result.filter((x) => x[mode].full < x.native).map((x) => x.code),
+        fullGainToNative: result.filter((x) => x[mode].full > x.native).map((x) => x.code),
+        ...(historical.includes(mode)
+          ? {
+              before: result.reduce((n, x) => n + x[mode].initial, 0),
+              recovered: result.filter((x) => x[mode].full > x[mode].initial).map((x) => x.code),
+              reduced: result.filter((x) => x[mode].full < x[mode].initial).map((x) => x.code),
+            }
+          : {}),
+      }
+    : {}),
   exact: result.filter((x) => x[mode].sameActions).map((x) => x.code),
 }));
 console.table(totals.map((x) => ({ ...x, gain: x.gain.length, loss: x.loss.length, exact: x.exact.length })));

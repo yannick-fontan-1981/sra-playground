@@ -1,11 +1,13 @@
 // Build one self-contained document. Each game decompresses on demand.
 // No oracle, engine, network access or replay service is needed to read it.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 const dir = process.argv[2],
-  root = 'docs/hid/HID-13/';
+  root = 'docs/hid/HID-13/axes/';
 mkdirSync(dir, { recursive: true });
 const { summary, games } = JSON.parse(readFileSync(root + 'results.json'));
 const { games: views, totals } = JSON.parse(readFileSync(root + 'views.json'));
@@ -24,6 +26,40 @@ for (const f of packets) {
   frames[f.code] = gzipSync(JSON.stringify(f.levels), { level: 9 }).toString('base64');
 }
 assert.equal(Object.keys(frames).length, games.length);
+const labels = {
+  native: 'Image native',
+  palette: 'Palette permutée',
+  mirror: 'Miroir gauche-droite',
+  transpose: 'Axes échangés',
+  vertical: 'Miroir haut-bas',
+  halfturn: 'Demi-tour',
+  clockwise: 'Quart de tour à droite',
+  counterclockwise: 'Quart de tour à gauche',
+  anti: 'Autre diagonale',
+  combined: 'Quart de tour et palette',
+};
+const modes = totals.map((t) => t.mode);
+const temp = mkdtempSync(join(tmpdir(), 'hid-view-'));
+try {
+  execFileSync('tar', ['-xzf', root + 'projections.tar.gz', '-C', temp]);
+  for (const v of views)
+    for (const mode of modes) {
+      const name = mode + '-' + v.code;
+      const file = join(temp, name + '.json.gz');
+      const packet = JSON.parse(gunzipSync(readFileSync(file)));
+      assert.equal(packet.code, v.code);
+      assert.equal(packet.arm, mode);
+      assert.equal(packet.source, summary.source);
+      assert.equal(packet.hash, v[mode].fullHash);
+      assert.equal(
+        packet.levels.reduce((sum, l) => sum + l.actions.length, 0),
+        v[mode].fullSteps,
+      );
+      frames[name] = gzipSync(JSON.stringify(packet.levels), { level: 9 }).toString('base64');
+    }
+} finally {
+  rmSync(temp, { recursive: true, force: true });
+}
 const rows = [
   [
     'Jeu',
@@ -45,12 +81,15 @@ const rows = [
     'Décisions HID-13',
     'Désaccords',
     'Plans initiaux exacts',
-    'Palette avant',
-    'Palette après',
-    'Miroir avant',
-    'Miroir après',
-    'Axes échangés avant',
-    'Axes échangés après',
+    ...modes.flatMap((mode) => [
+      labels[mode] + ' · témoin',
+      labels[mode] + ' · HID-13',
+      labels[mode] + ' · gestes',
+      labels[mode] + ' · mêmes commandes que sur image native',
+    ]),
+    'Vague 7 · palette',
+    'Vague 7 · miroir',
+    'Vague 7 · axes échangés',
     'Gestes par niveau',
     'Budgets par niveau',
     'Empreinte des commandes et retours',
@@ -80,7 +119,13 @@ for (const g of games) {
     r.full.actions.length,
     r.full.actions.filter((a) => a.outcome === 'refuted').length,
     r.full.plans.filter((p) => p.matched && p.firstStep === 1).length,
-    ...['palette', 'mirror', 'transpose'].flatMap((mode) => [v?.[mode].base, v?.[mode].full]),
+    ...modes.flatMap((mode) => [
+      v?.[mode].base,
+      v?.[mode].full,
+      v?.[mode].fullSteps,
+      v ? Number(v[mode].sameActions) : null,
+    ]),
+    ...['palette', 'mirror', 'transpose'].map((mode) => v?.[mode].initial),
     r.full.native.map((a) => a[0]).join(' | '),
     g.budgets.join(' | '),
     r.full.hash,
@@ -94,7 +139,7 @@ for (const g of games) {
   }
 }
 const html = readFileSync('scripts/hid/revision-view.html', 'utf8').replace('__DATA__', () =>
-  JSON.stringify({ games, summary, views, totals, frames, waves }).replaceAll('<', '\\u003c'),
+  JSON.stringify({ games, summary, views, totals, frames, waves, labels }).replaceAll('<', '\\u003c'),
 );
 writeFileSync(join(dir, 'HID-13.html'), html);
 const csv = (v) => (v == null ? '' : '"' + String(v).replaceAll('"', '""') + '"');
