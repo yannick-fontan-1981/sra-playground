@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U32h.** L'invention s'appuie sur les attentes contestées et la projection d'une action. Gain mesuré de six prévisions de changement sur 89 gestes couverts de U59j. La qualification dans le pilote doit encore confronter ses sorties aux observations du rejeu.
+**Reprise U32h.** Deux effets doivent rester distincts. Un changement perceptible ne prouve pas un déplacement conforme. Qualification autonome de la version f14bf4cb4 en cours. Vue combinée U59r et comparaison des déplacements U59j vérifiées.
 
 ## Où s'arrête le programme initial
 
@@ -1711,3 +1711,21 @@ Reproduction avec Node 24 et les ressources du banc. Le répertoire temporaire e
 node --max-old-space-size=3584 scripts/unified/world-replay.mjs ../u-lab/ground-tape U59j
 node --max-old-space-size=3584 scripts/unified/situated-study.mjs U59j ../u-lab/ground-tape historical
 ```
+
+### U32h · Un changement de la scène est-il un déplacement conforme ?
+
+Le [contrôle complémentaire](../../scripts/unified/movement-audit.mjs) détermine la loi disponible avant le geste sur une piste alors visible. Lorsque le mobile privilégié est encore présent avec cette loi, il a priorité. À défaut, une seule piste admissible est nécessaire. Le retour ne sert jamais à choisir la piste. On compare ensuite la prévision d'un changement au constat du déplacement précis. Le témoin est la **fréquence de changement de l'image**, évaluée sur le même déplacement. Il ne s'agit pas d'une fréquence apprise sur les vecteurs. Le contrôle porte sur les correspondances du suivi visuel, sans accès à une position interne.
+
+[Sur 89 gestes](evidence/U59j-movement.json), 88 disposent d’un verdict sur le mouvement. SS01 en laisse un inconnu. Changement et déplacement attendu concordent 87 fois. Au geste 5 de DC22, la scène change et la piste ne réalise pas le vecteur prévu. La règle retirée à raison pour la première question aurait donc donné la bonne réponse à la seconde. Une règle peut devoir être rattachée à un **autre effet observable**. Le choix entre ces effets reste une hypothèse à éprouver.
+
+En interprétant les prévisions comme des prévisions de conformité du déplacement, on obtient 82/88, contre 74/88 pour le témoin, dont 71/77 contre 66/77 hors développement. Il y a cinq mouvements conformes prédits absents et un mouvement prédit conforme à tort. Pour les onze cas où le mobile privilégié fournit la loi, les deux obtiennent 11/11. Dans 18 cas une ancienne identité privilégiée n’est plus visible, la piste compatible restante donne 18/18 contre 14/18. On ne peut attribuer ce résultat à l’identification du personnage contrôlé. Le test compare deux interprétations après coup.
+
+```sh
+node --max-old-space-size=3584 scripts/unified/movement-audit.mjs U59j ../u-lab/ground-tape
+```
+
+### Vérification de la vue combinée de U59r
+
+Avec [rotation et recoloration](evidence/U59r-combined.json), les [138 parties](evidence/U59r-combined-runs.json.gz) donnent 52 jeux, 387 niveaux et 14 446 [gestes rejoués](evidence/U59r-combined-replay.json.gz), pour 4 679,480 secondes CPU. Par rapport à U59j dans la même vue, seul le chemin d’ETAG change. Il passe de zéro à six niveaux, de 80 à 286 gestes. Les [contrôles indépendants](evidence/U59r-replication.json) d’ETAG reproduisent les trajectoires physiques et les journaux de la campagne, en natif et sous transformation, lors d’une exécution distincte. Les deux révisions de code sont enregistrées dans cette preuve.
+
+Par rapport au natif de U59r, 59 chemins physiques restent identiques. AR25, SWCH et EVAS perdent chacun un niveau, TU93, TRIA, DICO et SPOR en gagnent chacun un. Le total sous transformation masque donc trois reculs locaux.
