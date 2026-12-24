@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U58a.** Version de référence générative figée pour les dix séries U58. Mesurer séparément le mode expérimental compartments sur les trois séries de scènes candidates, puis sur le panel avant tout remplacement.
+**Reprise U57e.** La référence sans suggestions est établie. Terminer les retraits U57h et U58b, les dix transformations intégrales U58 et la vérification des correctifs de repère. Les premiers résultats de U57h distinguent déjà une permission d’une règle acquise.
 
 ## Critères
 
@@ -949,3 +949,23 @@ Dans le bras autonome, le retrait de la complétion de l’apport masqué et de 
 Le [détecteur de bande](../../src/gsa/margin-bands.mjs) est optionnel. Il complète le repère commun si les autres observations n’ont pas permis de l'orienter. Une séparation sur toute la largeur et un alignement de blocs régulièrement espacés dans la zone étroite fournissent une normale. L’intérieur des marques peut différer. Une disposition centrée sans indice latéral laisse le sens de lecture indéterminé. En présence de deux bandes opposées, le pilote s’abstient ou conserve une frontière unique reconnue au changement de scène. Aucune rotation pendant la vérification d’un geste.
 
 **Exploration.** Sur les 467 ouvertures de scènes atteintes par U57b, la lecture hors ligne repère 20 bandes supplémentaires sur trois jeux. HOLE et SKBN en ont six chacun, SB26 huit. Aux cinquième et sixième scènes de ce dernier, la conservation de la frontière est nécessaire pour lever l’ambiguïté entre deux côtés opposés. Cette mesure de perception n’est pas une mesure de performance. Le mode `counted-filtered-compartments` est séparé du pilote de référence `counted-filtered-generated`. Les [tests](../../tests/unified/shared-frame.test.mjs) incluent les huit symétries du rectangle avec changement de palette, les bandes contradictoires, le séparateur incomplet et les espacements irréguliers. 333 tests, 35 témoins de continuité et typage validés.
+
+## U57e · Un même comportement sans suggestions, des preuves différentes
+
+Le [pilote figé](https://github.com/yannick-fontan-1981/sra-playground/commit/3d9ca062bb6ffa73a92da147347aea0b51a8e3a5) avec `counted-filtered-generated` retrouve **les 138 trajectoires physiques de U57b**, sous exclusion par groupes, sans suggestions U49. [51 victoires complètes, 24 partielles et 63 jeux sans niveau gagné](evidence/U57e-native.json). Total de 380/931 et [14 301 gestes](evidence/U57e-native-runs.json.gz) dont 10 010 sur des niveaux gagnés. Le [rejeu indépendant](evidence/U57e-native-replay.json.gz) vérifie le résultat de chaque geste. Les parties cumulent 3 148,600 s et 3 489,614 s CPU. Les 300 niveaux communs au départ conservent le gain de 80 gestes. Comparer les temps avec prudence en raison des charges concurrentes.
+
+La [reconstruction](evidence/U57e-learning.json) rattache les preuves aux [reçus complets](evidence/U57e-learning-receipts.json.gz). Elle vérifie les empreintes, les propositions symboliques, la réouverture de la mémoire, les références publiques et la chronologie. TRCP et RSRV sont les seuls journaux de décision modifiés. Sur RSRV les premiers écarts sont les numéros des hypothèses. Le solveur fini intervient 15 fois, six sur SELE, sept sur TRCP et deux sur RSRV. Le compteur passe de 53 opérations sur 13 modules à **58 sur 14**, dont cinq du module fini. Le nombre de contrats instrumentés reste de 57/443, 46 avant retour. L’entrée du solveur dans le calcul ne vaut pas nouvelle victoire.
+
+| Grandeur mesurée | Résultat | Portée |
+|---|---:|---|
+| Propositions distinctes au sein des parties | 30 504 | 15 665 ouvertes, 8 287 étayées, 5 842 réfutées, 710 contestées |
+| Justifications | 58 231 | 17 305 négatives, 963 dépendantes d’autres prémisses, 698 suspensions dans le journal |
+| Liens temporels des justifications | 57 370 immédiats, 38 antérieurs | 823 indiquent seulement le retour public |
+| Enquêtes engagées par les 28 cohérences | 28 730 | 13 480 résultats positifs, 7 122 négatifs, 8 128 indécis |
+| Tests du modèle de contact ou déplacement | 6 943 | 6 369 confirmations, 230 réfutations, 344 indécis |
+| Réemplois de preuves de contact | 388 | 212 propositions sur 43 jeux avec dernière preuve antérieure au niveau |
+| Diagnostics produits | 1 195 | 371 raisonnement, 222 exécution, 177 perception, 200 planification, 225 représentation |
+
+Ces populations se recoupent. Une justification négative peut étayer un diagnostic juste. Le classement des symptômes ne vérifie pas la cause de l’erreur. Aucun diagnostic de transfert n’est compté dans cette politique. EVAS possède une observation finale sans commande. Le décompte des gestes exclut cette observation. Les 193 290 questions générées au sens large ne sont pas des expériences supplémentaires. Les retraits restent indispensables pour établir une contribution au résultat.
+
+La reproduction emploie `node scripts/unified/panel.mjs ../sortie counted-filtered-generated native all 3` sur la version figée. Les vérifications depuis le code courant sont `node scripts/unified/metrics.mjs U57e-native`, `node scripts/unified/learning-audit.mjs` puis `node scripts/unified/replay.mjs docs/unified/evidence/U57e-native-runs.json.gz ../rejeu.json.gz`. Le contrôle mesure l’autonomie de la décision sous hypothèses écrites. Il ne démontre pas l’apprentissage de toutes les primitives sans connaissances humaines.
