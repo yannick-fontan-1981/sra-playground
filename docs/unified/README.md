@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U03.** L’audit est reproductible. La première décision est de mettre l’observation et la conservation des preuves en amont de la compétition entre politiques. Prochaine épreuve, reproduire les variantes locales du repère, de l’écoute et du report de l’exploration avant leur intégration. Voir le [registre d’audit](evidence/U00-03.json) et le [graphe des dépendances au départ](evidence/U00-imports.json).
+**Reprise U07.** Les 212 répétitions et le rejeu indépendant sont terminés. U08 reprend les repères en amont du pilote et des compétences. U12 doit acheminer à la fois les effets et les crédits. U16 doit distinguer une prévision soutenue d’une sonde. Voir le [registre d’audit](evidence/U00-03.json) et le [graphe des dépendances au départ](evidence/U00-imports.json).
 
 ## Critères
 
@@ -62,3 +62,36 @@ Sur PORT, l’écoute de deux traversées (gestes 5 et 8) puis du crédit (16) c
 ## Vérifier l’audit
 
 Depuis la racine du dépôt avec Node 24.22.3 et les dépendances du projet, lancer `node scripts/unified/audit.mjs`. Ajouter `--graph` pour reconstruire les dépendances Git au SHA de départ. L’option `--write` régénère les fichiers de preuves. Les tests de référence sont `an753-sync-hid.test.mjs`, `i3-library.test.mjs` et `i3-probes.test.mjs` dans le [laboratoire AN](../diagnostics/gsr-algebra/cooperation/integration/).
+
+## U04–U07 · Épreuves de conservation
+
+Les [212 paires d’essais](evidence/U05-runs.json.gz) du laboratoire provisoire ont été recalculées avec Node 24.22.3. Deux reçus bruts distincts, mêmes budgets, entrées, décisions, identifiants des observations de retour, méthodes, issues, préfixes et empreintes des prévisions de révision et de composition. Le temps de calcul est conservé séparément. Les prototypes sur [le repère](../../scripts/unified/frozen/dense.mjs) et [la concurrence](../../scripts/unified/frozen/defer.mjs) sont conservés hors du moteur. La [coupure](../diagnostics/gsr-algebra/cooperation/integration/an753-feedback-hook.mjs) existait déjà. Les reçus portent l’identité du socle expérimental 5cf0ac224. Les sources d’exécution utilisées ont aussi été comparées au départ 9c10ff97d. Un troisième contrôle [rejoue les gestes](evidence/U06-replay.json.gz) à travers le moteur natif, avec retour inverse des projections, sans appeler le décideur.
+
+| Configuration à budget identique | Jeux terminés | Niveaux | Gestes |
+|---|---:|---:|---:|
+| Natif AN753 combiné | 40/138 | 300/931 | 11 901 |
+| Natif, repère partagé corrigé | 40/138 | 300/931 | 11 901 |
+| Rotation horaire et palette +7, témoin | 12/22 | 100/149 | 4 409 |
+| Même vue avec repère corrigé | 19/22 | 137/149 | 4 566 |
+| Dont composition, avant → après | 3 → 9 sur 10 | 27 → 59 sur 62 | 658 → 616 |
+| Transposition, composition, avant → après | 4 → 10 sur 10 | 30 → 62 sur 62 | 632 → 606 |
+
+La [comparaison par partie](evidence/U04-07.json) distingue le coût des niveaux communs du coût total, échecs compris. Les 300 niveaux natifs coûtent 6 992 gestes dans les deux versions, avec huit trajectoires modifiées sur le panel. Les 100 niveaux communs de la vue tournée passent de 3 822 à 3 792 gestes. Les 37 niveaux récupérés demandent davantage de jeu. Sept victoires retrouvées sur CONN, PORT, SERI, ISOS, ONDE, DAME et HDL2. FITE, SS05 et HDL3 restent partiels. Les deux sous-groupes de 10 et de 12 ont été retenus pour le bénéfice observé antérieurement sur les compétences ou la révision. Ils mesurent la robustesse de ces acquis, sans estimer la fréquence de transfert sur les jeux inconnus.
+
+**Essai factoriel sur PORT transformé.** Avec l’image brute, l’absence et la présence de la transmission donnent chacune 1/6. Dans le repère partagé elles donnent 3/6 et 6/6. Interaction de +3 niveaux et +1 victoire. Le filtre ouvert retrouve tout le parcours à 110 gestes. Transmettre seulement les transitions ou seulement les crédits retombe exactement sur le parcours à 83 gestes. Ce résultat impose de conserver toute la chaîne d’apprentissage. On ne le compte pas comme une nouvelle victoire native.
+
+**Arbitrage provisoire.** Après plusieurs prévisions de révision confirmées puis un crédit, différer une proposition initiale de changement de vue permet de demander une nouvelle décision au pilote. Sur les deux cas où cette concurrence avait été repérée, HDL2 passe de 359 à 356 gestes et REWI garde ses 31 gestes, avec 14/14 niveaux natifs. En rotation, HDL2 passe de 3 à 8 niveaux. Les gains communs du repère et de l’arbitrage ne s’additionnent pas sans essai croisé.
+
+Les 11 901 retours AN753 ont été rejoués indépendamment. U06 a vérifié **192** trajectoires distinctes sur 212 et **19 349** actions effectivement réexécutées. Les répétitions de la même suite sous le même point de départ sont dédupliquées pour ce seul contrôle. Le [test de continuité SIC](../../AGENTS.md) passe sur les 35 lots GitHub antérieurs, sans intervention SIC dans les parties. Il ne s’agit pas d’une nouvelle campagne stricte SIC.
+
+```sh
+node scripts/unified/replication.mjs
+node --test tests/unified/harness.test.mjs
+node scripts/unified/replay.mjs docs/unified/evidence/U05-runs.json.gz ../replay-check.json.gz
+# Depuis le commit U07 avec les dépendances du dépôt, comparer les 212 nouvelles parties
+node scripts/unified/history.mjs
+# Exemple d’un seul bras avec les deux mécanismes séparés
+node scripts/unified/history.mjs basisCut combined
+```
+
+L’argument optionnel de répartition `i/n` vient après la vue. Les bras sont calculés avec un processus vierge par partie. Une altération du code historique ou de l’extension arrête cette reprise.
