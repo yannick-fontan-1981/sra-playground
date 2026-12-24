@@ -2,7 +2,7 @@
 
 Ce document est le point de reprise de la convergence HID × GSA. Branche `feat/gsa-world-models`. Départ vérifié au [9c10ff97d](https://github.com/yannick-fontan-1981/sra-playground/commit/9c10ff97d6c2c4fd4253fddbfe3b6817598c5489). Les travaux AN et HID restent les témoins historiques. La recherche et les mesures suivantes portent des numéros U. Aucune livraison du site ni intégration à main.
 
-**Reprise U49g.** Sept univers achevés sur les trois vues avec la décision du modèle. La question suivante porte sur des réglages composables dont l’effet est la différence entre deux positions de commande.
+**Reprise U49h.** Huit univers vérifiés de la première image à la dernière sur les trois vues. Le lot suivant inverse des couleurs de voisinage pour construire une occupation, y compris hors du masque évalué.
 
 ## Où s'arrête le programme initial
 
@@ -2221,3 +2221,11 @@ Les intervalles réguliers délimitent les chambres. Le panneau réduit associe 
 [CATR](evidence/U49g-influence.json.gz) passe de 1/6 en 129 gestes dans le contrôle à 6/6 en 33 réglages dans chaque vue. Les 228 commandes ont été rejouées. Le pilote natif actif utilise 3,41 s de processeur et 273 440 Kio au pic. Ses 33 hypothèses de réglage, 33 prévisions de pose et 33 prévisions de clôture concordent. Le lecteur de fin d'animation recherche les anciennes miniatures et les identités visibles avant le changement de tableau. Le compteur du niveau ne sert pas de preuve de position.
 
 [Interventions contrôlées](evidence/U49g-contrasts.json.gz) avec `node scripts/unified/influence-contrasts.mjs CATR`. Depuis chaque ouverture, les 56 commandes ont été inversées puis rétablies. Pour les 260 paires de commandes distinctes d'un même tableau, les deux ordres ont produit les mêmes poses finales et les mêmes réglages. Les 1 152 effets unitaires, prédits avant l’intervention, ont été contrôlés dans les images natives. Cette commutation n’implique pas que la même commande apporte toujours le même nombre de cibles. L’énumération **symbolique** de tous les réglages donne une solution par tableau, à des distances de 3, 4, 5, 6, 7 et 8 changements. Ce dernier résultat reste relatif au modèle de forces.
+
+## U49h · Les commandes se composent par différences
+
+Le modèle infère trois échelles, celle du terrain quadrillé, celle des touches et celle de la miniature. Chaque identité conserve ses propres réglages visibles et ses commandes absentes. Le nombre de positions sur un axe suggère une base de numération. GSA infère les gains compatibles avec les déplacements mesurés, en tenant compte du passage par les bords. Une variation d’une case du marqueur ne vaut donc pas nécessairement un pas du mobile. Le planificateur peut rechercher les configurations accessibles, affecter sans doublon les occurrences aux cases d’une translation du dessin et décaler une manœuvre qui cacherait la prochaine pièce.
+
+[TRIA](evidence/U49h-pads.json.gz) passe de 0/6 en 19 gestes avec le programme désactivé à 6/6 en 65 gestes par vue, pour 214 commandes rejouées. Les coûts natifs sont 2, 6, 4, 13, 16 et 24, avec 4,22 s de processeur et 371 608 Kio au pic. Les 27 sélections, 32 écritures lisibles, 32 déplacements lisibles et 38 prévisions de clôture concordent. Douze lectures sont suspendues au changement de scène. L'essai autonome utilise les guides dessinés sur le terrain public.
+
+[Intervention séparée sans guides](evidence/U49h-contrast.json.gz) à partir de la première image avec le même moteur natif et le programme isolé. L'évaluateur repeint uniquement le fond non occupé en damier dans les images de décision et de retour. Aucune suggestion d'emplacement ne lui est transmise. Il réussit 6/6 en 2, 8, 4, 19, 22 et 32 commandes. Les 22 commandes supplémentaires servent notamment à découvrir les capacités avant l'affectation. Au niveau 4, un premier mouvement contredit le gain unitaire et corrige le modèle. Reproduction avec `node scripts/unified/pad-contrasts.mjs TRIA`. L'épreuve qualifie la composition différentielle sur les chemins empruntés. Elle ne couvre pas tous les raccourcis au clavier ou toutes les permutations dans des piles.
